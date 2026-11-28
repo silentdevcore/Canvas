@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-layout-plan",
+  "impact": "none",
+  "components": ["designer", "documentation"],
+  "category": "improved",
+  "summary": "Record the planned Create PDF workspace layout and preservation of element favorites.",
+  "breaking": false,
+  "reason": "This change records an internal implementation plan and visual reference only; no application behavior is changed.",
+  "documentation": ["/docs/plans/create-pdf-layout-redesign.md"]
+}
