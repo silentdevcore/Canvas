@@ -1,0 +1,9 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "account-legal-review-profile-access",
+  "impact": "patch",
+  "components": ["account", "api"],
+  "category": "fixed",
+  "summary": "System administrators can review legal notices through their own Account profile, and profile-loading failures no longer redirect legal review to the dashboard.",
+  "breaking": false
+}
