@@ -530,6 +530,10 @@
     "image": "صورة"
   },
   "pagePanel": {
+    "pagesTab": "الصفحات",
+    "moveUp": "نقل الصفحة إلى أعلى",
+    "moveDown": "نقل الصفحة إلى أسفل",
+
     "pageTitle": "صفحة {{number}}",
     "duplicatePage": "تكرار الصفحة",
     "extractPageToJson": "استخراج الصفحة إلى JSON",
@@ -542,6 +546,18 @@
     "scrollRight": "التمرير إلى اليمين"
   },
   "inspector": {
+    "pageContext": "الصفحة",
+    "elementContext": "العنصر",
+    "contextView": "عرض الخصائص",
+
+    "imageCrop": "اقتصاص الصورة ونقطة التركيز",
+    "positionLayout": "الموضع والتخطيط",
+    "structureValidation": "البنية والتحقق",
+    "appearance": "المظهر",
+    "visibilityMetadata": "الظهور والبيانات الوصفية",
+    "advancedDocument": "إعدادات المستند المتقدمة",
+    "selectionCount": "تم تحديد {{count}} من العناصر",
+
     "ariaLabel": "خصائص العنصر",
     "inspectorTab": "الفحص",
     "pageSettingsTab": "إعدادات الصفحة",
@@ -659,6 +675,21 @@
     "preserved": "يبقى المستند الحالي دون تغيير حتى يتم تطبيق المشروع.", "missingFeature": "ميزة غير متاحة: {{feature}}"
   },
   "topbar": {
+    "createVersion": "إنشاء إصدار",
+    "publish": "نشر",
+    "archive": "أرشفة",
+    "statusSaved": "تم الحفظ",
+    "statusChanged": "تغييرات غير محفوظة",
+    "statusSaving": "جارٍ الحفظ…",
+
+    "workspaceViews": "طرق عرض العمل",
+    "designView": "التصميم",
+    "codeView": "الشيفرة",
+    "exportPdf": "تصدير PDF",
+    "exportingPdf": "جارٍ تصدير PDF…",
+    "viewChangeFailed": "تعذّر تغيير العرض.",
+    "pdfExportFailed": "فشل تصدير PDF.",
+
     "openProject": "فتح مشروع PVADP",
     "saveProject": "حفظ مشروع PVADP",
     "projectOpened": "تم فتح مشروع PVADP.",
@@ -689,6 +720,8 @@
     "preview": "معاينة"
   },
   "toolPanel": {
+    "emptyFavorites": "استخدم النجمة بجانب العنصر لإضافته هنا.",
+    "noMatchingFavorites": "لا توجد مفضلات تطابق البحث أو وضع المستند.",
     "addElements": "إضافة عناصر",
     "libraryMode": "وضع مكتبة المصمم",
     "elements": "العناصر",
@@ -724,7 +757,17 @@
       "reportHeaderDescription": "عنوان التقرير وفترته.", "kpiSectionDescription": "ثلاثة مؤشرات أداء مرتبطة.", "reportChartDescription": "مخطط اتجاه قابل للتحرير للتقارير.", "reportPageDescription": "صفحة تقرير لوحة معلومات كاملة.", "reportKitDescription": "صفحات لتقارير الأداء والمالية والمشاريع."
     }
   },
+  "statusBar": {
+    "pageOfTotal": "الصفحة {{current}} من {{total}}",
+    "presentation": "عرض تقديمي {{ratio}}",
+    "squareFormat": "تنسيق مربع",
+    "square": "مربع"
+  },
   "canvasStage": {
+    "horizontalRuler": "مسطرة أفقية بوحدة {{unit}}، عرض الصفحة {{extent}}",
+    "verticalRuler": "مسطرة عمودية بوحدة {{unit}}، ارتفاع الصفحة {{extent}}",
+
+    "fitPage": "ملاءمة الصفحة",
     "ariaLabel": "لوحة المستند",
     "pageOfTotal": "صفحة {{current}} / {{total}}",
     "pageDimensions": "{{width}} × {{height}} بكسل",

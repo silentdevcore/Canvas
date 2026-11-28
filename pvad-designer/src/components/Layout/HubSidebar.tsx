@@ -46,7 +46,10 @@ const HubSidebar: React.FC<HubSidebarProps> = ({ items, collapsed, onToggle }) =
           {items.map(item => {
             const Icon = item.icon;
             return item.disabled ? (
-              <span key={item.path} className="hub-sidebar-link is-disabled" title={item.label}>
+              <span key={item.path} className="hub-sidebar-link is-disabled"
+                role="link" aria-disabled="true"
+                aria-label={`${item.label}: ${item.disabledReason ?? t('sidebar.comingSoon')}`}
+                title={`${item.label}: ${item.disabledReason ?? t('sidebar.comingSoon')}`}>
                 <Icon className="hub-sidebar-link-icon" />
                 <span className="hub-sidebar-link-label">
                   <span>{item.label}{item.badge}</span>
@@ -58,6 +61,7 @@ const HubSidebar: React.FC<HubSidebarProps> = ({ items, collapsed, onToggle }) =
                 key={item.path}
                 to={item.path}
                 title={item.label}
+                aria-label={item.label}
                 className={({ isActive }) => {
                   const active = item.isActive ? item.isActive(location) : isActive;
                   return `hub-sidebar-link${active ? ' is-active' : ''}`;

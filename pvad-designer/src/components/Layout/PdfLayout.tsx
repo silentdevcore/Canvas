@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   FiFilePlus,
@@ -21,7 +21,12 @@ import { designerPermissionDenial, designerPermissions, hasAnyDesignerPermission
 
 const PdfLayout: React.FC = () => {
   const { t } = useTranslation('common');
-  const [collapsed, toggleCollapsed] = useSidebarCollapsed('pvad-designer:pdf-sidebar-collapsed');
+  const location = useLocation();
+  const workspace = location.pathname === '/pdf/create' || location.pathname === '/pdf/edit';
+  const [hubCollapsed, toggleHubCollapsed] = useSidebarCollapsed('pvad-designer:pdf-sidebar-collapsed');
+  const [workspaceCollapsed, toggleWorkspaceCollapsed] = useSidebarCollapsed('pvad-designer:pdf-workspace-sidebar-collapsed', true);
+  const collapsed = workspace ? workspaceCollapsed : hubCollapsed;
+  const toggleCollapsed = workspace ? toggleWorkspaceCollapsed : toggleHubCollapsed;
   const { features } = useProductExperience();
   const { user } = useDesignerAuth();
   const permissionRequired = t('permissions.sidebarRequired');
@@ -89,7 +94,7 @@ const PdfLayout: React.FC = () => {
   ];
 
   return (
-    <div className="hub-layout">
+    <div className={`hub-layout${workspace ? ' hub-layout--pdf-workspace' : ''}`}>
       <AppHeader activePage="pdf" />
       <div className={`hub-layout-body${collapsed ? ' is-collapsed' : ''}`}>
         <HubSidebar items={pdfSidebarItems} collapsed={collapsed} onToggle={toggleCollapsed} />

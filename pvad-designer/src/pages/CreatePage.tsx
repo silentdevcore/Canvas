@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SimplePvadSurface from '@/components/Editor/SimplePvadSurface';
 import LivePreview from '@/components/Preview/LivePreview';
 import LiveCodeEditor from '@/components/CodeEditor/LiveCodeEditor';
@@ -16,7 +16,10 @@ import { useProjectImportFlow } from '@/hooks/useProjectImportFlow';
 import ProjectImportNotice from '@/components/Project/ProjectImportNotice';
 import type { Template } from '@/store';
 import type { ParsedDesign } from '@/components/CodeEditor/CodePreviewPane';
-import ExportService from '@/services/ExportService';
+import ExportService, { DesignerAccessibilityPreflightError } from '@/services/ExportService';
+import { WorkspaceActions } from '@/components/Editor/WorkspaceActions';
+import { useDesignerAuth } from '@/auth/DesignerAuthGate';
+import { designerPermissions, hasDesignerPermission, hasAccountCapability } from '@/auth/designerPermissions';
 import { isProjectOperationCancelled, openPdfProject, preparePdfProjectAssets, savePdfProject, type PdfProjectDocument, type PreparedProjectAssets } from '@/services/designerProjectApi';
 import { getCodeWorkspace, type CodeWorkspace } from '@/services/codeWorkspaceApi';
 import { notify } from '@/notifications/toast';
@@ -29,11 +32,22 @@ type SubView = 'editor' | 'preview' | 'code';
 
 const CreatePage: React.FC = () => {
   const { t } = useTranslation('editor');
+  const { user } = useDesignerAuth();
+  const canDesign = hasDesignerPermission(user, designerPermissions.pdfCreate);
+  const canCode = hasDesignerPermission(user, designerPermissions.pdfEdit) && hasDesignerPermission(user, designerPermissions.codeRead);
+  const canExportPdf = hasDesignerPermission(user, designerPermissions.pdfExport) && hasAccountCapability(user, 'export.pdf');
+  const [exportingPdf, setExportingPdf] = useState(false);
+  const [switchingView, setSwitchingView] = useState(false);
+  const exportLock = useRef(false);
+  const viewLock = useRef(false);
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const initialMode = searchParams.get('mode') === 'code' ? 'code' : 'editor';
+  const [searchParams, setSearchParams] = useSearchParams();
+  const routeMode = searchParams.get('mode') === 'code' ? 'code' : 'editor';
+  const initialMode = routeMode;
   const persistedTemplateId = searchParams.get('templateId');
   const [subView, setSubView] = useState<SubView>(initialMode);
+  const [codeOpened, setCodeOpened] = useState(initialMode === 'code');
+  useEffect(() => { if (subView === 'code') setCodeOpened(true); }, [subView]);
   const [loadingPersistedTemplate, setLoadingPersistedTemplate] = useState(Boolean(persistedTemplateId));
   const [loadError, setLoadError] = useState('');
   const localInitializationStarted = useRef(false);
@@ -47,8 +61,8 @@ const CreatePage: React.FC = () => {
   // component for that, so `subView` would otherwise stay frozen at whatever
   // it was on first mount. Re-sync it whenever the URL's mode actually changes.
   useEffect(() => {
-    setSubView(prev => (prev === 'preview' ? prev : (searchParams.get('mode') === 'code' ? 'code' : 'editor')));
-  }, [searchParams]);
+    setSubView(routeMode);
+  }, [routeMode]);
 
   const {
     currentTemplate,
@@ -330,6 +344,52 @@ const CreatePage: React.FC = () => {
     autosave.acknowledgeSaved();
   };
 
+  const changeView = async (view: SubView) => {
+    if (viewLock.current || view === subView || (view === 'code' && !canCode) || (view === 'editor' && !canDesign)) return;
+    viewLock.current = true;
+    setSwitchingView(true);
+    try {
+      if (view === 'code') await autosave.flush();
+      setSubView(view);
+      if (view !== 'preview') setSearchParams(previous => {
+        const next = new URLSearchParams(previous);
+        if (view === 'code') next.set('mode', 'code'); else next.delete('mode');
+        return next;
+      }, { replace: true });
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : t('topbar.viewChangeFailed'));
+    } finally {
+      viewLock.current = false;
+      setSwitchingView(false);
+    }
+  };
+  const exportPdf = async () => {
+    if (!canExportPdf || exportLock.current) return;
+    const active = useEditorStore.getState();
+    if (!active.currentTemplate || active.documentMode !== 'pdf') return;
+    exportLock.current = true;
+    setExportingPdf(true);
+    try {
+      const settings = normalizePageSettings(active.pageSettings);
+      const targetLanguage = settings.targetLanguage || active.currentPreviewLanguage || settings.systemLanguage || navigator.language;
+      await ExportService.exportToPDF(active.currentTemplate, active.currentTemplate.pages,
+        active.currentTemplate.sharedElements ?? [], { ...settings, targetLanguage });
+      // Do not acknowledge edits made while this export was being generated.
+      const latest = useEditorStore.getState();
+      if (latest.currentTemplate === active.currentTemplate && latest.pageSettings === active.pageSettings &&
+          latest.documentMode === active.documentMode && latest.currentPreviewLanguage === active.currentPreviewLanguage) markExported();
+    } catch (error) {
+      notify.error(error instanceof DesignerAccessibilityPreflightError ? t('accessibility.exportBlocked')
+        : error instanceof Error ? error.message : t('topbar.pdfExportFailed'));
+    } finally {
+      exportLock.current = false;
+      setExportingPdf(false);
+    }
+  };
+  const workspaceActions = <WorkspaceActions view={subView} onView={view => void changeView(view)}
+    canDesign={canDesign} canCode={canCode} canExport={canExportPdf && useEditorStore.getState().documentMode === 'pdf' && subView !== 'code'}
+    onExport={() => void exportPdf()} exporting={exportingPdf} switching={switchingView} />;
+
   return (
     <>
     <NativeProjectConsumer kind="pdf" onFile={file => handleOpenProjectFile(file, false)} />
@@ -346,16 +406,23 @@ const CreatePage: React.FC = () => {
       onDismiss={projectImport.dismiss}
       onReviewDecision={projectImport.decideReview}
     />
-    <AnimatePresence mode="wait">
-      {subView === 'editor' && (
+    {subView !== 'editor' && <div className="editor-workspace-viewbar">{workspaceActions}</div>}
+    {subView === 'code' && !canCode && <section className="designer-document-state" role="alert">{t('common:permissions.requiredMessage')}</section>}
+    <>
+      {(
         <motion.div
           key="editor"
+          className="editor-workspace-host"
+          hidden={subView !== 'editor'}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.3 }}
         >
           <SimplePvadSurface
+            workspaceLayout
+            active={subView === 'editor'}
+            workspaceActions={workspaceActions}
             template={currentTemplate}
             elements={elements}
             pages={pages}
@@ -422,7 +489,7 @@ const CreatePage: React.FC = () => {
             pages={pages}
             sharedElements={sharedElements}
             pageSettings={pageSettings}
-            onBack={() => setSubView('editor')}
+            onBack={() => void changeView('editor')}
             onExport={() => {
               markExported();
             }}
@@ -430,9 +497,11 @@ const CreatePage: React.FC = () => {
         </motion.div>
       )}
 
-      {subView === 'code' && (
+      {canCode && (codeOpened || subView === 'code') && (
         <motion.div
           key="code"
+          className="editor-workspace-code-host"
+          hidden={subView !== 'code'}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
@@ -440,7 +509,7 @@ const CreatePage: React.FC = () => {
           style={{ height: '100vh' }}
         >
           <LiveCodeEditor
-            onBack={() => setSubView('editor')}
+            onBack={() => void changeView('editor')}
             templateId={currentTemplate.persistence?.id}
             templateRevision={currentTemplate.persistence?.revision}
             initialDesign={codeDesign}
@@ -449,7 +518,7 @@ const CreatePage: React.FC = () => {
           />
         </motion.div>
       )}
-    </AnimatePresence>
+    </>
     </>
   );
 };

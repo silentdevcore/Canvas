@@ -270,7 +270,16 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
     } else if (!savedSerialized.current && currentTemplate?.persistence) {
       savedSerialized.current = serialized;
     }
-    if (serialized === savedSerialized.current) return;
+    if (serialized === savedSerialized.current) {
+      // Edits can cancel each other before debounce (for example add/delete a
+      // page). No write is needed, but the previous dirty status must clear.
+      // An in-flight write or unresolved conflict still needs reconciliation.
+      if (!saving.current && !conflict.current && !blocked.current) {
+        setState('saved');
+        setMessage('Saved');
+      }
+      return;
+    }
     setState(previous => previous === 'conflict' ? previous : 'changed');
     setMessage(previous => previous === 'conflict' ? 'Conflict: a newer server draft exists' : 'Unsaved changes');
     if (timer.current) clearTimeout(timer.current);

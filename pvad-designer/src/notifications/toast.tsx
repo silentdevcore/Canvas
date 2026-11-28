@@ -64,7 +64,7 @@ export const notify = {
 export const PvadToaster: React.FC = () => (
   <Toaster
     position="bottom-right"
-    containerStyle={{ bottom: 'calc(16px + env(safe-area-inset-bottom))' }}
+    containerStyle={{ bottom: 'calc(var(--pvad-toast-bottom, 16px) + env(safe-area-inset-bottom))' }}
     gutter={10}
     containerClassName="pvad-toast-region"
     toastOptions={{

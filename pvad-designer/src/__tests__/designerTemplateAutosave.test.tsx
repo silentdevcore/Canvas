@@ -125,6 +125,40 @@ describe('Designer template autosave', () => {
     expect(createMock).not.toHaveBeenCalled();
   });
 
+  test('restores Saved when edits return to the persisted baseline before debounce', () => {
+    const source = template('reverted', 1);
+    resetStore(source);
+    const result = renderAutosave();
+    act(() => useEditorStore.setState({ currentTemplate: { ...source, name: 'Temporary edit' } }));
+    expect(result.current.state).toBe('changed');
+    act(() => useEditorStore.setState({ currentTemplate: source }));
+    expect(result.current.state).toBe('saved');
+    expect(result.current.message).toBe('Saved');
+    act(() => jest.advanceTimersByTime(2500));
+    expect(updateMock).not.toHaveBeenCalled();
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  test('keeps a reverted draft dirty while an earlier save is in flight, then restores the server baseline', async () => {
+    const source = template('reverted-in-flight', 1);
+    resetStore(source);
+    let resolveFirst!: (value: DesignerTemplateDocument) => void;
+    updateMock.mockImplementationOnce(() => new Promise(resolve => { resolveFirst = resolve; }))
+      .mockResolvedValueOnce(serverResult(source, 3));
+    const result = renderAutosave();
+    act(() => useEditorStore.setState({ currentTemplate: { ...source, name: 'In flight' } }));
+    act(() => jest.advanceTimersByTime(2000));
+    act(() => useEditorStore.setState({ currentTemplate: source }));
+    expect(result.current.state).not.toBe('saved');
+    await act(async () => { resolveFirst(serverResult({ ...source, name: 'In flight' }, 2)); await Promise.resolve(); });
+    act(() => jest.advanceTimersByTime(2000));
+    await flushPromises();
+    expect(updateMock).toHaveBeenCalledTimes(2);
+    expect(result.current.state).toBe('saved');
+  });
+
   test('coalesces edits while one save request is in flight', async () => {
     const source = template('coalesced', 1);
     resetStore(source);
@@ -318,5 +352,8 @@ describe('Designer template autosave', () => {
     expect(updateMock).toHaveBeenCalledTimes(1);
     expect(useEditorStore.getState().currentTemplate?.persistence?.revision).toBe(4);
     expect(useEditorStore.getState().currentTemplate?.name).toBe('Keep my changes');
+    act(() => useEditorStore.setState({ currentTemplate: source }));
+    expect(result.current.state).toBe('conflict');
+    await expect(result.current.flush()).rejects.toThrow('Resolve');
   });
 });

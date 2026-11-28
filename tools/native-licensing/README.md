@@ -2034,7 +2034,14 @@ configuration and credentials are not forwarded to child processes.
 The scenarios cover registration, verification through the actual development
 mail outbox, login, document autosave/version/publish, PDF download, code editing
 and execution through the development CodeWorker, format requests, account
-restrictions and native-license download/renewal. The fixture advances only the
+restrictions and native-license download/renewal. The Designer workspace checks
+also verify edited text/style/position through real template reads, scaled drag
+and resize coordinates, favorites, drag insertion, undo/redo, template reopening,
+automatic fit/manual zoom, rulers, page/element contexts, the bottom status bar,
+grouped workspace views, direct PDF download, and page add/duplicate/delete/reorder. The company case saves
+and reopens a PVADP package through the visible document-actions menu. Downloaded
+PDF documents are parsed and checked for page count and valid dimensions.
+The fixture advances only the
 issuer clock to exercise three-month expiry without changing authentication or
 the machine clock. Downloaded files undergo real signature and offline authority
 checks immediately before and at expiry. Mail and issuance processors are invoked

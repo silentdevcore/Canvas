@@ -530,6 +530,10 @@
     "image": "Image"
   },
   "pagePanel": {
+    "pagesTab": "Pages",
+    "moveUp": "Déplacer la page vers le haut",
+    "moveDown": "Déplacer la page vers le bas",
+
     "pageTitle": "Page {{number}}",
     "duplicatePage": "Dupliquer la page",
     "extractPageToJson": "Extraire la page en JSON",
@@ -542,6 +546,18 @@
     "scrollRight": "Faire défiler vers la droite"
   },
   "inspector": {
+    "pageContext": "Page",
+    "elementContext": "Élément",
+    "contextView": "Vue des propriétés",
+
+    "imageCrop": "Recadrage et point focal",
+    "positionLayout": "Position et disposition",
+    "structureValidation": "Structure et validation",
+    "appearance": "Apparence",
+    "visibilityMetadata": "Visibilité et métadonnées",
+    "advancedDocument": "Paramètres avancés du document",
+    "selectionCount": "{{count}} éléments sélectionnés",
+
     "ariaLabel": "Propriétés de l'élément",
     "inspectorTab": "Inspecteur",
     "pageSettingsTab": "Paramètres de page",
@@ -659,6 +675,21 @@
     "preserved": "Le document actuel reste inchangé jusqu’à l’application du projet.", "missingFeature": "Fonction indisponible : {{feature}}"
   },
   "topbar": {
+    "createVersion": "Créer une version",
+    "publish": "Publier",
+    "archive": "Archiver",
+    "statusSaved": "Enregistré",
+    "statusChanged": "Modifications non enregistrées",
+    "statusSaving": "Enregistrement…",
+
+    "workspaceViews": "Vues de travail",
+    "designView": "Conception",
+    "codeView": "Code",
+    "exportPdf": "Exporter le PDF",
+    "exportingPdf": "Export du PDF…",
+    "viewChangeFailed": "Impossible de changer de vue.",
+    "pdfExportFailed": "Échec de l’export PDF.",
+
     "openProject": "Ouvrir un projet PVADP",
     "saveProject": "Enregistrer le projet PVADP",
     "projectOpened": "Projet PVADP ouvert.",
@@ -689,6 +720,8 @@
     "preview": "Aperçu"
   },
   "toolPanel": {
+    "emptyFavorites": "Utilisez l’étoile à côté d’un élément pour l’ajouter ici.",
+    "noMatchingFavorites": "Aucun favori ne correspond à la recherche ou au mode du document.",
     "addElements": "Ajouter des éléments",
     "libraryMode": "Mode de bibliothèque du concepteur",
     "elements": "Éléments",
@@ -724,7 +757,17 @@
       "reportHeaderDescription": "Titre et période du rapport.", "kpiSectionDescription": "Trois indicateurs de performance liés.", "reportChartDescription": "Graphique de tendance modifiable pour les rapports.", "reportPageDescription": "Une page complète de rapport de tableau de bord.", "reportKitDescription": "Pages de rapports KPI, financiers et de projet."
     }
   },
+  "statusBar": {
+    "pageOfTotal": "Page {{current}} sur {{total}}",
+    "presentation": "Présentation {{ratio}}",
+    "squareFormat": "Format carré",
+    "square": "Carré"
+  },
   "canvasStage": {
+    "horizontalRuler": "Règle horizontale en {{unit}}, largeur de page {{extent}}",
+    "verticalRuler": "Règle verticale en {{unit}}, hauteur de page {{extent}}",
+
+    "fitPage": "Ajuster la page",
     "ariaLabel": "Canevas du document",
     "pageOfTotal": "Page {{current}} / {{total}}",
     "pageDimensions": "{{width}} × {{height}} px",

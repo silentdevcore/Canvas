@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-workspace-layout",
+  "impact": "minor",
+  "components": ["designer"],
+  "category": "improved",
+  "summary": "Simplify PDF editing with automatic page fit, document rulers, compact elements, favorites and page thumbnails, separate page and element properties, grouped design/preview/code views, direct PDF download, and a persistent page status bar.",
+  "breaking": false,
+  "documentation": ["/docs/plans/create-pdf-layout-redesign.md"]
+}

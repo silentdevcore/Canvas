@@ -121,6 +121,12 @@ export async function runConnectedAccountBrowser() {
     const { exerciseConnectedAccounts } = await import('./connected-account-scenarios.mjs');
     proof = await exerciseConnectedAccounts({ browser, urls, control, work, output, step,
       password: 'Pvad-Local-' + randomBytes(24).toString('hex') + '!' });
+    const workspaceChecks = ['workspace-inspector-real-persistence', 'workspace-scaled-drag-resize-real-coordinates',
+      'workspace-favorites-drag-undo-redo-real-persistence', 'workspace-reopened-real-template-and-favorites',
+      'workspace-fit-and-manual-zoom-real-session', 'workspace-page-add-duplicate-delete-preserves-document',
+      'workspace-rulers-context-and-status-real-session', 'workspace-view-group-and-direct-pdf-real-backend'];
+    for (const check of workspaceChecks) assert.ok(proof.every(result => result.checks.includes(check)), `Missing connected check: ${check}`);
+    assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-native-project-download-reopen-real-backend'));
     const summary = await control('summary');
     assert.equal(summary.customers, 2); assert.equal(summary.templates, 2); assert.equal(summary.published, 2);
     assert.ok(summary.versions >= 2 && summary.codeWorkspaces === 2);

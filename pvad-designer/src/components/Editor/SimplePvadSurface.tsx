@@ -1,3 +1,11 @@
+import { PdfStatusBar } from './PdfStatusBar';
+import { PAGE_PRESETS } from '@/utils/pagePresets';
+import { useDesignerAuth } from '@/auth/DesignerAuthGate';
+import { designerPermissions, hasDesignerPermission, hasAccountCapability } from '@/auth/designerPermissions';
+import { PdfPageNavigator } from './PdfPageNavigator';
+import { DocumentRulers } from './DocumentRulers';
+import { InspectorGroup } from './InspectorGroup';
+import { usePageZoom } from '@/hooks/usePageZoom';
 import { displayDiagnosticCode } from '@/utils/presentation';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -163,6 +171,9 @@ interface SimplePvadSurfaceProps {
   onOpenProject?: () => void;
   onSaveProject?: () => void;
   projectActionPending?: boolean;
+  workspaceLayout?: boolean;
+  active?: boolean;
+  workspaceActions?: React.ReactNode;
   /** Renders only deterministic document pages for the internal visual-parity harness. */
   visualParityMode?: boolean;
 }
@@ -337,19 +348,7 @@ const PADDING_TYPES = new Set<string>([
   'optionlist', 'radio', 'note',
 ]);
 
-const PAGE_PRESETS: Record<string, { width: number; height: number }> = {
-  A4:                  { width: 595,  height: 842  },
-  A5:                  { width: 420,  height: 595  },
-  A3:                  { width: 842,  height: 1191 },
-  Letter:              { width: 612,  height: 792  },
-  Legal:               { width: 612,  height: 1008 },
-  'Landscape A4':      { width: 842,  height: 595  },
-  'Landscape A3':      { width: 1191, height: 842  },
-  'Presentation 16:9': { width: 1280, height: 720  },
-  'Presentation 4:3':  { width: 1024, height: 768  },
-  'Book A5':           { width: 420,  height: 595  },
-  'Social Square':     { width: 1080, height: 1080 },
-};
+
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
@@ -574,9 +573,14 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   onOpenProject,
   onSaveProject,
   projectActionPending = false,
+  workspaceLayout = false,
+  active = true,
+  workspaceActions,
   visualParityMode = false,
 }) => {
   const { t, i18n } = useTranslation('editor');
+  const { user } = useDesignerAuth();
+  const canExtractPage = hasDesignerPermission(user, designerPermissions.pdfExport) && hasAccountCapability(user, 'export.json');
   const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
   const [selectedElementIds, setSelectedElementIds] = useState<Set<string>>(new Set());
   const [dragState, setDragState] = useState<DragState | null>(null);
@@ -592,11 +596,11 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     } catch { /* use defaults */ }
     return ['favorites', 'textData', 'formsInput', 'tablesCharts', 'mediaCodes', 'shapesLayout', 'documentNavigation'];
   });
-  const [toolPanelMode, setToolPanelMode] = useState<'elements' | 'content'>('elements');
+  const [toolPanelMode, setToolPanelMode] = useState<'elements' | 'content' | 'pages'>('elements');
   const [elementSearch, setElementSearch] = useState('');
-  const [zoomLevel, setZoomLevel] = useState(1);
   const [linkedMargins, setLinkedMargins] = useState(true);
   const [linkedPadding, setLinkedPadding] = useState(true);
+  const [inspectorContext, setInspectorContext] = useState<'page' | 'element'>('page');
   const [inspectorTab, setInspectorTab] = useState<'inspector' | 'layers' | 'properties'>('inspector');
   const [clipboard, setClipboard] = useState<SimpleElement | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; elementId: string | null } | null>(null);
@@ -611,6 +615,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   // Language Scope UI selection: 'lang' = current tab selected, 'all' = All selected
   const [scopeShowAll, setScopeShowAll] = useState(false);
   const workspaceRef = useRef<HTMLElement | null>(null);
+  const inspectorRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
   const pageViewportRef = useRef<HTMLDivElement | null>(null);
   const pageContentRef = useRef<HTMLDivElement | null>(null);
@@ -644,13 +649,31 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     );
   }, [pages, sharedElements]);
 
+  const documentMode = useEditorStore(state => state.documentMode);
   useEffect(() => {
+    if (documentMode !== 'pdf' && toolPanelMode === 'pages') setToolPanelMode('elements');
+  }, [documentMode, toolPanelMode]);
+
+  useEffect(() => {
+    if (workspaceLayout && documentMode === 'pdf') {
+      // Reveal thumbnails within their strip, without scrolling the complete
+      // workspace away from its document toolbar on initial load/page changes.
+      const strip = pageStripRef.current;
+      const thumbnail = activePageThumbRef.current;
+      if (!strip || !thumbnail) return;
+      const viewport = strip.getBoundingClientRect();
+      const item = thumbnail.getBoundingClientRect();
+      const delta = item.left < viewport.left ? item.left - viewport.left
+        : item.right > viewport.right ? item.right - viewport.right : 0;
+      if (delta) strip.scrollBy({ left: delta, behavior: 'smooth' });
+      return;
+    }
     activePageThumbRef.current?.scrollIntoView({
       behavior: 'smooth',
       block: 'nearest',
       inline: 'nearest',
     });
-  }, [currentPageIndex, pages.length]);
+  }, [currentPageIndex, pages.length, workspaceLayout, documentMode]);
 
   useEffect(() => {
     const workspace = workspaceRef.current;
@@ -683,7 +706,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
 
-  const { pageSettings: documentPageSettings, updatePageSettings, applyPageLayoutToAll, resetActivePageLayout, settingsModifiedSinceExport, snapshotHistory, undo, redo, bulkReplaceContent, insertElements, insertPagesAfterCurrent, currentPreviewLanguage, setCurrentPreviewLanguage, helpModalOpen, setHelpModalOpen, documentMode, setDocumentMode } = useEditorStore();
+  const { pageSettings: documentPageSettings, updatePageSettings, applyPageLayoutToAll, resetActivePageLayout, settingsModifiedSinceExport, snapshotHistory, undo, redo, bulkReplaceContent, insertElements, insertPagesAfterCurrent, currentPreviewLanguage, setCurrentPreviewLanguage, helpModalOpen, setHelpModalOpen, setDocumentMode } = useEditorStore();
   const activePage = pages[currentPageIndex];
   const pageSettings = useMemo(
     () => effectivePageSettings(documentPageSettings, activePage),
@@ -692,6 +715,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   const hasPageLayoutOverride = Boolean(activePage?.layout);
   const pageWidth = pageSettings.width;
   const pageHeight = pageSettings.height;
+  const pdfWorkspace = workspaceLayout && documentMode === 'pdf';
+  const { zoomLevel, setZoomLevel, fitPage, fitToPage } = usePageZoom(pageViewportRef, pageWidth, pageHeight, pdfWorkspace && active);
 
   const buildDesign = () => ({
     id: template.id,
@@ -715,6 +740,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
   const handleExtractPage = async (pageIndex: number) => {
+    if (!canExtractPage) return;
     setExtractingPage(pageIndex);
     try {
       const extracted = await ExportService.extractPages(buildDesign(), [pageIndex + 1]) as any;
@@ -778,6 +804,16 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       updateElementById(id, patch);
     }
   };
+
+  useEffect(() => {
+    if (pdfWorkspace && inspectorTab === 'inspector' && inspectorRef.current) {
+      inspectorRef.current.scrollTop = 0;
+    }
+  }, [pdfWorkspace, inspectorTab, inspectorContext, selectedElementId, currentPageIndex]);
+
+  useEffect(() => {
+    if (pdfWorkspace) setInspectorContext(selectedElementId ? 'element' : 'page');
+  }, [pdfWorkspace, selectedElementId]);
 
   // When the selected element changes, reset to language mode (user clicks All explicitly to override)
   useEffect(() => {
@@ -1561,10 +1597,10 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     const favoriteIds = ELEMENT_REGISTRY.map(entry => entry.type)
       .filter(type => favorites.includes(type))
       .filter(matches);
-    return favoriteIds.length > 0
+    return favoriteIds.length > 0 || pdfWorkspace
       ? [{ id: 'favorites', label: t('toolGroups.favorites'), toolIds: favoriteIds }, ...groups]
       : groups;
-  }, [documentMode, elementSearch, favorites, i18n.language, t, toolsById]);
+  }, [documentMode, elementSearch, favorites, i18n.language, t, toolsById, pdfWorkspace]);
 
   const wordElementsOnSurface = useMemo(
     () => elements.some(el => WORD_ONLY_TYPES.has(el.type as SimpleElement['type'])),
@@ -1894,6 +1930,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
   useEffect(() => {
+    if (!active) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement).tagName;
 
@@ -2009,7 +2046,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedElement, deleteElementById, updateElementById, onElementAdd, pageWidth, pageHeight, undo, redo, elements, sharedElements, clipboard, drawingMode, setHelpModalOpen]);
+  }, [active, selectedElement, deleteElementById, updateElementById, onElementAdd, pageWidth, pageHeight, undo, redo, elements, sharedElements, clipboard, drawingMode, setHelpModalOpen]);
 
   const startDrawGhost = (clientX: number, clientY: number) => {
     const point = getSurfacePoint(clientX, clientY);
@@ -2185,11 +2222,13 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
   const selectOne = (id: string) => {
+    if (pdfWorkspace) setInspectorContext('element');
     setSelectedElementId(id);
     setSelectedElementIds(new Set([id]));
   };
 
   const toggleMultiSelect = (id: string) => {
+    if (pdfWorkspace) setInspectorContext('element');
     setSelectedElementId(id);
     setSelectedElementIds(prev => {
       const next = new Set(prev);
@@ -2211,6 +2250,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       startDrawGhost(event.clientX, event.clientY);
       return;
     }
+
+    if (pdfWorkspace) setInspectorContext('element');
 
     if (element.locked) {
       selectOne(element.id);
@@ -2481,8 +2522,395 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     );
   }
 
+  const textContentInspector = selectedElement && (
+    <>
+      {/* ── Content (text element) — before Typography ── */}
+      {selectedElement.type === 'text' && (() => {
+        const allProps = pageSettings.localizedProperties ?? [];
+        const sysLang = navigator.language.split('-')[0];
+        const curLang = currentPreviewLanguage || sysLang;
+        const globalProps = allProps.filter(p => p.scope === 'global');
+        const ownProps = allProps.filter(p => p.scope === 'own' && p.ownerLanguage === curLang);
+        const insertProperty = (key: string) => {
+          const input = contentInputRef.current;
+          const tag = `{{${key}}}`;
+          if (input) {
+            const start = input.selectionStart ?? (selectedElement.content || '').length;
+            const end = input.selectionEnd ?? start;
+            const cur = selectedElement.content || '';
+            updateSelectedElement({ content: cur.slice(0, start) + tag + cur.slice(end) });
+            setTimeout(() => { input.selectionStart = input.selectionEnd = start + tag.length; input.focus(); }, 0);
+          } else {
+            updateSelectedElement({ content: (selectedElement.content || '') + tag });
+          }
+        };
+        return (
+          <div className="editor-settings-section">
+            <div className="editor-settings-heading"><FiType /><span>{t('elementInspector.content.heading')}</span></div>
+            <div className="editor-form-stack" style={{ padding: 12 }}>
+              <input
+                ref={contentInputRef}
+                type="text"
+                placeholder={t('elementInspector.content.placeholder')}
+                value={selectedElement.content || ''}
+                onChange={(e) => updateSelectedElement({ content: e.target.value })}
+              />
+              {(globalProps.length > 0 || ownProps.length > 0) && (
+                <div style={{ marginTop: 6 }}>
+                  {globalProps.length > 0 && (
+                    <div style={{ marginBottom: 4 }}>
+                      <div style={{ fontSize: 10, color: '#64748b', marginBottom: 3, fontWeight: 600, letterSpacing: '0.04em' }}>{t('elementInspector.content.globalBadge')}</div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                        {globalProps.map(p => (
+                          <button
+                            key={p.key}
+                            onClick={() => insertProperty(p.key)}
+                            title={t('elementInspector.content.insertGlobalPropertyTitle', { tag: `{{${p.key}}}` })}
+                            style={{
+                              fontSize: 11, padding: '2px 7px', borderRadius: 4, cursor: 'pointer',
+                              border: '1px solid #c7d2fe', background: '#ede9fe', color: '#4c1d95',
+                              fontFamily: 'monospace',
+                            }}
+                          >
+                            {`{{${p.key}}}`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {ownProps.length > 0 && (
+                    <div>
+                      <div style={{ fontSize: 10, color: '#64748b', marginBottom: 3, fontWeight: 600, letterSpacing: '0.04em' }}>
+                        {t('elementInspector.content.ownBadge', { lang: curLang.toUpperCase() })}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                        {ownProps.map(p => (
+                          <button
+                            key={p.key}
+                            onClick={() => insertProperty(p.key)}
+                            title={t('elementInspector.content.insertOwnPropertyTitle', { tag: `{{${p.key}}}`, lang: curLang })}
+                            style={{
+                              fontSize: 11, padding: '2px 7px', borderRadius: 4, cursor: 'pointer',
+                              border: '1px solid #fde68a', background: '#fef3c7', color: '#92400e',
+                              fontFamily: 'monospace',
+                            }}
+                          >
+                            {`{{${p.key}}}`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {selectedElement.type === 'text' && getGlyphDiagnostics(selectedElement).length > 0 && (
+        <div className="editor-settings-section">
+          <div className="editor-settings-heading"><FiSliders /><span>{t('elementInspector.imageAnalysisGlyphs.heading')}</span></div>
+          <div className="editor-glyph-debug-list">
+            {getGlyphDiagnostics(selectedElement).map((glyph, index) => {
+              const weights = topGlyphWeights(glyph.decisionWeights);
+              return (
+                <div className="editor-glyph-debug-row" key={`${glyph.value ?? '?'}-${index}`}>
+                  <div className="editor-glyph-debug-main">
+                    <span className="editor-glyph-debug-char">{glyph.value || '?'}</span>
+                    <div>
+                      <strong>{glyph.method || t('elementInspector.imageAnalysisGlyphs.unknownMethod')}</strong>
+                      <span>
+                        {glyph.initialCandidate || '?'} → {glyph.selectedCandidate || glyph.value || '?'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="editor-glyph-debug-metrics">
+                    <span>{formatPercent(glyph.confidence)}</span>
+                    {weights.map(([name, value]) => (
+                      <span key={name}>{name} {formatPercent(value)}</span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </>
+  );
+  const typographyInspector = selectedElement && (
+    <>
+      {/* ── Shared: Typography ── */}
+      {TYPOGRAPHY_TYPES.has(selectedElement.type) && (
+        <div className="editor-settings-section">
+          <div className="editor-settings-heading"><FiType /><span>{t('elementInspector.typography.heading')}</span></div>
+          <div className="editor-form-stack" style={{ padding: 12 }}>
+            <label>
+              <span>{t('elementInspector.typography.fontFamily')}</span>
+              <select
+                value={selectedElement.style?.fontFamily || 'Arial'}
+                onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, fontFamily: e.target.value } })}
+              >
+                {FONT_FAMILIES.map(f => <option key={f} value={f}>{f}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>{t('elementInspector.typography.language')}</span>
+              <select
+                value={selectedElement.language || ''}
+                onChange={(e) => {
+                  const lang = e.target.value;
+                  const dir = isDocumentRtlLanguage(lang) ? 'rtl' : 'ltr';
+                  updateSelectedElement({
+                    language: lang || undefined,
+                    textDirection: lang ? dir : undefined,
+                  });
+                }}
+              >
+                <option value="">{t('elementInspector.typography.languageNone')}</option>
+                <option value="en">{t('elementInspector.typography.languages.en')}</option>
+                <option value="de">{t('elementInspector.typography.languages.de')}</option>
+                <option value="fr">{t('elementInspector.typography.languages.fr')}</option>
+                <option value="es">{t('elementInspector.typography.languages.es')}</option>
+                <option value="it">{t('elementInspector.typography.languages.it')}</option>
+                <option value="pt">{t('elementInspector.typography.languages.pt')}</option>
+                <option value="ru">{t('elementInspector.typography.languages.ru')}</option>
+                <option value="el">{t('elementInspector.typography.languages.el')}</option>
+                <option value="ar">{t('elementInspector.typography.languages.ar')}</option>
+                <option value="zh-CN">{t('elementInspector.typography.languages.zh-CN')}</option>
+                <option value="zh-TW">{t('elementInspector.typography.languages.zh-TW')}</option>
+                <option value="ja">{t('elementInspector.typography.languages.ja')}</option>
+                <option value="ko">{t('elementInspector.typography.languages.ko')}</option>
+                <option value="hi">{t('elementInspector.typography.languages.hi')}</option>
+                <option value="th">{t('elementInspector.typography.languages.th')}</option>
+              </select>
+            </label>
+            <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+              <span style={{ fontSize: 11, color: '#64748b', minWidth: 72 }}>{t('elementInspector.typography.direction')}</span>
+              {(['ltr', 'rtl'] as const).map(dir => (
+                <button
+                  key={dir}
+                  className={`editor-toggle-btn${(selectedElement.textDirection || 'ltr') === dir ? ' active' : ''}`}
+                  style={{ flex: 1, fontFamily: 'monospace', fontSize: 11 }}
+                  title={dir === 'ltr' ? t('elementInspector.typography.directionLtrTitle') : t('elementInspector.typography.directionRtlTitle')}
+                  onClick={() => updateSelectedElement({ textDirection: dir })}
+                >{dir.toUpperCase()}</button>
+              ))}
+            </div>
+            <div className="editor-form-grid">
+              <label>
+                <span>{t('elementInspector.common.fontSize')}</span>
+                <input
+                  type="number"
+                  min={6}
+                  max={400}
+                  value={selectedElement.style?.fontSize || 14}
+                  onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, fontSize: Number(e.target.value) } })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.typography.color')}</span>
+                <input
+                  type="color"
+                  value={selectedElement.style?.color || '#111827'}
+                  onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, color: e.target.value } })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.typography.lineHeight')}</span>
+                <input
+                  type="number"
+                  min={0.8}
+                  max={4}
+                  step={0.1}
+                  value={selectedElement.style?.lineHeight ?? 1.4}
+                  onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, lineHeight: Number(e.target.value) } })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.typography.letterSpacing')}</span>
+                <input
+                  type="number"
+                  min={-5}
+                  max={20}
+                  step={0.5}
+                  value={selectedElement.style?.letterSpacing ?? 0}
+                  onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, letterSpacing: Number(e.target.value) } })}
+                />
+              </label>
+            </div>
+            <div className="editor-toggle-group">
+              <button
+                className={`editor-toggle-btn${selectedElement.style?.fontWeight === 'bold' ? ' active' : ''}`}
+                title={t('elementInspector.typography.bold')}
+                onClick={() => updateSelectedElement({ style: { ...selectedElement.style, fontWeight: selectedElement.style?.fontWeight === 'bold' ? 'normal' : 'bold' } })}
+              ><FiBold size={14} /></button>
+              <button
+                className={`editor-toggle-btn${selectedElement.style?.fontStyle === 'italic' ? ' active' : ''}`}
+                title={t('elementInspector.typography.italic')}
+                onClick={() => updateSelectedElement({ style: { ...selectedElement.style, fontStyle: selectedElement.style?.fontStyle === 'italic' ? 'normal' : 'italic' } })}
+              ><FiItalic size={14} /></button>
+              <button
+                className={`editor-toggle-btn${selectedElement.style?.textDecoration === 'underline' ? ' active' : ''}`}
+                title={t('elementInspector.typography.underline')}
+                onClick={() => updateSelectedElement({ style: { ...selectedElement.style, textDecoration: selectedElement.style?.textDecoration === 'underline' ? 'none' : 'underline' } })}
+              ><FiUnderline size={14} /></button>
+              <div className="editor-toggle-separator" />
+              {(['left', 'center', 'right', 'justify'] as const).map((align, i) => {
+                const Icon = [FiAlignLeft, FiAlignCenter, FiAlignRight, FiAlignJustify][i];
+                return (
+                  <button
+                    key={align}
+                    className={`editor-toggle-btn${selectedElement.style?.textAlign === align ? ' active' : ''}`}
+                    title={t(`elementInspector.typography.align${align.charAt(0).toUpperCase()}${align.slice(1)}`)}
+                    onClick={() => updateSelectedElement({ style: { ...selectedElement.style, textAlign: align } })}
+                  ><Icon size={14} /></button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+
+  const imageInspector = selectedElement && (
+    <>
+      {selectedElement.type === 'image' && (
+        <div className="editor-form-stack">
+          <div
+            className="editor-image-dropzone"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={async (e) => {
+              e.preventDefault();
+              const file = e.dataTransfer.files[0];
+              if (!file || !file.type.startsWith('image/')) return;
+              try {
+                const asset = await uploadDesignerImage(file);
+                updateSelectedElement({ assetId: asset.id, content: asset.contentUrl });
+                notify.success(t('elementInspector.image.uploaded'));
+              } catch (error) {
+                notify.error(error instanceof Error ? error.message : t('elementInspector.image.uploadFailed'));
+              }
+            }}
+          >
+            <span>{t('elementInspector.image.dropHere')}</span>
+            <label className="editor-image-upload-btn">
+              {t('elementInspector.image.browse')}
+              <input
+                type="file"
+                accept="image/png,image/jpeg"
+                style={{ display: 'none' }}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  try {
+                    const asset = await uploadDesignerImage(file);
+                    updateSelectedElement({ assetId: asset.id, content: asset.contentUrl });
+                    notify.success(t('elementInspector.image.uploaded'));
+                  } catch (error) {
+                    notify.error(error instanceof Error ? error.message : t('elementInspector.image.uploadFailed'));
+                  } finally {
+                    e.target.value = '';
+                  }
+                }}
+              />
+            </label>
+          </div>
+          <label>
+            <span>{t('elementInspector.image.sourceUrl')}</span>
+            <input
+              type="text"
+              value={selectedElement.content || ''}
+              onChange={(event) => updateSelectedElement({ assetId: undefined, content: event.target.value })}
+            />
+          </label>
+          <label>
+            <span>{t('elementInspector.image.fitMode')}</span>
+            <select
+              value={selectedElement.fitMode || 'contain'}
+              onChange={(event) => updateSelectedElement({ fitMode: event.target.value as 'contain' | 'cover' | 'fill' | 'none' })}
+            >
+              <option value="contain">{t('elementInspector.image.fitContain')}</option>
+              <option value="cover">{t('elementInspector.image.fitCover')}</option>
+              <option value="fill">{t('elementInspector.image.fitFill')}</option>
+              <option value="none">{t('elementInspector.image.fitNone')}</option>
+            </select>
+          </label>
+          <InspectorGroup enabled={pdfWorkspace} title={t('inspector.imageCrop')} key={`crop-${selectedElement.id}`}>
+            <div className="editor-form-grid">
+              <label>
+                <span>{t('elementInspector.image.cropX')}</span>
+                <input
+                  type="number"
+                  value={selectedElement.cropX || 0}
+                  onChange={(event) => updateSelectedElement({ cropX: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.image.cropY')}</span>
+                <input
+                  type="number"
+                  value={selectedElement.cropY || 0}
+                  onChange={(event) => updateSelectedElement({ cropY: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.image.cropWidth')}</span>
+                <input
+                  type="number"
+                  value={selectedElement.cropWidth || 0}
+                  onChange={(event) => updateSelectedElement({ cropWidth: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.image.cropHeight')}</span>
+                <input
+                  type="number"
+                  value={selectedElement.cropHeight || 0}
+                  onChange={(event) => updateSelectedElement({ cropHeight: Number(event.target.value) })}
+                />
+              </label>
+            </div>
+            <div className="editor-form-grid">
+              <label>
+                <span>{t('elementInspector.image.focalX')}</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={selectedElement.focalX ?? 50}
+                  onChange={(event) => updateSelectedElement({ focalX: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>{t('elementInspector.image.focalY')}</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={selectedElement.focalY ?? 50}
+                  onChange={(event) => updateSelectedElement({ focalY: Number(event.target.value) })}
+                />
+              </label>
+            </div>
+            <label className="editor-checkbox-control">
+              <input
+                type="checkbox"
+                checked={Boolean(selectedElement.preserveAspectRatio)}
+                onChange={(event) => updateSelectedElement({ preserveAspectRatio: event.target.checked })}
+              />
+              <span>{t('elementInspector.image.preserveAspectRatio')}</span>
+            </label>
+          </InspectorGroup>
+        </div>
+      )}
+    </>
+  );
+
   return (
-    <div className="editor-shell">
+    <div className={`editor-shell${workspaceLayout && documentMode === 'pdf' ? ' editor-shell--pdf-workspace' : ''}`}>
       <div className="editor-mobile-overlay" aria-hidden="true">
         <div className="editor-mobile-overlay-inner">
           <span className="editor-mobile-overlay-icon">🖥</span>
@@ -2507,19 +2935,41 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               onRename={onTemplateRename}
             />
           </div>
-          <div className="editor-brand-menu-wrap">
+          <div className="editor-brand-menu-wrap" onKeyDown={event => {
+            if (event.key === 'Escape' && topbarMenuOpen) {
+              event.stopPropagation();
+              setTopbarMenuOpen(false);
+              event.currentTarget.querySelector<HTMLButtonElement>('button')?.focus();
+            }
+          }}>
             <button
               className="editor-icon-button"
               title={t('topbar.designActions')}
               onClick={() => setTopbarMenuOpen(v => !v)}
               aria-label={t('topbar.designActions')}
+              aria-expanded={topbarMenuOpen}
             >
-              <FiMoreVertical size={15} />
+              {pdfWorkspace ? <span>{t('topbar.designActions')}</span> : <FiMoreVertical size={15} />}
             </button>
             {topbarMenuOpen && (
               <>
                 <div className="editor-brand-menu-backdrop" onClick={() => setTopbarMenuOpen(false)} />
                 <div className="editor-brand-menu">
+                  {pdfWorkspace && <>
+                    {onOpenProject && (
+                      <button disabled={projectActionPending} onClick={() => { setTopbarMenuOpen(false); onOpenProject(); }}>
+                        <FiFolder />{t('topbar.openProject')}
+                      </button>
+                    )}
+                    {onSaveProject && (
+                      <button disabled={projectActionPending} onClick={() => { setTopbarMenuOpen(false); onSaveProject(); }}>
+                        <FiSave />{t('topbar.saveProject')}
+                      </button>
+                    )}
+                    <button onClick={() => { setTopbarMenuOpen(false); setFindReplaceOpen(true); }}><FiSearch />{t('topbar.findReplace')}</button>
+                    <button onClick={() => { setTopbarMenuOpen(false); setCodeViewerOpen(true); }}><FiCode />{t('topbar.exportCode')}</button>
+                    <button onClick={() => { setTopbarMenuOpen(false); setHelpModalOpen(true); }}><FiHelpCircle />{t('topbar.help')}</button>
+                  </>}
                   <button onClick={handleCloneDesign}>
                     <FiCopy size={13} />
                     {t('topbar.cloneDesign')}
@@ -2530,7 +2980,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                       onClick={() => void runTemplateAction(onCreateVersion)}
                     >
                       <FiBookmark size={13} />
-                      Create version
+                      {t('topbar.createVersion')}
                     </button>
                   )}
                   {onPublish && (
@@ -2539,7 +2989,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                       onClick={() => void runTemplateAction(onPublish)}
                     >
                       <FiCheck size={13} />
-                      Publish
+                      {t('topbar.publish')}
                     </button>
                   )}
                   {onArchive && (
@@ -2548,7 +2998,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                       onClick={() => void runTemplateAction(onArchive)}
                     >
                       <FiTrash2 size={13} />
-                      Archive
+                      {t('topbar.archive')}
                     </button>
                   )}
                 </div>
@@ -2558,7 +3008,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
         </div>
 
         <div className="editor-topbar-actions">
-          {onOpenProject && (
+          {!pdfWorkspace && onOpenProject && (
             <motion.button
               className="editor-icon-button"
               title={t('topbar.openProject')}
@@ -2571,7 +3021,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               <FiFolder />
             </motion.button>
           )}
-          {onSaveProject && (
+          {!pdfWorkspace && onSaveProject && (
             <motion.button
               className="editor-icon-button"
               title={t('topbar.saveProject')}
@@ -2592,7 +3042,9 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               title={autosaveMessage}
             >
               <span aria-hidden="true" />
-              {autosaveMessage}
+              {autosaveState === 'saved' ? t('topbar.statusSaved')
+                : autosaveState === 'changed' ? t('topbar.statusChanged')
+                : autosaveState === 'saving' ? t('topbar.statusSaving') : autosaveMessage}
             </div>
           )}
           <div className="editor-status-pill">
@@ -2615,17 +3067,17 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               <FiRefreshCw />
             </button>
           </div>
-          <motion.button
+          {!pdfWorkspace && <motion.button
             className={`editor-icon-button ${settingsModifiedSinceExport ? 'editor-icon-button--pending' : ''}`}
             title={settingsModifiedSinceExport ? t('topbar.pageSettingsPending') : t('topbar.pageSettings')}
-            onClick={() => setSelectedElementId(null)}
+            onClick={clearSelection}
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
           >
             <FiSettings />
             {settingsModifiedSinceExport && <span className="editor-pending-dot" aria-hidden="true" />}
-          </motion.button>
-          <motion.button
+          </motion.button>}
+          {!pdfWorkspace && <motion.button
             className="editor-icon-button"
             title={t('topbar.findReplace')}
             onClick={() => setFindReplaceOpen(true)}
@@ -2633,8 +3085,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             whileTap={{ scale: 0.98 }}
           >
             <FiSearch />
-          </motion.button>
-          <motion.button
+          </motion.button>}
+          {!pdfWorkspace && <motion.button
             className="editor-icon-button"
             title={t('topbar.exportCode')}
             onClick={() => setCodeViewerOpen(true)}
@@ -2642,7 +3094,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             whileTap={{ scale: 0.98 }}
           >
             <FiCode />
-          </motion.button>
+          </motion.button>}
           <div className="editor-doc-mode-toggle" title={t('topbar.outputModeTitle')}>
             <button
               className={`editor-doc-mode-btn${documentMode === 'pdf' ? ' editor-doc-mode-btn--active' : ''}`}
@@ -2653,7 +3105,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               onClick={() => setDocumentMode('word')}
             >{t('topbar.word')}</button>
           </div>
-          <motion.button
+          {!pdfWorkspace && <motion.button
             className="editor-icon-button"
             title={t('topbar.help')}
             onClick={() => setHelpModalOpen(true)}
@@ -2661,7 +3113,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             whileTap={{ scale: 0.98 }}
           >
             <FiHelpCircle />
-          </motion.button>
+          </motion.button>}
+          {pdfWorkspace && workspaceActions ? workspaceActions : (
           <motion.button
             className="editor-primary-button"
             onClick={onPreview}
@@ -2670,7 +3123,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
           >
             <FiEye />
             <span>{t('topbar.preview')}</span>
-          </motion.button>
+          </motion.button>          )}
+
         </div>
       </header>
 
@@ -2680,8 +3134,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       >
         <aside className="editor-panel editor-tool-panel" aria-label="Element tools">
           <div className="editor-panel-heading">
-            <FiPlus />
-            <span>{t('toolPanel.addElements')}</span>
+            {pdfWorkspace && toolPanelMode === 'pages' ? <FiFileText /> : <FiPlus />}
+            <span>{t(pdfWorkspace && toolPanelMode === 'pages' ? 'pagePanel.pagesTab' : 'toolPanel.addElements')}</span>
           </div>
 
           {documentMode === 'pdf' && wordElementsOnSurface && (
@@ -2696,9 +3150,33 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             <button type="button" role="tab" aria-selected={toolPanelMode === 'content'} className={toolPanelMode === 'content' ? 'is-active' : ''} onClick={() => setToolPanelMode('content')}>
               {t('toolPanel.content')}
             </button>
+            {pdfWorkspace && <button type="button" role="tab" aria-selected={toolPanelMode === 'pages'} className={toolPanelMode === 'pages' ? 'is-active' : ''} onClick={() => setToolPanelMode('pages')}>
+              {t('pagePanel.pagesTab')}
+            </button>}
           </div>
 
-          {toolPanelMode === 'elements' ? (
+          {pdfWorkspace && toolPanelMode === 'pages' ? (
+            <PdfPageNavigator pages={pages} current={currentPageIndex}
+              layout={page => effectivePageSettings(documentPageSettings, page)}
+              preview={(page, index) => {
+                const settings = effectivePageSettings(documentPageSettings, page);
+                return <>
+                  {[...page.elements, ...sharedElements].filter(element => !element.hidden && elementMatchesDocumentLanguage(element, currentPreviewLanguage)).map(element => {
+                    const position = getEffectivePos(element);
+                    return <div key={element.id} style={{ position: 'absolute', left: isCurrentRtl ? settings.width - position.x - position.width : position.x,
+                      top: position.y, width: position.width, height: position.height, overflow: 'hidden', transform: `rotate(${getEffectiveRotation(element)}deg)` }}>
+                      <ElementBoundary name={element.name}><DocumentElementRenderer element={{ ...effectiveDocumentElement(element, currentPreviewLanguage), id: `thumbnail-${page.id}-${element.id}` }}
+                        pageIndex={index} pageCount={pages.length} pageHeight={settings.height} resolveContent={resolveContent} now={renderInstant} /></ElementBoundary>
+                    </div>;
+                  })}
+                </>;
+              }}
+              onSelect={index => { clearSelection(); onPageSelect(index); }}
+              onAdd={() => { clearSelection(); onPageAdd(); }}
+              onDuplicate={index => { clearSelection(); onPageDuplicate(index); }}
+              onDelete={index => { clearSelection(); onPageDelete(index); }}
+              onMove={(from, to) => { clearSelection(); onPageMove(from, to); }} onExtract={canExtractPage ? index => void handleExtractPage(index) : undefined} extracting={extractingPage} />
+          ) : toolPanelMode === 'elements' ? (
             <>
               <label className="editor-library-search editor-element-search">
                 <FiSearch aria-hidden="true" />
@@ -2711,7 +3189,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                   const isExpanded = expandedGroups.includes(group.id);
 
                   return (
-                    <section key={group.id} className="editor-tool-group">
+                    <section key={group.id} className={`editor-tool-group${group.id === 'favorites' ? ' editor-tool-group--favorites' : ''}`}>
                       <button
                         type="button"
                         className="editor-tool-group-toggle"
@@ -2727,6 +3205,9 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
                       {isExpanded && (
                         <div className="editor-tool-group-body">
+                          {group.id === 'favorites' && group.toolIds.length === 0 && (
+                            <p className="editor-favorites-empty">{t(favorites.length ? 'toolPanel.noMatchingFavorites' : 'toolPanel.emptyFavorites')}</p>
+                          )}
                           {group.toolIds.map(toolId => {
                             const tool = toolsById[toolId];
                             if (!tool) return null;
@@ -2746,6 +3227,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                                       addElement(tool);
                                     }
                                   }}
+                                  title={tool.hint}
                                   draggable
                                   onDragStartCapture={(event) => handleToolDragStart(event, tool)}
                                   whileHover={{ x: 2 }}
@@ -2772,7 +3254,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                     </section>
                   );
                 })}
-                {visibleToolGroups.length === 0 && <p className="editor-library-empty">{t('toolPanel.noElements')}</p>}
+                {!visibleToolGroups.some(group => group.toolIds.length > 0) && elementSearch.trim() && <p className="editor-library-empty">{t('toolPanel.noElements')}</p>}
               </div>
             </>
           ) : (
@@ -2805,6 +3287,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               })()}
             </div>
             <div className="editor-stage-zoom">
+              {pdfWorkspace && <button className="editor-fit-page" aria-pressed={fitPage} onClick={fitToPage}>{t('canvasStage.fitPage')}</button>}
               <button
                 className="editor-zoom-btn"
                 title={t('canvasStage.zoomOut')}
@@ -2829,6 +3312,9 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             </div>
           )}
 
+          <div className={pdfWorkspace ? 'editor-ruler-workspace' : 'editor-viewport-shell'}>
+          {pdfWorkspace && <DocumentRulers viewportRef={pageViewportRef} pageRef={pageContentRef}
+            width={pageWidth} height={pageHeight} zoom={zoomLevel} unit={pageSettings.unit} />}
           <div
             ref={pageViewportRef}
             className="editor-page-viewport"
@@ -3154,6 +3640,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             </div>
             </div>
           </div>
+          </div>
           <PersistentHorizontalScrollbar
             targetRef={pageViewportRef}
             refreshKey={`${pageWidth}:${pageHeight}:${zoomLevel}`}
@@ -3162,6 +3649,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             scrollRightLabel={t('pagePanel.scrollRight')}
           />
 
+          {!pdfWorkspace && <>
           {/* Page navigation strip */}
           <div
             ref={pageStripRef}
@@ -3210,13 +3698,13 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </button>
                 <div className="editor-page-thumb-actions">
                   <button title={t('pagePanel.duplicatePage')} onClick={() => onPageDuplicate(index)}><FiCopy size={10} /></button>
-                  <button
+                  {canExtractPage && <button
                     title={t('pagePanel.extractPageToJson')}
                     onClick={() => handleExtractPage(index)}
                     disabled={extractingPage === index}
                   >
                     {extractingPage === index ? '…' : <FiScissors size={10} />}
-                  </button>
+                  </button>}
                   {pages.length > 1 && (
                     <button title={t('pagePanel.deletePage')} onClick={() => {
                       if (window.confirm(t('pagePanel.deletePageConfirm', { number: index + 1 }))) onPageDelete(index);
@@ -3236,11 +3724,27 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             scrollLeftLabel={t('pagePanel.scrollLeft')}
             scrollRightLabel={t('pagePanel.scrollRight')}
           />
+          </>}
+
         </section>
 
-        <aside className="editor-panel editor-inspector-panel" aria-label={t('inspector.ariaLabel')}>
+        <aside ref={inspectorRef} className="editor-panel editor-inspector-panel" aria-label={t('inspector.ariaLabel')}>
+          {pdfWorkspace && (
+            <div className="editor-inspector-context" role="group" aria-label={t('inspector.contextView')}>
+              <button type="button" title={settingsModifiedSinceExport ? t('topbar.pageSettingsPending') : t('topbar.pageSettings')}
+                aria-pressed={inspectorTab === 'inspector' && (inspectorContext === 'page' || !selectedElement)}
+                onClick={() => { setInspectorContext('page'); setInspectorTab('inspector'); }}>
+                <FiSettings aria-hidden="true" /> {t('inspector.pageContext')}
+                {settingsModifiedSinceExport && <span className="editor-pending-dot" aria-hidden="true" />}
+              </button>
+              <button type="button" disabled={!selectedElement} aria-pressed={inspectorTab === 'inspector' && inspectorContext === 'element' && Boolean(selectedElement)}
+                onClick={() => { setInspectorContext('element'); setInspectorTab('inspector'); }}>
+                <FiMousePointer aria-hidden="true" /> {t('inspector.elementContext')}
+              </button>
+            </div>
+          )}
           <div className="editor-inspector-tabs">
-            <button
+            {!pdfWorkspace && <button
               className={`editor-inspector-tab${inspectorTab === 'inspector' ? ' active' : ''}`}
               onClick={() => setInspectorTab('inspector')}
             >
@@ -3249,9 +3753,10 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               {!selectedElement && JSON.stringify(pageSettings) !== JSON.stringify(DEFAULT_PAGE_SETTINGS) && (
                 <span className="editor-settings-badge">●</span>
               )}
-            </button>
+            </button>}
             <button
               className={`editor-inspector-tab${inspectorTab === 'layers' ? ' active' : ''}`}
+              aria-pressed={inspectorTab === 'layers'}
               onClick={() => setInspectorTab('layers')}
             >
               <FiLayers size={12} /> {t('inspector.layersTab')}
@@ -3260,6 +3765,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             {(pageSettings.activeLanguages ?? []).length >= 1 && (
               <button
                 className={`editor-inspector-tab${inspectorTab === 'properties' ? ' active' : ''}`}
+                aria-pressed={inspectorTab === 'properties'}
                 onClick={() => setInspectorTab('properties')}
               >
                 <FiGlobe size={12} /> {t('inspector.propertiesTab')}
@@ -3359,7 +3865,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             </div>
           )}
 
-          {inspectorTab === 'inspector' && !selectedElement && (() => {
+          {inspectorTab === 'inspector' && (pdfWorkspace ? inspectorContext === 'page' || !selectedElement : !selectedElement) && (() => {
             const currentPreset = Object.entries(PAGE_PRESETS).find(
               ([, v]) => v.width === pageSettings.width && v.height === pageSettings.height
             )?.[0] ?? 'Custom';
@@ -4322,6 +4828,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                   </div>
                 </div>
 
+                <InspectorGroup enabled={pdfWorkspace} title={t('inspector.advancedDocument')}>
                 {/* Track Changes */}
                 <div className="editor-settings-section">
                   <div className="editor-settings-heading">
@@ -4812,6 +5319,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                   </div>
                 </div>
 
+                </InspectorGroup>
                 {/* Reset */}
                 <button
                   className="editor-danger-button"
@@ -4825,8 +5333,9 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             );
           })()}
 
-          {inspectorTab === 'inspector' && selectedElement && (
+          {inspectorTab === 'inspector' && selectedElement && (!pdfWorkspace || inspectorContext === 'element') && (
             <div className="editor-inspector-content">
+              {pdfWorkspace && selectedElementIds.has(selectedElement.id) && selectedElementIds.size > 1 && <p className="editor-selection-summary" role="status">{t('inspector.selectionCount', { count: selectedElementIds.size })}</p>}
               <div className="editor-element-identity">
                 <span className="editor-element-type-label">
                   {ELEMENT_TYPE_LABELS[selectedElement.type] ?? selectedElement.type}
@@ -4854,6 +5363,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               )}
 
+              {pdfWorkspace && <div className="editor-inspector-primary">{textContentInspector}{typographyInspector}{imageInspector}</div>}
+              <InspectorGroup enabled={pdfWorkspace} title={t('inspector.positionLayout')} initiallyOpen key={`layout-${selectedElement.id}`}>
               {(() => {
                 const idx = elements.findIndex(el => el.id === selectedElement.id);
                 const isTop = idx === elements.length - 1;
@@ -5030,6 +5541,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 )}
               </div>
 
+              </InspectorGroup>
+              <InspectorGroup enabled={pdfWorkspace} title={t('inspector.structureValidation')} key={`structure-${selectedElement.id}`}>
               {/* ── Heading Level (text / richtext) ── */}
               {(selectedElement.type === 'text' || selectedElement.type === 'richtext') && (
                 <div className="editor-settings-section">
@@ -5111,6 +5624,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               )}
 
+              </InspectorGroup>
               {/* ── Table of Contents ── */}
               {selectedElement.type === 'toc' && (() => {
                 const allHeadings = pages.flatMap((p, pi) =>
@@ -5223,119 +5737,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 );
               })()}
 
-              {/* ── Content (text element) — before Typography ── */}
-              {selectedElement.type === 'text' && (() => {
-                const allProps = pageSettings.localizedProperties ?? [];
-                const sysLang = navigator.language.split('-')[0];
-                const curLang = currentPreviewLanguage || sysLang;
-                const globalProps = allProps.filter(p => p.scope === 'global');
-                const ownProps = allProps.filter(p => p.scope === 'own' && p.ownerLanguage === curLang);
-                const insertProperty = (key: string) => {
-                  const input = contentInputRef.current;
-                  const tag = `{{${key}}}`;
-                  if (input) {
-                    const start = input.selectionStart ?? (selectedElement.content || '').length;
-                    const end = input.selectionEnd ?? start;
-                    const cur = selectedElement.content || '';
-                    updateSelectedElement({ content: cur.slice(0, start) + tag + cur.slice(end) });
-                    setTimeout(() => { input.selectionStart = input.selectionEnd = start + tag.length; input.focus(); }, 0);
-                  } else {
-                    updateSelectedElement({ content: (selectedElement.content || '') + tag });
-                  }
-                };
-                return (
-                  <div className="editor-settings-section">
-                    <div className="editor-settings-heading"><FiType /><span>{t('elementInspector.content.heading')}</span></div>
-                    <div className="editor-form-stack" style={{ padding: 12 }}>
-                      <input
-                        ref={contentInputRef}
-                        type="text"
-                        placeholder={t('elementInspector.content.placeholder')}
-                        value={selectedElement.content || ''}
-                        onChange={(e) => updateSelectedElement({ content: e.target.value })}
-                      />
-                      {(globalProps.length > 0 || ownProps.length > 0) && (
-                        <div style={{ marginTop: 6 }}>
-                          {globalProps.length > 0 && (
-                            <div style={{ marginBottom: 4 }}>
-                              <div style={{ fontSize: 10, color: '#64748b', marginBottom: 3, fontWeight: 600, letterSpacing: '0.04em' }}>{t('elementInspector.content.globalBadge')}</div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                                {globalProps.map(p => (
-                                  <button
-                                    key={p.key}
-                                    onClick={() => insertProperty(p.key)}
-                                    title={t('elementInspector.content.insertGlobalPropertyTitle', { tag: `{{${p.key}}}` })}
-                                    style={{
-                                      fontSize: 11, padding: '2px 7px', borderRadius: 4, cursor: 'pointer',
-                                      border: '1px solid #c7d2fe', background: '#ede9fe', color: '#4c1d95',
-                                      fontFamily: 'monospace',
-                                    }}
-                                  >
-                                    {`{{${p.key}}}`}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                          {ownProps.length > 0 && (
-                            <div>
-                              <div style={{ fontSize: 10, color: '#64748b', marginBottom: 3, fontWeight: 600, letterSpacing: '0.04em' }}>
-                                {t('elementInspector.content.ownBadge', { lang: curLang.toUpperCase() })}
-                              </div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                                {ownProps.map(p => (
-                                  <button
-                                    key={p.key}
-                                    onClick={() => insertProperty(p.key)}
-                                    title={t('elementInspector.content.insertOwnPropertyTitle', { tag: `{{${p.key}}}`, lang: curLang })}
-                                    style={{
-                                      fontSize: 11, padding: '2px 7px', borderRadius: 4, cursor: 'pointer',
-                                      border: '1px solid #fde68a', background: '#fef3c7', color: '#92400e',
-                                      fontFamily: 'monospace',
-                                    }}
-                                  >
-                                    {`{{${p.key}}}`}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {selectedElement.type === 'text' && getGlyphDiagnostics(selectedElement).length > 0 && (
-                <div className="editor-settings-section">
-                  <div className="editor-settings-heading"><FiSliders /><span>{t('elementInspector.imageAnalysisGlyphs.heading')}</span></div>
-                  <div className="editor-glyph-debug-list">
-                    {getGlyphDiagnostics(selectedElement).map((glyph, index) => {
-                      const weights = topGlyphWeights(glyph.decisionWeights);
-                      return (
-                        <div className="editor-glyph-debug-row" key={`${glyph.value ?? '?'}-${index}`}>
-                          <div className="editor-glyph-debug-main">
-                            <span className="editor-glyph-debug-char">{glyph.value || '?'}</span>
-                            <div>
-                              <strong>{glyph.method || t('elementInspector.imageAnalysisGlyphs.unknownMethod')}</strong>
-                              <span>
-                                {glyph.initialCandidate || '?'} → {glyph.selectedCandidate || glyph.value || '?'}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="editor-glyph-debug-metrics">
-                            <span>{formatPercent(glyph.confidence)}</span>
-                            {weights.map(([name, value]) => (
-                              <span key={name}>{name} {formatPercent(value)}</span>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+              {!pdfWorkspace && textContentInspector}
 
               {/* ── Type-specific primary content (before Typography) ── */}
               {selectedElement.type === 'richtext' && (
@@ -6044,138 +6446,9 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               )}
 
-              {/* ── Shared: Typography ── */}
-              {TYPOGRAPHY_TYPES.has(selectedElement.type) && (
-                <div className="editor-settings-section">
-                  <div className="editor-settings-heading"><FiType /><span>{t('elementInspector.typography.heading')}</span></div>
-                  <div className="editor-form-stack" style={{ padding: 12 }}>
-                    <label>
-                      <span>{t('elementInspector.typography.fontFamily')}</span>
-                      <select
-                        value={selectedElement.style?.fontFamily || 'Arial'}
-                        onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, fontFamily: e.target.value } })}
-                      >
-                        {FONT_FAMILIES.map(f => <option key={f} value={f}>{f}</option>)}
-                      </select>
-                    </label>
-                    <label>
-                      <span>{t('elementInspector.typography.language')}</span>
-                      <select
-                        value={selectedElement.language || ''}
-                        onChange={(e) => {
-                          const lang = e.target.value;
-                          const dir = isDocumentRtlLanguage(lang) ? 'rtl' : 'ltr';
-                          updateSelectedElement({
-                            language: lang || undefined,
-                            textDirection: lang ? dir : undefined,
-                          });
-                        }}
-                      >
-                        <option value="">{t('elementInspector.typography.languageNone')}</option>
-                        <option value="en">{t('elementInspector.typography.languages.en')}</option>
-                        <option value="de">{t('elementInspector.typography.languages.de')}</option>
-                        <option value="fr">{t('elementInspector.typography.languages.fr')}</option>
-                        <option value="es">{t('elementInspector.typography.languages.es')}</option>
-                        <option value="it">{t('elementInspector.typography.languages.it')}</option>
-                        <option value="pt">{t('elementInspector.typography.languages.pt')}</option>
-                        <option value="ru">{t('elementInspector.typography.languages.ru')}</option>
-                        <option value="el">{t('elementInspector.typography.languages.el')}</option>
-                        <option value="ar">{t('elementInspector.typography.languages.ar')}</option>
-                        <option value="zh-CN">{t('elementInspector.typography.languages.zh-CN')}</option>
-                        <option value="zh-TW">{t('elementInspector.typography.languages.zh-TW')}</option>
-                        <option value="ja">{t('elementInspector.typography.languages.ja')}</option>
-                        <option value="ko">{t('elementInspector.typography.languages.ko')}</option>
-                        <option value="hi">{t('elementInspector.typography.languages.hi')}</option>
-                        <option value="th">{t('elementInspector.typography.languages.th')}</option>
-                      </select>
-                    </label>
-                    <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                      <span style={{ fontSize: 11, color: '#64748b', minWidth: 72 }}>{t('elementInspector.typography.direction')}</span>
-                      {(['ltr', 'rtl'] as const).map(dir => (
-                        <button
-                          key={dir}
-                          className={`editor-toggle-btn${(selectedElement.textDirection || 'ltr') === dir ? ' active' : ''}`}
-                          style={{ flex: 1, fontFamily: 'monospace', fontSize: 11 }}
-                          title={dir === 'ltr' ? t('elementInspector.typography.directionLtrTitle') : t('elementInspector.typography.directionRtlTitle')}
-                          onClick={() => updateSelectedElement({ textDirection: dir })}
-                        >{dir.toUpperCase()}</button>
-                      ))}
-                    </div>
-                    <div className="editor-form-grid">
-                      <label>
-                        <span>{t('elementInspector.common.fontSize')}</span>
-                        <input
-                          type="number"
-                          min={6}
-                          max={400}
-                          value={selectedElement.style?.fontSize || 14}
-                          onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, fontSize: Number(e.target.value) } })}
-                        />
-                      </label>
-                      <label>
-                        <span>{t('elementInspector.typography.color')}</span>
-                        <input
-                          type="color"
-                          value={selectedElement.style?.color || '#111827'}
-                          onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, color: e.target.value } })}
-                        />
-                      </label>
-                      <label>
-                        <span>{t('elementInspector.typography.lineHeight')}</span>
-                        <input
-                          type="number"
-                          min={0.8}
-                          max={4}
-                          step={0.1}
-                          value={selectedElement.style?.lineHeight ?? 1.4}
-                          onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, lineHeight: Number(e.target.value) } })}
-                        />
-                      </label>
-                      <label>
-                        <span>{t('elementInspector.typography.letterSpacing')}</span>
-                        <input
-                          type="number"
-                          min={-5}
-                          max={20}
-                          step={0.5}
-                          value={selectedElement.style?.letterSpacing ?? 0}
-                          onChange={(e) => updateSelectedElement({ style: { ...selectedElement.style, letterSpacing: Number(e.target.value) } })}
-                        />
-                      </label>
-                    </div>
-                    <div className="editor-toggle-group">
-                      <button
-                        className={`editor-toggle-btn${selectedElement.style?.fontWeight === 'bold' ? ' active' : ''}`}
-                        title={t('elementInspector.typography.bold')}
-                        onClick={() => updateSelectedElement({ style: { ...selectedElement.style, fontWeight: selectedElement.style?.fontWeight === 'bold' ? 'normal' : 'bold' } })}
-                      ><FiBold size={14} /></button>
-                      <button
-                        className={`editor-toggle-btn${selectedElement.style?.fontStyle === 'italic' ? ' active' : ''}`}
-                        title={t('elementInspector.typography.italic')}
-                        onClick={() => updateSelectedElement({ style: { ...selectedElement.style, fontStyle: selectedElement.style?.fontStyle === 'italic' ? 'normal' : 'italic' } })}
-                      ><FiItalic size={14} /></button>
-                      <button
-                        className={`editor-toggle-btn${selectedElement.style?.textDecoration === 'underline' ? ' active' : ''}`}
-                        title={t('elementInspector.typography.underline')}
-                        onClick={() => updateSelectedElement({ style: { ...selectedElement.style, textDecoration: selectedElement.style?.textDecoration === 'underline' ? 'none' : 'underline' } })}
-                      ><FiUnderline size={14} /></button>
-                      <div className="editor-toggle-separator" />
-                      {(['left', 'center', 'right', 'justify'] as const).map((align, i) => {
-                        const Icon = [FiAlignLeft, FiAlignCenter, FiAlignRight, FiAlignJustify][i];
-                        return (
-                          <button
-                            key={align}
-                            className={`editor-toggle-btn${selectedElement.style?.textAlign === align ? ' active' : ''}`}
-                            title={t(`elementInspector.typography.align${align.charAt(0).toUpperCase()}${align.slice(1)}`)}
-                            onClick={() => updateSelectedElement({ style: { ...selectedElement.style, textAlign: align } })}
-                          ><Icon size={14} /></button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              )}
+              {!pdfWorkspace && typographyInspector}
 
+              <InspectorGroup enabled={pdfWorkspace} title={t('inspector.appearance')} key={`appearance-${selectedElement.id}`}>
               {/* ── Shared: Background ── */}
               {BACKGROUND_TYPES.has(selectedElement.type) && (
                 <div className="editor-settings-section">
@@ -6316,6 +6589,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               )}
 
+              </InspectorGroup>
               {selectedElement.type === 'qrcode' && (
                 <div className="editor-form-stack">
                   <label>
@@ -6379,134 +6653,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               )}
 
-              {selectedElement.type === 'image' && (
-                <div className="editor-form-stack">
-                  <div
-                    className="editor-image-dropzone"
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={async (e) => {
-                      e.preventDefault();
-                      const file = e.dataTransfer.files[0];
-                      if (!file || !file.type.startsWith('image/')) return;
-                      try {
-                        const asset = await uploadDesignerImage(file);
-                        updateSelectedElement({ assetId: asset.id, content: asset.contentUrl });
-                        notify.success(t('elementInspector.image.uploaded'));
-                      } catch (error) {
-                        notify.error(error instanceof Error ? error.message : t('elementInspector.image.uploadFailed'));
-                      }
-                    }}
-                  >
-                    <span>{t('elementInspector.image.dropHere')}</span>
-                    <label className="editor-image-upload-btn">
-                      {t('elementInspector.image.browse')}
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg"
-                        style={{ display: 'none' }}
-                        onChange={async (e) => {
-                          const file = e.target.files?.[0];
-                          if (!file) return;
-                          try {
-                            const asset = await uploadDesignerImage(file);
-                            updateSelectedElement({ assetId: asset.id, content: asset.contentUrl });
-                            notify.success(t('elementInspector.image.uploaded'));
-                          } catch (error) {
-                            notify.error(error instanceof Error ? error.message : t('elementInspector.image.uploadFailed'));
-                          } finally {
-                            e.target.value = '';
-                          }
-                        }}
-                      />
-                    </label>
-                  </div>
-                  <label>
-                    <span>{t('elementInspector.image.sourceUrl')}</span>
-                    <input
-                      type="text"
-                      value={selectedElement.content || ''}
-                      onChange={(event) => updateSelectedElement({ assetId: undefined, content: event.target.value })}
-                    />
-                  </label>
-                  <label>
-                    <span>{t('elementInspector.image.fitMode')}</span>
-                    <select
-                      value={selectedElement.fitMode || 'contain'}
-                      onChange={(event) => updateSelectedElement({ fitMode: event.target.value as 'contain' | 'cover' | 'fill' | 'none' })}
-                    >
-                      <option value="contain">{t('elementInspector.image.fitContain')}</option>
-                      <option value="cover">{t('elementInspector.image.fitCover')}</option>
-                      <option value="fill">{t('elementInspector.image.fitFill')}</option>
-                      <option value="none">{t('elementInspector.image.fitNone')}</option>
-                    </select>
-                  </label>
-                  <div className="editor-form-grid">
-                    <label>
-                      <span>{t('elementInspector.image.cropX')}</span>
-                      <input
-                        type="number"
-                        value={selectedElement.cropX || 0}
-                        onChange={(event) => updateSelectedElement({ cropX: Number(event.target.value) })}
-                      />
-                    </label>
-                    <label>
-                      <span>{t('elementInspector.image.cropY')}</span>
-                      <input
-                        type="number"
-                        value={selectedElement.cropY || 0}
-                        onChange={(event) => updateSelectedElement({ cropY: Number(event.target.value) })}
-                      />
-                    </label>
-                    <label>
-                      <span>{t('elementInspector.image.cropWidth')}</span>
-                      <input
-                        type="number"
-                        value={selectedElement.cropWidth || 0}
-                        onChange={(event) => updateSelectedElement({ cropWidth: Number(event.target.value) })}
-                      />
-                    </label>
-                    <label>
-                      <span>{t('elementInspector.image.cropHeight')}</span>
-                      <input
-                        type="number"
-                        value={selectedElement.cropHeight || 0}
-                        onChange={(event) => updateSelectedElement({ cropHeight: Number(event.target.value) })}
-                      />
-                    </label>
-                  </div>
-                  <div className="editor-form-grid">
-                    <label>
-                      <span>{t('elementInspector.image.focalX')}</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={100}
-                        value={selectedElement.focalX ?? 50}
-                        onChange={(event) => updateSelectedElement({ focalX: Number(event.target.value) })}
-                      />
-                    </label>
-                    <label>
-                      <span>{t('elementInspector.image.focalY')}</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={100}
-                        value={selectedElement.focalY ?? 50}
-                        onChange={(event) => updateSelectedElement({ focalY: Number(event.target.value) })}
-                      />
-                    </label>
-                  </div>
-                  <label className="editor-checkbox-control">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(selectedElement.preserveAspectRatio)}
-                      onChange={(event) => updateSelectedElement({ preserveAspectRatio: event.target.checked })}
-                    />
-                    <span>{t('elementInspector.image.preserveAspectRatio')}</span>
-                  </label>
-                </div>
-              )}
-
+              {!pdfWorkspace && imageInspector}
 
               {selectedElement.type === 'table' && (() => {
                 const cols = selectedElement.cellData?.[0]?.length || selectedElement.style?.columns || 3;
@@ -7139,6 +7286,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               )}
 
+              <InspectorGroup enabled={pdfWorkspace} title={t('inspector.visibilityMetadata')} key={`metadata-${selectedElement.id}`}>
               {/* ── Visibility ── */}
               <div className="editor-settings-section">
                 <div className="editor-settings-heading">
@@ -7248,6 +7396,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 </div>
               </div>
 
+              </InspectorGroup>
               <button
                 className="editor-danger-button"
                 onClick={() => {
@@ -7262,6 +7411,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
           )}
         </aside>
       </main>
+      {pdfWorkspace && <PdfStatusBar current={currentPageIndex} total={pages.length}
+        width={pageWidth} height={pageHeight} unit={pageSettings.unit} />}
 
       {/* Context menu */}
       {contextMenu && (

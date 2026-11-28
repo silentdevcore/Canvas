@@ -530,6 +530,10 @@
     "image": "Immagine"
   },
   "pagePanel": {
+    "pagesTab": "Pagine",
+    "moveUp": "Sposta pagina in alto",
+    "moveDown": "Sposta pagina in basso",
+
     "pageTitle": "Pagina {{number}}",
     "duplicatePage": "Duplica pagina",
     "extractPageToJson": "Estrai pagina in JSON",
@@ -542,6 +546,18 @@
     "scrollRight": "Scorri a destra"
   },
   "inspector": {
+    "pageContext": "Pagina",
+    "elementContext": "Elemento",
+    "contextView": "Vista proprietà",
+
+    "imageCrop": "Ritaglio e punto focale",
+    "positionLayout": "Posizione e layout",
+    "structureValidation": "Struttura e convalida",
+    "appearance": "Aspetto",
+    "visibilityMetadata": "Visibilità e metadati",
+    "advancedDocument": "Impostazioni avanzate del documento",
+    "selectionCount": "{{count}} elementi selezionati",
+
     "ariaLabel": "Proprietà elemento",
     "inspectorTab": "Ispettore",
     "pageSettingsTab": "Impostazioni pagina",
@@ -659,6 +675,21 @@
     "preserved": "Il documento corrente resta invariato finché il progetto non viene applicato.", "missingFeature": "Funzione non disponibile: {{feature}}"
   },
   "topbar": {
+    "createVersion": "Crea versione",
+    "publish": "Pubblica",
+    "archive": "Archivia",
+    "statusSaved": "Salvato",
+    "statusChanged": "Modifiche non salvate",
+    "statusSaving": "Salvataggio…",
+
+    "workspaceViews": "Viste di lavoro",
+    "designView": "Progettazione",
+    "codeView": "Codice",
+    "exportPdf": "Esporta PDF",
+    "exportingPdf": "Esportazione PDF…",
+    "viewChangeFailed": "Impossibile cambiare vista.",
+    "pdfExportFailed": "Esportazione PDF non riuscita.",
+
     "openProject": "Apri progetto PVADP",
     "saveProject": "Salva progetto PVADP",
     "projectOpened": "Progetto PVADP aperto.",
@@ -689,6 +720,8 @@
     "preview": "Anteprima"
   },
   "toolPanel": {
+    "emptyFavorites": "Usa la stella accanto a un elemento per aggiungerlo qui.",
+    "noMatchingFavorites": "Nessun preferito corrisponde alla ricerca o alla modalità del documento.",
     "addElements": "Aggiungi elementi",
     "libraryMode": "Modalità libreria del designer",
     "elements": "Elementi",
@@ -724,7 +757,17 @@
       "reportHeaderDescription": "Titolo e periodo del report.", "kpiSectionDescription": "Tre indicatori di prestazione collegati.", "reportChartDescription": "Grafico di tendenza modificabile per i report.", "reportPageDescription": "Una pagina completa di report dashboard.", "reportKitDescription": "Pagine per report KPI, finanziari e di progetto."
     }
   },
+  "statusBar": {
+    "pageOfTotal": "Pagina {{current}} di {{total}}",
+    "presentation": "Presentazione {{ratio}}",
+    "squareFormat": "Formato quadrato",
+    "square": "Quadrato"
+  },
   "canvasStage": {
+    "horizontalRuler": "Righello orizzontale in {{unit}}, larghezza pagina {{extent}}",
+    "verticalRuler": "Righello verticale in {{unit}}, altezza pagina {{extent}}",
+
+    "fitPage": "Adatta pagina",
     "ariaLabel": "Tela del documento",
     "pageOfTotal": "Pagina {{current}} / {{total}}",
     "pageDimensions": "{{width}} × {{height}} px",

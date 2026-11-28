@@ -129,6 +129,559 @@ async function fixture(page: Page, company: boolean) {
   return { renewals: () => renewals, imports: () => imports };
 }
 
+test('Create PDF workspace keeps navigation, favorites and primary actions usable', async ({ page }) => {
+  await fixture(page, true);
+  let favorites = ['text'];
+  await page.route('**/api/pvad/v1/designer/preferences/element-favorites', route => {
+    if (route.request().method() === 'PUT') favorites = route.request().postDataJSON().elementTypes;
+    return route.fulfill({ json: { elementTypes: favorites } });
+  });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.hub-layout--pdf-workspace')).toBeVisible();
+  await expect(page.locator('.hub-sidebar')).toHaveClass(/is-collapsed/);
+  if (test.info().project.use.isMobile) {
+    await expect(page.locator('.editor-mobile-overlay')).toBeVisible();
+    return;
+  }
+  const storageNotice = page.locator('[data-pvad-storage-notice]');
+  if (await storageNotice.isVisible()) await storageNotice.getByRole('button', { name: 'Understood' }).click();
+  const preview = page.getByRole('button', { name: 'Preview', exact: true });
+  const stage = page.locator('.editor-stage');
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(preview).toBeInViewport();
+    await preview.click({ trial: true });
+    const canvas = await stage.boundingBox();
+    expect(canvas!.width).toBeGreaterThan(width - 750);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  const favoriteGroup = page.locator('.editor-tool-group').filter({ has: page.getByRole('button', { name: /^Favorites/ }) });
+  await expect(favoriteGroup).toBeVisible();
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(0);
+  await favoriteGroup.getByRole('button', { name: 'Remove from Favorites', exact: true }).click();
+  await expect(favoriteGroup).toContainText('Use the star beside an element');
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(0);
+  const textTool = page.getByRole('button', { name: /single line text block/i }).first();
+  await textTool.locator('..').getByRole('button', { name: 'Add to Favorites', exact: true }).click();
+  await expect(favoriteGroup).toBeVisible();
+  await favoriteGroup.getByRole('button', { name: /single line text block/i }).click();
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(1);
+  await page.locator('.hub-sidebar-toggle').click();
+  await expect(page.locator('.hub-sidebar')).not.toHaveClass(/is-collapsed/);
+  await expect(preview).toBeInViewport();
+  await preview.click({ trial: true });
+  await page.locator('.hub-sidebar-toggle').click();
+  await page.screenshot({ path: test.info().outputPath('create-pdf-workspace.png'), fullPage: true });
+  await page.reload();
+  await expect(page.locator('.hub-sidebar')).toHaveClass(/is-collapsed/);
+  await expect(favoriteGroup).toBeVisible();
+});
+
+test('Compact PDF elements preserve search, keyboard favorites, drag and save rollback', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  let favorites = ['text'];
+  let failSave = false;
+  await page.route('**/api/pvad/v1/designer/preferences/element-favorites', route => {
+    if (route.request().method() === 'PUT') {
+      if (failSave) return route.fulfill({ status: 503, json: { message: 'Unavailable' } });
+      favorites = route.request().postDataJSON().elementTypes;
+    }
+    return route.fulfill({ json: { elementTypes: favorites } });
+  });
+  await page.goto(`${designer}/pdf/create`);
+  const group = page.locator('.editor-tool-group--favorites');
+  const search = page.getByRole('textbox', { name: 'Search elements', exact: true });
+  const canvasElements = page.locator('.editor-canvas-element:not(.is-shared)');
+  await expect(group.locator('.editor-tool-row')).toHaveCount(1);
+  const row = await group.locator('.editor-tool-row').boundingBox();
+  expect(row!.height).toBeLessThan(55);
+  await search.fill('zz-no-element');
+  await expect(group).toContainText('No Favorites match this search or document mode.');
+  await expect(page.locator('.editor-tool-list')).toContainText('No matching elements');
+  await search.fill('single line text block');
+  await expect(group.locator('.editor-tool-row')).toHaveCount(1);
+  await search.clear();
+  await group.getByRole('button', { name: 'Remove from Favorites', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await expect(group).toContainText('Use the star beside an element');
+  await expect(canvasElements).toHaveCount(0);
+  const text = page.getByRole('button', { name: /single line text block/i }).first();
+  await text.locator('..').getByRole('button', { name: 'Add to Favorites', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await expect(group.locator('.editor-tool-row')).toHaveCount(1);
+  await expect(canvasElements).toHaveCount(0);
+  await group.getByRole('button', { name: /single line text block/i }).dragTo(page.locator('.editor-page'));
+  await expect(canvasElements).toHaveCount(1);
+  failSave = true;
+  await group.getByRole('button', { name: 'Remove from Favorites', exact: true }).click();
+  await expect(group.getByRole('button', { name: 'Remove from Favorites', exact: true })).toBeVisible();
+  await expect(page.locator('.pvad-toast')).toContainText('Favorites');
+  await expect(canvasElements).toHaveCount(1);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-compact-favorites.png'), fullPage: true });
+  await page.reload();
+  await expect(group.locator('.editor-tool-row')).toHaveCount(1);
+});
+
+test('Create PDF fits the page and keeps manual zoom across layout changes', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  const fit = page.getByRole('button', { name: 'Fit page', exact: true });
+  await expect(fit).toHaveAttribute('aria-pressed', 'true');
+  const zoom = page.locator('.editor-stage-zoom > span');
+  const assertFits = async () => {
+    await expect.poll(async () => page.locator('.editor-page-viewport').evaluate(viewport => {
+      const frame = viewport.querySelector('.editor-page-scale-frame')!.getBoundingClientRect();
+      const box = viewport.getBoundingClientRect();
+      return frame.left >= box.left && frame.right <= box.right + 1 && frame.top >= box.top && frame.bottom <= box.bottom + 1 && box.bottom <= innerHeight;
+    })).toBe(true);
+  };
+  await assertFits();
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.locator('.hub-sidebar-toggle').click();
+    await assertFits();
+    await expect(page.getByRole('button', { name: 'Preview', exact: true })).toBeInViewport();
+  }
+  await page.getByRole('button', { name: 'Zoom in (⌘+)', exact: true }).click();
+  await expect(fit).toHaveAttribute('aria-pressed', 'false');
+  const manualZoom = await zoom.innerText();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator('.hub-sidebar-toggle').click();
+  await expect(zoom).toHaveText(manualZoom);
+  await page.keyboard.press('Control+0');
+  await expect(zoom).toHaveText('100%');
+  await expect(fit).toHaveAttribute('aria-pressed', 'false');
+  await fit.click();
+  await expect(fit).toHaveAttribute('aria-pressed', 'true');
+  await assertFits();
+  await page.getByRole('button', { name: 'Landscape', exact: true }).click();
+  await assertFits();
+  await page.getByRole('button', { name: 'Portrait', exact: true }).click();
+  await assertFits();
+  const actions = page.getByRole('button', { name: 'Design actions', exact: true });
+  await actions.click();
+  const menu = page.locator('.editor-brand-menu');
+  for (const action of ['Open PVADP project', 'Save PVADP project', 'Find & Replace', 'Export code (JSON / C#)', 'Help (F1)']) {
+    await expect(menu.getByRole('button', { name: action, exact: true })).toBeVisible();
+  }
+  await menu.getByRole('button', { name: 'Help (F1)', exact: true }).focus();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(actions).toBeFocused();
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  const element = page.locator('.editor-canvas-element:not(.is-shared)');
+  await expect(element).toHaveCount(1);
+  const before = await element.evaluate(el => ({ left: (el as HTMLElement).style.left, top: (el as HTMLElement).style.top, width: (el as HTMLElement).style.width }));
+  await page.getByRole('button', { name: 'Zoom in (⌘+)', exact: true }).click();
+  await expect.poll(() => element.evaluate(el => ({ left: (el as HTMLElement).style.left, top: (el as HTMLElement).style.top, width: (el as HTMLElement).style.width }))).toEqual(before);
+  await fit.click();
+  await assertFits();
+  await page.screenshot({ path: test.info().outputPath('create-pdf-fit-page.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Word', exact: true }).click();
+  await expect(fit).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open PVADP project', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'PDF', exact: true }).click();
+  await expect(element).toHaveCount(1);
+  await assertFits();
+  for (const [language, label] of [['de', 'Seite einpassen'], ['fr', 'Ajuster la page'], ['es', 'Ajustar página'], ['it', 'Adatta pagina'], ['ar', 'ملاءمة الصفحة']]) {
+    await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+    await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
+    await assertFits();
+    await expect(page.locator('.editor-topbar-actions .editor-primary-button')).toBeInViewport();
+    await page.locator('.editor-brand-menu-wrap > button').click();
+    const bounds = await menu.boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(1280);
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+  }
+});
+
+test('Contextual PDF inspector keeps editing, disclosures and multiple selection usable', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  const inspector = page.locator('.editor-inspector-panel');
+  await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toBeVisible();
+  await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toBeDisabled();
+  await expect(page.locator('.editor-topbar-actions').getByTitle('Page Settings', { exact: true })).toHaveCount(0);
+  const advancedDocument = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Advanced document settings$/ }) });
+  await expect(advancedDocument).not.toHaveAttribute('open', '');
+  await advancedDocument.locator(':scope > summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(advancedDocument).toHaveAttribute('open', '');
+  await advancedDocument.locator(':scope > summary').click();
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toBeVisible();
+  const text = page.locator('.editor-canvas-element:not(.is-shared)').first();
+  await inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true }).fill('Inspector review');
+  await inspector.getByLabel('Font size', { exact: true }).fill('22');
+  await expect(text).toContainText('Inspector review');
+  await inspector.getByRole('button', { name: 'Page', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(inspector.getByRole('combobox', { name: 'Unit', exact: true })).toBeVisible();
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toBeEnabled();
+  await inspector.getByRole('button', { name: 'Landscape', exact: true }).click();
+  await inspector.getByRole('button', { name: 'Element', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true })).toHaveValue('Inspector review');
+  await expect(inspector.getByLabel('Font size', { exact: true })).toHaveValue('22');
+  await inspector.getByRole('button', { name: 'Page', exact: true }).click();
+  await text.click();
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  await inspector.getByLabel('X', { exact: true }).fill('120');
+  await expect(text).toHaveCSS('left', '120px');
+  const primary = inspector.locator('.editor-inspector-primary');
+  const layout = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Position and layout$/ }) });
+  const primaryBounds = await primary.boundingBox();
+  await layout.scrollIntoViewIfNeeded();
+  const layoutBounds = await layout.boundingBox();
+  expect(primaryBounds!.y).toBeLessThan(layoutBounds!.y);
+  const structure = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Structure and validation$/ }) });
+  await expect(structure).not.toHaveAttribute('open', '');
+  await structure.locator(':scope > summary').click();
+  await expect(inspector.getByTestId('accessibility-inspector')).toBeVisible();
+  await structure.getByRole('combobox').first().selectOption('1');
+  await structure.locator(':scope > summary').click();
+  await page.locator('.editor-tool-button').filter({ has: page.locator('strong', { hasText: /^Image$/ }) }).first().click();
+  await expect(inspector.getByRole('combobox', { name: 'Fit Mode', exact: true })).toBeInViewport();
+  await inspector.getByRole('combobox', { name: 'Fit Mode', exact: true }).selectOption('cover');
+  await expect(inspector.getByLabel('Font size', { exact: true })).toHaveCount(0);
+  await expect(structure).not.toHaveAttribute('open', '');
+  await inspector.getByRole('button', { name: /^Layers/ }).click();
+  const rows = inspector.locator('.editor-layer-row');
+  await expect(rows).toHaveCount(2);
+  await rows.first().click();
+  await rows.last().click({ modifiers: ['Shift'] });
+  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  await expect(inspector.getByRole('status')).toHaveText('2 elements selected');
+  await expect(inspector.getByLabel('Font size', { exact: true })).toHaveValue('22');
+  await expect(inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true })).toHaveValue('Inspector review');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-contextual-inspector.png'), fullPage: true });
+  await inspector.getByRole('button', { name: 'Page', exact: true }).click();
+  await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toBeVisible();
+  await expect(inspector.locator('.editor-selection-summary')).toHaveCount(0);
+  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  await expect(inspector.getByRole('status')).toHaveText('2 elements selected');
+  await expect(inspector.getByLabel('Font size', { exact: true })).toHaveValue('22');
+  await inspector.getByRole('button', { name: 'Page', exact: true }).click();
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toBeDisabled();
+  for (const language of ['de', 'fr', 'es', 'it', 'ar']) {
+    await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+    await expect(inspector.locator('.editor-inspector-group > summary').first()).toBeVisible();
+  }
+  await page.locator('.editor-doc-mode-toggle button').nth(1).click();
+  await expect(inspector.locator('.editor-inspector-group')).toHaveCount(0);
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(2);
+  await expect(page.locator('.editor-topbar-actions .editor-icon-button--pending')).toBeVisible();
+});
+
+test('PDF rulers follow document units, orientation, zoom, scrolling and RTL', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  const horizontal = page.locator('.editor-ruler-horizontal');
+  const vertical = page.locator('.editor-ruler-vertical');
+  const viewport = page.locator('.editor-page-viewport');
+  const checkAlignment = async (factor: number) => {
+    await expect.poll(() => page.evaluate(factor => {
+      const page = document.querySelector('.editor-page-content')!.getBoundingClientRect();
+      const zoom = new DOMMatrix(getComputedStyle(document.querySelector('.editor-page')!).transform).a;
+      return ['horizontal', 'vertical'].every(axis => {
+        const svg = document.querySelector(`.editor-ruler-${axis}`)! as SVGSVGElement;
+        const tick = svg.querySelector('g[data-ruler-value]');
+        if (!tick) return false;
+        const value = Number(tick.getAttribute('data-ruler-value'));
+        const line = tick.querySelector('line')!;
+        const bounds = svg.getBoundingClientRect();
+        const location = axis === 'horizontal'
+          ? bounds.left + Number(line.getAttribute('x1')) * bounds.width / svg.clientWidth
+          : bounds.top + Number(line.getAttribute('y1')) * bounds.height / svg.clientHeight;
+        const expected = (axis === 'horizontal' ? page.left : page.top) + value * factor * zoom;
+        return Math.abs(location - expected) < 1;
+      });
+    }, factor)).toBe(true);
+  };
+  await expect(horizontal).toBeVisible();
+  await expect(vertical).toBeVisible();
+  for (const [unit, factor] of [['mm', 2.8346], ['cm', 28.346], ['in', 72], ['pt', 1], ['px', 1]] as const) {
+    await page.locator('.editor-inspector-panel').getByRole('combobox', { name: 'Unit', exact: true }).selectOption(unit);
+    await expect(page.locator('.editor-ruler-unit')).toHaveText(unit);
+    await checkAlignment(factor);
+  }
+  await page.getByRole('button', { name: 'Landscape', exact: true }).click();
+  await checkAlignment(1);
+  await page.locator('.hub-sidebar-toggle').click();
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.keyboard.press('Control+0');
+  await expect(page.locator('.editor-stage-zoom > span')).toHaveText('100%');
+  await viewport.evaluate(element => { element.scrollLeft = 120; element.scrollTop = 120; });
+  await expect.poll(() => viewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+  await expect.poll(() => viewport.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  await checkAlignment(1);
+  await page.getByRole('button', { name: 'Fit page', exact: true }).click();
+  await checkAlignment(1);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await checkAlignment(1);
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(1);
+  await page.locator('.pdf-language-switcher:visible').first().selectOption('ar');
+  await checkAlignment(1);
+  const bounds = await viewport.boundingBox();
+  const side = await vertical.boundingBox();
+  expect(side!.x + side!.width).toBeLessThanOrEqual(bounds!.x + 1);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-rulers-rtl.png'), fullPage: true });
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await checkAlignment(1);
+  expect((await page.locator('.editor-page-scale-frame').boundingBox())!.height).toBeGreaterThan(100);
+  await page.locator('.editor-doc-mode-toggle button').nth(1).click();
+  await expect(horizontal).toHaveCount(0);
+});
+
+test('Workspace toolbar preserves design state across views and exports the current PDF', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  const id = '55555555-5555-5555-5555-555555555555';
+  let revision = 1;
+  let design: any = { template: { id, name: 'Toolbar document', category: 'test', description: '',
+    pages: [{ id: 'page-1', elements: [] }], sharedElements: [], data: {} },
+    pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+  const server = () => ({ id, name: design.template.name, description: '', status: 'Draft', revision,
+    designDocument: design, checksum: 'synthetic', schemaVersion: '1.0', designerVersion: '1.1.0',
+    publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] });
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+    if (new URL(route.request().url()).pathname.includes('code-workspace')) return route.fulfill({ json: {
+      id: 'workspace', templateId: id, revision: 1, baseTemplateRevision: revision, persisted: true,
+      json: { source: JSON.stringify(design.template), checksum: 'x' },
+      cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: '', checksum: '' }, cSharpBase64: { source: '', checksum: '' },
+      canonicalDesign: { ...design.template, pageSettings: design.pageSettings }, sourceMap: [], canonicalChecksum: 'x' } });
+    if (route.request().method() === 'PUT') { design = route.request().postDataJSON().designDocument; revision++; }
+    return route.fulfill({ json: server() });
+  });
+  const { PDFDocument } = await import('pdf-lib');
+  const pdf = await PDFDocument.create(); pdf.addPage([595, 842]);
+  const bytes = Buffer.from(await pdf.save());
+  let exports = 0;
+  let payload: any;
+  let fail = false;
+  await page.route('**/api/templates/render-design', route => {
+    exports++; payload = route.request().postDataJSON();
+    return fail ? route.fulfill({ status: 503, json: { error: 'Synthetic PDF failure' } })
+      : route.fulfill({ contentType: 'application/pdf', headers: { 'Content-Disposition': 'attachment; filename="toolbar.pdf"' }, body: bytes });
+  });
+  await page.goto(`${designer}/pdf/create?templateId=${id}`);
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  const content = page.getByPlaceholder('Text content or {{KEY}}', { exact: true });
+  await content.fill('Toolbar retained text');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator('.hub-sidebar-toggle').click();
+  expect((await page.locator('.editor-document-title span').boundingBox())!.width).toBeGreaterThan(100);
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  await page.getByTitle('Zoom in (⌘+)', { exact: true }).click();
+  const zoom = await page.locator('.editor-stage-zoom > span').innerText();
+  const views = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await views.getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(views.getByRole('button', { name: 'Preview', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  await expect(content).toHaveValue('Toolbar retained text');
+  await expect(page.locator('.editor-stage-zoom > span')).toHaveText(zoom);
+  await views.getByRole('button', { name: 'Code', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}.*mode=code`));
+  await expect(views.getByRole('button', { name: 'Code', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
+  await expect(page.locator('.monaco-editor').first()).toBeVisible();
+  const editor = await page.locator('.monaco-editor').first().elementHandle();
+  await page.locator('.monaco-editor').first().click({ position: { x: 120, y: 25 } });
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.insertText(JSON.stringify({ ...design.template, toolbarDraft: 'retained' }));
+  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  await expect(content).toHaveValue('Toolbar retained text');
+  await expect(page.locator('.editor-stage-zoom > span')).toHaveText(zoom);
+  await views.getByRole('button', { name: 'Code', exact: true }).click();
+  expect(await editor!.evaluate(element => element.isConnected)).toBe(true);
+  await expect(page.locator('.monaco-editor').first()).toContainText('toolbarDraft');
+  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  expect((await downloaded).suggestedFilename()).toBe('toolbar.pdf');
+  expect(exports).toBe(1);
+  expect(JSON.stringify(payload)).toContain('Toolbar retained text');
+  fail = true;
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  await expect(page.locator('.pvad-toast')).toContainText('Synthetic PDF failure');
+  await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toBeEnabled();
+  await expect(content).toHaveValue('Toolbar retained text');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-toolbar.png'), fullPage: true });
+});
+
+test('Workspace toolbar hides code and PDF actions without their permissions', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, false);
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: { id: owner, username: 'synthetic', email: 'synthetic@example.test', displayName: 'Synthetic',
+    roles: ['Editor'], permissions: permissions.filter(value => !['designer.code.read', 'designer.pdf.edit', 'designer.pdf.export'].includes(value)),
+    accountCapabilities: capabilities(false), organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }], activeOrganizationId: organization } }));
+  await page.goto(`${designer}/pdf/create`);
+  const views = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await expect(views.getByRole('button', { name: 'Design', exact: true })).toBeVisible();
+  await expect(views.getByRole('button', { name: 'Code', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toHaveCount(0);
+  await views.getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toHaveCount(0);
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: { id: owner, username: 'synthetic', email: 'synthetic@example.test', displayName: 'Synthetic',
+    roles: ['Editor'], permissions, accountCapabilities: capabilities(false).filter(value => value !== 'export.pdf'),
+    organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }], activeOrganizationId: organization } }));
+  await page.goto(`${designer}/pdf/create`);
+  await expect(views.getByRole('button', { name: 'Code', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await expect(page.getByTitle('Extract page to JSON', { exact: true })).toHaveCount(0);
+});
+
+test('Left page navigation preserves thumbnails, page operations and element tools', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  const text = page.getByPlaceholder('Text content or {{KEY}}', { exact: true });
+  await text.fill('First page marker');
+  const tabs = page.locator('.editor-tool-mode');
+  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  const panel = page.locator('.editor-pages-panel');
+  const pages = panel.locator('.editor-sidebar-page');
+  await expect(page.locator('.editor-page-strip')).toHaveCount(0);
+  await expect(pages).toHaveCount(1);
+  await expect(pages.first().locator('.editor-page-miniature-content')).toContainText('First page marker');
+  await expect(pages.first().getByTitle('Delete page', { exact: true })).toBeDisabled();
+  const originalId = await pages.first().getAttribute('data-page-id');
+  await panel.getByRole('button', { name: 'Add page', exact: true }).click();
+  await expect(pages).toHaveCount(2);
+  const secondId = await pages.last().getAttribute('data-page-id');
+  await tabs.getByRole('tab', { name: 'Elements', exact: true }).click();
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  await text.fill('Second page marker');
+  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await expect(pages.last().locator('.editor-page-miniature-content')).toContainText('Second page marker');
+  await page.locator('.editor-inspector-panel').getByRole('button', { name: 'Page', exact: true }).click();
+  await page.getByRole('button', { name: 'Landscape', exact: true }).click();
+  const portrait = await pages.first().locator('.editor-page-miniature').boundingBox();
+  const landscape = await pages.last().locator('.editor-page-miniature').boundingBox();
+  expect(portrait!.height).toBeGreaterThan(portrait!.width);
+  expect(landscape!.width).toBeGreaterThan(landscape!.height);
+
+  await pages.last().getByTitle('Move page up', { exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(pages.first()).toHaveAttribute('data-page-id', secondId!);
+  await expect(pages.first().locator('.editor-page-thumb-btn')).toHaveAttribute('aria-current', 'page');
+  await pages.first().dragTo(pages.last());
+  await expect(pages.first()).toHaveAttribute('data-page-id', originalId!);
+  await expect(pages.last().locator('.editor-page-thumb-btn')).toHaveAttribute('aria-current', 'page');
+  await pages.last().getByTitle('Duplicate page', { exact: true }).click();
+  await expect(pages).toHaveCount(3);
+  await expect(pages.last().locator('.editor-page-miniature-content')).toContainText('Second page marker');
+  page.once('dialog', dialog => dialog.dismiss());
+  await pages.last().getByTitle('Delete page', { exact: true }).click();
+  await expect(pages).toHaveCount(3);
+  page.once('dialog', dialog => dialog.accept());
+  await pages.last().getByTitle('Delete page', { exact: true }).click();
+  await expect(pages).toHaveCount(2);
+  await pages.first().locator('.editor-page-thumb-btn').click();
+  await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toContainText('First page marker');
+  await expect(page.locator('.editor-inspector-panel').getByRole('button', { name: 'Element', exact: true })).toBeDisabled();
+  await page.screenshot({ path: test.info().outputPath('create-pdf-pages-left.png'), fullPage: true });
+  await tabs.getByRole('tab', { name: 'Elements', exact: true }).click();
+  await expect(page.getByRole('textbox', { name: 'Search elements', exact: true })).toBeVisible();
+  await expect(page.locator('.editor-tool-group--favorites')).toBeVisible();
+  await tabs.getByRole('tab', { name: 'Content', exact: true }).click();
+  await expect(page.locator('.editor-content-library')).toBeVisible();
+  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await page.getByRole('button', { name: 'Word', exact: true }).click();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator('.editor-page-strip')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Search elements', exact: true })).toBeVisible();
+});
+
+test('PDF status bar follows the active page and stays visible through layout changes', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  const status = page.locator('.editor-pdf-statusbar');
+  const inspector = page.locator('.editor-inspector-panel');
+  const tabs = page.locator('.editor-tool-mode');
+  await expect(status).toContainText('Page 1 of 1');
+  await expect(status).toContainText('A4');
+  await expect(status).toContainText('Portrait');
+  await expect(status).toBeInViewport();
+  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await page.getByRole('button', { name: 'Add page', exact: true }).click();
+  await expect(status).toContainText('Page 2 of 2');
+  await inspector.getByRole('button', { name: 'Landscape', exact: true }).click();
+  await expect(status).toContainText('A4');
+  await expect(status).toContainText('Landscape');
+  await page.locator('.editor-pages-panel .editor-page-thumb-btn').first().click();
+  await expect(status).toContainText('Page 1 of 2');
+  await expect(status).toContainText('Portrait');
+  await inspector.getByRole('spinbutton', { name: 'Width (px)', exact: true }).fill('500');
+  await inspector.getByRole('spinbutton', { name: 'Height (px)', exact: true }).fill('700');
+  await expect(status).toContainText('Custom');
+  await expect(status).toContainText('500 × 700 px');
+  await inspector.getByRole('combobox', { name: 'Unit', exact: true }).selectOption('mm');
+  await expect(status).toContainText('mm');
+  await inspector.getByRole('combobox', { name: 'Unit', exact: true }).selectOption('px');
+  await inspector.getByRole('spinbutton', { name: 'Width (px)', exact: true }).fill('700');
+  await expect(status).toContainText('Square');
+  await inspector.getByRole('combobox', { name: 'Size', exact: true }).selectOption('Letter');
+  await expect(status).toContainText('Letter');
+  await page.keyboard.press('Control+0');
+  await page.locator('.editor-page-viewport').evaluate(element => { element.scrollTop = 150; });
+  await expect(status).toBeInViewport();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.locator('.hub-sidebar-toggle').click();
+  await expect(status).toBeInViewport();
+  const bounds = await status.boundingBox();
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(801);
+  await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(status).toBeHidden();
+  await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
+  await expect(status).toContainText('Page 1 of 2');
+  for (const [language, label] of [['de', 'Seite 1 von 2'], ['fr', 'Page 1 sur 2'], ['es', 'Página 1 de 2'], ['it', 'Pagina 1 di 2'], ['ar', 'الصفحة 1 من 2']]) {
+    await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+    await expect(status).toContainText(label);
+    await expect(status).toBeInViewport();
+  }
+
+  await page.evaluate(async () => {
+    const { notify } = await import('/src/notifications/toast.tsx');
+    notify.success('Status visibility check', { id: 'status-visibility', duration: 60_000 });
+  });
+  const notice = page.locator('.pvad-toast').filter({ hasText: 'Status visibility check' });
+  await expect(notice).toBeVisible();
+  await expect.poll(async () => {
+    const toast = await notice.boundingBox();
+    const footer = await status.boundingBox();
+    return toast!.y + toast!.height <= footer!.y;
+  }).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-statusbar.png'), fullPage: true });
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await expect(status).toBeInViewport();
+  await page.locator('.editor-doc-mode-toggle button').nth(1).click();
+  await expect(status).toHaveCount(0);
+});
+
 for (const company of [false, true]) {
   test(`${company ? 'company' : 'private'}: document creation and own code workspace remain accessible`, async ({ page }) => {
     await fixture(page, company);

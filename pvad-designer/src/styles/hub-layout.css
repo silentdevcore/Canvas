@@ -139,6 +139,29 @@
   display: none;
 }
 
+/* Editing uses its own compact navigation preference; other PDF tools keep
+   their existing hub layout and mobile drawer behavior. */
+@media (min-width: 901px) {
+  .hub-layout--pdf-workspace .pdf-nav {
+    min-height: 56px;
+    padding: 8px 20px;
+    gap: 16px;
+  }
+
+  .hub-layout--pdf-workspace .hub-sidebar {
+    box-shadow: none;
+  }
+
+  .hub-layout--pdf-workspace .hub-sidebar-toggle {
+    top: 12px;
+    inset-inline-end: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+}
+
 @media (max-width: 900px) {
   .hub-layout .pdf-nav {
     padding-inline-start: 56px;

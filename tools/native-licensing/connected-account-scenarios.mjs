@@ -1,3 +1,4 @@
+import { exerciseDesignerWorkspace } from './designer-workspace-scenario.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -91,6 +92,7 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
         return (await response.json()).designDocument.template.pages[0].elements.length;
       }, { timeout: 30_000 }).toBe(1);
       await saved(page);
+      await exerciseDesignerWorkspace({ page, context, urls, template, templateUrl, company, work, output, mark });
       await page.getByRole('button', { name: 'Design actions' }).click();
       await page.getByRole('button', { name: 'Create version', exact: true }).click();
       await expect(page.getByText(/Version 1 created/)).toBeVisible();
@@ -115,6 +117,11 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       await page.getByRole('button', { name: /Export PDF/ }).click();
       const pdfFile = join(work, label + '-document.pdf'); await (await download).saveAs(pdfFile);
       assert.equal(readFileSync(pdfFile).subarray(0, 5).toString(), '%PDF-');
+      const { PDFDocument } = createRequire(new URL('../../pvad-designer/package.json', import.meta.url))('pdf-lib');
+      const exportedPdf = await PDFDocument.load(readFileSync(pdfFile));
+      assert.equal(exportedPdf.getPageCount(), 1);
+      const exportedPage = exportedPdf.getPages()[0];
+      assert.ok(exportedPage.getWidth() > 0 && exportedPage.getHeight() > 0);
       mark('browser-pdf-download-real-bytes');
       await page.getByRole('button', { name: /Back to Editor/ }).click();
       await page.getByRole('link', { name: 'PDF with Code', exact: true }).click();

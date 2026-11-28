@@ -530,6 +530,10 @@
     "image": "Image"
   },
   "pagePanel": {
+    "pagesTab": "Pages",
+    "moveUp": "Move page up",
+    "moveDown": "Move page down",
+
     "pageTitle": "Page {{number}}",
     "duplicatePage": "Duplicate page",
     "extractPageToJson": "Extract page to JSON",
@@ -542,6 +546,18 @@
     "scrollRight": "Scroll right"
   },
   "inspector": {
+    "pageContext": "Page",
+    "elementContext": "Element",
+    "contextView": "Properties view",
+
+    "imageCrop": "Image crop and focal point",
+    "positionLayout": "Position and layout",
+    "structureValidation": "Structure and validation",
+    "appearance": "Appearance",
+    "visibilityMetadata": "Visibility and metadata",
+    "advancedDocument": "Advanced document settings",
+    "selectionCount": "{{count}} elements selected",
+
     "ariaLabel": "Element properties",
     "inspectorTab": "Inspector",
     "pageSettingsTab": "Page Settings",
@@ -691,6 +707,21 @@
     "preserved": "Your current document remains unchanged until the project is applied.", "missingFeature": "Unavailable feature: {{feature}}"
   },
   "topbar": {
+    "createVersion": "Create version",
+    "publish": "Publish",
+    "archive": "Archive",
+    "statusSaved": "Saved",
+    "statusChanged": "Unsaved changes",
+    "statusSaving": "Saving…",
+
+    "workspaceViews": "Workspace views",
+    "designView": "Design",
+    "codeView": "Code",
+    "exportPdf": "Download PDF",
+    "exportingPdf": "Exporting PDF…",
+    "viewChangeFailed": "Could not change the view.",
+    "pdfExportFailed": "PDF export failed.",
+
     "openProject": "Open PVADP project",
     "saveProject": "Save PVADP project",
     "projectOpened": "PVADP project opened.",
@@ -721,6 +752,8 @@
     "preview": "Preview"
   },
   "toolPanel": {
+    "emptyFavorites": "Use the star beside an element to add it here.",
+    "noMatchingFavorites": "No Favorites match this search or document mode.",
     "addElements": "Add elements",
     "libraryMode": "Designer library mode",
     "elements": "Elements",
@@ -785,7 +818,17 @@
       "reportKit": { "title": "Multi-page report" }, "reportKitDescription": "KPI, financial, and project report pages."
     }
   },
+  "statusBar": {
+    "pageOfTotal": "Page {{current}} of {{total}}",
+    "presentation": "Presentation {{ratio}}",
+    "squareFormat": "Square format",
+    "square": "Square"
+  },
   "canvasStage": {
+    "horizontalRuler": "Horizontal ruler in {{unit}}, page width {{extent}}",
+    "verticalRuler": "Vertical ruler in {{unit}}, page height {{extent}}",
+
+    "fitPage": "Fit page",
     "ariaLabel": "Document canvas",
     "pageOfTotal": "Page {{current}} / {{total}}",
     "pageDimensions": "{{width}} × {{height}} px",
