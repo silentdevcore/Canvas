@@ -5,6 +5,8 @@ namespace PVAD.Core.Contracts;
 
 public sealed class DesignExportDto
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<LayerNodeDto>? SharedLayerTree { get; set; }
     public string Id { get; set; } = "";
     public string Name { get; set; } = "Untitled";
     public string? Category { get; set; }
@@ -27,6 +29,10 @@ public sealed class ImportDiagnosticDto
 
 public sealed class PageDto
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<PageGuideDto>? Guides { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<LayerNodeDto>? LayerTree { get; set; }
     public string Id { get; set; } = "";
     public List<ElementDto> Elements { get; set; } = [];
     public PageLayoutDto? Layout { get; set; }
@@ -173,6 +179,8 @@ public sealed class LocalizedPropertyDto
 /// <summary>Maps directly to the frontend SimpleElement type.</summary>
 public sealed class ElementDto
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<double>? LayoutTransform { get; set; }
     public string Id { get; set; } = "";
     public string Type { get; set; } = "text";
     public string? Name { get; set; }
@@ -439,4 +447,25 @@ public sealed class LangOverrideDto
     public double? Width    { get; set; }
     public double? Height   { get; set; }
     public double? Rotation { get; set; }
+}
+
+/// <summary>Ordered scope-local hierarchy; element geometry remains absolute.</summary>
+public sealed class LayerNodeDto
+{
+    public bool? Hidden { get; set; }
+    public bool? Locked { get; set; }
+    public string Kind { get; set; } = "";
+    public string? ElementId { get; set; }
+    public string? Id { get; set; }
+    public string? Name { get; set; }
+    public List<LayerNodeDto>? Children { get; set; }
+}
+
+/// <summary>Non-printing page workspace metadata, in document points.</summary>
+public sealed class PageGuideDto
+{
+    public string Id { get; set; } = "";
+    public string Axis { get; set; } = "";
+    public double Position { get; set; }
+    public bool? Locked { get; set; }
 }

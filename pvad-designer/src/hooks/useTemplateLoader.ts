@@ -281,6 +281,7 @@ export function useTemplateLoader() {
       description: `Imported from ${ext.toUpperCase()}`,
       pages: pagesWithOcrDebugOverlay,
       sharedElements: design.sharedElements ?? [],
+      sharedLayerTree: design.sharedLayerTree,
       data: {
         ...(imageAnalysisMeta ? { imageAnalysis: imageAnalysisMeta } : {}),
         ...(imageOcrMeta ? { imageOcr: imageOcrMeta } : {}),

@@ -292,6 +292,7 @@ const CreatePage: React.FC = () => {
           description: document.description ?? '',
           pages: document.pages,
           sharedElements: document.sharedElements ?? [],
+          sharedLayerTree: document.sharedLayerTree,
           data: {},
           projectExtensionData: document.extensionData,
           projectCodeWorkspace: result.codeWorkspace,
@@ -319,6 +320,7 @@ const CreatePage: React.FC = () => {
     description: currentTemplate.description,
     pages,
     sharedElements,
+    sharedLayerTree: currentTemplate.sharedLayerTree,
     pageSettings,
   };
 
@@ -334,6 +336,7 @@ const CreatePage: React.FC = () => {
         description: design.description ?? active.description,
         pages: design.pages,
         sharedElements: design.sharedElements ?? [],
+        sharedLayerTree: design.sharedLayerTree,
         persistence: active.persistence ? { ...active.persistence, revision } : undefined,
       },
       currentPageIndex: Math.min(useEditorStore.getState().currentPageIndex, Math.max(0, design.pages.length - 1)),

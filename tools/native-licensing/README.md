@@ -2059,3 +2059,26 @@ Control messages travel only over the child process's stdin/stdout and are not
 logged; no test control HTTP endpoint, browser storage state or mail token is
 saved. The helper executable references the test assembly and is never a
 publishable application artifact.
+
+
+The connected Designer workspace scenario also checks page guides against real
+HTTP/PostgreSQL persistence: ruler gestures, numeric positions, locks, reload,
+and company PVADP save/reopen. `pageGuideNativeChecks` records three directly
+invoked native check methods in the isolated host, separately from VSTest.
+`guides-nonprinting.json` compares an authenticated PDF export with and without
+guide metadata; its normalized raster RMSE must be zero. Personal guide visibility
+and smart snapping remain separate from document data and entitlement checks.
+
+The common-properties scenario edits a mixed-size text selection with one locked
+leaf, then unlocks it and applies a common font size. It verifies real API data,
+individual colors/content, affine matrices and guides, and reloads the saved
+selection for both private and company accounts. The required checkpoint is
+`workspace-multi-properties-real-persistence`; frontend tests separately cover
+one-step undo/redo, inherited locks, incompatible types and language scopes.
+
+The focus/history scenario verifies that focus changes neither persisted design
+nor personal panel preferences. Common-property edits are saved, restored via a
+named history jump and redo, and replaced by a new branch; reload retains the
+saved document and clears local undo/redo. Both accounts must produce
+`workspace-focus-history-real-persistence`. Saved versions remain independent of
+this session-local editing history.

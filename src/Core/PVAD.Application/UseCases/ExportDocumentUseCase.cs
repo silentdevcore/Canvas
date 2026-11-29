@@ -23,7 +23,9 @@ public sealed class ExportDocumentUseCase
                 $"Export format '{request.Format}' is not supported. Supported formats: {supported}");
         }
 
-        var data     = exporter.Export(request.Design, request.Options);
+        if (request.Design.Pages.SelectMany(page => page.Elements).Concat(request.Design.SharedElements).Any(element => element.LayoutTransform is not null))
+            throw new NotSupportedException("Transformed groups require the Designer PDF renderer or a native project file.");
+        var data     = exporter.Export(PVAD.Core.ProjectFormats.PvadLayerTree.ForRendering(request.Design), request.Options);
         var safeName = ExportFileNameSanitizer.Sanitize(request.Design.Name);
         var isPageArchive = request.Design.Pages.Count > 1 &&
             request.Format.EqualsAny("png", "jpeg", "tiff", "svg");

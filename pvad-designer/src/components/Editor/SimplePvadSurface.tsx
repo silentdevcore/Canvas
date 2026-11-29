@@ -1,3 +1,15 @@
+import { MultiSelectionInspector } from './MultiSelectionInspector';
+import { GuideControls } from './GuideControls';
+import { GuideOverlay } from './GuideOverlay';
+import { useGuideDrag } from '@/hooks/useGuideDrag';
+import { snapRectangle, type SnapIndicator } from '@/utils/smartSnap';
+import { layerCssTransform, transformedBounds, multiply, translate, type Affine } from '@/utils/layerTransform';
+import { layerFlags, leafIds, type LayerAction } from '@/utils/layerOperations';
+import type { LayerNode } from '@/utils/layerTree';
+import { LayerTreePanel } from './LayerTreePanel';
+import { WorkspaceViewMenu } from './WorkspaceViewMenu';
+import { WorkspaceHistory } from './WorkspaceHistory';
+import { useWorkspacePanels } from '@/hooks/useWorkspacePanels';
 import { PdfStatusBar } from './PdfStatusBar';
 import { PAGE_PRESETS } from '@/utils/pagePresets';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
@@ -149,7 +161,7 @@ interface SimplePvadSurfaceProps {
   currentPageIndex: number;
   sharedElements: SimpleElement[];
   onElementAdd: (element: SimpleElement) => void;
-  onElementUpdate: (id: string, updates: Partial<SimpleElement>) => void;
+  onElementUpdate: (id: string, updates: Partial<SimpleElement>, recordHistory?: boolean) => void;
   onElementDelete: (id: string) => void;
   onElementReorder: (id: string, direction: LayerDirection) => void;
   onPreview: () => void;
@@ -160,7 +172,7 @@ interface SimplePvadSurfaceProps {
   onPageSelect: (index: number) => void;
   onPageMove: (fromIndex: number, toIndex: number) => void;
   onSharedElementAdd: (element: SimpleElement) => void;
-  onSharedElementUpdate: (id: string, updates: Partial<SimpleElement>) => void;
+  onSharedElementUpdate: (id: string, updates: Partial<SimpleElement>, recordHistory?: boolean) => void;
   onSharedElementDelete: (id: string) => void;
   autosaveState?: AutosaveState;
   autosaveMessage?: string;
@@ -199,8 +211,10 @@ type DragState = {
   pointerOffsetY: number;
   startPointerX: number;
   startPointerY: number;
+  startX: number; startY: number;
   // present when dragging a multi-selection
-  multi?: { id: string; startX: number; startY: number }[];
+  multi?: { id: string; startX: number; startY: number; layoutTransform?: Affine }[];
+  groupBounds?: { x: number; y: number; width: number; height: number };
   isRtlSurface?: boolean;
   langKey?: string; // write to langOverrides[langKey] instead of root x/y when set
 };
@@ -580,9 +594,17 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 }) => {
   const { t, i18n } = useTranslation('editor');
   const { user } = useDesignerAuth();
+  const documentMode = useEditorStore(state => state.documentMode);
+  const pdfWorkspace = workspaceLayout && documentMode === 'pdf';
+  const panels = useWorkspacePanels(user?.id, user?.activeOrganizationId);
+  const gestureHistoryTaken = useRef(false);
+  const focusButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { panels.setFocusMode(false); }, [active, pdfWorkspace, template.id, panels.setFocusMode]);
   const canExtractPage = hasDesignerPermission(user, designerPermissions.pdfExport) && hasAccountCapability(user, 'export.json');
+  const [selectedGroup, setSelectedGroup] = useState<{ id: string; scope: string | null } | null>(null);
   const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
   const [selectedElementIds, setSelectedElementIds] = useState<Set<string>>(new Set());
+  const [snapIndicators, setSnapIndicators] = useState<SnapIndicator[]>([]);
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [resizeState, setResizeState] = useState<ResizeState | null>(null);
   const [rotateState, setRotateState] = useState<RotateState | null>(null);
@@ -596,12 +618,21 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     } catch { /* use defaults */ }
     return ['favorites', 'textData', 'formsInput', 'tablesCharts', 'mediaCodes', 'shapesLayout', 'documentNavigation'];
   });
-  const [toolPanelMode, setToolPanelMode] = useState<'elements' | 'content' | 'pages'>('elements');
+  const [libraryMode, setLibraryMode] = useState<'elements' | 'content'>('elements');
+  const [legacyToolPanelMode, setLegacyToolPanelMode] = useState<'elements' | 'content' | 'pages'>('elements');
+  const toolPanelMode = pdfWorkspace ? panels.active === 'elements' ? libraryMode : panels.active : legacyToolPanelMode;
+  const setToolPanelMode = (mode: 'elements' | 'content' | 'pages' | 'layers') => {
+    if (pdfWorkspace) {
+      if (mode === 'content' || mode === 'elements') { setLibraryMode(mode); panels.select('elements'); }
+      else panels.select(mode);
+    } else if (mode !== 'layers') setLegacyToolPanelMode(mode);
+  };
   const [elementSearch, setElementSearch] = useState('');
   const [linkedMargins, setLinkedMargins] = useState(true);
   const [linkedPadding, setLinkedPadding] = useState(true);
   const [inspectorContext, setInspectorContext] = useState<'page' | 'element'>('page');
   const [inspectorTab, setInspectorTab] = useState<'inspector' | 'layers' | 'properties'>('inspector');
+  const [groupClipboard, setGroupClipboard] = useState<{ node: LayerNode; elements: SimpleElement[]; shared: boolean } | null>(null);
   const [clipboard, setClipboard] = useState<SimpleElement | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; elementId: string | null } | null>(null);
   const [marqueeState, setMarqueeState] = useState<{ startX: number; startY: number; currentX: number; currentY: number; additive: boolean } | null>(null);
@@ -649,7 +680,10 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     );
   }, [pages, sharedElements]);
 
-  const documentMode = useEditorStore(state => state.documentMode);
+  useEffect(() => {
+    if (pdfWorkspace && inspectorTab === 'layers') setInspectorTab('inspector');
+  }, [pdfWorkspace, inspectorTab]);
+
   useEffect(() => {
     if (documentMode !== 'pdf' && toolPanelMode === 'pages') setToolPanelMode('elements');
   }, [documentMode, toolPanelMode]);
@@ -706,8 +740,20 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
 
-  const { pageSettings: documentPageSettings, updatePageSettings, applyPageLayoutToAll, resetActivePageLayout, settingsModifiedSinceExport, snapshotHistory, undo, redo, bulkReplaceContent, insertElements, insertPagesAfterCurrent, currentPreviewLanguage, setCurrentPreviewLanguage, helpModalOpen, setHelpModalOpen, setDocumentMode } = useEditorStore();
+  const { pageSettings: documentPageSettings, updatePageSettings, applyPageLayoutToAll, resetActivePageLayout, settingsModifiedSinceExport, snapshotHistory, undo, redo, undoStack, redoStack, bulkReplaceContent, insertElements, insertPagesAfterCurrent, currentPreviewLanguage, setCurrentPreviewLanguage, helpModalOpen, setHelpModalOpen, setDocumentMode } = useEditorStore();
   const activePage = pages[currentPageIndex];
+  const inheritedFlags = useMemo(() => new Map([...layerFlags(activePage?.layerTree), ...layerFlags(template.sharedLayerTree)]), [activePage?.layerTree, template.sharedLayerTree]);
+  useEffect(() => {
+    if (!selectedGroup) return;
+    if (selectedGroup.scope !== null && activePage?.id !== selectedGroup.scope) { setSelectedGroup(null); setSelectedElementId(null); setSelectedElementIds(new Set()); return; }
+    const tree = selectedGroup.scope === null ? template.sharedLayerTree : pages.find(page => page.id === selectedGroup.scope)?.layerTree;
+    const pending = [...(tree ?? [])]; let exists = false;
+    while (pending.length) { const node = pending.pop()!; if (node.kind === 'group') { if (node.id === selectedGroup.id) exists = true; pending.push(...node.children); } }
+    if (!exists) setSelectedGroup(null);
+  }, [pages, activePage?.id, template.sharedLayerTree, selectedGroup]);
+  const layerHidden = (element: SimpleElement) => !!element.hidden || !!inheritedFlags.get(element.id)?.hidden;
+  const layerLocked = (element: SimpleElement) => !!element.locked || !!inheritedFlags.get(element.id)?.locked;
+
   const pageSettings = useMemo(
     () => effectivePageSettings(documentPageSettings, activePage),
     [documentPageSettings, activePage],
@@ -715,7 +761,6 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   const hasPageLayoutOverride = Boolean(activePage?.layout);
   const pageWidth = pageSettings.width;
   const pageHeight = pageSettings.height;
-  const pdfWorkspace = workspaceLayout && documentMode === 'pdf';
   const { zoomLevel, setZoomLevel, fitPage, fitToPage } = usePageZoom(pageViewportRef, pageWidth, pageHeight, pdfWorkspace && active);
 
   const buildDesign = () => ({
@@ -841,6 +886,14 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     }
   };
 
+  const pageGuides = activePage?.guides ?? [];
+  const guideDrag = useGuideDrag({ pageRef: pageContentRef, pageId: activePage?.id ?? '', guides: pageGuides,
+    width: pageWidth, height: pageHeight, zoom: zoomLevel, rtl: isCurrentRtl, enabled: pdfWorkspace && active,
+    commit: (id, guides) => useEditorStore.getState().setPageGuides(id, guides) });
+  useEffect(() => { if (!panels.visible.guides || !active) guideDrag.cancel(); }, [panels.visible.guides, active]);
+
+  useEffect(() => { setDragState(null); setSnapIndicators([]); }, [active, activePage?.id, documentMode]);
+
   const snapValue = (value: number) =>
     pageSettings.snapToGrid
       ? Math.round(value / pageSettings.gridSize) * pageSettings.gridSize
@@ -860,6 +913,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     () => [...elements, ...sharedElements].find(el => el.id === selectedElementId) ?? null,
     [elements, sharedElements, selectedElementId]
   );
+  const multiSelectedElements = [...elements, ...sharedElements].filter(element => selectedElementIds.has(element.id));
+  const multiLockedIds = new Set(multiSelectedElements.filter(element => layerLocked(element)).map(element => element.id));
   const accessibilityIssues = useMemo(
     () => validateDesignerAccessibility(template, pages, sharedElements, pageSettings),
     [template, pages, sharedElements, pageSettings],
@@ -867,9 +922,9 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
   // Unified update/delete — routes to shared or page based on element identity
   const updateElementById = React.useCallback((id: string, updates: Partial<SimpleElement>) => {
-    if (sharedElements.some(el => el.id === id)) onSharedElementUpdate(id, updates);
-    else onElementUpdate(id, updates);
-  }, [sharedElements, onSharedElementUpdate, onElementUpdate]);
+    if (sharedElements.some(el => el.id === id)) onSharedElementUpdate(id, updates, !(dragState || resizeState || rotateState));
+    else onElementUpdate(id, updates, !(dragState || resizeState || rotateState));
+  }, [sharedElements, onSharedElementUpdate, onElementUpdate, dragState, resizeState, rotateState]);
 
   const deleteElementById = React.useCallback((id: string) => {
     if (sharedElements.some(el => el.id === id)) onSharedElementDelete(id);
@@ -1635,17 +1690,56 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
     const handlePointerMove = (event: PointerEvent) => {
       const point = getSurfacePoint(event.clientX, event.clientY);
+      if (!gestureHistoryTaken.current) {
+        if (Math.abs(point.x-dragState.startPointerX)+Math.abs(point.y-dragState.startPointerY) < 1e-8) return;
+        snapshotHistory('historyActions.move'); gestureHistoryTaken.current = true;
+      }
 
-      if (dragState.multi && dragState.multi.length > 1) {
+      if (pdfWorkspace && dragState.groupBounds) {
+        const bounds = dragState.groupBounds;
+        const dx = (point.x-dragState.startPointerX)*(dragState.isRtlSurface ? -1 : 1), dy = point.y-dragState.startPointerY;
+        const ids = new Set(dragState.multi?.map(item => item.id) ?? [dragState.id]);
+        const targets = [...elements, ...sharedElements].filter(element => !ids.has(element.id) && !layerHidden(element))
+          .map(element => transformedBounds([{ ...effectiveDocumentElement(element, currentPreviewLanguage) }]));
+        const snapped = snapRectangle({ ...bounds, x: bounds.x+dx, y: bounds.y+dy }, {
+          zoom: zoomLevel, width: pageWidth, height: pageHeight, targets,
+          guides: panels.visible.guides ? pageGuides : [], margins: pageSettings.margins,
+          smart: panels.smartSnapping, grid: pageSettings.snapToGrid ? pageSettings.gridSize : undefined, disabled: event.altKey,
+        });
+        const x = bounds.width <= pageWidth ? clamp(snapped.x, 0, pageWidth-bounds.width) : snapped.x;
+        const y = bounds.height <= pageHeight ? clamp(snapped.y, 0, pageHeight-bounds.height) : snapped.y;
+        const deltaX = x-bounds.x, deltaY = y-bounds.y;
+        setSnapIndicators(snapped.indicators.filter(indicator => Math.abs((indicator.axis === 'x' ? x-snapped.x : y-snapped.y)) < 1e-7));
+        const moving = dragState.multi ?? [{ id: dragState.id, startX: dragState.startX, startY: dragState.startY }];
+        for (const item of moving) {
+          if ('layoutTransform' in item && item.layoutTransform) updateElementById(item.id, { layoutTransform: multiply(translate(deltaX, deltaY), item.layoutTransform) });
+          else applyPosUpdate(item.id, { x: item.startX+deltaX, y: item.startY+deltaY }, dragState.langKey);
+        }
+        return;
+      }
+
+      if (dragState.multi && dragState.multi.length > 0) {
         const dx = point.x - dragState.startPointerX;
         const dy = point.y - dragState.startPointerY;
-        const dxStored = dragState.isRtlSurface ? -dx : dx;
-        dragState.multi.forEach(({ id, startX, startY }) => {
+        let dxStored = dragState.isRtlSurface ? -dx : dx;
+        let dyStored = dy;
+        if (selectedGroup && !dragState.groupBounds) {
+          const bounds = dragState.multi.map(item => ({ ...item, element: [...elements, ...sharedElements].find(element => element.id === item.id)! }));
+          dxStored = clamp(dxStored, -Math.min(...bounds.map(item => item.startX)), pageWidth - Math.max(...bounds.map(item => item.startX + item.element.width)));
+          dyStored = clamp(dyStored, -Math.min(...bounds.map(item => item.startY)), pageHeight - Math.max(...bounds.map(item => item.startY + item.element.height)));
+        }
+        if (dragState.groupBounds) {
+          const bounds = dragState.groupBounds;
+          dxStored = clamp(dxStored, -bounds.x, pageWidth-bounds.x-bounds.width);
+          dyStored = clamp(dyStored, -bounds.y, pageHeight-bounds.y-bounds.height);
+        }
+        dragState.multi.forEach(({ id, startX, startY, layoutTransform }) => {
+          if (layoutTransform) { updateElementById(id, { layoutTransform: multiply(translate(dxStored, dyStored), layoutTransform) }); return; }
           const el = [...elements, ...sharedElements].find(e => e.id === id);
           if (!el) return;
           const patch = {
-            x: Math.round(clamp(startX + dxStored, 0, pageWidth - el.width)),
-            y: Math.round(clamp(startY + dy, 0, pageHeight - el.height)),
+            x: selectedGroup ? startX + dxStored : Math.round(clamp(startX + dxStored, 0, pageWidth - el.width)),
+            y: selectedGroup ? startY + dyStored : Math.round(clamp(startY + dyStored, 0, pageHeight - el.height)),
           };
           applyPosUpdate(id, patch, dragState.langKey);
         });
@@ -1664,16 +1758,18 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       }
     };
 
-    const handlePointerUp = () => setDragState(null);
+    const handlePointerUp = () => { setDragState(null); setSnapIndicators([]); };
 
     window.addEventListener('pointermove', handlePointerMove);
     window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
     };
-  }, [dragState, elements, sharedElements, updateElementById]);
+  }, [dragState, selectedGroup, elements, sharedElements, updateElementById, pdfWorkspace, zoomLevel, pageWidth, pageHeight, currentPreviewLanguage, pageGuides, panels.smartSnapping, panels.visible.guides, pageSettings.margins, pageSettings.snapToGrid, pageSettings.gridSize]);
 
   useEffect(() => {
     if (!resizeState) return;
@@ -1705,6 +1801,10 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       width = Math.min(width, pageWidth - x);
       height = Math.min(height, pageHeight - y);
 
+      if (!gestureHistoryTaken.current) {
+        if (Math.round(x) === startX && Math.round(y) === startY && Math.round(width) === startWidth && Math.round(height) === startHeight) return;
+        snapshotHistory('historyActions.resize'); gestureHistoryTaken.current = true;
+      }
       applyPosUpdate(resizeState.id, {
         x: Math.round(x), y: Math.round(y),
         width: Math.round(width), height: Math.round(height),
@@ -1732,6 +1832,10 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       if (newRotation < 0) newRotation += 360;
       const element = [...elements, ...sharedElements].find(el => el.id === rotateState.id);
       if (!element) return;
+      if (!gestureHistoryTaken.current) {
+        if (newRotation === rotateState.startAngle) return;
+        snapshotHistory('historyActions.rotate'); gestureHistoryTaken.current = true;
+      }
       if (rotateState.langKey) {
         applyPosUpdate(rotateState.id, { rotation: newRotation }, rotateState.langKey);
       } else {
@@ -1889,8 +1993,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   ) => {
     event.stopPropagation();
     if (event.button !== 0) return;
-    if (element.locked) return;
-    snapshotHistory();
+    if (layerLocked(element) || element.layoutTransform) return;
+    gestureHistoryTaken.current = false;
     const point = getSurfacePoint(event.clientX, event.clientY);
     const effPos = getEffectivePos(element);
     const langKey = isMultilingual && !scopeShowAll && currentPreviewLanguage ? currentPreviewLanguage : undefined;
@@ -1910,8 +2014,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   const handleRotatePointerDown = (event: React.PointerEvent, element: SimpleElement) => {
     event.stopPropagation();
     if (event.button !== 0) return;
-    if (element.locked) return;
-    snapshotHistory();
+    if (layerLocked(element) || element.layoutTransform) return;
+    gestureHistoryTaken.current = false;
     const effPos = getEffectivePos(element);
     const displayX = isCurrentRtl ? pageWidth - effPos.x - effPos.width : effPos.x;
     const centerX = displayX + effPos.width / 2;
@@ -1933,6 +2037,39 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     if (!active) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement).tagName;
+      const target = event.target as HTMLElement;
+      const editing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || target.isContentEditable;
+      if (pdfWorkspace && !editing && (event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'f') {
+        event.preventDefault(); panels.setFocusMode(!panels.focusMode); focusButtonRef.current?.focus(); return;
+      }
+      if (pdfWorkspace && panels.focusMode && event.key === 'Escape' && !editing && !event.defaultPrevented
+        && !dragState && !resizeState && !rotateState && !guideDrag.preview && !target.closest('details[open], [role="dialog"]')) {
+        event.preventDefault(); panels.setFocusMode(false); focusButtonRef.current?.focus(); return;
+      }
+
+      if (target.closest('[role="tree"]') && !((event.ctrlKey || event.metaKey) && ['z', 'y'].includes(event.key.toLowerCase()))) return;
+      if (selectedGroup && tag === 'BUTTON' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Delete', 'Backspace'].includes(event.key)) return;
+      if ((event.ctrlKey || event.metaKey) && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && !(event.target as HTMLElement).isContentEditable) {
+        if (event.key.toLowerCase() === 'v' && groupClipboard) {
+          event.preventDefault(); runLayerAction(groupClipboard.shared ? null : pages[currentPageIndex].id, { type: 'paste', node: groupClipboard.node, elements: groupClipboard.elements }); return;
+        }
+        if (event.key.toLowerCase() === 'c' && selectedGroup) {
+          const source = selectedGroup.scope === null ? sharedElements : pages.find(page => page.id === selectedGroup.scope)?.elements ?? [];
+          const tree = selectedGroup.scope === null ? template.sharedLayerTree : pages.find(page => page.id === selectedGroup.scope)?.layerTree;
+          const pending = [...(tree ?? [])];
+          while (pending.length) { const node = pending.pop()!; if (node.kind === 'group') {
+            if (node.id === selectedGroup.id) { event.preventDefault(); const ids = new Set(leafIds(node.children)); setGroupClipboard({ node: structuredClone(node), elements: structuredClone(source.filter(element => ids.has(element.id))), shared: selectedGroup.scope === null }); setClipboard(null); return; }
+            pending.push(...node.children);
+          } }
+        }
+      }
+      if (selectedGroup && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag) && !(event.target as HTMLElement).isContentEditable) {
+        const id = selectedGroup.id; const scope = selectedGroup.scope;
+        if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); runLayerAction(scope, { type: 'delete', id }); return; }
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'd') { event.preventDefault(); runLayerAction(scope, { type: 'duplicate', id }); return; }
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) { event.preventDefault(); const step = event.shiftKey ? 10 : 1;
+          runLayerAction(scope, { type: 'move', id, dx: event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0, dy: event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0 }); return; }
+      }
 
       if (event.key === 'F1') {
         event.preventDefault();
@@ -1959,28 +2096,31 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
         }
       }
 
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (event.target as HTMLElement).isContentEditable) return;
 
       if (event.metaKey || event.ctrlKey) {
         const k = event.key.toLowerCase();
         if (k === 'z') {
           event.preventDefault();
+          if (dragState || resizeState || rotateState || guideDrag.preview) return;
           if (event.shiftKey) redo(); else undo();
           return;
         }
         if (k === 'y') {
           event.preventDefault();
+          if (dragState || resizeState || rotateState || guideDrag.preview) return;
           redo();
           return;
         }
         if (k === 'a') {
-          event.preventDefault();
+          event.preventDefault(); setSelectedGroup(null);
           const all = [...elements, ...sharedElements];
           setSelectedElementIds(new Set(all.map(e => e.id)));
           if (all.length > 0) setSelectedElementId(all[all.length - 1].id);
           return;
         }
         if (k === 'c' && selectedElement) {
+          setGroupClipboard(null);
           setClipboard(selectedElement);
           return;
         }
@@ -2031,7 +2171,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
         case 'ArrowLeft':
         case 'ArrowRight': {
           event.preventDefault();
-          if (selectedElement.locked) break;
+          if (layerLocked(selectedElement)) break;
           const step = event.shiftKey ? 10 : 1;
           const dx = event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0;
           const dy = event.key === 'ArrowUp'   ? -step : event.key === 'ArrowDown'  ? step : 0;
@@ -2046,7 +2186,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [active, selectedElement, deleteElementById, updateElementById, onElementAdd, pageWidth, pageHeight, undo, redo, elements, sharedElements, clipboard, drawingMode, setHelpModalOpen]);
+  }, [pdfWorkspace, panels.focusMode, panels.setFocusMode, dragState, resizeState, rotateState, guideDrag.preview, active, selectedGroup, selectedElement, deleteElementById, updateElementById, onElementAdd, pageWidth, pageHeight, undo, redo, elements, sharedElements, clipboard, groupClipboard, drawingMode, setHelpModalOpen]);
 
   const startDrawGhost = (clientX: number, clientY: number) => {
     const point = getSurfacePoint(clientX, clientY);
@@ -2222,12 +2362,14 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
   const selectOne = (id: string) => {
+    setSelectedGroup(null);
     if (pdfWorkspace) setInspectorContext('element');
     setSelectedElementId(id);
     setSelectedElementIds(new Set([id]));
   };
 
   const toggleMultiSelect = (id: string) => {
+    setSelectedGroup(null);
     if (pdfWorkspace) setInspectorContext('element');
     setSelectedElementId(id);
     setSelectedElementIds(prev => {
@@ -2238,6 +2380,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   };
 
   const clearSelection = () => {
+    setSelectedGroup(null);
     setSelectedElementId(null);
     setSelectedElementIds(new Set());
   };
@@ -2253,7 +2396,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
     if (pdfWorkspace) setInspectorContext('element');
 
-    if (element.locked) {
+    if (layerLocked(element)) {
       selectOne(element.id);
       return;
     }
@@ -2264,7 +2407,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       return;
     }
 
-    snapshotHistory();
+    if (selectedGroup && [...selectedElementIds].some(id => { const child = [...elements, ...sharedElements].find(item => item.id === id); return child && layerLocked(child); })) return;
+    gestureHistoryTaken.current = false;
     const point = getSurfacePoint(event.clientX, event.clientY);
 
     const langKey = isMultilingual && !scopeShowAll && currentPreviewLanguage ? currentPreviewLanguage : undefined;
@@ -2272,13 +2416,13 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     // Build multi-drag payload when this element is part of an existing multi-selection
     const isInMultiSel = selectedElementIds.size > 1 && selectedElementIds.has(element.id);
     const allEls = [...elements, ...sharedElements];
-    const multi = isInMultiSel
-      ? [...selectedElementIds].map(id => {
+    const multi = isInMultiSel || element.layoutTransform
+      ? (isInMultiSel ? [...selectedElementIds] : [element.id]).map(id => {
           const el = allEls.find(e => e.id === id);
           if (!el) return null;
           const pos = getEffectivePos(el);
-          return { id, startX: pos.x, startY: pos.y };
-        }).filter(Boolean) as { id: string; startX: number; startY: number }[]
+          return { id, startX: pos.x, startY: pos.y, layoutTransform: el.layoutTransform };
+        }).filter(Boolean) as { id: string; startX: number; startY: number; layoutTransform?: Affine }[]
       : undefined;
 
     if (!isInMultiSel) selectOne(element.id);
@@ -2292,6 +2436,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       startPointerX: point.x,
       startPointerY: point.y,
       multi,
+      groupBounds: transformedBounds(multi ? multi.map(item => { const child = allEls.find(element => element.id === item.id)!; return { ...child, ...getEffectivePos(child) }; }) : [{ ...element, ...pos }]),
+      startX: pos.x, startY: pos.y,
       isRtlSurface: isCurrentRtl,
       langKey,
     });
@@ -2410,6 +2556,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
   const updateSelectedElement = (updates: Partial<SimpleElement>) => {
     if (!selectedElementId) return;
+    if (inheritedFlags.get(selectedElementId)?.locked) return;
     updateElementById(selectedElementId, updates);
   };
 
@@ -2506,9 +2653,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                       top: position.y,
                       width: position.width,
                       height: position.height,
-                      transform: getEffectiveRotation(element)
-                        ? `rotate(${getEffectiveRotation(element)}deg)`
-                        : undefined,
+                      transform: layerCssTransform({ ...element, ...position }, 1, getEffectiveRotation(element)),
+                      transformOrigin: 'center center',
                     }}
                   >
                     <ElementBoundary name={element.name}>{renderElement(element, pageIndex)}</ElementBoundary>
@@ -2909,8 +3055,132 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     </>
   );
 
+  const runLayerAction = (scope: string | null, action: LayerAction) => {
+    if (action.type === 'reparent' && !window.confirm(t('layerGroups.confirmOrder'))) return;
+    try {
+      let selected: string;
+      try { selected = useEditorStore.getState().applyLayerAction(scope, action); }
+      catch (error) {
+        if (action.type === 'group' && error instanceof Error && error.message === 'layerGroups.orderConflict' && window.confirm(t('layerGroups.confirmOrder'))) {
+          selected = useEditorStore.getState().applyLayerAction(scope, { ...action, allowReorder: true });
+        } else throw error;
+      }
+      const current = useEditorStore.getState().currentTemplate;
+      const tree = scope === null ? current?.sharedLayerTree : current?.pages.find(page => page.id === scope)?.layerTree;
+      const pending = [...(tree ?? [])]; let group: Extract<LayerNode, { kind: 'group' }> | undefined;
+      while (pending.length) { const node = pending.pop()!; if (node.kind === 'group') { if (node.id === selected) group = node; pending.push(...node.children); } }
+      const ids = group ? leafIds(group.children) : selected ? [selected] : [];
+      setSelectedGroup(group ? { id: group.id, scope } : null);
+      setSelectedElementIds(new Set(ids)); setSelectedElementId(ids[0] ?? null);
+      if (ids.length) setInspectorContext('element');
+    } catch (error) { notify.error(t(error instanceof Error ? error.message : 'layerGroups.failed', { defaultValue: t('layerGroups.failed') })); }
+  };
+
+  const legacyLayerPanel = (
+            <div className="editor-layers-panel">
+              {/* Shared header/footer elements */}
+              {sharedElements.length > 0 && (
+                <>
+                  <div className="editor-layers-section-header">
+                    <FiLink size={10} /> {t('layers.allPagesHeaderFooter')}
+                  </div>
+                  {[...sharedElements].reverse().map((el, i) => {
+                    const isPrimary = el.id === selectedElementId;
+                    return (
+                      <div key={el.id}
+                        className={`editor-layer-row is-shared${isPrimary ? ' is-primary' : ''}`}
+                        onClick={() => selectOne(el.id)}
+                      >
+                        <span className="editor-layer-row-index">S{sharedElements.length - i}</span>
+                        <span className="editor-layer-row-name">{el.name || ELEMENT_TYPE_LABELS[el.type] || el.type}</span>
+                        <div className="editor-layer-row-actions">
+                          <button title={el.hidden ? t('layers.show') : t('layers.hide')}
+                            className={`editor-layer-icon-btn${el.hidden ? ' dimmed' : ''}`}
+                            onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { hidden: !el.hidden }); }}>
+                            <FiEye size={12} /></button>
+                          <button title={el.locked ? t('layers.unlock') : t('layers.lock')}
+                            className={`editor-layer-icon-btn${el.locked ? ' dimmed' : ''}`}
+                            onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { locked: !el.locked }); }}>
+                            {el.locked ? <FiLock size={12} /> : <FiUnlock size={12} />}</button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <div className="editor-layers-section-header" style={{ marginTop: 4 }}>
+                    <FiFileText size={10} /> {t('layers.pageHeading', { number: currentPageIndex + 1 })}
+                  </div>
+                </>
+              )}
+              {elements.length === 0 && sharedElements.length === 0 && (
+                <p className="editor-layers-empty">{t('layers.noElementsYet')}</p>
+              )}
+              {elements.length === 0 && sharedElements.length > 0 && (
+                <p className="editor-layers-empty" style={{ fontSize: 10 }}>{t('layers.noElementsOnPageYet')}</p>
+              )}
+              {[...elements].reverse().map((el, i) => {
+                const isPrimary = el.id === selectedElementId;
+                const isInMulti = selectedElementIds.has(el.id);
+                return (
+                  <div
+                    key={el.id}
+                    className={`editor-layer-row${isPrimary ? ' is-primary' : isInMulti ? ' is-multi' : ''}`}
+                    onClick={(e) => e.shiftKey ? toggleMultiSelect(el.id) : selectOne(el.id)}
+                    title={t('layers.shiftClickMultiSelect')}
+                  >
+                    <span className="editor-layer-row-index">{elements.length - i}</span>
+                    <span className="editor-layer-row-name">
+                      {el.name || ELEMENT_TYPE_LABELS[el.type] || el.type}
+                      {el.elementLanguage && (
+                        <span style={{
+                          marginLeft: 4, fontSize: 9, padding: '1px 4px', borderRadius: 3,
+                          background: '#ede9fe', color: '#4c1d95', fontFamily: 'monospace',
+                        }}>
+                          {el.elementLanguage.toUpperCase()}
+                        </span>
+                      )}
+                    </span>
+                    <div className="editor-layer-row-actions">
+                      <button
+                        title={el.hidden ? t('layers.show') : t('layers.hide')}
+                        className={`editor-layer-icon-btn${el.hidden ? ' dimmed' : ''}`}
+                        onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { hidden: !el.hidden }); }}
+                      ><FiEye size={12} /></button>
+                      <button
+                        title={el.locked ? t('layers.unlock') : t('layers.lock')}
+                        className={`editor-layer-icon-btn${el.locked ? ' dimmed' : ''}`}
+                        onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { locked: !el.locked }); }}
+                      >{el.locked ? <FiLock size={12} /> : <FiUnlock size={12} />}</button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+  );
+
+  const layerPanel = pdfWorkspace ? <LayerTreePanel key={`${user?.id}:${user?.activeOrganizationId}:${template.id}`}
+    storageKey={user?.id ? `pvad.layer-tree.v1:${encodeURIComponent(user.id)}:${encodeURIComponent(user.activeOrganizationId ?? "")}:${encodeURIComponent(template.id)}` : undefined} name={template.name}
+    pages={pages} sharedElements={sharedElements} sharedLayerTree={template.sharedLayerTree}
+    currentPage={currentPageIndex} selected={selectedElementIds} primary={selectedElementId}
+    selectedGroup={selectedGroup?.id}
+    onGroup={(group, page) => {
+      if (page !== undefined && page !== currentPageIndex) onPageSelect(page);
+      setSelectedGroup({ id: group.id, scope: page === undefined ? null : pages[page].id });
+      const ids = leafIds(group.children); setSelectedElementIds(new Set(ids)); setSelectedElementId(ids[0] ?? null);
+    }}
+    onAction={(page, action) => runLayerAction(page === undefined ? null : pages[page].id, action)}
+    onPage={index => { if (index !== currentPageIndex) { clearSelection(); onPageSelect(index); } }}
+    onSelect={(element, page, additive) => {
+      const changingPage = page !== undefined && page !== currentPageIndex;
+      if (changingPage) onPageSelect(page);
+      if (additive && !changingPage) toggleMultiSelect(element.id); else selectOne(element.id);
+    }}
+    onUpdate={(element, page, patch) => {
+      if (page !== undefined && page !== currentPageIndex) { onPageSelect(page); selectOne(element.id); }
+      updateElementById(element.id, patch);
+    }} /> : legacyLayerPanel;
+
   return (
-    <div className={`editor-shell${workspaceLayout && documentMode === 'pdf' ? ' editor-shell--pdf-workspace' : ''}`}>
+    <div data-focus-mode={pdfWorkspace && panels.focusMode || undefined} className={`editor-shell${workspaceLayout && documentMode === 'pdf' ? ' editor-shell--pdf-workspace' : ''}`}>
       <div className="editor-mobile-overlay" aria-hidden="true">
         <div className="editor-mobile-overlay-inner">
           <span className="editor-mobile-overlay-icon">🖥</span>
@@ -3055,6 +3325,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             <button
               className="editor-icon-button"
               title={t('topbar.undo')}
+              disabled={undoStack.length === 0 || Boolean(dragState || resizeState || rotateState || guideDrag.preview)}
               onClick={undo}
             >
               <FiRefreshCw style={{ transform: 'scaleX(-1)' }} />
@@ -3062,6 +3333,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             <button
               className="editor-icon-button"
               title={t('topbar.redo')}
+              disabled={redoStack.length === 0 || Boolean(dragState || resizeState || rotateState || guideDrag.preview)}
               onClick={redo}
             >
               <FiRefreshCw />
@@ -3114,6 +3386,11 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
           >
             <FiHelpCircle />
           </motion.button>}
+          {pdfWorkspace && <WorkspaceViewMenu focusMode={panels.focusMode} visible={panels.visible} onToggle={panels.toggle} onReset={panels.reset} smartSnapping={panels.smartSnapping} onToggleSnapping={panels.toggleSnapping} />}
+          {pdfWorkspace && <button type="button" ref={focusButtonRef} className="editor-focus-button"
+            aria-pressed={panels.focusMode} aria-keyshortcuts="Control+Shift+F Meta+Shift+F" title={t('workspaceFocus.shortcut')}
+            onClick={() => panels.setFocusMode(!panels.focusMode)}>{t(panels.focusMode ? 'workspaceFocus.exit' : 'workspaceFocus.enter')}</button>}
+          {pdfWorkspace && <WorkspaceHistory disabled={Boolean(dragState || resizeState || rotateState || guideDrag.preview)} />}
           {pdfWorkspace && workspaceActions ? workspaceActions : (
           <motion.button
             className="editor-primary-button"
@@ -3131,11 +3408,13 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
       <main
         ref={workspaceRef}
         className="editor-workspace"
+        data-left-hidden={pdfWorkspace && (!panels.leftVisible || panels.focusMode) || undefined}
+        data-properties-hidden={pdfWorkspace && (!panels.visible.properties || panels.focusMode) || undefined}
       >
-        <aside className="editor-panel editor-tool-panel" aria-label="Element tools">
+        <aside hidden={pdfWorkspace && (!panels.leftVisible || panels.focusMode)} className="editor-panel editor-tool-panel" aria-label="Element tools">
           <div className="editor-panel-heading">
-            {pdfWorkspace && toolPanelMode === 'pages' ? <FiFileText /> : <FiPlus />}
-            <span>{t(pdfWorkspace && toolPanelMode === 'pages' ? 'pagePanel.pagesTab' : 'toolPanel.addElements')}</span>
+            {pdfWorkspace && toolPanelMode === 'layers' ? <FiLayers /> : pdfWorkspace && toolPanelMode === 'pages' ? <FiFileText /> : <FiPlus />}
+            <span>{t(pdfWorkspace ? `workspacePanels.${panels.active}` : 'toolPanel.addElements')}</span>
           </div>
 
           {documentMode === 'pdf' && wordElementsOnSurface && (
@@ -3143,28 +3422,26 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               {t('toolPanel.wordOnlyWarning')}
             </div>
           )}
-          <div className="editor-tool-mode" role="tablist" aria-label={t('toolPanel.libraryMode')}>
-            <button type="button" role="tab" aria-selected={toolPanelMode === 'elements'} className={toolPanelMode === 'elements' ? 'is-active' : ''} onClick={() => setToolPanelMode('elements')}>
-              {t('toolPanel.elements')}
-            </button>
-            <button type="button" role="tab" aria-selected={toolPanelMode === 'content'} className={toolPanelMode === 'content' ? 'is-active' : ''} onClick={() => setToolPanelMode('content')}>
-              {t('toolPanel.content')}
-            </button>
-            {pdfWorkspace && <button type="button" role="tab" aria-selected={toolPanelMode === 'pages'} className={toolPanelMode === 'pages' ? 'is-active' : ''} onClick={() => setToolPanelMode('pages')}>
-              {t('pagePanel.pagesTab')}
-            </button>}
-          </div>
+          {pdfWorkspace && <div className="editor-tool-mode" role="group" aria-label={t('workspacePanels.navigation')}>
+            {(['elements', 'pages', 'layers'] as const).filter(panel => panels.visible[panel]).map(panel =>
+              <button key={panel} type="button" aria-pressed={panels.active === panel} className={panels.active === panel ? 'is-active' : ''}
+                onClick={() => panels.select(panel)}>{t(`workspacePanels.${panel}`)}</button>)}
+          </div>}
+          {(!pdfWorkspace || panels.active === 'elements') && <div className="editor-tool-mode" role="group" aria-label={t('toolPanel.libraryMode')}>
+            <button type="button" aria-pressed={toolPanelMode === 'elements'} className={toolPanelMode === 'elements' ? 'is-active' : ''} onClick={() => setToolPanelMode('elements')}>{t('toolPanel.elements')}</button>
+            <button type="button" aria-pressed={toolPanelMode === 'content'} className={toolPanelMode === 'content' ? 'is-active' : ''} onClick={() => setToolPanelMode('content')}>{t('toolPanel.content')}</button>
+          </div>}
 
-          {pdfWorkspace && toolPanelMode === 'pages' ? (
+          {pdfWorkspace && toolPanelMode === 'layers' ? layerPanel : pdfWorkspace && toolPanelMode === 'pages' ? (
             <PdfPageNavigator pages={pages} current={currentPageIndex}
               layout={page => effectivePageSettings(documentPageSettings, page)}
               preview={(page, index) => {
                 const settings = effectivePageSettings(documentPageSettings, page);
                 return <>
-                  {[...page.elements, ...sharedElements].filter(element => !element.hidden && elementMatchesDocumentLanguage(element, currentPreviewLanguage)).map(element => {
+                  {[...page.elements, ...sharedElements].filter(element => !element.hidden && !(layerFlags(page.layerTree).get(element.id)?.hidden || layerFlags(template.sharedLayerTree).get(element.id)?.hidden) && elementMatchesDocumentLanguage(element, currentPreviewLanguage)).map(element => {
                     const position = getEffectivePos(element);
                     return <div key={element.id} style={{ position: 'absolute', left: isCurrentRtl ? settings.width - position.x - position.width : position.x,
-                      top: position.y, width: position.width, height: position.height, overflow: 'hidden', transform: `rotate(${getEffectiveRotation(element)}deg)` }}>
+                      top: position.y, width: position.width, height: position.height, overflow: 'hidden', transform: layerCssTransform({ ...element, ...position }, 1, getEffectiveRotation(element), isCurrentRtl ? settings.width : undefined) }}>
                       <ElementBoundary name={element.name}><DocumentElementRenderer element={{ ...effectiveDocumentElement(element, currentPreviewLanguage), id: `thumbnail-${page.id}-${element.id}` }}
                         pageIndex={index} pageCount={pages.length} pageHeight={settings.height} resolveContent={resolveContent} now={renderInstant} /></ElementBoundary>
                     </div>;
@@ -3261,13 +3538,13 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             <ContentLibraryPanel documentMode={documentMode} onInsert={insertLibraryContent} />
           )}
 
-          <div className="editor-layer-summary">
+          {(!pdfWorkspace || panels.active !== 'layers') && <div className="editor-layer-summary">
             <div>
               <FiLayers />
               <span>{t('toolPanel.layers')}</span>
             </div>
             <strong>{elements.length}</strong>
-          </div>
+          </div>}
         </aside>
 
         <section ref={stageRef} className="editor-stage" aria-label={t('canvasStage.ariaLabel')}>
@@ -3314,7 +3591,8 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
           <div className={pdfWorkspace ? 'editor-ruler-workspace' : 'editor-viewport-shell'}>
           {pdfWorkspace && <DocumentRulers viewportRef={pageViewportRef} pageRef={pageContentRef}
-            width={pageWidth} height={pageHeight} zoom={zoomLevel} unit={pageSettings.unit} />}
+            width={pageWidth} height={pageHeight} zoom={zoomLevel} unit={pageSettings.unit}
+            onGuideStart={(axis, event) => { if (!panels.visible.guides) panels.toggle('guides'); guideDrag.start(axis, event); }} />}
           <div
             ref={pageViewportRef}
             className="editor-page-viewport"
@@ -3370,6 +3648,11 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               />
             )}
             <div className="editor-page-content" ref={pageContentRef}>
+              {pdfWorkspace && panels.visible.guides && <GuideOverlay guides={pageGuides} preview={guideDrag.preview} indicators={snapIndicators}
+                width={pageWidth} height={pageHeight} zoom={zoomLevel} rtl={isCurrentRtl} unit={pageSettings.unit}
+                onStart={guideDrag.start} onChange={guides => useEditorStore.getState().setPageGuides(activePage.id, guides)} />}
+              {pdfWorkspace && !panels.visible.guides && <GuideOverlay guides={[]} preview={null} indicators={snapIndicators}
+                width={pageWidth} height={pageHeight} zoom={zoomLevel} rtl={isCurrentRtl} unit={pageSettings.unit} onStart={guideDrag.start} onChange={() => undefined} />}
               {/* Margin safe-zone guide */}
               {pageSettings.showMarginGuide && (
                 <div
@@ -3494,10 +3777,11 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 .map((element, index) => (
                 <motion.div
                   key={element.id}
+                  transformTemplate={(_, generated) => element.layoutTransform ? layerCssTransform({ ...element, ...getEffectivePos(element) }, 1, getEffectiveRotation(element), isCurrentRtl ? pageWidth : undefined) : generated}
                   initial={{ opacity: 0, scale: 0.96, y: 16 }}
                   animate={{ opacity: 1, scale: 1, y: 0, rotate: getEffectiveRotation(element) }}
                   transition={{ duration: 0.24, delay: index * 0.04, rotate: { duration: 0 } }}
-                  className={`editor-canvas-element ${selectedElementId === element.id ? 'is-selected' : selectedElementIds.has(element.id) ? 'is-multi-selected' : ''} ${element.locked ? 'is-locked' : ''} ${element.hidden ? 'is-hidden' : ''}`}
+                  className={`editor-canvas-element ${selectedElementId === element.id ? 'is-selected' : selectedElementIds.has(element.id) ? 'is-multi-selected' : ''} ${layerLocked(element) ? 'is-locked' : ''} ${layerHidden(element) ? 'is-hidden' : ''}`}
                   data-element-id={element.id}
                   style={(() => { const ep = getEffectivePos(element); return {
                     left: isCurrentRtl ? pageWidth - ep.x - ep.width : ep.x,
@@ -3511,7 +3795,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                   }}
                 >
                   <ElementBoundary name={element.name}>{renderElement(element)}</ElementBoundary>
-                  {selectedElementId === element.id && !element.locked && (
+                  {selectedElementId === element.id && !layerLocked(element) && !selectedGroup && !element.layoutTransform && (
                     <>
                       {([
                         { handle: 'nw' as ResizeHandle, style: { top: -4, left: -4, cursor: 'nw-resize' } },
@@ -3544,10 +3828,11 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               {sharedElements.filter(element => elementMatchesDocumentLanguage(element, currentPreviewLanguage)).map((element, index) => (
                 <motion.div
                   key={element.id}
+                  transformTemplate={(_, generated) => element.layoutTransform ? layerCssTransform({ ...element, ...getEffectivePos(element) }, 1, getEffectiveRotation(element), isCurrentRtl ? pageWidth : undefined) : generated}
                   initial={{ opacity: 0, scale: 0.96, y: 16 }}
                   animate={{ opacity: 1, scale: 1, y: 0, rotate: getEffectiveRotation(element) }}
                   transition={{ duration: 0.24, delay: index * 0.04, rotate: { duration: 0 } }}
-                  className={`editor-canvas-element is-shared ${selectedElementId === element.id ? 'is-selected' : ''} ${element.locked ? 'is-locked' : ''} ${element.hidden ? 'is-hidden' : ''}`}
+                  className={`editor-canvas-element is-shared ${selectedElementId === element.id ? 'is-selected' : ''} ${layerLocked(element) ? 'is-locked' : ''} ${layerHidden(element) ? 'is-hidden' : ''}`}
                   data-element-id={element.id}
                   style={(() => { const ep = getEffectivePos(element); return { left: isCurrentRtl ? pageWidth - ep.x - ep.width : ep.x, top: ep.y, width: ep.width, height: ep.height }; })()}
                   onPointerDown={(event) => handleElementPointerDown(event, element)}
@@ -3555,7 +3840,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                   onClick={(event) => { event.stopPropagation(); setSelectedElementId(element.id); }}
                 >
                   <ElementBoundary name={element.name}>{renderElement(element)}</ElementBoundary>
-                  {selectedElementId === element.id && !element.locked && (
+                  {selectedElementId === element.id && !layerLocked(element) && !selectedGroup && !element.layoutTransform && (
                     <>
                       {([
                         { handle: 'nw' as ResizeHandle, style: { top: -4, left: -4, cursor: 'nw-resize' } },
@@ -3728,7 +4013,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
 
         </section>
 
-        <aside ref={inspectorRef} className="editor-panel editor-inspector-panel" aria-label={t('inspector.ariaLabel')}>
+        <aside hidden={pdfWorkspace && (!panels.visible.properties || panels.focusMode)} ref={inspectorRef} className="editor-panel editor-inspector-panel" aria-label={t('inspector.ariaLabel')}>
           {pdfWorkspace && (
             <div className="editor-inspector-context" role="group" aria-label={t('inspector.contextView')}>
               <button type="button" title={settingsModifiedSinceExport ? t('topbar.pageSettingsPending') : t('topbar.pageSettings')}
@@ -3754,14 +4039,14 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                 <span className="editor-settings-badge">●</span>
               )}
             </button>}
-            <button
+            {!pdfWorkspace && <button
               className={`editor-inspector-tab${inspectorTab === 'layers' ? ' active' : ''}`}
               aria-pressed={inspectorTab === 'layers'}
               onClick={() => setInspectorTab('layers')}
             >
               <FiLayers size={12} /> {t('inspector.layersTab')}
               {elements.length > 0 && <span className="editor-layer-count">{elements.length}</span>}
-            </button>
+            </button>}
             {(pageSettings.activeLanguages ?? []).length >= 1 && (
               <button
                 className={`editor-inspector-tab${inspectorTab === 'properties' ? ' active' : ''}`}
@@ -3777,86 +4062,10 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
           </div>
 
           {/* ── Layers tab ── */}
-          {inspectorTab === 'layers' && (
-            <div className="editor-layers-panel">
-              {/* Shared header/footer elements */}
-              {sharedElements.length > 0 && (
-                <>
-                  <div className="editor-layers-section-header">
-                    <FiLink size={10} /> {t('layers.allPagesHeaderFooter')}
-                  </div>
-                  {[...sharedElements].reverse().map((el, i) => {
-                    const isPrimary = el.id === selectedElementId;
-                    return (
-                      <div key={el.id}
-                        className={`editor-layer-row is-shared${isPrimary ? ' is-primary' : ''}`}
-                        onClick={() => selectOne(el.id)}
-                      >
-                        <span className="editor-layer-row-index">S{sharedElements.length - i}</span>
-                        <span className="editor-layer-row-name">{el.name || ELEMENT_TYPE_LABELS[el.type] || el.type}</span>
-                        <div className="editor-layer-row-actions">
-                          <button title={el.hidden ? t('layers.show') : t('layers.hide')}
-                            className={`editor-layer-icon-btn${el.hidden ? ' dimmed' : ''}`}
-                            onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { hidden: !el.hidden }); }}>
-                            <FiEye size={12} /></button>
-                          <button title={el.locked ? t('layers.unlock') : t('layers.lock')}
-                            className={`editor-layer-icon-btn${el.locked ? ' dimmed' : ''}`}
-                            onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { locked: !el.locked }); }}>
-                            {el.locked ? <FiLock size={12} /> : <FiUnlock size={12} />}</button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  <div className="editor-layers-section-header" style={{ marginTop: 4 }}>
-                    <FiFileText size={10} /> {t('layers.pageHeading', { number: currentPageIndex + 1 })}
-                  </div>
-                </>
-              )}
-              {elements.length === 0 && sharedElements.length === 0 && (
-                <p className="editor-layers-empty">{t('layers.noElementsYet')}</p>
-              )}
-              {elements.length === 0 && sharedElements.length > 0 && (
-                <p className="editor-layers-empty" style={{ fontSize: 10 }}>{t('layers.noElementsOnPageYet')}</p>
-              )}
-              {[...elements].reverse().map((el, i) => {
-                const isPrimary = el.id === selectedElementId;
-                const isInMulti = selectedElementIds.has(el.id);
-                return (
-                  <div
-                    key={el.id}
-                    className={`editor-layer-row${isPrimary ? ' is-primary' : isInMulti ? ' is-multi' : ''}`}
-                    onClick={(e) => e.shiftKey ? toggleMultiSelect(el.id) : selectOne(el.id)}
-                    title={t('layers.shiftClickMultiSelect')}
-                  >
-                    <span className="editor-layer-row-index">{elements.length - i}</span>
-                    <span className="editor-layer-row-name">
-                      {el.name || ELEMENT_TYPE_LABELS[el.type] || el.type}
-                      {el.elementLanguage && (
-                        <span style={{
-                          marginLeft: 4, fontSize: 9, padding: '1px 4px', borderRadius: 3,
-                          background: '#ede9fe', color: '#4c1d95', fontFamily: 'monospace',
-                        }}>
-                          {el.elementLanguage.toUpperCase()}
-                        </span>
-                      )}
-                    </span>
-                    <div className="editor-layer-row-actions">
-                      <button
-                        title={el.hidden ? t('layers.show') : t('layers.hide')}
-                        className={`editor-layer-icon-btn${el.hidden ? ' dimmed' : ''}`}
-                        onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { hidden: !el.hidden }); }}
-                      ><FiEye size={12} /></button>
-                      <button
-                        title={el.locked ? t('layers.unlock') : t('layers.lock')}
-                        className={`editor-layer-icon-btn${el.locked ? ' dimmed' : ''}`}
-                        onClick={(e) => { e.stopPropagation(); updateElementById(el.id, { locked: !el.locked }); }}
-                      >{el.locked ? <FiLock size={12} /> : <FiUnlock size={12} />}</button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          {!pdfWorkspace && inspectorTab === 'layers' && layerPanel}
+
+          {pdfWorkspace && inspectorTab === 'inspector' && (inspectorContext === 'page' || !selectedElement) && <GuideControls guides={pageGuides}
+            width={pageWidth} height={pageHeight} unit={pageSettings.unit} onChange={guides => useEditorStore.getState().setPageGuides(activePage.id, guides)} />}
 
           {/* ── Properties tab (localized document properties) ── */}
           {inspectorTab === 'properties' && (
@@ -5333,7 +5542,12 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
             );
           })()}
 
-          {inspectorTab === 'inspector' && selectedElement && (!pdfWorkspace || inspectorContext === 'element') && (
+          {pdfWorkspace && inspectorTab === 'inspector' && inspectorContext === 'element' && multiSelectedElements.length > 1 && <MultiSelectionInspector
+            elements={multiSelectedElements} locked={multiLockedIds} sharedIds={new Set(sharedElements.map(element => element.id))}
+            fonts={FONT_FAMILIES} language={currentPreviewLanguage} multilingual={isMultilingual}
+            onAction={action => { try { useEditorStore.getState().editSelectedElements(multiSelectedElements.map(element => element.id), action); }
+              catch (error) { notify.error(t(error instanceof Error ? error.message : 'multiSelection.invalidValue', { defaultValue: t('multiSelection.invalidValue') })); } }} />}
+          {inspectorTab === 'inspector' && selectedElement && (!pdfWorkspace || inspectorContext === 'element') && !(pdfWorkspace && multiSelectedElements.length > 1) && (
             <div className="editor-inspector-content">
               {pdfWorkspace && selectedElementIds.has(selectedElement.id) && selectedElementIds.size > 1 && <p className="editor-selection-summary" role="status">{t('inspector.selectionCount', { count: selectedElementIds.size })}</p>}
               <div className="editor-element-identity">

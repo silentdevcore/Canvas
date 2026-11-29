@@ -1,3 +1,4 @@
+import { validateDocumentLayers } from '@/utils/layerTree';
 import { displayDiagnosticCode, displaySystemMessage } from '@/utils/presentation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -61,6 +62,7 @@ function parseAndValidate(raw: string, t: TFunction): { validation: ValidationRe
         }
       });
     });
+    try { validateDocumentLayers(obj); } catch (error) { errors.push(error instanceof Error ? error.message : String(error)); }
     return { validation: { valid: errors.length === 0, errors }, parsed: errors.length ? null : obj as ParsedDesign };
   } catch (error) {
     return { validation: { valid: false, errors: [t('errors.syntaxError', { message: error instanceof Error ? error.message : String(error) })] }, parsed: null };

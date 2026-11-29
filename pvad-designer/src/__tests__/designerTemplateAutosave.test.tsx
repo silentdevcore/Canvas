@@ -114,6 +114,28 @@ describe('Designer template autosave', () => {
     document.body.replaceChildren();
   });
 
+  test('persists history jumps and redo using the latest server revision', async () => {
+    const source = template('history', 7); resetStore(source);
+    updateMock.mockResolvedValueOnce(serverResult(source, 8))
+      .mockResolvedValueOnce(serverResult(source, 9)).mockResolvedValueOnce(serverResult(source, 10));
+    const result = renderAutosave();
+    act(() => useEditorStore.getState().addElement({ id: 'added', type: 'text', content: 'History', x: 10, y: 10, width: 100, height: 20 }));
+    act(() => jest.advanceTimersByTime(2000)); await flushPromises();
+    expect(result.current.state).toBe('saved');
+    act(() => useEditorStore.getState().undo());
+    expect(useEditorStore.getState().currentTemplate!.persistence!.revision).toBe(8);
+    act(() => jest.advanceTimersByTime(2000)); await flushPromises();
+    expect(updateMock.mock.calls[1][1]).toBe(8);
+    expect((updateMock.mock.calls[1][2].template as unknown as Template).pages[0].elements).toHaveLength(0);
+    expect(result.current.state).toBe('saved');
+    act(() => useEditorStore.getState().redo());
+    expect(useEditorStore.getState().currentTemplate!.persistence!.revision).toBe(9);
+    act(() => jest.advanceTimersByTime(2000)); await flushPromises();
+    expect(updateMock.mock.calls[2][1]).toBe(9);
+    expect((updateMock.mock.calls[2][2].template as unknown as Template).pages[0].elements[0].id).toBe('added');
+    expect(result.current.state).toBe('saved');
+  });
+
   test('treats each loaded persisted template as its own saved baseline', () => {
     resetStore(template('first', 3));
     renderAutosave();

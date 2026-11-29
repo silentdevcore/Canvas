@@ -227,6 +227,11 @@ public static class PvadProjectArchive
 
         var manifest = new PvadProjectManifest
         {
+            DocumentSchemaVersion = document is DesignExportDto guided && guided.Pages.Any(page => page.Guides is not null)
+                ? PvadProjectFormat.PdfGuideSchemaVersion : document is DesignExportDto transformed && transformed.Pages.SelectMany(page => page.Elements).Concat(transformed.SharedElements).Any(element => element.LayoutTransform is not null)
+                ? PvadProjectFormat.PdfTransformSchemaVersion : document is DesignExportDto layered &&
+                (layered.SharedLayerTree is not null || layered.Pages.Any(p => p.LayerTree is not null))
+                ? PvadProjectFormat.PdfLayerSchemaVersion : PvadProjectFormat.DocumentSchemaVersion,
             Magic = PvadProjectFormat.Magic(kind),
             FormatId = PvadProjectFormat.FormatId(kind),
             MediaType = PvadProjectFormat.MediaType(kind),
@@ -278,7 +283,7 @@ public static class PvadProjectArchive
         var upgrade = PvadProjectUpgradePipeline.Upgrade(
             expectedKind,
             validated.Manifest.DocumentSchemaVersion,
-            PvadProjectFormat.DocumentSchemaVersion,
+            expectedKind == PvadProjectKind.Pdf ? PvadProjectFormat.PdfGuideSchemaVersion : PvadProjectFormat.DocumentSchemaVersion,
             documentBytes,
             validated.Limits.MaximumJsonDepth);
         documentBytes = upgrade.DocumentBytes;
@@ -525,6 +530,10 @@ public static class PvadProjectArchive
         {
             features.Add(PvadProjectCapabilities.PdfDesigner);
             var elements = pdf.Pages.SelectMany(page => page.Elements).Concat(pdf.SharedElements).ToArray();
+            if (pdf.Pages.Any(page => page.Guides is not null)) features.Add(PvadProjectCapabilities.PdfLayoutGuides);
+            if (elements.Any(element => element.LayoutTransform is not null)) features.Add(PvadProjectCapabilities.PdfLayerTransforms);
+            if (pdf.SharedLayerTree is not null || pdf.Pages.Any(page => page.LayerTree is not null))
+                features.Add(PvadProjectCapabilities.PdfLayerGroups);
             if (pdf.Pages.Any(page => page.Layout is not null))
                 features.Add(PvadProjectCapabilities.PdfPerPageLayouts);
             if (elements.Any(element => element.Chart is not null || element.Type == "chart"))
@@ -1146,7 +1155,7 @@ public static class PvadProjectArchive
     {
         var currentVersion = field == "envelope"
             ? PvadProjectFormat.EnvelopeVersion
-            : PvadProjectFormat.DocumentSchemaVersion;
+            : kind == PvadProjectKind.Pdf ? PvadProjectFormat.PdfGuideSchemaVersion : PvadProjectFormat.DocumentSchemaVersion;
         var hasUpgradePath = kind.HasValue &&
             PvadProjectUpgradePipeline.CanUpgrade(kind.Value, value, currentVersion);
         var assessment = PvadProjectVersionPolicy.AssessSchemaVersion(value, currentVersion, hasUpgradePath);
@@ -1287,6 +1296,8 @@ public static class PvadProjectArchive
             RequireBounded(pdf.Name, 200, "document name");
             RequireOptionalBounded(pdf.Category, 200, "document category");
             RequireOptionalBounded(pdf.Description, 4_000, "document description", allowLineBreaks: true);
+            try { PvadLayerTree.Validate(pdf); }
+            catch (ArgumentException) { throw Error("PVADPROJECT004", "The PDF layer hierarchy is invalid."); }
             ValidatePdfMetadata(pdf.PageSettings?.Metadata);
             var extensions = new List<Dictionary<string, System.Text.Json.JsonElement>?>
             {

@@ -1118,7 +1118,7 @@ public sealed class PvadProjectArchiveTests
         var valid = PvadProjectArchive.WritePdf(PdfDesign());
         var invalidHash = RewriteManifest(valid, manifest => manifest.ContentHash = new string('0', 64));
         var oldUnsupportedSchema = RewriteManifest(valid, manifest => manifest.DocumentSchemaVersion = "0.9");
-        var futureSchema = RewriteManifest(valid, manifest => manifest.DocumentSchemaVersion = "1.1");
+        var futureSchema = RewriteManifest(valid, manifest => manifest.DocumentSchemaVersion = "1.4");
         var futureApplication = RewriteManifest(valid, manifest => manifest.MinimumPvadVersion = "999.0.0");
 
         Assert.Equal("PVADPROJECT007", Assert.Throws<PvadProjectFormatException>(() =>

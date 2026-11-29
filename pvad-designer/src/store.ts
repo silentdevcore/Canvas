@@ -1,3 +1,6 @@
+import { editSelection, type SelectionAction } from '@/utils/multiSelection';
+import { applyLayerAction as mutateLayers, reconcileLayerTree, layerFlags, type LayerAction } from '@/utils/layerOperations';
+import { remapLayerTree, validateDocumentLayers } from '@/utils/layerTree';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SimpleElement, ElementType, LayerDirection, PageSettings, PageLayoutSettings, Page, Template as BaseTemplate, LocalizedProperty, TemplateEInvoiceState } from '@/types';
@@ -117,7 +120,11 @@ interface EditorState {
   // Undo/redo (not persisted)
   undoStack: EditorHistoryEntry[];
   redoStack: EditorHistoryEntry[];
-  snapshotHistory: () => void;
+  editSelectedElements: (ids: string[], action: SelectionAction) => number;
+  setPageGuides: (pageId: string, guides: import('@/types').PageGuide[]) => void;
+  applyLayerAction: (scope: string | null, action: LayerAction) => string;
+  snapshotHistory: (label?: string) => void;
+  goToHistory: (index: number) => void;
   undo: () => void;
   redo: () => void;
   addTemplate: (template: Template) => void;
@@ -125,7 +132,7 @@ interface EditorState {
   openProject: (template: Template, pageSettings: PageSettings) => void;
   addElement: (element: SimpleElement) => void;
   insertElements: (elements: SimpleElement[]) => void;
-  updateElement: (id: string, updates: Partial<SimpleElement>) => void;
+  updateElement: (id: string, updates: Partial<SimpleElement>, recordHistory?: boolean) => void;
   deleteElement: (id: string) => void;
   reorderElement: (id: string, direction: LayerDirection) => void;
   setSelectedElementId: (id: string | null) => void;
@@ -145,7 +152,7 @@ interface EditorState {
   movePageTo: (fromIndex: number, toIndex: number) => void;
   // Shared header/footer elements (appear on all pages)
   addSharedElement: (element: SimpleElement) => void;
-  updateSharedElement: (id: string, updates: Partial<SimpleElement>) => void;
+  updateSharedElement: (id: string, updates: Partial<SimpleElement>, recordHistory?: boolean) => void;
   deleteSharedElement: (id: string) => void;
   bulkReplaceContent: (pages: Page[], sharedElements: SimpleElement[]) => void;
   /**
@@ -171,12 +178,14 @@ const makePage = (elements: SimpleElement[] = [], layout?: PageLayoutSettings): 
   layout,
 });
 
-interface EditorHistoryEntry {
+export interface EditorHistoryEntry {
+  label?: string;
   template: Template;
   pageSettings: PageSettings;
 }
 
-const historyEntry = (template: Template, pageSettings: PageSettings): EditorHistoryEntry => ({
+const historyEntry = (template: Template, pageSettings: PageSettings, label = 'historyActions.editElement'): EditorHistoryEntry => ({
+  label,
   template,
   pageSettings: normalizePageSettings(pageSettings),
 });
@@ -215,46 +224,94 @@ export const useEditorStore = create<EditorState>()(
         const updated = idx >= 0
           ? existing.map((p, i) => i === idx ? prop : p)
           : [...existing, prop];
-        set({ pageSettings: { ...ps, localizedProperties: updated } });
+        if (JSON.stringify(updated) === JSON.stringify(existing)) return;
+        const state = get();
+        set({ pageSettings: { ...ps, localizedProperties: updated }, redoStack: [],
+          ...(state.currentTemplate ? { undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, ps, 'historyActions.pageSettings')] } : {}) });
       },
 
       deleteLocalizedProperty: (key) => {
         const ps = get().pageSettings;
-        set({ pageSettings: { ...ps, localizedProperties: (ps.localizedProperties ?? []).filter(p => p.key !== key) } });
+        const remaining = (ps.localizedProperties ?? []).filter(p => p.key !== key);
+        if (remaining.length === (ps.localizedProperties ?? []).length) return;
+        const state = get();
+        set({ pageSettings: { ...ps, localizedProperties: remaining }, redoStack: [],
+          ...(state.currentTemplate ? { undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, ps, 'historyActions.pageSettings')] } : {}) });
       },
 
-      snapshotHistory: () => {
+      editSelectedElements: (ids, action) => {
+        const state = get(), template = state.currentTemplate; if (!template) return 0;
+        const page = template.pages[state.currentPageIndex]; if (!page) return 0;
+        const selectedIds = new Set(ids);
+        const selected = [...page.elements, ...template.sharedElements].filter(element => selectedIds.has(element.id));
+        if (selected.length !== selectedIds.size) throw new Error('multiSelection.stale');
+        if (action.type !== 'property') {
+          const shared = selected.filter(element => template.sharedElements.some(item => item.id === element.id));
+          if (shared.length && shared.length !== selected.length) throw new Error('multiSelection.mixedScope');
+        }
+        const inherited = new Map([...layerFlags(page.layerTree), ...layerFlags(template.sharedLayerTree)]);
+        const locked = new Set(selected.filter(element => element.locked || inherited.get(element.id)?.locked).map(element => element.id));
+        const changes = editSelection(selected, locked, action, effectivePageSettings(state.pageSettings, page), state.currentPreviewLanguage);
+        if (!changes.size) return 0;
+        const next = { ...template, pages: template.pages.map(item => item.id === page.id ? { ...item, elements: item.elements.map(element => changes.get(element.id) ?? element) } : item),
+          sharedElements: template.sharedElements.map(element => changes.get(element.id) ?? element) };
+        validateDocumentLayers(next);
+        set({ currentTemplate: next, undoStack: [...state.undoStack.slice(-49), historyEntry(template, state.pageSettings, action.type === 'property' ? 'historyActions.commonProperties' : `historyActions.${action.type}`)], redoStack: [] });
+        return changes.size;
+      },
+      setPageGuides: (pageId, guides) => {
+        const state = get(), template = state.currentTemplate;
+        if (!template || !template.pages.some(page => page.id === pageId)) return;
+        if (JSON.stringify(template.pages.find(page => page.id === pageId)?.guides ?? []) === JSON.stringify(guides)) return;
+        const next = { ...template, pages: template.pages.map(page => page.id === pageId ? { ...page, guides: structuredClone(guides) } : page) };
+        validateDocumentLayers(next);
+        set({ currentTemplate: next, undoStack: [...state.undoStack.slice(-49), historyEntry(template, state.pageSettings, 'historyActions.guides')], redoStack: [] });
+      },
+      applyLayerAction: (scope, action) => {
+        const state = get(); const template = state.currentTemplate;
+        if (!template) throw new Error('layerGroups.notFound');
+        const page = scope === null ? null : template.pages.find(page => page.id === scope);
+        if (scope !== null && !page) throw new Error('layerGroups.notFound');
+        const result = mutateLayers(page?.elements ?? template.sharedElements, page?.layerTree ?? (scope === null ? template.sharedLayerTree : undefined), action);
+        const next = scope === null ? { ...template, sharedElements: result.elements, sharedLayerTree: result.tree }
+          : { ...template, pages: template.pages.map(item => item.id === scope ? { ...item, elements: result.elements, layerTree: result.tree } : item) };
+        validateDocumentLayers(next);
+        set({ currentTemplate: next, undoStack: [...state.undoStack.slice(-49), historyEntry(template, state.pageSettings, `historyActions.group_${action.type}`)], redoStack: [] });
+        return result.selected;
+      },
+
+      snapshotHistory: (label) => {
         const { currentTemplate, pageSettings, undoStack } = get();
         if (!currentTemplate) return;
         set({
-          undoStack: [...undoStack.slice(-49), historyEntry(currentTemplate, pageSettings)],
+          undoStack: [...undoStack.slice(-49), historyEntry(currentTemplate, pageSettings, label)],
           redoStack: [],
         });
       },
 
-      undo: () => {
-        const { undoStack, currentTemplate, pageSettings, redoStack } = get();
-        if (undoStack.length === 0) return;
-        const previous = undoStack[undoStack.length - 1];
-        set({
-          currentTemplate: previous.template,
-          pageSettings: previous.pageSettings,
-          undoStack: undoStack.slice(0, -1),
-          redoStack: currentTemplate ? [...redoStack, historyEntry(currentTemplate, pageSettings)] : redoStack,
-        });
+      goToHistory: (index) => {
+        const state = get();
+        if (!state.currentTemplate || !Number.isInteger(index) || index < 0 || index > state.undoStack.length + state.redoStack.length || index === state.undoStack.length) return;
+        const undoStack = [...state.undoStack], redoStack = [...state.redoStack];
+        let template = state.currentTemplate, pageSettings = state.pageSettings;
+        while (undoStack.length > index) {
+          const previous = undoStack.pop()!;
+          redoStack.push(historyEntry(template, pageSettings, previous.label));
+          template = previous.template; pageSettings = previous.pageSettings;
+        }
+        while (undoStack.length < index) {
+          const next = redoStack.pop()!;
+          undoStack.push(historyEntry(template, pageSettings, next.label));
+          template = next.template; pageSettings = next.pageSettings;
+        }
+        // Server identity, revision and publication status are live transport
+        // metadata, not document content that may be rolled back by history.
+        template = { ...template, persistence: state.currentTemplate.persistence };
+        set({ currentTemplate: template, pageSettings, undoStack, redoStack,
+          currentPageIndex: Math.max(0, Math.min(state.currentPageIndex, template.pages.length - 1)), selectedElementId: null });
       },
-
-      redo: () => {
-        const { redoStack, currentTemplate, pageSettings, undoStack } = get();
-        if (redoStack.length === 0) return;
-        const next = redoStack[redoStack.length - 1];
-        set({
-          currentTemplate: next.template,
-          pageSettings: next.pageSettings,
-          redoStack: redoStack.slice(0, -1),
-          undoStack: currentTemplate ? [...undoStack, historyEntry(currentTemplate, pageSettings)] : undoStack,
-        });
-      },
+      undo: () => get().goToHistory(get().undoStack.length - 1),
+      redo: () => get().goToHistory(get().undoStack.length + 1),
 
       addTemplate: (template) => set((state) => ({ templates: [...state.templates, template] })),
       setCurrentTemplate: (template) => set({ currentTemplate: template, currentPageIndex: 0, undoStack: [], redoStack: [] }),
@@ -263,8 +320,8 @@ export const useEditorStore = create<EditorState>()(
         currentPageIndex: 0,
         selectedElementId: null,
         pageSettings: normalizePageSettings(pageSettings),
-        undoStack: state.currentTemplate
-          ? [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)]
+        undoStack: state.currentTemplate && (!state.currentTemplate.persistence || state.currentTemplate.persistence.id === template.persistence?.id)
+          ? [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.openProject')]
           : [],
         redoStack: [],
       })),
@@ -274,12 +331,12 @@ export const useEditorStore = create<EditorState>()(
           if (!state.currentTemplate) return state;
           const pages = state.currentTemplate.pages.map((page, i) =>
             i === state.currentPageIndex
-              ? { ...page, elements: [...page.elements, element] }
+              ? { ...page, elements: [...page.elements, element], layerTree: reconcileLayerTree(page.layerTree, [...page.elements, element]) }
               : page
           );
           return {
             currentTemplate: { ...state.currentTemplate, pages },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.addElement')],
             redoStack: [],
           };
         }),
@@ -289,39 +346,44 @@ export const useEditorStore = create<EditorState>()(
           if (!state.currentTemplate || elements.length === 0) return state;
           const pages = state.currentTemplate.pages.map((page, index) =>
             index === state.currentPageIndex
-              ? { ...page, elements: [...page.elements, ...elements] }
+              ? { ...page, elements: [...page.elements, ...elements], layerTree: reconcileLayerTree(page.layerTree, [...page.elements, ...elements]) }
               : page
           );
           return {
             currentTemplate: { ...state.currentTemplate, pages },
             selectedElementId: elements[elements.length - 1]?.id ?? null,
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.insertElements')],
             redoStack: [],
           };
         }),
 
-      updateElement: (id, updates) =>
+      updateElement: (id, updates, recordHistory = true) =>
         set((state) => {
           if (!state.currentTemplate) return state;
+          if (layerFlags(state.currentTemplate.pages[state.currentPageIndex]?.layerTree).get(id)?.locked) return state;
+          const element = state.currentTemplate.pages[state.currentPageIndex]?.elements.find(item => item.id === id);
+          if (!element || Object.keys(updates).every(key => JSON.stringify(element[key as keyof SimpleElement]) === JSON.stringify(updates[key as keyof SimpleElement]))) return state;
           const pages = state.currentTemplate.pages.map((page, i) =>
             i === state.currentPageIndex
               ? { ...page, elements: page.elements.map((el) => el.id === id ? { ...el, ...updates } : el) }
               : page
           );
-          return { currentTemplate: { ...state.currentTemplate, pages } };
+          return { currentTemplate: { ...state.currentTemplate, pages }, redoStack: [],
+            ...(recordHistory ? { undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.editElement')] } : {}) };
         }),
 
       deleteElement: (id) =>
         set((state) => {
           if (!state.currentTemplate) return state;
+          if (layerFlags(state.currentTemplate.pages[state.currentPageIndex]?.layerTree).get(id)?.locked) return state;
           const pages = state.currentTemplate.pages.map((page, i) =>
             i === state.currentPageIndex
-              ? { ...page, elements: page.elements.filter((el) => el.id !== id) }
+              ? { ...page, elements: page.elements.filter((el) => el.id !== id), layerTree: reconcileLayerTree(page.layerTree, page.elements.filter(el => el.id !== id)) }
               : page
           );
           return {
             currentTemplate: { ...state.currentTemplate, pages },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.deleteElement')],
             redoStack: [],
           };
         }),
@@ -332,6 +394,10 @@ export const useEditorStore = create<EditorState>()(
           const pageIdx = state.currentPageIndex;
           const pages = state.currentTemplate.pages.map((page, i) => {
             if (i !== pageIdx) return page;
+            if (page.layerTree) {
+              const result = mutateLayers(page.elements, page.layerTree, { type: 'order', id, direction });
+              return { ...page, elements: result.elements, layerTree: result.tree };
+            }
             const els = [...page.elements];
             const index = els.findIndex((el) => el.id === id);
             if (index === -1) return page;
@@ -346,7 +412,7 @@ export const useEditorStore = create<EditorState>()(
           });
           return {
             currentTemplate: { ...state.currentTemplate, pages },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.order')],
             redoStack: [],
           };
         }),
@@ -366,7 +432,9 @@ export const useEditorStore = create<EditorState>()(
           ) as Partial<PageLayoutSettings>;
           const nextSettings = normalizePageSettings({ ...state.pageSettings, ...documentUpdates });
           if (!state.currentTemplate || Object.keys(physicalUpdates).length === 0) {
-            return { pageSettings: nextSettings, settingsModifiedSinceExport: true };
+            if (JSON.stringify(nextSettings) === JSON.stringify(state.pageSettings)) return state;
+            return { pageSettings: nextSettings, settingsModifiedSinceExport: true, redoStack: [],
+              ...(state.currentTemplate ? { undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.pageSettings')] } : {}) };
           }
           const page = state.currentTemplate.pages[state.currentPageIndex];
           if (!page) return { pageSettings: nextSettings, settingsModifiedSinceExport: true };
@@ -378,7 +446,7 @@ export const useEditorStore = create<EditorState>()(
           return {
             pageSettings: nextSettings,
             currentTemplate: { ...state.currentTemplate, pages },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.pageSettings')],
             redoStack: [],
             settingsModifiedSinceExport: true,
           };
@@ -397,7 +465,7 @@ export const useEditorStore = create<EditorState>()(
               ...state.currentTemplate,
               pages: state.currentTemplate.pages.map(page => ({ ...page, layout: undefined })),
             },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.pageSettings')],
             redoStack: [],
             settingsModifiedSinceExport: true,
           };
@@ -415,7 +483,7 @@ export const useEditorStore = create<EditorState>()(
                 ? { ...value, layout: undefined }
                 : value),
             },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.pageSettings')],
             redoStack: [],
             settingsModifiedSinceExport: true,
           };
@@ -433,7 +501,7 @@ export const useEditorStore = create<EditorState>()(
           return {
             currentTemplate: { ...state.currentTemplate, pages },
             currentPageIndex: pages.length - 1,
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.addPage')],
             redoStack: [],
           };
         }),
@@ -451,7 +519,7 @@ export const useEditorStore = create<EditorState>()(
             currentTemplate: { ...state.currentTemplate, pages },
             currentPageIndex: insertionIndex,
             selectedElementId: null,
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.insertPages')],
             redoStack: [],
           };
         }),
@@ -465,7 +533,7 @@ export const useEditorStore = create<EditorState>()(
           return {
             currentTemplate: { ...state.currentTemplate, pages },
             currentPageIndex: newIndex,
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.deletePage')],
             redoStack: [],
           };
         }),
@@ -476,9 +544,24 @@ export const useEditorStore = create<EditorState>()(
           const source = state.currentTemplate.pages[index];
           if (!source) return state;
           const ts = Date.now();
+          const replacements = new Map(source.elements.map(element => [element.id, crypto.randomUUID()]));
+          const pending = [...(source.layerTree ?? [])];
+          while (pending.length) { const node = pending.pop()!; if (node.kind === 'group') { replacements.set(node.id, crypto.randomUUID()); pending.push(...node.children); } }
+          const mirrors = new Map<string, string>();
+          const copiedElements = source.elements.map(element => {
+            const copy = structuredClone(element); copy.id = replacements.get(element.id)!;
+            if (copy.accessibility) { copy.accessibility.parentElementId = replacements.get(copy.accessibility.parentElementId ?? '') ?? copy.accessibility.parentElementId;
+              copy.accessibility.tableHeaderIds = copy.accessibility.tableHeaderIds?.map(id => replacements.get(id) ?? id); }
+            if (copy.repeat) copy.repeat.templateId = replacements.get(copy.repeat.templateId) ?? copy.repeat.templateId;
+            if (copy.bookmarkTarget) copy.bookmarkTarget = replacements.get(copy.bookmarkTarget) ?? copy.bookmarkTarget;
+            if (copy.elementGroup) { if (!mirrors.has(copy.elementGroup)) mirrors.set(copy.elementGroup, crypto.randomUUID()); copy.elementGroup = mirrors.get(copy.elementGroup); }
+            return copy;
+          });
           const newPage: Page = {
-            id: `page-${ts}-copy`,
-            elements: source.elements.map((el) => ({ ...el, id: `${el.id}-c${ts}` })),
+            id: `page-${ts}-${crypto.randomUUID()}`,
+            elements: copiedElements,
+            ...(source.guides ? { guides: source.guides.map(guide => ({ ...guide, id: crypto.randomUUID() })) } : {}),
+            ...(source.layerTree ? { layerTree: remapLayerTree(source.layerTree, source.elements.map(el => el.id), replacements) } : {}),
             layout: materializePageLayout(effectivePageSettings(state.pageSettings, source)),
           };
           const pages = [
@@ -489,7 +572,7 @@ export const useEditorStore = create<EditorState>()(
           return {
             currentTemplate: { ...state.currentTemplate, pages },
             currentPageIndex: index + 1,
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.duplicatePage')],
             redoStack: [],
           };
         }),
@@ -508,7 +591,7 @@ export const useEditorStore = create<EditorState>()(
           return {
             currentTemplate: { ...state.currentTemplate, pages },
             currentPageIndex: toIndex,
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.movePage')],
             redoStack: [],
           };
         }),
@@ -520,16 +603,22 @@ export const useEditorStore = create<EditorState>()(
             currentTemplate: {
               ...state.currentTemplate,
               sharedElements: [...(state.currentTemplate.sharedElements ?? []), element],
+              sharedLayerTree: reconcileLayerTree(state.currentTemplate.sharedLayerTree, [...(state.currentTemplate.sharedElements ?? []), element]),
             },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.addElement')],
             redoStack: [],
           };
         }),
 
-      updateSharedElement: (id, updates) =>
+      updateSharedElement: (id, updates, recordHistory = true) =>
         set((state) => {
           if (!state.currentTemplate) return state;
+          if (layerFlags(state.currentTemplate.sharedLayerTree).get(id)?.locked) return state;
+          const element = state.currentTemplate.sharedElements.find(item => item.id === id);
+          if (!element || Object.keys(updates).every(key => JSON.stringify(element[key as keyof SimpleElement]) === JSON.stringify(updates[key as keyof SimpleElement]))) return state;
           return {
+            ...(recordHistory ? { undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.editElement')] } : {}),
+            redoStack: [],
             currentTemplate: {
               ...state.currentTemplate,
               sharedElements: (state.currentTemplate.sharedElements ?? []).map(el =>
@@ -542,12 +631,14 @@ export const useEditorStore = create<EditorState>()(
       deleteSharedElement: (id) =>
         set((state) => {
           if (!state.currentTemplate) return state;
+          if (layerFlags(state.currentTemplate.sharedLayerTree).get(id)?.locked) return state;
           return {
             currentTemplate: {
               ...state.currentTemplate,
               sharedElements: (state.currentTemplate.sharedElements ?? []).filter(el => el.id !== id),
+              sharedLayerTree: reconcileLayerTree(state.currentTemplate.sharedLayerTree, (state.currentTemplate.sharedElements ?? []).filter(el => el.id !== id)),
             },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.deleteElement')],
             redoStack: [],
           };
         }),
@@ -556,8 +647,8 @@ export const useEditorStore = create<EditorState>()(
         set((state) => {
           if (!state.currentTemplate) return state;
           return {
-            currentTemplate: { ...state.currentTemplate, pages, sharedElements },
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            currentTemplate: { ...state.currentTemplate, pages: pages.map(page => ({ ...page, layerTree: reconcileLayerTree(page.layerTree, page.elements) })), sharedElements, sharedLayerTree: reconcileLayerTree(state.currentTemplate.sharedLayerTree, sharedElements) },
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.replaceContent')],
             redoStack: [],
           };
         }),
@@ -576,7 +667,7 @@ export const useEditorStore = create<EditorState>()(
               ? normalizePageSettings({ ...state.pageSettings, ...pageSettings })
               : state.pageSettings,
             ...(resetView ? { currentPageIndex: 0, selectedElementId: null } : {}),
-            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings)],
+            undoStack: [...state.undoStack.slice(-49), historyEntry(state.currentTemplate, state.pageSettings, 'historyActions.eInvoice')],
             redoStack: [],
           };
         }),

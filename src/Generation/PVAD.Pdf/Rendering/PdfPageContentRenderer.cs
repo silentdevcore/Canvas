@@ -33,6 +33,8 @@ internal static class PdfPageContentRenderer
             }
 
             sb.Append("q\n");
+            if (element.Transform is { } transform)
+                sb.Append(string.Join(" ", transform.Values.Select(value => value.ToString("0.##########", CultureInfo.InvariantCulture)))).Append(" cm\n");
 
             switch (element)
             {

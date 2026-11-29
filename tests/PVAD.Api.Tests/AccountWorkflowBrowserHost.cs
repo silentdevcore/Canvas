@@ -151,6 +151,19 @@ public static class AccountWorkflowBrowserHost
                         if (!denied || payload.GracePeriodDays != 0 || payload.ValidUntil != payload.ValidFrom.AddMonths(3)) throw new InvalidOperationException();
                         result = new { validSignature = true, offlineAdmission = true, expiryBlocked = true, zeroGrace = true,
                             accountType = payload.AccountScope!.AccountType, licenseId = payload.LicenseId }; break;
+                    case "page-guide-checks":
+                        var guideChecks = new PageGuideRenderingTests();
+                        guideChecks.Native_project_preserves_guides_with_the_required_schema();
+                        guideChecks.Guides_never_create_pdf_drawing_operations();
+                        guideChecks.Colliding_guide_ids_are_remapped_and_invalid_guides_are_rejected();
+                        result = new { passed = 3, skipped = 0 }; break;
+                    case "group-transform-checks":
+                        var transformChecks = new GroupTransformRenderingTests();
+                        transformChecks.Every_drawing_primitive_inherits_the_exact_page_transform();
+                        transformChecks.Native_project_roundtrip_declares_transform_schema_and_preserves_values();
+                        transformChecks.Drawing_scope_restores_the_previous_transform();
+                        transformChecks.Unsupported_export_fails_without_losing_transforms();
+                        result = new { passed = 4, skipped = 0 }; break;
                     case "summary":
                         result = new
                         {

@@ -1,3 +1,5 @@
+import { layerCssTransform } from '@/utils/layerTransform';
+import { effectiveLayerElements } from '@/utils/layerOperations';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -200,7 +202,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const wrapperStyle = (element: SimpleElement): React.CSSProperties => ({
     position: 'absolute', left: element.x * zoom, top: element.y * zoom,
     width: element.width * zoom, height: element.height * zoom,
-    transform: element.style?.rotation ? `rotate(${element.style.rotation}deg)` : undefined,
+    transform: layerCssTransform(element, zoom),
     transformOrigin: 'center center', boxSizing: 'border-box',
     overflow: ['contentcontrol', 'footnote', 'endnote', 'text', 'date', 'field', 'textarea', 'rect', 'shape', 'circle', 'note', 'table'].includes(element.type) ? 'visible' : 'hidden',
   });
@@ -213,9 +215,9 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
 
   const renderPage = (page: Page, pageIndex: number) => {
     const layout = effectivePageSettings(documentPageSettings, page);
-    const visiblePageElements = page.elements.filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
+    const visiblePageElements = effectiveLayerElements(page.elements, page.layerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
       .map(element => effectiveDocumentElement(element, previewLanguage));
-    const visibleShared = sharedElements.filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
+    const visibleShared = effectiveLayerElements(sharedElements, template.sharedLayerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
       .map(element => effectiveDocumentElement(element, previewLanguage));
     return (
       <div key={page.id} style={{ marginBottom: visualParityMode ? 0 : pages.length > 1 ? 40 : 0 }}>

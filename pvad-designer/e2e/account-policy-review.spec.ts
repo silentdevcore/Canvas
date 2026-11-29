@@ -356,15 +356,15 @@ test('Contextual PDF inspector keeps editing, disclosures and multiple selection
   await inspector.getByRole('combobox', { name: 'Fit Mode', exact: true }).selectOption('cover');
   await expect(inspector.getByLabel('Font size', { exact: true })).toHaveCount(0);
   await expect(structure).not.toHaveAttribute('open', '');
-  await inspector.getByRole('button', { name: /^Layers/ }).click();
-  const rows = inspector.locator('.editor-layer-row');
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
+  const rows = page.locator('.editor-tool-panel .editor-layer-row');
   await expect(rows).toHaveCount(2);
   await rows.first().click();
   await rows.last().click({ modifiers: ['Shift'] });
   await inspector.getByRole('button', { name: 'Element', exact: true }).click();
   await expect(inspector.getByRole('status')).toHaveText('2 elements selected');
   await expect(inspector.getByLabel('Font size', { exact: true })).toHaveValue('22');
-  await expect(inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true })).toHaveValue('Inspector review');
+  await expect(inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true })).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath('create-pdf-contextual-inspector.png'), fullPage: true });
   await inspector.getByRole('button', { name: 'Page', exact: true }).click();
   await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toBeVisible();
@@ -546,7 +546,7 @@ test('Workspace toolbar hides code and PDF actions without their permissions', a
   await page.goto(`${designer}/pdf/create`);
   await expect(views.getByRole('button', { name: 'Code', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toHaveCount(0);
-  await page.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Pages', exact: true }).click();
   await expect(page.getByTitle('Extract page to JSON', { exact: true })).toHaveCount(0);
 });
 
@@ -558,8 +558,8 @@ test('Left page navigation preserves thumbnails, page operations and element too
   await page.getByRole('button', { name: /single line text block/i }).first().click();
   const text = page.getByPlaceholder('Text content or {{KEY}}', { exact: true });
   await text.fill('First page marker');
-  const tabs = page.locator('.editor-tool-mode');
-  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  const tabs = page.getByRole('group', { name: 'Left panels', exact: true });
+  await tabs.getByRole('button', { name: 'Pages', exact: true }).click();
   const panel = page.locator('.editor-pages-panel');
   const pages = panel.locator('.editor-sidebar-page');
   await expect(page.locator('.editor-page-strip')).toHaveCount(0);
@@ -570,10 +570,10 @@ test('Left page navigation preserves thumbnails, page operations and element too
   await panel.getByRole('button', { name: 'Add page', exact: true }).click();
   await expect(pages).toHaveCount(2);
   const secondId = await pages.last().getAttribute('data-page-id');
-  await tabs.getByRole('tab', { name: 'Elements', exact: true }).click();
+  await tabs.getByRole('button', { name: 'Elements', exact: true }).click();
   await page.getByRole('button', { name: /single line text block/i }).first().click();
   await text.fill('Second page marker');
-  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await tabs.getByRole('button', { name: 'Pages', exact: true }).click();
   await expect(pages.last().locator('.editor-page-miniature-content')).toContainText('Second page marker');
   await page.locator('.editor-inspector-panel').getByRole('button', { name: 'Page', exact: true }).click();
   await page.getByRole('button', { name: 'Landscape', exact: true }).click();
@@ -602,12 +602,12 @@ test('Left page navigation preserves thumbnails, page operations and element too
   await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toContainText('First page marker');
   await expect(page.locator('.editor-inspector-panel').getByRole('button', { name: 'Element', exact: true })).toBeDisabled();
   await page.screenshot({ path: test.info().outputPath('create-pdf-pages-left.png'), fullPage: true });
-  await tabs.getByRole('tab', { name: 'Elements', exact: true }).click();
+  await tabs.getByRole('button', { name: 'Elements', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Search elements', exact: true })).toBeVisible();
   await expect(page.locator('.editor-tool-group--favorites')).toBeVisible();
-  await tabs.getByRole('tab', { name: 'Content', exact: true }).click();
+  await page.locator('.editor-tool-mode').getByRole('button', { name: 'Content', exact: true }).click();
   await expect(page.locator('.editor-content-library')).toBeVisible();
-  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await tabs.getByRole('button', { name: 'Pages', exact: true }).click();
   await page.getByRole('button', { name: 'Word', exact: true }).click();
   await expect(panel).toHaveCount(0);
   await expect(page.locator('.editor-page-strip')).toBeVisible();
@@ -621,12 +621,12 @@ test('PDF status bar follows the active page and stays visible through layout ch
   await page.goto(`${designer}/pdf/create`);
   const status = page.locator('.editor-pdf-statusbar');
   const inspector = page.locator('.editor-inspector-panel');
-  const tabs = page.locator('.editor-tool-mode');
+  const tabs = page.getByRole('group', { name: 'Left panels', exact: true });
   await expect(status).toContainText('Page 1 of 1');
   await expect(status).toContainText('A4');
   await expect(status).toContainText('Portrait');
   await expect(status).toBeInViewport();
-  await tabs.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await tabs.getByRole('button', { name: 'Pages', exact: true }).click();
   await page.getByRole('button', { name: 'Add page', exact: true }).click();
   await expect(status).toContainText('Page 2 of 2');
   await inspector.getByRole('button', { name: 'Landscape', exact: true }).click();
@@ -763,4 +763,433 @@ for (const company of [false, true]) {
     expect(state.imports()).toBe(1);
     await page.screenshot({ path: test.info().outputPath('spreadsheet-format-rights.png'), fullPage: true });
   });
+}
+
+
+test('Workspace panels hide, restore and persist without changing the document', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  const canvas = page.locator('.editor-canvas-element:not(.is-shared)');
+  const before = await canvas.first().evaluate(element => { const style = (element as HTMLElement).style; return [style.left, style.top, style.width, style.height]; });
+  const view = page.locator('.editor-view-menu');
+  const nav = page.getByRole('group', { name: 'Left panels', exact: true });
+  await nav.getByRole('button', { name: 'Layers', exact: true }).click();
+  await expect(page.locator('.editor-tool-panel .editor-layer-row')).toHaveCount(1);
+  await view.locator('summary').click();
+  await view.getByLabel('Layers', { exact: true }).uncheck();
+  await expect(nav.getByRole('button', { name: 'Elements', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await view.getByLabel('Elements', { exact: true }).uncheck();
+  await view.getByLabel('Pages', { exact: true }).uncheck();
+  await view.getByLabel('Properties', { exact: true }).uncheck();
+  await expect(page.locator('.editor-tool-panel')).toBeHidden();
+  await expect(page.locator('.editor-inspector-panel')).toBeHidden();
+  await expect(canvas).toHaveCount(1);
+  expect(await canvas.first().evaluate(element => { const style = (element as HTMLElement).style; return [style.left, style.top, style.width, style.height]; })).toEqual(before);
+  await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toBeInViewport();
+  await page.reload();
+  await expect(page.locator('.editor-tool-panel')).toBeHidden();
+  await expect(page.locator('.editor-inspector-panel')).toBeHidden();
+  await view.locator('summary').click();
+  await view.getByRole('button', { name: 'Restore default view', exact: true }).click();
+  await expect(page.locator('.editor-tool-panel')).toBeVisible();
+  await expect(page.locator('.editor-inspector-panel')).toBeVisible();
+  await view.getByLabel('Properties', { exact: true }).focus();
+  await page.keyboard.press('Escape');
+  await expect(view).not.toHaveAttribute('open', '');
+  await expect(view.locator('summary')).toBeFocused();
+  await page.screenshot({ path: test.info().outputPath('workspace-panels.png'), fullPage: true });
+});
+
+test('Layer tree expands groups, selects across pages and keeps keyboard navigation off the canvas', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts');
+    const state = useEditorStore.getState();
+    const element = (id: string) => ({ id, name: id, type: 'text', content: id, x: 80, y: 100, width: 180, height: 40 });
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate, name: 'Layer test', pages: [
+      { id: 'tree-page-one', elements: [element('Title'), element('Amount')], layerTree: [
+        { kind: 'group', id: 'offer', name: 'Offer', children: [{ kind: 'element', elementId: 'Title' },
+          { kind: 'group', id: 'totals', name: 'Totals', children: [{ kind: 'element', elementId: 'Amount' }] }] },
+      ] }, { id: 'tree-page-two', elements: [element('Second')] },
+    ], sharedElements: [] } });
+  });
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
+  const tree = page.getByRole('tree', { name: 'Layers', exact: true });
+  const title = tree.getByRole('treeitem', { name: 'Title', exact: true });
+  await expect(tree.getByRole('treeitem', { name: 'Amount', exact: true })).toHaveAttribute('aria-level', '5');
+  await tree.getByRole('treeitem', { name: 'Offer', exact: true }).click();
+  await expect(title).toHaveCount(0);
+  await tree.getByRole('treeitem', { name: 'Offer', exact: true }).click();
+  await title.click();
+  await title.press('ArrowUp');
+  await expect(tree.getByRole('treeitem', { name: 'Amount', exact: true })).toBeFocused();
+  expect(await page.evaluate(async () => (await import('/src/store.ts')).useEditorStore.getState().currentTemplate.pages[0].elements.map((element: any) => [element.x, element.y]))).toEqual([[80, 100], [80, 100]]);
+  await title.focus();
+  await title.press('End');
+  await expect(tree.getByRole('treeitem', { name: 'Page 2', exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  const second = tree.getByRole('treeitem', { name: 'Second', exact: true });
+  await expect(second).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.editor-pdf-statusbar')).toContainText('Page 2 of 2');
+  await expect(second).toHaveAttribute('aria-selected', 'true');
+  await second.press('F2');
+  await tree.getByRole('textbox', { name: 'Rename element', exact: true }).fill('Renamed');
+  await page.keyboard.press('Enter');
+  await expect(tree.getByRole('treeitem', { name: 'Renamed', exact: true })).toBeVisible();
+  await title.getByTitle('Lock', { exact: true }).click();
+  await expect(page.locator('.editor-pdf-statusbar')).toContainText('Page 1 of 2');
+  await expect(title.getByTitle('Unlock', { exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('textbox', { name: 'Search layers', exact: true }).fill('Amount');
+  await expect(tree.getByRole('treeitem', { name: 'Totals', exact: true })).toBeVisible();
+  await expect(title).toHaveCount(0);
+  await page.getByRole('textbox', { name: 'Search layers', exact: true }).fill('');
+  await page.screenshot({ path: test.info().outputPath('layer-tree.png'), fullPage: true });
+});
+
+test('Group actions preserve hierarchy, flags and atomic undo across move, copy, nesting and ungroup', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ undoStack: [], redoStack: [], currentTemplate: { ...state.currentTemplate, pages: [
+      { id: 'group-page', elements: ['A', 'B'].map((id, index) => ({ id, name: id, type: 'text', content: id, x: 60, y: 70 + index * 80, width: 180, height: 40 })) },
+    ], sharedElements: [] }, currentPageIndex: 0 });
+  });
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
+  const tree = page.getByRole('tree', { name: 'Layers', exact: true });
+  await tree.getByRole('treeitem', { name: 'A', exact: true }).click();
+  await tree.getByRole('treeitem', { name: 'B', exact: true }).click({ modifiers: ['Shift'] });
+  const actions = page.getByRole('group', { name: 'Group actions', exact: true });
+  await actions.getByRole('textbox', { name: 'Group name', exact: true }).fill('Offer');
+  await actions.getByRole('button', { name: 'Group', exact: true }).click();
+  const offer = tree.getByRole('treeitem', { name: 'Offer', exact: true });
+  await expect(offer).toHaveAttribute('aria-selected', 'true');
+  const read = () => page.evaluate(async () => { const state = (await import('/src/store.ts')).useEditorStore.getState(); return { page: state.currentTemplate.pages[0], undo: state.undoStack.length }; });
+  expect((await read()).undo).toBe(1);
+  await actions.getByRole('spinbutton', { name: 'Move horizontally', exact: true }).fill('15');
+  await actions.getByRole('button', { name: 'Move group', exact: true }).click();
+  expect((await read()).page.elements.map((element: any) => element.x)).toEqual([75, 75]);
+  expect((await read()).undo).toBe(2);
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click();
+  expect((await read()).page.elements.map((element: any) => element.x)).toEqual([60, 60]);
+  await actions.getByRole('button', { name: 'Hide', exact: true }).click();
+  expect((await read()).page.elements.every((element: any) => !element.hidden)).toBe(true);
+  await expect(page.locator('.editor-canvas-element.is-hidden')).toHaveCount(2);
+  await actions.getByRole('button', { name: 'Show', exact: true }).click();
+  await actions.getByRole('button', { name: 'Lock', exact: true }).click();
+  await expect(page.locator('.editor-canvas-element.is-locked')).toHaveCount(2);
+  await actions.getByRole('button', { name: 'Unlock', exact: true }).click();
+  await actions.getByRole('button', { name: 'Duplicate', exact: true }).click();
+  expect((await read()).page.elements).toHaveLength(4);
+  await actions.getByRole('textbox', { name: 'Group name', exact: true }).fill('Copy');
+  await actions.getByRole('button', { name: 'Rename group', exact: true }).click();
+  await expect(tree.getByRole('treeitem', { name: 'Copy', exact: true })).toBeVisible();
+  await actions.getByRole('combobox', { name: 'Move to', exact: true }).selectOption({ label: 'Offer' });
+  page.once('dialog', dialog => dialog.accept());
+  await actions.getByRole('button', { name: 'Move into', exact: true }).click();
+  await expect(tree.getByRole('treeitem', { name: 'Copy', exact: true })).toHaveAttribute('aria-level', '4');
+  await actions.getByRole('button', { name: 'Ungroup', exact: true }).click();
+  await expect(tree.getByRole('treeitem', { name: 'Copy', exact: true })).toHaveCount(0);
+  await offer.click();
+  await actions.getByRole('button', { name: 'Delete group', exact: true }).click();
+  expect((await read()).page.elements).toHaveLength(0);
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click();
+  expect((await read()).page.elements).toHaveLength(4);
+  await offer.click();
+  const original = page.locator('.editor-canvas-element[data-element-id="A"]');
+  const bounds = await original.boundingBox();
+  await page.mouse.move(bounds!.x + 10, bounds!.y + 10); await page.mouse.down();
+  await page.mouse.move(bounds!.x + 34, bounds!.y + 25, { steps: 4 }); await page.mouse.up();
+  const moved = (await read()).page.elements;
+  expect(moved[0].x).toBeCloseTo(moved[1].x, 5);
+  expect(moved[1].y - moved[0].y).toBeCloseTo(80, 5);
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click();
+  await page.keyboard.press('Control+c'); await page.keyboard.press('Control+v');
+  expect((await read()).page.elements).toHaveLength(8);
+  await actions.getByRole('textbox', { name: 'Group name', exact: true }).fill('Pasted');
+  await actions.getByRole('button', { name: 'Rename group', exact: true }).click();
+  const pasted = tree.getByRole('treeitem', { name: 'Pasted', exact: true });
+  // Collapse the source so both group rows fit in the scrolled dock before native dragging.
+  if (await pasted.getAttribute('aria-expanded') === 'true') await pasted.click();
+  await offer.scrollIntoViewIfNeeded();
+  await expect(pasted).toBeInViewport();
+  page.once('dialog', dialog => dialog.accept());
+  await pasted.dragTo(offer, { sourcePosition: { x: 65, y: 16 }, targetPosition: { x: 65, y: 16 } });
+  await expect(pasted).toHaveAttribute('aria-level', '4');
+  await actions.getByRole('spinbutton', { name: 'Scale (%)', exact: true }).fill('150');
+  await actions.getByRole('spinbutton', { name: 'Rotate (°)', exact: true }).fill('90');
+  await actions.getByRole('button', { name: 'Apply transform', exact: true }).click();
+  const transformed = (await read()).page.elements.filter((element: any) => element.layoutTransform);
+  expect(transformed).toHaveLength(4);
+  for (const element of transformed) {
+    expect(element.layoutTransform[0]).toBeCloseTo(0); expect(element.layoutTransform[1]).toBeCloseTo(1.5);
+    const rendered = page.locator(`.editor-canvas-element[data-element-id="${element.id}"]`);
+    await expect(rendered).toHaveCSS('transform', /^matrix\(/);
+  }
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click();
+  expect((await read()).page.elements.filter((element: any) => element.layoutTransform)).toHaveLength(0);
+  await page.screenshot({ path: test.info().outputPath('layer-group-actions.png'), fullPage: true });
+});
+
+test('Page guides drag from rulers, edit, lock, hide and undo without changing their document coordinates on zoom', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true); await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${designer}/pdf/create`); await expect(page.locator('.editor-ruler-vertical')).toBeVisible();
+  const read = () => page.evaluate(async () => (await import('/src/store.ts')).useEditorStore.getState().currentTemplate.pages[0].guides ?? []);
+  await expect.poll(() => page.locator('.editor-ruler-vertical').evaluate(element => {
+    for (let parent: Element | null = element.parentElement; parent; parent = parent.parentElement) {
+      const matrix = new DOMMatrix(getComputedStyle(parent).transform);
+      if ([matrix.a-1, matrix.b, matrix.c, matrix.d-1, matrix.e, matrix.f].some(value => Math.abs(value) > .0001)) return false;
+    }
+    return true;
+  })).toBe(true);
+  const paper = await page.locator('.editor-page-content').boundingBox();
+  const ruler = await page.locator('.editor-ruler-vertical').boundingBox();
+  await page.mouse.move(ruler!.x+ruler!.width-2, paper!.y+paper!.height*.4); await page.mouse.down();
+  await page.mouse.move(paper!.x+paper!.width*200/595, paper!.y+paper!.height*.4, { steps: 5 }); await page.mouse.up();
+  await expect(page.locator('.editor-guide-line--x')).toHaveCount(1);
+  expect((await read())[0].position).toBeCloseTo(200, 3);
+  await page.getByRole('button', { name: 'Zoom in (⌘+)', exact: true }).click();
+  expect((await read())[0].position).toBeCloseTo(200, 3);
+  const controls = page.locator('.editor-guide-controls'); await controls.locator('summary').click();
+  const position = controls.getByRole('spinbutton', { name: /^Vertical guide/ }); await position.fill('125.25'); await position.press('Tab');
+  expect((await read())[0].position).toBe(125.25);
+  await controls.getByRole('checkbox', { name: 'Lock guide 1', exact: true }).check();
+  await expect(position).toBeDisabled(); await expect(controls.getByRole('button', { name: 'Delete guide 1', exact: true })).toBeDisabled();
+  await expect(page.locator('.editor-guide-line--x')).toHaveAttribute('aria-disabled', 'true');
+  const view = page.locator('.editor-view-menu'); await view.locator('summary').click();
+  await view.getByLabel('Guides', { exact: true }).uncheck(); await expect(page.locator('.editor-guide-line')).toHaveCount(0);
+  expect((await read()).length).toBe(1);
+  await view.getByLabel('Guides', { exact: true }).check(); await page.keyboard.press('Escape');
+  await controls.getByRole('checkbox', { name: 'Lock guide 1', exact: true }).uncheck();
+  await controls.getByRole('button', { name: 'Delete guide 1', exact: true }).click(); await expect(page.locator('.editor-guide-line')).toHaveCount(0);
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click(); await expect(page.locator('.editor-guide-line')).toHaveCount(1);
+  expect((await read())[0].position).toBe(125.25);
+  await page.screenshot({ path: test.info().outputPath('page-guides.png'), fullPage: true });
+});
+
+test('Smart snapping attracts to a locked guide, shows equal spacing and can be bypassed with Alt', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true); await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${designer}/pdf/create`); await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate, pages: [{ id: 'snap-page', guides: [{ id: 'locked-guide', axis: 'x', position: 300, locked: true }], elements: [
+      { id: 'moving', name: 'Moving', type: 'rect', x: 200, y: 100, width: 30, height: 30, style: { backgroundColor: '#fa7900' } },
+    ] }] } });
+  });
+  const moving = page.locator('.editor-canvas-element[data-element-id="moving"]');
+  const read = () => page.evaluate(async () => (await import('/src/store.ts')).useEditorStore.getState().currentTemplate.pages[0].elements[0]);
+  const zoom = await page.locator('.editor-page').evaluate(element => new DOMMatrix(getComputedStyle(element).transform).a);
+  const box = await moving.boundingBox();
+  await page.mouse.move(box!.x+box!.width/2, box!.y+box!.height/2); await page.mouse.down();
+  await page.mouse.move(box!.x+box!.width/2+98*zoom, box!.y+box!.height/2, { steps: 5 });
+  await expect(page.locator('.editor-snap-overlay line')).not.toHaveCount(0);
+  await page.mouse.up(); expect((await read()).x).toBeCloseTo(300, 3);
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click();
+  const reset = await moving.boundingBox();
+  await page.keyboard.down('Alt'); await page.mouse.move(reset!.x+reset!.width/2, reset!.y+reset!.height/2); await page.mouse.down();
+  await page.mouse.move(reset!.x+reset!.width/2+98*zoom, reset!.y+reset!.height/2, { steps: 5 }); await page.mouse.up(); await page.keyboard.up('Alt');
+  expect((await read()).x).toBeCloseTo(298, 3);
+  await page.screenshot({ path: test.info().outputPath('smart-snap-guide.png'), fullPage: true });
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentTemplate: { ...state.currentTemplate, pages: [{ id: 'snap-page', guides: [], elements: [
+      { id: 'left', name: 'Left', type: 'rect', x: 20, y: 20, width: 40, height: 20, style: { backgroundColor: '#64748b' } },
+      { id: 'between', name: 'Between', type: 'rect', x: 71, y: 20, width: 20, height: 20, style: { backgroundColor: '#fa7900' } },
+      { id: 'right', name: 'Right', type: 'rect', x: 100, y: 20, width: 40, height: 20, style: { backgroundColor: '#64748b' } },
+    ] }] } });
+  });
+  const between = page.locator('.editor-canvas-element[data-element-id="between"]'); await expect(between).toHaveCSS('opacity', '1');
+  const centre = await between.boundingBox();
+  await page.mouse.move(centre!.x+centre!.width/2, centre!.y+centre!.height/2); await page.mouse.down();
+  // Move to x=70 exactly; +1 would enter the higher-priority object-edge
+  // radius at the smaller fit zoom caused by the wrapped toolbar.
+  await page.mouse.move(centre!.x+centre!.width/2-zoom, centre!.y+centre!.height/2, { steps: 2 });
+  await expect(page.locator('.editor-snap-overlay text').first()).toContainText('10 px');
+  await page.screenshot({ path: test.info().outputPath('smart-snap-equal-spacing.png'), fullPage: true });
+  await page.mouse.up();
+  expect(await page.evaluate(async () => (await import('/src/store.ts')).useEditorStore.getState().currentTemplate!.pages[0].elements[1].x)).toBeCloseTo(70, 3);
+
+});
+
+test('Common PDF properties preserve individual styles, locks and a single undo transaction', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts');
+    const state = useEditorStore.getState();
+    useEditorStore.setState({ currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [{ id: 'multi-page', elements: [
+      { id: 'multi-a', name: 'First', type: 'text', content: 'First content', x: 20, y: 40, width: 100, height: 30, style: { fontSize: 14, color: '#112233' } },
+      { id: 'multi-b', name: 'Second', type: 'text', content: 'Second content', x: 180, y: 100, width: 100, height: 30, style: { fontSize: 18, color: '#445566' } },
+      { id: 'multi-c', name: 'Locked', type: 'text', content: 'Locked content', x: 300, y: 180, width: 100, height: 30, locked: true, style: { fontSize: 22 } },
+    ] }] }, currentPageIndex: 0, undoStack: [], redoStack: [] });
+  });
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
+  const rows = page.locator('.editor-tool-panel .editor-layer-row');
+  await rows.nth(0).click(); await rows.nth(1).click({ modifiers: ['Shift'] }); await rows.nth(2).click({ modifiers: ['Shift'] });
+  const inspector = page.locator('.editor-inspector-panel');
+  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  const size = inspector.getByLabel('Font size', { exact: true });
+  await expect(size).toHaveAttribute('placeholder', 'Mixed values');
+  await expect(inspector.getByRole('status')).toHaveText('3 elements selected');
+  await expect(inspector.getByRole('button', { name: 'Distribute horizontally', exact: true })).toBeDisabled();
+  const read = () => page.evaluate(async () => { const { useEditorStore } = await import('/src/store.ts'); const s = useEditorStore.getState(); return { elements: s.currentTemplate!.pages[0].elements, undo: s.undoStack.length }; });
+  await size.fill('28'); await size.press('Tab');
+  await expect(size).toHaveValue('28');
+  const changed = await read(); expect(changed.undo).toBe(1);
+  expect(changed.elements.map((e: any) => e.style.fontSize)).toEqual([28, 28, 22]);
+  expect(changed.elements.map((e: any) => e.style.color)).toEqual(['#112233', '#445566', undefined]);
+  expect(changed.elements.map((e: any) => e.content)).toEqual(['First content', 'Second content', 'Locked content']);
+  await page.getByTitle('Undo (⌘Z)', { exact: true }).click();
+  expect((await read()).elements.map((e: any) => e.style.fontSize)).toEqual([14, 18, 22]);
+  await page.getByTitle('Redo (⌘⇧Z)', { exact: true }).click();
+  await inspector.getByLabel('Align relative to', { exact: true }).selectOption('page');
+  await inspector.getByRole('button', { name: 'Align left', exact: true }).click();
+  expect((await read()).elements.map((e: any) => e.x)).toEqual([0, 0, 300]);
+  expect((await read()).undo).toBe(2);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-common-properties.png'), fullPage: true });
+  // A completed entrance transition can move the paper without a resize event.
+  await page.locator('.editor-page-content').evaluate(paper => {
+    paper.style.transform = 'translateX(8px)';
+    (paper.closest('.editor-shell') as HTMLElement).style.transform = 'translateY(0px)';
+  });
+  await expect.poll(() => page.locator('.editor-ruler-horizontal').evaluate(svg => {
+    const tick = svg.querySelector('g[data-ruler-value="0"] line')!;
+    const paper = document.querySelector('.editor-page-content')!.getBoundingClientRect();
+    return Math.abs(svg.getBoundingClientRect().left + Number(tick.getAttribute('x1')) - paper.left);
+  })).toBeLessThan(1);
+
+});
+
+test('Focus restores personal panels and named history supports jumps and new branches', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true); await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${designer}/pdf/create`);
+  const shell = page.locator('.editor-shell--pdf-workspace'); await expect(shell).toBeVisible();
+  const view = page.locator('.editor-view-menu'); const history = page.locator('.editor-workspace-history');
+  const left = page.locator('.editor-tool-panel'), inspector = page.locator('.editor-inspector-panel');
+  await view.locator('summary').click(); await view.getByLabel('Pages', { exact: true }).uncheck();
+  await view.getByLabel('Properties', { exact: true }).uncheck(); await page.keyboard.press('Escape');
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
+  const preference = () => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(key => key.startsWith('pvad.workspace-panels.v1:')).map(key => [key, localStorage.getItem(key)])));
+  const beforePreference = await preference();
+  const read = () => page.evaluate(async () => { const { useEditorStore } = await import('/src/store.ts'); const s = useEditorStore.getState(); return { template: s.currentTemplate, undo:s.undoStack.length, redo:s.redoStack.length }; });
+  const before = await read();
+  await page.getByRole('button', { name: 'Focus mode', exact: true }).click();
+  await expect(shell).toHaveAttribute('data-focus-mode', 'true');
+  await expect(page.locator('.hub-layout > .pdf-nav')).toBeHidden(); await expect(page.locator('.hub-sidebar')).toBeHidden();
+  await expect(left).toBeHidden(); await expect(inspector).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Exit focus', exact: true })).toBeFocused();
+  expect(await preference()).toEqual(beforePreference); expect(await read()).toEqual(before);
+  await expect.poll(() => page.locator('.editor-ruler-horizontal').evaluate(svg => {
+    const tick = svg.querySelector('g[data-ruler-value="0"] line')!;
+    return Math.abs(svg.getBoundingClientRect().left + Number(tick.getAttribute('x1')) - document.querySelector('.editor-page-content')!.getBoundingClientRect().left);
+  })).toBeLessThan(1);
+
+  await page.screenshot({ path: test.info().outputPath('create-pdf-focus-mode.png'), fullPage: true });
+  await view.locator('summary').click(); await expect(view.getByLabel('Properties', { exact: true })).toBeDisabled();
+  await page.keyboard.press('Escape'); await expect(shell).toHaveAttribute('data-focus-mode', 'true');
+  await page.keyboard.press('Escape'); await expect(shell).not.toHaveAttribute('data-focus-mode');
+  await expect(left).toBeVisible(); await expect(inspector).toBeHidden();
+  await expect(page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await preference()).toEqual(beforePreference);
+  await page.locator('.editor-focus-button').focus(); await page.keyboard.press('Control+Shift+F');
+  await expect(shell).toHaveAttribute('data-focus-mode', 'true');
+  await page.getByRole('button', { name: 'Exit focus', exact: true }).click();
+  await left.getByPlaceholder('Search layers').focus(); await page.keyboard.press('Control+Shift+F');
+  await expect(shell).not.toHaveAttribute('data-focus-mode');
+  await view.locator('summary').click(); await view.getByRole('button', { name: 'Restore default view', exact: true }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  await inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true }).fill('History edit');
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Pages', exact: true }).click();
+  await page.getByTitle('Add page', { exact: true }).click();
+  await history.locator('summary').click();
+  await expect(history.getByRole('button', { name: /^3\. Add page/ })).toHaveAttribute('aria-current','step');
+  await history.getByRole('button', { name: /^0\. Start of retained history/ }).click();
+  expect((await read()).template!.pages).toHaveLength(1); expect((await read()).template!.pages[0].elements).toHaveLength(0);
+  await history.getByRole('button', { name: /^3\. Add page/ }).click();
+  expect((await read()).template!.pages).toHaveLength(2);
+  await history.getByRole('button', { name: /^1\. Add element/ }).click();
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
+  await page.locator('.editor-tool-panel .editor-layer-row').first().click();
+  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  await inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true }).fill('New history branch');
+  expect((await read()).redo).toBe(0);
+  await expect(page.getByTitle('Redo (⌘⇧Z)', { exact: true })).toBeDisabled();
+  await history.locator('summary').click(); await expect(history.getByRole('button')).toHaveCount(3);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-named-history.png'), fullPage: true });
+  await page.reload(); await expect(shell).toBeVisible();
+  expect((await read()).undo).toBe(0); expect((await read()).redo).toBe(0);
+  await expect(shell).not.toHaveAttribute('data-focus-mode');
+});
+
+for (const language of ['en', 'de', 'fr', 'es', 'it', 'ar']) {
+  for (const width of [1280, 1440]) {
+    test(`Precision acceptance: nested Area, ${language}, ${width}px`, async ({ page }) => {
+      test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+      await fixture(page, true); await page.setViewportSize({ width, height: 1000 });
+      await page.goto(`${designer}/pdf/create`);
+      await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+      await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.locator('html')).toHaveAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+      const labels = JSON.parse(readFileSync(path.resolve(`src/locales/${language}/editor.json`), 'utf8'));
+      const design = JSON.parse(readFileSync(path.resolve('../test-assets/visual-parity/nested-area-circles.json'), 'utf8'));
+      await page.evaluate(async design => {
+        const { useEditorStore } = await import('/src/store.ts'); const s = useEditorStore.getState();
+        useEditorStore.setState({currentTemplate:{...s.currentTemplate!,id:design.id,name:'Area – verschachtelte Kreise mit Textfeldern und einem sehr langen Dokumentnamen für die Layoutprüfung',pages:design.pages,sharedElements:[]},pageSettings:{...s.pageSettings,...design.pageSettings},currentPageIndex:0,undoStack:[],redoStack:[]});
+      }, design);
+      await page.getByRole('group',{name:labels.workspacePanels.navigation,exact:true}).getByRole('button',{name:labels.workspacePanels.layers,exact:true}).click();
+      const tree = page.getByRole('tree',{name:labels.workspacePanels.layers,exact:true});
+      const area = tree.getByRole('treeitem',{name:'Area',exact:true});
+      const circle = tree.getByRole('treeitem',{name:'Circle 1',exact:true});
+      const text = tree.getByRole('treeitem',{name:'Text field 1',exact:true});
+      await expect(area).toHaveAttribute('aria-level','3'); await expect(circle).toHaveAttribute('aria-level','4');
+      await expect(text).toHaveAttribute('aria-level','5');
+      const before = () => page.evaluate(async () => { const s=(await import('/src/store.ts')).useEditorStore.getState();return {template:s.currentTemplate,settings:s.pageSettings,undo:s.undoStack.length}; });
+      const original = await before();
+      await circle.click(); await expect(text).toHaveCount(0); await circle.click(); await expect(text).toBeVisible();
+      await text.click(); await expect(text).toHaveAttribute('aria-selected','true');
+      await area.click(); await expect(circle).toHaveCount(0); await area.click(); await expect(circle).toBeVisible();
+      expect(await before()).toEqual(original);
+      await expect(page.locator('.editor-focus-button')).toHaveText(labels.workspaceFocus.enter);
+      await page.locator('.editor-focus-button').click(); await expect(page.locator('.editor-tool-panel')).toBeHidden();
+      await expect(page.locator('.editor-focus-button')).toHaveText(labels.workspaceFocus.exit);
+      await page.keyboard.press('Escape'); await expect(page.locator('.editor-tool-panel')).toBeVisible();
+      expect(await before()).toEqual(original);
+      await expect.poll(() => page.locator('.editor-page-viewport').evaluate(viewport => {
+        const frame = viewport.querySelector('.editor-page-scale-frame')!.getBoundingClientRect(), bounds = viewport.getBoundingClientRect();
+        const paper = viewport.querySelector('.editor-page')!.getBoundingClientRect();
+        return Math.max(bounds.left-frame.left, frame.right-bounds.right, bounds.top-frame.top, frame.bottom-bounds.bottom,
+          bounds.left-paper.left, paper.right-bounds.right, bounds.top-paper.top, paper.bottom-bounds.bottom);
+      })).toBeLessThanOrEqual(1);
+      await page.locator('.editor-workspace-history > summary').click();
+      await expect(page.locator('.editor-workspace-history-list')).toContainText(labels.workspaceHistory.localOnly);
+      await page.keyboard.press('Escape');
+      const toolbar = page.locator('.editor-topbar');
+      const toolbarBounds = await toolbar.boundingBox();expect(toolbarBounds!.x).toBeGreaterThanOrEqual(-1);
+      expect(toolbarBounds!.x+toolbarBounds!.width).toBeLessThanOrEqual(width+1);
+      await expect(page.locator('.editor-pdf-statusbar')).toBeInViewport();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
+      await expect(page.getByRole('group',{name:labels.workspacePanels.navigation,exact:true})).toBeInViewport();
+      await page.screenshot({path:test.info().outputPath(`nested-area-${language}-${width}.png`),fullPage:true});
+    });
+  }
 }

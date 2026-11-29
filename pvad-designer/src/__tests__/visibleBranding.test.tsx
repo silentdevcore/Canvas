@@ -112,7 +112,8 @@ describe('Account diagnostic rendering', () => {
   });
 
   test('native library diagnostics use the actual section and preserve license/download identities', () => {
-    const state = { loaded: true, loading: false, error: null, licenses: [], validation: {},
+    // Match the real page's initialized derived visibility flag.
+    const state = { organizationLicenses: true, loaded: true, loading: false, error: null, licenses: [], validation: {},
       native: [{ id: 'native-synthetic-1', model: 'subscription', validUntil: '2027-01-01' }],
       nativeError: message, nativePage: 1, nativeTotal: 1, nativeDetail: null };
     const before = JSON.stringify(state);

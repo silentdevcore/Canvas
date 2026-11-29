@@ -1,3 +1,7 @@
+import { exerciseFocusHistory } from './designer-focus-history-scenario.mjs';
+import { exerciseMultiSelection } from './designer-multi-selection-scenario.mjs';
+import { exerciseGuides } from './designer-guide-scenario.mjs';
+import { exerciseGroupTransforms } from './designer-group-transform-scenario.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -108,7 +112,7 @@ export async function exerciseDesignerWorkspace({ page, context, urls, template,
   await expect(fit).toHaveAttribute('aria-pressed', 'true');
   mark('workspace-fit-and-manual-zoom-real-session');
 
-  await page.getByRole('tab', { name: 'Pages', exact: true }).click();
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Pages', exact: true }).click();
   const thumbs = page.locator('.editor-pages-panel .editor-page-thumb');
   await page.getByTitle('Add page', { exact: true }).click();
   await expect(thumbs).toHaveCount(2);
@@ -128,7 +132,7 @@ export async function exerciseDesignerWorkspace({ page, context, urls, template,
     await expect(thumbs).toHaveCount(remaining);
   }
   await thumbs.first().locator('.editor-page-thumb-btn').click();
-  await page.getByRole('tab', { name: 'Elements', exact: true }).click();
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Elements', exact: true }).click();
   await expect(canvas).toHaveCount(2);
   await canvas.first().click();
   await saved();
@@ -174,4 +178,8 @@ export async function exerciseDesignerWorkspace({ page, context, urls, template,
   assert.ok(Math.abs(document.getPages()[0].getWidth() - 595) < 1);
   mark('workspace-view-group-and-direct-pdf-real-backend');
   await page.screenshot({ path: join(output, `${label}-designer-workspace.png`), fullPage: true });
+  await exerciseGroupTransforms({ page, context, urls, template, company, output, mark });
+  await exerciseGuides({ page, context, urls, template, company, output, work, mark });
+  await exerciseMultiSelection({ page, context, urls, template, company, output, mark });
+  await exerciseFocusHistory({ page, context, urls, template, company, output, mark });
 }

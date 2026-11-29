@@ -98,6 +98,8 @@ public static class DesignJsonMapper
         PdfDocument document, DesignExportDto design, PdfFontLoader? fontLoader,
         string? targetLanguage, DateTimeOffset? renderInstant)
     {
+        if (design.Pages.SelectMany(page => page.Elements).Concat(design.SharedElements).Any(element => element.LayoutTransform is not null)) PVAD.Core.ProjectFormats.PvadLayerTree.Validate(design);
+        var hiddenLayers = PVAD.Core.ProjectFormats.PvadLayerTree.HiddenElementIds(design);
         var instant = renderInstant ?? DateTimeOffset.UtcNow;
         // Query-param language > JSON body targetLanguage > systemLanguage
         targetLanguage ??= design.PageSettings?.TargetLanguage;
@@ -141,7 +143,7 @@ public static class DesignJsonMapper
         var effectiveLang = targetLanguage ?? design.PageSettings?.SystemLanguage;
         var scopedElements = sourcePages
             .SelectMany(p => p.Elements ?? [])
-            .Where(e => e.Hidden != true && e.PageScope is not (null or "current") &&
+            .Where(e => e.Hidden != true && !hiddenLayers.Contains(e.Id) && e.PageScope is not (null or "current") &&
                 VisibleExpressionAllows(e, evaluationProps) &&
                 (e.ElementLanguage is null || string.Equals(
                     LocalizedPropertyResolver.NormalizeTag(e.ElementLanguage),
@@ -154,7 +156,7 @@ public static class DesignJsonMapper
         {
             foreach (var bel in plannedPages[bi].Elements.Where(e =>
                 e.HeadingLevel is >= 1 and <= 3 &&
-                e.Hidden != true &&
+                e.Hidden != true && !hiddenLayers.Contains(e.Id) &&
                 VisibleExpressionAllows(e, evaluationProps)))
             {
                 var bmTitle = Regex.Replace((bel.Content ?? bel.HtmlContent ?? "").Trim(), "<[^>]+>", "").Trim();
@@ -314,6 +316,8 @@ public static class DesignJsonMapper
         PdfDocument document, PdfPage page, ElementDto element, double pageHeight,
         int pageIndex, int totalPages, string? effectiveLanguage, DateTimeOffset instant, bool forceArtifact = false)
     {
+        using var transform = element.LayoutTransform is { Count: 6 } matrix
+            ? page.BeginTransform(matrix[0], -matrix[1], -matrix[2], matrix[3], matrix[2]*pageHeight+matrix[4], pageHeight*(1-matrix[3])-matrix[5]) : null;
         if (forceArtifact || element.Accessibility?.IsArtifact == true)
         {
             using var artifact = page.BeginArtifact();

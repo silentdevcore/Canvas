@@ -49,6 +49,7 @@ export interface CellStyle {
 }
 
 export interface SimpleElement {
+  layoutTransform?: import('./utils/layerTransform').Affine;
   id: string;
   type: ElementType;
   name?: string;
@@ -198,7 +199,11 @@ export interface SimpleElement {
   tocMaxLevel?: 1 | 2 | 3;
 }
 
+export interface PageGuide { id: string; axis: 'x' | 'y'; position: number; locked?: boolean }
+
 export interface Page {
+  guides?: PageGuide[];
+  layerTree?: import('./utils/layerTree').LayerNode[];
   id: string;
   elements: SimpleElement[];
   layout?: PageLayoutSettings;
@@ -256,6 +261,7 @@ export interface ProjectCodeWorkspace {
 }
 
 export interface Template {
+  sharedLayerTree?: import('./utils/layerTree').LayerNode[];
   id: string;
   name: string;
   category: string;

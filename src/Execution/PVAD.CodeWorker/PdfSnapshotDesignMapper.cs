@@ -37,6 +37,8 @@ internal static class PdfSnapshotDesignMapper
                     });
                     continue;
                 }
+                if (element.Transform is { Length: 6 } matrix)
+                    mapped.LayoutTransform = [matrix[0], -matrix[1], -matrix[2], matrix[3], matrix[2]*page.Height+matrix[4], page.Height*(1-matrix[3])-matrix[5]];
                 outputPage.Elements.Add(mapped);
                 var sourceId = elementIds.ElementAtOrDefault(sequence - 1);
                 if (sourceId is not null)

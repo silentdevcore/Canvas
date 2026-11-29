@@ -109,7 +109,10 @@ export async function runConnectedAccountBrowser() {
     const started = await booted;
     assert.ok(started.realKestrel && started.realPostgres && started.realSigner);
     assert.ok(new URL(started.apiUrl).hostname === '127.0.0.1' || new URL(started.apiUrl).hostname === 'localhost');
-    const sites = { PVAD_DEV_API_URL: started.apiUrl, VITE_PVAD_ACCOUNT_URL: urls.account + '/', VITE_PVAD_DESIGNER_URL: urls.designer + '/' };
+    const sites = { PVAD_DEV_API_URL: started.apiUrl, VITE_PVAD_ACCOUNT_URL: urls.account + '/', VITE_PVAD_DESIGNER_URL: urls.designer + '/', VITE_ENABLE_VISUAL_PARITY: 'true' };
+    const guideChecks = await control('page-guide-checks'); assert.equal(guideChecks.passed, 3); assert.equal(guideChecks.skipped, 0);
+    const transformChecks = await control('group-transform-checks');
+    assert.equal(transformChecks.passed, 4); assert.equal(transformChecks.skipped, 0);
     step('websites');
     const vite = join(root, 'pvad-designer/node_modules/vite/bin/vite.js');
     const account = command('account', process.execPath, [vite, '--host', '127.0.0.1', '--port', String(accountPort), '--strictPort'], join(root, 'websites/PVAD.Account'), sites);
@@ -124,9 +127,12 @@ export async function runConnectedAccountBrowser() {
     const workspaceChecks = ['workspace-inspector-real-persistence', 'workspace-scaled-drag-resize-real-coordinates',
       'workspace-favorites-drag-undo-redo-real-persistence', 'workspace-reopened-real-template-and-favorites',
       'workspace-fit-and-manual-zoom-real-session', 'workspace-page-add-duplicate-delete-preserves-document',
-      'workspace-rulers-context-and-status-real-session', 'workspace-view-group-and-direct-pdf-real-backend'];
+      'workspace-rulers-context-and-status-real-session', 'workspace-view-group-and-direct-pdf-real-backend', 'workspace-group-transform-real-persistence', 'workspace-guides-drag-edit-reload-real-backend', 'workspace-multi-properties-real-persistence', 'workspace-focus-history-real-persistence', 'workspace-nested-group-real-persistence'];
     for (const check of workspaceChecks) assert.ok(proof.every(result => result.checks.includes(check)), `Missing connected check: ${check}`);
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-native-project-download-reopen-real-backend'));
+    assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-group-transform-mixed-visual-real-pdf'));
+    assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-nested-area-visual-real-pdf'));
+    assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-guides-native-project-and-nonprinting-real-pdf'));
     const summary = await control('summary');
     assert.equal(summary.customers, 2); assert.equal(summary.templates, 2); assert.equal(summary.published, 2);
     assert.ok(summary.versions >= 2 && summary.codeWorkspaces === 2);
@@ -134,6 +140,7 @@ export async function runConnectedAccountBrowser() {
     assert.equal(summary.licenses, 4); assert.equal(summary.renewals, 2); assert.equal(summary.completedRegistrations, 2);
     writeFileSync(join(output, 'report.json'), JSON.stringify({ schemaVersion: 1, syntheticOnly: true, connectedBrowserAndBackend: true,
       realKestrel: true, realPostgres: true, noApiResponseMocks: true, developmentMailTransport: true,
+      groupTransformNativeChecks: transformChecks, pageGuideNativeChecks: guideChecks,
       productionIsolationVerified: false, productionKeysProvisioned: false, cases: proof, database: summary }, null, 2) + '\n');
     succeeded = true;
   } finally {

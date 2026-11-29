@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { type PointerEvent, RefObject, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { documentRulerTicks } from '@/utils/documentRuler';
 import { toDisplay } from '@/utils/units';
@@ -10,9 +10,10 @@ interface Props {
   height: number;
   zoom: number;
   unit: string;
+  onGuideStart?: (axis: 'x' | 'y', event: PointerEvent) => void;
 }
 
-export function DocumentRulers({ viewportRef, pageRef, width, height, zoom, unit }: Props) {
+export function DocumentRulers({ viewportRef, pageRef, width, height, zoom, unit, onGuideStart }: Props) {
   const { t, i18n } = useTranslation('editor');
   const horizontal = useRef<SVGSVGElement>(null);
   const vertical = useRef<SVGSVGElement>(null);
@@ -28,7 +29,9 @@ export function DocumentRulers({ viewportRef, pageRef, width, height, zoom, unit
     const sync = () => {
       const topBounds = top.getBoundingClientRect();
       const sideBounds = side.getBoundingClientRect();
-      const pageBounds = page.getBoundingClientRect();
+      const currentPage = pageRef.current;
+      if (!currentPage) return;
+      const pageBounds = currentPage.getBoundingClientRect();
       // Normalize parent entrance animations as well as the page's own zoom.
       const next = {
         width: top.clientWidth,
@@ -41,17 +44,33 @@ export function DocumentRulers({ viewportRef, pageRef, width, height, zoom, unit
     const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(sync); };
     sync();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    observer?.observe(page);
     observer?.observe(viewport);
     observer?.observe(top);
     observer?.observe(side);
     if (viewport.firstElementChild) observer?.observe(viewport.firstElementChild);
+    // Framer Motion updates ancestor transforms through inline styles rather
+    // than CSS animation events, so resample those coordinate changes too.
+    const ancestors = typeof MutationObserver === 'undefined' ? null : new MutationObserver(schedule);
+    for (let ancestor: Element | null = viewport; ancestor; ancestor = ancestor.parentElement) {
+      ancestors?.observe(ancestor, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
     viewport.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    // Entrance animations can finish without changing an observed layout size.
+    const animationFinished = (event: Event) => {
+      if (event.target instanceof Element && event.target.contains(viewport)) schedule();
+    };
+    window.addEventListener('animationend', animationFinished, true);
+    window.addEventListener('transitionend', animationFinished, true);
     return () => {
       cancelAnimationFrame(frame);
       observer?.disconnect();
+      ancestors?.disconnect();
       viewport.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      window.removeEventListener('animationend', animationFinished, true);
+      window.removeEventListener('transitionend', animationFinished, true);
     };
   }, [viewportRef, pageRef, width, height, zoom]);
 
@@ -60,14 +79,14 @@ export function DocumentRulers({ viewportRef, pageRef, width, height, zoom, unit
   const ticksY = documentRulerTicks(height, zoom, unit, metrics.y, metrics.height);
   return <>
     <div className="editor-ruler-unit" aria-hidden="true">{unit}</div>
-    <svg ref={horizontal} className="editor-ruler-horizontal" role="img"
+    <svg ref={horizontal} onPointerDown={onGuideStart ? event => onGuideStart('y', event) : undefined} className="editor-ruler-horizontal" role="img"
       aria-label={t('canvasStage.horizontalRuler', { unit, extent: toDisplay(width, unit) })}>
       <g aria-hidden="true">{ticksX.map(tick => <g key={tick.value} data-ruler-value={tick.value}>
         <line x1={tick.position} x2={tick.position} y1={tick.major ? 14 : 18} y2={22} />
         {tick.major && <text x={tick.position + 3} y={11}>{number.format(tick.value)}</text>}
       </g>)}</g>
     </svg>
-    <svg ref={vertical} className="editor-ruler-vertical" role="img"
+    <svg ref={vertical} onPointerDown={onGuideStart ? event => onGuideStart('x', event) : undefined} className="editor-ruler-vertical" role="img"
       aria-label={t('canvasStage.verticalRuler', { unit, extent: toDisplay(height, unit) })}>
       <g aria-hidden="true">{ticksY.map(tick => <g key={tick.value} data-ruler-value={tick.value}>
         <line x1={tick.major ? 14 : 18} x2={22} y1={tick.position} y2={tick.position} />

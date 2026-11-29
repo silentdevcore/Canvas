@@ -89,9 +89,12 @@ export class ExportService {
       pages: pages.map(page => ({
         ...(page.extensionData ?? {}),
         id: page.id,
+        ...(page.guides ? { guides: page.guides } : {}),
+        ...(page.layerTree ? { layerTree: page.layerTree } : {}),
         elements: page.elements.map(element => element.type === 'chart' ? normalizeChartMetadataElement(element) : element),
         layout: page.layout ?? null,
       })),
+      ...(template.sharedLayerTree ? { sharedLayerTree: template.sharedLayerTree } : {}),
       sharedElements: sharedElements.map(element => element.type === 'chart' ? normalizeChartMetadataElement(element) : element),
       pageSettings: {
         ...(settings.extensionData ?? {}),

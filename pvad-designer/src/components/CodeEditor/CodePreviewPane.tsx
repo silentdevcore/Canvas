@@ -6,6 +6,7 @@ import { normalizePageSettings } from '@/store';
 import { displaySystemMessage } from '@/utils/presentation';
 
 export interface ParsedDesign {
+  sharedLayerTree?: import('@/utils/layerTree').LayerNode[];
   id?: string;
   name?: string;
   category?: string;
