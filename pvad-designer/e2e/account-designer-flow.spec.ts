@@ -223,7 +223,11 @@ test('customer can register, verify, enter Designer, persist and version a templ
     expect(measurements.scrollbarVisible).toBe(measurements.scrollWidth - measurements.clientWidth > 1);
   }
 
-  await page.getByTitle('Add page').click();
+  // The PDF workspace keeps its page list in the Pages panel.
+  const leftPanels = page.getByRole('group', { name: 'Left panels', exact: true });
+  await leftPanels.getByRole('button', { name: 'Pages', exact: true }).click();
+  await page.locator('.editor-pages-panel').getByRole('button', { name: 'Add page', exact: true }).click();
+  await expect(page.locator('.editor-pages-panel .editor-sidebar-page')).toHaveCount(2);
   await waitUntilSaved(page);
   await page.goto(`${designerUrl}/pdf/template`);
   await expect(page.getByRole('heading', { name: 'Saved templates' })).toBeVisible();
@@ -233,24 +237,25 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await expect(page.getByRole('button', { name: 'Rename Designer E2E Report' })).toBeVisible();
   await waitUntilSaved(page);
 
-  await page.getByRole('button', { name: 'Preview' }).click();
-  await expect(page.getByRole('heading', { name: /Preview: Designer E2E Report/ })).toBeVisible();
+  const workspaceViews = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await workspaceViews.getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Preview: Designer E2E Report/ })).toBeAttached();
 
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   const pdfDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: /Export PDF/ }).click();
   const exportedPdf = await pdfDownload;
   expect(exportedPdf.suggestedFilename()).toBe('Designer-E2E-Report.pdf');
   expect((await readFile((await exportedPdf.path())!)).subarray(0, 5).toString()).toBe('%PDF-');
 
-  await expect(page.getByRole('button', { name: 'Export' })).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible({ timeout: 5_000 });
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   const jsonDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: /Export JSON/ }).click();
   await expect((await jsonDownload).suggestedFilename()).toBe('Designer-E2E-Report.json');
 
-  await expect(page.getByRole('button', { name: 'Export' })).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible({ timeout: 5_000 });
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   // Verify the real PDF target and print request without invoking an OS printer.
   // Native print-dialog completion is a separate manual acceptance check.
   let printRequests = 0;
@@ -289,8 +294,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await pdfPrintPage.close();
   await page.evaluate(() => { window.open = (window as any).__pvadOriginalOpen; });
 
-  await expect(page.getByRole('button', { name: 'Export' })).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible({ timeout: 5_000 });
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   await page.getByRole('button', { name: /More formats/ }).click();
   const docxDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export as Word (.docx)' }).click();
@@ -304,7 +309,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
 
   const projectDownload = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save PVADP project' }).click();
+  await page.getByRole('button', { name: 'Design actions', exact: true }).click();
+  await page.locator('.editor-brand-menu').getByRole('button', { name: 'Save PVADP project', exact: true }).click();
   const savedProject = await projectDownload;
   expect(savedProject.suggestedFilename()).toBe('Designer-E2E-Report.pvadp');
   const savedProjectPath = await savedProject.path();

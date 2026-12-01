@@ -123,7 +123,8 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       const exportedPage = exportedPdf.getPages()[0];
       assert.ok(exportedPage.getWidth() > 0 && exportedPage.getHeight() > 0);
       mark('browser-pdf-download-real-bytes');
-      await page.getByRole('button', { name: /Back to Editor/ }).click();
+      // The preview shares the workspace toolbar; the view switch returns to the design.
+      await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
       await page.getByRole('link', { name: 'PDF with Code', exact: true }).click();
       await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
       await expect(page.locator('.monaco-editor').first()).toBeVisible();
@@ -192,7 +193,34 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       if (company) await expect(page.getByRole('button', { name: 'Choose PDF file' })).toBeEnabled();
       else await expect(page.getByRole('heading', { name: 'Account restriction' })).toBeVisible();
       await page.goto(urls.designer + '/pdf/migrations/code');
-      await expect(page.getByRole('heading', { name: 'Admin approval required' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'PDF code: approval needed' })).toBeVisible();
+
+      mark('migration-approval-request');
+      await page.getByRole('button', { name: 'Request approval', exact: true }).click();
+      await page.getByLabel('Framework', { exact: true }).selectOption('aspose-pdf');
+      await page.getByLabel('Message to PVAD (optional)').fill('Connected rehearsal');
+      await page.getByRole('button', { name: 'Send request', exact: true }).click();
+      await expect(page.getByText('Requested', { exact: true })).toBeVisible();
+      const approval = await control('approve-migration', { email });
+      assert.equal(approval.approved, 1);
+
+      mark('migration-approved-framework-conversion');
+      // A new page load reads the approved rights; only the approved framework is offered and converts.
+      await page.goto(urls.designer + '/pdf/migrations/code?provider=aspose-pdf');
+      await expect(page.locator('#mgr-framework')).toHaveValue('aspose-pdf');
+      await expect(page.locator('#mgr-framework option')).toHaveCount(1);
+      await page.getByRole('button', { name: 'Load example', exact: true }).click();
+      const [conversion] = await Promise.all([
+        page.waitForResponse(response => response.url().endsWith('/api/pvad/v1/migrations/pdf/code/aspose-pdf/convert')),
+        page.getByRole('button', { name: /^Convert/ }).click(),
+      ]);
+      assert.equal(conversion.status(), 200);
+      const converted = await conversion.json();
+      assert.ok(converted.diagnostics.some(item => Number.isInteger(item.line)), 'migration findings carry source lines');
+      await expect(page.getByRole('status').filter({ hasText: /^Converted/ })).toBeVisible();
+      await page.screenshot({ path: join(output, `${label}-migration-approved.png`), fullPage: true });
+      const otherFramework = await mutation(context, urls.designer, '/api/pvad/v1/migrations/pdf/code/itext7/convert', {});
+      assert.equal(otherFramework.status(), 403);
 
       mark('account-license-download');
       await page.goto(urls.account + '/licenses');

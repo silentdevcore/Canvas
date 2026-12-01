@@ -79,3 +79,18 @@ Design: Artboards `MigrationHub` und `MigrationStates` im Design-Artefakt (Versi
 - [ ] Ablagefläche mit automatischer Erkennung der Quelle.
 - [ ] Letzte Migrationen (nach Entscheidung Verlauf).
 - [ ] Arbeitsbereich nach Artboard `MigrationWorkspace`.
+
+## Echt-Server-Prüfung (2026-12-01)
+
+- Maßgeblich ist `node tools/native-licensing/connected-account-browser.mjs` (isolierter Host, frische PostgreSQL in Docker,
+  echter API-Server, temporäre Testlizenz-Schlüssel, eigene Account-/Designer-Seiten; keine lokalen Dienste betroffen).
+- Neu im Runner: Steuerbefehl `approve-migration` (genehmigt offene Anfragen über `AdminMigrationApprovalsController`),
+  Szenario-Schritte `migration-approval-request` und `migration-approved-framework-conversion` (Pflicht-Checks) für
+  Privat- und Firmenkonto: Anfrage im gesperrten Arbeitsbereich → Genehmigung → nur das freigegebene Framework wird
+  angeboten und wandelt um (Hinweise mit `line`) → anderes Framework bleibt 403.
+- Veraltete Runner-Schritte angepasst: Ebenen-Panel nur öffnen, wenn es zu ist (Umschaltknopf); Rückweg aus der Vorschau
+  über „Workspace views → Design“.
+- Ergebnis: vollständiger Lauf erfolgreich (beide Kontoarten), Aufräumprotokoll ohne Rückstände.
+- `pvad-designer/e2e/account-designer-flow.spec.ts` (alter Dev-Stack-Test) teilweise auf die heutige Oberfläche gebracht;
+  er braucht eine native Lizenz im lokalen Dev-Server und scheitert ohne sie am PDF-Export (HTTP 503) – durch den
+  Runner ersetzt.

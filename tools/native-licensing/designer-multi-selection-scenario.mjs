@@ -13,8 +13,11 @@ export async function exerciseMultiSelection({ page, context, urls, template, co
   };
   const savedState = () => expect(page.getByRole('status').filter({ hasText: /^Saved$/ })).toBeVisible();
   await savedState();
-  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
   const rows = page.locator('.editor-tool-panel .editor-layer-row');
+  // The rail button toggles its panel; open the Layers panel only when its rows are not already shown.
+  const layersTab = page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true });
+  for (let attempt = 0; attempt < 2 && !(await rows.first().isVisible()); attempt++) await layersTab.click();
+  await expect(rows.first()).toBeVisible();
   // Project imports may replace IDs before their debounced autosave completes.
   // Begin the comparison only once the real API contains the visible leaves.
   const visibleIds = await page.locator('.editor-canvas-element:not(.is-shared)').evaluateAll(elements => elements.map(element => element.getAttribute('data-element-id')).sort());

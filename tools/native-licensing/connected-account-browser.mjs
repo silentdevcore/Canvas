@@ -127,7 +127,8 @@ export async function runConnectedAccountBrowser() {
     const workspaceChecks = ['workspace-inspector-real-persistence', 'workspace-scaled-drag-resize-real-coordinates',
       'workspace-favorites-drag-undo-redo-real-persistence', 'workspace-reopened-real-template-and-favorites',
       'workspace-fit-and-manual-zoom-real-session', 'workspace-page-add-duplicate-delete-preserves-document',
-      'workspace-rulers-context-and-status-real-session', 'workspace-view-group-and-direct-pdf-real-backend', 'workspace-group-transform-real-persistence', 'workspace-guides-drag-edit-reload-real-backend', 'workspace-multi-properties-real-persistence', 'workspace-focus-history-real-persistence', 'workspace-nested-group-real-persistence'];
+      'workspace-rulers-context-and-status-real-session', 'workspace-view-group-and-direct-pdf-real-backend', 'workspace-group-transform-real-persistence', 'workspace-guides-drag-edit-reload-real-backend', 'workspace-multi-properties-real-persistence', 'workspace-focus-history-real-persistence', 'workspace-nested-group-real-persistence',
+      'migration-approval-request', 'migration-approved-framework-conversion'];
     for (const check of workspaceChecks) assert.ok(proof.every(result => result.checks.includes(check)), `Missing connected check: ${check}`);
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-native-project-download-reopen-real-backend'));
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-group-transform-mixed-visual-real-pdf'));

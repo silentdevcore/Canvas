@@ -2034,7 +2034,10 @@ configuration and credentials are not forwarded to child processes.
 The scenarios cover registration, verification through the actual development
 mail outbox, login, document autosave/version/publish, PDF download, code editing
 and execution through the development CodeWorker, format requests, account
-restrictions and native-license download/renewal. The Designer workspace checks
+restrictions, Migration approval per framework (the locked workspace requests
+Aspose.PDF, the isolated host approves it through the real Admin controller, the
+approved framework converts with source-line findings and another framework stays
+denied) and native-license download/renewal. The Designer workspace checks
 also verify edited text/style/position through real template reads, scaled drag
 and resize coordinates, favorites, drag insertion, undo/redo, template reopening,
 automatic fit/manual zoom, rulers, page/element contexts, the bottom status bar,

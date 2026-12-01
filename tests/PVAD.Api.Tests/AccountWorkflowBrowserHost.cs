@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Hosting;
@@ -18,6 +20,7 @@ using PVAD.Infrastructure.Persistence;
 using PVAD.Infrastructure.Persistence.Identity;
 using PVAD.Licensing;
 using PVAD.WebApi.Application.Legal;
+using PVAD.WebApi.Controllers;
 using PVAD.WebApi.Security;
 using PVAD.WebApi.Services.Licensing;
 using PVAD.WebApi.Services.Mail;
@@ -151,6 +154,24 @@ public static class AccountWorkflowBrowserHost
                         if (!denied || payload.GracePeriodDays != 0 || payload.ValidUntil != payload.ValidFrom.AddMonths(3)) throw new InvalidOperationException();
                         result = new { validSignature = true, offlineAdmission = true, expiryBlocked = true, zeroGrace = true,
                             accountType = payload.AccountScope!.AccountType, licenseId = payload.LicenseId }; break;
+                    case "approve-migration":
+                        // The manufacturer decides through the real Admin controller (System Administrator).
+                        if (command.Email?.EndsWith("@account-live.test", StringComparison.Ordinal) != true) throw new InvalidOperationException();
+                        var customerId = await db.Users.Where(user => user.Email == command.Email).Select(user => user.Id).SingleAsync();
+                        var organizationIds = await db.OrganizationMemberships.Where(value => value.UserId == customerId)
+                            .Select(value => value.OrganizationId).ToListAsync();
+                        var pendingIds = await db.MigrationApprovalRequests
+                            .Where(value => organizationIds.Contains(value.OrganizationId) && value.Status == MigrationApprovalStatus.Pending)
+                            .Select(value => value.Id).ToListAsync();
+                        var admin = new AdminMigrationApprovalsController(db, new FixtureTenant(actorId, null))
+                        {
+                            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(
+                                new ClaimsIdentity([new Claim(ClaimTypes.Role, PvadRoles.SystemAdministrator)], "fixture")) } },
+                        };
+                        foreach (var pendingId in pendingIds)
+                            if ((await admin.Approve(pendingId, new DecideMigrationApprovalRequest("Connected rehearsal"), default)).Result is not OkObjectResult)
+                                throw new InvalidOperationException("Migration approval was rejected.");
+                        result = new { approved = pendingIds.Count }; break;
                     case "page-guide-checks":
                         var guideChecks = new PageGuideRenderingTests();
                         guideChecks.Native_project_preserves_guides_with_the_required_schema();
@@ -216,5 +237,6 @@ public static class AccountWorkflowBrowserHost
 
     private sealed class IssuerClock : TimeProvider { public DateTimeOffset? Now { get; set; } public override DateTimeOffset GetUtcNow() => Now ?? DateTimeOffset.UtcNow; }
     private sealed record Boot(string RunId, string WorkDirectory, string AccountUrl, string DesignerUrl, string PrivateKeyPath, string WorkerPath);
+    private sealed record FixtureTenant(Guid? UserId, Guid? OrganizationId) : IPvadTenantContext;
     private sealed record Command(string Id, string Action, string? Email, Guid? LicenseId, string? Path);
 }
