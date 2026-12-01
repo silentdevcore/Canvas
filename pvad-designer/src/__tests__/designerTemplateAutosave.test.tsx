@@ -30,14 +30,14 @@ const createMock = createDesignerTemplate as jest.MockedFunction<typeof createDe
 const updateMock = updateDesignerTemplateDraft as jest.MockedFunction<typeof updateDesignerTemplateDraft>;
 const mountedRoots: Root[] = [];
 
-function renderAutosave(): { readonly current: AutosaveResult } {
+function renderAutosave(automatic = true): { readonly current: AutosaveResult } {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
   mountedRoots.push(root);
   let current!: AutosaveResult;
   function Harness() {
-    current = useDesignerTemplateAutosave();
+    current = useDesignerTemplateAutosave(true, automatic);
     return null;
   }
   act(() => root.render(<Harness />));
@@ -133,6 +133,33 @@ describe('Designer template autosave', () => {
     act(() => jest.advanceTimersByTime(2000)); await flushPromises();
     expect(updateMock.mock.calls[2][1]).toBe(9);
     expect((updateMock.mock.calls[2][2].template as unknown as Template).pages[0].elements[0].id).toBe('added');
+    expect(result.current.state).toBe('saved');
+  });
+
+  test('with automatic saving off, edits stay unsaved until save() and the page warns on leave', async () => {
+    const source = template('manual', 4); resetStore(source);
+    updateMock.mockResolvedValueOnce(serverResult(source, 5));
+    const result = renderAutosave(false);
+    act(() => useEditorStore.setState({ currentTemplate: { ...source, name: 'Manual edit' } }));
+    act(() => jest.advanceTimersByTime(10_000)); await flushPromises();
+    expect(updateMock).not.toHaveBeenCalled();
+    expect(result.current.state).toBe('changed');
+    const leave = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(leave);
+    expect(leave.defaultPrevented).toBe(true);
+    expect(result.current.savedAt).toBeNull();
+    await act(async () => { await result.current.save(); });
+    expect(updateMock).toHaveBeenCalledTimes(1);
+    expect(updateMock.mock.calls[0][1]).toBe(4);
+    expect(result.current.state).toBe('saved');
+    expect(result.current.savedAt).toBeInstanceOf(Date);
+  });
+
+  test('save() is a no-op without pending changes', async () => {
+    resetStore(template('clean', 2));
+    const result = renderAutosave(false);
+    await act(async () => { await result.current.save(); });
+    expect(updateMock).not.toHaveBeenCalled();
     expect(result.current.state).toBe('saved');
   });
 

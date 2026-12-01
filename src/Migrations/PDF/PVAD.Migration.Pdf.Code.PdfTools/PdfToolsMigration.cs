@@ -142,7 +142,7 @@ public sealed class PdfToolsMigration : CSharpSourceMigration, IAdmittedCodeMigr
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class PdfToolsRewriter : CSharpSyntaxRewriter
+    private sealed class PdfToolsRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly List<MigrationDiagnostic> _diagnostics = [];
 

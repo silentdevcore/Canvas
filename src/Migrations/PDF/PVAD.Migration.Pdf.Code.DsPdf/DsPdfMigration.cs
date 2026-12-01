@@ -156,7 +156,7 @@ public sealed class DsPdfMigration : CSharpSourceMigration, IAdmittedCodeMigrati
 
     // --- Rewriter ---------------------------------------------------------------
 
-    private sealed class DsPdfRewriter : CSharpSyntaxRewriter
+    private sealed class DsPdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _docVar;
         private readonly HashSet<string> _pageVars;
@@ -180,6 +180,7 @@ public sealed class DsPdfMigration : CSharpSourceMigration, IAdmittedCodeMigrati
             var newMembers = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax gs)
                 {
                     newMembers.Add(member);

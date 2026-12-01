@@ -17,7 +17,7 @@ import { useSidebarCollapsed } from '@/hooks/useSidebarCollapsed';
 import FeatureBadge from '@/product/FeatureBadge';
 import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
-import { designerPermissionDenial, designerPermissions, hasAnyDesignerPermission, hasDesignerPermission, migrationKindPermission } from '@/auth/designerPermissions';
+import { designerPermissionDenial, designerPermissions, hasDesignerPermission, migrationKindPermission } from '@/auth/designerPermissions';
 
 const PdfLayout: React.FC = () => {
   const { t } = useTranslation('common');
@@ -89,8 +89,9 @@ const PdfLayout: React.FC = () => {
         ? denialHint([designerPermissions.pdfEInvoicesRead])
         : undefined,
     },
+    // Approval-locked users still reach the overview, where they can request access.
     { path: '/pdf/migrations', label: t('pdfSidebar.migrations'), icon: FiGitMerge,
-      disabled: !hasAnyDesignerPermission(user, migrationPermissions), disabledReason: denialHint(migrationPermissions) },
+      disabled: designerPermissionDenial(user, migrationPermissions) === 'role', disabledReason: denialHint(migrationPermissions) },
   ];
 
   return (

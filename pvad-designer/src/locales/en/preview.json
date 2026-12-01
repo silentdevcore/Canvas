@@ -1,4 +1,21 @@
 {
+  "data": {"serverTitle": "PDF preview with sample data", "serverLoading": "Rendering the exact preview with the sample data…", "serverFailed": "Exact server preview not available ({{message}}). Showing the values in the browser."},
+  "pageOfTotal": "Page {{number}} / {{total}}",
+  "showPage": "Show page {{number}}",
+  "dismissNotice": "Hide notice",
+  "fitWidth": "Fit width",
+  "panels": {
+    "navigation": "Preview panels",
+    "pages": "Pages",
+    "stage": "Preview pages",
+    "document": "Document",
+    "documentView": "Document panel",
+    "collapse": "Collapse panel",
+    "language": "Preview language",
+    "elements": "Elements"
+  },
+  "pageCount_one": "{{count}} page",
+  "pageCount_other": "{{count}} pages",
   "backToEditor": "← Back to Editor",
   "heading": "Preview: {{name}}",
   "pageCount": "{{count}} page",
@@ -35,6 +52,7 @@
     "quality": "Quality",
     "qualityDefault": "printer",
     "previewModeTitle": "Preview Mode",
+    "wordPreviewBody": "The Word document may differ from this preview.",
     "previewModeBody": "QR codes, barcodes, and exact font rendering will be finalised in the PDF export.",
     "trustPreviewModeBody": "This preview is not cryptographic evidence. Encryption, signatures, PDF/A and PDF/UA validity exist only on the produced PDF bytes and must be verified after export."
   }

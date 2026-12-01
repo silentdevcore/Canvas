@@ -26,6 +26,10 @@ export interface AutosaveResult {
   downloadLocal: () => void;
   flush: () => Promise<void>;
   acknowledgeSaved: () => void;
+  /** Saves pending changes now (manual save, also while automatic saving is off). */
+  save: () => Promise<void>;
+  /** When this session last completed a save; null until then. */
+  savedAt: Date | null;
 }
 
 const retryDelays = [500, 1000, 2000];
@@ -39,7 +43,12 @@ function wait(milliseconds: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, milliseconds));
 }
 
-export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
+/**
+ * @param enabled  Track and persist the current document at all.
+ * @param automatic  Save automatically after edits. When false, changes stay
+ *   "changed" until `save()` (or a flush before code/compare) persists them.
+ */
+export function useDesignerTemplateAutosave(enabled = true, automatic = true): AutosaveResult {
   const currentTemplate = useEditorStore(state => state.currentTemplate);
   const pageSettings = useEditorStore(state => state.pageSettings);
   const jsonData = useEditorStore(state => state.jsonData);
@@ -47,6 +56,9 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
   const currentPageIndex = useEditorStore(state => state.currentPageIndex);
   const [state, setState] = useState<AutosaveState>('idle');
   const [message, setMessage] = useState('');
+  const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const automaticRef = useRef(automatic);
+  automaticRef.current = automatic;
   const latestSnapshot = useRef<PersistedDesignDocument | null>(null);
   const latestSerialized = useRef('');
   const savedSerialized = useRef('');
@@ -175,6 +187,7 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
       }
       savedSerialized.current = attemptedSerialized;
       conflict.current = false;
+      setSavedAt(new Date());
       setState(latestSerialized.current === attemptedSerialized ? 'saved' : 'changed');
       setMessage(latestSerialized.current === attemptedSerialized ? 'Saved' : 'Unsaved changes');
     } catch (caught) {
@@ -202,6 +215,7 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
       saving.current = false;
       finishSave();
       if (mounted.current &&
+          automaticRef.current &&
           !terminalFailure &&
           latestSerialized.current !== savedSerialized.current &&
           (queued.current || latestSerialized.current !== attemptedSerialized)) {
@@ -283,12 +297,12 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
     setState(previous => previous === 'conflict' ? previous : 'changed');
     setMessage(previous => previous === 'conflict' ? 'Conflict: a newer server draft exists' : 'Unsaved changes');
     if (timer.current) clearTimeout(timer.current);
-    if (!blocked.current)
+    if (!blocked.current && automatic)
       timer.current = setTimeout(() => void persist(), 2000);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [currentTemplate?.persistence, persist, serialized, snapshot]);
+  }, [automatic, currentTemplate?.persistence, persist, serialized, snapshot]);
 
   useEffect(() => {
     mounted.current = true;
@@ -305,6 +319,13 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
       if (timer.current) clearTimeout(timer.current);
     };
   }, []);
+
+  const save = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    await saveFinished.current;
+    if (blocked.current || conflict.current || latestSerialized.current === savedSerialized.current) return;
+    await persist();
+  }, [persist]);
 
   const reloadServer = useCallback(async () => {
     const id = useEditorStore.getState().currentTemplate?.persistence?.id;
@@ -340,5 +361,5 @@ export function useDesignerTemplateAutosave(enabled = true): AutosaveResult {
     URL.revokeObjectURL(link.href);
   }, [currentTemplate?.name]);
 
-  return { state, message, reloadServer, saveAsNew, downloadLocal, flush, acknowledgeSaved };
+  return { state, message, reloadServer, saveAsNew, downloadLocal, flush, acknowledgeSaved, save, savedAt };
 }

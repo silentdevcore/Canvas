@@ -156,7 +156,7 @@ public sealed class IronPdfMigration : CSharpSourceMigration, IAdmittedCodeMigra
 
     // --- Rewriter ---------------------------------------------------------------
 
-    private sealed class IronPdfRewriter : CSharpSyntaxRewriter
+    private sealed class IronPdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _rendererVar;
         private readonly string _pdfVar;
@@ -178,6 +178,7 @@ public sealed class IronPdfMigration : CSharpSourceMigration, IAdmittedCodeMigra
             var newMembers = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax gs)
                 {
                     newMembers.Add(member);

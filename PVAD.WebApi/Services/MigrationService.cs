@@ -140,10 +140,7 @@ public sealed class MigrationService
         if (nativeResult is not null)
         {
             var nativeDiagnostics = nativeResult.Diagnostics
-                .Select(static diagnostic => new MigrationDiagnostic(
-                    diagnostic.Id,
-                    diagnostic.Severity.ToString(),
-                    diagnostic.Message))
+                .Select(static diagnostic => new MigrationDiagnostic(diagnostic.Id, diagnostic.Severity.ToString(), diagnostic.Message, diagnostic.Line, diagnostic.EndLine))
                 .ToArray();
             return new MigrationResult(
                 nativeResult.MigratedCode,

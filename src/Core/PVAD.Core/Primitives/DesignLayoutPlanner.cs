@@ -13,14 +13,97 @@ public sealed record PlannedPage(string PageId, IReadOnlyList<ElementDto> Elemen
     }
 }
 
+/// <summary>A data problem found for one language (see <see cref="DesignLayoutPlanner.ValidateData"/>).</summary>
+public sealed record DataBindingIssue(string Language, string Kind, string Path, string ElementId);
+
 public static class DesignLayoutPlanner
 {
+    /// <summary>Target and standard language of the design being planned (values are localized for it).</summary>
+    private static readonly AsyncLocal<(string? Target, string? Standard)> Languages = new();
+
     public static IReadOnlyList<PlannedPage> BuildPages(
         DesignExportDto design,
         Func<ElementDto, int>? zIndexSelector = null)
     {
         ArgumentNullException.ThrowIfNull(design);
+        var original = design;
+        design = DesignDataLanguage.ForLanguage(design, null);
+        var previousLanguages = Languages.Value;
+        Languages.Value = (design.PageSettings?.TargetLanguage ?? design.PageSettings?.SystemLanguage, design.PageSettings?.SystemLanguage);
+        try
+        {
+            var planned = BuildPagesForLanguage(design, zIndexSelector);
+            if (!ReferenceEquals(original, design)) original.ImportDiagnostics = design.ImportDiagnostics;
+            return planned;
+        }
+        finally
+        {
+            Languages.Value = previousLanguages;
+        }
+    }
 
+    /// <summary>
+    /// Checks the design's data for its target language with the same resolution as the export: placeholders without a
+    /// value (<c>missing</c>), translated values without this language (<c>untranslated</c>, the standard language is shown),
+    /// values that do not fit their format (<c>type</c>) and repeat sources that are not lists (<c>list</c>).
+    /// Fields of repeated entries are not checked against the document root.
+    /// </summary>
+    public static IReadOnlyList<DataBindingIssue> ValidateData(DesignExportDto design)
+    {
+        ArgumentNullException.ThrowIfNull(design);
+        design = DesignDataLanguage.ForLanguage(design, null);
+        var language = design.PageSettings?.TargetLanguage ?? design.PageSettings?.SystemLanguage ?? "";
+        var payload = BuildPayload(design);
+        // Translated properties are resolved by the PDF mapper; they count as present.
+        var translatedKeys = (design.PageSettings?.LocalizedProperties ?? [])
+            .Select(property => property.Key).Where(key => !string.IsNullOrWhiteSpace(key))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Field types declared in the data schema; placeholders of a field are checked against its type.
+        var fieldTypes = (design.PageSettings?.DataSource?.Fields ?? [])
+            .Where(field => !string.IsNullOrWhiteSpace(field.Path) && !field.Path.Contains("[]", StringComparison.Ordinal))
+            .GroupBy(field => field.Path, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.First().Type, StringComparer.OrdinalIgnoreCase);
+        var issues = new List<DataBindingIssue>();
+        void Add(string kind, string path, ElementDto element)
+        {
+            if (!issues.Any(issue => issue.Kind == kind && issue.Path == path && issue.ElementId == element.Id))
+                issues.Add(new DataBindingIssue(language, kind, path, element.Id));
+        }
+        foreach (var element in design.Pages.SelectMany(page => page.Elements ?? []).Concat(design.SharedElements ?? []))
+        {
+            if (element.Repeat?.DataPath is { Length: > 0 } listPath)
+            {
+                if (ResolveDataPath(payload, listPath) is not System.Collections.IList)
+                    Add("list", listPath, element);
+                continue;
+            }
+            var texts = new[] { element.Content, element.HtmlContent }
+                .Concat(element.CellData?.SelectMany(row => row) ?? [])
+                .Where(text => !string.IsNullOrEmpty(text));
+            foreach (var text in texts)
+            foreach (Match match in BindingTokenRegex.Matches(text!))
+            {
+                var path = match.Groups[1].Value;
+                if (path.StartsWith("doc.", StringComparison.OrdinalIgnoreCase) && translatedKeys.Contains(path[4..]))
+                    continue;
+                if (translatedKeys.Contains(path))
+                    continue;
+                var raw = ResolveToken(payload, path);
+                if (raw is null) { Add("missing", path, element); continue; }
+                if (DesignDataLanguage.IsTranslated(raw) && !DesignDataLanguage.HasTranslation(raw, language))
+                    Add("untranslated", path, element);
+                var value = DesignDataLanguage.Localize(raw, language, design.PageSettings?.SystemLanguage);
+                if (value is not null && match.Groups[2].Success && !DesignDataLanguage.FitsFormat(value, match.Groups[2].Value))
+                    Add("type", path, element);
+                else if (fieldTypes.TryGetValue(path, out var fieldType) && !DesignDataLanguage.FitsType(raw, fieldType))
+                    Add("type", path, element);
+            }
+        }
+        return issues;
+    }
+
+    private static IReadOnlyList<PlannedPage> BuildPagesForLanguage(DesignExportDto design, Func<ElementDto, int>? zIndexSelector)
+    {
         var groupHidden = PVAD.Core.ProjectFormats.PvadLayerTree.HiddenElementIds(design);
         var sharedElements = (design.SharedElements ?? []).Where(element => !groupHidden.Contains(element.Id)).ToList();
         var pages = design.Pages ?? [];
@@ -68,6 +151,12 @@ public static class DesignLayoutPlanner
             }
 
             var items = ApplyRdlFilters(ToEnumerable(data), element.Style, payload).ToList();
+            if (element.Type == "table" && element.Repeat?.RowTemplateMode == true && element.CellData is { Length: > 0 })
+            {
+                // A table repeats its template row per entry instead of repeating the whole table.
+                yield return ApplyStaticData(ExpandTableRows(element, items), payload);
+                continue;
+            }
             if (items.Count == 0)
                 continue;
 
@@ -221,9 +310,67 @@ public static class DesignLayoutPlanner
         return clone;
     }
 
+    /// <summary>
+    /// Header row (when <see cref="ElementDto.HeaderRow"/>), one row per entry from the template row after it,
+    /// then any remaining rows (totals). The height grows with the rows; an empty list keeps header and totals.
+    /// </summary>
+    private static ElementDto ExpandTableRows(ElementDto element, IReadOnlyList<object?> items)
+    {
+        var clone = CloneElement(element);
+        var rows = element.CellData!;
+        var headerCount = element.HeaderRow == true && rows.Length > 1 ? 1 : 0;
+        var template = rows[Math.Min(headerCount, rows.Length - 1)];
+        var expanded = new List<string[]>(rows.Take(headerCount));
+        for (var index = 0; index < items.Count; index++)
+        {
+            var values = ItemValues(items[index]);
+            values["index"] = index;
+            expanded.Add(template.Select(cell => Substitute(cell, values) ?? "").ToArray());
+        }
+        expanded.AddRange(rows.Skip(headerCount + 1));
+        var rowHeight = rows.Length > 0 ? element.Height / rows.Length : element.Height;
+        clone.CellData = expanded.ToArray();
+        clone.Height = Math.Max(rowHeight, rowHeight * expanded.Count);
+        clone.Repeat = null;
+        if (clone.Style is not null && clone.Style.ContainsKey("rows"))
+            clone.Style["rows"] = expanded.Count;
+        return clone;
+    }
+
     private static Dictionary<string, object?> BuildPayload(DesignExportDto design)
     {
         var payload = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+        // Document properties are also available under "doc." (the Designer only offers that form);
+        // the bare names stay for documents saved before the namespace existed.
+        var documentValues = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+        foreach (var property in design.PageSettings?.CustomProperties ?? [])
+            if (!string.IsNullOrWhiteSpace(property.Name))
+                documentValues[property.Name] = ParsePayloadValue(property.Value);
+        // Translated document properties (Languages, "Eigenschaften") for the language being planned, as in the PDF:
+        // global ones in every language with the standard language as fallback, "own" ones only in their language.
+        var (target, standard) = Languages.Value;
+        target ??= design.PageSettings?.TargetLanguage ?? design.PageSettings?.SystemLanguage;
+        standard ??= design.PageSettings?.SystemLanguage;
+        foreach (var property in design.PageSettings?.LocalizedProperties ?? [])
+        {
+            if (string.IsNullOrWhiteSpace(property.Key)) continue;
+            var own = string.Equals(property.Scope, "own", StringComparison.OrdinalIgnoreCase);
+            if (own && DesignDataLanguage.NormalizeTag(property.OwnerLanguage) != DesignDataLanguage.NormalizeTag(target))
+                continue;
+            var values = property.LocalizedValues.ToDictionary(pair => pair.Key, pair => (object?)pair.Value, StringComparer.OrdinalIgnoreCase);
+            var text = values.Count == 0 ? "" : DesignDataLanguage.Localize(values, own ? property.OwnerLanguage : target, own ? null : standard)?.ToString() ?? "";
+            documentValues[property.Key] = text;
+            // Bare names like {{SUBJECT}} keep working for documents written before "doc.".
+            payload.TryAdd(property.Key, text);
+        }
+        payload["doc"] = documentValues;
+        // The Designer's preview and export use the active sample as data; its values win over legacy bare properties.
+        var sampleValues = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+        if (design.PageSettings?.DataSource is { ApplySample: true, Samples: { Count: > 0 } samples } source
+            && samples.ElementAtOrDefault(Math.Clamp(source.ActiveSample, 0, samples.Count - 1)) is { Data: { ValueKind: JsonValueKind.Object } data })
+            foreach (var property in data.EnumerateObject())
+                if (!string.Equals(property.Name, "doc", StringComparison.OrdinalIgnoreCase))
+                    sampleValues[property.Name] = ParsePayloadValue(property.Value.GetRawText());
         foreach (var property in design.PageSettings?.CustomProperties ?? [])
         {
             if (string.IsNullOrWhiteSpace(property.Name))
@@ -237,6 +384,8 @@ public static class DesignLayoutPlanner
                     payload.TryAdd(pair.Key, pair.Value);
             }
         }
+        foreach (var (key, value) in sampleValues)
+            payload[key] = value;
         AddRdlReportParameterDefaults(payload);
         return payload;
     }
@@ -541,6 +690,9 @@ public static class DesignLayoutPlanner
             clone.CellData = clone.CellData
                 .Select(row => row.Select(cell => Substitute(cell, payload) ?? "").ToArray())
                 .ToArray();
+        // A value that could not be resolved shows the element's replacement text instead of "{{…}}".
+        if (clone.Type != "date" && !string.IsNullOrEmpty(clone.FallbackText) && HasToken(clone.Content))
+            clone.Content = clone.FallbackText;
         return clone;
     }
 
@@ -555,17 +707,24 @@ public static class DesignLayoutPlanner
         return new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase) { ["value"] = item };
     }
 
-    private static readonly Regex BindingTokenRegex = new(@"\{\{\s*([A-Za-z_][A-Za-z0-9_.]*)\s*\}\}", RegexOptions.Compiled);
+    // {{path}} or {{path | format}} or {{path | format:argument}}
+    private static readonly Regex BindingTokenRegex = new(
+        @"\{\{\s*([A-Za-z_][A-Za-z0-9_.]*)\s*(?:\|\s*([A-Za-z]+)\s*(?::\s*([^}]*?))?\s*)?\}\}", RegexOptions.Compiled);
 
     private static string? Substitute(string? value, IReadOnlyDictionary<string, object?> item)
     {
         if (string.IsNullOrEmpty(value))
             return value;
 
+        var (target, standard) = Languages.Value;
         return BindingTokenRegex.Replace(value, match =>
         {
-            var key = match.Groups[1].Value;
-            return ResolveToken(item, key)?.ToString() ?? match.Value;
+            var resolved = DesignDataLanguage.Localize(ResolveToken(item, match.Groups[1].Value), target, standard);
+            if (resolved is null)
+                return match.Value;
+            return match.Groups[2].Success
+                ? DesignDataLanguage.Format(resolved, match.Groups[2].Value, match.Groups[3].Success ? match.Groups[3].Value : null, target)
+                : resolved.ToString() ?? "";
         });
     }
 

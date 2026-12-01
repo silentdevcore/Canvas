@@ -58,7 +58,9 @@ public sealed class ReportMigrationService
         using var operation = PvadLicense.BeginOperation(PvadNativeOperation.ReportDesignerMigration, provider);
         var resources = MergeResources(input.ResourceXml, input.Resources, packageResources, provider);
         var result = ReportMigrationProviders.ConvertAdmitted(provider, source, resources);
-        return new ReportMigrationConversion(provider, result.Design, result.Diagnostics);
+        // Uploaded or packaged files fill images the report could not carry itself.
+        var images = ReportImageResolver.Resolve(result.Design, resources);
+        return new ReportMigrationConversion(provider, result.Design, result.Diagnostics, images);
     }
 
     public static string DetectProvider(string source)
@@ -114,4 +116,5 @@ public sealed record ReportMigrationInput(
 public sealed record ReportMigrationConversion(
     string Provider,
     DesignExportDto Design,
-    IReadOnlyList<PVAD.Migration.Abstractions.MigrationDiagnostic> Diagnostics);
+    IReadOnlyList<PVAD.Migration.Abstractions.MigrationDiagnostic> Diagnostics,
+    IReadOnlyList<ReportImageReference>? Images = null);

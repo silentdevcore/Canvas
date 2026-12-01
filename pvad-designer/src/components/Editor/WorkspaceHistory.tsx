@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { FiClock } from 'react-icons/fi';
 import { useEditorStore } from '@/store';
 
 /** Snapshot history stays in this editing session; published versions are separate. */
@@ -10,7 +11,7 @@ export function WorkspaceHistory({ disabled = false }: { disabled?: boolean }) {
   return <details className="editor-workspace-history" onKeyDown={event => {
     if (event.key === 'Escape' && event.currentTarget.open) { event.stopPropagation(); event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus(); }
   }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.open = false; }}>
-    <summary>{t('workspaceHistory.title')}</summary>
+    <summary><FiClock aria-hidden="true" /><span className="editor-toolbar-label">{t('workspaceHistory.title')}</span></summary>
     <div className="editor-workspace-history-list">
       <p>{t('workspaceHistory.localOnly')}</p>
       <ol aria-label={t('workspaceHistory.steps')}>

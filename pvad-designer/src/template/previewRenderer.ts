@@ -57,10 +57,14 @@ function substituteTokens(value: string | undefined, values: Record<string, any>
 }
 
 function applyBindingAndExpression(element: SimpleElement, context: ExpressionContext): SimpleElement | null {
-  // Check visibility expression
-  if (element.expression) {
-    const visibleResult = evaluateExpression(element.expression, context);
+  // Visibility comes from the condition; `expression` is the element's value (as on the server).
+  if (element.visibleExpression) {
+    const visibleResult = evaluateExpression(element.visibleExpression, context);
     if (visibleResult.isValid && !visibleResult.value) return null;
+  }
+  if (element.expression) {
+    const valueResult = evaluateExpression(element.expression, context);
+    if (valueResult.isValid && valueResult.value !== undefined) element = { ...element, content: String(valueResult.value) };
   }
 
   // Apply binding

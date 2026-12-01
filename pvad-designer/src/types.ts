@@ -64,7 +64,10 @@ export interface SimpleElement {
   binding?: string;
   expression?: string;
   formatter?: string;
-  repeat?: { dataPath: string; templateId: string };
+  /** `rowTemplateMode` (tables): repeat the row after the header per entry instead of the whole table. */
+  repeat?: { dataPath: string; templateId: string; rowTemplateMode?: boolean };
+  /** Data binding that differs for one document language (content, expression, condition, fallback, table cells). */
+  dataOverrides?: Record<string, DataOverride>;
   // QR code
   qrValue?: string;
   qrSize?: number;
@@ -332,6 +335,36 @@ export interface CustomDocumentProperty {
 
 // ── Localized Properties ─────────────────────────────────────────────────────
 
+/** Per-language replacement of an element's data binding; unset fields keep the element's own value. */
+export interface DataOverride {
+  content?: string;
+  htmlContent?: string;
+  expression?: string;
+  visibleExpression?: string;
+  fallbackText?: string;
+  cellData?: string[][];
+}
+
+export type DataFieldType = 'text' | 'number' | 'date' | 'boolean' | 'list' | 'object';
+
+/** A field of the document's data. List fields end in "[]"; their entries are "items[].qty". */
+export interface DataField {
+  path: string;
+  type: DataFieldType;
+  /** Text with one value per language: `{ "de": …, "en": … }`. */
+  translatable?: boolean;
+}
+
+export interface DataSample { name: string; data: unknown }
+
+/** The document's data: field schema and named sample data; stored with the document. */
+export interface DataSource {
+  name?: string;
+  fields: DataField[];
+  samples: DataSample[];
+  activeSample: number;
+}
+
 export interface LocalizedProperty {
   key: string;           // template variable name without {{ }}, e.g. "SUBJECT"
   scope: 'global' | 'own';
@@ -418,6 +451,7 @@ export interface PageSettings {
   // Multi-language localization
   systemLanguage?: string;                // source/default language for fallback resolution
   activeLanguages?: string[];           // user-selected active BCP-47 language tags
+  dataSource?: DataSource;              // field schema and sample data (data binding)
   localizedProperties?: LocalizedProperty[];
   extensionData?: Record<string, unknown>;
   targetLanguage?: string;                // selected export/preview language

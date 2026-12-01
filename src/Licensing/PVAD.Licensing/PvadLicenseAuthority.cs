@@ -58,7 +58,11 @@ internal sealed class PvadLicenseAuthority(
         lock (gate)
         {
             var admitted = Require(current?.Payload, product, provider);
-            if (PvadLicenseProducts.IsMigration(product)) CheckCapability(current!.Payload, product);
+            if (PvadLicenseProducts.IsMigration(product))
+            {
+                CheckCapability(current!.Payload, product);
+                PvadAccountCapabilityContext.RequireProvider(product, provider!);
+            }
             return admitted;
         }
     }
@@ -71,6 +75,9 @@ internal sealed class PvadLicenseAuthority(
             var admitted = Require(current?.Payload, PvadLicenseExecution.ProductFor(operation), provider);
             CheckCapability(current!.Payload, capability ?? PvadLicenseExecution.CapabilityFor(operation));
             if (additionalCapability is not null) CheckCapability(current.Payload, additionalCapability);
+            // Account approval may be limited to single migration frameworks.
+            if (PvadLicenseProducts.IsMigration(admitted.Product) && provider is not null)
+                PvadAccountCapabilityContext.RequireProvider(admitted.Product, provider);
             return PvadLicenseExecution.Enter(operation, admitted, this);
         }
     }

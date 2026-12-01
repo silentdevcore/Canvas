@@ -30,7 +30,7 @@ public sealed class StimulsoftReportMigration : IReportMigration
         return new ReportMigrationResult
         {
             Design = result.Design,
-            Diagnostics = result.Diagnostics,
+            Diagnostics = ReportDiagnosticLocator.Locate(source, result.Diagnostics),
         };
     }
 }

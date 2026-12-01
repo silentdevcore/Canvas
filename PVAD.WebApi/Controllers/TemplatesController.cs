@@ -57,7 +57,11 @@ public class TemplatesController : ControllerBase
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [ProducesResponseType(500)]
-    public async Task<IActionResult> RenderTemplate([FromQuery] string templateId, [FromBody] object payload, [FromQuery] string? templateVersion = null)
+    public async Task<IActionResult> RenderTemplate([FromQuery] string templateId, [FromBody] object payload, [FromQuery] string? templateVersion = null,
+        [FromQuery] string[]? languages = null,
+        [FromServices] PVAD.Infrastructure.Persistence.PvadDbContext? dbContext = null,
+        [FromServices] IPvadTenantContext? tenantContext = null,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrEmpty(templateId))
         {
@@ -71,8 +75,23 @@ public class TemplatesController : ControllerBase
 
         try
         {
+            // Designer templates of the caller's organisation render with the payload as data (as the async job does).
+            if (dbContext is not null && tenantContext?.OrganizationId is { } organizationId
+                && await FindStoredDesignJsonAsync(dbContext, organizationId, templateId, templateVersion, cancellationToken) is { } designJson)
+            {
+                var prepared = PVAD.WebApi.Services.Templates.PvadTemplateDataRendering.Prepare(
+                    PVAD.WebApi.Services.Templates.PvadTemplateDataRendering.ReadStoredDesign(designJson),
+                    System.Text.Json.JsonSerializer.SerializeToElement(payload), languages);
+                var rendered = PVAD.WebApi.Services.Templates.PvadTemplateDataRendering.Render(prepared, $"template_{templateId}", _fontLoader);
+                Response.Headers["X-Pvad-Data-Issues"] = rendered.Issues.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                return File(rendered.Content, rendered.ContentType, rendered.FileName);
+            }
             var pdfBytes = await RenderStoredTemplateAsync(templateId, payload, templateVersion);
             return File(pdfBytes, "application/pdf", $"template_{templateId}.pdf");
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { error = "Invalid payload", details = ex.Message });
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("not found"))
         {
@@ -115,7 +134,8 @@ public class TemplatesController : ControllerBase
                 request.Payload,
                 request.TemplateVersion,
                 cancellationToken,
-                retentionMode);
+                retentionMode,
+                request.Languages);
             var statusUrl = $"/api/pvad/v1/jobs/{job.Id}";
             return Accepted(statusUrl, new RenderJobResponse
             {
@@ -297,6 +317,23 @@ public class TemplatesController : ControllerBase
         }
     }
 
+    private static async Task<string?> FindStoredDesignJsonAsync(
+        PVAD.Infrastructure.Persistence.PvadDbContext dbContext, Guid organizationId, string templateId, string? templateVersion, CancellationToken cancellationToken)
+    {
+        var templates = dbContext.DesignerTemplates.AsNoTracking().Where(value => value.OrganizationId == organizationId);
+        var template = Guid.TryParse(templateId, out var id)
+            ? await templates.SingleOrDefaultAsync(value => value.Id == id || value.ExternalId == templateId, cancellationToken)
+            : await templates.SingleOrDefaultAsync(value => value.ExternalId == templateId, cancellationToken);
+        if (template is null) return null;
+        if (string.IsNullOrWhiteSpace(templateVersion)) return template.DraftJson;
+        var versions = dbContext.DesignerTemplateVersions.AsNoTracking()
+            .Where(value => value.OrganizationId == organizationId && value.TemplateId == template.Id);
+        var version = long.TryParse(templateVersion, out var number)
+            ? await versions.SingleOrDefaultAsync(value => value.VersionNumber == number, cancellationToken)
+            : await versions.Where(value => value.Label == templateVersion).OrderByDescending(value => value.VersionNumber).FirstOrDefaultAsync(cancellationToken);
+        return version?.DesignJson ?? throw new InvalidOperationException($"Template '{templateId}' version '{templateVersion}' not found");
+    }
+
     private async Task<byte[]> RenderStoredTemplateAsync(string templateId, object payload, string? templateVersion)
     {
         _ = payload;
@@ -427,8 +464,11 @@ public class CsharpToJsonRequest
 public sealed class TemplateRenderRequest
 {
     public required string TemplateId { get; init; }
+    /// <summary>The template's data: a JSON object. Translated values are written as { "de": …, "en": … }.</summary>
     public required object Payload { get; init; }
     public string? TemplateVersion { get; init; }
+    /// <summary>Document languages to render; one PDF per language (ZIP when more than one). Default: the template's language.</summary>
+    public IReadOnlyList<string>? Languages { get; init; }
 }
 
 public class RenderJobResponse

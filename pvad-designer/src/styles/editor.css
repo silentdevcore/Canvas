@@ -183,7 +183,9 @@
   font-weight: 700;
 }
 
-.editor-save-status > span {
+.editor-save-status > .editor-toolbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.editor-save-status > span:first-child {
   flex: 0 0 7px;
   width: 7px;
   height: 7px;
@@ -191,13 +193,13 @@
   border-radius: 50%;
 }
 
-.editor-save-status.is-saving > span,
-.editor-save-status.is-retrying > span {
+.editor-save-status.is-saving > span:first-child,
+.editor-save-status.is-retrying > span:first-child {
   background: #d97706;
   animation: designer-save-pulse 900ms ease-in-out infinite;
 }
 
-.editor-save-status.is-saved > span {
+.editor-save-status.is-saved > span:first-child {
   background: #15803d;
 }
 
@@ -209,9 +211,9 @@
   border-color: #fecaca;
 }
 
-.editor-save-status.is-conflict > span,
-.editor-save-status.is-failed > span,
-.editor-save-status.is-offline > span {
+.editor-save-status.is-conflict > span:first-child,
+.editor-save-status.is-failed > span:first-child,
+.editor-save-status.is-offline > span:first-child {
   background: #dc2626;
 }
 
@@ -357,7 +359,7 @@
 }
 
 .editor-primary-button:hover {
-  background: #1056bb;
+  background: #b45309;
 }
 
 .editor-workspace {
@@ -3923,3 +3925,1192 @@ html[data-visual-parity="true"] #root {
 /* The scale frame already positions the page. Auto margins would center its
    unscaled width a second time when zoom exceeds 100%, shifting the paper out. */
 .editor-page-scale-frame > .editor-page { margin: 0; }
+
+/* Create PDF UI step 1: uniform labelled toolbar buttons (View, Focus, History). */
+.editor-view-menu > summary,
+.editor-workspace-history > summary,
+.editor-focus-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #d6d3d1;
+  border-radius: 6px;
+  background: #fff;
+  color: #44403c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+.editor-view-menu > summary::-webkit-details-marker,
+.editor-workspace-history > summary::-webkit-details-marker { display: none; }
+.editor-view-menu > summary:hover,
+.editor-workspace-history > summary:hover,
+.editor-focus-button:hover { background: #fafaf9; border-color: #a8a29e; }
+.editor-view-menu[open] > summary,
+.editor-workspace-history[open] > summary { background: #fff7ed; border-color: #ea580c; color: #9a3412; }
+.editor-toolbar-pill-chevron { width: 12px; height: 12px; }
+
+/* Status bar: announced page information on the left, zoom on the right. */
+.editor-pdf-statusbar { padding-block: 2px; }
+.editor-pdf-statusbar-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.editor-pdf-statusbar-controls { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.editor-pdf-statusbar .editor-stage-zoom { padding: 0; gap: 2px; background: transparent; border: 0; }
+.editor-pdf-statusbar .editor-zoom-btn { width: 26px; height: 26px; }
+.editor-pdf-statusbar .editor-fit-page { padding: 3px 8px; font-size: 12px; }
+
+/* Passive notices sit centred above the status bar instead of over the inspector. */
+:root:has(.editor-workspace-host:not([hidden]) .editor-pdf-statusbar) .pvad-toast-region > div {
+  justify-content: center !important;
+}
+
+/* Create PDF UI step 2: one toolbar row on desktop.
+   Left: back + document name. Centre: output mode + Design/Preview/Code.
+   Right: save state, undo/redo, View, History, Focus, "⋯", download. */
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-topbar {
+    container: pdf-toolbar / inline-size;
+    flex-wrap: nowrap;
+    min-height: 56px;
+    padding-block: 8px;
+  }
+  .editor-shell--pdf-workspace .editor-brand { flex: 0 1 auto; min-width: 140px; max-width: 34%; }
+  .editor-shell--pdf-workspace .editor-kicker { display: none; }
+  .editor-shell--pdf-workspace .editor-topbar-actions {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    justify-content: flex-end;
+    max-width: none;
+  }
+  /* Never squeeze a control group; wrap the row instead when space runs out. */
+  .editor-shell--pdf-workspace .editor-topbar-actions > *,
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-workspace-actions > * { flex-shrink: 0; white-space: nowrap; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-workspace-actions { display: contents; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-save-status { order: 0; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-doc-mode-toggle { order: 1; margin-inline-start: auto; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-view-switch { order: 2; margin-inline-end: auto; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-undo-redo { order: 3; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-view-menu { order: 4; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-workspace-history { order: 5; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-focus-button { order: 6; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-brand-menu-wrap { order: 7; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-primary-button { order: 8; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-brand-menu-wrap > button { width: 32px; height: 32px; padding: 0; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-brand-menu { inset-inline-start: auto; inset-inline-end: 0; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-undo-redo { gap: 2px; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-undo-redo .editor-icon-button { width: 32px; height: 32px; }
+  .editor-shell--pdf-workspace .editor-topbar-actions .editor-primary-button { min-height: 34px; height: 34px; padding-block: 0; }
+}
+/* Tight toolbars keep icons; the label stays available to assistive technology. */
+@container pdf-toolbar (max-width: 1400px) {
+  .editor-topbar-actions :is(.editor-view-menu, .editor-workspace-history, .editor-focus-button) .editor-toolbar-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  .editor-topbar-actions .editor-view-menu > summary,
+  .editor-topbar-actions .editor-workspace-history > summary,
+  .editor-topbar-actions .editor-focus-button { position: relative; padding-inline: 8px; }
+}
+
+/* Create PDF UI step 3: icon rails beside both panels. Clicking an item shows its
+   panel; clicking the active item (or the panel's collapse button) hides the panel
+   content and leaves only the rail, so the page gets the width. */
+.editor-panel-body[hidden] { display: none !important; }
+.editor-shell--pdf-workspace .editor-tool-panel,
+.editor-shell--pdf-workspace .editor-inspector-panel { display: flex; overflow: hidden; scrollbar-gutter: auto; }
+.editor-shell--pdf-workspace .editor-panel-body {
+  flex: 1 1 auto; min-width: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+.editor-shell--pdf-workspace .editor-panel-heading { display: flex; align-items: center; gap: 8px; }
+.editor-shell--pdf-workspace .editor-panel-heading > span { flex: 1 1 auto; min-width: 0; }
+.editor-panel-collapse {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 28px; height: 28px; margin-inline-start: auto; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: #57534e; cursor: pointer;
+}
+.editor-panel-collapse:hover { background: #f5f5f4; color: #1c1917; }
+.editor-panel-collapse:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+[dir="rtl"] .editor-panel-collapse svg { transform: scaleX(-1); }
+
+.editor-workspace-rail {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 58px;
+  box-sizing: border-box; padding: 8px 0; background: #fff; border-inline-end: 1px solid #f0efed;
+}
+.editor-inspector-panel > .editor-workspace-rail { order: 2; border-inline-end: 0; border-inline-start: 1px solid #f0efed; }
+.editor-workspace-rail button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  width: 54px; padding: 7px 0 6px; border: 0; border-radius: 8px; background: transparent;
+  color: #57534e; font: inherit; font-size: 10px; font-weight: 500; line-height: 1.1; cursor: pointer;
+}
+.editor-workspace-rail button svg { width: 18px; height: 18px; }
+.editor-workspace-rail button:hover:not(:disabled) { background: #f5f5f4; color: #1c1917; }
+.editor-workspace-rail button.is-active { background: #fff7ed; color: #9a3412; font-weight: 600; }
+.editor-workspace-rail button:disabled { opacity: .45; cursor: default; }
+.editor-workspace-rail button:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-workspace-rail-label { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-workspace-rail-badge {
+  position: absolute; top: 2px; inset-inline-end: 3px; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box; border-radius: 7px;
+  background: #c2410c; color: #fff; font-size: 9px; font-weight: 700;
+}
+
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-workspace {
+    --workspace-rail-width: 58px;
+    --workspace-left-width: calc(220px + var(--workspace-rail-width));
+    --workspace-right-width: calc(280px + var(--workspace-rail-width));
+    grid-template-columns: var(--workspace-left-width) minmax(0, 1fr) var(--workspace-right-width);
+  }
+  .editor-shell--pdf-workspace .editor-workspace[data-left-collapsed] { --workspace-left-width: var(--workspace-rail-width); }
+  .editor-shell--pdf-workspace .editor-workspace[data-right-collapsed] { --workspace-right-width: var(--workspace-rail-width); }
+}
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .editor-shell--pdf-workspace .editor-workspace:not([data-left-collapsed]) { --workspace-left-width: calc(200px + var(--workspace-rail-width)); }
+  .editor-shell--pdf-workspace .editor-workspace:not([data-right-collapsed]) { --workspace-right-width: calc(240px + var(--workspace-rail-width)); }
+}
+
+/* Create PDF UI step 4: compact multi-selection inspector. */
+.editor-multi-inspector { display: flex; flex-direction: column; gap: 14px; }
+.editor-multi-summary { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid #f0efed; }
+.editor-multi-summary .editor-selection-summary { margin: 0; font-size: 14px; font-weight: 700; color: #1c1917; }
+.editor-multi-summary .editor-multi-hint { margin: 0; line-height: 1.45; }
+.editor-multi-section h4 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #57534e; }
+.editor-multi-section .editor-multi-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+.editor-multi-fields > .is-wide { grid-column: 1 / -1; }
+.editor-multi-fields > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.editor-multi-field > span:first-child { color: #44403c; font-weight: 600; }
+.editor-multi-input { position: relative; display: block; }
+.editor-multi-input:has(.editor-multi-swatch) input { padding-inline-start: 28px; }
+.editor-multi-swatch {
+  position: absolute; inset-inline-start: 8px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+}
+.editor-multi-style-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.editor-multi-segment { display: inline-flex; border: 1px solid #d6d3d1; border-radius: 6px; overflow: hidden; background: #fff; }
+.editor-multi-segment button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 30px; padding: 0 6px;
+  border: 0; background: transparent; color: #44403c; font: inherit; font-size: 13px; cursor: pointer;
+}
+.editor-multi-segment button + button { border-inline-start: 1px solid #e7e5e4; }
+.editor-multi-segment button:hover { background: #f5f5f4; }
+.editor-multi-segment button[aria-pressed="true"] { background: #fff7ed; color: #9a3412; }
+.editor-multi-segment button[aria-pressed="mixed"] { background: repeating-linear-gradient(135deg, #fff, #fff 4px, #f5f5f4 4px, #f5f5f4 8px); }
+.editor-multi-segment button:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-multi-toggle i { font-family: Georgia, serif; }
+.editor-multi-layout { margin-top: 0; padding-top: 14px; }
+.editor-multi-buttons { align-items: center; gap: 2px; margin-top: 10px; padding: 3px; border: 1px solid #e7e5e4; border-radius: 7px; flex-wrap: nowrap; }
+.editor-multi-buttons button { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; height: 28px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #44403c; }
+.editor-multi-buttons button:hover:not(:disabled) { background: #f5f5f4; }
+.editor-multi-buttons button:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-multi-buttons-divider { flex: 0 0 1px; align-self: stretch; margin: 3px 2px; background: #e7e5e4; }
+.editor-multi-section .editor-multi-field input::placeholder { font-size: 12px; }
+
+/* Create PDF UI step 5: layer tree with type symbols, state and path; icon toolbar for group actions. */
+.editor-layer-tree-panel { display: flex; flex-direction: column; gap: 8px; }
+.editor-layer-tree-panel .editor-layer-search { margin-bottom: 0; }
+.editor-layer-tree-row { gap: 6px; min-height: 30px; padding-block: 2px; border-radius: 6px; border-inline-start: 0; }
+.editor-layer-tree-row.editor-layer-row { padding-block: 2px; padding-inline-end: 4px; border-bottom: 0; }
+.editor-layer-tree-row:hover { background: #fafaf9; }
+.editor-layer-tree-row.is-primary, .editor-layer-tree-row.editor-layer-row.is-primary { background: #ffedd5; box-shadow: inset 2px 0 0 #c2410c; border-inline-start: 0; }
+.editor-layer-tree-row.editor-layer-row.is-multi { background: #fff7ed; box-shadow: inset 2px 0 0 #fdba74; border-inline-start: 0; }
+[dir="rtl"] .editor-layer-tree-row.is-primary, [dir="rtl"] .editor-layer-tree-row.editor-layer-row.is-primary { box-shadow: inset -2px 0 0 #c2410c; }
+[dir="rtl"] .editor-layer-tree-row.editor-layer-row.is-multi { box-shadow: inset -2px 0 0 #fdba74; }
+.editor-layer-type-icon { width: 14px; color: #57534e; }
+.editor-layer-type-icon svg { width: 14px; height: 14px; }
+.editor-layer-type-icon.is-group { color: #a16207; }
+.editor-layer-type-icon.is-element { color: #9a3412; }
+.editor-layer-tree-row.is-hidden .editor-layer-row-name { color: #78716c; font-style: italic; }
+.editor-layer-count { flex: 0 0 auto; min-width: 16px; padding: 0 5px; border-radius: 8px; background: #f5f5f4; color: #57534e; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; }
+.editor-layer-state { display: inline-flex; gap: 2px; color: #9a3412; }
+.editor-layer-state svg { width: 12px; height: 12px; }
+/* Eye and lock appear on hover, focus and selection; a non-default state stays visible. */
+.editor-layer-tree-row .editor-layer-row-actions { opacity: 1; }
+.editor-layer-tree-row .editor-layer-row-actions button:not([aria-pressed="true"]) { opacity: 0; transition: opacity .1s; }
+.editor-layer-tree-row:is(:hover, :focus-within, .is-primary, .is-multi) .editor-layer-row-actions button { opacity: 1; }
+.editor-layer-path { margin: 0; padding: 8px 4px 0; border-top: 1px solid #f0efed; color: #57534e; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.editor-layer-path > span:last-child { color: #1c1917; font-weight: 600; }
+
+.editor-layer-group-actions { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
+.editor-layer-toolbar { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid #e7e5e4; border-radius: 7px; }
+.editor-layer-toolbar-divider { flex: 0 0 1px; align-self: stretch; margin: 3px 2px; background: #e7e5e4; }
+.editor-layer-group-actions .editor-layer-icon-action {
+  display: inline-flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; height: 28px; padding: 0;
+  border: 0; border-radius: 5px; background: transparent; color: #44403c;
+}
+.editor-layer-group-actions .editor-layer-icon-action svg { width: 15px; height: 15px; }
+.editor-layer-group-actions .editor-layer-icon-action:hover:not(:disabled) { background: #f5f5f4; }
+.editor-layer-group-actions .editor-layer-icon-action[aria-pressed="true"] { background: #fff7ed; color: #9a3412; }
+.editor-layer-group-actions .editor-layer-icon-action.is-danger:hover:not(:disabled) { background: #fef2f2; color: #b91c1c; }
+.editor-layer-group-actions .editor-layer-icon-action:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-layer-action-row { display: flex; gap: 4px; align-items: center; }
+.editor-layer-action-row > input, .editor-layer-action-row > select { flex: 1 1 auto; height: 30px; }
+.editor-layer-action-row > .editor-layer-icon-action { flex: 0 0 30px; height: 30px; border: 1px solid #d6d3d1; background: #fff; }
+.editor-layer-group-actions .editor-layer-group-move { align-items: center; }
+.editor-layer-group-actions .editor-layer-group-move label { display: flex; align-items: center; gap: 4px; margin: 0; color: #57534e; }
+.editor-layer-group-actions .editor-layer-group-move button { height: 30px; white-space: nowrap; }
+
+/* Create PDF UI step 5: element palette as tiles (three per row). The short hint stays
+   in the accessible name and the tooltip but is hidden visually. */
+.editor-shell--pdf-workspace .editor-tool-group-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+.editor-shell--pdf-workspace .editor-tool-row { position: relative; display: block; min-width: 0; }
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-button {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px;
+  width: 100%; min-height: 66px; height: 100%; box-sizing: border-box; padding: 9px 3px 6px;
+  border: 1px solid #e7e5e4; border-radius: 8px; background: #fff; text-align: center;
+}
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-button:hover { border-color: #fdba74; background: #fff7ed; }
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-icon { width: 26px; height: 26px; margin: 0; }
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-button > span:last-child { display: block; width: 100%; min-width: 0; }
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-button strong {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 11px; font-weight: 600; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere;
+}
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-button small {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.editor-shell--pdf-workspace .editor-tool-group--favorites .editor-tool-button { border-color: #fed7aa; background: #fff7ed; }
+/* The favorite star sits in the tile corner; it shows on hover/focus or when set. */
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-favorite {
+  position: absolute; top: 2px; inset-inline-end: 2px; width: 22px; height: 22px; min-width: 0; padding: 0;
+  opacity: 0; transition: opacity .1s;
+}
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-favorite svg { width: 12px; height: 12px; }
+.editor-shell--pdf-workspace .editor-tool-row:is(:hover, :focus-within) .editor-tool-favorite,
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-favorite.is-active { opacity: 1; }
+.editor-layer-group-actions .editor-layer-group-move { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.editor-layer-group-actions .editor-layer-group-move label { min-width: 0; }
+.editor-layer-group-actions .editor-layer-group-move input { flex: 1 1 auto; width: auto; min-width: 0; height: 30px; }
+.editor-layer-group-actions .editor-layer-group-move button { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; }
+
+/* Create PDF UI step 6: quick format bar above the canvas selection. */
+.editor-quick-format {
+  position: absolute; z-index: 30; display: flex; align-items: center; gap: 2px; height: 40px; box-sizing: border-box;
+  padding: 4px; border-radius: 10px; background: #1c1917; color: #fafaf9;
+  box-shadow: 0 8px 22px rgba(28, 25, 23, .28); white-space: nowrap; font-size: 12px;
+}
+.editor-quick-format button {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer;
+}
+.editor-quick-format button svg { width: 15px; height: 15px; }
+.editor-quick-format button:hover { background: #44403c; }
+.editor-quick-format button[aria-pressed="true"] { background: #57534e; color: #fff; }
+.editor-quick-format button[aria-pressed="mixed"] { background: repeating-linear-gradient(135deg, transparent, transparent 4px, #44403c 4px, #44403c 8px); }
+.editor-quick-format button:focus-visible, .editor-quick-format select:focus-visible, .editor-quick-format input:focus-visible { outline: 2px solid #fb923c; outline-offset: 1px; }
+.editor-quick-format i { font-family: Georgia, serif; }
+.editor-quick-format select, .editor-quick-format .editor-quick-format-size {
+  height: 30px; box-sizing: border-box; border: 1px solid #44403c; border-radius: 6px; background: #292524; color: #fafaf9; font: inherit; font-size: 12px;
+}
+.editor-quick-format select { max-width: 120px; padding: 0 6px; }
+.editor-quick-format .editor-quick-format-size { width: 52px; padding: 0 6px; }
+.editor-quick-format .editor-quick-format-size::placeholder { color: #a8a29e; }
+.editor-quick-format-divider { flex: 0 0 1px; align-self: stretch; margin: 4px 3px; background: #44403c; }
+.editor-quick-format-color { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; }
+.editor-quick-format-color:hover { background: #44403c; }
+.editor-quick-format-color > span { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 2px #fafaf9; }
+.editor-quick-format-color > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.editor-quick-format-color:focus-within { outline: 2px solid #fb923c; outline-offset: 1px; }
+/* Keep the quick format bar's stacking local to the page so menus from the toolbar stay on top. */
+.editor-shell--pdf-workspace .editor-page-scale-frame { isolation: isolate; }
+
+/* Create PDF UI: one size system for the top toolbar. Every control is 32 px high,
+   8 px radius, 13 px text; segment groups hold 24 px segments; only the export is filled. */
+.editor-shell--pdf-workspace .editor-topbar .editor-brand > .editor-icon-button,
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-icon-button {
+  width: 32px; height: 32px; min-width: 32px; padding: 0; box-sizing: border-box;
+  border: 1px solid #e7e5e4; border-radius: 8px; background: #fff; color: #44403c;
+}
+.editor-shell--pdf-workspace .editor-topbar .editor-icon-button svg { width: 16px; height: 16px; }
+.editor-shell--pdf-workspace .editor-topbar-actions :is(.editor-view-menu, .editor-workspace-history) > summary,
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-focus-button { border-color: #e7e5e4; border-radius: 8px; color: #44403c; }
+.editor-shell--pdf-workspace .editor-topbar-actions :is(.editor-view-menu, .editor-workspace-history, .editor-focus-button) svg { width: 16px; height: 16px; }
+
+.editor-shell--pdf-workspace .editor-topbar-actions :is(.editor-doc-mode-toggle, .editor-view-switch) {
+  display: inline-flex; align-items: center; gap: 2px; height: 32px; box-sizing: border-box; padding: 3px;
+  border: 1px solid #e7e5e4; border-radius: 8px; background: #f5f5f4; overflow: visible;
+}
+.editor-shell--pdf-workspace .editor-topbar-actions :is(.editor-doc-mode-toggle, .editor-view-switch) button {
+  height: 24px; min-height: 0; padding: 0 12px; border: 0; border-radius: 6px; background: transparent;
+  color: #57534e; font: inherit; font-size: 13px; font-weight: 500; line-height: 1;
+}
+.editor-shell--pdf-workspace .editor-topbar-actions :is(.editor-doc-mode-toggle, .editor-view-switch) button:hover:not(:disabled) { background: #fafaf9; color: #1c1917; }
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-doc-mode-btn--active,
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-doc-mode-btn--active:hover,
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-view-switch button[aria-pressed="true"] {
+  background: #fff; color: #1c1917; font-weight: 600; box-shadow: 0 1px 2px rgba(28, 25, 23, .12);
+}
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-primary-button {
+  height: 32px; min-height: 32px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: none;
+}
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-primary-button svg { width: 16px; height: 16px; }
+
+/* Save state: plain text instead of a tile; colour only when action is needed. */
+.editor-shell--pdf-workspace .editor-topbar-actions > .editor-save-status {
+  min-height: 32px; max-width: 240px; padding: 0; border: 0; background: transparent;
+  color: #57534e; font-size: 12px; font-weight: 500;
+}
+.editor-shell--pdf-workspace .editor-topbar-actions > .editor-save-status:is(.is-conflict, .is-failed, .is-offline) { color: #b91c1c; font-weight: 600; background: transparent; }
+.editor-shell--pdf-workspace .editor-topbar-actions > .editor-save-status.is-changed { color: #9a3412; }
+.editor-save-time { color: #78716c; font-size: 12px; white-space: nowrap; margin-inline-start: -2px; }
+.editor-autosave-switch {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 2px; border: 0; background: transparent;
+  color: #44403c; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.editor-autosave-track { position: relative; flex: 0 0 30px; width: 30px; height: 18px; border-radius: 9px; background: #d6d3d1; transition: background .15s; }
+.editor-autosave-track > span { position: absolute; top: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: inset-inline-start .15s; }
+.editor-autosave-switch[aria-checked="true"] .editor-autosave-track { background: #c2410c; }
+.editor-autosave-switch[aria-checked="true"] .editor-autosave-track > span { inset-inline-start: 14px; }
+.editor-autosave-switch:focus-visible { outline: 2px solid #d97706; outline-offset: 2px; border-radius: 6px; }
+.editor-save-button {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; box-sizing: border-box;
+  border: 1px solid #c2410c; border-radius: 8px; background: #fff7ed; color: #9a3412; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.editor-save-button:hover { background: #ffedd5; }
+.editor-save-button kbd { font: inherit; font-size: 11px; font-weight: 500; color: #9a3412; opacity: .8; }
+/* The autosave group sits between the document name and the mode switches. */
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-topbar-actions > :is(.editor-autosave-switch, .editor-save-time, .editor-save-button) { order: 0; flex-shrink: 0; }
+}
+@container pdf-toolbar (max-width: 1240px) {
+  .editor-topbar-actions .editor-autosave-switch .editor-toolbar-label,
+  .editor-topbar-actions .editor-save-time { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .editor-topbar-actions .editor-autosave-switch { position: relative; }
+}
+/* With the Save button shown, "Unsaved changes" is implied: keep it for screen readers only. */
+.editor-shell--pdf-workspace .editor-topbar-actions:has(> .editor-save-button) > .editor-save-status > .editor-toolbar-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.editor-shell--pdf-workspace .editor-topbar-actions:has(> .editor-save-button) > .editor-save-status { position: relative; }
+.editor-save-status.is-changed > span:first-child { background: #c2410c; }
+
+/* Create PDF preview in the workspace frame: same toolbar and status bar as the design
+   view; only the page stage scrolls. */
+.hub-layout--pdf-workspace:has(.editor-preview-workspace) { height: 100dvh; min-height: 0; overflow: hidden; }
+.hub-layout--pdf-workspace:has(.editor-preview-workspace) .hub-layout-body { overflow: hidden; }
+.hub-layout--pdf-workspace:has(.editor-preview-workspace) .hub-layout-content { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.editor-preview-host { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+.editor-shell.editor-preview-workspace { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; height: 100%; background: #f5f6f8; }
+.editor-preview-workspace .editor-topbar { flex-shrink: 0; }
+.editor-preview-body { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 12px; }
+.editor-preview-side { display: flex; flex: 0 0 auto; min-height: 0; background: #fff; border: 1px solid #e7e5e4; border-radius: 6px; overflow: hidden; }
+.editor-preview-pages > .editor-panel-body { width: 172px; }
+.editor-preview-info > .editor-panel-body { width: 240px; }
+.editor-preview-info > .editor-workspace-rail { order: 2; border-inline-end: 0; border-inline-start: 1px solid #f0efed; }
+.editor-preview-side .editor-panel-heading { padding: 12px; border-bottom: 1px solid #f0efed; font-weight: 700; font-size: 13px; }
+.editor-preview-count { flex: 0 0 auto; min-width: 16px; padding: 0 6px; border-radius: 8px; background: #f5f5f4; color: #57534e; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
+.editor-preview-thumbs { list-style: none; margin: 0; padding: 12px 12px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.editor-preview-thumbs button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #57534e; font: inherit; font-size: 12px; cursor: pointer; }
+.editor-preview-thumb { display: block; border-radius: 2px; pointer-events: none; outline: 1px solid transparent; outline-offset: 2px; transition: outline-color .1s; }
+.editor-preview-thumbs button:hover .editor-preview-thumb { outline-color: #fdba74; }
+.editor-preview-thumbs button[aria-current="page"] .editor-preview-thumb { outline: 2px solid #c2410c; }
+.editor-preview-thumbs button[aria-current="page"] > span:last-child { color: #9a3412; font-weight: 700; }
+.editor-preview-thumbs button:focus-visible { outline: 2px solid #d97706; outline-offset: 4px; border-radius: 4px; }
+.editor-preview-stage {
+  flex: 1; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center;
+  padding: 20px 24px 32px; box-sizing: border-box; background: #eeedeb; border-radius: 6px; overscroll-behavior: contain;
+}
+.editor-preview-stage:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-preview-pages-list { display: flex; flex-direction: column; align-items: center; }
+.editor-preview-pages-list > div > p { color: #57534e !important; font-weight: 600 !important; font-size: 11px !important; }
+.editor-preview-notice {
+  display: flex; align-items: center; gap: 10px; max-width: 680px; margin-bottom: 16px; padding: 8px 8px 8px 12px; flex-shrink: 0;
+  background: #fff; border: 1px solid #e7e5e4; border-radius: 10px; color: #44403c; font-size: 12px; line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.editor-preview-notice > svg { flex: 0 0 16px; width: 16px; height: 16px; color: #1d4ed8; }
+.editor-preview-notice > button { flex: 0 0 26px; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #57534e; cursor: pointer; }
+.editor-preview-notice > button:hover { background: #f5f5f4; }
+.editor-preview-facts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 10px; margin: 0; padding: 12px; font-size: 12px; line-height: 1.4; }
+.editor-preview-facts dt { color: #57534e; }
+.editor-preview-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.editor-preview-trust { margin: 0 12px 12px; padding: 10px; border-radius: 8px; background: #eff6ff; font-size: 12px; line-height: 1.5; }
+
+.editor-preview-viewer {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; box-sizing: border-box; white-space: nowrap;
+  border: 1px solid #e7e5e4; border-radius: 8px; background: #fff; color: #44403c; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.editor-preview-viewer svg { width: 16px; height: 16px; }
+.editor-preview-viewer:hover { background: #fafaf9; border-color: #a8a29e; }
+.editor-preview-export { position: relative; }
+.editor-preview-export .editor-primary-button { display: inline-flex; align-items: center; gap: 8px; }
+.editor-preview-export .editor-primary-button.is-done { background: #15803d; }
+.editor-preview-export-error { max-width: 220px; color: #b91c1c; font-size: 12px; font-weight: 600; }
+.editor-preview-export-menu {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 60; width: 310px; padding: 6px; box-sizing: border-box;
+  display: flex; flex-direction: column; background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.14);
+}
+.editor-preview-export-menu button {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: #1c1917; font: inherit; text-align: start; cursor: pointer;
+}
+.editor-preview-export-menu button > span:first-child { color: #44403c; padding-top: 1px; }
+.editor-preview-export-menu button b { display: block; font-size: 13px; font-weight: 600; }
+.editor-preview-export-menu button small { display: block; margin-top: 1px; color: #57534e; font-size: 12px; }
+.editor-preview-export-menu button:hover, .editor-preview-export-menu button:focus-visible { background: #f5f5f4; outline: none; }
+.editor-preview-export-menu button.is-primary { background: #fff7ed; }
+.editor-preview-export-menu button.is-primary > span:first-child { color: #9a3412; }
+.editor-preview-export-menu button.is-more { margin-top: 4px; border-top: 1px solid #f0efed; border-radius: 0 0 8px 8px; }
+.editor-preview-export-menu button.is-more b { color: #9a3412; }
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-topbar-actions > :is(.editor-preview-viewer, .editor-preview-export-error) { order: 7; flex-shrink: 0; }
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-preview-export { order: 8; flex-shrink: 0; }
+}
+@container pdf-toolbar (max-width: 1400px) {
+  .editor-topbar-actions .editor-preview-viewer .editor-toolbar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .editor-topbar-actions .editor-preview-viewer { position: relative; width: 32px; padding: 0; justify-content: center; }
+}
+.editor-preview-language { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.editor-preview-language select { height: 26px; padding: 0 6px; border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; font: inherit; font-size: 12px; }
+.editor-fit-width { border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; color: #44403c; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.editor-fit-width[aria-pressed="true"] { background: #fef3c7; border-color: #d97706; }
+@media (max-width: 768px) {
+  .editor-preview-body { padding: 8px; gap: 8px; }
+  .editor-preview-side > .editor-panel-body { display: none; }
+}
+.editor-preview-export-menu button > span:last-child { min-width: 0; }
+.editor-preview-export-menu button small { white-space: normal; overflow-wrap: anywhere; }
+.editor-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Create PDF code view: read-only JSON / C# inside the workspace frame. */
+.hub-layout--pdf-workspace:has(.editor-code-workspace) { height: 100dvh; min-height: 0; overflow: hidden; }
+.hub-layout--pdf-workspace:has(.editor-code-workspace) .hub-layout-body { overflow: hidden; }
+.hub-layout--pdf-workspace:has(.editor-code-workspace) .hub-layout-content { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.editor-shell.editor-code-workspace { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; height: 100%; background: #f5f6f8; }
+.editor-code-workspace .editor-topbar { flex-shrink: 0; }
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-topbar-actions > .editor-code-edit { order: 7; flex-shrink: 0; }
+}
+.editor-code-outline > .editor-panel-body { width: 210px; }
+.editor-code-outline-list, .editor-code-outline-list ol { list-style: none; margin: 0; padding: 0; }
+.editor-code-outline-list { padding: 8px 6px 16px; font-size: 12px; }
+.editor-code-outline-page { display: block; padding: 8px 8px 4px; font-weight: 700; color: #44403c; }
+.editor-code-outline-list button {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 28px; padding: 0 8px 0 18px;
+  border: 0; border-radius: 6px; background: transparent; color: #1c1917; font: inherit; font-size: 12px; text-align: start; cursor: pointer;
+}
+.editor-code-outline-list button > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-code-outline-list button:hover:not(:disabled) { background: #fafaf9; }
+.editor-code-outline-list button:disabled { color: #78716c; cursor: default; }
+.editor-code-outline-list button[aria-current="true"] { background: #ffedd5; box-shadow: inset 2px 0 0 #c2410c; }
+.editor-code-outline-list button:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-code-outline-line { flex: 0 0 auto; color: #57534e; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+
+.editor-code-panel { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #1c1917; border-radius: 8px; overflow: hidden; color: #e7e5e4; }
+.editor-code-toolbar { flex-shrink: 0; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; box-sizing: border-box; flex-wrap: wrap; background: #292524; border-bottom: 1px solid #44403c; }
+.editor-code-tabs { display: inline-flex; gap: 2px; height: 32px; padding: 3px; box-sizing: border-box; border: 1px solid #44403c; border-radius: 8px; background: #1c1917; }
+.editor-code-tabs button { height: 24px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; color: #d6d3d1; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.editor-code-tabs button[aria-selected="true"] { background: #44403c; color: #fafaf9; font-weight: 600; }
+.editor-code-tabs button:focus-visible { outline: 2px solid #fb923c; outline-offset: 1px; }
+.editor-code-variant select { height: 32px; padding: 0 8px; border: 1px solid #44403c; border-radius: 8px; background: #1c1917; color: #fafaf9; font: inherit; font-size: 13px; }
+.editor-code-readonly { display: inline-flex; align-items: center; gap: 6px; color: #a8a29e; font-size: 12px; white-space: nowrap; }
+.editor-code-readonly svg { width: 13px; height: 13px; }
+.editor-code-spacer { flex: 1 1 auto; }
+.editor-code-search { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; box-sizing: border-box; border: 1px solid #44403c; border-radius: 8px; color: #a8a29e; font-size: 12px; }
+.editor-code-search input { width: 150px; border: 0; outline: none; background: transparent; color: #fafaf9; font: inherit; font-size: 12px; }
+.editor-code-search input::placeholder { color: #a8a29e; }
+.editor-code-search:focus-within { border-color: #fb923c; }
+.editor-code-action { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; box-sizing: border-box; border: 1px solid #44403c; border-radius: 8px; background: transparent; color: #fafaf9; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.editor-code-action:hover:not(:disabled) { background: #44403c; }
+.editor-code-action:disabled { opacity: .5; cursor: default; }
+.editor-code-action:focus-visible { outline: 2px solid #fb923c; outline-offset: 1px; }
+.editor-code-action svg { width: 15px; height: 15px; }
+.editor-code-message { margin: 24px; color: #d6d3d1; font-size: 13px; }
+.editor-code-message.is-error { color: #fca5a5; }
+.editor-code-message button { margin-inline-start: 8px; padding: 4px 10px; border: 1px solid #57534e; border-radius: 6px; background: transparent; color: #fafaf9; font: inherit; cursor: pointer; }
+.editor-code-lines { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.editor-code-lines:focus-visible { outline: 2px solid #fb923c; outline-offset: -2px; }
+.editor-code-lines pre { margin: 0; padding: 12px 0; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 21px; }
+.editor-code-line { display: flex; white-space: pre; min-width: max-content; }
+.editor-code-number { flex: 0 0 56px; padding-inline-end: 16px; box-sizing: border-box; text-align: end; color: #78716c; user-select: none; }
+.editor-code-line code { font: inherit; padding-inline-end: 24px; }
+.editor-code-line.is-selected { background: rgba(194, 65, 12, .26); box-shadow: inset 3px 0 0 #fb923c; }
+.editor-code-line.is-selected .editor-code-number { color: #d6d3d1; }
+.editor-code-line.is-match { background: rgba(250, 204, 21, .16); }
+.editor-code-line.is-focus { background: rgba(147, 197, 253, .18); }
+[dir="rtl"] .editor-code-lines, [dir="rtl"] .editor-code-line { direction: ltr; }
+.tok-key { color: #fdba74; }
+.tok-string { color: #86efac; }
+.tok-number { color: #93c5fd; }
+.tok-literal, .tok-keyword { color: #c4b5fd; }
+.tok-comment { color: #a8a29e; font-style: italic; }
+.editor-code-statusbar { flex-shrink: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-height: 32px; padding: 2px 16px; box-sizing: border-box; border-top: 1px solid #e7e5e4; background: #fafaf9; color: #57534e; font-size: 12px; }
+.editor-code-sync { display: inline-flex; align-items: center; gap: 6px; }
+.editor-code-sync > span { width: 7px; height: 7px; border-radius: 50%; background: #15803d; }
+/* The edit button is the only action in the code view toolbar: keep its label until space is really short. */
+@container pdf-toolbar (min-width: 1000px) {
+  .editor-topbar-actions .editor-code-edit .editor-toolbar-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .editor-topbar-actions .editor-code-edit { width: auto; padding: 0 10px; }
+}
+.editor-workspace-rail-label { letter-spacing: -0.2px; }
+
+/* Output modes (PDF / Word): export split button, compatibility markers and panel. */
+.editor-export-split { display: inline-flex; }
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-export-split { order: 8; flex-shrink: 0; }
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-export-split > .editor-primary-button:first-child:not(:only-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+.editor-export-more {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 32px; padding: 0;
+  border: 0; border-inline-start: 1px solid rgba(255, 255, 255, .35); border-radius: 0 8px 8px 0;
+  background: #d97706; color: #fff; cursor: pointer;
+}
+[dir="rtl"] .editor-export-more { border-radius: 8px 0 0 8px; }
+.editor-export-more:hover:not(:disabled) { background: #b45309; }
+.editor-export-more:disabled { opacity: .6; cursor: default; }
+.editor-export-more:focus-visible { outline: 2px solid #92400e; outline-offset: 2px; }
+.editor-export-more svg { width: 15px; height: 15px; }
+.editor-canvas-element.is-output-simplified { outline: 1.5px dashed #d97706; outline-offset: 2px; }
+.editor-canvas-element.is-output-placeholder, .editor-canvas-element.is-output-missing { outline: 1.5px dashed #dc2626; outline-offset: 2px; }
+.editor-output-badge {
+  position: absolute; top: -11px; inset-inline-end: -6px; z-index: 6; padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  font: 700 10px/16px Inter, system-ui, sans-serif; pointer-events: none; opacity: 0; transition: opacity .1s;
+}
+.editor-output-badge.is-simplified { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.editor-output-badge.is-placeholder, .editor-output-badge.is-missing { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+/* Visible on hover and for the selection, so many flagged elements do not clutter the page. */
+.editor-canvas-element:is(:hover, .is-selected, .is-multi-selected) > .editor-output-badge { opacity: 1; }
+.editor-tool-row .editor-tool-button { position: relative; }
+.editor-tool-output {
+  position: absolute; top: 3px; inset-inline-start: 3px; width: 15px; height: 15px; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 10px; font-weight: 800; background: #fef3c7; color: #92400e;
+}
+.editor-tool-output.is-placeholder { background: #fef2f2; color: #b91c1c; }
+.editor-output-status {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: #44403c; font: inherit; font-size: 12px; cursor: pointer;
+}
+.editor-output-status:hover { border-color: #e7e5e4; background: #fff; }
+.editor-output-status b { color: #92400e; font-weight: 600; }
+.editor-output-word-mark, .editor-shell--word-output .editor-doc-mode-btn--active::before {
+  display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 3px;
+  background: #1d4ed8; color: #fff; font-size: 9px; font-weight: 800;
+}
+.editor-shell--word-output .editor-doc-mode-btn--active::before { content: "W"; margin-inline-end: 6px; }
+.editor-shell--word-output .editor-topbar-actions .editor-doc-mode-btn--active { display: inline-flex; align-items: center; }
+.editor-output-panel { display: flex; flex-direction: column; gap: 14px; padding: 12px; }
+.editor-output-summary { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border-radius: 8px; background: #f0fdf4; color: #166534; font-size: 12px; line-height: 1.4; }
+.editor-output-summary b { font-size: 20px; line-height: 1; }
+.editor-output-empty, .editor-output-hint { margin: 0; color: #57534e; font-size: 12px; line-height: 1.5; }
+.editor-output-group h4 { margin: 0 0 6px; font-size: 12px; }
+.editor-output-group.is-simplified h4 { color: #92400e; }
+.editor-output-group:is(.is-placeholder, .is-missing) h4 { color: #b91c1c; }
+.editor-output-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.editor-output-group button {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 4px 10px;
+  border-radius: 6px; font: inherit; font-size: 12px; text-align: start; cursor: pointer; color: #1c1917;
+}
+.editor-output-group.is-simplified button { border: 1px solid #fde68a; background: #fffbeb; }
+.editor-output-group:is(.is-placeholder, .is-missing) button { border: 1px solid #fecaca; background: #fef2f2; }
+.editor-output-group button small { color: #57534e; font-size: 11px; text-align: end; }
+.editor-output-group button[aria-current="true"] { box-shadow: inset 3px 0 0 #c2410c; }
+.editor-output-group button:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+/* Shorten the document name before the toolbar wraps. */
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-topbar .editor-brand { flex: 0 1 auto; min-width: 140px; max-width: none; }
+  .editor-shell--pdf-workspace .editor-topbar .editor-topbar-actions { flex: 1 0 auto; max-width: calc(100% - 152px); }
+}
+.editor-shell--pdf-workspace .editor-tool-row .editor-tool-button > span.editor-tool-output:last-child {
+  position: absolute; display: inline-flex; width: 15px; min-width: 0; height: 15px;
+}
+@container pdf-toolbar (max-width: 1240px) {
+  .editor-topbar-actions { gap: 4px; }
+}
+@media (min-width: 1025px) {
+  .editor-shell--pdf-workspace .editor-topbar .editor-brand { min-width: 120px; }
+  .editor-shell--pdf-workspace .editor-topbar .editor-topbar-actions { max-width: calc(100% - 132px); }
+}
+/* Inside the export split the main button comes first and the arrow follows it (mirrored in RTL). */
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-export-split > .editor-primary-button { order: 0; }
+.editor-shell--pdf-workspace .editor-topbar-actions .editor-export-split > .editor-export-more { order: 1; }
+
+/* Content panel (Inhalte): sticky search, kind and filter; categories as collapsible groups
+   of schematic tiles or compact rows; details open in a card beside the panel. */
+.editor-content-panel { display: flex; flex-direction: column; min-height: 100%; }
+.editor-content-head {
+  position: sticky; top: 0; z-index: 3; display: grid; gap: 8px;
+  padding: 10px 12px 8px; background: #fff; border-bottom: 1px solid #f0efed;
+}
+.editor-content-toolbar { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.editor-content-search.editor-library-search {
+  flex: 1 1 auto; margin: 0; min-height: 32px; grid-template-columns: 16px minmax(0, 1fr) auto;
+}
+.editor-content-search:focus-within { border-color: #c2410c; box-shadow: 0 0 0 2px #fed7aa; }
+.editor-content-search button {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 4px; background: transparent; color: #78716c; cursor: pointer;
+}
+.editor-content-search button:hover { background: #f5f5f4; color: #1c1917; }
+.editor-content-total { font-size: 11px; color: #78716c; }
+.editor-content-view { display: inline-flex; flex: 0 0 auto; border: 1px solid #e7e5e4; border-radius: 8px; overflow: hidden; }
+.editor-content-view button {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  border: 0; background: #fff; color: #78716c; cursor: pointer;
+}
+.editor-content-view button[aria-pressed="true"] { background: #f5f5f4; color: #1c1917; }
+.editor-content-segment {
+  display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; flex: 1 1 auto; min-width: 0;
+  padding: 3px; border-radius: 8px; background: #f5f5f4;
+}
+.editor-content-segment button {
+  min-width: 0; padding: 5px 4px; border: 0; border-radius: 6px; background: transparent; color: #57534e;
+  font: inherit; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.editor-content-segment button.is-active { background: #fff; color: #1c1917; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
+.editor-content-view button:focus-visible,
+.editor-content-segment button:focus-visible,
+.editor-content-filter-button:focus-visible,
+.editor-content-open:focus-visible,
+.editor-content-actions button:focus-visible,
+.editor-content-group-title button:focus-visible,
+.editor-content-chip:focus-visible,
+.editor-content-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+.editor-content-filter { position: static; flex: 0 0 auto; }
+.editor-content-filter-button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
+  border: 1px solid #e7e5e4; border-radius: 8px; background: #fff; color: #57534e; cursor: pointer;
+}
+.editor-content-filter-button.is-active,
+.editor-content-filter-button[aria-expanded="true"] { border-color: #fdba74; background: #fff1e6; color: #9a3412; }
+.editor-content-filter-badge {
+  position: absolute; top: -6px; inset-inline-end: -6px; min-width: 16px; height: 16px; padding: 0 3px; box-sizing: border-box;
+  border-radius: 8px; background: #c2410c; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+}
+.editor-content-filter-popover {
+  position: absolute; top: calc(100% - 2px); inset-inline: 8px; z-index: 20; box-sizing: border-box;
+  display: grid; gap: 10px; padding: 12px; border: 1px solid #e7e5e4; border-radius: 12px; background: #fff;
+  box-shadow: 0 14px 32px rgba(28, 25, 23, 0.16);
+}
+.editor-content-filter-popover fieldset { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.editor-content-filter-popover legend { margin-bottom: 4px; padding: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #78716c; }
+.editor-content-filter-popover label { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 12px; color: #292524; cursor: pointer; }
+.editor-content-filter-popover input { margin: 0; accent-color: #c2410c; }
+.editor-content-filter-popover small { color: #78716c; font-variant-numeric: tabular-nums; }
+.editor-content-filter-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid #f0efed; }
+.editor-content-filter-footer .modal-confirm-btn { padding: 6px 12px; font-size: 12px; }
+.editor-content-link { padding: 2px; border: 0; background: transparent; color: #57534e; font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
+.editor-content-link:hover { color: #1c1917; }
+.editor-content-active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.editor-content-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid #fdba74; border-radius: 999px;
+  background: #fff1e6; color: #9a3412; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.editor-content-count { flex-basis: 100%; margin: 0; font-size: 11px; color: #78716c; }
+
+.editor-content-scroll { flex: 1 1 auto; padding: 4px 12px 8px; }
+.editor-content-group + .editor-content-group { border-top: 1px solid #f0efed; }
+.editor-content-group-title { margin: 0; font-size: 12px; }
+.editor-content-group-title button,
+.editor-content-group-title.is-static {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 9px 2px; border: 0; background: transparent;
+  color: #44403c; font: inherit; font-weight: 700; text-align: start; cursor: pointer;
+}
+.editor-content-group-title button:disabled { cursor: default; color: #44403c; }
+.editor-content-group-title.is-static { font-size: 12px; cursor: default; }
+.editor-content-group-title small { font-weight: 500; color: #78716c; }
+[dir="rtl"] .editor-content-group-title .editor-flip-rtl { transform: scaleX(-1); }
+.editor-content-recent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-bottom: 8px; }
+.editor-content-recent .editor-content-open {
+  display: block; width: 100%; height: 44px; padding: 3px; border: 1px solid #e7e5e4; border-radius: 6px; background: #fafaf9; cursor: pointer;
+}
+.editor-content-recent .editor-content-open:hover { border-color: #a8a29e; }
+.editor-content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 10px; }
+.editor-content-list { display: grid; gap: 2px; padding-bottom: 8px; }
+
+.editor-content-tile,
+.editor-content-row { position: relative; min-width: 0; }
+.editor-content-open { font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.editor-content-tile > .editor-content-open {
+  display: grid; gap: 2px; width: 100%; padding: 6px 6px 7px; border: 1px solid #e7e5e4; border-radius: 10px; background: #fff;
+}
+.editor-content-tile:hover > .editor-content-open { border-color: #a8a29e; box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08); }
+.editor-content-tile.is-active > .editor-content-open { border-color: #c2410c; box-shadow: 0 0 0 2px #fed7aa; }
+.editor-content-tile-thumb {
+  position: relative; display: block; height: 70px; margin-bottom: 4px; padding: 6px; box-sizing: border-box;
+  border: 1px solid #f0efed; border-radius: 6px; background: #fafaf9; overflow: hidden;
+}
+.editor-content-tile strong,
+.editor-content-copy strong { display: block; overflow: hidden; font-size: 12px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.editor-content-tile small,
+.editor-content-copy small { display: block; overflow: hidden; font-size: 11px; color: #78716c; white-space: nowrap; text-overflow: ellipsis; }
+.editor-content-tile mark,
+.editor-content-copy mark { border-radius: 2px; background: #fed7aa; color: inherit; }
+.editor-content-kind {
+  display: inline-block; padding: 1px 5px; border: 1px solid #e7e5e4; border-radius: 999px; background: rgba(255, 255, 255, 0.92);
+  color: #57534e; font-size: 10px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+}
+.editor-content-kind.is-page { border-color: #c7d2fe; background: #eef2ff; color: #3730a3; }
+.editor-content-tile-thumb .editor-content-kind { position: absolute; bottom: 5px; inset-inline-end: 5px; z-index: 1; }
+.editor-content-word {
+  display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%;
+  background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700;
+}
+.editor-content-tile-thumb .editor-content-word { position: absolute; top: 5px; inset-inline-start: 5px; z-index: 1; }
+.editor-content-actions { position: absolute; top: 10px; inset-inline-end: 10px; display: none; gap: 4px; }
+.editor-content-row .editor-content-actions { top: 50%; transform: translateY(-50%); inset-inline-end: 6px; }
+.editor-content-tile:hover .editor-content-actions,
+.editor-content-row:hover .editor-content-actions,
+.editor-content-tile:focus-within .editor-content-actions,
+.editor-content-row:focus-within .editor-content-actions { display: flex; }
+.editor-content-actions button {
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0;
+  border: 1px solid #d6d3d1; border-radius: 7px; background: #fff; color: #44403c; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.editor-content-actions button.is-primary { border-color: #c2410c; background: #c2410c; color: #fff; }
+.editor-content-row > .editor-content-open {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; width: 100%;
+  padding: 6px; border: 1px solid transparent; border-radius: 8px; background: transparent;
+}
+.editor-content-row:hover > .editor-content-open { background: #f5f5f4; }
+.editor-content-row:hover .editor-content-kind,
+.editor-content-row:focus-within .editor-content-kind { visibility: hidden; }
+.editor-content-row.is-active > .editor-content-open { border-color: #fdba74; background: #fff7ed; }
+.editor-content-row-thumb { display: block; height: 38px; padding: 3px; box-sizing: border-box; border: 1px solid #e7e5e4; border-radius: 5px; background: #fafaf9; }
+.editor-content-copy { min-width: 0; }
+
+.editor-content-thumb { display: block; width: 100%; height: 100%; }
+.editor-content-thumb rect { fill: #d6d3d1; }
+.editor-content-thumb .is-heading rect { fill: #57534e; }
+.editor-content-thumb .is-field rect { fill: #fff; stroke: #94a3b8; stroke-width: 1; }
+.editor-content-thumb .is-field rect.is-field-label { fill: #a8a29e; stroke: none; }
+.editor-content-thumb .is-table rect.is-table-head { fill: #a8a29e; }
+.editor-content-thumb .is-chart rect { fill: #a8a29e; }
+.editor-content-thumb .is-signature rect { fill: #57534e; }
+.editor-content-thumb rect.is-shape { fill: #e7e5e4; }
+.editor-content-thumb rect.is-sheet { fill: #fff; stroke: #d6d3d1; stroke-width: 1; }
+.editor-content-thumb rect.is-sheet-back { fill: #f0efed; }
+
+.editor-content-empty { display: grid; justify-items: center; gap: 4px; padding: 16px 0; }
+.editor-content-empty p { margin: 0; }
+.editor-content-hidden-hint {
+  margin-top: 10px; padding: 10px 12px; border: 1px dashed #d6d3d1; border-radius: 10px; font-size: 12px; color: #57534e;
+}
+.editor-content-hidden-hint p { margin: 0 0 4px; }
+.editor-content-hint {
+  position: sticky; bottom: 0; margin: 0; padding: 8px 12px; border-top: 1px solid #f0efed; background: #fff;
+  font-size: 11px; color: #78716c;
+}
+
+/* Detail card beside the panel (portal, fixed position). */
+.editor-content-detail {
+  position: fixed; z-index: 60; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
+  border: 1px solid #e7e5e4; border-radius: 12px; background: #fff; color: #1c1917; font-size: 13px;
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.18);
+}
+.editor-content-detail:focus { outline: none; }
+.editor-content-detail:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.editor-content-detail-header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #f0efed; }
+.editor-content-detail-header strong { min-width: 0; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.editor-content-detail-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-inline-start: auto; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: #57534e; cursor: pointer;
+}
+.editor-content-detail-close:hover { background: #f5f5f4; }
+.editor-content-detail-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; overflow: auto; }
+.editor-content-detail-body > p { margin: 0; color: #44403c; line-height: 1.5; }
+.editor-content-detail-preview { display: flex; justify-content: center; padding: 14px; border: 1px solid #e7e5e4; border-radius: 8px; background: #fafaf9; }
+.editor-content-readable { position: relative; flex: 0 0 auto; color: #172033; }
+.editor-content-readable.is-page { background: #fff; box-shadow: 0 0 0 1px #d6d3d1, 0 2px 6px rgba(28, 25, 23, 0.08); }
+.editor-content-readable > span { position: absolute; box-sizing: border-box; overflow: hidden; line-height: 1.25; }
+.editor-content-readable .is-text { white-space: pre-wrap; }
+.editor-content-token { padding: 0 2px; border-radius: 3px; background: #ffedd5; color: #9a3412; font-weight: 600; }
+.editor-content-readable .is-field { display: grid; grid-template-rows: auto 1fr; gap: 2px; }
+.editor-content-readable .is-field small { font-size: 0.8em; color: #57534e; }
+.editor-content-readable .is-field i { border: 1px solid #94a3b8; border-radius: 2px; background: #fff; }
+.editor-content-readable .is-table { display: grid; align-content: start; border: 1px solid #cbd5e1; }
+.editor-content-readable .is-table > span { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid #e2e8f0; }
+.editor-content-readable .is-table > span.is-head { border-top: 0; background: #f1f5f9; font-weight: 600; }
+.editor-content-readable .is-table > span > span { padding: 1px 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.editor-content-readable .is-signature { display: grid; align-content: end; gap: 2px; }
+.editor-content-readable .is-signature i { border-top: 1px solid #44403c; }
+.editor-content-readable .is-signature small { font-size: 0.8em; color: #57534e; }
+.editor-content-readable .is-chart { display: flex; align-items: flex-end; justify-content: space-around; }
+.editor-content-readable .is-chart i { width: 18%; background: #a8a29e; }
+.editor-content-readable .is-shape { background: #e7e5e4; border-radius: 2px; }
+.editor-content-detail-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 12px; }
+.editor-content-detail-facts dt { color: #78716c; }
+.editor-content-detail-facts dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.editor-content-detail-facts dd.is-word-native { color: #166534; }
+.editor-content-detail-facts dd.is-word-simplified,
+.editor-content-detail-facts dd.is-word-placeholder { color: #92400e; }
+.editor-content-placement { display: grid; gap: 6px; }
+.editor-content-placement-label { font-size: 12px; font-weight: 600; }
+.editor-content-where { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: #44403c; }
+.editor-content-where-mark { flex: 0 0 auto; width: 10px; height: 10px; border: 2px dashed #2563eb; border-radius: 2px; }
+.editor-content-note { margin: 0; font-size: 12px; color: #57534e; }
+.editor-content-full { display: grid; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #fef3c7; color: #92400e; font-size: 12px; }
+.editor-content-full p { display: flex; align-items: center; gap: 6px; margin: 0; }
+.editor-content-full div { display: flex; flex-wrap: wrap; gap: 6px; }
+.editor-content-full button { padding: 5px 10px; font-size: 12px; }
+.editor-content-detail-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 14px; border-top: 1px solid #f0efed; }
+
+/* Where the content lands on the page. */
+.editor-content-ghost {
+  position: absolute; z-index: 40; box-sizing: border-box; pointer-events: none;
+  border: calc(2px * var(--content-ghost-scale, 1)) dashed #2563eb; border-radius: 3px; background: rgba(239, 246, 255, 0.7);
+}
+/* The page is scaled by the zoom; the label keeps its screen size. Page coordinates are
+   physical (left/top) in every language, so the label is anchored physically as well. */
+.editor-content-ghost span {
+  position: absolute; bottom: 100%; left: 0; margin-bottom: calc(2px * var(--content-ghost-scale, 1));
+  padding: 1px 6px; border-radius: 4px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap;
+  transform: scale(var(--content-ghost-scale, 1)); transform-origin: bottom left;
+}
+
+/* The content tiles need more room than the element palette. */
+@media (min-width: 1281px) {
+  .editor-shell--pdf-workspace .editor-workspace[data-left-content]:not([data-left-collapsed]) { --workspace-left-width: calc(300px + var(--workspace-rail-width)); }
+}
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .editor-shell--pdf-workspace .editor-workspace[data-left-content]:not([data-left-collapsed]) { --workspace-left-width: calc(260px + var(--workspace-rail-width)); }
+}
+/* While the detail card is open the canvas moves aside, so the page and the dashed
+   placement outline stay visible next to the card instead of under it. */
+@media (min-width: 1025px) {
+  body:has(.editor-content-detail) .editor-shell--pdf-workspace .editor-stage { padding-inline-start: 356px; }
+}
+
+/* Code view folding: chevrons in a gutter column beside the line numbers (shown on hover,
+   focus or when collapsed), a collapsed row with a preview and the hidden line count. */
+.editor-code-number { flex-basis: 48px; padding-inline-end: 4px; }
+.editor-code-fold { flex: 0 0 20px; display: inline-flex; align-items: center; justify-content: center; user-select: none; }
+.editor-code-fold button {
+  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0;
+  border: 0; border-radius: 4px; background: transparent; color: #a8a29e; cursor: pointer; opacity: 0;
+  transition: opacity .12s ease;
+}
+.editor-code-fold svg { width: 14px; height: 14px; }
+.editor-code-lines:hover .editor-code-fold button,
+.editor-code-fold button:focus-visible,
+.editor-code-line.is-folded .editor-code-fold button { opacity: 1; }
+.editor-code-fold button:hover { background: #44403c; color: #fafaf9; }
+.editor-code-fold button:focus-visible { outline: 2px solid #fb923c; outline-offset: 0; }
+.editor-code-line code { padding-inline-start: 6px; }
+.editor-code-folded {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 6px; padding: 0 6px; height: 19px; vertical-align: top;
+  border: 1px solid #57534e; border-radius: 5px; background: #3a3532; color: #d6d3d1; font: inherit; font-size: 12px; cursor: pointer;
+}
+.editor-code-folded:hover { border-color: #a8a29e; background: #44403c; }
+.editor-code-folded-preview { color: #a8a29e; }
+.editor-code-folded-count { padding: 0 5px; border-radius: 999px; background: #57534e; color: #fafaf9; font-family: Inter, system-ui, sans-serif; font-size: 10px; line-height: 15px; }
+.editor-code-fold-tools { display: inline-flex; align-items: center; gap: 4px; }
+.editor-code-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; box-sizing: border-box;
+  border: 1px solid #44403c; border-radius: 8px; background: transparent; color: #fafaf9; cursor: pointer;
+}
+.editor-code-icon:hover:not(:disabled) { background: #44403c; }
+.editor-code-icon:disabled { opacity: .5; cursor: default; }
+.editor-code-icon:focus-visible { outline: 2px solid #fb923c; outline-offset: 1px; }
+.editor-code-icon svg { width: 15px; height: 15px; }
+.editor-code-fold-tools select {
+  height: 32px; padding: 0 8px; border: 1px solid #44403c; border-radius: 8px; background: #292524; color: #fafaf9; font: inherit; font-size: 12px;
+}
+.editor-code-fold-tools select:focus-visible { outline: 2px solid #fb923c; outline-offset: 1px; }
+
+/* Code view zoom: the code scales with --code-zoom; the control sits in the status bar like the page zoom. */
+.editor-code-lines pre { font-size: calc(13px * var(--code-zoom, 1)); line-height: calc(21px * var(--code-zoom, 1)); }
+.editor-code-lines .editor-code-number { flex-basis: calc(48px * var(--code-zoom, 1)); }
+.editor-code-lines .editor-code-fold { flex-basis: calc(20px * var(--code-zoom, 1)); }
+.editor-code-lines .editor-code-folded { height: calc(19px * var(--code-zoom, 1)); font-size: calc(12px * var(--code-zoom, 1)); }
+.editor-code-statusbar .editor-stage-zoom { padding: 0; gap: 2px; background: transparent; border: 0; }
+.editor-code-statusbar .editor-zoom-btn { width: 26px; height: 26px; }
+.editor-zoom-btn:disabled { opacity: .4; cursor: default; background: transparent; color: #44403c; }
+.editor-zoom-value {
+  min-width: 44px; height: 26px; padding: 0 4px; border: 0; border-radius: 5px; background: transparent;
+  color: #1c1917; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.editor-zoom-value:hover { background: #fde9c7; color: #b45309; }
+.editor-zoom-value:focus-visible,
+.editor-zoom-btn:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+.editor-code-lines .editor-code-fold button { width: calc(18px * var(--code-zoom, 1)); height: calc(18px * var(--code-zoom, 1)); }
+.editor-code-lines .editor-code-fold svg { width: calc(14px * var(--code-zoom, 1)); height: calc(14px * var(--code-zoom, 1)); }
+/* The focused first line of the highlighted block keeps the selection colour and gets a thin focus ring instead. */
+.editor-code-line.is-selected.is-focus { background: rgba(194, 65, 12, .26); box-shadow: inset 3px 0 0 #fb923c, inset 0 0 0 1px rgba(147, 197, 253, .45); }
+
+/* ── Inspector form system (PDF workspace) ─────────────────────────────────────
+   One group form for cards and disclosures: a 36 px title row with a chevron,
+   flat content, nested cards as sub-headings. Labels 11 px above 30 px fields,
+   grids that never exceed the panel, check boxes beside their text. */
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-content { gap: 0; padding: 0 0 12px; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-settings-section, .editor-inspector-group) {
+  min-width: 0; margin: 0; border: 0; border-bottom: 1px solid #f0efed; border-radius: 0; background: #fff; box-shadow: none; overflow: visible;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-settings-heading,
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group > summary {
+  display: flex; align-items: center; gap: 6px; min-height: 36px; box-sizing: border-box; padding: 8px 12px;
+  border: 0; background: transparent; color: #292524; font-size: 12px; font-weight: 700; list-style: none;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group > summary::-webkit-details-marker { display: none; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-settings-heading > svg { width: 13px; height: 13px; flex: none; color: #78716c; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-settings-heading[data-collapsible], .editor-inspector-group > summary) { cursor: pointer; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-settings-heading[data-collapsible], .editor-inspector-group > summary)::before {
+  content: ""; flex: none; width: 5px; height: 5px; margin: 0 3px 2px 1px;
+  border-right: 1.5px solid #a8a29e; border-bottom: 1.5px solid #a8a29e; transform: rotate(45deg);
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-settings-heading[aria-expanded="false"]::before,
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group:not([open]) > summary::before { transform: rotate(-45deg); margin-bottom: 0; }
+[dir="rtl"] .editor-shell--pdf-workspace .editor-inspector-panel .editor-settings-heading[aria-expanded="false"]::before,
+[dir="rtl"] .editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group:not([open]) > summary::before { transform: rotate(135deg); }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-settings-heading[data-collapsible], .editor-inspector-group > summary):hover { background: #fafaf9; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-settings-heading[data-collapsible], .editor-inspector-group > summary):focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-settings-section[data-collapsed] > :not(.editor-settings-heading) { display: none !important; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group-summary { margin-inline-start: auto; overflow: hidden; color: #78716c; font-size: 11px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group[open] > summary .editor-inspector-group-summary { display: none; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group-actions { display: inline-flex; gap: 2px; margin-inline-start: auto; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group:not([open]) > summary .editor-inspector-group-actions { display: none; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 8px; }
+/* Cards inside a group become sub-headings without a frame. */
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group .editor-settings-section { border-bottom: 0; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group .editor-settings-heading {
+  min-height: 0; padding: 10px 12px 4px; color: #78716c; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group .editor-settings-heading > svg { display: none; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group .editor-settings-heading::before { content: none; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group-content > :not(.editor-settings-section):not(.editor-inspector-group) { margin-inline: 12px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-group-content > * + :not(.editor-settings-section) { margin-top: 8px; }
+
+/* Fields */
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) { gap: 8px; min-width: 0; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-settings-section > .editor-form-stack { padding: 0 12px 12px !important; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid, .editor-inspector-group-content) > * { min-width: 0; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) label { gap: 3px; min-width: 0; color: #57534e; font-size: 11px; font-weight: 500; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) {
+  width: 100%; min-width: 0; height: 30px; box-sizing: border-box; padding: 0 8px; border-radius: 6px; color: #1c1917; font-size: 12px; font-weight: 400;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) input[type="color"] { padding: 3px 4px; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) textarea { min-height: 52px; padding: 6px 8px; border-radius: 6px; font-size: 12px; font-weight: 400; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) input::placeholder { font-weight: 400; }
+/* Check boxes and radios sit left of their text. */
+.editor-shell--pdf-workspace .editor-inspector-panel label:has(> input:is([type="checkbox"], [type="radio"])) {
+  display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; min-height: 24px; padding: 0; border: 0; background: none;
+  color: #292524; font-size: 12px; font-weight: 500;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel label > input:is([type="checkbox"], [type="radio"]) {
+  flex: none; width: 14px !important; height: 14px !important; margin: 0; padding: 0; accent-color: #c2410c;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-toggle-btn { min-height: 26px; padding: 3px 6px; font-size: 11px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-layer-controls { flex-wrap: wrap; gap: 4px; min-width: 0; padding: 4px 8px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-layer-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-validation-panel { margin: 8px 12px 0; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-inspector-primary { gap: 0; }
+
+/* Inspector head: symbol, name, description, actions, ⋯ menu; tabs Gestalten / Daten / Sprachen. */
+.editor-inspector-identity { display: flex; align-items: center; gap: 10px; padding: 10px 12px 8px; min-width: 0; }
+.editor-inspector-identity-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 8px;
+  background: #fff1e6; color: #9a3412;
+}
+.editor-inspector-identity-icon svg { width: 16px; height: 16px; }
+.editor-inspector-identity-text { display: grid; flex: 1 1 auto; min-width: 0; }
+.editor-inspector-identity-name {
+  min-width: 0; margin: 0 0 0 -4px; padding: 1px 4px; border: 1px solid transparent; border-radius: 5px; background: transparent;
+  color: #1c1917; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+input.editor-inspector-identity-name:hover { border-color: #e7e5e4; }
+input.editor-inspector-identity-name:focus { border-color: #d97706; outline: none; box-shadow: 0 0 0 2px #fed7aa; }
+input.editor-inspector-identity-name::placeholder { color: #1c1917; opacity: 1; }
+.editor-inspector-identity-text small { overflow: hidden; color: #78716c; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.editor-inspector-identity-actions { display: flex; flex: none; gap: 2px; }
+.editor-inspector-identity-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: #57534e; cursor: pointer;
+}
+.editor-inspector-identity-button svg { width: 14px; height: 14px; }
+.editor-inspector-identity-button:hover:not(:disabled) { background: #f5f5f4; color: #1c1917; }
+.editor-inspector-identity-button[aria-pressed="true"] { background: #fff1e6; color: #9a3412; }
+.editor-inspector-identity-button:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+.editor-inspector-menu-anchor { position: relative; display: inline-flex; }
+.editor-inspector-menu {
+  position: absolute; top: calc(100% + 4px); inset-inline-end: 0; z-index: 40; display: grid; min-width: 210px; padding: 4px;
+  border: 1px solid #e7e5e4; border-radius: 10px; background: #fff; box-shadow: 0 12px 28px rgba(28, 25, 23, .16);
+}
+.editor-inspector-menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px; border: 0; border-radius: 6px;
+  background: transparent; color: #292524; font: inherit; font-size: 12px; text-align: start; cursor: pointer;
+}
+.editor-inspector-menu button:hover:not(:disabled), .editor-inspector-menu button:focus-visible { background: #f5f5f4; outline: none; }
+.editor-inspector-menu button:disabled { color: #a8a29e; cursor: default; }
+.editor-inspector-menu button.is-danger { color: #b91c1c; }
+.editor-inspector-menu button.is-separated { margin-top: 5px; position: relative; }
+.editor-inspector-menu button.is-separated::before { content: ""; position: absolute; top: -3px; inset-inline: 4px; border-top: 1px solid #f0efed; }
+.editor-inspector-menu kbd { color: #a8a29e; font: inherit; font-size: 11px; }
+.editor-inspector-sections { display: flex; gap: 2px; padding: 0 8px; border-bottom: 1px solid #e7e5e4; }
+.editor-inspector-sections button {
+  display: inline-flex; align-items: center; gap: 5px; margin-bottom: -1px; padding: 8px 10px; border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: #57534e; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+}
+.editor-inspector-sections button[aria-selected="true"] { border-bottom-color: #c2410c; color: #9a3412; font-weight: 700; }
+.editor-inspector-sections button:focus-visible { outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-inspector-section-count {
+  min-width: 15px; height: 15px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #f5f5f4; color: #57534e;
+  font-size: 10px; font-weight: 700; line-height: 15px; text-align: center;
+}
+
+/* Data and Languages tabs */
+.editor-inspector-tabpanel { display: grid; padding-bottom: 12px; }
+.editor-inspector-block { border-bottom: 1px solid #f0efed; }
+.editor-inspector-block-title { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 12px 6px; color: #292524; font-size: 12px; font-weight: 700; }
+.editor-inspector-block-title small { margin-inline-start: auto; color: #78716c; font-weight: 500; }
+.editor-inspector-block-body { display: grid; gap: 8px; padding: 0 12px 12px; min-width: 0; }
+.editor-inspector-field { display: grid; gap: 3px; min-width: 0; color: #57534e; font-size: 11px; font-weight: 500; }
+.editor-inspector-field :is(input, select, textarea) {
+  width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; color: #1c1917; font: inherit; font-size: 12px;
+}
+.editor-inspector-field :is(input, select) { height: 30px; padding: 0 8px; }
+.editor-inspector-field textarea { min-height: 52px; padding: 6px 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; }
+.editor-inspector-field :is(input, select, textarea):focus { border-color: #d97706; outline: none; box-shadow: 0 0 0 2px #fed7aa; }
+.editor-inspector-check { display: flex; align-items: center; gap: 8px; color: #292524; font-size: 12px; font-weight: 500; }
+.editor-inspector-check input { width: 14px; height: 14px; margin: 0; accent-color: #c2410c; }
+.editor-inspector-hint { margin: 0; color: #78716c; font-size: 11px; line-height: 1.45; }
+.editor-inspector-segment { display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: #f5f5f4; }
+.editor-inspector-segment button { flex: 1; height: 24px; border: 0; border-radius: 5px; background: transparent; color: #57534e; font: inherit; font-size: 11px; cursor: pointer; }
+.editor-inspector-segment button.is-active { background: #fff; color: #1c1917; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
+.editor-data-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.editor-data-chip {
+  display: inline-flex; align-items: center; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: #ffedd5; color: #9a3412;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.editor-data-chip.is-neutral { background: #f5f5f4; color: #44403c; }
+.editor-data-insert { display: flex; gap: 6px; }
+.editor-data-insert input { flex: 1; min-width: 0; height: 30px; box-sizing: border-box; padding: 0 8px; border: 1px solid #d6d3d1; border-radius: 6px; font: inherit; font-size: 12px; }
+.editor-data-insert button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; color: #44403c; cursor: pointer; }
+.editor-data-insert button:disabled { opacity: .5; cursor: default; }
+.editor-data-list, .editor-language-list { display: grid; margin: 0; padding: 0; border: 1px solid #e7e5e4; border-radius: 8px; list-style: none; overflow: hidden; }
+.editor-data-list li, .editor-language-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px; border-top: 1px solid #f0efed; font-size: 12px; }
+.editor-data-list li:first-child, .editor-language-list li:first-child { border-top: 0; }
+.editor-data-list li { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
+.editor-data-uses { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; }
+.editor-data-uses button { max-width: 100%; padding: 1px 4px; border: 0; border-radius: 4px; background: transparent; color: #57534e; font: inherit; font-size: 11px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-data-uses button:hover { background: #f5f5f4; color: #1c1917; }
+.editor-data-uses small { color: #a8a29e; font-size: 11px; }
+.editor-language-code { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 18px; border-radius: 4px; background: #f5f5f4; color: #44403c; font-size: 10px; font-weight: 700; }
+.editor-language-list li > span:nth-child(2) { display: grid; min-width: 0; }
+.editor-language-list small { color: #78716c; font-size: 11px; }
+.editor-inspector-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #9a3412; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.editor-inspector-link svg { width: 11px; height: 11px; }
+.editor-inspector-languages .editor-settings-section { border-bottom: 1px solid #f0efed; }
+
+/* Format tiles and four-column grids */
+.editor-format-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.editor-format-tiles button {
+  display: grid; justify-items: center; align-content: end; gap: 4px; height: 52px; padding: 6px 2px; border: 1px solid #e7e5e4; border-radius: 8px;
+  background: #fff; color: #57534e; font: inherit; font-size: 10px; font-weight: 600; cursor: pointer;
+}
+.editor-format-tiles button > span { display: block; height: 20px; max-width: 26px; border: 1.5px solid currentColor; border-radius: 2px; }
+.editor-format-tiles button[aria-pressed="true"] { border-color: #fdba74; background: #fff1e6; color: #9a3412; }
+.editor-format-tiles button:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-form-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-form-grid--four input { padding-inline: 6px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-position-grid > :nth-child(n + 5) { grid-column: span 2; align-self: end; }
+
+/* Guides as a regular group with real buttons. */
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-guide-controls { margin: 0; padding: 0; border: 0; border-bottom: 1px solid #f0efed; border-radius: 0; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-guide-controls > :not(summary) { margin: 0 12px 8px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-guide-controls > p { color: #78716c; font-size: 11px; line-height: 1.45; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-guide-controls .editor-layer-group-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-guide-controls .editor-layer-group-buttons button {
+  height: 28px; padding: 0 8px; border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; color: #292524; font: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-guide-controls .editor-layer-group-buttons button:hover:not(:disabled) { background: #f5f5f4; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) :is(input, select) { min-height: 0; }
+.editor-shell--pdf-workspace .editor-inspector-panel :is(.editor-form-stack, .editor-form-grid) textarea { min-height: 52px; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-orientation-toggle { display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: #f5f5f4; }
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-orientation-toggle button {
+  flex: 1; height: 26px; min-height: 0; padding: 0 6px; border: 0; border-radius: 5px; background: transparent; color: #57534e; font-size: 11px; font-weight: 500; box-shadow: none;
+}
+.editor-shell--pdf-workspace .editor-inspector-panel .editor-orientation-toggle button:is(.active, .is-active, [aria-pressed="true"]) { background: #fff; color: #1c1917; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
+.editor-inspector-tabs[hidden] { display: none !important; }
+.editor-languages-panel .editor-languages-select-hint { padding: 10px 12px; border-bottom: 1px solid #f0efed; }
+.editor-languages-panel .editor-inspector-element-languages .editor-inspector-block-title { color: #9a3412; }
+/* The sidebar heading already says "Languages"; the moved card shows only its content. */
+.editor-languages-panel .editor-inspector-languages .editor-settings-section[data-section] > .editor-settings-heading { display: none; }
+.editor-languages-panel .editor-inspector-languages .editor-settings-section[data-section] > :not(.editor-settings-heading) { display: grid !important; }
+.editor-languages-panel .editor-inspector-languages .editor-form-stack { padding-top: 12px !important; }
+
+/* Data sidebar and element Data tab */
+.editor-data-sample-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 30px); align-items: end; gap: 4px; }
+.editor-data-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; color: #44403c; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.editor-data-icon:hover { background: #f5f5f4; }
+.editor-data-icon:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+.editor-data-editor { display: grid; gap: 8px; }
+.editor-data-editor textarea { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; }
+.editor-data-editor textarea[aria-invalid="true"] { border-color: #dc2626; }
+.editor-data-editor-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.editor-data-editor-actions button { padding: 6px 12px; font-size: 12px; }
+.editor-inspector-hint.is-error { color: #b91c1c; }
+.editor-data-search { width: 100%; height: 30px; box-sizing: border-box; padding: 0 8px; border: 1px solid #d6d3d1; border-radius: 6px; font: inherit; font-size: 12px; }
+.editor-data-tree { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.editor-data-tree li {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 26px; padding-block: 2px; padding-inline-end: 4px;
+  border-radius: 6px; cursor: grab;
+}
+.editor-data-tree li:hover { background: #f5f5f4; }
+.editor-data-tree li code { min-width: 0; overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.editor-data-tree li.editor-data-tree-group { cursor: default; }
+.editor-data-tags { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; }
+.editor-data-tag { padding: 1px 6px; border: 0; border-radius: 999px; background: #f5f5f4; color: #57534e; font: inherit; font-size: 10px; font-weight: 600; line-height: 1.5; }
+.editor-data-tag.is-used { background: #dcfce7; color: #166534; }
+.editor-data-tag.is-missing { background: #fee2e2; color: #b91c1c; }
+.editor-data-tag.is-toggle { cursor: pointer; }
+.editor-data-tag.is-toggle.is-on { background: #eef2ff; color: #3730a3; }
+.editor-data-tag.is-toggle:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+.editor-data-chip.is-missing { background: #fee2e2; color: #b91c1c; }
+.editor-data-missing { display: grid; gap: 6px; }
+.editor-data-missing strong { color: #b91c1c; font-size: 11px; }
+.editor-data-issue { display: block; color: #92400e; }
+.editor-form-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.editor-data-preview { display: grid; margin: 0; padding: 0; border: 1px solid #e7e5e4; border-radius: 8px; list-style: none; overflow: hidden; }
+.editor-data-preview li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px; border-top: 1px solid #f0efed; font-size: 12px; }
+.editor-data-preview li:first-child { border-top: 0; }
+.editor-data-preview li > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-data-preview small { color: #92400e; font-size: 10.5px; }
+.editor-data-preview li.is-missing small { color: #b91c1c; }
+.editor-data-legacy { display: grid; gap: 4px; margin: 10px 12px 0; padding: 8px 10px; border-radius: 8px; background: #fef3c7; color: #92400e; font-size: 12px; }
+.editor-data-legacy p { margin: 0; }
+/* Data panel – field editing, schema import/export, format per placeholder */
+.editor-data-tree li { flex-wrap: wrap; }
+.editor-data-tree li > .editor-data-tags { margin-inline-start: auto; }
+.editor-data-field-edit {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; color: #78716c; cursor: pointer; opacity: 0;
+}
+.editor-data-field-edit svg { width: 11px; height: 11px; }
+.editor-data-tree li:hover .editor-data-field-edit, .editor-data-field-edit:focus-visible, .editor-data-field-edit[aria-expanded="true"] { opacity: 1; }
+.editor-data-field-edit:hover, .editor-data-field-edit[aria-expanded="true"] { background: #e7e5e4; color: #1c1917; }
+.editor-data-field-edit:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+@media (hover: none) { .editor-data-field-edit { opacity: 1; } }
+.editor-data-field-editor {
+  display: grid; flex-basis: 100%; gap: 8px; margin: 4px 0 6px; padding: 8px; border: 1px solid #e7e5e4; border-radius: 8px;
+  background: #fafaf9; cursor: default;
+}
+.editor-data-field-editor input[aria-invalid="true"] { border-color: #dc2626; }
+.editor-inspector-link.is-danger { justify-self: start; color: #b91c1c; }
+.editor-data-schema-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.editor-data-formats { display: grid; gap: 6px; }
+.editor-data-format-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6px; }
+.editor-data-format-row code { overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.editor-data-format-row select { height: 28px; min-width: 0; box-sizing: border-box; border: 1px solid #d6d3d1; border-radius: 6px; font: inherit; font-size: 12px; }
+.editor-data-columns { display: grid; gap: 6px; }
+.editor-inspector-field-label { color: #57534e; font-size: 11px; font-weight: 500; }
+.editor-data-column { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 6px; }
+.editor-data-column small { color: #78716c; font-size: 11px; }
+.editor-data-column input { height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid #d6d3d1; border-radius: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; }
+
+/* Sample data on the page, in the status bar and in the preview */
+.editor-canvas-element.is-data-hidden { opacity: .35; }
+.editor-canvas-data-copy { position: absolute; z-index: 0; opacity: .45; pointer-events: none; outline: 1px dashed #fdba74; outline-offset: 1px; }
+.editor-data-status { display: inline-flex; align-items: center; gap: 6px; }
+.editor-data-status-name { overflow: hidden; max-width: 160px; color: #57534e; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.editor-data-status .editor-inspector-segment button { height: 22px; padding: 0 8px; }
+.editor-data-status-issues { height: 24px; padding: 0 8px; border: 1px solid #fcd34d; border-radius: 999px; background: #fef3c7; color: #92400e; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.editor-preview-server-pdf { display: block; width: 100%; height: calc(100% - 8px); min-height: 480px; border: 0; background: #fff; }
+.editor-preview-data-note { margin: 0 auto 12px; max-width: 640px; padding: 6px 10px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-size: 12px; text-align: center; }
+.editor-preview-data-note.is-failed { background: #fef3c7; color: #92400e; }

@@ -3,6 +3,7 @@ import type { SimpleElement, Template, PageSettings, Page } from '@/types';
 import { validateDesignerAccessibility, type DesignerAccessibilityIssue } from '@/accessibility/designerAccessibility';
 import { validatePdfTrustSettings, type PdfTrustValidationIssue } from '@/utils/pdfTrustValidation';
 import { normalizeChartMetadataElement } from '@/chart/model';
+import { useEditorStore } from '@/store';
 
 export type ExportFormat = 'pdf' | 'json' | 'html' | 'xml' | 'word' | 'excel' | 'png' | 'jpeg' | 'svg' | 'csv' | 'md' | 'tiff' | 'odt';
 
@@ -121,6 +122,8 @@ export class ExportService {
         activeLanguages: settings.activeLanguages ?? [],
         localizedProperties: settings.localizedProperties ?? [],
         targetLanguage: settings.targetLanguage ?? null,
+        // With "values" the server uses the active sample as data (preview and export match the page).
+        ...(settings.dataSource ? { dataSource: { ...settings.dataSource, applySample: useEditorStore.getState().dataView === 'values' } } : {}),
       },
     };
   }

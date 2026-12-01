@@ -1,4 +1,21 @@
 {
+  "data": {"serverTitle": "Aperçu PDF avec données d’exemple", "serverLoading": "Création de l’aperçu exact avec les données d’exemple…", "serverFailed": "Aperçu serveur exact indisponible ({{message}}). Les valeurs sont affichées dans le navigateur."},
+  "pageOfTotal": "Page {{number}} / {{total}}",
+  "showPage": "Afficher la page {{number}}",
+  "dismissNotice": "Masquer la remarque",
+  "fitWidth": "Largeur",
+  "panels": {
+    "navigation": "Panneaux d'aperçu",
+    "pages": "Pages",
+    "stage": "Pages de l'aperçu",
+    "document": "Document",
+    "documentView": "Panneau du document",
+    "collapse": "Replier le panneau",
+    "language": "Langue de l'aperçu",
+    "elements": "Éléments"
+  },
+  "pageCount_one": "{{count}} page",
+  "pageCount_other": "{{count}} pages",
   "backToEditor": "← Retour à l'éditeur",
   "heading": "Aperçu : {{name}}",
   "pageCount": "{{count}} page",
@@ -50,6 +67,7 @@
     "quality": "Qualité",
     "qualityDefault": "imprimante",
     "previewModeTitle": "Mode aperçu",
+    "wordPreviewBody": "Le document Word peut différer de cet aperçu.",
     "previewModeBody": "Les codes QR, les codes-barres et le rendu exact des polices seront finalisés lors de l'exportation PDF.",
     "trustPreviewModeBody": "Cet aperçu ne constitue pas une preuve cryptographique. Le chiffrement, les signatures et la validité PDF/A et PDF/UA n'existent que dans le PDF produit et doivent être vérifiés après l'exportation."
   }

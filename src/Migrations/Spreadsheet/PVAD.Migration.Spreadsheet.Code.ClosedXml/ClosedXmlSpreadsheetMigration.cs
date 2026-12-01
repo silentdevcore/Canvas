@@ -84,7 +84,7 @@ public sealed class ClosedXmlSpreadsheetMigration : CSharpSourceMigration, IAdmi
     private static string NormalizeLineEndings(string s) => s.Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", Environment.NewLine);
 
     // ── the rewriter ─────────────────────────────────────────────────────────────────────────────────
-    private sealed class Rewriter : CSharpSyntaxRewriter
+    private sealed class Rewriter : LocatingCSharpSyntaxRewriter
     {
         public List<MigrationDiagnostic> Diagnostics { get; } = [];
         public bool AppliedIndexShift { get; private set; }

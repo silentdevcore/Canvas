@@ -1,4 +1,21 @@
 {
+  "data": {"serverTitle": "PDF-Vorschau mit Beispieldaten", "serverLoading": "Exakte Vorschau mit den Beispieldaten wird erstellt …", "serverFailed": "Exakte Server-Vorschau nicht verfügbar ({{message}}). Die Werte werden im Browser angezeigt."},
+  "pageOfTotal": "Seite {{number}} / {{total}}",
+  "showPage": "Seite {{number}} anzeigen",
+  "dismissNotice": "Hinweis ausblenden",
+  "fitWidth": "Breite",
+  "panels": {
+    "navigation": "Vorschau-Bereiche",
+    "pages": "Seiten",
+    "stage": "Vorschauseiten",
+    "document": "Dokument",
+    "documentView": "Dokumentbereich",
+    "collapse": "Bereich einklappen",
+    "language": "Vorschau-Sprache",
+    "elements": "Elemente"
+  },
+  "pageCount_one": "{{count}} Seite",
+  "pageCount_other": "{{count}} Seiten",
   "backToEditor": "← Zurück zum Editor",
   "heading": "Vorschau: {{name}}",
   "pageCount": "{{count}} Seite",
@@ -50,6 +67,7 @@
     "quality": "Qualität",
     "qualityDefault": "Druck",
     "previewModeTitle": "Vorschaumodus",
+    "wordPreviewBody": "Das Word-Dokument kann von dieser Vorschau abweichen.",
     "previewModeBody": "QR-Codes, Barcodes und exakte Schriftdarstellung werden erst beim PDF-Export finalisiert.",
     "trustPreviewModeBody": "Diese Vorschau ist kein kryptografischer Nachweis. Verschlüsselung, Signaturen sowie PDF/A- und PDF/UA-Gültigkeit bestehen nur in den erzeugten PDF-Bytes und müssen nach dem Export geprüft werden."
   }

@@ -49,7 +49,7 @@ test('Designer UI captures favorites and content preview with synthetic API fixt
   await expect(tools.locator('.editor-tool-list')).toHaveAttribute('aria-busy', 'false');
   await fs.mkdir(directory!, { recursive: true });
   await page.screenshot({ path: path.join(directory!, 'element-library-favorites.png'), fullPage: false });
-  await tools.getByRole('tab', { name: 'Content', exact: true }).click();
+  await tools.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Content', exact: true }).click();
   await tools.getByRole('button', { name: 'Preview content', exact: true }).first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.screenshot({ path: path.join(directory!, 'content-library-preview.png'), fullPage: false });

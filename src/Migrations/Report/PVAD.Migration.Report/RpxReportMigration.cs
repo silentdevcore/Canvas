@@ -37,7 +37,7 @@ public sealed class RpxReportMigration : IReportMigration
         return new ReportMigrationResult
         {
             Design = result.Design,
-            Diagnostics = result.Diagnostics,
+            Diagnostics = ReportDiagnosticLocator.Locate(source, result.Diagnostics),
         };
     }
 }

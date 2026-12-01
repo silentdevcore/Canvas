@@ -103,6 +103,8 @@ public static class DesignJsonMapper
         var instant = renderInstant ?? DateTimeOffset.UtcNow;
         // Query-param language > JSON body targetLanguage > systemLanguage
         targetLanguage ??= design.PageSettings?.TargetLanguage;
+        // Per-language data bindings replace the element's content before any substitution.
+        design = PVAD.Core.Primitives.DesignDataLanguage.ForLanguage(design, targetLanguage ?? design.PageSettings?.SystemLanguage);
 
         // Resolve localized property values and apply them as content substitutions.
         var resolvedProps = LocalizedPropertyResolver.Resolve(
@@ -1643,6 +1645,10 @@ public static class DesignJsonMapper
             if (!string.IsNullOrWhiteSpace(prop.Name))
                 result[prop.Name] = prop.Value ?? "";
         }
+        // The Designer writes document properties and translated properties as {{doc.NAME}};
+        // bare names remain for documents saved before.
+        foreach (var (key, value) in result.ToList())
+            result.TryAdd($"doc.{key}", value);
         AddRdlReportParameterDefaults(result);
         return result;
     }

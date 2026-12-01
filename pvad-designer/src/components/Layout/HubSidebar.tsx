@@ -62,6 +62,10 @@ const HubSidebar: React.FC<HubSidebarProps> = ({ items, collapsed, onToggle }) =
                 to={item.path}
                 title={item.label}
                 aria-label={item.label}
+                onClick={() => {
+                  // On narrow screens the sidebar is an overlay: close it once a page is chosen.
+                  if (!collapsed && window.matchMedia?.('(max-width: 900px)').matches) onToggle();
+                }}
                 className={({ isActive }) => {
                   const active = item.isActive ? item.isActive(location) : isActive;
                   return `hub-sidebar-link${active ? ' is-active' : ''}`;

@@ -139,7 +139,8 @@
       "id": "designer.migration-handoff",
       "mechanism": "sessionStorage",
       "keys": [
-        "pvad_migration_designer_handoff"
+        "pvad_migration_designer_handoff",
+        "pvad_migration_source_handoff"
       ],
       "applications": [
         "designer"
@@ -156,6 +157,26 @@
         "pvad-designer/src/auth/designerTenantState.ts",
         "pvad-designer/src/pages/MigrationsPage.tsx",
         "pvad-designer/src/pages/CreatePage.tsx"
+      ]
+    },
+    {
+      "id": "designer.migration-history",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad-designer-migration-history-v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Lists the user's recent migrations on the Migration overview so they can be reopened.",
+      "data": "User- and organization-scoped key; up to 10 entries with framework, file name, result counts, time and the migrated source text (at most 200 KB each).",
+      "lifetime": "Until removed by the user, sign-out or organization change, or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/features/migrations/migrationHistory.ts"
       ]
     },
     {

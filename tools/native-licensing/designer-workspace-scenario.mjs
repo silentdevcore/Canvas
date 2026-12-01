@@ -164,8 +164,10 @@ export async function exerciseDesignerWorkspace({ page, context, urls, template,
   await views.getByRole('button', { name: 'Preview', exact: true }).click();
   await views.getByRole('button', { name: 'Design', exact: true }).click();
   await expect(canvas).toHaveCount(2);
+  // "Code" shows the saved design read-only as JSON without leaving Create PDF.
   await views.getByRole('button', { name: 'Code', exact: true }).click();
-  await expect(page.locator('.monaco-editor').first()).toBeVisible();
+  await expect(page.locator('.editor-code-lines')).toBeVisible();
+  await expect(page.locator('.editor-code-lines')).toContainText('"pages"');
   await views.getByRole('button', { name: 'Design', exact: true }).click();
   await expect(status).toContainText('Page 1 of 1');
   const directDownload = page.waitForEvent('download');

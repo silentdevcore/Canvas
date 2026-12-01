@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { FiChevronDown, FiColumns } from 'react-icons/fi';
 import { LEFT_PANELS, type WorkspacePanels } from '@/hooks/useWorkspacePanels';
 
 export function WorkspaceViewMenu({ visible, onToggle, onReset, smartSnapping, onToggleSnapping, focusMode = false }: {
@@ -18,7 +19,7 @@ export function WorkspaceViewMenu({ visible, onToggle, onReset, smartSnapping, o
   }} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.open = false;
   }}>
-    <summary>{t('workspacePanels.view')}</summary>
+    <summary><FiColumns aria-hidden="true" /><span className="editor-toolbar-label">{t('workspacePanels.view')}</span><FiChevronDown aria-hidden="true" className="editor-toolbar-pill-chevron" /></summary>
     <div className="editor-view-menu-options">
       {[...LEFT_PANELS, 'properties' as const, 'guides' as const].map(panel => <label key={panel}>
         <input type="checkbox" disabled={focusMode} checked={visible[panel]} onChange={() => onToggle(panel)} />

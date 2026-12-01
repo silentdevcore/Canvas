@@ -305,7 +305,7 @@ public sealed class NutrientMigration : CSharpSourceMigration, IAdmittedCodeMigr
         Severity = MigrationDiagnosticSeverity.Warning,
     };
 
-    private sealed class NutrientRewriter : CSharpSyntaxRewriter
+    private sealed class NutrientRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly HashSet<string> _documentVariables;
         private readonly CSharpMigrationSemanticContext _semanticContext;

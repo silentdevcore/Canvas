@@ -66,7 +66,7 @@ public sealed class SyncfusionPdfMigration : CSharpSourceMigration, IAdmittedCod
         return root.WithUsings(root.Usings.Insert(0, canvasUsing));
     }
 
-    private sealed class SyncfusionPdfSyntaxRewriter : CSharpSyntaxRewriter
+    private sealed class SyncfusionPdfSyntaxRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly List<MigrationDiagnostic> _diagnostics = new();
         private readonly Dictionary<string, ExpressionSyntax> _graphicsPageByVariable;

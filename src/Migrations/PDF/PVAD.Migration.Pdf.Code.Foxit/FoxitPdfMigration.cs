@@ -170,7 +170,7 @@ public sealed class FoxitPdfMigration : CSharpSourceMigration, IAdmittedCodeMigr
 
     // --- Rewriter ---------------------------------------------------------------
 
-    private sealed class FoxitRewriter : CSharpSyntaxRewriter
+    private sealed class FoxitRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _docVar;
         private readonly HashSet<string> _pageVars;
@@ -197,6 +197,7 @@ public sealed class FoxitPdfMigration : CSharpSourceMigration, IAdmittedCodeMigr
             var newMembers = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax gs)
                 {
                     newMembers.Add(member);

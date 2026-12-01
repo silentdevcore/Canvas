@@ -114,6 +114,9 @@ interface EditorState {
   // Current preview language (ephemeral — not persisted)
   currentPreviewLanguage: string;
   setCurrentPreviewLanguage: (lang: string) => void;
+  /** Show sample values (and use them for preview and export) or the placeholders themselves. */
+  dataView: 'values' | 'placeholders';
+  setDataView: (view: 'values' | 'placeholders') => void;
   // Localized property helpers
   upsertLocalizedProperty: (prop: LocalizedProperty) => void;
   deleteLocalizedProperty: (key: string) => void;
@@ -216,6 +219,8 @@ export const useEditorStore = create<EditorState>()(
       setHelpModalOpen: (open) => set({ helpModalOpen: open }),
       setDocumentMode: (mode) => set({ documentMode: mode }),
       setCurrentPreviewLanguage: (lang) => set({ currentPreviewLanguage: lang }),
+      dataView: 'values',
+      setDataView: (dataView) => set({ dataView }),
 
       upsertLocalizedProperty: (prop) => {
         const ps = get().pageSettings;

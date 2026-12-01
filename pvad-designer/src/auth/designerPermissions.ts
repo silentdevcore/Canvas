@@ -129,6 +129,27 @@ function accountAllowsPermission(user: DesignerUser, permission: string): boolea
   return true;
 }
 
+/**
+ * Account approval of one Migration framework. An area approval without
+ * framework entries (`migration.pdf.code`) covers every framework; otherwise only
+ * the listed `migration.pdf.code.provider.<key>` frameworks are admitted.
+ */
+export function migrationFrameworkAllowed(user: DesignerUser | undefined, area: string, providerKey: string): boolean {
+  if (user?.accountCapabilities === undefined) return true;
+  if (!user.accountCapabilities.includes(area)) return false;
+  const scoped = user.accountCapabilities.filter(value => value.startsWith(`${area}.provider.`));
+  return scoped.length === 0 || scoped.includes(`${area}.provider.${providerKey}`);
+}
+
+/** Frameworks the account admits for an area: 'all', or the listed provider keys. */
+export function approvedMigrationFrameworks(user: DesignerUser | undefined, area: string): 'all' | string[] {
+  if (user?.accountCapabilities === undefined) return 'all';
+  if (!user.accountCapabilities.includes(area)) return [];
+  const prefix = `${area}.provider.`;
+  const scoped = user.accountCapabilities.filter(value => value.startsWith(prefix)).map(value => value.slice(prefix.length));
+  return scoped.length === 0 ? 'all' : scoped;
+}
+
 export function migrationKindPermission(
   domain: 'pdf' | 'spreadsheet' | 'report',
   kind: 'code' | 'viewer' | 'designer' | 'datasource',

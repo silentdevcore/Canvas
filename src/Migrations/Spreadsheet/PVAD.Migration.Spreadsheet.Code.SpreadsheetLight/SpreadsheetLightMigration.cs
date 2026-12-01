@@ -70,7 +70,7 @@ public sealed class SpreadsheetLightMigration : CSharpSourceMigration, IAdmitted
         _ => type.ToString(),
     };
 
-    private sealed class Rewriter(string? docVar, string sheetVar) : CSharpSyntaxRewriter
+    private sealed class Rewriter(string? docVar, string sheetVar) : LocatingCSharpSyntaxRewriter
     {
         public List<MigrationDiagnostic> Diagnostics { get; } = [];
         public bool SheetInjected { get; private set; }

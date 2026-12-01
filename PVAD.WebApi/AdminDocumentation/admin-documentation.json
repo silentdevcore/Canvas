@@ -217,6 +217,38 @@
           "apiExample": null
         },
         {
+          "title": "Migration approvals",
+          "group": "Commercial",
+          "permission": "System Administrator with subscriptions.read to view and subscriptions.manage to decide",
+          "summary": "Decide Designer requests to unlock one Migration framework, for example iText 7 for PDF code migration. Approval enables exactly that framework on the organization's subscription; declining keeps it locked.",
+          "prerequisites": [
+            "Use an active System Administrator.",
+            "Confirm that the customer's contract covers the requested Migration area before approving.",
+            "Make sure the organization has a subscription; approval is stored as a subscription entitlement."
+          ],
+          "steps": [
+            "Open Migration approvals; pending requests are shown first.",
+            "Check organization, requester, framework, Migration area and the optional message.",
+            "Add an optional note and choose Approve or Decline.",
+            "Use the status filter to review approved, declined, withdrawn or all requests."
+          ],
+          "result": "Approval creates or re-enables a negotiated subscription entitlement migration.<area>.provider.<framework>; only that framework can be converted. The requester receives a Designer notification in both cases and sees the new state on the Migration overview.",
+          "failures": [
+            "409 means the request was already decided or withdrawn, or the organization has no subscription.",
+            "403 means the account is not a System Administrator."
+          ],
+          "audit": "Requests, withdrawals and decisions append designer.migration-approval.* and admin.migration-approval.* events with the capability and status.",
+          "endpoint": "GET /api/pvad/v1/admin/migration-approvals?status=; POST /api/pvad/v1/admin/migration-approvals/{id}/approve|decline; GET/POST /api/pvad/v1/designer/migration-approvals",
+          "screenshot": "migration-approvals.png",
+          "notes": [
+            "Only one pending request per organization and framework exists; repeated requests return the pending one. A whole-area entitlement set under Subscriptions still covers every framework.",
+            "Users may withdraw their own pending request. Approval does not issue a native library license; use Native library licenses for offline artifacts.",
+            "The screenshot uses synthetic organizations, not customer data."
+          ],
+          "references": [],
+          "apiExample": null
+        },
+        {
           "title": "Offline licenses",
           "group": "Commercial",
           "permission": "System Administrator",
@@ -822,6 +854,10 @@
     [
       "/native-licenses",
       "Native library licenses"
+    ],
+    [
+      "/migration-approvals",
+      "Migration approvals"
     ],
     [
       "/service-accounts",

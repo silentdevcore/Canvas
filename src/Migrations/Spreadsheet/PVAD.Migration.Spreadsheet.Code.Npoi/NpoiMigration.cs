@@ -84,7 +84,7 @@ public sealed class NpoiMigration : CSharpSourceMigration, IAdmittedCodeMigratio
 
     private sealed class Rewriter(
         IReadOnlyDictionary<string, (ExpressionSyntax sheet, ExpressionSyntax row)> rowMap,
-        IReadOnlyDictionary<string, CellRef> cellMap) : CSharpSyntaxRewriter
+        IReadOnlyDictionary<string, CellRef> cellMap) : LocatingCSharpSyntaxRewriter
     {
         public List<MigrationDiagnostic> Diagnostics { get; } = [];
 

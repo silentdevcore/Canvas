@@ -17,8 +17,6 @@
   "backToMigrationsTitle": "Zurück zu Migrationen",
   "sourceFramework": "Quell-Framework",
   "workbench": {
-    "providers": "Migrationsanbieter",
-    "searchProviders": "Anbieter oder Dateitypen suchen",
     "reportDesigners": "Report-Designer",
     "viewerWorkflows": "Viewer-Workflows",
     "pdfFrameworks": "PDF-Frameworks",
@@ -34,7 +32,24 @@
     "preview": "Vorschau",
     "output": "Generierte Ausgabe",
     "diagnostics": "Diagnosen",
-    "noDiagnosticsYet": "Diagnosen erscheinen nach der ersten Konvertierung."
+    "noDiagnosticsYet": "Diagnosen erscheinen nach der ersten Konvertierung.",
+    "steps": {
+      "label": "Ablauf",
+      "source": "Quelle",
+      "convert": "Umwandeln",
+      "review": "Prüfen & übernehmen"
+    },
+    "chooseFile": "Datei wählen",
+    "emptyTitle": "Code einfügen oder Datei hier ablegen",
+    "dropHere": "Datei ablegen, um sie zu laden",
+    "lines_one": "{{count}} Zeile",
+    "lines_other": "{{count}} Zeilen",
+    "convertShortcut": "Strg/Cmd + Enter",
+    "convertAgain": "Erneut umwandeln",
+    "statusStale": "Quelle geändert – erneut umwandeln",
+    "statusCurrent": "Umgewandelt · Vorschau aktuell",
+    "statusConverted": "Umgewandelt",
+    "compare": "Vergleich"
   },
   "status": {
     "full": "Vollständig",
@@ -66,7 +81,16 @@
     "noRpxLoaded": "Keine .rpx-Ressourcen geladen",
     "rpxLoadedCount": "{{count}} geladen",
     "loadRpxFiles": ".rpx-Dateien laden",
-    "resourceJsonOverrides": "Ressourcen-JSON-Überschreibungen"
+    "listHeader": "Bilder und Ressourcen",
+    "addResource": "Ressource hinzufügen",
+    "listHint": "Bilder oder Dateien, die der Bericht referenziert, hier mit ihrem Namen im Bericht hinzufügen. Sie ersetzen die eigenen Ressourcen des Berichts.",
+    "key": "Name der Ressource {{number}}",
+    "keyPlaceholder": "z. B. logo.ImageSource",
+    "noFile": "Keine Datei",
+    "replace": "Ersetzen",
+    "chooseFile": "Datei wählen",
+    "chooseFileFor": "Datei für Ressource {{number}} wählen",
+    "removeNumber": "Ressource {{number}} entfernen"
   },
   "converting": "Wird konvertiert…",
   "convert": "Konvertieren",
@@ -76,8 +100,6 @@
     "spreadsheetCode": "PVAD-Tabellen-Code",
     "pdfCode": "PVAD-kompatibler PDF-Code"
   },
-  "toggleDiff": "Diff-Ansicht umschalten",
-  "diff": "Diff",
   "copyToClipboard": "In die Zwischenablage kopieren",
   "copy": "Kopieren",
   "copied": "Kopiert!",
@@ -88,7 +110,6 @@
   "openInDesignerTitle": "Den konvertierten Report im visuellen Designer laden",
   "openInDesigner": "Im Designer öffnen",
   "generating": "Wird erstellt…",
-  "generatePreview": "Vorschau erstellen",
   "diagnostics": {
     "label": "Diagnose",
     "converted": "✓ {{count}} konvertiert",
@@ -122,8 +143,8 @@
     "spreadsheetHeader": "Tabellenvorschau",
     "pdfHeader": "PDF-Vorschau",
     "openInPdfViewer": "Im PDF-Viewer öffnen",
-    "emptyPromptGrid": "Klicken Sie auf <strong>{{action}}</strong>, um die konvertierte Arbeitsmappe als Raster darzustellen",
-    "emptyPromptPdf": "Klicken Sie auf <strong>{{action}}</strong>, um das konvertierte PDF darzustellen"
+    "emptyPrompt": "Wandeln Sie die Quelle um – Ergebnis und Vorschau erscheinen hier.",
+    "unavailable": "Für dieses Ergebnis gibt es keine Vorschau."
   },
   "viewerMigration": {
     "title": "Nutrient-Viewer-Migration",
@@ -166,12 +187,166 @@
   "errors": {
     "unsupportedSourceFile": "{{fileName}} wird von {{framework}} nicht unterstützt. Zulässig sind: {{extensions}}.",
     "sourceFileTooLarge": "{{fileName}} überschreitet das Eingabelimit von {{size}} MiB.",
-    "resourceJsonMustBeObject": "Die Ressourcen-JSON muss ein Objekt sein, z. B. { \"logo.ImageSource\": \"...\" }.",
     "couldNotReadFile": "{{fileName}} konnte nicht gelesen werden.",
     "couldNotReadJrxml": "Eine oder mehrere .jrxml-Ressourcendateien konnten nicht gelesen werden.",
     "couldNotReadRpx": "Eine oder mehrere .rpx-Ressourcendateien konnten nicht gelesen werden.",
     "couldNotReadPackage": "Die Report-Paketdatei konnte nicht gelesen werden.",
     "conversionFailed": "Konvertierung fehlgeschlagen. Prüfen Sie die Verbindung zum PVAD-Backend.",
-    "previewFailed": "Vorschau fehlgeschlagen. Prüfen Sie die Verbindung zum PVAD-Backend."
+    "previewFailed": "Vorschau fehlgeschlagen. Prüfen Sie die Verbindung zum PVAD-Backend.",
+    "previewOnlyFailed": "Umgewandelt, aber die Vorschau ist fehlgeschlagen: {{message}}"
+  },
+  "hub": {
+    "kicker": "Migration",
+    "title": "Zu PVAD migrieren",
+    "description": "Übertragen Sie Code aus anderen PDF- und Tabellenbibliotheken, Berichte aus Report-Designern und Nutrient-Viewer-Projekte nach PVAD. Jedes Framework wird einzeln von PVAD freigegeben.",
+    "areas": "Migrationsbereiche",
+    "providers_one": "{{count}} Quelle",
+    "providers_other": "{{count}} Quellen",
+    "more": "+{{count}} weitere",
+    "open": "Öffnen",
+    "loadingProviders": "Quellen werden geladen …",
+    "loadingApprovals": "Freigabestatus wird geladen …",
+    "catalogFailed": "Die Liste der Quellen konnte nicht geladen werden.",
+    "howTitle": "So funktioniert die Freigabe",
+    "how": {
+      "request": {
+        "title": "Anfordern",
+        "text": "Wählen Sie das Framework, von dem Sie migrieren möchten, und fordern Sie die Freigabe an – optional mit einer kurzen Nachricht."
+      },
+      "review": {
+        "title": "Prüfung durch PVAD",
+        "text": "PVAD prüft die Anfrage gegen Ihren Vertrag. Sie erhalten eine Benachrichtigung im Designer."
+      },
+      "use": {
+        "title": "Migrieren",
+        "text": "Nach der Freigabe steht das Framework allen Mitgliedern Ihrer Organisation mit Migrationsrolle zur Verfügung."
+      }
+    },
+    "apiOnly": "Nur über API und SDK verfügbar – kein Arbeitsbereich im Designer.",
+    "docs": "Anleitung öffnen"
+  },
+  "areas": {
+    "pdfCode": {
+      "title": "PDF-Code",
+      "description": "C#-Code anderer PDF-Bibliotheken in PVAD-PDF-Code umwandeln."
+    },
+    "spreadsheetCode": {
+      "title": "Tabellen-Code",
+      "description": "C#-Code anderer Tabellenbibliotheken in die PVAD-Tabellen-API umwandeln."
+    },
+    "reportDesigner": {
+      "title": "Report-Designer",
+      "description": "Berichtsdateien anderer Report-Designer als bearbeitbare PVAD-Vorlage übernehmen."
+    },
+    "pdfViewer": {
+      "title": "PDF-Viewer",
+      "description": "Nutrient-Viewer-Projekte und Instant JSON in eine PVAD-Vorlage überführen."
+    },
+    "viewerApi": {
+      "title": "Viewer-Integration (API/SDK)",
+      "description": "Nutrient-Viewer-JavaScript, TypeScript und Instant JSON in PVAD-Viewer-Code umwandeln – für eigene Webanwendungen."
+    }
+  },
+  "approval": {
+    "state": {
+      "available": "Freigegeben",
+      "approvedReload": "Freigegeben",
+      "pending": "Angefragt",
+      "declined": "Abgelehnt",
+      "locked": "Freigabe nötig",
+      "noRole": "Keine Berechtigung",
+      "partial": "{{count}} von {{total}} freigegeben"
+    },
+    "request": "Freigabe anfordern",
+    "messageLabel": "Nachricht an PVAD (optional)",
+    "messagePlaceholder": "z. B. welche Bibliothek und wie viele Dateien Sie migrieren möchten",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "cancel": "Abbrechen",
+    "lockedHint": "Für diesen Bereich ist noch kein Framework freigegeben.",
+    "requestedByColleague": "von einem Teammitglied angefragt am {{date}}",
+    "withdraw": "Anfrage zurückziehen",
+    "note": "Hinweis: {{note}}",
+    "approvedHint": "PVAD hat ein Framework freigegeben. Aktualisieren Sie Ihre Rechte, um es zu nutzen.",
+    "reload": "Rechte aktualisieren",
+    "noRoleHint": "Ihre Organisationsrolle enthält keine Migration. Wenden Sie sich an Ihren Organisations-Admin.",
+    "failed": "Die Freigabe-Anfrage ist fehlgeschlagen: {{message}}",
+    "lockedTitle": "{{area}}: Freigabe nötig",
+    "lockedMessage": "PVAD gibt Migration je Framework frei. Wählen Sie das Framework und fordern Sie die Freigabe hier an.",
+    "backToOverview": "Zur Migrationsübersicht",
+    "framework": "Framework",
+    "requestMore": "Weiteres Framework anfordern",
+    "requests": "Anfragen",
+    "allFrameworks": "Alle Frameworks dieses Bereichs sind freigegeben.",
+    "approvedFrameworks": "Freigegeben: {{names}}",
+    "requestedOn": "angefragt am {{date}}",
+    "declinedOn": "abgelehnt am {{date}}",
+    "approvedOn": "freigegeben am {{date}}"
+  },
+  "summary": {
+    "label": "Zusammenfassung",
+    "converted": "Übertragen",
+    "review": "Zu prüfen",
+    "notTransferred": "Nicht übernommen",
+    "duration": "Dauer",
+    "milliseconds": "{{ms}} ms"
+  },
+  "drop": {
+    "label": "Migrationsquelle ablegen",
+    "title": "Datei oder Code hier ablegen",
+    "text": "PVAD erkennt die Quelle an Dateiendung, using-Zeilen oder Inhalt. Code einfügen: hier klicken und Strg/Cmd+V.",
+    "choose": "Datei wählen",
+    "pasted": "Eingefügter Code",
+    "binary": "Binäres Paket",
+    "discard": "Verwerfen",
+    "detected": "Erkannt: {{name}}",
+    "chosen": "Gewählt: {{name}}",
+    "other": "Andere Quelle wählen",
+    "ambiguous": "Mehrere Quellen möglich – bitte wählen.",
+    "unknown": "Quelle nicht erkannt – bitte wählen.",
+    "source": "Quelle",
+    "selectSource": "Quelle wählen …",
+    "open": "Im Arbeitsbereich öffnen",
+    "needsApproval": "{{name}} ist für Ihre Organisation noch nicht freigegeben.",
+    "request": "Freigabe für {{name}} anfordern",
+    "requested": "Freigabe für {{name}} ist angefragt.",
+    "tooLarge": "{{fileName}} ist größer als {{size}} MiB."
+  },
+  "history": {
+    "title": "Letzte Migrationen",
+    "note": "Nur in diesem Browser gespeichert und beim Abmelden gelöscht.",
+    "empty": "Noch keine Migrationen in diesem Browser.",
+    "clear": "Verlauf leeren",
+    "open": "Öffnen",
+    "remove": "{{name}} aus dem Verlauf entfernen",
+    "result": "{{converted}} übertragen · {{review}} zu prüfen · {{missing}} nicht übernommen",
+    "noSource": "Quelltext nicht gespeichert (Paket oder zu groß).",
+    "unavailable": "Framework derzeit nicht freigegeben."
+  },
+  "findings": {
+    "hint": "Klick auf eine Zeilenangabe markiert die Stelle in der Quelle.",
+    "stale": "Die Quelle wurde geändert – erneut umwandeln, um die Stellen zu markieren.",
+    "line": "Zeile {{line}}",
+    "lines": "Zeilen {{start}}–{{end}}",
+    "showLine": "Zeile {{line}} in der Quelle zeigen: {{message}}"
+  },
+  "images": {
+    "label": "Bilder im Bericht",
+    "embedded": "im Bericht eingebettet",
+    "provided": "aus {{name}} eingebettet",
+    "external": "Pfad {{reference}} – wird nicht abgerufen, Bild hochladen",
+    "bound": "aus Datenfeld {{reference}}",
+    "missing": "fehlt – Bild hochladen",
+    "pending": "{{name}} wird eingebettet …",
+    "upload": "Bild hochladen",
+    "uploadFor": "Bild für {{name}} hochladen",
+    "none": "Der Bericht enthält keine Bilder.",
+    "missingCount_one": "{{count}} Bild fehlt",
+    "missingCount_other": "{{count}} Bilder fehlen",
+    "summary": "Bilder",
+    "summaryMissing_one": "{{count}} fehlt",
+    "summaryMissing_other": "{{count}} fehlen",
+    "summaryComplete_one": "{{count}} vollständig",
+    "summaryComplete_other": "alle {{count}} vollständig"
   }
 }

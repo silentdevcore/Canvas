@@ -315,7 +315,7 @@ public sealed class DevExpressPdfMigration : CSharpSourceMigration, IAdmittedCod
 
     // --- Rewriter ---------------------------------------------------------------
 
-    private sealed class DevExpressRewriter : CSharpSyntaxRewriter
+    private sealed class DevExpressRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _processorVar;
         private readonly string _graphicsVar;
@@ -359,6 +359,7 @@ public sealed class DevExpressPdfMigration : CSharpSourceMigration, IAdmittedCod
             var newMembers = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax gs)
                 {
                     newMembers.Add(member);

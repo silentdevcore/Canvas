@@ -229,6 +229,33 @@ public sealed class MigrationControllerTests : IClassFixture<PvadApiTestFactory>
     }
 
     [Fact]
+    public async Task CanonicalReportConvert_ListsImagesAndEmbedsAnUploadedFile()
+    {
+        var png = Convert.ToBase64String([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0]);
+        var response = await client.PostAsync(
+            "/api/pvad/v1/migrations/report/designer/rdl/convert",
+            Json(JsonSerializer.Serialize(new
+            {
+                inputType = "report",
+                source = "<Report xmlns=\"http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition\" Name=\"Images\"><Body><ReportItems>"
+                    + "<Image Name=\"logo\"><Source>External</Source><Value>C:\\Reports\\logo.png</Value><Top>0in</Top><Left>0in</Left><Height>1in</Height><Width>1in</Width></Image>"
+                    + "<Image Name=\"footer\"><Source>External</Source><Value>footer.png</Value><Top>2in</Top><Left>0in</Left><Height>1in</Height><Width>1in</Width></Image>"
+                    + "</ReportItems><Height>4in</Height></Body><Page><PageHeight>11in</PageHeight><PageWidth>8.5in</PageWidth></Page></Report>",
+                resources = new Dictionary<string, string> { ["logo.png"] = png },
+            })));
+        var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var images = body.GetProperty("metadata").GetProperty("images").EnumerateArray()
+            .Select(image => (image.GetProperty("key").GetString(), image.GetProperty("status").GetString()))
+            .ToArray();
+        Assert.Equal([("logo", "provided"), ("footer", "external")], images);
+        var logo = body.GetProperty("artifacts")[0].GetProperty("content").GetProperty("pages")[0].GetProperty("elements")
+            .EnumerateArray().Single(element => element.GetProperty("name").GetString() == "logo");
+        Assert.StartsWith("data:image/png;base64,", logo.GetProperty("content").GetString());
+    }
+
+    [Fact]
     public async Task CanonicalRoute_RejectsProviderInWrongDomain()
     {
         var response = await client.PostAsync(

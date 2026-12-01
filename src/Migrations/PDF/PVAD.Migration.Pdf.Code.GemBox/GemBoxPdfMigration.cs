@@ -189,7 +189,7 @@ public sealed class GemBoxPdfMigration : CSharpSourceMigration, IAdmittedCodeMig
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class GemBoxPdfRewriter : CSharpSyntaxRewriter
+    private sealed class GemBoxPdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _documentVariable;
         private readonly string _pageVariable;
@@ -210,6 +210,7 @@ public sealed class GemBoxPdfMigration : CSharpSourceMigration, IAdmittedCodeMig
             var members = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

@@ -67,6 +67,13 @@ const ExportModal: React.FC<Props> = ({ template, pages, sharedElements, pageSet
   const [formatsLoaded, setFormatsLoaded] = useState(false);
   const [supportedFormats, setSupportedFormats] = useState<Set<string>>(new Set());
   const runningFormats = useRef(new Set<string>());
+  // Escape closes the dialog (the nested signing dialog handles its own Escape).
+  useEffect(() => {
+    if (signOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [signOpen, onClose]);
 
   useEffect(() => {
     let active = true;

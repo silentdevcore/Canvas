@@ -66,7 +66,7 @@ public sealed class AsposePdfMigration : CSharpSourceMigration, IAdmittedCodeMig
         return root.WithUsings(root.Usings.Insert(0, canvasUsing));
     }
 
-    private sealed class AsposePdfSyntaxRewriter : CSharpSyntaxRewriter
+    private sealed class AsposePdfSyntaxRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly List<MigrationDiagnostic> _diagnostics = new();
         private readonly Dictionary<string, AsposeTextFragmentInfo> _textFragmentsByVariable;

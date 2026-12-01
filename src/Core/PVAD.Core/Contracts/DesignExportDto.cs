@@ -79,6 +79,9 @@ public sealed class PageSettingsDto
     public List<LocalizedPropertyDto>? LocalizedProperties { get; set; }
     /// <summary>When set in the exported JSON, overrides the API query-param language for this export.</summary>
     public string? TargetLanguage { get; set; }
+    /// <summary>The document's data source: field schema and sample data used by the Designer.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DataSourceDto? DataSource { get; set; }
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extensions { get; set; }
 }
@@ -272,6 +275,9 @@ public sealed class ElementDto
     public string? ElementGroup { get; set; }     // shared ID across language siblings (UI only)
     /// <summary>Per-language position/rotation overrides. Key = BCP-47 tag (e.g. "de", "ar").</summary>
     public Dictionary<string, LangOverrideDto>? LangOverrides { get; set; }
+    /// <summary>Per-language data binding: replaces content, expression, condition or fallback for that language.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, DataOverrideDto>? DataOverrides { get; set; }
 
     // Date
     public string? DateMode { get; set; }
@@ -398,6 +404,9 @@ public sealed class RepeatDto
 {
     public string? DataPath   { get; set; }
     public string? TemplateId { get; set; }
+    /// <summary>Tables only: repeat the row after the header per entry instead of the whole table.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? RowTemplateMode { get; set; }
 }
 
 /// <summary>Per-cell table styling. Sparse: addressed by <see cref="Row"/>/<see cref="Col"/>; any unset
@@ -440,6 +449,44 @@ public sealed class TocEntryDto
 }
 
 /// <summary>Per-language position and rotation override for a canvas element.</summary>
+/// <summary>Data binding that differs for one document language (keys of <see cref="ElementDto.DataOverrides"/>).</summary>
+public sealed class DataOverrideDto
+{
+    public string? Content           { get; set; }
+    public string? HtmlContent       { get; set; }
+    public string? Expression        { get; set; }
+    public string? VisibleExpression { get; set; }
+    public string? FallbackText      { get; set; }
+    public string[][]? CellData      { get; set; }
+}
+
+/// <summary>Fields and sample data of a document. Translatable text fields carry one value per language.</summary>
+public sealed class DataSourceDto
+{
+    public string? Name { get; set; }
+    public List<DataFieldDto>? Fields { get; set; }
+    public List<DataSampleDto>? Samples { get; set; }
+    public int ActiveSample { get; set; }
+    /// <summary>When true the active sample is the document's data (Designer preview and export).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ApplySample { get; set; }
+}
+
+public sealed class DataFieldDto
+{
+    /// <summary>Dotted path; list fields end in "[]" (e.g. "items[]"), their entries use "items[].qty".</summary>
+    public string Path { get; set; } = "";
+    /// <summary>text | number | date | boolean | list | object</summary>
+    public string Type { get; set; } = "text";
+    public bool? Translatable { get; set; }
+}
+
+public sealed class DataSampleDto
+{
+    public string Name { get; set; } = "";
+    public JsonElement? Data { get; set; }
+}
+
 public sealed class LangOverrideDto
 {
     public double? X        { get; set; }

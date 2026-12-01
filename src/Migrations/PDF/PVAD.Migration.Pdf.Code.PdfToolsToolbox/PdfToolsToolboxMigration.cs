@@ -188,7 +188,7 @@ public sealed class PdfToolsToolboxMigration : CSharpSourceMigration, IAdmittedC
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class PdfToolsToolboxRewriter : CSharpSyntaxRewriter
+    private sealed class PdfToolsToolboxRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly ToolboxContext _context;
         private readonly List<MigrationDiagnostic> _diagnostics = [];
@@ -207,6 +207,7 @@ public sealed class PdfToolsToolboxMigration : CSharpSourceMigration, IAdmittedC
             var insertedSave = false;
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

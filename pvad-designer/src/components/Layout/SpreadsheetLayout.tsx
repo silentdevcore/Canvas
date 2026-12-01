@@ -8,7 +8,7 @@ import { useSidebarCollapsed } from '@/hooks/useSidebarCollapsed';
 import FeatureBadge from '@/product/FeatureBadge';
 import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
-import { designerPermissionDenial, designerPermissions, hasAnyDesignerPermission, hasDesignerPermission, migrationKindPermission } from '@/auth/designerPermissions';
+import { designerPermissionDenial, designerPermissions, hasDesignerPermission, migrationKindPermission } from '@/auth/designerPermissions';
 
 // "Use Template" and "Viewer" are intentionally absent: neither a spreadsheet
 // template gallery nor a standalone read-only spreadsheet viewer exists today
@@ -42,8 +42,9 @@ const SpreadsheetLayout: React.FC = () => {
     { path: '/spreadsheet/import', label: t('spreadsheetSidebar.importSpreadsheet'), icon: FiUpload,
       disabled: !hasDesignerPermission(user, designerPermissions.spreadsheetImport), disabledReason: permissionRequired },
     { path: '/spreadsheet/convert', label: t('spreadsheetSidebar.convertToSpreadsheet'), icon: FiRefreshCw, disabled: true },
+    // Approval-locked users still reach the overview, where they can request access.
     { path: '/spreadsheet/migrations', label: t('spreadsheetSidebar.migrations'), icon: FiGitMerge,
-      disabled: !hasAnyDesignerPermission(user, migrationPermissions),
+      disabled: migrationDenial === 'role',
       disabledReason: t(migrationDenial === 'approval' ? 'permissions.approvalSidebar' : 'permissions.sidebarRequired') },
   ];
 

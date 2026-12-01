@@ -164,11 +164,15 @@ public sealed class NutrientViewerSourceConverter
                 "The Viewer load configuration must be an object literal or a const variable initialized with an object literal.");
         }
 
+        // Lines are only reported when the parsed text is the user's source (not transpiled TypeScript).
+        var locate = string.Equals(parsedSource, checksumSource, StringComparison.Ordinal);
         var diagnostics = new List<NutrientViewerDiagnostic>(initialDiagnostics);
-        var config = ReadObject(configObject, variables, diagnostics, "config");
-        var normalized = Normalize(config, diagnostics);
-        if (program.DescendantNodesAndSelf().OfType<CallExpression>().Any(IsEventRegistration))
+        var keyLines = new Dictionary<string, (int Start, int End)>(StringComparer.Ordinal);
+        var config = ReadObject(configObject, variables, diagnostics, "config", locate, keyLines);
+        var normalized = Normalize(config, diagnostics, keyLines);
+        if (program.DescendantNodesAndSelf().OfType<CallExpression>().FirstOrDefault(IsEventRegistration) is { } eventCall)
         {
+            using var location = Locate(eventCall, locate);
             diagnostics.Add(Warning("CANMIGNUTWEB034", "Viewer event integration requires review. Application-owned callback logic was not regenerated."));
         }
         var trustReport = NutrientViewerTrustEvidence.FromViewerSource(parsedSource);
@@ -176,6 +180,7 @@ public sealed class NutrientViewerSourceConverter
         {
             if (diagnostics.Any(item => string.Equals(item.Code, evidence.DiagnosticId, StringComparison.Ordinal)))
                 continue;
+            using var location = locate ? EnterMarkerLine(parsedSource, evidence.SourceOperation) : null;
             diagnostics.Add(Warning(
                 evidence.DiagnosticId,
                 $"Nutrient {evidence.Capability} usage requires an explicit PVADE Trust migration. See {evidence.DocumentationPath}."));
@@ -295,18 +300,23 @@ public sealed class NutrientViewerSourceConverter
         ObjectExpression expression,
         IReadOnlyDictionary<string, Expression> variables,
         ICollection<NutrientViewerDiagnostic> diagnostics,
-        string path)
+        string path,
+        bool locate,
+        IDictionary<string, (int Start, int End)>? keyLines = null)
     {
         var result = new JsonObject();
         foreach (var item in expression.Properties)
         {
+            using var location = Locate(item, locate);
+            if (item is Property { Key: var key } named && PropertyName(key) is { } keyName && keyLines is not null && locate)
+                keyLines.TryAdd(keyName, (named.Location.Start.Line, named.Location.End.Line));
             if (item is not Property property || PropertyName(property.Key) is not { } name)
             {
                 diagnostics.Add(Warning("CANMIGNUTWEB020", $"Dynamic or spread property at '{path}' requires manual migration."));
                 continue;
             }
 
-            var value = ReadValue(ResolveExpression(property.Value, variables), variables, diagnostics, $"{path}.{name}");
+            var value = ReadValue(ResolveExpression(property.Value, variables), variables, diagnostics, $"{path}.{name}", locate);
             if (value is not null)
             {
                 result[name] = value;
@@ -320,7 +330,8 @@ public sealed class NutrientViewerSourceConverter
         Expression? expression,
         IReadOnlyDictionary<string, Expression> variables,
         ICollection<NutrientViewerDiagnostic> diagnostics,
-        string path)
+        string path,
+        bool locate)
     {
         switch (expression)
         {
@@ -333,15 +344,16 @@ public sealed class NutrientViewerSourceConverter
             case Literal literal when literal.NumericValue is { } number:
                 return JsonValue.Create(number);
             case ObjectExpression objectExpression:
-                return ReadObject(objectExpression, variables, diagnostics, path);
+                return ReadObject(objectExpression, variables, diagnostics, path, locate);
             case NewExpression newExpression when newExpression.Arguments.Count > 0:
-                return ReadValue(ResolveExpression(newExpression.Arguments[0], variables), variables, diagnostics, path);
+                return ReadValue(ResolveExpression(newExpression.Arguments[0], variables), variables, diagnostics, path, locate);
             case ArrayExpression arrayExpression:
             {
                 var array = new JsonArray();
                 foreach (var item in arrayExpression.Elements)
                 {
-                    var value = ReadValue(ResolveExpression(item, variables), variables, diagnostics, $"{path}[]");
+                    using var location = Locate(item, locate);
+                    var value = ReadValue(ResolveExpression(item, variables), variables, diagnostics, $"{path}[]", locate);
                     if (value is not null)
                     {
                         array.Add(value);
@@ -358,8 +370,20 @@ public sealed class NutrientViewerSourceConverter
         }
     }
 
-    private static JsonObject Normalize(JsonObject source, ICollection<NutrientViewerDiagnostic> diagnostics)
+    private static JsonObject Normalize(
+        JsonObject source,
+        ICollection<NutrientViewerDiagnostic> diagnostics,
+        IReadOnlyDictionary<string, (int Start, int End)> keyLines)
     {
+        // Findings about configuration keys point at the first of those keys in the source.
+        IDisposable At(params string[] keys)
+        {
+            foreach (var key in keys)
+                if (keyLines.TryGetValue(key, out var lines))
+                    return MigrationSourceScope.Enter(lines.Start, lines.End);
+            return MigrationSourceScope.Enter(0);
+        }
+
         var normalized = new JsonObject
         {
             ["schemaVersion"] = 1,
@@ -376,6 +400,7 @@ public sealed class NutrientViewerSourceConverter
         {
             if (!IsApplicationOwnedDocumentSource(document))
             {
+                using var location = At("document", "documentUrl");
                 diagnostics.Add(Warning("CANMIGNUTWEB030", "The external or unsafe document path was not copied. Resolve the PDF through the authenticated PVADE application or asset service."));
                 normalized["sourceReviewRequired"] = true;
             }
@@ -387,11 +412,13 @@ public sealed class NutrientViewerSourceConverter
 
         if (source.ContainsKey("licenseKey"))
         {
+            using var location = At("licenseKey");
             diagnostics.Add(Warning("CANMIGNUTWEB031", "A Nutrient license key was detected and removed. Configure PVADE licensing separately."));
         }
 
         if (source.ContainsKey("serverUrl") || source.ContainsKey("jwt") || source.ContainsKey("authPayload"))
         {
+            using var location = At("serverUrl", "jwt", "authPayload");
             diagnostics.Add(Warning("CANMIGNUTWEB032", "Document Engine or server authentication settings were detected and removed. Review deployment, tenant, and data-flow integration manually."));
             normalized["documentEngineReviewRequired"] = true;
         }
@@ -411,6 +438,7 @@ public sealed class NutrientViewerSourceConverter
         if (source["toolbarItems"] is JsonArray toolbar)
         {
             normalized["requestedToolbarItems"] = toolbar.DeepClone();
+            using var location = At("toolbarItems");
             diagnostics.Add(Warning("CANMIGNUTWEB033", "Toolbar items were retained as UI requests only. PVADE permissions and entitlements remain authoritative."));
         }
 
@@ -421,6 +449,7 @@ public sealed class NutrientViewerSourceConverter
         if (reviewKeys.Length > 0)
         {
             normalized["configurationReviewItems"] = new JsonArray(reviewKeys.Select(value => JsonValue.Create(value)).ToArray());
+            using var location = At(reviewKeys);
             diagnostics.Add(Warning("CANMIGNUTWEB035", $"Viewer configuration requires manual review: {string.Join(", ", reviewKeys)}."));
         }
 
@@ -479,7 +508,22 @@ public sealed class NutrientViewerSourceConverter
 
     private static string Sha256(string value) => System.Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
 
-    private static NutrientViewerDiagnostic Warning(string code, string message) => new(code, "Warning", message);
+    private static NutrientViewerDiagnostic Warning(string code, string message) =>
+        new(code, "Warning", message, MigrationSourceScope.CurrentLine, MigrationSourceScope.CurrentEndLine);
+
+    private static IDisposable? Locate(Node? node, bool locate) =>
+        locate && node is not null ? MigrationSourceScope.Enter(node.Location.Start.Line, node.Location.End.Line) : null;
+
+    /// <summary>First line containing one of the comma-separated markers a trust finding was detected by.</summary>
+    private static IDisposable EnterMarkerLine(string source, string markers)
+    {
+        var lines = source.Split('\n');
+        var names = markers.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        for (var index = 0; index < lines.Length; index++)
+            if (names.Any(marker => lines[index].Contains(marker, StringComparison.OrdinalIgnoreCase)))
+                return MigrationSourceScope.Enter(index + 1);
+        return MigrationSourceScope.Enter(0);
+    }
 }
 
 /// <summary>Contains Viewer integration artifacts and conversion evidence, not an imported or rendered PDF.</summary>

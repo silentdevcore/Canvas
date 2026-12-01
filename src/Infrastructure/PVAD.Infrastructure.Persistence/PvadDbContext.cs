@@ -40,6 +40,7 @@ public sealed class PvadDbContext
     public DbSet<DesignerCodeWorkspace> DesignerCodeWorkspaces => Set<DesignerCodeWorkspace>();
     public DbSet<DesignerCodeWorkspaceVersion> DesignerCodeWorkspaceVersions => Set<DesignerCodeWorkspaceVersion>();
     public DbSet<AccountClosureRequest> AccountClosureRequests => Set<AccountClosureRequest>();
+    public DbSet<MigrationApprovalRequest> MigrationApprovalRequests => Set<MigrationApprovalRequest>();
     public DbSet<UserConsentEvent> UserConsentEvents => Set<UserConsentEvent>();
     public DbSet<PvadBackgroundJob> BackgroundJobs => Set<PvadBackgroundJob>();
     public DbSet<PvadStoredObject> StoredObjects => Set<PvadStoredObject>();

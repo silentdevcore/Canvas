@@ -261,15 +261,21 @@ describe('app route smoke tests', () => {
     container.remove();
   });
 
-  test('old /migrations bookmark redirects into the PDF hub\'s migrations view', async () => {
+  test('old /migrations bookmark opens the PVADP Migration overview', async () => {
     const fetchMock = global.fetch as jest.Mock;
-    // MigrationsPage in "code" mode fetches the frameworks list on mount.
-    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => [] });
+    // The overview loads the provider catalog and the approval requests on mount.
+    fetchMock.mockImplementation(async (url: string) => ({
+      ok: true,
+      json: async () => (String(url).endsWith('/catalog') ? { providers: [] } : []),
+    }));
 
     root = await renderRoute(container, '/migrations');
 
     await waitUntil(() => {
-      expect(getByText(container, 'PDF Code Migration')).toBeTruthy();
+      expect(getByText(container, 'Migrate to PVAD')).toBeTruthy();
+      expect(getByText(container, 'PDF code')).toBeTruthy();
+      expect(getByText(container, 'Report designer')).toBeTruthy();
+      expect(getByText(container, 'Create PDF')).toBeTruthy();
     });
   });
 
@@ -625,7 +631,7 @@ describe('app route smoke tests', () => {
 
     await waitUntil(() => {
       expect(getByText(container, 'PDF Designer Migration')).toBeTruthy();
-      expect(getByText(container, 'Nutrient Viewer')).toBeTruthy();
+      expect(container.querySelector<HTMLSelectElement>('#mgr-framework')?.value).toBe('nutrient-viewer');
       expect(getByText(container, 'Instant JSON')).toBeTruthy();
     });
   });

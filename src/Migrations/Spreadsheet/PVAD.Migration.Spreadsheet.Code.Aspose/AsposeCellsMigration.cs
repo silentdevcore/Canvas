@@ -76,7 +76,7 @@ public sealed class AsposeCellsMigration : CSharpSourceMigration, IAdmittedCodeM
     private static MigrationDiagnostic Warn(string id, string m) => new() { Id = id, Message = m, Severity = MigrationDiagnosticSeverity.Warning };
     private static string NormalizeLineEndings(string s) => s.Replace("\r\n", "\n").Replace("\r", "\n").Replace("\n", Environment.NewLine);
 
-    private sealed class Rewriter : CSharpSyntaxRewriter
+    private sealed class Rewriter : LocatingCSharpSyntaxRewriter
     {
         public List<MigrationDiagnostic> Diagnostics { get; } = [];
         private bool _notedDefaultSheet;

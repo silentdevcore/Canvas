@@ -97,7 +97,9 @@ initializeBrowserTelemetry({ application: 'admin' });
 
 import * as nativeLicenseApi from './api.js';
 import { createNativeLicensePage } from './nativeLicenses.js';
+import { createMigrationApprovalsPage } from './migrationApprovals.js';
 const nativeLicenses = createNativeLicensePage(nativeLicenseApi, escapeHtml, () => render());
+const migrationApprovals = createMigrationApprovalsPage(nativeLicenseApi, escapeHtml, () => render());
 
 const app = document.querySelector('#app');
 
@@ -109,6 +111,7 @@ const navigation = [
   { path: '/subscriptions', label: 'Subscriptions', group: 'Commercial' },
   { path: '/licenses', label: 'Licenses', group: 'Commercial' },
   { path: '/native-licenses', label: 'Native library licenses', group: 'Commercial', systemOnly: true },
+  { path: '/migration-approvals', label: 'Migration approvals', group: 'Commercial', systemOnly: true },
   { path: '/service-accounts', label: 'Service accounts', group: 'Access' },
   { path: '/mail', label: 'Mail delivery', group: 'Operations' },
   { path: '/audit', label: 'Audit', group: 'Operations' },
@@ -3061,6 +3064,7 @@ async function handleLogout(event) {
     await logout();
   } finally {
     nativeLicenses.clear();
+    migrationApprovals.clear();
     state.user = null;
     navigate('/login', true);
   }
@@ -3146,6 +3150,14 @@ function render() {
     renderShell(dependencyCompliancePage(), 'Dependency compliance');
     bindDependencyComplianceEvents();
     if (!state.dependencyCompliance.loaded && !state.dependencyCompliance.loading) loadDependencyCompliance();
+    return;
+  }
+
+  if (location.pathname === '/migration-approvals') {
+    if (!isSystemAdministrator()) { renderShell(forbiddenPage(), 'Access denied'); return; }
+    renderShell(migrationApprovals.html(), 'Migration approvals');
+    migrationApprovals.bind();
+    migrationApprovals.ensureLoaded();
     return;
   }
 
@@ -3309,6 +3321,7 @@ window.addEventListener('popstate', render);
 window.addEventListener('pvad:session-expired', () => {
   if (!state.user) return;
   nativeLicenses.clear();
+  migrationApprovals.clear();
   state.user = null;
   state.notice = 'Your secure session expired or was revoked. Sign in again.';
   navigate('/login', true);

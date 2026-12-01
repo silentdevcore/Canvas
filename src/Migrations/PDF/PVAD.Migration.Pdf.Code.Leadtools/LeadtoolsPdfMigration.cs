@@ -191,7 +191,7 @@ public sealed class LeadtoolsPdfMigration : CSharpSourceMigration, IAdmittedCode
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class LeadtoolsPdfRewriter : CSharpSyntaxRewriter
+    private sealed class LeadtoolsPdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _documentVariable;
         private readonly string _pageVariable;
@@ -212,6 +212,7 @@ public sealed class LeadtoolsPdfMigration : CSharpSourceMigration, IAdmittedCode
             var members = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

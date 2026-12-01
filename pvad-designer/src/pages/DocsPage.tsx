@@ -341,7 +341,7 @@ const DocsPage: React.FC = () => {
           {/* ── Data Binding & Expressions ──────────────────────────────── */}
           <section id="data-binding" className="docs-section">
             <H2 id="data-binding">Data Binding &amp; Expressions</H2>
-            <p>Elements become dynamic in three ways. At render time you POST your design plus a JSON <code className="docs-inline-code">data</code> payload; the engine resolves tokens, evaluates expressions, and expands repeats.</p>
+            <p>Elements become dynamic through placeholders, expressions and repeats. The data comes from a JSON object: in the Designer from the document's sample data (sidebar <em>Data</em>), at render time from the payload you send with a stored template (see <a href="#data-binding-render">Rendering a template with data</a>). Document properties are available under <code className="docs-inline-code">doc.</code>, e.g. <code className="docs-inline-code">{'{{doc.subject}}'}</code>.</p>
 
             <H3>1. Tokens — <code className="docs-inline-code">{'{{field}}'}</code></H3>
             <p>Any text/content may contain <code className="docs-inline-code">{'{{path.to.field}}'}</code> placeholders, replaced from the data payload. Dotted paths walk nested objects.</p>
@@ -372,8 +372,39 @@ const DocsPage: React.FC = () => {
   "repeat": { "dataPath": "Sales" },
   "style": { "groupField": "Region" }            // partitions Sales by Region
 }`}</Code>
+            <H3>4. Formats — <code className="docs-inline-code">{'{{value | format}}'}</code></H3>
+            <p>A placeholder can carry a format that follows the document language: <code className="docs-inline-code">date</code>, <code className="docs-inline-code">date:dd.MM.yyyy</code>, <code className="docs-inline-code">number</code>, <code className="docs-inline-code">number:2</code>, <code className="docs-inline-code">currency:EUR</code>, <code className="docs-inline-code">upper</code>, <code className="docs-inline-code">lower</code>. An element's <code className="docs-inline-code">fallbackText</code> replaces a value that cannot be resolved.</p>
+            <Code lang="json">{`"{{invoice.total | currency:EUR}}"   // de: 1.284,50 €   en: €1,284.50`}</Code>
+
+            <H3>5. Languages</H3>
+            <p>Translated values are objects keyed by language: <code className="docs-inline-code">{'{ "de": "Beratung", "en": "Consulting" }'}</code>. Each language uses its own value; a missing translation falls back to the document's standard language and is reported. An element can bind differently for one language with <code className="docs-inline-code">dataOverrides</code>.</p>
+            <Code lang="json">{`{
+  "type": "text",
+  "content": "{{product.name}}",
+  "dataOverrides": { "en": { "content": "Product: {{product.name | upper}}" } }
+}`}</Code>
+            <p>Tables fill their rows from a list with <code className="docs-inline-code">{'"repeat": { "dataPath": "items", "rowTemplateMode": true }'}</code>: the row after the header is repeated per entry, using the entry's fields (<code className="docs-inline-code">{'{{qty}}'}</code>).</p>
+
+            <span id="data-binding-render" />
+            <H3>6. Rendering a template with data</H3>
+            <p>Render a template saved in the Designer with your data. The payload must be a JSON object; <code className="docs-inline-code">languages</code> renders one PDF per language (a ZIP when there is more than one). Without languages the template's language is used.</p>
+            <Code lang="http">{`POST /api/pvad/v1/templates/render/async
+{
+  "templateId": "offer",
+  "languages": ["de", "en"],
+  "payload": { "product": { "name": { "de": "Beratung", "en": "Consulting" } }, "total": 1284.5 }
+}`}</Code>
+            <p>The job status (<code className="docs-inline-code">GET /api/pvad/v1/jobs/{'{id}'}</code>) lists data problems per language in <code className="docs-inline-code">diagnostics.dataIssues</code> — <code className="docs-inline-code">missing</code>, <code className="docs-inline-code">untranslated</code>, <code className="docs-inline-code">type</code> and <code className="docs-inline-code">list</code> — so a value never disappears silently. The synchronous <code className="docs-inline-code">POST /api/pvad/v1/templates/render?templateId=…&amp;languages=de</code> returns the file directly and the number of problems in the <code className="docs-inline-code">X-Pvad-Data-Issues</code> header.</p>
+            <H3>7. Fields and JSON Schema</H3>
+            <p>The <em>Data</em> sidebar lists the document's fields with a type (text, number, date, yes/no, list, group). Placeholders are checked against these types as well, so a text in a number field is reported as <code className="docs-inline-code">type</code>. Renaming a field there changes every placeholder, condition and sample that uses it.</p>
+            <p><em>Import JSON Schema</em> takes the fields from a JSON Schema (draft 7 or 2020-12, local <code className="docs-inline-code">$ref</code>s are followed); <em>Export JSON Schema</em> writes the fields as a schema that callers of the render API can validate their payload against. A translated text is written as a value or an object per language:</p>
+            <Code lang="json">{`"title": { "anyOf": [
+  { "type": "string" },
+  { "type": "object", "x-pvad-translatable": true, "additionalProperties": { "type": "string" } }
+] }`}</Code>
+            <p>Translated document properties (<em>Languages</em>) are available as <code className="docs-inline-code">{'{{doc.KEY}}'}</code> in every output format, not only in the PDF. Only real language codes make a translated value: <code className="docs-inline-code">{'{ "net": 100, "vat": 19 }'}</code> stays an object.</p>
             <div className="docs-callout docs-callout--tip">
-              <strong>Tip:</strong> the live preview in the editor uses the same grammar, so what you see matches the exported PDF/Word output.
+              <strong>Tip:</strong> with <em>Values</em> selected in the status bar, the Designer's preview is rendered by the server with the active sample — the same path as the render API.
             </div>
           </section>
 

@@ -95,9 +95,10 @@ public sealed class NutrientInstantJsonConverter
                 throw new NutrientInstantJsonException("CANMIGNUTJSON004", $"Unsupported Instant JSON format '{format ?? "<missing>"}'.");
 
             var diagnostics = new List<NutrientViewerDiagnostic>();
+            var lines = InstantJsonLineMap.Build(instantJson);
             var annotations = new List<PvadViewerAnnotation>();
-            var formFields = ReadFormFields(root, diagnostics);
-            var formValues = ReadFormValues(root, formFields, diagnostics);
+            var formFields = ReadFormFields(root, diagnostics, lines);
+            var formValues = ReadFormValues(root, formFields, diagnostics, lines);
             var idRemap = new Dictionary<string, string>(StringComparer.Ordinal);
             var usedIds = new HashSet<string>(StringComparer.Ordinal);
 
@@ -110,6 +111,7 @@ public sealed class NutrientInstantJsonConverter
                 foreach (var source in sourceAnnotations.EnumerateArray())
                 {
                     index++;
+                    using var location = lines.Entry("annotations", index - 1);
                     if (source.ValueKind != JsonValueKind.Object)
                     {
                         diagnostics.Add(Warning("CANMIGNUTJSON010", $"Annotation {index} is not an object and was omitted."));
@@ -192,9 +194,11 @@ public sealed class NutrientInstantJsonConverter
             }
 
             if (root.TryGetProperty("comments", out var comments) && comments.ValueKind == JsonValueKind.Array && comments.GetArrayLength() > 0)
-                diagnostics.Add(Warning("CANMIGNUTJSON032", "Comment threads are not yet represented by the PVADE annotation sidecar and require review."));
+                using (lines.Property("comments"))
+                    diagnostics.Add(Warning("CANMIGNUTJSON032", "Comment threads are not yet represented by the PVADE annotation sidecar and require review."));
             if (root.TryGetProperty("attachments", out var attachments) && attachments.ValueKind == JsonValueKind.Object && attachments.EnumerateObject().Any())
-                diagnostics.Add(Warning("CANMIGNUTJSON033", "Instant JSON attachments were not copied into the annotation sidecar."));
+                using (lines.Property("attachments"))
+                    diagnostics.Add(Warning("CANMIGNUTJSON033", "Instant JSON attachments were not copied into the annotation sidecar."));
 
             var sidecar = new PvadViewerAnnotationSidecar(1, sourceName, DateTimeOffset.UtcNow, annotations);
             var formPayload = new PvadViewerFormValuePayload(1, sourceName, formValues);
@@ -461,18 +465,22 @@ public sealed class NutrientInstantJsonConverter
 
     private static Dictionary<string, NutrientFormFieldMetadata> ReadFormFields(
         JsonElement root,
-        ICollection<NutrientViewerDiagnostic> diagnostics)
+        ICollection<NutrientViewerDiagnostic> diagnostics,
+        InstantJsonLineMap lines)
     {
         var result = new Dictionary<string, NutrientFormFieldMetadata>(StringComparer.Ordinal);
         if (!root.TryGetProperty("formFields", out var fields)) return result;
         if (fields.ValueKind != JsonValueKind.Array)
         {
+            using var location = lines.Property("formFields");
             diagnostics.Add(Warning("CANMIGNUTJSON040", "The formFields property is not an array and was ignored."));
             return result;
         }
 
+        var fieldIndex = 0;
         foreach (var field in fields.EnumerateArray())
         {
+            using var location = lines.Entry("formFields", fieldIndex++);
             if (field.ValueKind != JsonValueKind.Object || ReadString(field, "name") is not { Length: > 0 } name) continue;
             var options = ReadOptions(field);
             var flags = ReadStringArray(field, "flags");
@@ -492,19 +500,23 @@ public sealed class NutrientInstantJsonConverter
     private static IReadOnlyList<PvadViewerFormValue> ReadFormValues(
         JsonElement root,
         IReadOnlyDictionary<string, NutrientFormFieldMetadata> metadata,
-        ICollection<NutrientViewerDiagnostic> diagnostics)
+        ICollection<NutrientViewerDiagnostic> diagnostics,
+        InstantJsonLineMap lines)
     {
         var result = new List<PvadViewerFormValue>();
         if (!root.TryGetProperty("formFieldValues", out var values)) return result;
         if (values.ValueKind != JsonValueKind.Array)
         {
+            using var location = lines.Property("formFieldValues");
             diagnostics.Add(Warning("CANMIGNUTJSON042", "The formFieldValues property is not an array and was ignored."));
             return result;
         }
 
         var names = new HashSet<string>(StringComparer.Ordinal);
+        var valueIndex = 0;
         foreach (var item in values.EnumerateArray())
         {
+            using var location = lines.Entry("formFieldValues", valueIndex++);
             if (item.ValueKind != JsonValueKind.Object || ReadString(item, "name") is not { Length: > 0 } name
                 || ReadString(item, "type") is not "pspdfkit/form-field-value")
             {
@@ -636,7 +648,8 @@ public sealed class NutrientInstantJsonConverter
         return $"#{rgb[0]:X2}{rgb[1]:X2}{rgb[2]:X2}";
     }
 
-    private static NutrientViewerDiagnostic Warning(string code, string message) => new(code, "Warning", message);
+    private static NutrientViewerDiagnostic Warning(string code, string message) =>
+        new(code, "Warning", message, MigrationSourceScope.CurrentLine, MigrationSourceScope.CurrentEndLine);
 
     private static string Sha256(string value) => System.Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
 
@@ -706,7 +719,9 @@ public sealed record NutrientInstantJsonResult(
 /// <param name="Code">Stable diagnostic identifier.</param>
 /// <param name="Severity">Diagnostic severity supplied by the converter.</param>
 /// <param name="Message">Human-readable finding.</param>
-public sealed record NutrientViewerDiagnostic(string Code, string Severity, string Message);
+/// <param name="Line">1-based first source line the finding refers to; null for whole-source findings.</param>
+/// <param name="EndLine">1-based last source line of the referenced range.</param>
+public sealed record NutrientViewerDiagnostic(string Code, string Severity, string Message, int? Line = null, int? EndLine = null);
 
 /// <summary>Summarizes migrated items and diagnostic-derived review categories.</summary>
 /// <param name="Migrated">Count of migrated items.</param>

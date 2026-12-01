@@ -1445,6 +1445,13 @@ public sealed class PvadProjectArchiveTests
                 },
             ],
             TargetLanguage = "de",
+            DataSource = new DataSourceDto
+            {
+                Name = "Invoice",
+                Fields = [new DataFieldDto { Path = "product.name", Type = "text", Translatable = true }],
+                Samples = [new DataSampleDto { Name = "Sample 1", Data = Json("""{"product":{"name":{"de":"Beratung","en":"Consulting"}}}""") }],
+                ActiveSample = 0,
+            },
             Extensions = new Dictionary<string, JsonElement> { ["futurePageSetting"] = Json("42") },
         },
         ImportDiagnostics =
@@ -1537,6 +1544,10 @@ public sealed class PvadProjectArchiveTests
         LangOverrides = new Dictionary<string, LangOverrideDto>
         {
             ["ar"] = new() { X = 30, Y = 40, Width = 320, Height = 190, Rotation = 2 },
+        },
+        DataOverrides = new Dictionary<string, DataOverrideDto>
+        {
+            ["en"] = new() { Content = "{{product.name | upper}}", FallbackText = "–" },
         },
         DateMode = "dynamic",
         DateFormat = "yyyy-MM-dd",

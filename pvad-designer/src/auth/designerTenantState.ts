@@ -1,5 +1,6 @@
 import { clearDocumentHandoffs } from './documentHandoff';
 import { clearNativeProjects } from '@/native/nativeProjectLaunch';
+import { clearAllMigrationHistory } from '@/features/migrations/migrationHistory';
 
 const localTenantKeys = [
   'editor-storage',
@@ -10,6 +11,7 @@ const localTenantKeys = [
 
 const sessionTenantKeys = [
   'pvad_migration_designer_handoff',
+  'pvad_migration_source_handoff',
   'pdf_viewer_handoff',
   'pvad_pdf_viewer_handoff',
 ];
@@ -17,6 +19,7 @@ const sessionTenantKeys = [
 export function clearDesignerTenantState(): void {
   clearDocumentHandoffs();
   clearNativeProjects();
+  clearAllMigrationHistory();
   for (const key of localTenantKeys) {
     try { localStorage.removeItem(key); } catch { /* Continue clearing other keys. */ }
   }

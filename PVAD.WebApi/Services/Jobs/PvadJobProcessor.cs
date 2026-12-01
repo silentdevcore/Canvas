@@ -1,3 +1,4 @@
+using PVAD.WebApi.Services.Templates;
 using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
@@ -23,7 +24,8 @@ public sealed class PvadJobProcessor(
     MigrationService migrationService,
     PdfTrustInspectionJobExecutor pdfTrustInspection,
     IOptions<PvadJobOptions> options,
-    ILogger<PvadJobProcessor> logger)
+    ILogger<PvadJobProcessor> logger,
+    PVAD.Pdf.PdfFontLoader? fontLoader = null)
 {
     private readonly PvadJobOptions settings = options.Value;
 
@@ -220,38 +222,41 @@ public sealed class PvadJobProcessor(
                 cancellationToken);
         if (template is null)
             throw new PvadPermanentJobException("The requested template was not found.");
+        var designJson = template.DraftJson;
         if (!string.IsNullOrWhiteSpace(payload.TemplateVersion))
         {
-            var versionExists = long.TryParse(payload.TemplateVersion, out var versionNumber)
-                ? await dbContext.DesignerTemplateVersions.AsNoTracking().AnyAsync(
-                    value => value.OrganizationId == job.OrganizationId &&
-                             value.TemplateId == template.Id &&
-                             value.VersionNumber == versionNumber,
-                    cancellationToken)
-                : await dbContext.DesignerTemplateVersions.AsNoTracking().AnyAsync(
-                    value => value.OrganizationId == job.OrganizationId &&
-                             value.TemplateId == template.Id &&
-                             value.Label == payload.TemplateVersion,
-                    cancellationToken);
-            if (!versionExists)
-                throw new PvadPermanentJobException("The requested template version was not found.");
+            var versions = dbContext.DesignerTemplateVersions.AsNoTracking()
+                .Where(value => value.OrganizationId == job.OrganizationId && value.TemplateId == template.Id);
+            var version = long.TryParse(payload.TemplateVersion, out var versionNumber)
+                ? await versions.SingleOrDefaultAsync(value => value.VersionNumber == versionNumber, cancellationToken)
+                : await versions.Where(value => value.Label == payload.TemplateVersion).OrderByDescending(value => value.VersionNumber).FirstOrDefaultAsync(cancellationToken);
+            designJson = version?.DesignJson
+                ?? throw new PvadPermanentJobException("The requested template version was not found.");
         }
 
-#pragma warning disable PVAD0001
-        var document = new PVAD.Pdf.PdfDocument();
-#pragma warning restore PVAD0001
-        var page = document.AddPage();
-        page.DrawText($"Template Rendered Successfully: {template.Name}", 100, 700, 14);
-        await using var content = new MemoryStream(document.ToBytes(), writable: false);
+        // The payload is the document's data; each requested language is rendered with its own translations and
+        // formats. Values that cannot be resolved are reported in the job diagnostics.
+        IReadOnlyList<PreparedTemplateLanguage> prepared;
+        try
+        {
+            prepared = PvadTemplateDataRendering.Prepare(
+                PvadTemplateDataRendering.ReadStoredDesign(designJson), payload.Payload, payload.Languages);
+        }
+        catch (Exception exception) when (exception is ArgumentException or JsonException or InvalidOperationException)
+        {
+            throw new PvadPermanentJobException(exception.Message);
+        }
+        var rendered = PvadTemplateDataRendering.Render(prepared, $"template-{payload.TemplateId}", fontLoader);
+        await using var content = new MemoryStream(rendered.Content, writable: false);
         var result = await storedObjects.StoreAsync(
             job.OrganizationId,
             job.CreatedByUserId,
             "job-result",
-            "application/pdf",
-            $"template-{payload.TemplateId}.pdf",
+            rendered.ContentType,
+            rendered.FileName,
             content,
             cancellationToken);
-        return new JobExecutionResult(result, null);
+        return new JobExecutionResult(result, PvadTemplateDataRendering.DiagnosticsJson(prepared));
     }
 
     private async Task<JobExecutionResult> ImportDocumentAsync(

@@ -163,6 +163,13 @@ export const getNativeLicenseDetails = id => request(`${nativeLicensesBase}/${en
 export const issueNativeLicense = payload => adminMutation(nativeLicensesBase, 'POST', payload, { localForbidden: true });
 export const renewNativeLicense = (id, payload) => adminMutation(`${nativeLicensesBase}/${encodeURIComponent(id)}/renew`, 'POST', payload, { localForbidden: true });
 export const nativeLicenseDownloadUrl = id => `${nativeLicensesBase}/${encodeURIComponent(id)}/download`;
+const migrationApprovalsBase = '/api/pvad/v1/admin/migration-approvals';
+export const getMigrationApprovals = (status = 'pending') => request(
+  `${migrationApprovalsBase}?${new URLSearchParams({ status })}`, { localForbidden: true });
+export const approveMigrationApproval = (id, note) => adminMutation(
+  `${migrationApprovalsBase}/${encodeURIComponent(id)}/approve`, 'POST', { note: note || null }, { localForbidden: true });
+export const declineMigrationApproval = (id, note) => adminMutation(
+  `${migrationApprovalsBase}/${encodeURIComponent(id)}/decline`, 'POST', { note: note || null }, { localForbidden: true });
 
 export async function updateAdminUserStatus(userId, isActive) {
   return adminMutation(`${adminUsersBase}/${encodeURIComponent(userId)}/status`, 'PATCH', { isActive });

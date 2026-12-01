@@ -30,7 +30,8 @@ export async function exerciseMultiSelection({ page, context, urls, template, co
   const lockedContent = (await retained()).elements.find(element => element.locked).content;
   await first.click(); await second.click({ modifiers: ['Shift'] });
   const inspector = page.locator('.editor-inspector-panel');
-  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  // Selecting already shows the element inspector; clicking the active rail item would collapse it.
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
   const size = inspector.getByLabel('Font size', { exact: true });
   await size.fill('28'); await size.press('Tab');
   await expect.poll(async () => (await retained()).elements.filter(element => element.style?.fontSize === 28).length).toBe(1);
@@ -51,7 +52,8 @@ export async function exerciseMultiSelection({ page, context, urls, template, co
   await page.reload();
   await expect(rows).toHaveCount(2);
   await first.click(); await second.click({ modifiers: ['Shift'] });
-  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  // Selecting already shows the element inspector; clicking the active rail item would collapse it.
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(size).toHaveValue('28');
   await page.screenshot({ path: join(output, `${company ? 'company' : 'private'}-multi-properties.png`), fullPage: true });
   mark('workspace-multi-properties-real-persistence');

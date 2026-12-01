@@ -3,7 +3,10 @@ import { effectiveLayerElements } from '@/utils/layerOperations';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiCheck, FiChevronDown, FiDownload, FiExternalLink, FiFileText, FiLayers, FiPrinter } from 'react-icons/fi';
+import { FiCheck, FiChevronDown, FiChevronsLeft, FiChevronsRight, FiDownload, FiExternalLink, FiFileText, FiInfo, FiLayers, FiPrinter, FiX } from 'react-icons/fi';
+import { WorkspaceRail } from '../Editor/WorkspaceRail';
+import { PdfStatusBar } from '../Editor/PdfStatusBar';
+import { ZoomControls } from '../Editor/ZoomControls';
 import ExportService, { DesignerAccessibilityPreflightError } from '../../services/ExportService';
 import ExportModal from '../Editor/ExportModal';
 import type { Template, SimpleElement, PageSettings, Page } from '@/types';
@@ -13,6 +16,7 @@ import { installImportedFontFaces } from '@/utils/importedFonts';
 import { effectivePageSettings } from '@/utils/pageLayout';
 import { DocumentElementRenderer } from '@/components/Rendering/DocumentElementRenderer';
 import { createDocumentContentResolver, effectiveDocumentElement, elementMatchesDocumentLanguage } from '@/components/Rendering/documentContent';
+import { dataPreviewContext, previewWithData } from '@/utils/dataPreview';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
 import { designerPermissions, formatCapability, hasAccountCapability, hasDesignerPermission } from '@/auth/designerPermissions';
 
@@ -29,13 +33,18 @@ interface LivePreviewProps {
   visualParityMode?: boolean;
   /** Keeps the widest page inside the available preview width. */
   autoFitWidth?: boolean;
+  /**
+   * Create PDF workspace layout: the shared workspace toolbar (start + actions from the
+   * caller), page thumbnails, a document info panel and the status bar with zoom.
+   */
+  workspace?: { toolbarStart: React.ReactNode; toolbarActions: React.ReactNode };
 }
 
 type ExportFormat = 'pdf' | 'json' | 'image' | 'print';
 
 
-const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElements = [], pageSettings, onBack, onExport, hideBackButton, exportLabel, visualParityMode = false, autoFitWidth = false }) => {
-  const { t } = useTranslation('preview');
+const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElements = [], pageSettings, onBack, onExport, hideBackButton, exportLabel, visualParityMode = false, autoFitWidth = false, workspace }) => {
+  const { t, i18n } = useTranslation('preview');
   const navigate = useNavigate();
   const { user } = useDesignerAuth();
   const canExport = hasDesignerPermission(user, designerPermissions.pdfExport);
@@ -47,6 +56,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const previewPagesRef = useRef<HTMLDivElement>(null);
   const documentPageSettings = React.useMemo(() => normalizePageSettings(pageSettings), [pageSettings]);
   const currentPreviewLanguage = useEditorStore(state => state.currentPreviewLanguage);
+  const documentMode = useEditorStore(state => state.documentMode);
   const previewLanguage = documentPageSettings.targetLanguage || currentPreviewLanguage || documentPageSettings.systemLanguage || navigator.language;
   const resolveContent = React.useMemo(() => createDocumentContentResolver(
     documentPageSettings.localizedProperties ?? [], previewLanguage,
@@ -55,6 +65,45 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const renderInstant = React.useMemo(() => new Date(), [pages, sharedElements, documentPageSettings, previewLanguage]);
   const exportPageSettings = React.useMemo(() => ({ ...documentPageSettings, targetLanguage: previewLanguage }),
     [documentPageSettings, previewLanguage]);
+  // With sample data the preview shows its values; in the workspace the main view is the server's PDF (as exported).
+  const dataView = useEditorStore(state => state.dataView);
+  const dataContext = React.useMemo(() => dataView === 'values' ? dataPreviewContext(documentPageSettings, previewLanguage) : null,
+    [dataView, documentPageSettings, previewLanguage]);
+  const [serverPdf, setServerPdf] = useState<{ status: 'off' | 'loading' | 'ready' | 'failed'; url?: string; error?: string }>({ status: 'off' });
+  const serverRequest = useRef(0);
+  const useServerPdf = Boolean(workspace && dataContext && canExportFormat('pdf'));
+  useEffect(() => {
+    if (!useServerPdf) {
+      setServerPdf(previous => {
+        if (previous.status === 'off') return previous;
+        if (previous.url) URL.revokeObjectURL(previous.url);
+        return { status: 'off' };
+      });
+      return undefined;
+    }
+    const request = ++serverRequest.current;
+    setServerPdf(previous => previous.url || previous.status === 'loading' ? previous : { status: 'loading' });
+    const timer = window.setTimeout(() => {
+      ExportService.renderDesignPdfBlob(template, pages, sharedElements, exportPageSettings)
+        .then(blob => {
+          if (request !== serverRequest.current) return;
+          const url = URL.createObjectURL(blob);
+          setServerPdf(previous => { if (previous.url) URL.revokeObjectURL(previous.url); return { status: 'ready', url }; });
+        })
+        .catch(error => {
+          if (request !== serverRequest.current) return;
+          setServerPdf(previous => { if (previous.url) URL.revokeObjectURL(previous.url); return { status: 'failed', error: error instanceof Error ? error.message : String(error) }; });
+        });
+    }, 400);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useServerPdf, template, pages, sharedElements, exportPageSettings]);
+  const serverUrl = useRef<string | undefined>(undefined);
+  serverUrl.current = serverPdf.url;
+  useEffect(() => () => { serverRequest.current++; if (serverUrl.current) URL.revokeObjectURL(serverUrl.current); }, []);
+  const withData = (elements: SimpleElement[]) => dataContext
+    ? elements.flatMap(element => previewWithData(element, dataContext).filter(item => !item.hidden).map(item => item.element))
+    : elements;
   const pageLayouts = React.useMemo(
     () => pages.map(page => effectivePageSettings(documentPageSettings, page)),
     [documentPageSettings, pages],
@@ -102,6 +151,66 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const exportLockRef = useRef(false);
+
+  // ── Workspace layout state ──────────────────────────────────────────────
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [fitMode, setFitMode] = useState<'page' | 'width' | null>(workspace ? 'page' : null);
+  const [currentPage, setCurrentPage] = useState(0);
+  const setCurrentPreviewLanguage = useEditorStore(state => state.setCurrentPreviewLanguage);
+  const activeLanguages = documentPageSettings.activeLanguages ?? [];
+  const preferenceKey = (name: string) => user?.id ? `pvad.${name}.v1:${encodeURIComponent(user.id)}:${encodeURIComponent(user.activeOrganizationId ?? '')}` : null;
+  const readPreference = <T,>(name: string, fallback: T): T => {
+    const key = preferenceKey(name); if (!key) return fallback;
+    try { const value = JSON.parse(localStorage.getItem(key) ?? 'null'); return value === null ? fallback : { ...fallback, ...value }; } catch { return fallback; }
+  };
+  const [panels, setPanels] = useState(() => readPreference('preview-panels', { left: true, right: false }));
+  // The Word notice (output may differ) is dismissed separately from the general preview notice.
+  const [notice, setNotice] = useState(() => readPreference('preview-notice', { hidden: false, wordHidden: false }));
+  const store = (name: string, value: unknown) => {
+    const key = preferenceKey(name); if (key) try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Session-only preference. */ }
+  };
+  const togglePanel = (side: 'left' | 'right') => setPanels(previous => { const next = { ...previous, [side]: !previous[side] }; store('preview-panels', next); return next; });
+  const dismissNotice = () => setNotice(previous => {
+    const next = { ...previous, ...(documentMode === 'word' ? { wordHidden: true } : { hidden: true }) };
+    store('preview-notice', next); return next;
+  });
+  const changeZoom: React.Dispatch<React.SetStateAction<number>> = value => { setFitMode(null); setZoom(value); };
+
+  // Fit the page (or its width) into the stage and keep it fitted while the stage resizes.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!workspace || !fitMode || !stage) return;
+    const update = () => {
+      const style = getComputedStyle(stage);
+      const notice = stage.querySelector<HTMLElement>('.editor-preview-notice');
+      const label = stage.querySelector<HTMLElement>('[data-preview-page] > p');
+      const noticeBlock = notice ? notice.offsetHeight + parseFloat(getComputedStyle(notice).marginBottom || '0') : 0;
+      const labelBlock = label ? label.offsetHeight + parseFloat(getComputedStyle(label).marginBottom || '0') : 0;
+      const width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 8;
+      const height = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - noticeBlock - labelBlock - 4;
+      const widest = Math.max(...pageLayouts.map(layout => layout.width), 1);
+      const tallest = pageLayouts[currentPage]?.height ?? pageLayouts[0]?.height ?? documentPageSettings.height;
+      const next = fitMode === 'width' ? width / widest : Math.min(width / widest, height / tallest);
+      if (Number.isFinite(next) && next > 0) setZoom(Math.min(2, Math.max(0.25, Number(next.toFixed(3)))));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [workspace, fitMode, pageLayouts, currentPage, documentPageSettings.height, notice.hidden, notice.wordHidden, documentMode, panels.left, panels.right]);
+
+  const trackCurrentPage = () => {
+    const stage = stageRef.current; if (!stage) return;
+    const marker = stage.scrollTop + stage.clientHeight * 0.35;
+    let index = 0;
+    stage.querySelectorAll<HTMLElement>('[data-preview-page]').forEach((element, position) => { if (element.offsetTop <= marker) index = position; });
+    setCurrentPage(index);
+  };
+  const showPage = (index: number) => {
+    const target = stageRef.current?.querySelectorAll<HTMLElement>('[data-preview-page]')[index];
+    if (target && stageRef.current) stageRef.current.scrollTo({ top: target.offsetTop - 16, behavior: 'smooth' });
+    setCurrentPage(index);
+  };
 
   const handleZoomIn  = () => setZoom(prev => Math.min(prev + 0.25, 2));
   const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.25, 0.5));
@@ -199,43 +308,45 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
 
 
   // Positioning belongs to the surface; printable styling belongs to the shared renderer.
-  const wrapperStyle = (element: SimpleElement): React.CSSProperties => ({
-    position: 'absolute', left: element.x * zoom, top: element.y * zoom,
-    width: element.width * zoom, height: element.height * zoom,
-    transform: layerCssTransform(element, zoom),
+  const wrapperStyle = (element: SimpleElement, scale = zoom): React.CSSProperties => ({
+    position: 'absolute', left: element.x * scale, top: element.y * scale,
+    width: element.width * scale, height: element.height * scale,
+    transform: layerCssTransform(element, scale),
     transformOrigin: 'center center', boxSizing: 'border-box',
     overflow: ['contentcontrol', 'footnote', 'endnote', 'text', 'date', 'field', 'textarea', 'rect', 'shape', 'circle', 'note', 'table'].includes(element.type) ? 'visible' : 'hidden',
   });
 
-  const renderElement = (element: SimpleElement, pageIndex = 0) => (
+  const renderElement = (element: SimpleElement, pageIndex = 0, scale = zoom) => (
     <DocumentElementRenderer element={element} pageIndex={pageIndex} pageCount={pages.length}
       pageHeight={effectivePageSettings(documentPageSettings, pages[pageIndex]).height}
-      resolveContent={resolveContent} zoom={zoom} now={renderInstant} />
+      resolveContent={resolveContent} zoom={scale} now={renderInstant} />
   );
 
-  const renderPage = (page: Page, pageIndex: number) => {
+  const renderPage = (page: Page, pageIndex: number, scale = zoom, thumbnail = false) => {
+    const zoom = scale;
     const layout = effectivePageSettings(documentPageSettings, page);
-    const visiblePageElements = effectiveLayerElements(page.elements, page.layerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
-      .map(element => effectiveDocumentElement(element, previewLanguage));
-    const visibleShared = effectiveLayerElements(sharedElements, template.sharedLayerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
-      .map(element => effectiveDocumentElement(element, previewLanguage));
+    const visiblePageElements = withData(effectiveLayerElements(page.elements, page.layerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
+      .map(element => effectiveDocumentElement(element, previewLanguage)));
+    const visibleShared = withData(effectiveLayerElements(sharedElements, template.sharedLayerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
+      .map(element => effectiveDocumentElement(element, previewLanguage)));
     return (
-      <div key={page.id} style={{ marginBottom: visualParityMode ? 0 : pages.length > 1 ? 40 : 0 }}>
-        {!visualParityMode && pages.length > 1 && (
+      <div key={page.id} data-preview-page={thumbnail ? undefined : pageIndex + 1}
+        style={{ marginBottom: visualParityMode || thumbnail ? 0 : pages.length > 1 ? (workspace ? 28 : 40) : 0 }}>
+        {!visualParityMode && !thumbnail && (workspace || pages.length > 1) && (
           <p style={{ textAlign: 'center', marginBottom: 8, fontSize: 12, color: '#6b7280', fontWeight: 500 }}>
-            {t('pageLabel', { number: pageIndex + 1 })}
+            {workspace ? t('pageOfTotal', { number: pageIndex + 1, total: pages.length }) : t('pageLabel', { number: pageIndex + 1 })}
           </p>
         )}
         <div
-          data-parity-page={pageIndex + 1}
+          data-parity-page={thumbnail ? undefined : pageIndex + 1}
           style={{
             width: `${layout.width * zoom}px`,
             height: `${layout.height * zoom}px`,
             backgroundColor: layout.backgroundColor ?? '#ffffff',
             position: 'relative',
             overflow: 'hidden',
-            boxShadow: visualParityMode ? 'none' : '0 4px 24px rgba(0,0,0,0.15)',
-            border: visualParityMode ? 'none' : '1px solid #d1d5db',
+            boxShadow: visualParityMode ? 'none' : thumbnail ? '0 1px 3px rgba(0,0,0,0.12)' : workspace ? '0 1px 3px rgba(0,0,0,0.1), 0 10px 28px rgba(0,0,0,0.08)' : '0 4px 24px rgba(0,0,0,0.15)',
+            border: visualParityMode || (workspace && !thumbnail) ? 'none' : '1px solid #d1d5db',
             margin: visualParityMode ? 0 : '0 auto',
             ...(layout.backgroundImage ? {
               backgroundImage: `url(${layout.backgroundImage})`,
@@ -249,14 +360,14 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
         >
           {/* Shared header/footer elements (same on every page) */}
           {visibleShared.map((element) => (
-            <div key={element.id} data-element-id={element.id} style={wrapperStyle(element)}>
-              {renderElement(element, pageIndex)}
+            <div key={element.id} data-element-id={thumbnail ? undefined : element.id} style={wrapperStyle(element, scale)}>
+              {renderElement(element, pageIndex, scale)}
             </div>
           ))}
           {/* Page-specific elements */}
           {visiblePageElements.map((element) => (
-            <div key={element.id} data-element-id={element.id} style={wrapperStyle(element)}>
-              {renderElement(element, pageIndex)}
+            <div key={element.id} data-element-id={thumbnail ? undefined : element.id} style={wrapperStyle(element, scale)}>
+              {renderElement(element, pageIndex, scale)}
             </div>
           ))}
 
@@ -284,7 +395,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
             </div>
           )}
 
-          {visiblePageElements.length === 0 && visibleShared.length === 0 && (
+          {!thumbnail && visiblePageElements.length === 0 && visibleShared.length === 0 && (
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af' }}>
               <p style={{ fontSize: 14 }}>{t('noElementsOnPage')}</p>
             </div>
@@ -301,6 +412,139 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
       <div className="visual-parity-surface" data-parity-surface="preview">
         {pages.map((page, index) => renderPage(page, index))}
       </div>
+    );
+  }
+
+  const exportOptions = ([
+    { format: 'pdf'   as ExportFormat, icon: <FiDownload size={16} />, label: t('exportMenu.pdf.label'),   sub: t('exportMenu.pdf.sub') },
+    { format: 'image' as ExportFormat, icon: <FiLayers   size={16} />, label: t('exportMenu.image.label'), sub: t('exportMenu.image.sub') },
+    { format: 'json'  as ExportFormat, icon: <FiFileText size={16} />, label: t('exportMenu.json.label'),  sub: t('exportMenu.json.sub') },
+    { format: 'print' as ExportFormat, icon: <FiPrinter  size={16} />, label: t('exportMenu.print.label'), sub: t('exportMenu.print.sub') },
+  ] as const).filter(({ format }) => canExportFormat(format));
+
+  if (workspace) {
+    const layout = pageLayouts[currentPage] ?? pageLayouts[0] ?? documentPageSettings;
+    const languageName = (code: string) => {
+      try { return new Intl.DisplayNames([i18n.language], { type: 'language' }).of(code) ?? code; } catch { return code; }
+    };
+    return (
+      <>
+      <div className="editor-shell editor-shell--pdf-workspace editor-preview-workspace">
+        <header className="editor-topbar">
+          <div className="editor-brand">{workspace.toolbarStart}</div>
+          <div className="editor-topbar-actions">
+            {workspace.toolbarActions}
+            {viewerPdfDataUrl && <button type="button" className="editor-preview-viewer" onClick={handleOpenPdfViewer}>
+              <FiExternalLink aria-hidden="true" /><span className="editor-toolbar-label">{t('openInPdfViewer')}</span>
+            </button>}
+            {exportError && <span className="editor-preview-export-error" role="alert">{exportError}</span>}
+            {(canExport || canPrint) && <div ref={menuRef} className="editor-preview-export" onKeyDown={event => {
+              if (event.key === 'Escape' && menuOpen) {
+                event.stopPropagation(); setMenuOpen(false);
+                event.currentTarget.querySelector<HTMLButtonElement>('.editor-primary-button')?.focus();
+              }
+            }}>
+              <button type="button" className={`editor-primary-button${exportDone ? ' is-done' : ''}`} aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(open => !open)} disabled={exportingFormat !== null}>
+                {exportDone ? <FiCheck aria-hidden="true" /> : <FiDownload aria-hidden="true" />}
+                {exportingFormat ? t('exporting') : exportDone ? t('exported') : (exportLabel ?? t('export'))}
+                {!exportingFormat && !exportDone && <FiChevronDown aria-hidden="true" />}
+              </button>
+              {menuOpen && <div className="editor-preview-export-menu">
+                {exportOptions.map(({ format, icon, label, sub }) => (
+                  <button key={format} type="button" onClick={() => void handleExport(format)} className={format === 'pdf' ? 'is-primary' : undefined}>
+                    <span aria-hidden="true">{icon}</span><span><b>{label}</b><small>{sub}</small></span>
+                  </button>
+                ))}
+                {canExport && <button type="button" className="is-more" onClick={() => { setMenuOpen(false); setExportModalOpen(true); }}>
+                  <span><b>{t('exportMenu.more.label')}</b><small>{t('exportMenu.more.sub')}</small></span>
+                </button>}
+              </div>}
+            </div>}
+          </div>
+        </header>
+
+        <div className="editor-preview-body">
+          <aside className="editor-preview-side editor-preview-pages" aria-label={t('panels.pages')}>
+            <WorkspaceRail side="left" label={t('panels.navigation')} items={[{ id: 'pages', label: t('panels.pages'), icon: FiFileText,
+              pressed: panels.left, onClick: () => togglePanel('left') }]} />
+            <div className="editor-panel-body" hidden={!panels.left}>
+              <div className="editor-panel-heading">
+                <FiFileText aria-hidden="true" /><span>{t('panels.pages')}</span>
+                <span className="editor-preview-count">{pages.length}</span>
+                <button type="button" className="editor-panel-collapse" aria-label={t('panels.collapse')} title={t('panels.collapse')} onClick={() => togglePanel('left')}><FiChevronsLeft aria-hidden="true" /></button>
+              </div>
+              <ol className="editor-preview-thumbs">
+                {pages.map((page, index) => {
+                  const pageLayout = pageLayouts[index];
+                  const scale = 112 / Math.max(pageLayout.width, 1);
+                  return <li key={page.id}>
+                    <button type="button" aria-current={index === currentPage ? 'page' : undefined} aria-label={t('showPage', { number: index + 1 })}
+                      onClick={() => showPage(index)}>
+                      <span className="editor-preview-thumb" aria-hidden="true">{renderPage(page, index, scale, true)}</span>
+                      <span>{index + 1}</span>
+                    </button>
+                  </li>;
+                })}
+              </ol>
+            </div>
+          </aside>
+
+          <section ref={stageRef} id="preview-pages" className="editor-preview-stage" aria-label={t('panels.stage')} tabIndex={0} onScroll={trackCurrentPage}>
+            <h1 className="editor-sr-only">{t('heading', { name: template.name })}</h1>
+            {(documentMode === 'word' ? !notice.wordHidden : !notice.hidden) && <div className="editor-preview-notice" role="note">
+              <FiInfo aria-hidden="true" />
+              <span><b>{t('footer.previewModeTitle')}</b> – {hasTrustSettings ? t('footer.trustPreviewModeBody') : t('footer.previewModeBody')}
+                {documentMode === 'word' && <> {t('footer.wordPreviewBody')}</>}</span>
+              <button type="button" aria-label={t('dismissNotice')} title={t('dismissNotice')} onClick={dismissNotice}><FiX aria-hidden="true" /></button>
+            </div>}
+            {serverPdf.status === 'ready' && serverPdf.url
+              ? <iframe className="editor-preview-server-pdf" src={serverPdf.url} title={t('data.serverTitle')} />
+              : <>
+                {serverPdf.status !== 'off' && <p className={`editor-preview-data-note is-${serverPdf.status}`} role="status">
+                  {serverPdf.status === 'loading' ? t('data.serverLoading') : t('data.serverFailed', { message: serverPdf.error ?? '' })}
+                </p>}
+                <div className="editor-preview-pages-list">{pages.map((page, index) => renderPage(page, index))}</div>
+              </>}
+          </section>
+
+          <aside className="editor-preview-side editor-preview-info" aria-label={t('panels.document')}>
+            <WorkspaceRail side="right" label={t('panels.documentView')} items={[{ id: 'document', label: t('panels.document'), icon: FiInfo,
+              pressed: panels.right, onClick: () => togglePanel('right') }]} />
+            <div className="editor-panel-body" hidden={!panels.right}>
+              <div className="editor-panel-heading">
+                <FiInfo aria-hidden="true" /><span>{t('panels.document')}</span>
+                <button type="button" className="editor-panel-collapse" aria-label={t('panels.collapse')} title={t('panels.collapse')} onClick={() => togglePanel('right')}><FiChevronsRight aria-hidden="true" /></button>
+              </div>
+              <dl className="editor-preview-facts">
+                <dt>{t('footer.template')}</dt><dd>{template.name}</dd>
+                <dt>{t('footer.pages')}</dt><dd>{pages.length}</dd>
+                <dt>{t('footer.pageSize')}</dt><dd>{pageSizeLabel}</dd>
+                <dt>{t('footer.quality')}</dt><dd>{pageSettings?.exportDefaults?.quality ?? t('footer.qualityDefault')}</dd>
+                <dt>{t('panels.language')}</dt><dd>{languageName(previewLanguage)}</dd>
+                <dt>{t('panels.elements')}</dt><dd>{totalElements}</dd>
+              </dl>
+              {hasTrustSettings && <p className="editor-preview-trust">{t('footer.trustPreviewModeBody')}</p>}
+            </div>
+          </aside>
+        </div>
+
+        <PdfStatusBar current={currentPage} total={pages.length} width={layout.width} height={layout.height} unit={documentPageSettings.unit}>
+          {activeLanguages.length > 1 && <label className="editor-preview-language">
+            <span>{t('panels.language')}</span>
+            <select value={currentPreviewLanguage || activeLanguages[0]} onChange={event => setCurrentPreviewLanguage(event.target.value)}>
+              {activeLanguages.map(code => <option key={code} value={code}>{languageName(code)}</option>)}
+            </select>
+          </label>}
+          <button type="button" className="editor-fit-width" aria-pressed={fitMode === 'width'} onClick={() => setFitMode('width')}>{t('fitWidth')}</button>
+          <ZoomControls zoomLevel={zoom} setZoomLevel={changeZoom} fitPage={fitMode === 'page'} onFit={() => setFitMode('page')} />
+        </PdfStatusBar>
+      </div>
+
+      {exportModalOpen && canExport && (
+        <ExportModal template={template} pages={pages} sharedElements={sharedElements} pageSettings={exportPageSettings} onClose={() => setExportModalOpen(false)} />
+      )}
+      </>
     );
   }
 

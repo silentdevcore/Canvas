@@ -1,8 +1,8 @@
 import { LayerGroupActions } from './LayerGroupActions';
 import { type LayerAction } from '@/utils/layerOperations';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiChevronDown, FiChevronRight, FiEye, FiEyeOff, FiFileText, FiFolder, FiLock, FiUnlock } from 'react-icons/fi';
+import { FiChevronDown, FiChevronRight, FiCopy, FiEye, FiEyeOff, FiFile, FiFileText, FiFolder, FiLock, FiSquare, FiUnlock } from 'react-icons/fi';
 import type { Page, SimpleElement } from '@/types';
 import { layerPaintOrder, type LayerNode } from '@/utils/layerTree';
 
@@ -25,10 +25,12 @@ interface Props {
   onPage: (index: number) => void;
   onSelect: (element: SimpleElement, page: number | undefined, additive: boolean) => void;
   onUpdate: (element: SimpleElement, page: number | undefined, patch: Partial<SimpleElement>) => void;
+  /** Symbol for an element's type, matching the element palette. */
+  iconFor?: (element: SimpleElement) => ComponentType<{ className?: string }> | undefined;
 }
 
 /** A real expandable hierarchy. Only expanded branches create DOM rows. */
-export function LayerTreePanel({ storageKey, name, pages, sharedElements, sharedLayerTree, currentPage, selected, primary, selectedGroup, onGroup, onAction, onPage, onSelect, onUpdate }: Props) {
+export function LayerTreePanel({ storageKey, name, pages, sharedElements, sharedLayerTree, currentPage, selected, primary, selectedGroup, onGroup, onAction, onPage, onSelect, onUpdate, iconFor }: Props) {
   const { t } = useTranslation('editor');
   const [closed, setClosed] = useState<Set<string>>(() => {
     try {
@@ -123,6 +125,17 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
   const allNodes: TreeNode[] = [];
   const pending = [root]; while (pending.length) { const node = pending.pop()!; allNodes.push(node); pending.push(...(node.children ?? [])); }
   const target = allNodes.find(node => selectedGroup ? node.group?.id === selectedGroup : node.element?.id === primary);
+  const parentOf = new Map<string, TreeNode>();
+  for (const node of allNodes) for (const child of node.children ?? []) parentOf.set(child.key, node);
+  const path: string[] = [];
+  for (let node = target; node && node.key !== 'document'; node = parentOf.get(node.key)) path.unshift(node.label);
+  const nodeIcon = (node: TreeNode, depth: number) => {
+    if (node.key === 'document') return <FiFile />;
+    if (node.key === 'shared') return <FiCopy />;
+    if (node.children) return node.page !== undefined && depth === 2 ? <FiFileText /> : <FiFolder />;
+    const Icon = (node.element && iconFor?.(node.element)) || FiSquare;
+    return <Icon />;
+  };
   const groupOptions = allNodes.filter(node => node.group && node.page === target?.page).map(node => ({ id: node.group!.id, name: node.label }));
   return <div className="editor-layers-panel editor-layer-tree-panel">
     {onAction && <LayerGroupActions ids={[...selected]} target={target ? { id: target.group?.id ?? target.element!.id, group: target.group } : undefined}
@@ -164,15 +177,18 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
             onAction(node.page, { type: 'reparent', id: source.id, parent: node.group?.id ?? node.parentGroup ?? null, ...(node.element ? { before: node.element.id } : {}) });
           } catch { /* Ignore foreign drag data. */ }
         }}
-        className={`editor-layer-tree-row${node.group && node.group.id === selectedGroup ? ' is-primary' : ''}${node.element ? ' editor-layer-row' : ''}${node.element?.id === primary ? ' is-primary' : node.element && selected.has(node.element.id) ? ' is-multi' : ''}`}
+        className={`editor-layer-tree-row${node.element?.hidden || node.group?.hidden ? ' is-hidden' : ''}${node.group && node.group.id === selectedGroup ? ' is-primary' : ''}${node.element ? ' editor-layer-row' : ''}${node.element?.id === primary ? ' is-primary' : node.element && selected.has(node.element.id) ? ' is-multi' : ''}`}
         style={{ paddingInlineStart: 6 + (depth - 1) * 16 }} onFocus={() => setFocusKey(node.key)}
         onClick={event => { focus(node.key); select(node, event.shiftKey || event.ctrlKey || event.metaKey); if (node.children) toggle(node.key); }}>
         <span className="editor-layer-tree-icon" aria-hidden="true">{node.children ? closed.has(node.key) && !query ? <FiChevronRight /> : <FiChevronDown /> : null}</span>
-        <span className="editor-layer-tree-icon" aria-hidden="true">{node.children ? node.page !== undefined && depth === 2 ? <FiFileText /> : <FiFolder /> : null}</span>
+        <span className={`editor-layer-tree-icon editor-layer-type-icon${node.group ? ' is-group' : node.element ? ' is-element' : ''}`} aria-hidden="true">{nodeIcon(node, depth)}</span>
         {renaming === node.key ? <input autoFocus maxLength={200} aria-label={t('layerTree.rename')} value={draft}
           onClick={event => event.stopPropagation()} onChange={event => setDraft(event.target.value)} onBlur={() => commitRename(node)}
           onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); event.currentTarget.blur(); focus(node.key); } if (event.key === 'Escape') { event.preventDefault(); cancelRename.current = true; event.currentTarget.blur(); focus(node.key); } }} />
           : <span className="editor-layer-row-name" title={node.label}>{node.label}</span>}
+        {node.children && node.key !== 'document' && <span className="editor-layer-count" aria-hidden="true">{node.children.length}</span>}
+        {node.group && (node.group.hidden || node.group.locked) && <span className="editor-layer-state" aria-hidden="true">
+          {node.group.hidden && <FiEyeOff />}{node.group.locked && <FiLock />}</span>}
         {node.element && <div className="editor-layer-row-actions">
           <button type="button" disabled={node.inheritedLocked} title={t(node.element.hidden ? 'layers.show' : 'layers.hide')} aria-pressed={Boolean(node.element.hidden)}
             onClick={event => { event.stopPropagation(); onUpdate(node.element!, node.page, { hidden: !node.element!.hidden }); }}>
@@ -186,5 +202,8 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
       </div>)}
     </div>
     {!rows.length && <p>{t('layerTree.noMatches')}</p>}
+    {path.length > 0 && <p className="editor-layer-path" aria-label={t('layerTree.path')} title={path.join(' › ')}>
+      {path.map((label, index) => <span key={index}>{index > 0 && <span aria-hidden="true"> › </span>}{label}</span>)}
+    </p>}
   </div>;
 }

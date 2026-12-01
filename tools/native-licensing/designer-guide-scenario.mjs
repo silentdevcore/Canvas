@@ -29,7 +29,10 @@ export async function exerciseGuides({ page, context, urls, template, company, o
   await page.mouse.move(vertical.x+vertical.width-3, bounds.y+bounds.height*.35); await page.mouse.down();
   await page.mouse.move(bounds.x+bounds.width*.45, bounds.y+bounds.height*.35, { steps: 5 }); await page.mouse.up();
   await expect.poll(async () => (await retained()).length).toBe(2);
-  await page.locator('.editor-inspector-panel').getByRole('button', { name: 'Page', exact: true }).click();
+  // Show the page inspector; clicking the already active rail item would collapse the panel.
+  const pageInspector = page.locator('.editor-inspector-panel').getByRole('button', { name: 'Page', exact: true });
+  if (await pageInspector.getAttribute('aria-pressed') !== 'true') await pageInspector.click();
+  await expect(pageInspector).toHaveAttribute('aria-pressed', 'true');
   const controls = page.locator('.editor-guide-controls'); await controls.locator('summary').click();
   const position = controls.getByRole('spinbutton', { name: /^Vertical guide/ });
   await position.fill('123.5'); await position.press('Tab');

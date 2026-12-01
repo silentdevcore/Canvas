@@ -120,6 +120,7 @@ test('protected handbook covers every Admin workspace', () => {
     '/subscriptions and /subscriptions/{id}',
     '/licenses and /licenses/{id}',
     '/native-licenses',
+    '/migration-approvals',
     '/service-accounts',
     '/mail',
     '/audit',

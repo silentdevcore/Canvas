@@ -123,7 +123,7 @@ public sealed class ApryseMigration : CSharpSourceMigration, IAdmittedCodeMigrat
 
     // --- Rewriter --------------------------------------------------------------
 
-    private sealed class ApryseRewriter : CSharpSyntaxRewriter
+    private sealed class ApryseRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _docVar;
         private readonly string _pageVar;

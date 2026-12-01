@@ -15,7 +15,8 @@ public interface IPvadJobQueue
         object payload,
         string? templateVersion,
         CancellationToken cancellationToken,
-        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient);
+        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient,
+        IReadOnlyList<string>? languages = null);
     Task<PvadBackgroundJob> EnqueueDocumentJobAsync(
         string type,
         Guid inputObjectId,
@@ -50,7 +51,8 @@ public sealed class PvadJobQueue(
         object payload,
         string? templateVersion,
         CancellationToken cancellationToken,
-        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient)
+        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient,
+        IReadOnlyList<string>? languages = null)
     {
         PvadAccountCapabilityContext.Require("export.pdf");
         var organizationId = tenantContext.OrganizationId ??
@@ -67,7 +69,8 @@ public sealed class PvadJobQueue(
             PayloadJson = JsonSerializer.Serialize(new TemplateRenderJobPayload(
                 templateId,
                 JsonSerializer.SerializeToElement(payload),
-                templateVersion)),
+                templateVersion,
+                languages)),
             TraceParent = traceContext.TraceParent,
             TraceState = traceContext.TraceState,
             MaximumAttempts = options.Value.MaximumAttempts,
@@ -153,7 +156,8 @@ public sealed class PvadJobQueue(
 public sealed record TemplateRenderJobPayload(
     string TemplateId,
     JsonElement Payload,
-    string? TemplateVersion);
+    string? TemplateVersion,
+    IReadOnlyList<string>? Languages = null);
 
 public sealed record DocumentImportJobPayload(string Extension, string? Name);
 public sealed record DocumentExportJobPayload(string Format, float? Dpi, int? Quality);

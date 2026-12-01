@@ -189,7 +189,7 @@ public sealed class PdfKitNetMigration : CSharpSourceMigration, IAdmittedCodeMig
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class PdfKitNetRewriter : CSharpSyntaxRewriter
+    private sealed class PdfKitNetRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _documentVariable;
         private readonly string _pageVariable;
@@ -210,6 +210,7 @@ public sealed class PdfKitNetMigration : CSharpSourceMigration, IAdmittedCodeMig
             var members = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

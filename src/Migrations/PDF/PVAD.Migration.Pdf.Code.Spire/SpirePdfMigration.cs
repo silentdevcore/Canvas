@@ -177,7 +177,7 @@ public sealed class SpirePdfMigration : CSharpSourceMigration, IAdmittedCodeMigr
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class SpirePdfRewriter : CSharpSyntaxRewriter
+    private sealed class SpirePdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _documentVariable;
         private readonly string _pageVariable;
@@ -198,6 +198,7 @@ public sealed class SpirePdfMigration : CSharpSourceMigration, IAdmittedCodeMigr
             var members = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

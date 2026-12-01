@@ -99,6 +99,7 @@ try {
     ['/roles', 'roles.png', 'Roles & permissions'],
     ['/subscriptions', 'subscriptions.png', 'Subscriptions'],
     ['/licenses', 'licenses.png', 'Offline licenses'],
+    ['/migration-approvals', 'migration-approvals.png', 'Migration approvals'],
     ['/service-accounts', 'service-accounts.png', 'Service accounts'],
     ['/mail', 'mail.png', 'Mail delivery'],
     ['/audit', 'audit.png', 'Audit'],
@@ -200,6 +201,16 @@ function responseFor(path) {
       revokedAt: null,
       revocationReason: null,
     }];
+  }
+  if (path === '/api/pvad/v1/admin/migration-approvals') {
+    return [
+      { id: 'a0000000-0000-4000-8000-000000000001', organizationId, organizationName: 'Northwind Labs', requestedByUserId: userId,
+        requestedByEmail: 'j***@example.test', capability: 'migration.pdf.code', provider: 'itext7', providerName: 'iText 7', status: 'pending',
+        message: 'We are moving 40 invoice generators from iText 7.', requestedAt: now, decidedAt: null, decisionNote: null },
+      { id: 'a0000000-0000-4000-8000-000000000002', organizationId: '10000000-0000-4000-8000-000000000002', organizationName: 'Contoso Research',
+        requestedByUserId: userId, requestedByEmail: 't***@example.test', capability: 'migration.report.designer', provider: 'rdl', providerName: 'RDL / SSRS', status: 'pending',
+        message: null, requestedAt: now, decidedAt: null, decisionNote: null },
+    ];
   }
   if (path === '/api/pvad/v1/admin/service-accounts') {
     return [{

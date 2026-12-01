@@ -35,6 +35,12 @@ public sealed class PvadAccountCapabilityMiddleware(RequestDelegate next)
             await Denied(context);
             return;
         }
+        if (ResolveMigrationProvider(context.Request.Path, context.Request.Method) is { } migration &&
+            !PvadAccountCapabilityContext.IsProviderAllowed(migration.Product, migration.Provider))
+        {
+            await Denied(context);
+            return;
+        }
         // All format-specific native admissions additionally intersect this scope.
         await next(context);
     }
@@ -47,6 +53,16 @@ public sealed class PvadAccountCapabilityMiddleware(RequestDelegate next)
         "/api/migration", "/api/pvad/migration", "/api/pvad/v1/migrations",
         "/api/pvad/v1/designer", "/api/pvad/v1/jobs", "/api/pvad/v1/document-jobs", "/api/pvad/v1/mcp",
     }.Any(prefix => path.StartsWithSegments(prefix));
+
+    /// <summary>Area and framework of a unified migration call: POST /api/pvad/v1/migrations/{domain}/{kind}/{provider}/...</summary>
+    internal static (string Product, string Provider)? ResolveMigrationProvider(PathString path, string method)
+    {
+        if (!HttpMethods.IsPost(method) || !path.StartsWithSegments("/api/pvad/v1/migrations")) return null;
+        var segments = (path.Value ?? string.Empty).ToLowerInvariant().Split('/', StringSplitOptions.RemoveEmptyEntries);
+        return segments.Length >= 7 && segments[6] != "auto"
+            ? ($"migration.{segments[4]}.{segments[5]}", segments[6])
+            : null;
+    }
 
     internal static string? ResolveCapability(PathString path, string method)
     {

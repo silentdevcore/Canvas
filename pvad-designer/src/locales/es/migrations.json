@@ -17,8 +17,6 @@
   "backToMigrationsTitle": "Volver a migraciones",
   "sourceFramework": "Framework de origen",
   "workbench": {
-    "providers": "Proveedores de migración",
-    "searchProviders": "Buscar proveedores o tipos de archivo",
     "reportDesigners": "Diseñadores de informes",
     "viewerWorkflows": "Flujos del visor",
     "pdfFrameworks": "Frameworks PDF",
@@ -34,7 +32,24 @@
     "preview": "Vista previa",
     "output": "Salida generada",
     "diagnostics": "Diagnósticos",
-    "noDiagnosticsYet": "Los diagnósticos aparecen después de la primera conversión."
+    "noDiagnosticsYet": "Los diagnósticos aparecen después de la primera conversión.",
+    "steps": {
+      "label": "Pasos",
+      "source": "Origen",
+      "convert": "Convertir",
+      "review": "Revisar y usar"
+    },
+    "chooseFile": "Elegir archivo",
+    "emptyTitle": "Pegue código o suelte un archivo aquí",
+    "dropHere": "Suelte el archivo para cargarlo",
+    "lines_one": "{{count}} línea",
+    "lines_other": "{{count}} líneas",
+    "convertShortcut": "Ctrl/Cmd + Intro",
+    "convertAgain": "Convertir de nuevo",
+    "statusStale": "Origen modificado – convierta de nuevo",
+    "statusCurrent": "Convertido · vista previa actualizada",
+    "statusConverted": "Convertido",
+    "compare": "Comparación"
   },
   "status": {
     "full": "Completo",
@@ -66,7 +81,16 @@
     "noRpxLoaded": "No se cargaron recursos .rpx",
     "rpxLoadedCount": "{{count}} cargado(s)",
     "loadRpxFiles": "Cargar archivos .rpx",
-    "resourceJsonOverrides": "Anulaciones de JSON de recursos"
+    "listHeader": "Imágenes y recursos",
+    "addResource": "Añadir recurso",
+    "listHint": "Añada imágenes o archivos que el informe referencia, con su nombre en el informe. Sustituyen a los recursos propios del informe.",
+    "key": "Nombre del recurso {{number}}",
+    "keyPlaceholder": "p. ej. logo.ImageSource",
+    "noFile": "Sin archivo",
+    "replace": "Sustituir",
+    "chooseFile": "Elegir archivo",
+    "chooseFileFor": "Elegir archivo para el recurso {{number}}",
+    "removeNumber": "Quitar recurso {{number}}"
   },
   "converting": "Convirtiendo…",
   "convert": "Convertir",
@@ -76,8 +100,6 @@
     "spreadsheetCode": "Código de hoja de cálculo PVADE",
     "pdfCode": "Código PDF compatible con PVADE"
   },
-  "toggleDiff": "Alternar vista de diferencias",
-  "diff": "Diff",
   "copyToClipboard": "Copiar al portapapeles",
   "copy": "Copiar",
   "copied": "¡Copiado!",
@@ -88,7 +110,6 @@
   "openInDesignerTitle": "Cargar el informe convertido en el diseñador visual",
   "openInDesigner": "Abrir en el diseñador",
   "generating": "Generando…",
-  "generatePreview": "Generar vista previa",
   "diagnostics": {
     "label": "Diagnósticos",
     "converted": "✓ {{count}} convertido(s)",
@@ -122,8 +143,8 @@
     "spreadsheetHeader": "Vista previa de la hoja de cálculo",
     "pdfHeader": "Vista previa del PDF",
     "openInPdfViewer": "Abrir en el visor de PDF",
-    "emptyPromptGrid": "Haz clic en <strong>{{action}}</strong> para renderizar el libro convertido como una cuadrícula",
-    "emptyPromptPdf": "Haz clic en <strong>{{action}}</strong> para renderizar el PDF convertido"
+    "emptyPrompt": "Convierta el origen: el resultado y la vista previa aparecerán aquí.",
+    "unavailable": "No hay vista previa para este resultado."
   },
   "viewerMigration": {
     "title": "Migración del visor Nutrient",
@@ -166,12 +187,166 @@
   "errors": {
     "unsupportedSourceFile": "{{fileName}} no es compatible con {{framework}}. Formatos permitidos: {{extensions}}.",
     "sourceFileTooLarge": "{{fileName}} supera el límite de {{size}} MiB.",
-    "resourceJsonMustBeObject": "El JSON de recursos debe ser un objeto como { \"logo.ImageSource\": \"...\" }.",
     "couldNotReadFile": "No se pudo leer {{fileName}}.",
     "couldNotReadJrxml": "No se pudieron leer uno o más archivos de recursos .jrxml.",
     "couldNotReadRpx": "No se pudieron leer uno o más archivos de recursos .rpx.",
     "couldNotReadPackage": "No se pudo leer el archivo del paquete de informe.",
     "conversionFailed": "Error de conversión — ¿está el backend de PVADE ejecutándose en el puerto 5086?",
-    "previewFailed": "Error en la vista previa — ¿está el backend de PVADE ejecutándose en el puerto 5086?"
+    "previewFailed": "Error en la vista previa — ¿está el backend de PVADE ejecutándose en el puerto 5086?",
+    "previewOnlyFailed": "Convertido, pero la vista previa falló: {{message}}"
+  },
+  "hub": {
+    "kicker": "Migración",
+    "title": "Migrar a PVAD",
+    "description": "Lleve a PVAD código de otras bibliotecas PDF y de hojas de cálculo, informes de otros diseñadores de informes y proyectos de Nutrient Viewer. PVAD autoriza cada framework por separado.",
+    "areas": "Áreas de migración",
+    "providers_one": "{{count}} origen",
+    "providers_other": "{{count}} orígenes",
+    "more": "+{{count}} más",
+    "open": "Abrir",
+    "loadingProviders": "Cargando orígenes…",
+    "loadingApprovals": "Cargando estado de autorización…",
+    "catalogFailed": "No se pudo cargar la lista de orígenes.",
+    "howTitle": "Cómo funciona la autorización",
+    "how": {
+      "request": {
+        "title": "Solicitar",
+        "text": "Elija el framework desde el que desea migrar y solicite la autorización, opcionalmente con un mensaje breve."
+      },
+      "review": {
+        "title": "Revisión por PVAD",
+        "text": "PVAD revisa la solicitud según su contrato. Recibirá una notificación en el Designer."
+      },
+      "use": {
+        "title": "Migrar",
+        "text": "Una vez autorizado, el framework está disponible para todos los miembros de su organización con rol de migración."
+      }
+    },
+    "apiOnly": "Disponible solo mediante la API y el SDK: no hay área de trabajo en el Designer.",
+    "docs": "Abrir guía"
+  },
+  "areas": {
+    "pdfCode": {
+      "title": "Código PDF",
+      "description": "Convertir código C# de otras bibliotecas PDF en código PDF de PVAD."
+    },
+    "spreadsheetCode": {
+      "title": "Código de hojas de cálculo",
+      "description": "Convertir código C# de otras bibliotecas de hojas de cálculo a la API de PVAD."
+    },
+    "reportDesigner": {
+      "title": "Diseñador de informes",
+      "description": "Convertir archivos de otros diseñadores de informes en plantillas PVAD editables."
+    },
+    "pdfViewer": {
+      "title": "Visor PDF",
+      "description": "Pasar proyectos de Nutrient Viewer e Instant JSON a una plantilla PVAD."
+    },
+    "viewerApi": {
+      "title": "Integración del visor (API/SDK)",
+      "description": "Convertir JavaScript, TypeScript e Instant JSON de Nutrient Viewer en código del visor PVAD para sus aplicaciones web."
+    }
+  },
+  "approval": {
+    "state": {
+      "available": "Autorizado",
+      "approvedReload": "Autorizado",
+      "pending": "Solicitado",
+      "declined": "Rechazado",
+      "locked": "Requiere autorización",
+      "noRole": "Sin permiso",
+      "partial": "{{count}} de {{total}} autorizados"
+    },
+    "request": "Solicitar autorización",
+    "messageLabel": "Mensaje para PVAD (opcional)",
+    "messagePlaceholder": "p. ej. qué biblioteca y cuántos archivos desea migrar",
+    "send": "Enviar solicitud",
+    "sending": "Enviando…",
+    "cancel": "Cancelar",
+    "lockedHint": "Todavía no hay ningún framework autorizado en esta área.",
+    "requestedByColleague": "solicitado por un miembro del equipo el {{date}}",
+    "withdraw": "Retirar solicitud",
+    "note": "Nota: {{note}}",
+    "approvedHint": "PVAD autorizó un framework. Actualice sus derechos para usarlo.",
+    "reload": "Actualizar derechos",
+    "noRoleHint": "Su rol en la organización no incluye la migración. Contacte con el administrador de su organización.",
+    "failed": "La solicitud de autorización falló: {{message}}",
+    "lockedTitle": "{{area}}: requiere autorización",
+    "lockedMessage": "PVAD autoriza la migración por framework. Elija el framework y solicite la autorización aquí.",
+    "backToOverview": "Volver a la vista general de migración",
+    "framework": "Framework",
+    "requestMore": "Solicitar otro framework",
+    "requests": "Solicitudes",
+    "allFrameworks": "Todos los frameworks de esta área están autorizados.",
+    "approvedFrameworks": "Autorizados: {{names}}",
+    "requestedOn": "solicitado el {{date}}",
+    "declinedOn": "rechazado el {{date}}",
+    "approvedOn": "autorizado el {{date}}"
+  },
+  "summary": {
+    "label": "Resumen",
+    "converted": "Transferido",
+    "review": "Por revisar",
+    "notTransferred": "No transferido",
+    "duration": "Duración",
+    "milliseconds": "{{ms}} ms"
+  },
+  "drop": {
+    "label": "Soltar un origen de migración",
+    "title": "Suelte aquí un archivo o código",
+    "text": "PVAD reconoce el origen por el tipo de archivo, las líneas using o el contenido. Para pegar código, haga clic aquí y pulse Ctrl/Cmd+V.",
+    "choose": "Elegir archivo",
+    "pasted": "Código pegado",
+    "binary": "Paquete binario",
+    "discard": "Descartar",
+    "detected": "Reconocido: {{name}}",
+    "chosen": "Elegido: {{name}}",
+    "other": "Elegir otro origen",
+    "ambiguous": "Hay varios orígenes posibles: elija uno.",
+    "unknown": "Origen no reconocido: elija uno.",
+    "source": "Origen",
+    "selectSource": "Elegir origen…",
+    "open": "Abrir en el área de trabajo",
+    "needsApproval": "{{name}} aún no está autorizado para su organización.",
+    "request": "Solicitar autorización para {{name}}",
+    "requested": "La autorización para {{name}} está solicitada.",
+    "tooLarge": "{{fileName}} supera {{size}} MiB."
+  },
+  "history": {
+    "title": "Migraciones recientes",
+    "note": "Guardado solo en este navegador y eliminado al cerrar sesión.",
+    "empty": "Todavía no hay migraciones en este navegador.",
+    "clear": "Borrar historial",
+    "open": "Abrir",
+    "remove": "Quitar {{name}} del historial",
+    "result": "{{converted}} transferidos · {{review}} por revisar · {{missing}} no transferidos",
+    "noSource": "Origen no guardado (paquete o demasiado grande).",
+    "unavailable": "Framework no autorizado actualmente."
+  },
+  "findings": {
+    "hint": "Haga clic en una referencia de línea para resaltar el lugar en el origen.",
+    "stale": "El origen cambió: convierta de nuevo para resaltar los lugares.",
+    "line": "Línea {{line}}",
+    "lines": "Líneas {{start}}–{{end}}",
+    "showLine": "Mostrar la línea {{line}} en el origen: {{message}}"
+  },
+  "images": {
+    "label": "Imágenes del informe",
+    "embedded": "incrustada en el informe",
+    "provided": "incrustada desde {{name}}",
+    "external": "ruta {{reference}}: no se descarga, suba la imagen",
+    "bound": "del campo {{reference}}",
+    "missing": "falta: suba la imagen",
+    "pending": "incrustando {{name}}…",
+    "upload": "Subir imagen",
+    "uploadFor": "Subir imagen para {{name}}",
+    "none": "El informe no contiene imágenes.",
+    "missingCount_one": "Falta {{count}} imagen",
+    "missingCount_other": "Faltan {{count}} imágenes",
+    "summary": "Imágenes",
+    "summaryMissing_one": "falta {{count}}",
+    "summaryMissing_other": "faltan {{count}}",
+    "summaryComplete_one": "{{count}} completa",
+    "summaryComplete_other": "las {{count}} completas"
   }
 }

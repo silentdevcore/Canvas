@@ -66,7 +66,7 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
         return root.WithUsings(root.Usings.Insert(0, canvasUsing));
     }
 
-    private sealed class IText7SyntaxRewriter : CSharpSyntaxRewriter
+    private sealed class IText7SyntaxRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly List<MigrationDiagnostic> _diagnostics = new();
         private readonly Dictionary<string, ExpressionSyntax> _writerTargetByVariable;

@@ -5,6 +5,7 @@ import TemplatePage from '@/pages/TemplatePage';
 import CreatePage from '@/pages/CreatePage';
 import DocsPage from '@/pages/DocsPage';
 import MigrationsPage from '@/pages/MigrationsPage';
+import MigrationHubPage from '@/pages/MigrationHubPage';
 import ImporterPage from '@/pages/ImporterPage';
 import ConvertToPdfPage from '@/pages/ConvertToPdfPage';
 import SpreadsheetImportPage from '@/pages/SpreadsheetImportPage';
@@ -110,7 +111,7 @@ const App: React.FC = () => {
         />
         {/* Distinct `key` per route forces a fresh MigrationsPage instance so each
             sub-tab is its own view (no cross-route state bleed). */}
-        <Route path="migrations" element={<Navigate to="/pdf/migrations/code" replace />} />
+        <Route path="migrations" element={<MigrationHubPage scope="pdf" />} />
         <Route path="migrations/code" element={(
           <RequireDesignerPermission permission={[designerPermissions.migrationPdfExecute, migrationKindPermission('pdf', 'code', 'execute')]}>
             <MigrationsPage key="pdf-code" mode="code" codeKind="pdf" />
@@ -156,7 +157,7 @@ const App: React.FC = () => {
             <SpreadsheetImportPage variant="import" />
           </RequireDesignerPermission>
         )} />
-        <Route path="migrations" element={<Navigate to="/spreadsheet/migrations/code" replace />} />
+        <Route path="migrations" element={<MigrationHubPage scope="spreadsheet" />} />
         <Route path="migrations/code" element={(
           <RequireDesignerPermission permission={[designerPermissions.migrationSpreadsheetExecute, migrationKindPermission('spreadsheet', 'code', 'execute')]}>
             <MigrationsPage key="spreadsheet-code" mode="code" codeKind="spreadsheet" />

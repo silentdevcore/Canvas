@@ -41,7 +41,14 @@ internal static class PvadAccountPolicyService
                 (value.ExpiresAt == null || value.ExpiresAt > now) &&
                 (value.Capability == "migration" || value.Capability.StartsWith("migration.")))
             .Select(value => value.Capability).ToArrayAsync(cancellationToken);
-        var products = PvadLicenseProducts.All.Where(product => product.StartsWith("migration.", StringComparison.Ordinal));
-        return new(kind, products.Where(product => approvals.Contains("migration") || approvals.Contains(product)).ToArray());
+        var products = PvadLicenseProducts.All.Where(product => product.StartsWith("migration.", StringComparison.Ordinal)).ToArray();
+        var areas = products.Where(product => approvals.Contains("migration") || approvals.Contains(product)).ToArray();
+        // Framework approvals (migration.<area>.provider.<key>) apply only where the whole area is not approved.
+        var frameworks = approvals
+            .Where(value => PvadAccountCapabilityContext.TryParseProvider(value, out var product, out _) &&
+                            products.Contains(product) && !areas.Contains(product))
+            .Distinct(StringComparer.Ordinal)
+            .Order(StringComparer.Ordinal);
+        return new(kind, [.. areas, .. frameworks]);
     }
 }

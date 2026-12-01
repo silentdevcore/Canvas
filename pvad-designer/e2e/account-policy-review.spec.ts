@@ -99,6 +99,7 @@ async function fixture(page: Page, company: boolean) {
       accountCapabilities: capabilities(company), organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }],
       activeOrganizationId: organization, canReadPersonalNativeLicenses: !company, lastLoginAt: null };
     else if (path.endsWith('/auth/csrf')) body = { token: 'synthetic-ui-csrf' };
+    else if (path.endsWith('/migrations/catalog')) body = { providers: [{ providerKey: 'itext7', displayName: 'iText 7', domain: 'pdf', kind: 'code' }] };
     else if (path.endsWith('/account/profile')) body = { id: owner, displayName: 'Synthetic', legalPolicyAvailable: true,
       requiresTermsAcceptance: false, requiresPrivacyAcknowledgement: false };
     else if (path.endsWith('/preferences/element-favorites')) body = { elementTypes: [] };
@@ -128,6 +129,231 @@ async function fixture(page: Page, company: boolean) {
   });
   return { renewals: () => renewals, imports: () => imports };
 }
+
+test('Migration overview: sidebar entry, areas and approval per framework', async ({ page }) => {
+  await fixture(page, true);
+  const requests: unknown[] = [];
+  let approvals: Array<Record<string, unknown>> = [{ id: 'request-report', capability: 'migration.report.designer', provider: 'rdl',
+    providerName: 'RDL / SSRS', status: 'declined', message: null, requestedAt: '2026-11-20T10:00:00Z',
+    decidedAt: '2026-11-21T10:00:00Z', decisionNote: 'Not in contract', requestedByMe: true }];
+  const pdfFrameworks = [['itext7', 'iText 7'], ['aspose-pdf', 'Aspose.PDF'], ['apryse', 'Apryse'], ['dspdf', 'DsPdf'],
+    ['foxit-pdf', 'Foxit PDF SDK'], ['gembox-pdf', 'GemBox.Pdf'], ['iron-pdf', 'IronPDF']];
+  await page.route('**/api/pvad/v1/migrations/catalog', route => route.fulfill({ json: { providers: [
+    ...pdfFrameworks.map(([providerKey, displayName]) => ({ providerKey, displayName, domain: 'pdf', kind: 'code' })),
+    { providerKey: 'auto', displayName: 'Automatic', domain: 'pdf', kind: 'code' },
+    { providerKey: 'closedxml', displayName: 'ClosedXML', domain: 'spreadsheet', kind: 'code' },
+    { providerKey: 'rdl', displayName: 'RDL / SSRS', domain: 'report', kind: 'designer' },
+  ] } }));
+  await page.route('**/api/pvad/v1/designer/migration-approvals**', route => {
+    const request = route.request();
+    if (request.method() === 'POST' && request.url().endsWith('/cancel')) {
+      approvals = approvals.map(item => item.id === 'request-pdf' ? { ...item, status: 'cancelled' } : item);
+      return route.fulfill({ json: approvals.find(item => item.id === 'request-pdf') });
+    }
+    if (request.method() === 'POST') {
+      const body = request.postDataJSON();
+      requests.push(body);
+      const created = { id: 'request-pdf', ...body, providerName: pdfFrameworks.find(([key]) => key === body.provider)?.[1],
+        status: 'pending', requestedAt: '2026-12-01T10:00:00Z', decidedAt: null, decisionNote: null, requestedByMe: true };
+      approvals = [...approvals, created];
+      return route.fulfill({ json: created });
+    }
+    return route.fulfill({ json: approvals });
+  });
+
+  await page.goto(`${designer}/pdf/import`);
+  await expect(page.locator('.pdf-nav-links').getByRole('button', { name: 'Migration' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Migrations' }).click();
+  await expect(page).toHaveURL(/\/pdf\/migrations$/);
+  await expect(page.getByRole('heading', { name: 'Migrate to PVAD' })).toBeVisible();
+  const card = (name: string) => page.locator('article.mig-area').filter({ has: page.getByRole('heading', { name, exact: true }) });
+  await expect(page.locator('article.mig-area')).toHaveCount(4);
+  await expect(card('PDF code').getByText('7 sources')).toBeVisible();
+  await expect(card('Report designer').getByText('Declined', { exact: true })).toBeVisible();
+  await expect(card('Report designer').getByText('Note: Not in contract')).toBeVisible();
+  const viewerApi = card('Viewer integration (API/SDK)');
+  await expect(viewerApi.getByText('Available through the API and SDK only – there is no Designer workspace.')).toBeVisible();
+  await expect(viewerApi.getByRole('link', { name: 'Open guide' })).toHaveAttribute('href', /#nutrient-viewer-migration$/);
+  await expect(viewerApi.getByRole('button', { name: 'Open' })).toHaveCount(0);
+
+  const pdf = card('PDF code');
+  await pdf.getByRole('button', { name: 'Request approval' }).click();
+  const framework = pdf.getByLabel('Framework');
+  await expect(framework.locator('option')).toHaveText(pdfFrameworks.map(([, name]) => name));
+  await framework.selectOption({ label: 'Aspose.PDF' });
+  await pdf.getByLabel('Message to PVAD (optional)').fill('40 Aspose generators');
+  await pdf.getByRole('button', { name: 'Send request' }).click();
+  await expect(pdf.getByText('Requested', { exact: true })).toBeVisible();
+  await expect(pdf.getByRole('list', { name: 'Requests' }).getByText('Aspose.PDF')).toBeVisible();
+  expect(requests).toEqual([{ capability: 'migration.pdf.code', provider: 'aspose-pdf', message: '40 Aspose generators' }]);
+
+  // Another framework of the same area can still be requested; the pending one is no longer offered.
+  await pdf.getByRole('button', { name: 'Request approval' }).click();
+  await expect(pdf.getByLabel('Framework').locator('option', { hasText: 'Aspose.PDF' })).toHaveCount(0);
+  await pdf.getByRole('button', { name: 'Cancel' }).click();
+  await page.screenshot({ path: test.info().outputPath('migration-overview.png'), fullPage: true });
+
+  await pdf.getByRole('button', { name: 'Withdraw request' }).click();
+  await expect(pdf.getByText('Approval needed', { exact: true })).toBeVisible();
+});
+
+test('Migration workspace: framework dropdown, one-step convert with preview, summary and compare', async ({ page }) => {
+  await fixture(page, true);
+  const calls: string[] = [];
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: { id: owner, username: 'synthetic', email: 'synthetic@example.test',
+    displayName: 'Synthetic account', roles: ['Organization Administrator'], permissions,
+    accountCapabilities: [...capabilities(true), 'migration.pdf.code', 'migration.pdf.code.provider.itext7'],
+    organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }], activeOrganizationId: organization, lastLoginAt: null } }));
+  const input = { id: 'csharp', mediaType: 'text/x-csharp', fileExtensions: ['.cs'], supportsText: true, supportsBinary: false };
+  await page.route('**/api/pvad/v1/migrations/catalog**', route => route.fulfill({ json: { providers: [
+    { providerKey: 'itext7', providerFamily: 'itext7', displayName: 'iText 7', status: 'full', description: '', domain: 'pdf', kind: 'code',
+      requiredPermission: 'designer.migration.pdf.execute', aliases: ['iText7'], hasExamples: true, inputs: [input] },
+    { providerKey: 'aspose-pdf', providerFamily: 'aspose', displayName: 'Aspose.PDF', status: 'full', description: '', domain: 'pdf', kind: 'code',
+      requiredPermission: 'designer.migration.pdf.execute', aliases: ['Aspose'], inputs: [input] },
+  ] } }));
+  await page.route('**/api/pvad/v1/migrations/pdf/code/itext7/**', route => {
+    calls.push(new URL(route.request().url()).pathname.split('/').at(-1)!);
+    if (route.request().url().endsWith('/preview'))
+      return route.fulfill({ contentType: 'application/pdf', body: readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfa2b.pdf')) });
+    return route.fulfill({ json: {
+      artifacts: [{ id: 'pvad-csharp', mediaType: 'text/x-csharp', fileExtension: '.cs', content: 'using PVAD.Pdf;\n// Rechnung' }],
+      diagnostics: [{ code: 'CANMIGITEXT020', severity: 'Warning', message: 'Font Helvetica-Bold was mapped to Noto Sans Bold.', line: 2, endLine: 2 },
+        { code: 'CANMIGITEXT031', severity: 'Error', message: 'PdfCanvas.ConcatMatrix is not supported and was skipped.', line: 3, endLine: 3 }],
+      summary: { convertedCount: 42, warningCount: 1, errorCount: 1, totalDiagnostics: 2 } } });
+  });
+
+  await page.goto(`${designer}/pdf/migrations/code`);
+  if (test.info().project.name.includes('mobile')) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+  const framework = page.getByRole('combobox', { name: 'Source' });
+  await expect(framework).toHaveValue('itext7');
+  await expect(framework.locator('option')).toHaveText(['iText 7']);
+  await expect(page.getByText('Paste code or drop a file here')).toBeVisible();
+  await expect(page.locator('.mgr-step-item.is-current')).toHaveText(/Source/);
+
+  await page.locator('#mgr-source-file').setInputFiles({ name: 'Rechnung.cs', mimeType: 'text/x-csharp',
+    buffer: Buffer.from('using iText.Kernel.Pdf;\nvar document = new Document(pdf);\ndocument.Add(new Paragraph("Rechnung"));\n') });
+  await expect(page.getByText('Rechnung.cs · 4 lines')).toBeVisible();
+  await page.getByRole('button', { name: /^Convert/ }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Converted · preview up to date' })).toBeVisible();
+  expect(calls).toEqual(['convert', 'preview']);
+  await expect(page.locator('.mgr-pdf-frame')).toBeVisible();
+  const summary = page.getByLabel('Summary');
+  await expect(summary.getByText('42')).toBeVisible();
+  await expect(summary.locator('.is-missing dd')).toHaveText('1');
+  await expect(page.locator('.mgr-step-item.is-current')).toHaveText(/Review & use/);
+  await expect(page.getByRole('button', { name: 'Generate Preview' })).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('migration-workspace.png'), fullPage: true });
+
+  await page.getByRole('tab', { name: /Diagnostics/ }).click();
+  await expect(page.getByText('PdfCanvas.ConcatMatrix is not supported and was skipped.')).toBeVisible();
+  await expect(page.getByText('Click a line reference to highlight the spot in the source.')).toBeVisible();
+  const lineButton = page.getByRole('button', { name: 'Show line 3 in the source: PdfCanvas.ConcatMatrix is not supported and was skipped.' });
+  await expect(lineButton).toHaveText('Line 3');
+  await lineButton.click();
+  await expect(page.locator('.mgr-diag-item.is-focused')).toContainText('PdfCanvas.ConcatMatrix');
+  await page.getByRole('tab', { name: 'Compare' }).click();
+  await expect(page.locator('.monaco-diff-editor')).toBeVisible();
+});
+
+test('Migration overview: drop a file, open it in the workspace and reopen it from the history', async ({ page }) => {
+  await fixture(page, true);
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: { id: owner, username: 'synthetic', email: 'synthetic@example.test',
+    displayName: 'Synthetic account', roles: ['Organization Administrator'], permissions,
+    accountCapabilities: [...capabilities(true), 'migration.pdf.code', 'migration.pdf.code.provider.itext7'],
+    organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }], activeOrganizationId: organization, lastLoginAt: null } }));
+  const input = { id: 'csharp', mediaType: 'text/x-csharp', fileExtensions: ['.cs'], supportsText: true, supportsBinary: false };
+  await page.route('**/api/pvad/v1/migrations/catalog**', route => route.fulfill({ json: { providers: [
+    { providerKey: 'itext7', providerFamily: 'itext7', displayName: 'iText 7', status: 'full', description: '', domain: 'pdf', kind: 'code',
+      requiredPermission: 'designer.migration.pdf.execute', inputs: [input] },
+    { providerKey: 'aspose-pdf', providerFamily: 'aspose', displayName: 'Aspose.PDF', status: 'full', description: '', domain: 'pdf', kind: 'code',
+      requiredPermission: 'designer.migration.pdf.execute', inputs: [input] },
+  ] } }));
+  await page.route('**/api/pvad/v1/designer/migration-approvals**', route => route.fulfill({ json: [] }));
+  await page.route('**/api/pvad/v1/migrations/pdf/code/itext7/**', route => route.request().url().endsWith('/preview')
+    ? route.fulfill({ contentType: 'application/pdf', body: readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfa2b.pdf')) })
+    : route.fulfill({ json: { artifacts: [{ id: 'pvad-csharp', mediaType: 'text/x-csharp', fileExtension: '.cs', content: 'using PVAD.Pdf;' }],
+      diagnostics: [], summary: { convertedCount: 12, warningCount: 0, errorCount: 0, totalDiagnostics: 0 } } }));
+  const mobile = test.info().project.name.includes('mobile');
+  const source = 'using iText.Kernel.Pdf;\nusing iText.Layout;\nvar document = new Document(pdf);\n';
+
+  await page.goto(`${designer}/pdf/migrations`);
+  if (mobile) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+  await expect(page.getByRole('heading', { name: 'Recent migrations' })).toBeVisible();
+  await expect(page.getByText('No migrations in this browser yet.')).toBeVisible();
+  await page.getByLabel('Choose file', { exact: true }).setInputFiles({ name: 'Invoice.cs', mimeType: 'text/x-csharp', buffer: Buffer.from(source) });
+  await expect(page.getByText('Recognized: iText 7')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('migration-drop-detected.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Open in workspace' }).click();
+
+  await expect(page).toHaveURL(/\/pdf\/migrations\/code\?provider=itext7$/);
+  await expect(page.getByText('Invoice.cs · 4 lines')).toBeVisible();
+  await page.getByRole('button', { name: /^Convert/ }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Converted · preview up to date' })).toBeVisible();
+
+  await page.getByRole('button', { name: '← Migrations' }).click();
+  const recent = page.locator('.mig-history-list li');
+  await expect(recent).toHaveCount(1);
+  await expect(recent).toContainText('Invoice.cs');
+  await expect(recent).toContainText('12 transferred · 0 to review · 0 not transferred');
+  await page.screenshot({ path: test.info().outputPath('migration-history.png'), fullPage: true });
+  await recent.getByRole('button', { name: 'Open' }).click();
+  await expect(page).toHaveURL(/provider=itext7/);
+  await expect(page.getByText('Invoice.cs · 4 lines')).toBeVisible();
+});
+
+test('Migration workspace: report images are listed and an uploaded image is embedded', async ({ page }) => {
+  await fixture(page, true);
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: { id: owner, username: 'synthetic', email: 'synthetic@example.test',
+    displayName: 'Synthetic account', roles: ['Organization Administrator'], permissions,
+    accountCapabilities: [...capabilities(true), 'migration.report.designer'],
+    organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }], activeOrganizationId: organization, lastLoginAt: null } }));
+  await page.route('**/api/pvad/v1/migrations/catalog**', route => {
+    const url = route.request().url();
+    return route.fulfill({ json: { providers: url.includes('domain=report') ? [
+      { providerKey: 'rdl', providerFamily: 'rdl', displayName: 'RDL / SSRS', status: 'full', description: '', domain: 'report', kind: 'designer',
+        requiredPermission: 'designer.migration.report.execute', aliases: ['RdlReport'], hasExamples: true,
+        inputs: [{ id: 'report', mediaType: 'application/xml', fileExtensions: ['.rdl'], supportsText: true, supportsBinary: false }] },
+    ] : [] } });
+  });
+  const uploads: unknown[] = [];
+  await page.route('**/api/pvad/v1/migrations/report/designer/rdl/convert', route => {
+    const resources = route.request().postDataJSON().resources ?? {};
+    uploads.push(resources);
+    const logo = typeof resources['logo'] === 'string';
+    return route.fulfill({ json: {
+      artifacts: [{ id: 'design', content: { name: 'Invoice', pages: [{ id: 'p1', elements: [] }] } }],
+      diagnostics: [{ code: 'CANMIGRDL012', severity: 'Warning', message: "'footer' external image reference was preserved; verify fetch/security behaviour in PVAD.", line: 9, endLine: 9 }],
+      summary: { convertedCount: 4, warningCount: 1, errorCount: 0, totalDiagnostics: 1 },
+      metadata: { images: [
+        { key: 'header', elementId: 'rdl-header', status: 'embedded' },
+        { key: 'logo', elementId: 'rdl-logo', status: logo ? 'provided' : 'missing', providedBy: logo ? 'logo' : null },
+        { key: 'footer', elementId: 'rdl-footer', status: 'external', reference: 'C:\\Reports\\footer.png' },
+      ] } } });
+  });
+  await page.route('**/api/templates/render-design', route => route.fulfill({ contentType: 'application/pdf',
+    body: readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfa2b.pdf')) }));
+
+  await page.goto(`${designer}/pdf/migrations/designer`);
+  if (test.info().project.name.includes('mobile')) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+  await expect(page.getByRole('combobox', { name: 'Source' })).toHaveValue('rdl');
+  await page.locator('#mgr-source-file').setInputFiles({ name: 'Invoice.rdl', mimeType: 'application/xml', buffer: Buffer.from('<Report Name="Invoice"/>') });
+  await page.getByRole('button', { name: /^Convert/ }).click();
+
+  const images = page.getByRole('list', { name: 'Images in the report' }).getByRole('listitem');
+  await expect(images).toHaveCount(3);
+  await expect(images.nth(0)).toContainText('embedded in the report');
+  await expect(images.nth(1)).toContainText('missing – upload the image');
+  await expect(images.nth(2)).toContainText('path C:\\Reports\\footer.png – not fetched, upload the image');
+  await expect(page.getByText('2 images missing')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('migration-report-images.png'), fullPage: true });
+
+  await images.nth(1).getByLabel('Upload image for logo').setInputFiles({ name: 'logo.png', mimeType: 'image/png',
+    buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]) });
+  await expect(images.nth(1)).toContainText('embedded from logo.png');
+  await expect(page.getByText('1 image missing')).toBeVisible();
+  expect(uploads).toHaveLength(2);
+  expect(uploads[1]).toEqual({ logo: 'iVBORw0KGgo=' });
+});
 
 test('Create PDF workspace keeps navigation, favorites and primary actions usable', async ({ page }) => {
   await fixture(page, true);
@@ -195,7 +421,9 @@ test('Compact PDF elements preserve search, keyboard favorites, drag and save ro
   const canvasElements = page.locator('.editor-canvas-element:not(.is-shared)');
   await expect(group.locator('.editor-tool-row')).toHaveCount(1);
   const row = await group.locator('.editor-tool-row').boundingBox();
-  expect(row!.height).toBeLessThan(55);
+  // Elements are compact tiles: several per row instead of one tall row each.
+  expect(row!.height).toBeLessThan(80);
+  expect(row!.width).toBeLessThan(90);
   await search.fill('zz-no-element');
   await expect(group).toContainText('No Favorites match this search or document mode.');
   await expect(page.locator('.editor-tool-list')).toContainText('No matching elements');
@@ -280,9 +508,11 @@ test('Create PDF fits the page and keeps manual zoom across layout changes', asy
   await fit.click();
   await assertFits();
   await page.screenshot({ path: test.info().outputPath('create-pdf-fit-page.png'), fullPage: true });
+  // Word is an output mode of the same document and keeps the workspace (zoom, rails, toolbar).
   await page.getByRole('button', { name: 'Word', exact: true }).click();
-  await expect(fit).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Open PVADP project', exact: true })).toBeVisible();
+  await expect(page.locator('.editor-shell--word-output')).toBeVisible();
+  await expect(fit).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download Word', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'PDF', exact: true }).click();
   await expect(element).toHaveCount(1);
   await assertFits();
@@ -310,7 +540,7 @@ test('Contextual PDF inspector keeps editing, disclosures and multiple selection
   await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toBeDisabled();
   await expect(page.locator('.editor-topbar-actions').getByTitle('Page Settings', { exact: true })).toHaveCount(0);
-  const advancedDocument = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Advanced document settings$/ }) });
+  const advancedDocument = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Document and export/ }) });
   await expect(advancedDocument).not.toHaveAttribute('open', '');
   await advancedDocument.locator(':scope > summary').focus();
   await page.keyboard.press('Enter');
@@ -339,8 +569,8 @@ test('Contextual PDF inspector keeps editing, disclosures and multiple selection
 
   await inspector.getByLabel('X', { exact: true }).fill('120');
   await expect(text).toHaveCSS('left', '120px');
-  const primary = inspector.locator('.editor-inspector-primary');
-  const layout = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Position and layout$/ }) });
+  const primary = inspector.locator('.editor-inspector-primary').first();
+  const layout = inspector.locator('details').filter({ has: page.locator('summary', { hasText: /^Position and layout/ }) });
   const primaryBounds = await primary.boundingBox();
   await layout.scrollIntoViewIfNeeded();
   const layoutBounds = await layout.boundingBox();
@@ -361,7 +591,8 @@ test('Contextual PDF inspector keeps editing, disclosures and multiple selection
   await expect(rows).toHaveCount(2);
   await rows.first().click();
   await rows.last().click({ modifiers: ['Shift'] });
-  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  // Selecting already shows the element inspector; clicking the active rail item would collapse it.
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(inspector.getByRole('status')).toHaveText('2 elements selected');
   await expect(inspector.getByLabel('Font size', { exact: true })).toHaveValue('22');
   await expect(inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true })).toHaveCount(0);
@@ -381,10 +612,13 @@ test('Contextual PDF inspector keeps editing, disclosures and multiple selection
     await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
     await expect(inspector.locator('.editor-inspector-group > summary').first()).toBeVisible();
   }
+  // Word keeps the workspace inspector (it is an output mode of the same document).
   await page.locator('.editor-doc-mode-toggle button').nth(1).click();
-  await expect(inspector.locator('.editor-inspector-group')).toHaveCount(0);
+  await expect(page.locator('.editor-shell--word-output')).toBeVisible();
+  await expect(inspector.locator('.editor-inspector-group').first()).toBeVisible();
   await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(2);
-  await expect(page.locator('.editor-topbar-actions .editor-icon-button--pending')).toBeVisible();
+  // Unexported page settings are marked on the "Page" rail item in the workspace.
+  await expect(page.locator('.editor-inspector-panel [data-rail-item="page"] .editor-workspace-rail-badge')).toBeVisible();
 });
 
 test('PDF rulers follow document units, orientation, zoom, scrolling and RTL', async ({ page }) => {
@@ -446,8 +680,10 @@ test('PDF rulers follow document units, orientation, zoom, scrolling and RTL', a
   await page.setViewportSize({ width: 1000, height: 900 });
   await checkAlignment(1);
   expect((await page.locator('.editor-page-scale-frame').boundingBox())!.height).toBeGreaterThan(100);
+  // Rulers stay in Word output mode as well.
   await page.locator('.editor-doc-mode-toggle button').nth(1).click();
-  await expect(horizontal).toHaveCount(0);
+  await expect(page.locator('.editor-shell--word-output')).toBeVisible();
+  await expect(horizontal).toHaveCount(1);
 });
 
 test('Workspace toolbar preserves design state across views and exports the current PDF', async ({ page }) => {
@@ -498,10 +734,17 @@ test('Workspace toolbar preserves design state across views and exports the curr
   await views.getByRole('button', { name: 'Design', exact: true }).click();
   await expect(content).toHaveValue('Toolbar retained text');
   await expect(page.locator('.editor-stage-zoom > span')).toHaveText(zoom);
+  // "Code" shows the design read-only and stays in Create PDF (no redirect to "PDF with Code").
   await views.getByRole('button', { name: 'Code', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`templateId=${id}.*mode=code`));
   await expect(views.getByRole('button', { name: 'Code', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
+  await expect(page).not.toHaveURL(/mode=code/);
+  await expect(page.getByRole('tab', { name: 'JSON', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.editor-code-lines')).toContainText('Toolbar retained text');
+  await expect(page.locator('.monaco-editor')).toHaveCount(0);
+  // Editing is an explicit step into the code workspace, which keeps its draft across view changes.
+  const editInCode = page.getByRole('button', { name: 'Edit in “PDF with Code”', exact: true });
+  await editInCode.click();
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}.*mode=code`));
   await expect(page.locator('.monaco-editor').first()).toBeVisible();
   const editor = await page.locator('.monaco-editor').first().elementHandle();
   await page.locator('.monaco-editor').first().click({ position: { x: 120, y: 25 } });
@@ -511,6 +754,7 @@ test('Workspace toolbar preserves design state across views and exports the curr
   await expect(content).toHaveValue('Toolbar retained text');
   await expect(page.locator('.editor-stage-zoom > span')).toHaveText(zoom);
   await views.getByRole('button', { name: 'Code', exact: true }).click();
+  await editInCode.click();
   expect(await editor!.evaluate(element => element.isConnected)).toBe(true);
   await expect(page.locator('.monaco-editor').first()).toContainText('toolbarDraft');
   await views.getByRole('button', { name: 'Design', exact: true }).click();
@@ -605,13 +849,13 @@ test('Left page navigation preserves thumbnails, page operations and element too
   await tabs.getByRole('button', { name: 'Elements', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Search elements', exact: true })).toBeVisible();
   await expect(page.locator('.editor-tool-group--favorites')).toBeVisible();
-  await page.locator('.editor-tool-mode').getByRole('button', { name: 'Content', exact: true }).click();
+  await tabs.getByRole('button', { name: 'Content', exact: true }).click();
   await expect(page.locator('.editor-content-library')).toBeVisible();
   await tabs.getByRole('button', { name: 'Pages', exact: true }).click();
+  // In Word mode the pages panel stays; the legacy page strip is not used in the workspace.
   await page.getByRole('button', { name: 'Word', exact: true }).click();
-  await expect(panel).toHaveCount(0);
-  await expect(page.locator('.editor-page-strip')).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Search elements', exact: true })).toBeVisible();
+  await expect(panel).toBeVisible();
+  await expect(page.locator('.editor-page-strip')).toHaveCount(0);
 });
 
 test('PDF status bar follows the active page and stays visible through layout changes', async ({ page }) => {
@@ -619,7 +863,7 @@ test('PDF status bar follows the active page and stays visible through layout ch
   await fixture(page, true);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${designer}/pdf/create`);
-  const status = page.locator('.editor-pdf-statusbar');
+  const status = page.locator('.editor-workspace-host .editor-pdf-statusbar');
   const inspector = page.locator('.editor-inspector-panel');
   const tabs = page.getByRole('group', { name: 'Left panels', exact: true });
   await expect(status).toContainText('Page 1 of 1');
@@ -656,6 +900,9 @@ test('PDF status bar follows the active page and stays visible through layout ch
   expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(801);
   await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Preview', exact: true }).click();
   await expect(status).toBeHidden();
+  // The preview has its own status bar in the same place.
+  await expect(page.locator('.editor-preview-workspace .editor-pdf-statusbar')).toContainText('Page 1 of 2');
+  await expect(page.locator('.editor-preview-workspace .editor-pdf-statusbar')).toBeInViewport();
   await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
   await expect(status).toContainText('Page 1 of 2');
   for (const [language, label] of [['de', 'Seite 1 von 2'], ['fr', 'Page 1 sur 2'], ['es', 'Página 1 de 2'], ['it', 'Pagina 1 di 2'], ['ar', 'الصفحة 1 من 2']]) {
@@ -678,8 +925,10 @@ test('PDF status bar follows the active page and stays visible through layout ch
   await page.screenshot({ path: test.info().outputPath('create-pdf-statusbar.png'), fullPage: true });
   await page.setViewportSize({ width: 1000, height: 900 });
   await expect(status).toBeInViewport();
+  // The status bar stays in Word output mode and names the output.
   await page.locator('.editor-doc-mode-toggle button').nth(1).click();
-  await expect(status).toHaveCount(0);
+  await expect(status.locator('.editor-output-status.is-word')).toContainText('Word (.docx)');
+  await expect(status).toBeInViewport();
 });
 
 for (const company of [false, true]) {
@@ -705,7 +954,11 @@ for (const company of [false, true]) {
     }
     await page.screenshot({ path: test.info().outputPath('pdf-import-policy.png'), fullPage: true });
     await page.goto(`${designer}/pdf/migrations/code`);
-    await expect(page.getByRole('heading', { name: 'Admin approval required' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'PDF code: approval needed' })).toBeVisible();
+    if (test.info().project.name.includes('mobile')) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+    await page.getByRole('button', { name: 'Request approval' }).click();
+    await expect(page.getByLabel('Framework')).toHaveValue('itext7');
+    await expect(page.getByRole('link', { name: 'Back to Migration overview' })).toHaveAttribute('href', '/pdf/migrations');
   });
 
   test(`${company ? 'company' : 'private'}: Account renewal offers the successor download`, async ({ page }) => {
@@ -1044,7 +1297,7 @@ test('Common PDF properties preserve individual styles, locks and a single undo 
   const rows = page.locator('.editor-tool-panel .editor-layer-row');
   await rows.nth(0).click(); await rows.nth(1).click({ modifiers: ['Shift'] }); await rows.nth(2).click({ modifiers: ['Shift'] });
   const inspector = page.locator('.editor-inspector-panel');
-  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
   const size = inspector.getByLabel('Font size', { exact: true });
   await expect(size).toHaveAttribute('placeholder', 'Mixed values');
   await expect(inspector.getByRole('status')).toHaveText('3 elements selected');
@@ -1129,7 +1382,7 @@ test('Focus restores personal panels and named history supports jumps and new br
   await history.getByRole('button', { name: /^1\. Add element/ }).click();
   await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Layers', exact: true }).click();
   await page.locator('.editor-tool-panel .editor-layer-row').first().click();
-  await inspector.getByRole('button', { name: 'Element', exact: true }).click();
+  await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await inspector.getByPlaceholder('Text content or {{KEY}}', { exact: true }).fill('New history branch');
   expect((await read()).redo).toBe(0);
   await expect(page.getByTitle('Redo (⌘⇧Z)', { exact: true })).toBeDisabled();
@@ -1193,3 +1446,958 @@ for (const language of ['en', 'de', 'fr', 'es', 'it', 'ar']) {
     });
   }
 }
+
+test('Icon rails collapse and reopen both workspace panels and remember the choice', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  const left = page.getByRole('group', { name: 'Left panels', exact: true });
+  const right = page.getByRole('group', { name: 'Properties view', exact: true });
+  const leftBody = page.locator('.editor-tool-panel > .editor-panel-body');
+  const rightBody = page.locator('.editor-inspector-panel > .editor-panel-body');
+  const stageWidth = async () => (await page.locator('.editor-stage').boundingBox())!.width;
+  const openWidth = await stageWidth();
+
+  // Clicking the active rail item collapses the panel; the rail itself stays.
+  await expect(left.getByRole('button', { name: 'Elements', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await left.getByRole('button', { name: 'Elements', exact: true }).click();
+  await expect(leftBody).toBeHidden();
+  await expect(left).toBeVisible();
+  await expect(left.getByRole('button', { name: 'Elements', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  // Another item reopens the panel with that content.
+  await left.getByRole('button', { name: 'Layers', exact: true }).click();
+  await expect(leftBody).toBeVisible();
+  await expect(page.locator('.editor-tool-panel .editor-panel-heading')).toContainText('Layers');
+  // The collapse button closes it as well.
+  await page.locator('.editor-tool-panel').getByRole('button', { name: 'Collapse panel', exact: true }).click();
+  await expect(leftBody).toBeHidden();
+
+  await expect(right.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await right.getByRole('button', { name: 'Page', exact: true }).click();
+  await expect(rightBody).toBeHidden();
+  await expect(right.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(stageWidth).toBeGreaterThan(openWidth + 400);
+  const collapsedWidth = await stageWidth();
+  await page.screenshot({ path: test.info().outputPath('create-pdf-rails-collapsed.png'), fullPage: true });
+
+  // The choice survives a reload, and the rails reopen each side.
+  await page.reload();
+  await expect(leftBody).toBeHidden();
+  await expect(rightBody).toBeHidden();
+  await right.getByRole('button', { name: 'Page', exact: true }).click();
+  await expect(rightBody).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Landscape', exact: true })).toBeVisible();
+  await left.getByRole('button', { name: 'Content', exact: true }).click();
+  await expect(page.locator('.editor-content-library')).toBeVisible();
+  await expect(left.getByRole('button', { name: 'Content', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(stageWidth).toBeLessThan(collapsedWidth - 400);
+});
+
+test('Quick format bar edits the selection above the canvas and hides while dragging', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ undoStack: [], redoStack: [], currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [
+      { id: 'quick-page', elements: [
+        { id: 'qa', name: 'Title', type: 'text', content: 'Title', x: 80, y: 160, width: 200, height: 40, style: { fontSize: 18 } },
+        { id: 'qb', name: 'Subtitle', type: 'text', content: 'Subtitle', x: 80, y: 220, width: 200, height: 30, style: { fontSize: 12, fontWeight: 'bold' } },
+      ] }] } });
+  });
+  const read = () => page.evaluate(async () => { const s = (await import('/src/store.ts')).useEditorStore.getState(); return { elements: s.currentTemplate!.pages[0].elements, undo: s.undoStack.length }; });
+  const bar = page.getByRole('toolbar', { name: 'Quick format', exact: true });
+  const title = page.locator('.editor-canvas-element[data-element-id="qa"]');
+  await expect(bar).toHaveCount(0);
+  await title.click();
+  await expect(bar).toBeVisible();
+  // The bar sits above the selected element.
+  const barBox = (await bar.boundingBox())!, titleBox = (await title.boundingBox())!;
+  expect(barBox.y + barBox.height).toBeLessThanOrEqual(titleBox.y);
+
+  await bar.getByRole('button', { name: 'Bold', exact: true }).click();
+  expect((await read()).elements[0].style.fontWeight).toBe('bold');
+  expect((await read()).undo).toBe(1);
+  await expect(bar.getByRole('button', { name: 'Bold', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const size = bar.getByRole('spinbutton', { name: 'Font size', exact: true });
+  await size.fill('30'); await size.press('Escape');
+  expect((await read()).elements[0].style.fontSize).toBe(18);
+  await size.fill('24'); await size.press('Enter');
+  expect((await read()).elements[0].style.fontSize).toBe(24);
+  expect((await read()).undo).toBe(2);
+  await bar.getByRole('button', { name: 'Center', exact: true }).click();
+  expect((await read()).elements[0].style.textAlign).toBe('center');
+
+  // "More properties" opens the collapsed element inspector.
+  const rail = page.getByRole('group', { name: 'Properties view', exact: true });
+  await rail.getByRole('button', { name: 'Element', exact: true }).click();
+  await expect(page.locator('.editor-inspector-panel > .editor-panel-body')).toBeHidden();
+  await bar.getByRole('button', { name: 'More properties', exact: true }).click();
+  await expect(page.locator('.editor-inspector-panel > .editor-panel-body')).toBeVisible();
+  await expect(rail.getByRole('button', { name: 'Element', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+  // Mixed selection: bold shows "mixed"; grouping is available.
+  await page.locator('.editor-canvas-element[data-element-id="qb"]').click({ modifiers: ['Shift'] });
+  await expect(bar.getByRole('button', { name: 'Bold', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(bar.getByRole('spinbutton', { name: 'Font size', exact: true })).toHaveValue('');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-quick-format.png'), fullPage: true });
+
+  // The bar disappears while an element is dragged and returns afterwards.
+  const box = (await title.boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + 20); await page.mouse.down();
+  await page.mouse.move(box.x + 60, box.y + 40, { steps: 4 });
+  await expect(bar).toHaveCount(0);
+  await page.mouse.up();
+  await expect(bar).toBeVisible();
+
+  await bar.getByRole('button', { name: 'Group', exact: true }).click();
+  await expect.poll(async () => (await page.evaluate(async () => (await import('/src/store.ts')).useEditorStore.getState().currentTemplate!.pages[0].layerTree?.[0]?.kind))).toBe('group');
+});
+
+test('Toolbar controls share one height and auto-save can be switched off per account', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  let writes = 0;
+  const saved = (revision: number) => ({ id: 'synthetic-draft', name: 'Untitled document', description: null, tags: [], status: 'Draft', revision,
+    designDocument: {}, checksum: 'c', schemaVersion: '1.0', designerVersion: '1.0.0', publishedVersionId: null, updatedAt: new Date().toISOString() });
+  await page.route('**/api/pvad/v1/designer/templates', route => route.request().method() === 'POST'
+    ? (writes++, route.fulfill({ json: saved(1) })) : route.fallback());
+  await page.route('**/api/pvad/v1/designer/templates/*/draft', route => { writes++; return route.fulfill({ json: saved(writes + 1) }); });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+
+  // Every interactive control in the toolbar row is 32 px high (measured after the entrance animation).
+  const measure = () => page.locator('.editor-topbar').evaluate(bar => [...bar.querySelectorAll<HTMLElement>(
+    '.editor-brand > button, .editor-topbar-actions > button, .editor-topbar-actions > details > summary, .editor-topbar-actions .editor-icon-button, .editor-topbar-actions .editor-primary-button, .editor-doc-mode-toggle, .editor-view-switch')]
+    .filter(element => element.getBoundingClientRect().width > 0)
+    .map(element => `${element.getAttribute('aria-label') || element.className || element.textContent?.trim()}=${Math.round(element.getBoundingClientRect().height)}`));
+  await expect.poll(async () => (await measure()).filter(entry => !entry.endsWith('=32'))).toEqual([]);
+  expect((await measure()).length).toBeGreaterThan(8);
+
+  const toggle = page.getByRole('switch', { name: 'Auto-save', exact: true });
+  await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await page.getByRole('button', { name: /single line text block/i }).first().click();
+  await page.waitForTimeout(2600);
+  expect(writes).toBe(0);
+  await expect(page.getByRole('status').filter({ hasText: /^Unsaved changes$/ })).toBeVisible();
+  const save = page.getByRole('button', { name: /^Save/ });
+  await expect(save).toBeVisible();
+  await expect(save).toHaveCSS('height', '32px');
+  await page.locator('.editor-page-viewport').focus();
+  await page.keyboard.press('Control+s');
+  await expect.poll(() => writes).toBe(1);
+  await expect(page.getByRole('status').filter({ hasText: /^Saved$/ })).toBeVisible();
+  await expect(page.locator('.editor-save-time')).toBeVisible();
+  await expect(save).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-toolbar-autosave.png'), fullPage: false });
+
+  // The preference belongs to the account and survives a reload.
+  await page.reload();
+  await expect(page.getByRole('switch', { name: 'Auto-save', exact: true })).toHaveAttribute('aria-checked', 'false');
+  await page.getByRole('switch', { name: 'Auto-save', exact: true }).click();
+  await expect(page.getByRole('switch', { name: 'Auto-save', exact: true })).toHaveAttribute('aria-checked', 'true');
+});
+
+test('Preview uses the workspace frame with page thumbnails, one export menu and a fitted page', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [
+      { id: 'pv-1', elements: [{ id: 'pv-a', name: 'A', type: 'text', content: 'First page', x: 60, y: 60, width: 200, height: 30 }] },
+      { id: 'pv-2', elements: [{ id: 'pv-b', name: 'B', type: 'text', content: 'Second page', x: 60, y: 60, width: 200, height: 30 }] },
+    ] } });
+  });
+  const views = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await views.getByRole('button', { name: 'Preview', exact: true }).click();
+  const shell = page.locator('.editor-preview-workspace');
+  await expect(shell).toBeVisible();
+  await expect(views.getByRole('button', { name: 'Preview', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: /^Preview: / })).toBeAttached();
+  // One toolbar, one export button, no extra back link.
+  await expect(page.locator('.editor-topbar:visible')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /Back to editor/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Download PDF', exact: true })).toHaveCount(0);
+  const exportButton = page.getByRole('button', { name: 'Export', exact: true });
+  await expect(exportButton).toHaveCSS('height', '32px');
+  await exportButton.hover();
+  await expect(exportButton).not.toHaveCSS('background-color', 'rgb(16, 86, 187)');
+  await exportButton.click();
+  await expect(page.getByRole('button', { name: /Export PDF/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.editor-preview-export-menu')).toHaveCount(0);
+  await expect(exportButton).toBeFocused();
+
+  // The first page fits into the stage.
+  await expect(page.getByRole('button', { name: 'Fit page', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.locator('.editor-preview-stage').evaluate(stage => {
+    const paper = stage.querySelector('[data-parity-page="1"]')!.getBoundingClientRect(), box = stage.getBoundingClientRect();
+    return paper.top >= box.top && paper.bottom <= box.bottom + 1 && paper.left >= box.left && paper.right <= box.right + 1;
+  })).toBe(true);
+
+  // Thumbnails jump between pages; the status bar follows.
+  const thumbs = page.locator('.editor-preview-thumbs button');
+  await expect(thumbs).toHaveCount(2);
+  await thumbs.nth(1).click();
+  await expect(shell.locator('.editor-pdf-statusbar')).toContainText('Page 2 of 2');
+  await expect(thumbs.nth(1)).toHaveAttribute('aria-current', 'page');
+
+  // Document info opens from the right rail; the notice can be dismissed; both are remembered.
+  const info = page.locator('.editor-preview-info > .editor-panel-body');
+  await expect(info).toBeHidden();
+  await page.getByRole('group', { name: 'Document panel', exact: true }).getByRole('button', { name: 'Document', exact: true }).click();
+  await expect(info).toBeVisible();
+  await expect(info).toContainText('2');
+  await page.getByRole('button', { name: 'Hide notice', exact: true }).click();
+  await expect(page.locator('.editor-preview-notice')).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-preview-workspace.png'), fullPage: false });
+  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  await views.getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(page.locator('.editor-preview-info > .editor-panel-body')).toBeVisible();
+  await expect(page.locator('.editor-preview-notice')).toHaveCount(0);
+});
+
+test('Code view shows the design read-only as JSON and C# without leaving Create PDF', async ({ page, context }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Keep the synthetic draft untouched by automatic saves.
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  const conversions: { target: string; source: string }[] = [];
+  await page.route('**/code-workspace/convert', route => {
+    const body = route.request().postDataJSON();
+    conversions.push({ target: body.targetLanguage, source: body.source });
+    const generated = ['// Generated by PVAD.', 'var document = new PvadPdfCodeBuilder();', 'var page1 = document.AddPage();', '// element cv-a', 'page1.Add(first);',
+      '// element cv-b', 'page1.Add(second);', `// variant ${body.targetLanguage}`, 'return document.Build();'].join('\n');
+    return route.fulfill({ json: { sourceLanguage: 'json', targetLanguage: body.targetLanguage, fidelity: 'exact', documentFidelity: 'exact', sourcePreservation: 'exact',
+      generatedSource: generated, canonicalDesign: null, diagnostics: [], sourceChecksum: 'x', resultChecksum: 'y', canonicalChecksum: 'z',
+      sourceMap: [{ elementId: 'cv-a', language: body.targetLanguage, startLine: 4, startColumn: 1, endLine: 5, endColumn: 20 },
+        { elementId: 'cv-b', language: body.targetLanguage, startLine: 6, startColumn: 1, endLine: 7, endColumn: 20 }] } });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, name: 'Code View Sample',
+      persistence: { id: 'code-view-template', revision: 1, status: 'Draft' }, sharedElements: [], pages: [{ id: 'cv-page', elements: [
+        { id: 'cv-a', name: 'First', type: 'text', content: 'First text', x: 40, y: 40, width: 200, height: 30 },
+        { id: 'cv-b', name: 'Second', type: 'text', content: 'Second text', x: 40, y: 120, width: 200, height: 30 },
+      ] }] } });
+  });
+  await page.locator('.editor-canvas-element[data-element-id="cv-b"]').click();
+  const views = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await views.getByRole('button', { name: 'Code', exact: true }).click();
+
+  await expect(page).not.toHaveURL(/mode=code/);
+  await expect(page.locator('a[href="/pdf/create"]')).toHaveClass(/is-active/);
+  const lines = page.locator('.editor-code-lines');
+  await expect(lines).toContainText('"id": "cv-b"');
+  // The element selected in the design is highlighted, and the status bar names it.
+  await expect(page.locator('.editor-code-line.is-selected').filter({ hasText: '"cv-b"' })).toHaveCount(1);
+  await expect(page.locator('.editor-code-statusbar')).toContainText('Selected: Second');
+  // The outline jumps to an element.
+  const outline = page.locator('.editor-code-outline-list');
+  await outline.getByRole('button', { name: /^First/ }).click();
+  await expect(page.locator('.editor-code-line.is-focus')).toHaveCount(1);
+  await expect(page.locator('.editor-code-line.is-focus').locator('xpath=following-sibling::div[1]')).toContainText('"cv-a"');
+  // Search reports matches and steps through them.
+  const search = page.getByRole('searchbox', { name: 'Search in code', exact: true });
+  await search.fill('Second');
+  await expect(page.locator('.editor-code-search')).toContainText('1/2');
+  await search.press('Enter');
+  await expect(page.locator('.editor-code-search')).toContainText('2/2');
+  // Copy and download the JSON.
+  await page.getByRole('button', { name: 'Copy', exact: true }).click();
+  await expect(page.locator('.pvad-toast')).toContainText('Code copied.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('"cv-a"');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download .json', exact: true }).click();
+  expect((await download).suggestedFilename()).toBe('Code-View-Sample.json');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-code-view-json.png'), fullPage: false });
+
+  // C#: the PDF builder by default, other variants on request; nothing is editable.
+  await page.getByRole('tab', { name: 'C#', exact: true }).click();
+  await expect(lines).toContainText('PvadPdfCodeBuilder');
+  expect(conversions.at(-1)!.target).toBe('csharpPdf');
+  expect(conversions.at(-1)!.source).toContain('"cv-b"');
+  // The outline chose "First" above, so its C# lines are highlighted.
+  await expect(page.locator('.editor-code-line.is-selected')).toHaveCount(2);
+  await expect(page.locator('.editor-code-line.is-selected').first()).toContainText('element cv-a');
+  await page.getByRole('combobox', { name: 'C# variant', exact: true }).selectOption('csharpModel');
+  await expect(lines).toContainText('variant csharpModel');
+  await expect(page.getByRole('button', { name: 'Download .cs', exact: true })).toBeEnabled();
+  await expect(page.locator('.editor-code-panel textarea, .editor-code-panel [contenteditable="true"], .monaco-editor')).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('create-pdf-code-view-csharp.png'), fullPage: false });
+});
+
+test('Word output mode keeps the workspace and explains what changes in .docx and in PDF', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  let wordExports = 0;
+  await page.route('**/api/export?format=word', route => { wordExports++; return route.fulfill({
+    contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    headers: { 'Content-Disposition': 'attachment; filename="offer.docx"' }, body: Buffer.from('PK synthetic docx') }); });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [{ id: 'word-page', elements: [
+      { id: 'w-text', name: 'Title', type: 'text', content: 'Offer', x: 40, y: 40, width: 200, height: 30 },
+      { id: 'w-sign', name: 'Signature', type: 'signature', signatureLabel: 'Signature', x: 40, y: 300, width: 240, height: 50 },
+      { id: 'w-mark', name: 'Marker', type: 'highlight', x: 40, y: 100, width: 120, height: 20 },
+      { id: 'w-note', name: 'Footnote', type: 'footnote', footnoteText: 'Prices excl. VAT', content: 'Prices excl. VAT', x: 40, y: 700, width: 240, height: 20 },
+    ] }] } });
+  });
+  const rail = page.getByRole('group', { name: 'Properties view', exact: true });
+  const status = page.locator('.editor-workspace-host .editor-pdf-statusbar');
+
+  // PDF mode: only the Word-only footnote is reported.
+  await expect(rail.getByRole('button', { name: 'PDF', exact: true })).toBeVisible();
+  await expect(status).toContainText('1 PDF note');
+  await expect(page.locator('.editor-canvas-element[data-element-id="w-note"]')).toHaveClass(/is-output-missing/);
+
+  await page.getByRole('button', { name: 'Word', exact: true }).click();
+  await expect(page.locator('.editor-shell--word-output')).toBeVisible();
+  await expect(page.locator('.editor-tool-panel')).toBeVisible();
+  await expect(status).toContainText('Output: Word (.docx)');
+  await expect(status).toContainText('2 Word notes');
+  await expect(page.locator('.editor-canvas-element[data-element-id="w-sign"]')).toHaveClass(/is-output-simplified/);
+  await expect(page.locator('.editor-canvas-element[data-element-id="w-mark"]')).toHaveClass(/is-output-placeholder/);
+  await expect(page.locator('.editor-canvas-element[data-element-id="w-note"]')).toHaveClass(/is-output-native/);
+  await expect(page.locator('.editor-tool-output').first()).toBeVisible();
+
+  // The compatibility panel lists the differences and selects elements without closing.
+  await rail.getByRole('button', { name: 'Word', exact: true }).click();
+  const panel = page.locator('.editor-output-panel');
+  await expect(panel).toContainText('Simplified (1)');
+  await expect(panel).toContainText('Placeholder only (1)');
+  await panel.getByRole('button', { name: /^Signature/ }).click();
+  await expect(page.locator('.editor-canvas-element[data-element-id="w-sign"]')).toHaveClass(/is-selected/);
+  await expect(panel).toBeVisible();
+  await expect(page.locator('.editor-canvas-element[data-element-id="w-sign"] .editor-output-badge')).toHaveText('≈ In Word as text line');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-word-mode.png'), fullPage: false });
+
+  // Direct .docx download plus the arrow for other formats, which sits to the right of the button.
+  const mainBox = (await page.getByRole('button', { name: 'Download Word', exact: true }).boundingBox())!;
+  const arrowBox = (await page.getByRole('button', { name: 'More export formats', exact: true }).boundingBox())!;
+  expect(arrowBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width - 1);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download Word', exact: true }).click();
+  await download;
+  expect(wordExports).toBe(1);
+  await page.getByRole('button', { name: 'More export formats', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // The preview tells that Word output may differ.
+  await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(page.locator('.editor-preview-notice')).toContainText('The Word document may differ from this preview.');
+});
+
+test('Content panel filters, previews and inserts blocks at the next free spot', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  const setPage = (elements: unknown[]) => page.evaluate(async list => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [{ id: 'content-page', elements: list as never }] } });
+  }, elements);
+  const read = () => page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    return { margins: state.pageSettings.margins, current: state.currentPageIndex, pages: state.currentTemplate!.pages.map(item => item.elements.map(element => ({ id: element.id, type: element.type, x: element.x, y: element.y }))) };
+  });
+  await setPage([{ id: 'c-title', name: 'Title', type: 'text', content: 'Offer', x: 48, y: 48, width: 300, height: 30 }]);
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Content', exact: true }).click();
+  const panel = page.locator('.editor-content-panel');
+  await expect(panel.locator('.editor-content-total')).toHaveText('26');
+  await expect(panel.getByRole('button', { name: /Forms/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.locator('[data-content-open="form-address"]')).toContainText('5 fields');
+
+  // Search marks the match and opens every group with results.
+  await panel.getByRole('textbox', { name: 'Search content' }).fill('header');
+  await expect(panel.locator('[data-content-open="invoice-header"] mark')).toHaveText('header');
+  await expect(panel.locator('[data-content-open="invoice-header"]')).toContainText('3 texts · 2 data fields');
+  await panel.getByRole('button', { name: 'Clear search' }).click();
+
+  // Kind and category filters combine; counts never lead to an empty list; chips remove filters one by one.
+  await panel.getByRole('radio', { name: 'Pages' }).click();
+  await panel.getByRole('button', { name: 'Filter', exact: true }).click();
+  const popover = panel.locator('.editor-content-filter-popover');
+  await expect(popover.getByRole('checkbox', { name: /Reports/ })).toBeVisible();
+  await expect(popover.locator('label', { hasText: 'Reports' }).locator('small')).toHaveText('2');
+  await expect(popover.getByText('Complete in Word')).toHaveCount(0);
+  await popover.getByRole('checkbox', { name: /Reports/ }).check();
+  await popover.getByRole('button', { name: 'Show 2' }).click();
+  await expect(popover).toBeHidden();
+  await expect(panel.locator('.editor-content-count')).toHaveText('2 results');
+  await expect(panel.locator('.editor-content-filter-badge')).toHaveText('1');
+  await expect(panel.locator('[data-content-open="report-kit"]')).toContainText('3 pages');
+  await panel.getByRole('button', { name: 'Remove filter “Reports”' }).click();
+  await expect(panel.locator('.editor-content-filter-badge')).toHaveCount(0);
+  await panel.getByRole('radio', { name: 'All' }).click();
+
+  // A click opens the details beside the panel and shows where the block will land.
+  await panel.getByRole('button', { name: /Invoices/ }).click();
+  await panel.locator('[data-content-open="invoice-header"]').click();
+  const card = page.getByRole('dialog', { name: 'Invoice header' });
+  await expect(card).toBeVisible();
+  await expect(card.getByRole('radio', { name: 'Automatic' })).toHaveAttribute('aria-checked', 'true');
+  await expect(card.getByText('Below “Title” on page 1')).toBeVisible();
+  await expect(card.locator('.editor-content-token').first()).toHaveText('invoice.number');
+  const ghost = page.locator('.editor-content-ghost');
+  await expect(ghost).toBeVisible();
+  const cardBox = (await card.boundingBox())!;
+  const panelBox = (await page.locator('.editor-tool-panel').boundingBox())!;
+  expect(cardBox.x).toBeGreaterThanOrEqual(panelBox.x + panelBox.width - 1);
+  // The page moves aside: the card does not cover the placement outline.
+  await expect.poll(async () => (await ghost.boundingBox())!.x).toBeGreaterThan(cardBox.x + cardBox.width);
+  await expect(ghost).toHaveCSS('top', '90px');
+  await card.getByRole('radio', { name: 'Page center' }).click();
+  await expect(card.getByText('In the center of page 1')).toBeVisible();
+  await expect(ghost).toHaveCSS('top', `${(842 - 48) / 2}px`);
+  await card.getByRole('radio', { name: 'Automatic' }).click();
+  await expect(ghost).toHaveCSS('top', '90px');
+  await page.screenshot({ path: test.info().outputPath('content-detail.png') });
+  await card.getByRole('button', { name: 'Insert content' }).click();
+  await expect(card).toBeHidden();
+  await expect(ghost).toHaveCount(0);
+  const afterInsert = await read();
+  const inserted = afterInsert.pages[0].filter(element => element.id !== 'c-title');
+  expect(inserted).toHaveLength(3);
+  expect(Math.min(...inserted.map(element => element.x))).toBe(afterInsert.margins.left);
+  expect(Math.min(...inserted.map(element => element.y))).toBe(48 + 30 + 12);
+  await expect(panel.getByRole('region', { name: 'Recently used' }).locator('[data-content-open="invoice-header"]')).toBeVisible();
+
+  // Keyboard: arrows move between tiles, Escape closes the card and returns focus.
+  await panel.locator('[data-content-open="form-address"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(panel.locator('[data-content-open="form-contact"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Contact block' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(panel.locator('[data-content-open="form-contact"]')).toBeFocused();
+
+  // Collapsing the panel closes its card and removes the outline.
+  await panel.locator('[data-content-open="form-contact"]').click();
+  await expect(page.getByRole('dialog', { name: 'Contact block' })).toBeVisible();
+  await page.locator('.editor-tool-panel').getByRole('button', { name: 'Collapse panel', exact: true }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(ghost).toHaveCount(0);
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Content', exact: true }).click();
+
+  // A full page offers a new page instead of overlapping existing content.
+  await setPage([{ id: 'c-full', name: 'Body', type: 'text', content: 'Body', x: 48, y: 48, width: 499, height: 740 }]);
+  await panel.locator('[data-content-open="invoice-items"]').click();
+  const full = page.getByRole('dialog', { name: 'Invoice items' });
+  await expect(full.getByText('No more room on page 1.')).toBeVisible();
+  await expect(full.getByRole('button', { name: 'Insert content' })).toBeDisabled();
+  await page.screenshot({ path: test.info().outputPath('content-full.png') });
+  await full.getByRole('button', { name: 'On a new page' }).click();
+  const afterNewPage = await read();
+  expect(afterNewPage.pages).toHaveLength(2);
+  expect(afterNewPage.current).toBe(1);
+  expect(afterNewPage.pages[1]).toEqual([expect.objectContaining({ type: 'table', x: afterNewPage.margins.left, y: afterNewPage.margins.top })]);
+
+  // Dragging places the block where it is dropped.
+  await setPage([]);
+  const target = page.locator('.editor-page');
+  const targetBox = (await target.boundingBox())!;
+  await panel.locator('[data-content-open="form-contact"]').dragTo(target, { targetPosition: { x: targetBox.width / 2, y: targetBox.height / 2 } });
+  await expect.poll(async () => (await read()).pages[0].length).toBe(3);
+
+  // The compact list is remembered across reloads; Word mode adds the Word filter and markers.
+  await panel.getByRole('button', { name: 'List', exact: true }).click();
+  await expect(panel.locator('.editor-content-row').first()).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('content-list.png') });
+  await page.reload();
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.getByRole('group', { name: 'Left panels', exact: true }).getByRole('button', { name: 'Content', exact: true }).click();
+  await expect(page.locator('.editor-content-panel .editor-content-row').first()).toBeVisible();
+  await page.evaluate(async () => { const { useEditorStore } = await import('/src/store.ts'); useEditorStore.getState().setDocumentMode('word'); });
+  await page.locator('.editor-content-panel').getByRole('button', { name: 'Tiles', exact: true }).click();
+  await expect(page.locator('.editor-content-panel [data-content-open="form-address"] .editor-content-word')).toBeVisible();
+  await page.locator('.editor-content-panel').getByRole('button', { name: 'Filter', exact: true }).click();
+  await expect(page.locator('.editor-content-filter-popover').getByRole('checkbox', { name: /Complete in Word/ })).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('content-word-filter.png') });
+});
+
+test('Code view folds JSON and C# blocks, reveals targets and keeps the full code for copying', async ({ page, context }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  await page.route('**/code-workspace/convert', route => {
+    const body = route.request().postDataJSON();
+    const generated = ['// Generated by PVAD.', 'var document = new PvadPdfCodeBuilder();', 'var page1 = document.AddPage(new PageOptions', '{',
+      '    Width = 595,', '    Title = "Offer {",', '});', 'page1.Add(new TextElement', '{', '    Content = "First text",', '});', 'return document.Build();'].join('\n');
+    return route.fulfill({ json: { sourceLanguage: 'json', targetLanguage: body.targetLanguage, fidelity: 'exact', documentFidelity: 'exact', sourcePreservation: 'exact',
+      generatedSource: generated, canonicalDesign: null, diagnostics: [], sourceChecksum: 'x', resultChecksum: 'y', canonicalChecksum: 'z', sourceMap: [] } });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, name: 'Fold Sample',
+      persistence: { id: 'fold-template', revision: 1, status: 'Draft' }, sharedElements: [], pages: [{ id: 'fold-page', elements: [
+        { id: 'cv-a', name: 'First', type: 'text', content: 'First text', x: 40, y: 40, width: 200, height: 30 },
+        { id: 'cv-b', name: 'Second', type: 'text', content: 'Second text', x: 40, y: 120, width: 200, height: 30 },
+      ] }] } });
+  });
+  await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Code', exact: true }).click();
+  const lines = page.locator('.editor-code-lines');
+  const status = page.locator('.editor-code-statusbar');
+  await expect(lines).toContainText('"id": "cv-a"');
+  const elementStart = (id: string) => page.locator(`.editor-code-line:has(+ .editor-code-line:has-text('"id": "${id}"'))`);
+
+  // A chevron beside the line number collapses the element's block to one line with a preview and the hidden count.
+  await lines.hover();
+  await elementStart('cv-a').locator('.editor-code-fold button').click();
+  const foldedA = page.locator('.editor-code-line.is-folded');
+  await expect(foldedA).toHaveCount(1);
+  await expect(foldedA).toContainText('"id": "cv-a"');
+  await expect(foldedA.locator('.editor-code-folded-count')).toHaveText(/^\d+ lines$/);
+  await expect(foldedA.locator('.editor-code-fold button')).toHaveAttribute('aria-expanded', 'false');
+  await expect(lines).not.toContainText('First text');
+  await expect(status).toContainText('1 block collapsed');
+  // Copy still delivers the whole code.
+  await page.getByRole('button', { name: 'Copy', exact: true }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('First text');
+  await page.screenshot({ path: test.info().outputPath('code-fold-element.png') });
+  await foldedA.locator('.editor-code-folded').click();
+  await expect(page.locator('.editor-code-line.is-folded')).toHaveCount(0);
+  await expect(lines).toContainText('First text');
+
+  // Collapse all, expand all, and collapse to a level (level 4 = every element as one line).
+  const tools = page.getByRole('group', { name: 'Code folding', exact: true });
+  await tools.getByRole('button', { name: 'Collapse all', exact: true }).click();
+  await expect(lines).not.toContainText('"cv-a"');
+  expect(await page.locator('.editor-code-line').count()).toBeLessThan(20);
+  await tools.getByRole('button', { name: 'Expand all', exact: true }).click();
+  await expect(page.locator('.editor-code-line.is-folded')).toHaveCount(0);
+  await tools.getByRole('combobox', { name: 'Collapse to level', exact: true }).selectOption('4');
+  await expect(page.locator('.editor-code-line.is-folded').filter({ hasText: '"id": "cv-a"' })).toHaveCount(1);
+  await expect(page.locator('.editor-code-line.is-folded').filter({ hasText: '"id": "cv-b"' })).toHaveCount(1);
+  await page.screenshot({ path: test.info().outputPath('code-fold-level.png') });
+
+  // The outline and the search open the block that hides their target.
+  await page.locator('.editor-code-outline-list').getByRole('button', { name: /^Second/ }).click();
+  await expect(lines).toContainText('Second text');
+  await expect(page.locator('.editor-code-line.is-folded').filter({ hasText: '"id": "cv-b"' })).toHaveCount(0);
+  const search = page.getByRole('searchbox', { name: 'Search in code', exact: true });
+  await search.fill('First text');
+  await expect(page.locator('.editor-code-line.is-folded.is-match')).toHaveCount(1);
+  await search.press('Enter');
+  await expect(lines).toContainText('First text');
+  await search.fill('');
+
+  // Keyboard: ⌘/Ctrl+Alt+[ collapses the block around the focused line, ⌘/Ctrl+Alt+] expands it;
+  // the fold buttons share one tab stop and arrows move between them.
+  await page.locator('.editor-code-line', { hasText: '"content": "First text"' }).click();
+  await lines.focus();
+  await page.keyboard.press('Control+Alt+BracketLeft');
+  await expect(lines).not.toContainText('First text');
+  await page.keyboard.press('Control+Alt+BracketRight');
+  await expect(lines).toContainText('First text');
+  const foldButtons = lines.locator('[data-fold-start]');
+  await expect(lines.locator('[data-fold-start][tabindex="0"]')).toHaveCount(1);
+  await foldButtons.first().focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(foldButtons.nth(1)).toBeFocused();
+
+  // Folding is kept per language while switching between JSON and C#; C# folds braces on their own lines from the statement.
+  await tools.getByRole('button', { name: 'Collapse all', exact: true }).click();
+  await page.getByRole('tab', { name: 'C#', exact: true }).click();
+  await expect(lines).toContainText('PvadPdfCodeBuilder');
+  const builderBlock = page.locator('.editor-code-line', { hasText: 'AddPage(new PageOptions' });
+  await lines.hover();
+  await builderBlock.locator('.editor-code-fold button').click();
+  await expect(builderBlock).toHaveClass(/is-folded/);
+  await expect(builderBlock).toContainText('Width = 595');
+  await expect(builderBlock).toContainText('});');
+  await expect(lines).not.toContainText('Title = "Offer {"');
+  await expect(lines).toContainText('Content = "First text"');
+  await page.screenshot({ path: test.info().outputPath('code-fold-csharp.png') });
+  await page.getByRole('tab', { name: 'JSON', exact: true }).click();
+  await expect(lines).not.toContainText('"cv-a"');
+});
+
+test('Code outline moves the highlighted block and selects the element; code zoom shows more lines', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentTemplate: { ...state.currentTemplate!, name: 'Outline Sample', sharedElements: [], pages: [
+      { id: 'o-page-1', elements: [
+        { id: 'o-a', name: 'First', type: 'text', content: 'First text', x: 40, y: 40, width: 200, height: 30 },
+        { id: 'o-b', name: 'Second', type: 'text', content: 'Second text', x: 40, y: 120, width: 200, height: 30 },
+      ] },
+      { id: 'o-page-2', elements: [{ id: 'o-c', name: 'Third', type: 'text', content: 'Third text', x: 40, y: 40, width: 200, height: 30 }] },
+    ] } });
+  });
+  await page.locator('.editor-canvas-element[data-element-id="o-a"]').click();
+  const views = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await views.getByRole('button', { name: 'Code', exact: true }).click();
+  const selected = page.locator('.editor-code-line.is-selected');
+  await expect(selected.filter({ hasText: '"o-a"' })).toHaveCount(1);
+  const outline = page.locator('.editor-code-outline-list');
+
+  // Clicking another element in the outline moves the highlight, the status bar and aria-current with it.
+  await outline.getByRole('button', { name: /^Second/ }).click();
+  await expect(selected.filter({ hasText: '"o-b"' })).toHaveCount(1);
+  await expect(selected.filter({ hasText: '"o-a"' })).toHaveCount(0);
+  await expect(page.locator('.editor-code-statusbar')).toContainText('Selected: Second');
+  await expect(outline.getByRole('button', { name: /^Second/ })).toHaveAttribute('aria-current', 'true');
+  await expect(outline.getByRole('button', { name: /^First/ })).not.toHaveAttribute('aria-current', 'true');
+  // An element on another page works too, and the design keeps the choice.
+  await outline.getByRole('button', { name: /^Third/ }).click();
+  await expect(selected.filter({ hasText: '"o-c"' })).toHaveCount(1);
+  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  await expect(page.locator('.editor-canvas-element[data-element-id="o-c"]')).toHaveClass(/is-selected/);
+  await views.getByRole('button', { name: 'Code', exact: true }).click();
+  await expect(selected.filter({ hasText: '"o-c"' })).toHaveCount(1);
+
+  // Zoom: buttons in the status bar, keyboard and ⌘/Ctrl + wheel; smaller code shows more lines; remembered.
+  const lines = page.locator('.editor-code-lines');
+  const zoomOut = page.getByRole('button', { name: 'Zoom out code (⌘/Ctrl −)', exact: true });
+  const reset = page.getByRole('button', { name: /^Reset code zoom to 100 %/ });
+  await expect(reset).toHaveText('100%');
+  const lineHeight = () => page.locator('.editor-code-line').first().evaluate(element => element.getBoundingClientRect().height);
+  const before = await lineHeight();
+  await zoomOut.click();
+  await zoomOut.click();
+  await zoomOut.click();
+  await expect(reset).toHaveText('70%');
+  expect(await lineHeight()).toBeLessThan(before * 0.75);
+  await page.screenshot({ path: test.info().outputPath('code-zoom-70.png') });
+  await lines.focus();
+  await page.keyboard.press('Control+=');
+  await expect(reset).toHaveText('80%');
+  await page.keyboard.press('Control+0');
+  await expect(reset).toHaveText('100%');
+  await lines.hover();
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up('Control');
+  await expect(reset).toHaveText('90%');
+  expect(await page.evaluate(() => devicePixelRatio)).toBe(1);
+  for (let index = 0; index < 3; index++) await zoomOut.click();
+  await expect(reset).toHaveText('60%');
+  await expect(zoomOut).toBeDisabled();
+  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  await views.getByRole('button', { name: 'Code', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Reset code zoom to 100 %/ })).toHaveText('60%');
+  await page.getByRole('button', { name: /^Reset code zoom to 100 %/ }).click();
+  await expect(page.getByRole('button', { name: /^Reset code zoom to 100 %/ })).toHaveText('100%');
+});
+
+test('Inspector has one head, Design/Data/Languages tabs, a ⋯ menu and keeps every field inside the panel', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, pageSettings: { ...state.pageSettings, activeLanguages: ['en', 'de'] },
+      currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [
+        { id: 'insp-1', elements: [
+          { id: 'n-title', name: 'Title', type: 'text', content: 'Invoice {{invoice.number}}', x: 48, y: 48, width: 300, height: 40, langOverrides: { de: { x: 60 } } },
+          { id: 'n-table', name: 'Items', type: 'table', x: 48, y: 200, width: 499, height: 150, cellData: [['A', 'B', 'C'], ['1', '2', '3']] },
+        ] },
+        { id: 'insp-2', elements: [{ id: 'n-field', name: 'Customer', type: 'field', fieldLabel: 'Customer', fieldName: 'customer', x: 48, y: 48, width: 250, height: 44 }] },
+      ] } });
+  });
+  const inspector = page.locator('.editor-inspector-panel');
+  const body = inspector.locator('.editor-panel-body');
+  const tabs = inspector.getByRole('tablist', { name: 'Inspector sections' });
+  const read = () => page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    return { pages: state.currentTemplate!.pages.map(item => item.elements.map(element => ({ id: element.id, binding: element.binding, visibleExpression: element.visibleExpression, content: element.content, textDirection: element.textDirection, langOverrides: element.langOverrides }))), page: state.currentPageIndex };
+  });
+
+  // Page head and tabs; the page's Data tab lists data fields and form fields across pages; a click selects.
+  await expect(inspector.locator('.editor-inspector-identity')).toContainText('Page 1 of 2');
+  await expect(tabs.getByRole('tab', { name: 'Design' })).toHaveAttribute('aria-selected', 'true');
+  await tabs.getByRole('tab', { name: /Data/ }).click();
+  await expect(inspector.locator('.editor-data-list').first()).toContainText('invoice.number');
+  await expect(inspector.locator('.editor-data-list').nth(1)).toContainText('customer');
+  await inspector.locator('.editor-data-list').nth(1).getByRole('button', { name: 'Customer' }).click();
+  await expect.poll(async () => (await read()).page).toBe(1);
+  await expect(inspector.locator('input.editor-inspector-identity-name')).toHaveValue('Customer');
+  await expect(tabs.getByRole('tab', { name: /Data/ })).toHaveAttribute('aria-selected', 'true');
+  await page.evaluate(async () => { const { useEditorStore } = await import('/src/store.ts'); useEditorStore.getState().setCurrentPage(0); });
+  await page.locator('.editor-canvas-element[data-element-id="n-title"]').click({ force: true });
+
+  // Element Data tab: placeholders, binding, repetition and condition are written to the element.
+  await expect(inspector.locator('input.editor-inspector-identity-name')).toHaveValue('Title');
+  await expect(inspector.getByRole('radio', { name: 'Placeholder' })).toHaveAttribute('aria-checked', 'true');
+  await inspector.getByRole('combobox', { name: 'Insert data field …' }).fill('customer.name');
+  await inspector.getByRole('button', { name: 'Insert data field', exact: true }).click();
+  await inspector.getByLabel('Only show when').fill('invoice.total > 0');
+  await expect.poll(async () => (await read()).pages[0][0]).toMatchObject({ content: 'Invoice {{invoice.number}} {{customer.name}}', visibleExpression: 'invoice.total > 0' });
+  await expect(tabs.getByRole('tab', { name: /Data/ })).toContainText('3');
+
+  // Languages have their own sidebar entry below Page; the selected element's settings appear there.
+  await expect(tabs.getByRole('tab')).toHaveCount(2);
+  const rail = page.getByRole('group', { name: 'Properties view', exact: true });
+  const rails = await rail.locator('[data-rail-item]').evaluateAll(items => items.map(item => (item as HTMLElement).dataset.railItem));
+  expect(rails.slice(0, 4)).toEqual(['page', 'languages', 'data', 'element']);
+  await rail.getByRole('button', { name: /Languages/ }).click();
+  await expect(inspector.locator('.editor-inspector-heading')).toContainText('Languages');
+  await expect(inspector.getByText('Selected element: Title')).toBeVisible();
+  await inspector.getByRole('radio', { name: 'RTL' }).click();
+  await expect(inspector.locator('.editor-inspector-element-languages .editor-language-list li', { hasText: 'DE' })).toContainText('Position adjusted');
+  await inspector.locator('.editor-inspector-element-languages .editor-language-list li', { hasText: 'DE' }).getByRole('button', { name: 'Reset' }).click();
+  await expect.poll(async () => (await read()).pages[0][0]).toMatchObject({ textDirection: 'rtl', langOverrides: undefined });
+  await page.screenshot({ path: test.info().outputPath('inspector-languages.png') });
+
+  await expect(inspector.locator('.editor-selected-language-chip')).toHaveCount(2);
+  // Design tab: head actions and ⋯ menu replace the old buttons; deleting goes through the menu.
+  await rail.getByRole('button', { name: 'Element', exact: true }).click();
+  await tabs.getByRole('tab', { name: 'Design' }).click();
+  await expect(inspector.getByRole('button', { name: 'Delete element' })).toHaveCount(0);
+  await inspector.getByRole('button', { name: 'Hide in output' }).click();
+  await expect(inspector.getByRole('button', { name: 'Show in output' })).toHaveAttribute('aria-pressed', 'true');
+  await inspector.getByRole('button', { name: 'Show in output' }).click();
+  // Every field stays inside the panel (the position group used to overflow on the right).
+  const panelBox = (await body.boundingBox())!;
+  const overflow = await body.evaluate(element => {
+    const right = element.getBoundingClientRect().right;
+    return [...element.querySelectorAll('input, select, button, textarea')].filter(item => {
+      const box = item.getBoundingClientRect();
+      return box.width > 0 && box.right > right + 1;
+    }).length;
+  });
+  expect(overflow).toBe(0);
+  await page.screenshot({ path: test.info().outputPath('inspector-design.png') });
+
+  // Table: check boxes sit left of their text on the same line.
+  await page.locator('.editor-canvas-element[data-element-id="n-table"]').click({ force: true });
+  const header = inspector.locator('label', { hasText: /^Header row$/ });
+  await header.scrollIntoViewIfNeeded();
+  const boxRect = (await header.locator('input[type="checkbox"]').boundingBox())!;
+  const textRect = (await header.locator('span').boundingBox())!;
+  expect(boxRect.x + boxRect.width).toBeLessThanOrEqual(textRect.x);
+  expect(Math.abs((boxRect.y + boxRect.height / 2) - (textRect.y + textRect.height / 2))).toBeLessThan(6);
+  expect(boxRect.x).toBeGreaterThanOrEqual(panelBox.x);
+  await inspector.getByRole('button', { name: 'More actions' }).click();
+  await expect(inspector.getByRole('menuitem', { name: /Duplicate/ })).toBeFocused();
+  await inspector.getByRole('menuitem', { name: /Delete element/ }).click();
+  await expect.poll(async () => (await read()).pages[0].map(element => element.id)).toEqual(['n-title']);
+
+  // Page: sections collapse from their heading and stay collapsed; reset lives in the page ⋯ menu.
+  await page.keyboard.press('Escape');
+  await expect(inspector.locator('.editor-inspector-identity')).toContainText('Page 1 of 2');
+  const background = inspector.locator('[data-section="pageSettings.background.heading"]');
+  await background.locator('.editor-settings-heading').click();
+  await expect(background).toHaveAttribute('data-collapsed', '');
+  await expect(background.locator('.editor-settings-heading')).toHaveAttribute('aria-expanded', 'false');
+  await background.locator('.editor-settings-heading').press('Enter');
+  await expect(background).not.toHaveAttribute('data-collapsed', '');
+  await expect(inspector.getByRole('button', { name: 'Reset to defaults' })).toHaveCount(0);
+  await inspector.getByRole('button', { name: 'More actions' }).click();
+  await expect(inspector.getByRole('menuitem', { name: 'Apply to all pages' })).toBeVisible();
+  await expect(inspector.getByRole('menuitem', { name: 'Reset to defaults' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(inspector.getByRole('menu')).toHaveCount(0);
+  // Without a selection the Languages entry shows the document languages and a hint.
+  await rail.getByRole('button', { name: /Languages/ }).click();
+  await expect(inspector.locator('.editor-selected-language-chip')).toHaveCount(2);
+  await expect(inspector.getByText('Select an element to edit its language and adjustments.')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('inspector-page-languages.png') });
+});
+
+test('Data binding: sample data, field catalogue, drag to bind, formats, per-language binding and table rows', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentPreviewLanguage: 'en',
+      pageSettings: { ...state.pageSettings, systemLanguage: 'de', activeLanguages: ['de', 'en'] },
+      currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [{ id: 'data-page', elements: [
+        { id: 'd-vat', name: 'VAT', type: 'text', content: 'VAT {{customer.vatId}}', x: 48, y: 400, width: 200, height: 24 },
+        { id: 'd-table', name: 'Items', type: 'table', x: 48, y: 200, width: 400, height: 60, headerRow: true, cellData: [['Item', 'Qty'], ['', '']] },
+      ] }] } });
+  });
+  const inspector = page.locator('.editor-inspector-panel');
+  const rail = page.getByRole('group', { name: 'Properties view', exact: true });
+  const read = () => page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    return { elements: state.currentTemplate!.pages[0].elements, dataSource: state.pageSettings.dataSource };
+  });
+
+  // The Data entry sits below Languages; without samples it opens the JSON editor.
+  const order = await rail.locator('[data-rail-item]').evaluateAll(items => items.map(item => (item as HTMLElement).dataset.railItem));
+  expect(order.slice(0, 4)).toEqual(['page', 'languages', 'data', 'element']);
+  await rail.getByRole('button', { name: /^Data/ }).click();
+  await expect(inspector.locator('.editor-inspector-heading')).toContainText('Data');
+  await inspector.getByLabel('Sample data (JSON)').fill('{ "product": { "name": { "de": "Beratung", "en": "Consulting" }, "price": 1284.5 }, "items": [ { "label": { "de": "Lizenz", "en": "License" }, "qty": 2 } ] }');
+  await inspector.getByRole('button', { name: 'Apply' }).click();
+  const tree = inspector.locator('.editor-data-tree');
+  await expect(tree.locator('[data-field="product.name"]').getByRole('button', { name: 'translatable' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(tree.locator('[data-field="items[]"]')).toContainText('List');
+  await expect.poll(async () => (await read()).dataSource?.fields.map(field => field.path)).toContain('items[].qty');
+  // The check names the value that is missing in the sample.
+  await expect(inspector.locator('[data-language="en"]')).toContainText('customer.vatId: no value');
+  await expect(inspector.getByText('Used in the document, not in the fields')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('data-panel.png') });
+
+  // Dragging a field onto the page creates a text with the placeholder.
+  const pageBox = (await page.locator('.editor-page').boundingBox())!;
+  await tree.locator('[data-field="product.name"]').dragTo(page.locator('.editor-page'), { targetPosition: { x: pageBox.width / 2, y: 40 } });
+  await expect.poll(async () => (await read()).elements.some(element => element.content === '{{product.name}}')).toBe(true);
+
+  // Element → Data: placeholder with format, preview per language, then an EN-only binding.
+  const created = (await read()).elements.find(element => element.content === '{{product.name}}')!;
+  await page.locator(`.editor-canvas-element[data-element-id="${created.id}"]`).click({ force: true });
+  await rail.getByRole('button', { name: 'Element', exact: true }).click();
+  await inspector.getByRole('tab', { name: /Data/ }).click();
+  await expect(inspector.getByRole('radio', { name: 'Placeholder' })).toHaveAttribute('aria-checked', 'true');
+  await inspector.getByLabel('Format').selectOption('upper');
+  await expect.poll(async () => (await read()).elements.find(element => element.id === created.id)!.content).toBe('{{product.name | upper}}');
+  const preview = inspector.locator('.editor-data-preview');
+  await expect(preview.locator('li', { hasText: 'DE' })).toContainText('BERATUNG');
+  await expect(preview.locator('li', { hasText: 'EN' })).toContainText('CONSULTING');
+  await inspector.getByRole('radio', { name: 'Only EN' }).click();
+  await inspector.getByRole('tabpanel').getByRole('textbox', { name: 'Text', exact: true }).fill('Product: {{product.name}}');
+  await expect.poll(async () => (await read()).elements.find(element => element.id === created.id)).toMatchObject({
+    content: '{{product.name | upper}}', dataOverrides: { en: { content: 'Product: {{product.name}}' } } });
+  await expect(preview.locator('li', { hasText: 'EN' })).toContainText('Product: Consulting');
+  await expect(inspector.locator('.editor-language-list li', { hasText: 'EN' })).toContainText('Text');
+  await page.screenshot({ path: test.info().outputPath('data-element.png') });
+
+  // Table: rows from a list; the column binding becomes an entry placeholder.
+  await page.locator('.editor-canvas-element[data-element-id="d-table"]').click({ force: true });
+  await inspector.getByRole('checkbox', { name: 'One row per entry of a list' }).check();
+  await inspector.getByRole('tabpanel').getByRole('combobox', { name: 'List', exact: true }).fill('items');
+  await inspector.getByRole('group', { name: 'Columns of the repeated row' }).locator('input').first().fill('label');
+  await expect.poll(async () => (await read()).elements.find(element => element.id === 'd-table')).toMatchObject({
+    repeat: { dataPath: 'items', rowTemplateMode: true }, cellData: [['Item', 'Qty'], ['{{label}}', '']] });
+
+  // The data source travels with the exported design.
+  const payload = await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const { default: ExportService } = await import('/src/services/ExportService.ts');
+    const state = useEditorStore.getState();
+    return ExportService.buildDesignPayload(state.currentTemplate!, state.currentTemplate!.pages, [], state.pageSettings);
+  });
+  expect(payload.pageSettings.dataSource.samples[0].data.product.price).toBe(1284.5);
+  expect(payload.pages[0].elements.find((element: { id: string }) => element.id === created.id).dataOverrides.en.content).toBe('Product: {{product.name}}');
+
+  // Data panel: renaming a group renames its placeholders (also per language) and the samples; the type can change.
+  await rail.getByRole('button', { name: /^Data/ }).click();
+  await tree.locator('[data-field="product"]').getByRole('button', { name: 'Edit field product' }).click();
+  const nameInput = tree.getByRole('group', { name: 'Edit field product' }).getByRole('textbox', { name: 'Name' });
+  await nameInput.fill('1x');
+  await expect(tree.getByRole('alert')).toContainText('Letters, digits and _ only');
+  await nameInput.fill('offer');
+  await nameInput.press('Enter');
+  await expect.poll(async () => (await read()).elements.find(element => element.id === created.id)).toMatchObject({
+    content: '{{offer.name | upper}}', dataOverrides: { en: { content: 'Product: {{offer.name}}' } } });
+  await expect.poll(async () => (await read()).dataSource?.samples[0].data).toMatchObject({ offer: { price: 1284.5 } });
+  await tree.locator('[data-field="offer.price"]').getByRole('button', { name: 'Edit field offer.price' }).click();
+  await tree.getByRole('group', { name: 'Edit field offer.price' }).getByRole('combobox', { name: 'Type' }).selectOption('date');
+  await expect.poll(async () => (await read()).dataSource?.fields.find(field => field.path === 'offer.price')?.type).toBe('date');
+  await page.screenshot({ path: test.info().outputPath('data-field-edit.png') });
+
+  // JSON Schema import replaces the fields and keeps the samples.
+  await inspector.getByTestId('data-schema-file').setInputFiles({ name: 'order.schema.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({
+    type: 'object', properties: { order: { type: 'object', properties: { total: { type: 'number' }, due: { type: 'string', format: 'date' } } } } })) });
+  await expect(inspector.getByRole('status').filter({ hasText: 'fields imported from the schema' })).toBeVisible();
+  await expect.poll(async () => (await read()).dataSource?.fields.map(field => `${field.path}:${field.type}`)).toEqual(['order:object', 'order.due:date', 'order.total:number']);
+  await expect.poll(async () => (await read()).dataSource?.samples.length).toBe(1);
+});
+
+test('Data preview: the page shows sample values, tables grow from lists, the status bar switches views and the preview uses the server PDF', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  const renders: { applySample?: boolean; targetLanguage?: string }[] = [];
+  await page.route('**/templates/render-design', route => {
+    const body = route.request().postDataJSON();
+    renders.push({ applySample: body.pageSettings?.dataSource?.applySample, targetLanguage: body.pageSettings?.targetLanguage });
+    return route.fulfill({ contentType: 'application/pdf', body: Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF') });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create`);
+  await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
+  await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts'); const state = useEditorStore.getState();
+    useEditorStore.setState({ currentPageIndex: 0, currentPreviewLanguage: 'en', dataView: 'values',
+      pageSettings: { ...state.pageSettings, systemLanguage: 'de', activeLanguages: ['de', 'en'], dataSource: { fields: [], activeSample: 0, samples: [{ name: 'Order 1', data: {
+        customer: { name: 'Muster GmbH' }, total: 1284.5, vip: false,
+        items: [{ label: { de: 'Lizenz', en: 'License' }, qty: 2 }, { label: 'Support', qty: 1 }],
+      } }] } },
+      currentTemplate: { ...state.currentTemplate!, sharedElements: [], pages: [{ id: 'dp', elements: [
+        { id: 'p-name', name: 'Customer', type: 'text', content: 'Dear {{customer.name}}', x: 48, y: 48, width: 260, height: 24 },
+        { id: 'p-total', name: 'Total', type: 'text', content: '{{total | currency:EUR}}', x: 48, y: 90, width: 200, height: 24 },
+        { id: 'p-vip', name: 'VIP', type: 'text', content: 'VIP', visibleExpression: 'vip', x: 300, y: 90, width: 100, height: 24 },
+        { id: 'p-missing', name: 'Missing', type: 'text', content: '{{customer.vatId}}', fallbackText: '–', x: 48, y: 130, width: 200, height: 24 },
+        { id: 'p-table', name: 'Items', type: 'table', x: 48, y: 200, width: 400, height: 60, headerRow: true,
+          repeat: { dataPath: 'items', templateId: 'p-table', rowTemplateMode: true }, cellData: [['Item', 'Qty'], ['{{label}}', '{{qty}}']] },
+        { id: 'p-line', name: 'Line', type: 'text', content: '{{qty}} × {{label}}', repeat: { dataPath: 'items', templateId: 'p-line' }, x: 48, y: 400, width: 200, height: 20 },
+      ] }] } });
+  });
+  const element = (id: string) => page.locator(`.editor-canvas-element[data-element-id="${id}"]`);
+  await expect(element('p-name')).toContainText('Dear Muster GmbH');
+  await expect(element('p-total')).toContainText('€1,284.50');
+  await expect(element('p-vip')).toHaveClass(/is-data-hidden/);
+  await expect(element('p-missing')).toContainText('–');
+  await expect(element('p-table')).toContainText('License');
+  await expect(element('p-table')).toContainText('Support');
+  // Header + two entries: the table grows from 60 to 90 like in the export.
+  await expect(element('p-table')).toHaveCSS('height', '90px');
+  await expect(element('p-line')).toContainText('2 × License');
+  await expect(page.locator('.editor-canvas-data-copy')).toHaveCount(1);
+  await expect(page.locator('.editor-canvas-data-copy')).toContainText('1 × Support');
+  // Status bar: sample name, switch to placeholders, data issues open the Data panel.
+  const status = page.locator('.editor-data-status');
+  await expect(status).toContainText('Data: Order 1');
+  await status.getByRole('button', { name: 'Placeholders' }).click();
+  await expect(element('p-name')).toContainText('Dear {{customer.name}}');
+  await expect(page.locator('.editor-canvas-data-copy')).toHaveCount(0);
+  await status.getByRole('button', { name: 'Values' }).click();
+  await expect(element('p-name')).toContainText('Dear Muster GmbH');
+  await status.getByRole('button', { name: /data issue/ }).click();
+  await expect(page.locator('.editor-inspector-heading')).toContainText('Data');
+  await page.screenshot({ path: test.info().outputPath('data-values-page.png') });
+
+  // Preview: the server renders the PDF with the active sample; placeholders render in the browser.
+  const views = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await views.getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(page.locator('iframe.editor-preview-server-pdf')).toBeVisible();
+  expect(renders.at(-1)).toEqual({ applySample: true, targetLanguage: 'en' });
+  await page.evaluate(async () => { const { useEditorStore } = await import('/src/store.ts'); useEditorStore.getState().setDataView('placeholders'); });
+  await expect(page.locator('iframe.editor-preview-server-pdf')).toHaveCount(0);
+  await expect(page.locator('.editor-preview-stage')).toContainText('Dear {{customer.name}}');
+  // Without the server the preview falls back to values in the browser.
+  await page.unroute('**/templates/render-design');
+  await page.route('**/templates/render-design', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"offline"}' }));
+  await page.evaluate(async () => { const { useEditorStore } = await import('/src/store.ts'); useEditorStore.getState().setDataView('values'); });
+  await expect(page.locator('.editor-preview-data-note.is-failed')).toContainText('offline');
+  await expect(page.locator('.editor-preview-stage')).toContainText('Dear Muster GmbH');
+  await expect(page.locator('.editor-preview-stage')).toContainText('1 × Support');
+});

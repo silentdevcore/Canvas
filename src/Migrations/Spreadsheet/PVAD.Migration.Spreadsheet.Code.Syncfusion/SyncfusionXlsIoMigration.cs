@@ -85,7 +85,7 @@ public sealed class SyncfusionXlsIoMigration : CSharpSourceMigration, IAdmittedC
         _ => type.ToString(),
     };
 
-    private sealed class Rewriter(HashSet<string> engineVars, HashSet<string> appVars) : CSharpSyntaxRewriter
+    private sealed class Rewriter(HashSet<string> engineVars, HashSet<string> appVars) : LocatingCSharpSyntaxRewriter
     {
         public List<MigrationDiagnostic> Diagnostics { get; } = [];
         private bool _notedDefaultSheet;

@@ -28492,6 +28492,22 @@
           },
           "message": {
             "type": "string"
+          },
+          "line": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "1-based first source line the diagnostic refers to; null for whole-document findings.",
+            "format": "int32"
+          },
+          "endLine": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "1-based last source line of the referenced range.",
+            "format": "int32"
           }
         }
       },
@@ -35898,7 +35914,9 @@
               "type": "string"
             }
           },
-          "metadata": {},
+          "metadata": {
+            "description": "Kind-specific details. Report designer migrations return images: [{ key, elementId, status (embedded, provided, external, bound, missing), reference, providedBy }]; upload a file under resources[key] (or the referenced path or file name) to embed a missing or external image."
+          },
           "pdfTrust": {}
         }
       },

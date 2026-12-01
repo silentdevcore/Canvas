@@ -219,7 +219,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
     expect(Math.abs(measurements.inspectorHeight - measurements.stageHeight)).toBeLessThanOrEqual(1);
     expect(measurements.scrollWidth).toBeGreaterThanOrEqual(measurements.clientWidth);
     expect(measurements.scrollHeight).toBeGreaterThanOrEqual(measurements.clientHeight);
-    expect(measurements.scrollbarVisible).toBe(true);
+    // The PDF workspace shows its horizontal scrollbar only while the page overflows.
+    expect(measurements.scrollbarVisible).toBe(measurements.scrollWidth - measurements.clientWidth > 1);
   }
 
   await page.getByTitle('Add page').click();
@@ -299,7 +300,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await page.getByRole('button', { name: 'Export as PNG' }).click();
   await expect((await pngDownload).suggestedFilename()).toBe('Designer-E2E-Report-png-pages.zip');
   await page.getByRole('button', { name: 'Close' }).click();
-  await page.getByRole('button', { name: 'Back to editor' }).click();
+  // The preview shares the workspace toolbar; the view switch returns to the design.
+  await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
 
   const projectDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Save PVADP project' }).click();
@@ -537,10 +539,14 @@ test('customer can register, verify, enter Designer, persist and version a templ
   ]) {
     console.log(`Checking real ${migration.provider} conversion and Viewer handoff.`);
     await page.goto(`${designerUrl}${migration.route}`);
-    await page.locator(`[data-provider-id="${migration.provider}"]`).click();
+    await page.locator('#mgr-framework').selectOption(migration.provider);
     await page.getByRole('button', { name: 'Load example', exact: true }).click();
-    const [convertedResponse] = await Promise.all([
+    // Convert renders the preview in the same step.
+    const [convertedResponse, renderedResponse] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith(`/migrations${migration.endpoint}/convert`), { timeout: 30_000 }),
+      page.waitForResponse(response => migration.provider === 'devexpress-report'
+        ? response.url().endsWith('/api/templates/render-design')
+        : response.url().endsWith(`/migrations${migration.endpoint}/preview`), { timeout: 30_000 }),
       page.getByRole('button', { name: /^Convert/ }).click(),
     ]);
     expect(convertedResponse.ok()).toBe(true);
@@ -557,12 +563,6 @@ test('customer can register, verify, enter Designer, persist and version a templ
       expect(artifactText).toContain('PVAD');
     }
 
-    const [renderedResponse] = await Promise.all([
-      page.waitForResponse(response => migration.provider === 'devexpress-report'
-        ? response.url().endsWith('/api/templates/render-design')
-        : response.url().endsWith(`/migrations${migration.endpoint}/preview`), { timeout: 30_000 }),
-      page.getByRole('button', { name: 'Generate Preview', exact: true }).click(),
-    ]);
     expect(renderedResponse.ok()).toBe(true);
     expect(renderedResponse.headers()['content-type']).toContain('application/pdf');
     await page.getByRole('tab', { name: 'Preview', exact: true }).click();
@@ -586,7 +586,7 @@ test('customer can register, verify, enter Designer, persist and version a templ
 
     if (migration.provider === 'devexpress-report') {
       await page.goto(`${designerUrl}${migration.route}`);
-      await page.locator(`[data-provider-id="${migration.provider}"]`).click();
+      await page.locator('#mgr-framework').selectOption(migration.provider);
       await page.getByRole('button', { name: 'Load example', exact: true }).click();
       await page.getByRole('button', { name: /^Convert/ }).click();
       await expect(page.getByRole('button', { name: 'Open in Designer', exact: true })).toBeEnabled();
@@ -598,10 +598,11 @@ test('customer can register, verify, enter Designer, persist and version a templ
   }
 
   await page.goto(`${designerUrl}/spreadsheet/migrations/code`);
-  await page.locator('[data-provider-id="closedxml"]').click();
+  await page.locator('#mgr-framework').selectOption('closedxml');
   await page.getByRole('button', { name: 'Load example', exact: true }).click();
-  const [spreadsheetConversion] = await Promise.all([
+  const [spreadsheetConversion, spreadsheetPreview] = await Promise.all([
     page.waitForResponse(response => response.url().endsWith('/migrations/spreadsheet/code/closedxml/convert'), { timeout: 30_000 }),
+    page.waitForResponse(response => response.url().endsWith('/migrations/spreadsheet/code/closedxml/preview'), { timeout: 30_000 }),
     page.getByRole('button', { name: /^Convert/ }).click(),
   ]);
   expect(spreadsheetConversion.ok()).toBe(true);
@@ -609,10 +610,6 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await page.getByRole('button', { name: 'Download .cs', exact: true }).click();
   const spreadsheetCode = await spreadsheetDownload;
   expect(await readFile((await spreadsheetCode.path())!, 'utf8')).toContain('PVAD');
-  const [spreadsheetPreview] = await Promise.all([
-    page.waitForResponse(response => response.url().endsWith('/migrations/spreadsheet/code/closedxml/preview'), { timeout: 30_000 }),
-    page.getByRole('button', { name: 'Generate Preview', exact: true }).click(),
-  ]);
   expect(spreadsheetPreview.ok()).toBe(true);
   expect(spreadsheetPreview.headers()['content-type']).toContain('text/html');
   await expect(page.frameLocator('.mgr-pdf-frame').getByText('Coffee', { exact: true })).toBeVisible();
