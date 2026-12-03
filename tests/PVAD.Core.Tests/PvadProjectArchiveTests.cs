@@ -728,6 +728,9 @@ public sealed class PvadProjectArchiveTests
             PvadProjectCapabilities.PdfBindings,
             PvadProjectCapabilities.PdfCharts,
             PvadProjectCapabilities.PdfDesigner,
+            PvadProjectCapabilities.PdfLayerGroups,
+            PvadProjectCapabilities.PdfLayerTransforms,
+            PvadProjectCapabilities.PdfLayoutGuides,
             PvadProjectCapabilities.PdfLocalization,
             PvadProjectCapabilities.PdfPerPageLayouts,
             PvadProjectCapabilities.PdfTrustSettings,
@@ -810,6 +813,9 @@ public sealed class PvadProjectArchiveTests
     {
         var pdf = CompletePdfDesign();
         AssertAllNullablePropertiesRepresented([CompleteElement()]);
+        AssertAllNullablePropertiesRepresented([pdf]);
+        AssertAllNullablePropertiesRepresented(pdf.Pages);
+        AssertAllNullablePropertiesRepresented(pdf.Pages.SelectMany(page => page.Guides ?? []));
         AssertAllNullablePropertiesRepresented([pdf.PageSettings!]);
         AssertAllNullablePropertiesRepresented(pdf.Pages.Select(page => page.Layout!).Where(layout => layout is not null));
 
@@ -1364,6 +1370,22 @@ public sealed class PvadProjectArchiveTests
             new PageDto
             {
                 Id = "page-portrait",
+                Guides = [new PageGuideDto { Id = "guide-x", Axis = "x", Position = 36, Locked = true }],
+                LayerTree =
+                [
+                    new LayerNodeDto
+                    {
+                        Kind = "group", Id = "outer-group", Name = "Outer group", Hidden = false, Locked = false,
+                        Children =
+                        [
+                            new LayerNodeDto
+                            {
+                                Kind = "group", Id = "inner-group", Name = "Inner group",
+                                Children = [new LayerNodeDto { Kind = "element", ElementId = "complete-element" }],
+                            },
+                        ],
+                    },
+                ],
                 Layout = new PageLayoutDto
                 {
                     Width = 595,
@@ -1386,6 +1408,7 @@ public sealed class PvadProjectArchiveTests
             },
         ],
         SharedElements = [new ElementDto { Id = "shared-header", Type = "text", Content = "Shared" }],
+        SharedLayerTree = [new LayerNodeDto { Kind = "element", ElementId = "shared-header" }],
         PageSettings = new PageSettingsDto
         {
             Width = 595,
@@ -1457,6 +1480,7 @@ public sealed class PvadProjectArchiveTests
     private static ElementDto CompleteElement() => new()
     {
         Id = "complete-element",
+        LayoutTransform = [1, 0.25, -0.125, 1, 12, 24],
         Type = "chart",
         Name = "Complete element",
         X = 10,

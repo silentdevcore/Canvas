@@ -1,9 +1,8 @@
 import { validatePageGuides } from './guides';
-import type { PageGuide } from '@/types';
+import type { PageGuide, LayerNode } from '@/types';
 import { validateTransform } from './layerTransform';
 /** Ordered scope-local hierarchy; leaf geometry stays in the flat element list. */
-export type LayerNode = { kind: 'element'; elementId: string } |
-  { kind: 'group'; id: string; name: string; children: LayerNode[]; hidden?: boolean; locked?: boolean };
+export type { LayerNode } from '@/types';
 
 /** Flatten back-to-front, rejecting cycles, ambiguous ownership and missing leaves. */
 export function layerPaintOrder(nodes: readonly LayerNode[], elementIds: readonly string[]): string[] {

@@ -192,3 +192,44 @@ menschliche Abnahme der exakten Kandidaten vor deren Übernahme (Workstream B,
 Punkte 1–8). Keine OCR-Algorithmen, Fonts, Fixtures, Vergleichswerte,
 Schwellenwerte oder CI-Schutzregeln wurden für diese beiden Korrekturen geändert.
 Der PR ist bis zur Klärung und erfolgreicher CI weiterhin nicht mergebereit.
+
+
+### Weitere CI-Korrekturen am 2026-12-03
+
+Nach dem erfolgreichen Versionsjob liefen zuvor übersprungene Folgejobs an.
+Die zusätzlich gefundenen Fehler wurden isoliert vom späteren lokalen
+Migrations-/UI-Arbeitsstand bearbeitet:
+
+- Das Browser-Speicherinventar erfasst nun die bestehenden, nach Nutzer und
+  Organisation getrennten Workspace-Präferenzen und die zusätzlich nach
+  Dokument getrennten eingeklappten Ebenenäste. Dokumentinhalte werden darin
+  nicht gespeichert. Optionale Speicherung bleibt ausgeschaltet.
+- Das Verarbeitungsinventar erfasst `NativeLicenseRegistrationJob` einschließlich
+  Eigentümer-/Quellbezügen, Ausstellungsvertrag, Retry-/Lease-Status und
+  Fehlercodes. Aufbewahrungsfreigaben und Produktionsfreigabe bleiben offen.
+- Die gemeinsamen Transporttypen `Affine` und `LayerNode` liegen nun in
+  `types.ts`; die bisherigen Utility-Module exportieren sie kompatibel weiter.
+  Der reduzierte MCP-Docker-Build benötigt dadurch keine UI-Implementierungen.
+  Laufzeitverhalten und serialisierte Formate ändern sich nicht.
+- Die MCP-Lockdatei aktualisiert ausschließlich `@hono/node-server` auf 2.1.11,
+  `hono` auf 4.13.23 und `cross-spawn` auf 7.1.0. Der produktive npm-Audit meldet
+  danach null Schwachstellen; diese Aussage gilt nur für das MCP-Paket.
+- Der vollständige native PDF-Projektdatensatz enthält jetzt eine nichttriviale
+  affine Transformation, verschachtelte Gruppen, gemeinsame Ebenen und eine
+  gesperrte Hilfslinie. Der bestehende JSON-Roundtrip prüft deren Erhaltung;
+  zusätzliche Vollständigkeitsprüfungen erfassen Dokument-, Seiten- und
+  Hilfslinienfelder. Es werden keine Assertions entfernt oder ausgenommen.
+
+Lokal bestanden: Designer-Typprüfung, 31 Ebenen-/Transformationstests,
+MCP-Typprüfung, 35 MCP-Tests, neun Toolchain-Verträge, Build und
+Distribution-Smoke sowie der tatsächliche MCP-Docker-Build. Speicher- und
+Verarbeitungsinventare sowie Legal-/Commerce-Strukturprüfungen bestanden;
+sieben bekannte Produktionsfreigabe-Blocker bleiben ausdrücklich offen.
+Release-Impact der MCP-Korrekturen ist `patch`, Inventar-/Testarbeit `none`.
+`VERSION` bleibt 1.1.0. Native OCR-Referenzen wurden nicht verändert.
+
+Zusätzlich bestanden alle 152 Core-Tests mit isolierten synthetischen Lizenzen
+(`artifacts/native-engine-tests/1796325023876-74ca54e3/`), 15 Inventar-/Commerce-
+Verträge und 29 Version-/Releaseverträge. Die vorhandene Hashbindung der
+MCP-Lockdatei in der Namensausnahmeliste wurde nach Prüfung des ausschließlich
+drei Paketstände betreffenden Diffs auf die neuen Drittanbieterbytes aktualisiert.
