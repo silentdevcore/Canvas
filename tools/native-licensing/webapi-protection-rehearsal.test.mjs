@@ -32,9 +32,12 @@ test('host preservation is narrow and does not retain private implementation nam
 test('the protected host runs real HTTP middleware, native friend calls, audits and isolated worker execution', () => {
   const source = read('./WebApiProtectionProbe/Program.cs');
   for (const name of ['anonymous-denied', 'permission-denied', 'other-tenant-denied', 'csrf-denied', 'product-entitlement-denied',
-    'organization-feature-disabled', 'nutrient-designer-friend-boundary', 'nutrient-designer-mixed-layout', 'real-codeworker-process',
+    'organization-feature-disabled', 'unapproved-designer-migration-denied', 'nutrient-designer-friend-boundary', 'nutrient-designer-mixed-layout', 'real-codeworker-process',
     'worker-host-revocation-propagated', 'worker-forbidden-source-no-result', 'real-ef-permission-denial-audit', 'real-ef-usage-tenant-boundary'])
     assert.ok(source.includes(name));
+  assert.ok(source.includes('AccountType = SubscriptionAccountType.Company'));
+  assert.ok(source.includes('Source = EntitlementSource.NegotiatedOverride'));
+  assert.ok(source.includes('Capability = "migration.pdf.designer"'));
   assert.ok(source.includes('host-starts-without-native-license'));
   assert.ok(source.includes('unlicensed-native-denied'));
   assert.ok(source.includes('WebApplicationFactory<global::Program>'));

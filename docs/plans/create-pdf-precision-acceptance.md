@@ -149,3 +149,46 @@ sammelt den anschließenden Nutzerwunsch: Elemente als mögliche Eltern,
 Kindeskinder, Zuordnung durch Mausziehen und Prüfung von Backend sowie
 Migration. Er ist unverbindlich und wird später verfeinert. Der hier abgenommene
 Gruppen-/Präzisionsumfang wird dadurch nicht wieder geöffnet.
+
+## Nachlauf: CI-Verträge vor dem Merge
+
+- Die Namensprüfung fand im unveränderten Referenz-PNG eine zufällige Folge
+  innerhalb komprimierter IDAT-Daten (Byteoffset 628682). Das Bild ist nun als
+  komprimierte Bilddaten mit exakter SHA-256-Prüfsumme in der bestehenden
+  überprüften Ausnahmeliste erfasst. Weder Bildbytes noch Prüfregeln wurden
+  verändert; sichtbare Gestaltung und Referenz bleiben erhalten.
+- Der isolierte WebAPI-Schutztest verwendete einen impliziten Kontotyp und
+  erwartete eine Designer-Migration mit einer reinen Editionsvorgabe. Er verwendet
+  jetzt ausdrücklich ein synthetisches Firmenkonto, prüft zunächst die Ablehnung
+  ohne Admin-Freigabe und gewährt anschließend ausschließlich
+  `migration.pdf.designer` als `NegotiatedOverride` für den positiven Fall.
+  Produktionsberechtigungen und native Lizenzanforderungen werden nicht gelockert.
+- Release-Fragment: `designer-precision-ci-contracts.json`, Impact `none`.
+  Der vollständige lokale Schutzlauf bestand am 2026-11-29:
+  `artifacts/native-webapi-protection/1795959516597-2c5a4129/`.
+  Baseline und gemeinsam geschützter Host/Worker liefen mit übereinstimmendem
+  Verhalten einschließlich der neuen Ablehnung ohne Migrationsfreigabe.
+  `cleanup.json` bestätigt entfernte temporäre Artefakte sowie unveränderten
+  Quell-Truststore und reguläre Produktbuilds.
+- Die lokalen Versions-/Konfigurations-/Deployment-Vertragstests bestanden mit
+  244 Tests; die fokussierten Namens-/Schutz-/Releaseprüfungen mit 36 Tests.
+  Am 2026-12-03 bestanden im isolierten CI-Worktree zusätzlich alle 248
+  kombinierten Konfigurations-, Versions-, Deployment- und Schutzvertragstests.
+  Spätere lokale Migrations-/UI-Arbeiten sind nicht Teil dieser CI-Korrektur.
+
+### Verbleibender Merge-Blocker (Stand 2026-12-03)
+
+Der abgeschlossene GitHub-Lauf `46267411799` meldet außerdem Fehler in der
+unveränderten Suite `PVAD.FileImporter.ImageAnalysis.Tests`: macOS 2 von 181,
+Linux 40 von 181, Windows 27 von 181 fehlgeschlagen. Es handelt sich um
+bereits dokumentierte Snapshot-/Raster-/Glyphen-/Qualitätsunterschiede;
+die lokalen Designer-Prüfungen sind keine Freigabe dieser nativen Suite.
+Die allgemeinen Folgejobs wurden durch den fehlgeschlagenen Versionsjob zuvor
+übersprungen und sind ebenfalls nicht als bestanden zu werten.
+
+[Die aktuelle native Completion-Übergabe](../../checklists/PVAD.Native-Licensing-Completion-Handoff.md)
+verlangt für neue ImageAnalysis-Referenzen eine deterministische Umgebung und
+menschliche Abnahme der exakten Kandidaten vor deren Übernahme (Workstream B,
+Punkte 1–8). Keine OCR-Algorithmen, Fonts, Fixtures, Vergleichswerte,
+Schwellenwerte oder CI-Schutzregeln wurden für diese beiden Korrekturen geändert.
+Der PR ist bis zur Klärung und erfolgreicher CI weiterhin nicht mergebereit.
