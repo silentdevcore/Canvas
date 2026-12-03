@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-11-14",
+  "reviewedAt": "2026-12-03",
   "decision": "checklists/PVAD.Legacy-Name-Retirement.md",
   "rule": "Every tracked or untracked non-ignored file containing the former short or expanded product name must be listed by exact path. Pinned reasons must keep their exact bytes.",
   "entries": [
@@ -165,6 +165,11 @@
       "sha256": "cbd90680c7950a6a864a47e42e36ca78af5808187946d7f47aaf7ac78e388707"
     },
     {
+      "path": "docs/design/create-pdf-precision-concept.png",
+      "reason": "third-party-bytes",
+      "sha256": "a875ee79f5ee433c5cacf58af8629cac30dfa8efabed35910355f4b091075ac3"
+    },
+    {
       "path": "docs/fixtures/native-projects/SHA256SUMS",
       "reason": "published-evidence",
       "sha256": "fb0804934063cadbc77fd8b64a8d98e302208e4796c6726a60bf3a47ebc78f52"
@@ -305,7 +310,7 @@
     {
       "path": "src/Migrations/Report/PVAD.Migration.Report.Designer.Rpx/RpxToDesignConverter.cs",
       "reason": "third-party-bytes",
-      "sha256": "4fe747a40e7c696f54d7d38fa30e55582e018cc82862f8c32c47bce94eb708d7"
+      "sha256": "e16f8cd5f6c954da4411433060d90be51ceb044fd73c0168b66729b956b8f20b"
     },
     {
       "path": "test-assets/e-invoicing/baselines/dotnet-10.0.13-pdfa-fixtures.json",
@@ -510,7 +515,7 @@
     {
       "path": "tools/PVAD.Mcp/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "e320b3c1d01a40f36999169c4594afa97cf7ddeee3979ce4b60178b77c6f6fcd"
+      "sha256": "356d6e56edc9e936120146e6c76ffb5269e3d670867ded577d17dc3039f43c6d"
     },
     {
       "path": "tools/PVAD.Mcp/smoke.ts",

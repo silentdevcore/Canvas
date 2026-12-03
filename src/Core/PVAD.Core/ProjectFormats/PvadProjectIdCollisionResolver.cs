@@ -14,6 +14,7 @@ public static class PvadProjectIdCollisionResolver
         IEnumerable<string>? reservedIds)
     {
         ArgumentNullException.ThrowIfNull(document);
+        PvadLayerTree.Validate(document);
         var allocator = new IdAllocator(reservedIds);
 
         document.Id = allocator.Allocate(document.Id, "document");
@@ -22,11 +23,18 @@ public static class PvadProjectIdCollisionResolver
         foreach (var page in document.Pages)
         {
             page.Id = allocator.Allocate(page.Id, "page");
+            foreach (var guide in page.Guides ?? []) guide.Id = allocator.Allocate(guide.Id, "guide");
             foreach (var element in page.Elements)
                 element.Id = allocator.Allocate(element.Id, "element");
         }
         foreach (var element in document.SharedElements)
             element.Id = allocator.Allocate(element.Id, "element");
+
+        foreach (var node in PvadLayerTree.Nodes(document))
+            if (node.Kind == "group") node.Id = allocator.Allocate(node.Id!, "group");
+        foreach (var node in PvadLayerTree.Nodes(document))
+            if (node.Kind == "element") node.ElementId = allocator.Reference(node.ElementId);
+        PvadLayerTree.Validate(document);
 
         foreach (var style in document.PageSettings?.NamedStyles ?? [])
         {

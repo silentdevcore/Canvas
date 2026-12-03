@@ -1,3 +1,4 @@
+import { validateDocumentLayers } from '@/utils/layerTree';
 import type { Page, PageSettings, SimpleElement, ProjectCodeWorkspace } from '@/types';
 export type { ProjectCodeWorkspace } from '@/types';
 import type { Workbook } from '@/spreadsheet/types';
@@ -7,6 +8,7 @@ import { designerMutationHeaders } from '@/auth/designerAuth';
 const base = '/api/pvad/v1/designer/projects';
 
 export interface PdfProjectDocument {
+  sharedLayerTree?: import('@/utils/layerTree').LayerNode[];
   id: string;
   name: string;
   category?: string;
@@ -262,9 +264,9 @@ const extensionData = (
 };
 
 const PDF_DOCUMENT_PROPERTIES = new Set([
-  'id', 'name', 'category', 'description', 'pages', 'sharedElements', 'pageSettings',
+  'id', 'name', 'category', 'description', 'pages', 'sharedElements', 'sharedLayerTree', 'pageSettings',
 ]);
-const PDF_PAGE_PROPERTIES = new Set(['id', 'elements', 'layout']);
+const PDF_PAGE_PROPERTIES = new Set(['id', 'elements', 'layout', 'layerTree', 'guides']);
 const PDF_PAGE_SETTINGS_PROPERTIES = new Set([
   'width', 'height', 'orientation', 'unit', 'backgroundColor', 'backgroundImage',
   'backgroundImageFit', 'margins', 'bleedSize', 'pageNumbering', 'globalWatermark',
@@ -317,14 +319,17 @@ const requireUpgradeReview = <T>(result: ProjectOpenResponse<T>): ProjectOpenRes
   };
 };
 
-export const savePdfProject = (document: PdfProjectDocument, codeWorkspace?: ProjectCodeWorkspace) =>
-  save('pdf', document, document.name, codeWorkspace);
+export const savePdfProject = (document: PdfProjectDocument, codeWorkspace?: ProjectCodeWorkspace) => {
+  validateDocumentLayers(document);
+  return save('pdf', document, document.name, codeWorkspace);
+};
 export const openPdfProject = async (
   file: File,
   reservedIds: readonly string[] = [],
   options: ProjectOpenOptions = {},
 ) => {
   const result = await open<PdfProjectDocument>('pdf', file, reservedIds, options);
+  validateDocumentLayers(result.document);
   return requireUpgradeReview({ ...result, document: capturePdfExtensionData(result.document) });
 };
 export const saveSpreadsheetProject = (workbook: Workbook) => save('spreadsheet', workbook, workbook.name);

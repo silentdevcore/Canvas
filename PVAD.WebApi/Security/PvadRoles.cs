@@ -15,6 +15,7 @@ public static class PvadRoles
             [
                 .. PvadPermissions.All,
                 .. PvadDesignerPermissions.All,
+                PvadAccountPermissions.ProfileManage,
             ],
             [OrganizationAdministrator] =
             [

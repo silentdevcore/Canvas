@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-container-tree-proposal",
+  "impact": "none",
+  "components": ["documentation"],
+  "category": "improved",
+  "summary": "Record proposals for element containers, nested children, drag-and-drop parenting, and backend and migration assessment.",
+  "breaking": false,
+  "reason": "Only a nonbinding future-planning document is added; no container behavior, schema change or migration is implemented or approved.",
+  "documentation": ["/docs/plans/create-pdf-container-tree-proposal.md"]
+}

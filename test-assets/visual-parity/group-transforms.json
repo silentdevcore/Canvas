@@ -1,0 +1,167 @@
+{
+  "id": "group-transform-fixture",
+  "name": "Group transform",
+  "category": "synthetic",
+  "description": "Uniform scale and rotation of text, image, table and line.",
+  "pages": [
+    {
+      "id": "page",
+      "elements": [
+        {
+          "id": "group-text",
+          "type": "text",
+          "name": "Text",
+          "x": 60,
+          "y": 50,
+          "width": 180,
+          "height": 30,
+          "content": "Group proof",
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 18,
+            "color": "#111111"
+          },
+          "layoutTransform": [
+            1.0199022400234663,
+            0.4120672527575032,
+            -0.4120672527575032,
+            1.0199022400234663,
+            57.50306140400389,
+            -75.05730075603608
+          ]
+        },
+        {
+          "id": "group-image",
+          "type": "image",
+          "name": "Image",
+          "x": 60,
+          "y": 100,
+          "width": 70,
+          "height": 50,
+          "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+          "fitMode": "fill",
+          "preserveAspectRatio": false,
+          "layoutTransform": [
+            1.0199022400234663,
+            0.4120672527575032,
+            -0.4120672527575032,
+            1.0199022400234663,
+            57.50306140400389,
+            -75.05730075603608
+          ]
+        },
+        {
+          "id": "group-line",
+          "type": "line",
+          "name": "Line",
+          "x": 160,
+          "y": 125,
+          "width": 130,
+          "height": 2,
+          "style": {
+            "backgroundColor": "#be123c",
+            "borderColor": "#be123c",
+            "borderWidth": 2
+          },
+          "layoutTransform": [
+            1.0199022400234663,
+            0.4120672527575032,
+            -0.4120672527575032,
+            1.0199022400234663,
+            57.50306140400389,
+            -75.05730075603608
+          ]
+        },
+        {
+          "id": "group-table",
+          "type": "table",
+          "name": "Table",
+          "x": 60,
+          "y": 190,
+          "width": 230,
+          "height": 56,
+          "headerRow": true,
+          "headerBgColor": "#dbeafe",
+          "columnWidths": [
+            150,
+            80
+          ],
+          "cellData": [
+            [
+              "Item",
+              "Qty"
+            ],
+            [
+              "Test",
+              "2"
+            ]
+          ],
+          "style": {
+            "rows": 2,
+            "columns": 2,
+            "borderColor": "#64748b",
+            "borderWidth": 1,
+            "cellPadding": 6,
+            "cellFontFamily": "Arial",
+            "cellFontSize": 12,
+            "cellColor": "#111111"
+          },
+          "layoutTransform": [
+            1.0199022400234663,
+            0.4120672527575032,
+            -0.4120672527575032,
+            1.0199022400234663,
+            57.50306140400389,
+            -75.05730075603608
+          ]
+        }
+      ],
+      "layerTree": [
+        {
+          "kind": "group",
+          "id": "mixed",
+          "name": "Mixed group",
+          "children": [
+            {
+              "kind": "element",
+              "elementId": "group-text"
+            },
+            {
+              "kind": "group",
+              "id": "nested-mixed",
+              "name": "Nested graphics",
+              "children": [
+                {
+                  "kind": "element",
+                  "elementId": "group-image"
+                },
+                {
+                  "kind": "element",
+                  "elementId": "group-line"
+                },
+                {
+                  "kind": "element",
+                  "elementId": "group-table"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedElements": [],
+  "pageSettings": {
+    "width": 400,
+    "height": 400,
+    "orientation": "portrait",
+    "unit": "pt",
+    "backgroundColor": "#ffffff",
+    "margins": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    }
+  }
+}

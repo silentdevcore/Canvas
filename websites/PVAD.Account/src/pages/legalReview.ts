@@ -14,7 +14,20 @@ function previousVersionLink(kind: 'terms' | 'privacy', version: string | null):
     : '<span class="account-legal-first-version">This is the first recorded publication.</span>';
 }
 
-export function legalReviewPage(profile: AccountProfileResponse): string {
+export function legalReviewPage(profile: AccountProfileResponse | null): string {
+  if (!profile) {
+    return `
+      <header class="account-page-header">
+        <div><p class="pvad-kicker">Legal review</p><h1>Legal review unavailable</h1></div>
+      </header>
+      <section class="account-section" role="alert">
+        <div>
+          <h2>Your account profile could not be loaded</h2>
+          <p>Try again. If this continues, ask your administrator to check your account access.</p>
+        </div>
+        <button class="pvad-button pvad-button--primary" id="legal-review-retry" type="button">Retry</button>
+      </section>`;
+  }
   if (!profile.legalPolicyAvailable) {
     return `
       <header class="account-page-header">
@@ -70,10 +83,11 @@ export function legalReviewPage(profile: AccountProfileResponse): string {
 }
 
 export function bindLegalReviewEvents(
-  profile: AccountProfileResponse,
+  profile: AccountProfileResponse | null,
   onCompleted: (updatedProfile: AccountProfileResponse) => void,
 ): void {
   document.querySelector('#legal-review-retry')?.addEventListener('click', () => location.reload());
+  if (!profile) return;
   const form = document.querySelector<HTMLFormElement>('#account-legal-review-form');
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();

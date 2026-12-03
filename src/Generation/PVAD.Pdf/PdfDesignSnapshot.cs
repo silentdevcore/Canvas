@@ -17,6 +17,7 @@ public sealed class PdfDesignPageSnapshot
 
 public sealed class PdfDesignElementSnapshot
 {
+    public double[]? Transform { get; internal set; }
     public required string Kind { get; init; }
     public required int OperationIndex { get; init; }
     public string? Text { get; init; }
@@ -45,7 +46,11 @@ internal static class PdfDesignSnapshotFactory
         {
             var pageSnapshot = new PdfDesignPageSnapshot { Width = page.Width, Height = page.Height };
             for (var index = 0; index < page.Elements.Count; index++)
-                pageSnapshot.Elements.Add(CreateElement(page.Elements[index], index));
+            {
+                var element = CreateElement(page.Elements[index], index);
+                element.Transform = page.Elements[index].Transform?.Values;
+                pageSnapshot.Elements.Add(element);
+            }
             snapshot.Pages.Add(pageSnapshot);
         }
         return snapshot;

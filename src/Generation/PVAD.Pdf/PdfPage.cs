@@ -11,6 +11,7 @@ namespace PVAD.Pdf;
 /// </summary>
 public sealed class PdfPage
 {
+    [System.Reflection.Obfuscation(Exclude = true)]
     private readonly List<PdfPageElement> _elements = new();
     private readonly List<PdfLinkAnnotation> _linkAnnotations = new();
     private readonly List<PdfComboBoxAnnotation> _comboBoxAnnotations = new();
@@ -25,6 +26,7 @@ public sealed class PdfPage
     private readonly List<PdfAccessibilityProperties> _semanticElements = new();
     private PdfAccessibilityProperties? _activeAccessibility;
     private bool _activeArtifact;
+    private PdfAffineTransform? _activeTransform;
 
     private readonly PdfFontLoader? _fontLoader;
 
@@ -128,8 +130,32 @@ public sealed class PdfPage
         return new AccessibilityScope(this, previousProperties, previousArtifact);
     }
 
+    /// <summary>Transform drawing operations in a scope. Annotation transforms are unsupported.</summary>
+    public IDisposable BeginTransform(double a, double b, double c, double d, double e, double f)
+    {
+        var value = new PdfAffineTransform(a, b, c, d, e, f);
+        if (value.Values.Any(number => !double.IsFinite(number) || Math.Abs(number) > 1e9) || Math.Abs(a*d-b*c) < 1e-12)
+            throw new ArgumentException("The drawing transform must be finite and invertible.");
+        var previous = _activeTransform;
+        _activeTransform = previous?.Compose(value) ?? value;
+        return new TransformScope(this, previous, AnnotationCount);
+    }
+
+    private int AnnotationCount => _linkAnnotations.Count + _comboBoxAnnotations.Count + _multilineTextFields.Count + _textFields.Count + _checkBoxAnnotations.Count
+        + _listBoxAnnotations.Count + _radioButtonAnnotations.Count + _signatureFieldAnnotations.Count + _pushButtonAnnotations.Count + _reviewAnnotations.Count;
+    private sealed class TransformScope(PdfPage page, PdfAffineTransform? previous, int annotationCount) : IDisposable
+    {
+        private bool disposed;
+        public void Dispose()
+        {
+            if (disposed) return; disposed = true; page._activeTransform = previous;
+            if (page.AnnotationCount != annotationCount) throw new NotSupportedException("Drawing transforms cannot be applied to interactive annotations.");
+        }
+    }
+
     private void AddElement(PdfPageElement element)
     {
+        element.Transform = _activeTransform;
         element.Accessibility = _activeAccessibility;
         element.IsArtifact = _activeArtifact;
         _elements.Add(element);

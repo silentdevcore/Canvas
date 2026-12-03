@@ -1,3 +1,5 @@
+import { layerCssTransform } from '@/utils/layerTransform';
+import { effectiveLayerElements } from '@/utils/layerOperations';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +14,7 @@ import { effectivePageSettings } from '@/utils/pageLayout';
 import { DocumentElementRenderer } from '@/components/Rendering/DocumentElementRenderer';
 import { createDocumentContentResolver, effectiveDocumentElement, elementMatchesDocumentLanguage } from '@/components/Rendering/documentContent';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
-import { designerPermissions, hasDesignerPermission } from '@/auth/designerPermissions';
+import { designerPermissions, formatCapability, hasAccountCapability, hasDesignerPermission } from '@/auth/designerPermissions';
 
 interface LivePreviewProps {
   template: Template;
@@ -38,6 +40,9 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const { user } = useDesignerAuth();
   const canExport = hasDesignerPermission(user, designerPermissions.pdfExport);
   const canPrint = hasDesignerPermission(user, designerPermissions.pdfPrint) && canExport;
+  const canExportFormat = (format: ExportFormat) =>
+    (format === 'print' ? canPrint : canExport) && hasAccountCapability(user,
+      formatCapability('export', format === 'print' ? 'pdf' : format === 'image' ? 'png' : format));
   const [zoom, setZoom] = useState(1);
   const previewPagesRef = useRef<HTMLDivElement>(null);
   const documentPageSettings = React.useMemo(() => normalizePageSettings(pageSettings), [pageSettings]);
@@ -112,7 +117,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   }, []);
 
   const handleExport = async (format: ExportFormat) => {
-    if ((format === 'print' && !canPrint) || (format !== 'print' && !canExport)) return;
+    if (!canExportFormat(format)) return;
     if (exportLockRef.current) return;
     exportLockRef.current = true;
     setMenuOpen(false);
@@ -197,7 +202,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const wrapperStyle = (element: SimpleElement): React.CSSProperties => ({
     position: 'absolute', left: element.x * zoom, top: element.y * zoom,
     width: element.width * zoom, height: element.height * zoom,
-    transform: element.style?.rotation ? `rotate(${element.style.rotation}deg)` : undefined,
+    transform: layerCssTransform(element, zoom),
     transformOrigin: 'center center', boxSizing: 'border-box',
     overflow: ['contentcontrol', 'footnote', 'endnote', 'text', 'date', 'field', 'textarea', 'rect', 'shape', 'circle', 'note', 'table'].includes(element.type) ? 'visible' : 'hidden',
   });
@@ -210,9 +215,9 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
 
   const renderPage = (page: Page, pageIndex: number) => {
     const layout = effectivePageSettings(documentPageSettings, page);
-    const visiblePageElements = page.elements.filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
+    const visiblePageElements = effectiveLayerElements(page.elements, page.layerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
       .map(element => effectiveDocumentElement(element, previewLanguage));
-    const visibleShared = sharedElements.filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
+    const visibleShared = effectiveLayerElements(sharedElements, template.sharedLayerTree).filter(el => !el.hidden && elementMatchesDocumentLanguage(el, previewLanguage))
       .map(element => effectiveDocumentElement(element, previewLanguage));
     return (
       <div key={page.id} style={{ marginBottom: visualParityMode ? 0 : pages.length > 1 ? 40 : 0 }}>
@@ -352,7 +357,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
                   { format: 'json'  as ExportFormat, icon: <FiFileText size={14} />, label: t('exportMenu.json.label'),  sub: t('exportMenu.json.sub') },
                   { format: 'print' as ExportFormat, icon: <FiPrinter  size={14} />, label: t('exportMenu.print.label'), sub: t('exportMenu.print.sub') },
                 ] as const)
-                  .filter(({ format }) => format === 'print' ? canPrint : canExport)
+                  .filter(({ format }) => canExportFormat(format))
                   .map(({ format, icon, label, sub }) => (
                   <button
                     key={format}

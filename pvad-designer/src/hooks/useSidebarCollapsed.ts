@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 
 /** Persists a hub sidebar's collapsed/expanded state per storage key across navigation and reloads. */
-export function useSidebarCollapsed(storageKey: string): [boolean, () => void] {
+export function useSidebarCollapsed(storageKey: string, defaultCollapsed = false): [boolean, () => void] {
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(storageKey) === '1';
+      const stored = localStorage.getItem(storageKey);
+      return stored === null ? defaultCollapsed : stored === '1';
     } catch {
-      return false;
+      return defaultCollapsed;
     }
   });
 

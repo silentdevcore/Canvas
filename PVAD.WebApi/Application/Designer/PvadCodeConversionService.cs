@@ -125,6 +125,8 @@ public sealed class PvadCodeConversionService(
             var elements = design.Pages.SelectMany(value => value.Elements).Concat(design.SharedElements).ToArray();
             if (elements.GroupBy(value => value.Id, StringComparer.Ordinal).Any(group => group.Count() > 1))
                 return (null, [Diagnostic("PVADCODE105", "Every element id must be unique in the design.")]);
+            try { PVAD.Core.ProjectFormats.PvadLayerTree.Validate(design); }
+            catch (ArgumentException exception) { return (null, [Diagnostic("PVADCODE106", exception.Message)]); }
             var trustIssues = PdfTrustSettingsValidator.Validate(design.PageSettings);
             if (trustIssues.Count > 0)
                 return (null, trustIssues.Select(value => Diagnostic(value.Code, value.Message)).ToList());

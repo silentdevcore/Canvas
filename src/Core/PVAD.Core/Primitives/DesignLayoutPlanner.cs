@@ -21,7 +21,8 @@ public static class DesignLayoutPlanner
     {
         ArgumentNullException.ThrowIfNull(design);
 
-        var sharedElements = design.SharedElements ?? [];
+        var groupHidden = PVAD.Core.ProjectFormats.PvadLayerTree.HiddenElementIds(design);
+        var sharedElements = (design.SharedElements ?? []).Where(element => !groupHidden.Contains(element.Id)).ToList();
         var pages = design.Pages ?? [];
         var allPages = pages.Count > 0
             ? pages
@@ -32,14 +33,14 @@ public static class DesignLayoutPlanner
         {
             var page = allPages[pageIndex];
             var pageElements = page.Elements ?? [];
-            var visible = ExpandRepeats(pageElements, design)
+            var expanded = ExpandRepeats(pageElements.Where(element => !groupHidden.Contains(element.Id)).ToList(), design)
                 .Concat(sharedElements.Where(s => !pageElements.Any(e => e.Id == s.Id)))
-                .Where(e => e.Hidden != true)
-                .OrderBy(e => e.Y)
-                .ThenBy(e => e.X)
-                .ThenBy(zIndexSelector ?? (_ => 0))
-                .ThenBy(e => e.Id, StringComparer.Ordinal)
-                .ToList();
+                .Where(e => e.Hidden != true);
+            // An explicit hierarchy owns paint order. Legacy documents retain their existing layout order.
+            var visible = page.LayerTree is not null || design.SharedLayerTree is not null
+                ? expanded.ToList()
+                : expanded.OrderBy(e => e.Y).ThenBy(e => e.X).ThenBy(zIndexSelector ?? (_ => 0))
+                    .ThenBy(e => e.Id, StringComparer.Ordinal).ToList();
 
             var source = $"page:{page.Id}";
             foreach (var diagnostic in PageLayoutResolver.Validate(design.PageSettings, page.Layout, source))

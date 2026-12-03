@@ -9,6 +9,11 @@ import { ELEMENT_TYPES, type RegisteredElementType } from './data/elementRegistr
 export { ELEMENT_TYPES };
 export type ElementType = RegisteredElementType;
 
+/** Transport-safe layout types shared by the Designer and headless consumers. */
+export type Affine = [number, number, number, number, number, number];
+export type LayerNode = { kind: 'element'; elementId: string } |
+  { kind: 'group'; id: string; name: string; children: LayerNode[]; hidden?: boolean; locked?: boolean };
+
 export interface AccessibilityProperties {
   role: 'Document' | 'Part' | 'Sect' | 'Div' | 'P' | 'H1' | 'H2' | 'H3' | 'H4' | 'H5' | 'H6' | 'L' | 'LI' | 'Lbl' | 'LBody' | 'Table' | 'TR' | 'TH' | 'TD' | 'Span' | 'Link' | 'Figure' | 'Form';
   customRole?: string;
@@ -49,6 +54,7 @@ export interface CellStyle {
 }
 
 export interface SimpleElement {
+  layoutTransform?: Affine;
   id: string;
   type: ElementType;
   name?: string;
@@ -198,7 +204,11 @@ export interface SimpleElement {
   tocMaxLevel?: 1 | 2 | 3;
 }
 
+export interface PageGuide { id: string; axis: 'x' | 'y'; position: number; locked?: boolean }
+
 export interface Page {
+  guides?: PageGuide[];
+  layerTree?: LayerNode[];
   id: string;
   elements: SimpleElement[];
   layout?: PageLayoutSettings;
@@ -256,6 +266,7 @@ export interface ProjectCodeWorkspace {
 }
 
 export interface Template {
+  sharedLayerTree?: LayerNode[];
   id: string;
   name: string;
   category: string;

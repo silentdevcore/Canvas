@@ -1,0 +1,30 @@
+/** @jest-environment jsdom */
+import { act, render } from '@testing-library/react';
+import { DocumentRulers } from '@/components/Editor/DocumentRulers';
+jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
+it('refreshes ruler origins after ancestor animation and reads the current page ref', async () => {
+  const ancestor = document.createElement('div'), viewport = document.createElement('div'), oldPage = document.createElement('div'), newPage = document.createElement('div');
+  document.body.append(ancestor); ancestor.append(viewport); viewport.append(oldPage);
+  const viewportRef = { current: viewport }, pageRef = { current: oldPage };
+  let pageX = 40;
+  const bounds = (left: number) => ({ left, top: 20, width: 500, height: 600, right: left+500, bottom: 620, x: left, y: 20, toJSON: () => ({}) });
+  const rect = jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) { return bounds(this === oldPage ? pageX : this === newPage ? 90 : 0); });
+  const width = jest.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(500);
+  const height = jest.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(600);
+  let callback: FrameRequestCallback | undefined;
+  const raf = jest.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => { callback = cb; return 1; });
+  const cancel = jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+  const { container, unmount } = render(<DocumentRulers viewportRef={viewportRef} pageRef={pageRef} width={200} height={300} zoom={1} unit="px" />);
+  const origin = () => container.querySelector('.editor-ruler-horizontal g[data-ruler-value="0"] line')!.getAttribute('x1');
+  expect(origin()).toBe('40');
+  pageX = 60;
+  act(() => { ancestor.dispatchEvent(new Event('animationend', { bubbles: true })); callback!(0); });
+  expect(origin()).toBe('60');
+  pageX = 75;
+  await act(async () => { ancestor.style.transform = 'scale(1)'; await Promise.resolve(); callback!(0); });
+  expect(origin()).toBe('75');
+  pageRef.current = newPage;
+  act(() => { ancestor.dispatchEvent(new Event('transitionend', { bubbles: true })); callback!(0); });
+  expect(origin()).toBe('90');
+  unmount(); ancestor.remove(); rect.mockRestore(); width.mockRestore(); height.mockRestore(); raf.mockRestore(); cancel.mockRestore();
+});

@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-focus-and-history",
+  "impact": "minor",
+  "components": ["designer"],
+  "category": "improved",
+  "summary": "Temporarily focus the PDF workspace without losing panel preferences and navigate named editing steps with undo, redo and direct history jumps.",
+  "breaking": false,
+  "documentation": ["/docs/plans/create-pdf-precision-and-layers.md"]
+}

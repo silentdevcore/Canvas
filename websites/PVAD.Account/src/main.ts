@@ -459,6 +459,8 @@ function bindForm(formId: string, handler: (data: FormData) => Promise<void>): v
 function bindEvents(): void {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((link) => link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hasAttribute('data-native') || link.hasAttribute('download') || link.target ||
+        new URL(link.href).origin !== location.origin || new URL(link.href).pathname.startsWith('/api/')) return;
     event.preventDefault();
     closeAccountNavigation();
     navigate(link.getAttribute('href')!);
@@ -550,7 +552,11 @@ function bindEvents(): void {
     if (data.get('password') !== data.get('confirmation')) throw new Error(tr('passwordMismatch'));
     const token = document.querySelector<HTMLFormElement>('#reset-form')!.dataset.token ?? '';
     await confirmPasswordReset(token, formString(data, 'password'));
-    state.notice = tr('passwordUpdated'); navigate('/login', true);
+    clearAccountContext();
+    state.user = null;
+    state.legalProfile = null;
+    state.pendingReturnUrl = null;
+    state.notice = tr('passwordUpdated'); navigate(authPath('/login'), true);
   });
 }
 
@@ -673,11 +679,11 @@ function render(): void {
     navigate('/legal-review', true);
     return;
   }
-  if (state.user && path === '/legal-review' && !requiresLegalReview) {
+  if (state.user && path === '/legal-review' && state.legalProfile && !requiresLegalReview) {
     navigate('/dashboard', true);
     return;
   }
-  if (state.user && path === '/legal-review' && state.legalProfile) {
+  if (state.user && path === '/legal-review') {
     renderShell(app, legalReviewPage(state.legalProfile), 'Legal review', state.user);
     bindShellEvents(handleLogout, handleOrganizationSwitch);
     bindLegalReviewEvents(state.legalProfile, completeLegalReview);

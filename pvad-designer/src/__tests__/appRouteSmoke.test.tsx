@@ -360,6 +360,26 @@ describe('app route smoke tests', () => {
     expect(migrationItem?.className).not.toContain('is-disabled');
   });
 
+  test('Create PDF uses a separate compact navigation preference and preserves the document across tools', async () => {
+    localStorage.setItem('pvad-designer:pdf-sidebar-collapsed', '0');
+    root = await renderRoute(container, '/pdf/create');
+    await waitUntil(() => expect(getByText(container, /Designer: Untitled document/)).toBeTruthy());
+    expect(container.querySelector('.hub-sidebar')?.classList.contains('is-collapsed')).toBe(true);
+    const createLink = container.querySelector('a[href="/pdf/create"]')!;
+    expect(createLink.getAttribute('aria-label')).toBe('Create PDF');
+    const toggle = container.querySelector<HTMLButtonElement>('.hub-sidebar-toggle')!;
+    await click(toggle);
+    expect(localStorage.getItem('pvad-designer:pdf-workspace-sidebar-collapsed')).toBe('0');
+    expect(localStorage.getItem('pvad-designer:pdf-sidebar-collapsed')).toBe('0');
+    const templateId = useEditorStore.getState().currentTemplate?.id;
+    await click(container.querySelector('a[href="/pdf/import"]')!);
+    expect(container.querySelector('.hub-layout--pdf-workspace')).toBeNull();
+    expect(container.querySelector('.hub-sidebar')?.classList.contains('is-collapsed')).toBe(false);
+    await click(container.querySelector('a[href="/pdf/create"]')!);
+    expect(container.querySelector('.hub-sidebar')?.classList.contains('is-collapsed')).toBe(false);
+    expect(useEditorStore.getState().currentTemplate?.id).toBe(templateId);
+  });
+
   test('PDF sidebar switches cleanly between Create PDF and PDF with Code, back and forth', async () => {
     // Regression test: /pdf/create and /pdf/edit (-> /pdf/create?mode=code) are
     // the same matched route, so React Router doesn't remount CreatePage when
