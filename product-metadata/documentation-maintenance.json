@@ -3362,9 +3362,9 @@
       ],
       "finding": "Local documentation migration accepted: compact technical context, handbook allocation, retained language content and compatibility targets checked. Separate renderer/integration/conformance work remains tracked independently.",
       "desiredOutcome": "Both documentation surfaces use reviewed shared facts and preserve existing content, locales and targets.",
-      "status": "verified",
+      "status": "review-required",
       "dependencies": [],
-      "reason": null,
+      "reason": "Remote feature merge changed source fingerprints; historical verification is retained and requires renewed review against the merged sources.",
       "returnCondition": null,
       "context": {
         "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
@@ -3578,7 +3578,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",
@@ -4608,9 +4608,9 @@
       ],
       "finding": "Local documentation migration accepted: compact technical context, handbook allocation, retained language content and compatibility targets checked. Separate renderer/integration/conformance work remains tracked independently.",
       "desiredOutcome": "Both documentation surfaces use reviewed shared facts and preserve existing content, locales and targets.",
-      "status": "verified",
+      "status": "review-required",
       "dependencies": [],
-      "reason": null,
+      "reason": "Remote feature merge changed source fingerprints; historical verification is retained and requires renewed review against the merged sources.",
       "returnCondition": null,
       "context": {
         "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
@@ -4824,7 +4824,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",
@@ -13198,9 +13198,9 @@
       ],
       "finding": "Local documentation migration accepted: compact technical context, handbook allocation, retained language content and compatibility targets checked. Separate renderer/integration/conformance work remains tracked independently.",
       "desiredOutcome": "Both documentation surfaces use reviewed shared facts and preserve existing content, locales and targets.",
-      "status": "verified",
+      "status": "review-required",
       "dependencies": [],
-      "reason": null,
+      "reason": "Remote feature merge changed source fingerprints; historical verification is retained and requires renewed review against the merged sources.",
       "returnCondition": null,
       "context": {
         "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
@@ -13414,7 +13414,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",
@@ -20065,7 +20065,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",
@@ -24665,9 +24665,9 @@
       ],
       "finding": "Review published schema layer/guide coverage and correct the outdated code-workspace statement in the project-format guide.",
       "desiredOutcome": "Review published schema layer/guide coverage and correct the outdated code-workspace statement in the project-format guide.",
-      "status": "verified",
+      "status": "review-required",
       "dependencies": [],
-      "reason": null,
+      "reason": "Remote feature merge changed source fingerprints; historical verification is retained and requires renewed review against the merged sources.",
       "returnCondition": null,
       "context": {
         "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
@@ -24881,7 +24881,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",
@@ -26127,7 +26127,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",
@@ -30503,9 +30503,9 @@
       ],
       "finding": "Retain all existing article and anchor targets during migration and final acceptance.",
       "desiredOutcome": "Retain all existing article and anchor targets during migration and final acceptance.",
-      "status": "verified",
+      "status": "review-required",
       "dependencies": [],
-      "reason": null,
+      "reason": "Remote feature merge changed source fingerprints; historical verification is retained and requires renewed review against the merged sources.",
       "returnCondition": null,
       "context": {
         "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
@@ -30719,7 +30719,7 @@
         },
         {
           "path": "pvad-designer/src/utils/layerTree.ts",
-          "sha256": "fcab8a8c7c2364df321cb41d76655e58502689a4c48d05c7599a6f728afec3e0"
+          "sha256": "0a1dfc46bface9e6fff5727f8f4809d1d57a15b123c7afa432ea639b4dd868bc"
         },
         {
           "path": "pvad-designer/src/utils/guides.ts",

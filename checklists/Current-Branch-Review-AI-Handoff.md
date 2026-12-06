@@ -508,3 +508,15 @@ git diff --check                            # bestanden
 ```
 
 Build und Browser-Suite wurden für diese reinen Teständerungen nicht erneut ausgeführt. V-02/V-03 und die fünf zuvor offenen Fachaufgaben bleiben unverändert offen.
+
+## Merge verification — 2026-12-06
+
+Integrated remote feature commits `90f6692e` and `c7b37961` after committing the reviewed local work as `303732ed`. `origin/develop` was already an ancestor. Conflict resolution retains both Migration approval and native registration-job processing inventory entries and the remote precision acceptance evidence.
+
+The remote relocation of the unchanged `LayerNode` type changes the `layerTree.ts` source hash. Current task fingerprints were updated after inspecting this type-only change; historical evidence was preserved. Five formerly verified tasks are now `review-required` pending renewed scope evidence, alongside the two existing review tasks. No pending integration/conformance tasks were closed.
+
+Merge checks: 1,459 Designer tests and one snapshot passed; 137 documentation tests passed; Designer TypeScript check, data-processing inventory validation, version synchronization and whitespace checks passed. Browser/native integration checks were not repeated.
+
+Remaining verification limits:
+- Browser storage validator fails: seven unregistered sources (`CodeView.tsx`, `ContentLibraryPanel.tsx`, `LivePreview.tsx`, `PdfViewer.tsx`, `useTemplateFavorites.ts`, `useAutosavePreference.ts`, `useCollapsibleSections.ts`), plus `pvad-designer-recent-content-v1` missing from its registered source. Inventory/source mappings require follow-up.
+- MCP toolchain test cannot execute: local `tools/PVAD.Mcp/node_modules/typescript/package.json` is absent. This is not a passing MCP packaging check.

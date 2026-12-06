@@ -1,7 +1,7 @@
 {
   "$schema": "./browser-storage.schema.json",
   "schemaVersion": 1,
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-12-03",
   "optionalStorageEnabled": false,
   "entries": [
     {
@@ -391,6 +391,47 @@
       "sourceFiles": [
         "pvad-designer/src/hooks/useSidebarCollapsed.ts",
         "pvad-designer/src/components/Layout/SpreadsheetLayout.tsx"
+      ]
+    },
+    {
+      "id": "designer.workspace-panels",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.workspace-panels.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVAD Designer",
+      "category": "requested-preference",
+      "purpose": "Restores user-selected workspace panels, active left panel, guide visibility and smart snapping independently of document content.",
+      "data": "User and organization identifiers in the scoped key; panel visibility, active-panel identifier and snapping preference. Focus mode and history are not stored.",
+      "lifetime": "Until replaced or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/hooks/useWorkspacePanels.ts"
+      ]
+    },
+    {
+      "id": "designer.layer-tree",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.layer-tree.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVAD Designer",
+      "category": "requested-preference",
+      "purpose": "Restores the expanded or collapsed layer-tree branches for the selected user, organization and document.",
+      "data": "User, organization and document identifiers in the scoped key; collapsed branch identifiers, without document text, images or files.",
+      "lifetime": "Until replaced or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/components/Editor/LayerTreePanel.tsx",
+        "pvad-designer/src/components/Editor/SimplePvadSurface.tsx"
       ]
     }
   ]

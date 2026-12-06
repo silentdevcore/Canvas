@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-11-29",
+  "reviewedAt": "2026-12-03",
   "decision": "checklists/PVAD.Legacy-Name-Retirement.md",
   "rule": "Every tracked or untracked non-ignored file containing the former short or expanded product name must be listed by exact path. Pinned reasons must keep their exact bytes.",
   "entries": [
@@ -515,7 +515,7 @@
     {
       "path": "tools/PVAD.Mcp/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "e320b3c1d01a40f36999169c4594afa97cf7ddeee3979ce4b60178b77c6f6fcd"
+      "sha256": "356d6e56edc9e936120146e6c76ffb5269e3d670867ded577d17dc3039f43c6d"
     },
     {
       "path": "tools/PVAD.Mcp/smoke.ts",
