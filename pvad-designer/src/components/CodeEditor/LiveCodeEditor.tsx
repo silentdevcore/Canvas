@@ -75,12 +75,15 @@ interface Props {
   initialDesign: ParsedDesign;
   onApply: (design: ParsedDesign, templateRevision: number) => void;
   onBeforeCompare?: () => Promise<void>;
-  /** Start of the shared workspace header (way back, document name). */
+  /** Start of the header: the way back to the design and the document name. */
   headerStart?: React.ReactNode;
-  /** End of the shared workspace header (Design | Preview | Code). */
-  headerEnd?: React.ReactNode;
   /** Saves the template so server actions become available. */
   onSaveTemplate?: () => Promise<void>;
+  /**
+   * Receives a function that stores every unsaved code source (including keystrokes the editor has not
+   * reported yet) and resolves once the server has them. It rejects, keeping the drafts, when saving fails.
+   */
+  flushRef?: React.MutableRefObject<(() => Promise<void>) | null>;
 }
 
 function parseAndValidate(raw: string, t: TFunction): { validation: ValidationResult; parsed: ParsedDesign | null } {
@@ -254,7 +257,7 @@ function MenuButton({ label, icon, className, disabled, iconOnly, children }: {
 }
 
 export default function LiveCodeEditor({
-  onBack, templateId, templateRevision = 0, initialDesign, onApply, onBeforeCompare, headerStart, headerEnd, onSaveTemplate,
+  onBack, templateId, templateRevision = 0, initialDesign, onApply, onBeforeCompare, headerStart, onSaveTemplate, flushRef,
 }: Props) {
   const { t } = useTranslation('codeEditor');
   const readOnlyViewport = useReadOnlyViewport();
@@ -299,6 +302,21 @@ export default function LiveCodeEditor({
   const setDiagnostics = (items: CodeDiagnostic[]) => setDiagnosticsFor(language, items);
   const latestDrafts = useRef(drafts);
   latestDrafts.current = drafts;
+  // What the server has stored per source, so leaving can tell exactly what is still unsaved.
+  const serverSources = useRef<Partial<Record<CodeLanguage, string>>>({});
+  const revisionRef = useRef(workspaceRevision);
+  revisionRef.current = workspaceRevision;
+  const languageRef = useRef(language);
+  languageRef.current = language;
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
+  // Before a template exists nothing is on the server; edits are measured against what the workspace
+  // started with, and carried into the workspace once "Save template" has given it an id.
+  const startSources = useRef<Record<CodeLanguage, string>>({ ...EMPTY_DRAFTS, json: JSON.stringify(initialDesign, null, 2) });
+  const hadServerWorkspace = useRef(false);
+  /** The current text of a source; the active one is read from the editor, so unreported keystrokes count. */
+  const textOf = (source: CodeLanguage) => (source === languageRef.current
+    ? editorRef.current?.getValue() ?? latestDrafts.current[source] : latestDrafts.current[source]);
   const serverReady = Boolean(templateId);
   const jsonState = useMemo(
     () => parseAndValidate(language === 'json' ? activeSource : '', t),
@@ -334,12 +352,18 @@ export default function LiveCodeEditor({
     const controller = new AbortController();
     setBusy('loading');
     getCodeWorkspace(templateId, controller.signal).then(workspace => {
-      setDrafts({ json: workspace.json.source, csharpModel: workspace.cSharpModel.source, csharpPdf: workspace.cSharpPdf.source, csharpBase64: workspace.cSharpBase64.source });
-      setStatuses({ json: 'Saved', csharpModel: workspace.cSharpModel.source ? 'Saved' : 'Outdated', csharpPdf: workspace.cSharpPdf.source ? 'Saved' : 'Outdated', csharpBase64: workspace.cSharpBase64.source ? 'Saved' : 'Outdated' });
+      // Code written before the template was saved stays and is then stored like any other change.
+      const carried = hadServerWorkspace.current ? [] : LANGUAGES.filter(item => textOf(item) !== startSources.current[item]);
+      const local = Object.fromEntries(carried.map(item => [item, textOf(item)])) as Partial<Record<CodeLanguage, string>>;
+      hadServerWorkspace.current = true;
+      setDrafts({ json: workspace.json.source, csharpModel: workspace.cSharpModel.source, csharpPdf: workspace.cSharpPdf.source, csharpBase64: workspace.cSharpBase64.source, ...local });
+      serverSources.current = Object.fromEntries(LANGUAGES.map(item => [item, sourceOf(workspace, item)]));
+      setStatuses({ json: 'Saved', csharpModel: workspace.cSharpModel.source ? 'Saved' : 'Outdated', csharpPdf: workspace.cSharpPdf.source ? 'Saved' : 'Outdated', csharpBase64: workspace.cSharpBase64.source ? 'Saved' : 'Outdated',
+        ...Object.fromEntries(carried.map(item => [item, 'Modified'])) });
       setWorkspaceRevision(workspace.revision);
       setBaseTemplateRevision(workspace.baseTemplateRevision);
       setPersisted(workspace.persisted);
-      setPreviewDesign(workspace.canonicalDesign as ParsedDesign);
+      setPreviewDesign(local.json !== undefined ? parseAndValidate(local.json, t).parsed : workspace.canonicalDesign as ParsedDesign);
       setBaseline(workspace.canonicalDesign as ParsedDesign);
       setPreviewProvenance(null);
       setPdfSource(null);
@@ -352,9 +376,12 @@ export default function LiveCodeEditor({
   useEffect(() => {
     if (!templateId || !['Modified', 'Generated'].includes(statuses[language]) || saving.current || busy || pendingApply) return;
     const timer = window.setTimeout(async () => {
+      if (saving.current) return; // leaving or resetting already saves
       saving.current = true; setBusy('saving');
       try {
         const workspace = await saveCodeDraft(templateId, workspaceRevision, language, drafts[language]);
+        serverSources.current[language] = drafts[language];
+        revisionRef.current = workspace.revision;
         setWorkspaceRevision(workspace.revision); setPersisted(true);
         if (latestDrafts.current[language] === drafts[language])
           setStatuses(current => ({ ...current, [language]: 'Saved' }));
@@ -525,6 +552,8 @@ export default function LiveCodeEditor({
     saving.current = true; setBusy('saving'); setError('');
     try {
       const workspace = await restoreCodeDraft(templateId, workspaceRevision, source);
+      serverSources.current[source] = sourceOf(workspace, source);
+      revisionRef.current = workspace.revision;
       setWorkspaceRevision(workspace.revision);
       setBaseTemplateRevision(workspace.baseTemplateRevision);
       setBaseline(workspace.canonicalDesign as ParsedDesign);
@@ -553,6 +582,50 @@ export default function LiveCodeEditor({
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally { saving.current = false; setBusy(null); }
   };
+
+  /**
+   * Stores every source whose text differs from what the server has, before the workspace is left.
+   * The active source is read from the editor itself, so keystrokes still waiting in its debounce count.
+   * Waits for a running save, reset or apply first; repeats while input keeps arriving during saving.
+   */
+  const flushDrafts = async () => {
+    if (!templateId) {
+      // Nowhere to store it yet: never report unsaved code as saved; the person stays and saves the template.
+      if (LANGUAGES.some(source => textOf(source) !== startSources.current[source])) throw new Error(t('leave.saveTemplateFirst'));
+      return;
+    }
+    while (saving.current || busyRef.current === 'applying' || busyRef.current === 'loading')
+      await new Promise(resolve => window.setTimeout(resolve, 50));
+    saving.current = true; setBusy('saving'); setError('');
+    let current: CodeLanguage = languageRef.current;
+    try {
+      for (let round = 0; round < 5; round += 1) {
+        const unsaved = LANGUAGES.filter(source => textOf(source) !== (serverSources.current[source] ?? ''));
+        if (unsaved.length === 0) return;
+        for (const source of unsaved) {
+          current = source;
+          const text = textOf(source);
+          const workspace = await saveCodeDraft(templateId, revisionRef.current, source, text);
+          serverSources.current[source] = text;
+          revisionRef.current = workspace.revision;
+          setWorkspaceRevision(workspace.revision); setPersisted(true);
+          setDrafts(drafts => ({ ...drafts, [source]: text }));
+          setStatuses(statuses => ({ ...statuses, [source]: textOf(source) === text ? 'Saved' : 'Modified' }));
+        }
+      }
+      throw new Error(t('leave.stillChanging'));
+    } catch (cause: any) {
+      if (cause?.status === 409) setStatuses(statuses => ({ ...statuses, [current]: 'Conflict' }));
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setError(message);
+      throw new Error(t('leave.saveFailed', { message }));
+    } finally { saving.current = false; setBusy(null); }
+  };
+  useEffect(() => {
+    if (!flushRef) return undefined;
+    flushRef.current = flushDrafts;
+    return () => { flushRef.current = null; };
+  });
 
   const insertStarter = (key: StarterKey) => {
     const json = JSON.stringify(STARTER_TEMPLATES[key], null, 2);
@@ -650,19 +723,23 @@ export default function LiveCodeEditor({
 
   return <div className={`live-code-editor lce${readOnlyViewport ? ' is-read-only' : ''}`}
     onKeyDown={event => { if (event.key === 'F8') { event.preventDefault(); nextProblem(); } }}>
+    {/* Back to the design and the document name on the left, the one action on the right. No view switch:
+        the preview sits beside the code. */}
     <header className="lce-top">
-      {headerStart ?? <button type="button" className="lce-btn is-icon" onClick={onBack} aria-label={t('back')}><FiArrowLeft aria-hidden="true" /></button>}
-      <span className={`lce-draft-state is-${draftState}`} role="status">
-        <i aria-hidden="true" />{t(`draftState.${draftState}`)}
-      </span>
-      <span className="lce-spacer" />
-      {headerEnd}
-      {!readOnlyViewport && (
-        <button type="button" className="lce-btn is-primary" onClick={apply} disabled={disabledServer || !persisted}
-          title={!serverReady ? t('workspace.saveFirst') : undefined}>
-          <FiCheck aria-hidden="true" />{t('actions.apply')}
-        </button>
-      )}
+      <div className="lce-top-start">
+        {headerStart ?? <button type="button" className="lce-btn is-icon" onClick={onBack} aria-label={t('back')}><FiArrowLeft aria-hidden="true" /></button>}
+        <span className={`lce-draft-state is-${draftState}`} role="status">
+          <i aria-hidden="true" />{t(`draftState.${draftState}`)}
+        </span>
+      </div>
+      <div className="lce-top-end">
+        {!readOnlyViewport && (
+          <button type="button" className="lce-btn is-primary" onClick={apply} disabled={disabledServer || !persisted}
+            title={!serverReady ? t('workspace.saveFirst') : undefined}>
+            <FiCheck aria-hidden="true" />{t('actions.apply')}
+          </button>
+        )}
+      </div>
     </header>
 
     <div className="lce-bar">

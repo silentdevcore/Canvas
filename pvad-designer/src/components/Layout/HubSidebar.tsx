@@ -1,3 +1,4 @@
+import BrandLogo from '@/components/Brand/BrandLogo';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -186,7 +187,7 @@ const HubSidebar: React.FC<HubSidebarProps> = ({
         aria-hidden="true"
       />
       <aside ref={sidebarRef} className={`hub-sidebar${collapsed ? ' is-collapsed' : ''}`}>
-        {title && <div className="hub-sidebar-head"><strong>{title}</strong></div>}
+        {title && <div className="hub-sidebar-head"><strong>{title === 'PVADP' || title === 'PVADS' ? <BrandLogo product={title === 'PVADP' ? 'pdf' : 'spreadsheet'} /> : title}</strong></div>}
 
         {primary && (
           <div className="hub-sidebar-primary" ref={primaryRef}>

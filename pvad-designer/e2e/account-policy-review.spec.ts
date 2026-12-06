@@ -759,14 +759,17 @@ test('Workspace toolbar preserves design state across views and exports the curr
   await page.locator('.monaco-editor').first().click({ position: { x: 120, y: 25 } });
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.insertText(JSON.stringify({ ...design.template, toolbarDraft: 'retained' }));
-  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  // "PDF with Code" has no view switch; its back arrow returns to the same document in Design.
+  await expect(page.locator('.lce-top').getByRole('group', { name: 'Workspace views' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back to the design', exact: true }).click();
+  await expect(page).not.toHaveURL(/mode=code/);
   await expect(content).toHaveValue('Toolbar retained text');
   await expect(page.locator('.editor-stage-zoom > span')).toHaveText(zoom);
   await views.getByRole('button', { name: 'Code', exact: true }).click();
   await editInCode.click();
   expect(await editor!.evaluate(element => element.isConnected)).toBe(true);
   await expect(page.locator('.monaco-editor').first()).toContainText('toolbarDraft');
-  await views.getByRole('button', { name: 'Design', exact: true }).click();
+  await page.getByRole('button', { name: 'Back to the design', exact: true }).click();
   const downloaded = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
   expect((await downloaded).suggestedFilename()).toBe('toolbar.pdf');
@@ -3162,8 +3165,18 @@ test('PDF with Code: one header, readable sources, problems at the code, confirm
     await expect(sources.getByRole('tab', { name: new RegExp(source.replace(/[()#]/g, '\\$&')) })).toBeVisible();
   }
   await expect(sources.getByRole('tab', { name: /C# data model/ })).toContainText('Outdated');
+  // No Design | Preview | Code switch here: the preview sits beside the code, and the back arrow
+  // leads to the design (which also avoids the phone's "Desktop required" dead end).
+  await expect(page.getByRole('group', { name: 'Workspace views' }).filter({ visible: true })).toHaveCount(0);
+  // On a phone the design view only shows "Desktop required", so the way back leads to the gallery there.
+  await expect(page.locator('.lce-top').getByRole('button', { name: mobile ? 'Back to gallery' : 'Back to the design', exact: true })).toBeVisible();
 
   if (mobile) {
+    await page.locator('.lce-top').getByRole('button', { name: 'Back to gallery', exact: true }).click();
+    await expect(page).toHaveURL(/\/template/);
+    await expect(page.locator('.editor-mobile-overlay')).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator('.lce-top')).toContainText('Invoice north');
     // Phones read code; editing stays on a computer.
     await expect(page.getByText('Code is edited on a computer.')).toBeVisible();
     await expect(page.locator('.lce-bar').getByRole('button', { name: /Run/ })).toHaveCount(0);
@@ -3225,6 +3238,12 @@ test('PDF with Code: one header, readable sources, problems at the code, confirm
   await page.getByRole('tab', { name: /Changes to the design/ }).click();
   await expect(page.getByText('No changes compared with the design.')).toBeVisible();
   await expect(page.locator('.lce-status')).toContainText('Based on design version 3');
+
+  await page.locator('.lce-top').getByRole('button', { name: 'Back to the design', exact: true }).click();
+  await expect(page).not.toHaveURL(/mode=code/);
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}`));
+  await expect(page.getByRole('group', { name: 'Workspace views' }).getByRole('button', { name: 'Design', exact: true }))
+    .toHaveAttribute('aria-pressed', 'true');
 });
 
 test('PDF with Code: undo during a pending reset does not bring back the undone edit (real Monaco)', async ({ page }) => {
@@ -3286,4 +3305,188 @@ test('PDF with Code: undo during a pending reset does not bring back the undone 
   expect(await editorValue()).toBe(canonicalSource);
   await expect(jsonTab).toContainText('Up to date');
   expect(saves).toEqual([]);
+});
+
+for (const variant of ['720 px', 'no design right'] as const) {
+  test(`PDF with Code: back to the gallery stores unsaved code first (${variant})`, async ({ page }) => {
+    test.skip(Boolean(test.info().project.use.isMobile), 'Code is read only on phones; this covers the editable widths.');
+    await fixture(page, true);
+    if (variant === '720 px') await page.setViewportSize({ width: 720, height: 900 });
+    else await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: { id: owner, username: 'synthetic', email: 'synthetic@example.test',
+      displayName: 'Synthetic', roles: ['Editor'], permissions: permissions.filter(value => value !== 'designer.pdf.create'),
+      accountCapabilities: capabilities(true), organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }], activeOrganizationId: organization } }));
+    const id = '88888888-8888-8888-8888-888888888888';
+    const template = { id, name: 'Leave north', category: 'invoice', description: '',
+      pages: [{ id: 'page-1', elements: [{ id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: 'Invoice' }] }],
+      sharedElements: [], data: {} };
+    const design = { template, pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+    const canonical = { ...template, pageSettings: design.pageSettings };
+    const workspace = (revision: number, json: string) => ({
+      id: 'w', templateId: id, revision, baseTemplateRevision: 3, persisted: true, json: { source: json, checksum: 'x' },
+      cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: '', checksum: '' }, cSharpBase64: { source: '', checksum: '' },
+      canonicalDesign: canonical, sourceMap: [], canonicalChecksum: 'x' });
+    const saves: { revision: number; source: string }[] = [];
+    let failNext = false;
+    await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+      const url = new URL(route.request().url()).pathname;
+      if (url.endsWith('code-workspace') && route.request().method() === 'PUT') {
+        const body = route.request().postDataJSON() as { revision: number; source: string };
+        if (failNext) { failNext = false; return route.fulfill({ status: 409, json: { title: 'The code workspace changed elsewhere.' } }); }
+        saves.push(body);
+        return route.fulfill({ json: workspace(body.revision + 1, body.source) });
+      }
+      if (url.endsWith('code-workspace')) return route.fulfill({ json: workspace(1, JSON.stringify(canonical, null, 2)) });
+      return route.fulfill({ json: { id, name: template.name, description: '', status: 'Draft', revision: 3, designDocument: design,
+        checksum: 's', schemaVersion: '1.0', designerVersion: '1.1.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] } });
+    });
+    const open = async () => {
+      await page.goto(`${designer}/pdf/create?templateId=${id}&mode=code`);
+      await expect.poll(() => page.evaluate(() => Boolean((window as any).monaco?.editor.getEditors()[0])), { timeout: 15000 }).toBe(true);
+      await expect(page.getByText('Loading the code workspace …')).toHaveCount(0);
+      await expect(page.getByRole('tablist', { name: 'Code sources' }).getByRole('tab', { name: /JSON design/ })).toContainText('Up to date');
+    };
+    const editorText = () => page.evaluate(() => (window as any).monaco.editor.getEditors()[0].getValue() as string);
+    const typeMarker = async (marker: string) => {
+      // The editor is rebuilt once the workspace has loaded; type only into the focused, current one.
+      await expect(async () => {
+        await page.locator('.monaco-editor').first().click({ position: { x: 200, y: 40 } });
+        await expect(page.locator('.monaco-editor.focused')).toHaveCount(1, { timeout: 500 });
+      }).toPass({ timeout: 10000 });
+      await page.keyboard.press('End');
+      await page.keyboard.type(` "${marker}"`);
+      expect(await editorText()).toContain(marker);
+    };
+    const back = page.locator('.lce-top').getByRole('button', { name: 'Back to gallery', exact: true });
+    await open();
+    await expect(back).toBeVisible();
+
+    // 1. Change reported ("Changed"), autosave still pending: saved before leaving.
+    await typeMarker('Reported edit');
+    await expect(page.getByRole('tab', { name: /JSON design/ })).toContainText('Changed');
+    await back.click();
+    await expect(page).toHaveURL(/\/template/);
+    expect(saves).toHaveLength(1);
+    expect(saves[0].source).toContain('Reported edit');
+
+    // 2. Back straight after a keystroke, before the editor reports it.
+    saves.length = 0;
+    await open();
+    await typeMarker('Just typed');
+    await back.click();
+    await expect(page).toHaveURL(/\/template/);
+    expect(saves).toHaveLength(1);
+    expect(saves[0].source).toContain('Just typed');
+
+    // 3. Saving fails: stay, keep the draft, say so; the next try leaves.
+    saves.length = 0;
+    await open();
+    await typeMarker('Kept on failure');
+    failNext = true;
+    await back.click();
+    await expect(page.locator('.pvad-toast')).toContainText('The code could not be saved');
+    await expect(page).toHaveURL(/mode=code/);
+    expect(await editorText()).toContain('Kept on failure');
+    expect(saves).toHaveLength(0);
+    // The failed save left the workspace in conflict; a second click saves and leaves.
+    await back.click();
+    await expect(page).toHaveURL(/\/template/);
+    expect(saves).toHaveLength(1);
+    expect(saves[0].source).toContain('Kept on failure');
+  });
+}
+
+test('PDF with Code: without a saved template, back to the gallery keeps the code until the template is saved', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Code is read only on phones; this covers the editable widths.');
+  await fixture(page, true);
+  await page.setViewportSize({ width: 720, height: 900 });
+  const id = 'synthetic-code-draft';
+  let allowCreate = false;
+  const saved = { id, name: 'Untitled document', description: null, tags: [], status: 'Draft', revision: 1,
+    designDocument: {}, checksum: 'c', schemaVersion: '1.0', designerVersion: '1.0.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z' };
+  await page.route('**/api/pvad/v1/designer/templates', route => route.request().method() !== 'POST' ? route.fallback()
+    : allowCreate ? route.fulfill({ json: saved }) : route.fulfill({ status: 503, json: { title: 'Saving is unavailable.' } }));
+  const saves: { revision: number; source: string }[] = [];
+  await page.route(`**/api/pvad/v1/designer/templates/${id}/**`, route => {
+    const url = new URL(route.request().url()).pathname;
+    const workspace = (revision: number, json: string) => ({ id: 'w', templateId: id, revision, baseTemplateRevision: 1, persisted: false,
+      json: { source: json, checksum: 'x' }, cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: '', checksum: '' },
+      cSharpBase64: { source: '', checksum: '' }, canonicalDesign: { id, name: 'Untitled document', pages: [{ id: 'p', elements: [] }] },
+      sourceMap: [], canonicalChecksum: 'x' });
+    if (url.endsWith('code-workspace') && route.request().method() === 'PUT') {
+      const body = route.request().postDataJSON() as { revision: number; source: string };
+      saves.push(body);
+      return route.fulfill({ json: workspace(body.revision + 1, body.source) });
+    }
+    if (url.endsWith('code-workspace')) return route.fulfill({ json: workspace(1, '{"server":true}') });
+    return route.fallback();
+  });
+  await page.goto(`${designer}/pdf/create?mode=code`);
+  await expect(page.getByText('Save first, then run.')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean((window as any).monaco?.editor.getEditors()[0])), { timeout: 15000 }).toBe(true);
+  const editorText = () => page.evaluate(() => (window as any).monaco.editor.getEditors()[0].getValue() as string);
+  await expect(async () => {
+    await page.locator('.monaco-editor').first().click({ position: { x: 200, y: 40 } });
+    await expect(page.locator('.monaco-editor.focused')).toHaveCount(1, { timeout: 500 });
+  }).toPass({ timeout: 10000 });
+  await page.keyboard.press('End');
+  await page.keyboard.type(' "Before the template"');
+  expect(await editorText()).toContain('Before the template');
+
+  // No template yet: leaving is refused with a clear message; nothing is lost.
+  const back = page.locator('.lce-top').getByRole('button', { name: 'Back to gallery', exact: true });
+  await back.click();
+  await expect(page.locator('.pvad-toast')).toContainText('Save the template first so your code can be stored.');
+  await expect(page).toHaveURL(/mode=code/);
+  expect(await editorText()).toContain('Before the template');
+  expect(saves).toHaveLength(0);
+
+  // After "Save template" the same draft stays and is stored before leaving.
+  allowCreate = true;
+  await page.getByRole('button', { name: 'Save template', exact: true }).click();
+  await expect(page.getByText('Save first, then run.')).toHaveCount(0);
+  await expect.poll(editorText).toContain('Before the template');
+  await back.click();
+  await expect(page).toHaveURL(/\/template/);
+  expect(saves.length).toBeGreaterThanOrEqual(1);
+  expect(saves.at(-1)!.source).toContain('Before the template');
+});
+
+test('Designer brand artwork loads without hiding navigation on PDF and spreadsheet routes', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await fixture(page, true);
+  for (const area of ['pdf', 'spreadsheet']) {
+    await page.goto(`${designer}/${area}`);
+    const logo = page.locator('.pdf-logo');
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute('href', '/');
+    await expect(logo).toHaveAccessibleName(/PVADE/);
+    await expect.poll(() => logo.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    const src = await logo.locator('img').evaluate((img: HTMLImageElement) => img.currentSrc);
+    expect(src).toContain((page.viewportSize()?.width ?? 0) <= 1320 ? 'pvade-icon.svg' : 'pvade-farbe-transparent.svg');
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath(`brand-${area}.png`) });
+  }
+  for (const language of ['de', 'en', 'fr', 'es', 'it', 'ar']) {
+    await chooseLanguage(page, language);
+    // Close the phone account sheet before the next iteration; locale persists across navigation.
+    await page.goto(`${designer}/pdf`);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(page.locator('html')).toHaveAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+    await expect(page.locator('.pdf-logo')).toBeVisible();
+    await expect(page.locator('.pdf-logo img')).toHaveCSS('transform', 'none');
+    await page.screenshot({ path: testInfo.outputPath(`brand-language-${language}.png`) });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  }
+  if (!testInfo.project.use.isMobile) {
+    for (const width of [680, 720, 768, 1024, 1200, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${designer}/pdf`);
+      await expect(page.locator('.pdf-logo')).toBeVisible();
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+      const image = page.locator('.pdf-logo img');
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      expect(await image.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(width <= 1320 ? 'pvade-icon.svg' : 'pvade-farbe-transparent.svg');
+      await page.screenshot({ path: testInfo.outputPath(`brand-pdf-${width}.png`) });
+    }
+  }
 });

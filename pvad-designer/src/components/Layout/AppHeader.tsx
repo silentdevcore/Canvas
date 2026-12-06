@@ -10,7 +10,7 @@ import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
 import { designerPermissions, hasDesignerPermission } from '@/auth/designerPermissions';
 import { designerAboutUrl } from '@/product/productMetadata';
-import { pvadBrand } from '@/product/brand';
+import BrandLogo from '@/components/Brand/BrandLogo';
 import { useDialogFocus } from '@/components/Templates/useDialogFocus';
 import '../../styles/app-header.css';
 
@@ -115,7 +115,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ activePage, compact = false }) =>
     <>
       <header className={`pdf-nav ah-bar${compact ? ' is-compact' : ''}`}>
         <Link className="pdf-logo" to="/" aria-label={t('nav.logoHome')}>
-          <span>{pvadBrand.displayName}</span>
+          <BrandLogo responsive decorative />
           <strong>Designer</strong>
         </Link>
 
@@ -127,7 +127,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ activePage, compact = false }) =>
               <Link key={area.key} to={area.to} className={`ah-area${current ? ' is-active' : ''}`} aria-current={current ? 'page' : undefined}>
                 <Icon aria-hidden="true" />
                 <span>{area.label}</span>
-                {area.code && <small>{area.code}</small>}
+                {area.code && <small className="ah-area-brand" title={area.code} aria-hidden="true"><BrandLogo product={area.key === 'pdf' ? 'pdf' : 'spreadsheet'} decorative /></small>}
               </Link>
             );
           })}

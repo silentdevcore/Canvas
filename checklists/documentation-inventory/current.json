@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "7a59887fa577db43b92cc84f6872d6ffe3f8fd23a81688fec18b5048e9c17b11",
+  "sourceDigest": "07a7f9d1df003718137c82b0c9ec08df15a6ac9f6eb31b6e3ba304af6985900d",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -510,7 +510,7 @@
     },
     {
       "path": "pvad-designer/src/locales/ar/editor.json",
-      "sha256": "8e72e7738d7f431dcbf35075a79474fff6e24736a6151eaff49c951d38c9463e"
+      "sha256": "d79a276e26e9345898f776b18139cc632c62b10f08088a1e5c080389e32dd489"
     },
     {
       "path": "pvad-designer/src/locales/de/docs.json",
@@ -518,7 +518,7 @@
     },
     {
       "path": "pvad-designer/src/locales/de/editor.json",
-      "sha256": "976b41f120b37add00f64ef13015c5091a53aa0fe9ef3fa13997e2d5552d1ca9"
+      "sha256": "8d53e22d3ab20641c26ff6352f42fd7ec02fef2b2bfea2a493d1d0e11c7ccdc7"
     },
     {
       "path": "pvad-designer/src/locales/en/docs.json",
@@ -526,7 +526,7 @@
     },
     {
       "path": "pvad-designer/src/locales/en/editor.json",
-      "sha256": "fe8dc956c9407b3ad715223dfe8459616cb04ea2fb48b89b61a70e75ddb5579e"
+      "sha256": "a2b9b53696898e62689e3c22d2ac48a8e7305ae57a15b697d7911a4b775d72e6"
     },
     {
       "path": "pvad-designer/src/locales/es/docs.json",
@@ -534,7 +534,7 @@
     },
     {
       "path": "pvad-designer/src/locales/es/editor.json",
-      "sha256": "9546b84c380b84cb26c950137c91c3573acb4d7d4da48c93ee8d90a06d067e61"
+      "sha256": "5156d01777b4593fa6d80d02327e047479b0f11b691334e6583445fdda4b29ea"
     },
     {
       "path": "pvad-designer/src/locales/fr/docs.json",
@@ -542,7 +542,7 @@
     },
     {
       "path": "pvad-designer/src/locales/fr/editor.json",
-      "sha256": "0e38591c95bffacecc8beb8abec0cd9c6f4755070a6472706ba1750b42240460"
+      "sha256": "044ab331f5144f795af317c4817a0682a0e7fa6ee7bb242379cf69f9ddd7da56"
     },
     {
       "path": "pvad-designer/src/locales/it/docs.json",
@@ -550,7 +550,7 @@
     },
     {
       "path": "pvad-designer/src/locales/it/editor.json",
-      "sha256": "da171d26fbd89aa5717372465f727fc7dd6e3af01d2a1fbb2b256a9b2b4f5c40"
+      "sha256": "8525d71b8945b54c017fb13b778201afcf768f4830220021a8bcb04cedd377ae"
     },
     {
       "path": "tools/documentation/inventory-current.mjs",

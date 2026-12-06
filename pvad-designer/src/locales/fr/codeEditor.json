@@ -57,5 +57,6 @@
   "problems": {"title": "Problèmes", "errors_one": "{{count}} erreur", "errors_other": "{{count}} erreurs", "warnings_one": "{{count}} avertissement", "warnings_other": "{{count}} avertissements", "none": "Aucun problème trouvé", "checkedAt": "Dernière vérification {{time}}", "line": "Ligne {{line}}", "element": "Élément {{id}}"},
   "previewTabs": {"label": "Aperçu et modifications", "preview": "Aperçu", "changes": "Modifications du design", "liveJson": "En direct depuis le design JSON", "fromRun": "Exécution de {{time}}", "notRun": "Pas encore exécuté pour ce code"},
   "changes": {"unknown": "Exécutez le code pour voir ce qu’il modifie.", "none": "Aucune modification par rapport au design."},
-  "statusbar": {"position": "Ligne {{line}}, colonne {{column}}", "base": "Basé sur la version {{revision}} du design", "baseStale": "Basé sur la version {{base}} · le design est maintenant à {{current}}"}
+  "statusbar": {"position": "Ligne {{line}}, colonne {{column}}", "base": "Basé sur la version {{revision}} du design", "baseStale": "Basé sur la version {{base}} · le design est maintenant à {{current}}"},
+  "leave": {"saveTemplateFirst": "Enregistrez d'abord le modèle pour que votre code puisse être sauvegardé. Vous restez ici, rien n'est perdu.", "saveFailed": "Le code n'a pas pu être enregistré ; vous restez ici pour ne rien perdre : {{message}}", "stillChanging": "Le code a continué à changer pendant l'enregistrement. Réessayez."}
 }

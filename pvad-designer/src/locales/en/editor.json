@@ -925,6 +925,7 @@
     "projectSaveFailed": "The PVADP project could not be saved.",
     "projectHasNoPages": "The PVADP project contains no pages.",
     "backToGallery": "Back to gallery",
+    "backToDesign": "Back to the design",
     "kicker": "UI Designer",
     "designActions": "Design actions",
     "cloneDesign": "Clone design",

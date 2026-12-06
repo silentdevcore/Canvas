@@ -6,17 +6,18 @@ The technical identity is PVAD. The platform and Designer display name is PVADE;
 the PDF and Spreadsheet product names are PVADP and PVADS. The shared source is
 `product-metadata/brand.json`.
 
-All six application entrypoints currently use text branding. No approved symbol,
-favicon, app-icon family or social-preview artwork is shipped in their sources.
-Do not treat the absence of approved artwork as permission to publish a new logo.
-The broken Designer `/vite.svg` favicon reference has been removed. Browser
-default icons remain until approved files are available.
+The Designer now ships user-selected vector wordmarks, browser icons and app icons.
+Its approved artwork uses PVAD with small superscript lowercase e/p/s; accessible
+and technical product names retain their regular spelling. The five other application
+entrypoints retain their text branding and are outside the Designer integration.
+The old Designer `/vite.svg` reference remains removed. See the integration section
+below for the current runtime assets and limits.
 
 ## Application Inventory
 
 | Surface | Entrypoint | Current identity | Asset decision |
 | --- | --- | --- | --- |
-| Designer | `pvad-designer/index.html` | PVADE Designer | Text fallback; no Vite favicon |
+| Designer | `pvad-designer/index.html` | PVADE Designer | Superscript artwork; local browser/app icons |
 | Company | `websites/PVAD.Company/index.html` | PVADE Company | Text fallback |
 | Documentation | `websites/PVAD.Documentation/index.html` | PVADE Documentation | Text fallback |
 | Demo | `websites/PVAD.Demo/index.html` | PVADE Demo | Text fallback |
@@ -109,3 +110,25 @@ See the [rename tracker](../checklists/PVAD.Rename-Plan.md) and the historical
 [logo-system roadmap](../checklists/PVAD.Brand-And-Logo-System.md). That roadmap's
 old PVAD names are superseded by the PVAD/PVADE identity above; its approval tasks
 remain separate from the completed inventory.
+
+## Designer artwork integration — 2026-12-06
+
+The Designer now uses the user-selected PVAD wordmark with a small superscript
+lowercase e, p or s. The accessible and technical names remain PVADE, PVADP and
+PVADS. The other application entrypoints remain outside this integration.
+
+Runtime assets are in `pvad-designer/public/brand/`. Only selected vector wordmarks,
+square icons and installation PNGs are shipped. `BrandLogo` is the shared renderer.
+The application header uses the e wordmark (e icon at widths up to 1320 px), while
+existing PDF/spreadsheet navigation and sidebar headings use p/s artwork. Text
+area labels remain available. Artwork itself is not mirrored in RTL layouts.
+
+The general app favicon and installation identity stay e-branded across routes.
+The existing manifest identity, scope, project launch handler and `.pvadp`/`.pvads`
+file associations are preserved. No maskable claim is added. Brand colors are
+Navy `#062D55` and Orange `#FF7900`; existing UI and app-frame theme colors are
+unchanged. White/orange, black and white transparent wordmarks are also supplied.
+At 16 px the superscript remains small; product identity must not depend on it alone.
+
+No logo is inserted into customer documents or exports. Website branding outside
+Designer, OS installer/file-type packages and trademark clearance are not included.

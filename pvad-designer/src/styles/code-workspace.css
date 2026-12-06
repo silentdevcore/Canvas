@@ -14,6 +14,17 @@
   min-height: 56px; padding: 8px 16px; background: #fff; color: #1c1917; border-bottom: 1px solid #e7e5e4;
 }
 .lce-top > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lce-top-start { flex: 1 1 auto; }
+.lce-top-start > div { min-width: 0; }
+.lce-top-end { justify-content: flex-end; }
+
+/* Back arrow and title look exactly like the Design / Preview toolbar (editor.css, .editor-shell--pdf-workspace). */
+.lce-top .editor-icon-button {
+  width: 32px; height: 32px; min-width: 32px; padding: 0; box-sizing: border-box;
+  border: 1px solid #e7e5e4; border-radius: 8px; background: #fff; color: #44403c;
+}
+.lce-top .editor-icon-button svg { width: 16px; height: 16px; }
+.lce-top .editor-document-title { max-width: 100%; min-width: 0; font-size: 16px; }
 .lce-draft-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #57534e; white-space: nowrap; }
 .lce-draft-state i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
 .lce-draft-state.is-pending i, .lce-draft-state.is-saving i { background: #d97706; }

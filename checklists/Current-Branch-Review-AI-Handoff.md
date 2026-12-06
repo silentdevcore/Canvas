@@ -1222,3 +1222,366 @@ git diff --check                                     # bestanden
 seit `01c10a89` unverändert; kein Test scheitert daran. Nicht behoben, nur festgehalten.
 
 Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.
+
+## 18. Review der Header- und Zurück-Navigation nach `3f449776` — 2026-12-06
+
+**Status: zwei offene Befunde R-07 (P1) und R-08 (P2). Nicht behoben.**
+
+Geprüft wurden die neuen uncommitteten Änderungen an Code-Header, Zurück-Navigation,
+Layout, sechs `editor.json`-Sprachdateien, Planung und Browsertests. Die nächste
+AI soll die folgenden Befunde korrigieren und dauerhaft absichern. Frühere offene
+Aufgaben bleiben offen. Commit/Push nur auf separaten Nutzerauftrag.
+
+### Fehler
+
+#### R-07 — P1: Zurück zur Galerie verwirft noch ungespeicherten Code
+
+**Dateien:** `pvad-designer/src/pages/CreatePage.tsx`, `codeHeaderStart` und
+`handleBack` (zum Reviewzeitpunkt Zeile 510 bzw. 229); außerdem die
+Editor-Debounce-/Autosave-Logik in `LiveCodeEditor.tsx` und `JsonEditorPane.tsx`.
+
+**Reproduktion mit echtem Monaco:**
+
+1. Gespeicherten Code-Workspace bei 720 × 900 Pixeln öffnen.
+2. JSON ändern und warten, bis der Quell-Tab „Changed“ anzeigt (Editor-Debounce
+   erfolgt, Zwei-Sekunden-Autosave noch ausstehend).
+3. „Back to gallery“ betätigen.
+4. Die Navigation führt zur Galerie. Auch nach 2,5 Sekunden erfolgte keine
+   Code-Speicheranfrage für die Änderung.
+
+**Ursache:** Code ist oberhalb von 680 Pixeln bearbeitbar. Der neue Zurück-Pfad
+führt jedoch bis einschließlich 768 Pixeln direkt über `handleBack` zur Galerie.
+Dieser löscht `currentTemplate` und navigiert weg, ohne den Code-Draft zu sichern.
+Beim Unmount wird der ausstehende Autosave-Timer abgeräumt. Nutzer ohne
+Design-Berechtigung verwenden unabhängig von der Breite denselben ungesicherten
+Galeriepfad; dieser Berechtigungsfall wurde im Quellcode festgestellt, nicht als
+zusätzlicher Browserfall reproduziert.
+
+**Auswirkung:** Bereits eingegebener Code geht beim neu vorgesehenen regulären
+Zurück-Schritt verloren. Die neuen vorhandenen Mobiltests decken diesen Fall
+nicht ab, weil ihr schmalerer Code-Editor schreibgeschützt ist.
+
+**Korrekturvorschlag:** Verlassen des Workspace an eine zuverlässige Sicherung der
+aktuellen Editorquelle und der noch ausstehenden Code-Drafts binden. Der tatsächliche
+Editorinhalt zählt auch vor Ablauf des 400-ms-Debounce. Nicht nur das Template
+über dessen separaten Autosave speichern. Erst nach erfolgreicher Sicherung den
+Workspace beenden; bei Fehler/409 im Workspace bleiben, Entwurf erhalten und eine
+verständliche Rückmeldung anzeigen. Gleichzeitige Speicher-/Restore-Anfragen und
+spätere Eingaben während des Speicherns berücksichtigen.
+
+**Abnahme:**
+
+- [ ] Bei 720 Pixeln: JSON ändern, „Changed“ abwarten, sofort zur Galerie zurück;
+      die aktuelle Quelle wird vor dem Verlassen gespeichert.
+- [ ] Direkt nach einem Tastenanschlag zurück, bevor der Editor-Debounce feuert:
+      auch diese Eingabe wird gesichert.
+- [ ] Desktop ohne Design-Berechtigung: gleicher Schutz beim Galeriepfad.
+- [ ] Speicherfehler/409: keine Navigation, keine Löschung des Entwurfs;
+      verständliche Rückmeldung und erneuter Versuch möglich.
+- [ ] Laufende Speicherung und wiederholtes Klicken erzeugen keine konkurrierenden
+      Speicheraufrufe mit veralteten Revisionen und keinen doppelten Navigationsabschluss.
+- [ ] Neuere Eingaben während des Speicherns gehen nicht durch den Abschluss verloren.
+- [ ] Der bestehende Rückweg zum selben Dokument in Design und die schreibgeschützte
+      mobile Galerie-Navigation funktionieren weiterhin.
+- [ ] Dauerhaften Browser-Regressionstest für den editierbaren Zwischenbereich
+      681–768 Pixel ergänzen; reine Sichtbarkeits-/URL-Prüfungen reichen nicht.
+
+**Unabhängiger Nachweis:** Temporäre Playwright-Gegenprobe mit echten
+Monaco-Eingaben und synthetischen API-Antworten bei 720 Pixeln. Erwartet wurde
+eine Code-Speicheranfrage mit `Unsaved review edit`; tatsächlich blieb die Liste
+der Code-Schreibanfragen leer. Die Sollverhaltensprüfung scheiterte reproduzierbar.
+Temporäre Spec und Konfiguration wurden entfernt. Dies ist kein Nachweis echter
+Backend-/Datenbankpersistenz und kein dauerhafter Regressionstest.
+
+### Unstimmigkeiten
+
+#### R-08 — P2: Dokumentationsinventar nach Sprachänderungen veraltet
+
+**Dateien:** `checklists/documentation-inventory/current.json` und die daraus
+abgeleitete Zuordnung; geändert wurden `pvad-designer/src/locales/{ar,de,en,es,fr,it}/editor.json`.
+
+**Befund:** Der neue Schlüssel `topbar.backToDesign` ändert die Fingerprints aller
+sechs Sprachdateien. Das gespeicherte Inventar enthält noch die alten Werte.
+`pvad-docs.mjs check` scheitert an `inventory-current.mjs --check`,
+`allocate-content.mjs --check` sowie zwei Testeinträgen. Der Vergleich mit einem
+nur nach `/tmp` ausgegebenen aktuellen Inventar zeigt die sechs abweichenden
+Sprachdatei-Hashes und den geänderten `sourceDigest`.
+
+**Nachweis:** Nach Entfernen sämtlicher temporärer Browser-Testdateien erneut
+geprüft; derselbe Fehler bleibt bestehen. Kein durch die Gegenprobe erzeugter
+Inventarunterschied.
+
+**Korrekturvorschlag:** Auswirkungen des neuen Navigationstextes auf beide
+Dokumentationsflächen prüfen. Anschließend das Inventar und die abhängige Zuordnung
+kontrolliert mit den vorhandenen Generatoren aktualisieren. Nur tatsächlich
+betroffene Wartungsnachweise prüfen; historische Evidenz nicht umschreiben und
+keine offenen Fachaufgaben pauschal schließen.
+
+**Abnahme:**
+
+- [ ] Inventardiff nachvollziehbar auf die geprüften Quellen zurückgeführt.
+- [ ] `node tools/documentation/inventory-current.mjs --write` und danach
+      `node tools/documentation/allocate-content.mjs --write` bei Bedarf ausgeführt;
+      erzeugte Änderungen geprüft.
+- [ ] `node tools/documentation/pvad-docs.mjs check` vollständig grün.
+- [ ] Wartungsstatus und historische Nachweise bleiben sachlich korrekt.
+
+### Im Review selbst ausgeführte Prüfungen
+
+- Designer: 135 Suiten, **1501 Tests und ein Snapshot bestanden**.
+- `npm run type-check --prefix pvad-designer`: bestanden.
+- `git diff --check`: bestanden.
+- Gezielte vorhandene Browserfälle für „PDF with Code“ und
+  „Workspace toolbar preserves“: **4 bestanden, 2 erwartungsgemäß übersprungen**
+  (Desktop-/Mobilprojekte, synthetische API-Antworten).
+- Zusätzliche Browser-Gegenprobe für R-07: reproduzierbar fehlgeschlagen.
+- Dokumentationsprüfung nach Bereinigung der temporären Dateien:
+  **130 Testeinträge bestanden, 2 fehlgeschlagen**; außerdem Inventar- und
+  Zuordnungschecks fehlgeschlagen. Wegen des fehlgeschlagenen Zuordnungsimports
+  ist diese Testanzahl nicht direkt mit den früheren 137 vergleichbar.
+
+Die bereits bekannte `LivePreview.tsx`-Meldung zu `clientWidth` nach Unmount trat
+auch in diesem Browserlauf auf; die vorhandenen Browserfälle bestanden trotzdem.
+Sie wurde hier nicht behoben. Echte Backend-, Native- und externe
+Konformitätsprüfungen wurden nicht ausgeführt. Keine Produktdateien dauerhaft
+geändert, kein Commit erstellt. Dieser Nachtrag ergänzt nur den Handoff;
+R-07/R-08 bleiben bis zur Korrektur und erneuten Prüfung offen.
+
+## 19. Umsetzung R-07 und R-08 — 2026-12-06
+
+**Status: R-07 und R-08 behoben. Nicht committet.**
+
+### R-07 — Zurück zur Galerie sichert den Code vorher
+
+**Umsetzung:**
+
+- `LiveCodeEditor` stellt über die neue Prop `flushRef` eine Funktion `flushDrafts` bereit:
+  - Sie merkt sich pro Quelle den zuletzt vom Server bestätigten Text (`serverSources`: Laden, Autosave,
+    Restore). Gespeichert wird jede Quelle, deren aktueller Text davon abweicht, unabhängig vom
+    Statusetikett (also auch „Generated“ oder „Errors“).
+  - Die aktive Quelle wird direkt aus dem Editor gelesen; Eingaben vor Ablauf des 400-ms-Debounce zählen.
+  - Sie wartet auf laufendes Speichern/Zurücksetzen/Anwenden/Laden und speichert dann nacheinander mit
+    der jeweils neuesten Revision (`revisionRef`). Der Autosave-Timer bricht ab, wenn gerade gesichert wird.
+  - Kommen während des Speicherns neue Eingaben hinzu, wird erneut gesichert (bis 5 Runden; danach
+    Fehler „Der Code hat sich beim Speichern weiter geändert“).
+  - Fehler/409: Status „Konflikt“, Fehlerhinweis im Workspace, Entwurf bleibt; die Funktion lehnt mit
+    „Der Code konnte nicht gespeichert werden. Du bleibst hier …“ ab (neuer Block `leave` in `codeEditor.json`, 6 Sprachen).
+- `CreatePage`: Der Galerie-Pfad (≤ 768 px oder ohne Design-Recht) ruft erst `flushDrafts`, navigiert
+  nur bei Erfolg, zeigt sonst eine Toast-Meldung und bleibt. Während des Verlassens ist ← gesperrt; ein
+  Ref verhindert doppelte Abschlüsse.
+- Der Rückweg ins Design bleibt unverändert (Workspace bleibt eingehängt, Autosave läuft weiter).
+
+**Abnahme:**
+
+- [x] 720 px: JSON ändern, „Changed“ abwarten, zurück → Quelle vorher gespeichert (Browser, echter Monaco).
+- [x] Direkt nach Tastenanschlag zurück → auch diese Eingabe gespeichert (Browser und Unit).
+- [x] Desktop ohne Design-Recht: gleicher Schutz (Browser, alle drei Fälle).
+- [x] Fehler/409: keine Navigation, Entwurf bleibt, Meldung, zweiter Versuch speichert und verlässt (Browser und Unit).
+- [x] Laufender Autosave wird abgewartet; keine parallelen Aufrufe mit veralteter Revision (Unit:
+      Revisionen 1 → 2); kein doppelter Abschluss (Sperre + Ref).
+- [x] Eingaben während des Speicherns werden in einer weiteren Runde mit neuer Revision gesichert (Unit).
+- [x] Rückweg ins Design und schreibgeschützte mobile Galerie-Navigation unverändert grün.
+- [x] Dauerhafter Browsertest für 681–768 px (720 px) plus Variante ohne Design-Recht; prüft die
+      tatsächlich gesendeten Speicheranfragen, nicht nur URL/Sichtbarkeit.
+
+**Tests:**
+
+- `codeWorkspace.test.tsx` (jetzt 31), Gruppe `leaving the workspace stores unsaved code first`: gemeldete
+  Änderung mit ausstehendem Autosave (genau ein Aufruf), Debounce-Eingabe, nichts ungespeichert (kein Aufruf),
+  409 + erneuter Versuch, Eingabe während des Speicherns, laufender Autosave wird abgewartet.
+- `e2e/account-policy-review.spec.ts`: `PDF with Code: back to the gallery stores unsaved code first (720 px)`
+  und `(no design right)`, je drei Fälle (gemeldet, nicht gemeldet, Fehler + erneuter Versuch). 12/12 bei
+  6 Wiederholungen. Die Eingabehilfe wartet auf den fokussierten Editor nach dem Neuaufbau beim Laden
+  (vorher sporadisch ins Leere getippt).
+
+**Gegenproben** (Datei jeweils wiederhergestellt): `flushDrafts` kurzgeschlossen → Unit 5 von 6 neuen Tests
+scheitern (der Fall „nichts ungespeichert“ besteht naturgemäß); Speicherfunktion nicht übergeben → beide
+Browservarianten scheitern.
+
+**Hinweis:** Andere Wege aus dem Workspace (Seitenleiste, Browser-Zurück, Tab schließen) sichern weiterhin
+nur über den regulären Autosave; das ist nicht Teil von R-07 und bleibt offen.
+
+### R-08 — Dokumentationsinventar
+
+- [x] `inventory-current.mjs --write`: genau die sechs `editor.json`-Hashes und `sourceDigest` geändert
+      (`codeEditor.json` ist nicht inventarisiert).
+- [x] `allocate-content.mjs --write`: nur `inventorySourceDigest` geändert.
+- [x] Thementexte geprüft (`docs/content/topics/code-workspace-workflow`, `docs/code-designer-workspace.md`):
+      keine Aussage zur Ansichtsumschaltung oder zum Rückweg; kein Textänderungsbedarf, keine historische
+      Evidenz umgeschrieben.
+- [x] `node tools/documentation/pvad-docs.mjs check`: 137 bestanden, 0 fehlgeschlagen.
+
+### Prüfungen
+
+```sh
+npm run type-check --prefix pvad-designer            # bestanden
+npx jest --runInBand   (pvad-designer)               # 135 Suiten, 1507 Tests bestanden
+playwright test -c playwright.account-policy.config.ts   # 98 bestanden, 42 übersprungen
+node tools/documentation/pvad-docs.mjs check         # 137 bestanden
+git diff --check                                     # bestanden
+```
+
+Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.
+
+## 20. Unabhängiger Nachreview zu Abschnitt 19 — 2026-12-06
+
+**Status: R-08 behoben; R-07 für gespeicherte Workspaces korrigiert, aber
+verbleibende Datenverlustlücke R-09 (P1) bei fehlender Vorlagen-ID offen.**
+
+Geprüft wurden der neue `flushDrafts`-Pfad, seine Galerie-Anbindung,
+Regressionstests und die aktualisierten Dokumentationsinventare. Die nächste AI
+soll die folgende Lücke schließen. Frühere offene Aufgaben bleiben bestehen;
+Commit/Push nur auf separaten Nutzerauftrag.
+
+### R-09 — P1: Fehlende Vorlagen-ID wird als erfolgreiches Sichern behandelt
+
+**Dateien:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`,
+`flushDrafts` (zum Reviewzeitpunkt Zeile 580: `if (!templateId) return;`);
+`pvad-designer/src/pages/CreatePage.tsx`, `leaveCodeToGallery` / `handleBack`.
+
+**Ablauf:**
+
+1. Einen neuen Code-Workspace ohne persistierte Vorlagen-ID öffnen, etwa vor
+   erfolgreicher Erstsave oder bei ausgeschaltetem automatischen Speichern.
+2. Code bearbeiten. Dieser Modus ist bearbeitbar; gesperrt sind nur die
+   Serveraktionen, und die Oberfläche bietet separat „Save template“ an.
+3. Den Galerie-Rückweg verwenden (681–768 Pixel oder ohne Design-Berechtigung).
+4. `flushDrafts()` erfüllt sein Promise sofort, ohne Vorlage oder Code zu speichern
+   und ohne eine Fehlermeldung zu liefern.
+5. Der Aufrufer behandelt das als Erfolg, löscht `currentTemplate` und navigiert
+   weg. Der lokale Code-Entwurf wird beendet, ohne gesichert zu sein.
+
+**Auswirkung:** Der neue Sicherungsschutz von R-07 greift für diesen zulässigen
+Anfangszustand nicht. Fehlende Persistenz darf nicht als erfolgreiche Persistenz
+behandelt werden.
+
+**Unabhängiger Nachweis:** Temporäre Kopie des Workspace-Testharness mit
+`LiveCodeEditor` ohne `templateId`, aber mit `flushRef`. Nach `edit draft` wurde
+`flushRef.current()` aufgerufen. Erwartet wurde entweder eine tatsächliche
+Sicherung oder ein abgelehntes Promise, damit der Galerie-Aufrufer nicht verlässt.
+Tatsächlich wurde ohne Speicheraufruf erfolgreich aufgelöst. Die ergänzte
+Sollverhaltensprüfung scheiterte, 31 bestehende Tests bestanden. Die temporäre
+Testdatei wurde entfernt. Der fehlende Schutz ist damit im Komponenten-/Clientpfad
+reproduziert; für diesen Fall wurde kein zusätzlicher Browserlauf ohne ID und
+keine echte Backendpersistenz ausgeführt.
+
+**Korrekturvorschlag:** Bei ungesichertem Code ohne Vorlagen-ID zuerst eine
+Vorlage anlegen und anschließend die aktuelle Codequelle unter der neuen ID
+speichern. Dabei neue Props/Revisionen und die noch ausstehende Editor-Debounce
+berücksichtigen; ein alter Closure-Wert darf den zweiten Schritt nicht überspringen.
+Alternativ das Verlassen mit verständlicher Meldung blockieren und den lokalen
+Entwurf erhalten, bis der Nutzer die Vorlage erfolgreich gespeichert hat.
+Keine erfolgreiche Rückkehr aus `flushDrafts` bei noch ungesichertem Entwurf.
+
+**Abnahme:**
+
+- [ ] Neue Vorlage ohne ID, gemeldete Codeänderung, Galerie-Rückweg: Entwurf wird
+      vor dem Verlassen vollständig gespeichert oder das Verlassen wird klar blockiert.
+- [ ] Dasselbe direkt nach einer Eingabe vor Ablauf des Editor-Debounce.
+- [ ] Bei automatischer Erstsave: auf deren Ergebnis warten und die neue ID sowie
+      Revision für die anschließende Code-Sicherung verwenden.
+- [ ] Fehler bei Vorlagenerstellung oder Code-Speicherung: keine Navigation,
+      keine Löschung; Entwurf bleibt, erneuter Versuch möglich.
+- [ ] Falls blockiert: Nach erfolgreichem „Save template“ kann derselbe Entwurf
+      über den regulären Sicherungspfad sicher verlassen werden.
+- [ ] Dauerhaften Regressionstest für `templateId === undefined` mit bearbeitetem
+      Code ergänzen; auch den Galerie-Aufrufer prüfen.
+- [ ] Bestehende Sicherungsfälle für persistierte Workspaces, neue Eingaben während
+      des Speicherns, 409 und Wiederholungsversuche bleiben grün.
+
+### Bestätigte Korrekturen und selbst ausgeführte Prüfungen
+
+- Die gezielten Browserfälle bestätigen den Galerie-Schutz für persistierte
+  Workspaces bei 720 Pixeln und ohne Design-Berechtigung, einschließlich
+  Speicherfehler und erneutem Versuch (synthetische API-Antworten, echter Monaco).
+- R-08: Inventar-/Zuordnungsprüfung und die gemeinsame Dokumentationsprüfung sind
+  wieder grün. Es wurden im Nachreview keine Nachweise oder Inventare umgeschrieben.
+
+```sh
+npm test --prefix pvad-designer -- --runInBand
+# 135 Suiten, 1507 Tests und ein Snapshot bestanden.
+
+npm run type-check --prefix pvad-designer
+# bestanden
+
+node tools/documentation/pvad-docs.mjs check
+# gemeinsame Prüfungen und 137 Tests bestanden
+
+# Im Verzeichnis pvad-designer:
+./node_modules/.bin/playwright test -c playwright.account-policy.config.ts \
+  -g 'PDF with Code|Workspace toolbar preserves' --reporter=list \
+  --output=/tmp/pvad-review7-browser
+# 6 bestanden, 4 erwartungsgemäß übersprungen (mobile Bearbeitungsfälle).
+
+git diff --check
+# bestanden
+```
+
+Die zusätzliche R-09-Gegenprobe ist absichtlich rot und kein Fix-Nachweis.
+Echte Backend-, Native- und externe Konformitätsprüfungen wurden nicht ausgeführt.
+Keine Produktdateien dauerhaft geändert, kein Commit erstellt. Dieser Nachtrag
+ändert ausschließlich den Handoff; R-09 bleibt bis zur Korrektur und erneuten
+Prüfung offen.
+
+## 21. Umsetzung R-09 — 2026-12-06
+
+**Status: R-09 behoben. Nicht committet.**
+
+**Entscheidung:** Ohne Vorlagen-ID gibt es auf dem Server keinen Ort für den Code. Das Verlassen wird deshalb
+klar blockiert, statt im Hintergrund eine Vorlage anzulegen. Die Oberfläche bietet „Save template“ bereits an.
+Danach greift der reguläre Sicherungspfad aus Abschnitt 19.
+
+**Umsetzung** (`LiveCodeEditor.tsx`):
+
+- `flushDrafts` ohne `templateId`: Weicht eine Quelle vom Startstand des Workspace ab (die aktive aus dem
+  Editor gelesen, also inklusive noch nicht gemeldeter Eingaben), lehnt die Funktion mit
+  `leave.saveTemplateFirst` ab („Speichere zuerst die Vorlage, damit dein Code gesichert werden kann. Du
+  bleibst hier, nichts geht verloren.“, 6 Sprachen). Ohne Änderung darf man gehen.
+- `CreatePage.leaveCodeToGallery` zeigt diese Meldung als Toast und bleibt im Workspace.
+- **Mitbehoben (beim Gegentest gefunden, vorher unentdeckt):** Bekam der Workspace durch „Save template“ erstmals
+  eine ID, überschrieb das anschließende Laden des Server-Workspace den vorher geschriebenen Code. Jetzt werden
+  beim ersten Laden alle Quellen, die vom Startstand abweichen, übernommen und als „Geändert“ markiert (Vorschau
+  aus dem lokalen JSON). Autosave bzw. `flushDrafts` speichern sie dann mit der Revision des neuen Workspace.
+  Ein Wechsel zwischen zwei bestehenden Vorlagen übernimmt nichts (`hadServerWorkspace`).
+
+**Abnahme:**
+
+- [x] Neue Vorlage ohne ID, gemeldete Änderung, Galerie-Rückweg: Verlassen klar blockiert, Entwurf bleibt (Unit und Browser).
+- [x] Dasselbe direkt nach einer Eingabe vor Ablauf des Debounce (Unit; im Browser wird ohne Wartezeit zurückgeklickt).
+- [x] Automatische Erstsave: keine Hintergrund-Erstsave im Leave-Pfad. Nach einer Erstsave (automatisch oder per
+      Knopf) lädt der Workspace mit der neuen ID, behält den Entwurf und speichert ihn mit der neuen Revision
+      (Unit: Revision 5 aus dem geladenen Workspace).
+- [x] Fehler bei der Vorlagenerstellung (Browser: 503): keine Navigation, Entwurf bleibt; erneuter Versuch möglich.
+      Fehler bei der Code-Speicherung: unverändert durch die Tests aus Abschnitt 19 abgedeckt.
+- [x] Nach erfolgreichem „Save template“ lässt sich derselbe Entwurf sicher verlassen; die Speicheranfrage enthält
+      ihn (Browser).
+- [x] Dauerhafte Regressionstests für `templateId === undefined` inklusive Galerie-Aufrufer.
+- [x] Bestehende Sicherungsfälle (persistiert, Eingabe während des Speicherns, 409, Wiederholung) grün.
+
+**Tests:**
+
+- `codeWorkspace.test.tsx` (jetzt 36), Gruppe `without a saved template`:
+  - unverändert darf verlassen werden
+  - Änderung → abgelehnt, kein Speicheraufruf, Entwurf bleibt
+  - Debounce-Eingabe → abgelehnt
+  - nach „Save template“: Entwurf bleibt, „Geändert“, wird mit Revision 5 gespeichert
+  - ohne Änderung wird der Server-Workspace übernommen
+- `e2e/account-policy-review.spec.ts`: `PDF with Code: without a saved template, back to the gallery keeps the code
+  until the template is saved` (720 px, echter Monaco). Ablauf: Erstellen schlägt fehl → zurück → Meldung, URL bleibt,
+  Code bleibt, keine Speicheranfrage. Danach „Save template“ → Entwurf bleibt → zurück speichert ihn und verlässt.
+  6/6 bei Wiederholung.
+
+**Gegenproben** (Datei jeweils wiederhergestellt):
+
+- Sperre abgeschaltet: Unit 2 Tests rot, Browsertest rot.
+- Übernahme abgeschaltet: der Unit-Test „after Save template the same draft stays …“ rot.
+
+```sh
+npm run type-check --prefix pvad-designer            # bestanden
+npx jest --runInBand   (pvad-designer)               # 135 Suiten, 1512 Tests bestanden
+playwright test -c playwright.account-policy.config.ts   # 99 bestanden, 43 übersprungen
+node tools/documentation/pvad-docs.mjs check         # 137 bestanden (codeEditor.json ist nicht inventarisiert)
+git diff --check                                     # bestanden
+```
+
+Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.

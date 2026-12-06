@@ -57,5 +57,6 @@
   "problems": {"title": "Probleme", "errors_one": "{{count}} Fehler", "errors_other": "{{count}} Fehler", "warnings_one": "{{count}} Hinweis", "warnings_other": "{{count}} Hinweise", "none": "Keine Probleme gefunden", "checkedAt": "Zuletzt geprüft {{time}}", "line": "Zeile {{line}}", "element": "Element {{id}}"},
   "previewTabs": {"label": "Vorschau und Änderungen", "preview": "Vorschau", "changes": "Änderungen zum Design", "liveJson": "Direkt aus dem JSON-Design", "fromRun": "Aus der Ausführung um {{time}}", "notRun": "Für diesen Code noch nicht ausgeführt"},
   "changes": {"unknown": "Führen Sie den Code aus, um zu sehen, was er ändert.", "none": "Keine Änderungen gegenüber dem Design."},
-  "statusbar": {"position": "Zeile {{line}}, Spalte {{column}}", "base": "Grundlage: Design-Stand {{revision}}", "baseStale": "Grundlage: Design-Stand {{base}} · das Design ist jetzt bei {{current}}"}
+  "statusbar": {"position": "Zeile {{line}}, Spalte {{column}}", "base": "Grundlage: Design-Stand {{revision}}", "baseStale": "Grundlage: Design-Stand {{base}} · das Design ist jetzt bei {{current}}"},
+  "leave": {"saveTemplateFirst": "Speichere zuerst die Vorlage, damit dein Code gesichert werden kann. Du bleibst hier, nichts geht verloren.", "saveFailed": "Der Code konnte nicht gespeichert werden. Du bleibst hier, damit nichts verloren geht: {{message}}", "stillChanging": "Der Code hat sich beim Speichern weiter geändert. Bitte erneut versuchen."}
 }

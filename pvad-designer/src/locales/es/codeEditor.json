@@ -57,5 +57,6 @@
   "problems": {"title": "Problemas", "errors_one": "{{count}} error", "errors_other": "{{count}} errores", "warnings_one": "{{count}} aviso", "warnings_other": "{{count}} avisos", "none": "No se encontraron problemas", "checkedAt": "Última comprobación {{time}}", "line": "Línea {{line}}", "element": "Elemento {{id}}"},
   "previewTabs": {"label": "Vista previa y cambios", "preview": "Vista previa", "changes": "Cambios en el diseño", "liveJson": "En directo desde el diseño JSON", "fromRun": "De la ejecución de las {{time}}", "notRun": "Aún no ejecutado para este código"},
   "changes": {"unknown": "Ejecute el código para ver qué cambia.", "none": "Sin cambios respecto al diseño."},
-  "statusbar": {"position": "Línea {{line}}, columna {{column}}", "base": "Basado en la versión {{revision}} del diseño", "baseStale": "Basado en la versión {{base}} · el diseño está ahora en {{current}}"}
+  "statusbar": {"position": "Línea {{line}}, columna {{column}}", "base": "Basado en la versión {{revision}} del diseño", "baseStale": "Basado en la versión {{base}} · el diseño está ahora en {{current}}"},
+  "leave": {"saveTemplateFirst": "Guarda primero la plantilla para que tu código se pueda guardar. Te quedas aquí y no se pierde nada.", "saveFailed": "No se pudo guardar el código; te quedas aquí para no perder nada: {{message}}", "stillChanging": "El código siguió cambiando mientras se guardaba. Inténtalo de nuevo."}
 }

@@ -57,5 +57,6 @@
   "problems": {"title": "المشكلات", "errors_one": "{{count}} خطأ", "errors_other": "{{count}} أخطاء", "warnings_one": "{{count}} تحذير", "warnings_other": "{{count}} تحذيرات", "none": "لم يتم العثور على مشكلات", "checkedAt": "آخر فحص {{time}}", "line": "السطر {{line}}", "element": "العنصر {{id}}"},
   "previewTabs": {"label": "المعاينة والتغييرات", "preview": "معاينة", "changes": "التغييرات على التصميم", "liveJson": "مباشرة من تصميم JSON", "fromRun": "من التشغيل في {{time}}", "notRun": "لم يُشغَّل بعد لهذه الشيفرة"},
   "changes": {"unknown": "شغّل الشيفرة لترى ما الذي تغيّره.", "none": "لا تغييرات مقارنة بالتصميم."},
-  "statusbar": {"position": "السطر {{line}}، العمود {{column}}", "base": "مبني على إصدار التصميم {{revision}}", "baseStale": "مبني على الإصدار {{base}} · التصميم الآن عند {{current}}"}
+  "statusbar": {"position": "السطر {{line}}، العمود {{column}}", "base": "مبني على إصدار التصميم {{revision}}", "baseStale": "مبني على الإصدار {{base}} · التصميم الآن عند {{current}}"},
+  "leave": {"saveTemplateFirst": "احفظ القالب أولاً حتى يمكن حفظ الشيفرة. ستبقى هنا ولن يضيع شيء.", "saveFailed": "تعذّر حفظ الشيفرة، لذا تبقى هنا حتى لا يضيع شيء: {{message}}", "stillChanging": "استمرت الشيفرة في التغيّر أثناء الحفظ. حاول مرة أخرى."}
 }

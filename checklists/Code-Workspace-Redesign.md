@@ -4,7 +4,7 @@ Status: implemented 2026-12-06, uncommitted. Design boards: CodeToday, CodeWorks
 
 ## Decisions (user, 2026-12-06: "Ok, mach dein Vorschlag")
 
-- [x] One code surface: the code workspace uses the same header as the Design view (way back, document name, Design | Preview | Code). The second "← Back · Code Editor" bar is gone.
+- [x] One code surface: a light header with the way back and the document name (since 2026-12-06 without Design | Preview | Code, see the follow-up). The second "← Back · Code Editor" bar is gone.
 - [x] Plain source names: JSON design, C# data model, C# PDF program, C# embedding (Base64).
 - [x] Phone: read, copy and download only; editing stays on a computer.
 - [x] Examples live under ⋯ "Insert example …" and need a confirmation.
@@ -39,7 +39,20 @@ Status: implemented 2026-12-06, uncommitted. Design boards: CodeToday, CodeWorks
 - [x] Mocked Playwright "PDF with Code: one header, readable sources, problems at the code, confirmations" on desktop and phone. Selectors in "own code workspace remain accessible" updated.
 - [x] Live-server tests (not run here) updated to the new labels: `e2e/account-designer-flow.spec.ts`, `e2e/code-workspace-authenticated.spec.ts`.
 
+## Follow-up 2026-12-06: no view switch in "PDF with Code" (user decision: "Ok, mach dein Vorschlag")
+
+- [x] "Design | Preview | Code" is gone from the code header; it remains in the PDF editor (Design and Preview). Reasons: the preview already sits beside the code, and "Code" is the current view.
+- [x] The back arrow ← in the code header leads to the same document in the Design view ("Back to the design", new key `topbar.backToDesign` in `editor.json`, 6 languages). The code draft is kept.
+- [x] Without the Design right, and on screens up to 768 px (where the design view only shows "Desktop required"), ← leads to the gallery ("Back to gallery"). This also removes the phone dead end.
+- [x] Back arrow and title have the same size as in the Design view (32 px, 16 px).
+- [x] Tests:
+  - Mocked Playwright "PDF with Code …":
+    - Desktop: no view switch; ← leads to Design with the same `templateId`.
+    - Phone: ← leads to the gallery, without the "Desktop required" notice.
+  - Toolbar test: the round trip Design → Code → "Edit in 'PDF with Code'" → ← Design keeps the draft.
+
 ## Later
+- [ ] Other ways out of the workspace (sidebar, browser Back, closing the tab) do not use the save-before-leaving step yet (← to the gallery does since handoff section 19).
 
 - [ ] Conflict state with "Load other version / Keep mine / Show differences" (today the status shows "Conflict" and the next comparison is blocked).
 - [ ] Abort for long runs (needs an AbortSignal in `executeCodeDraft`).

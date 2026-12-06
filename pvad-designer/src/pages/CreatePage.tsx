@@ -38,6 +38,22 @@ import NativeProjectConsumer from '@/native/NativeProjectConsumer';
 
 type SubView = 'editor' | 'preview' | 'code';
 
+/** Matches the design view's "Desktop required" notice (editor.css, .editor-mobile-overlay). */
+const DESIGN_UNAVAILABLE_QUERY = '(max-width: 768px)';
+function useDesignUnavailable(): boolean {
+  const [match, setMatch] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    && window.matchMedia(DESIGN_UNAVAILABLE_QUERY).matches);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const media = window.matchMedia(DESIGN_UNAVAILABLE_QUERY);
+    const update = () => setMatch(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  return match;
+}
+
 const CreatePage: React.FC = () => {
   const { t } = useTranslation('editor');
   const { user } = useDesignerAuth();
@@ -48,6 +64,11 @@ const CreatePage: React.FC = () => {
   const canExportWord = hasDesignerPermission(user, designerPermissions.pdfExport) && hasAccountCapability(user, formatCapability('export', 'word'));
   const [moreFormatsOpen, setMoreFormatsOpen] = useState(false);
   const [switchingView, setSwitchingView] = useState(false);
+  const designUnavailable = useDesignUnavailable();
+  // Leaving "PDF with Code" for the gallery unmounts it, so its drafts are stored first.
+  const codeFlush = useRef<(() => Promise<void>) | null>(null);
+  const leavingCode = useRef(false);
+  const [leavingCodeState, setLeavingCodeState] = useState(false);
   const exportLock = useRef(false);
   const viewLock = useRef(false);
   const navigate = useNavigate();
@@ -485,6 +506,34 @@ const CreatePage: React.FC = () => {
       {workspaceActions}
     </>,
   } : undefined;
+  // "PDF with Code" has no view switch: its own preview sits beside the code. The back arrow returns to
+  // the same document in the Design view (the gallery stays reachable from the sidebar). Where the design
+  // view cannot be used (no right, or a phone with its "Desktop required" notice) it leads to the gallery.
+  const backToDesign = canDesign && !designUnavailable;
+  const leaveCodeToGallery = async () => {
+    if (leavingCode.current) return;
+    leavingCode.current = true; setLeavingCodeState(true);
+    try {
+      await codeFlush.current?.();
+      handleBack();
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : t('topbar.viewChangeFailed'));
+    } finally {
+      leavingCode.current = false; setLeavingCodeState(false);
+    }
+  };
+  const codeHeaderStart = currentTemplate ? <>
+    <button className="editor-icon-button" disabled={leavingCodeState} aria-busy={leavingCodeState || undefined}
+      onClick={() => void (backToDesign ? changeView('editor') : leaveCodeToGallery())}
+      aria-label={t(backToDesign ? 'topbar.backToDesign' : 'topbar.backToGallery')} title={t(backToDesign ? 'topbar.backToDesign' : 'topbar.backToGallery')}>
+      <FiArrowLeft />
+    </button>
+    <div>
+      <EditableDocumentTitle name={currentTemplate.name} inputLabel={t('topbar.renameLabel')}
+        actionLabel={t('topbar.renameAction', { name: currentTemplate.name })} hint={t('topbar.renameHint')}
+        validationMessage={t('topbar.renameValidation')} onRename={renameTemplate} />
+    </div>
+  </> : undefined;
 
   return (
     <>
@@ -629,9 +678,9 @@ const CreatePage: React.FC = () => {
             initialDesign={codeDesign}
             onApply={handleCodeApply}
             onBeforeCompare={autosave.flush}
-            headerStart={previewToolbar?.toolbarStart}
-            headerEnd={workspaceActions}
+            headerStart={codeHeaderStart}
             onSaveTemplate={autosave.save}
+            flushRef={codeFlush}
           />
         </motion.div>
       )}

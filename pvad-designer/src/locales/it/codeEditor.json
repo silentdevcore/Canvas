@@ -57,5 +57,6 @@
   "problems": {"title": "Problemi", "errors_one": "{{count}} errore", "errors_other": "{{count}} errori", "warnings_one": "{{count}} avviso", "warnings_other": "{{count}} avvisi", "none": "Nessun problema trovato", "checkedAt": "Ultima verifica {{time}}", "line": "Riga {{line}}", "element": "Elemento {{id}}"},
   "previewTabs": {"label": "Anteprima e modifiche", "preview": "Anteprima", "changes": "Modifiche al design", "liveJson": "In diretta dal design JSON", "fromRun": "Dall’esecuzione delle {{time}}", "notRun": "Non ancora eseguito per questo codice"},
   "changes": {"unknown": "Eseguite il codice per vedere cosa cambia.", "none": "Nessuna modifica rispetto al design."},
-  "statusbar": {"position": "Riga {{line}}, colonna {{column}}", "base": "Basato sulla versione {{revision}} del design", "baseStale": "Basato sulla versione {{base}} · il design è ora alla {{current}}"}
+  "statusbar": {"position": "Riga {{line}}, colonna {{column}}", "base": "Basato sulla versione {{revision}} del design", "baseStale": "Basato sulla versione {{base}} · il design è ora alla {{current}}"},
+  "leave": {"saveTemplateFirst": "Salva prima il modello in modo che il codice possa essere salvato. Resti qui e non si perde nulla.", "saveFailed": "Non è stato possibile salvare il codice; resti qui per non perdere nulla: {{message}}", "stillChanging": "Il codice ha continuato a cambiare durante il salvataggio. Riprova."}
 }
