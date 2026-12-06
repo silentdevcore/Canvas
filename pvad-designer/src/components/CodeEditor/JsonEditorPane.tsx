@@ -1,14 +1,39 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import Editor, { type Monaco, type OnMount } from '@monaco-editor/react';
-import { STARTER_TEMPLATES, STARTER_LABELS, type StarterKey } from './starterTemplates';
 import type { EditorLanguage } from './LiveCodeEditor';
+import type { CodeDiagnostic } from '@/services/codeWorkspaceApi';
+
+/** What the surrounding workspace can ask of the editor. */
+export interface CodeEditorHandle {
+  format: () => void;
+  getValue: () => string;
+  /**
+   * Identifies the editor content within its undo history (Monaco's alternative version id): any edit
+   * changes it, undoing back to an earlier state returns that state's id. Null before Monaco is ready.
+   */
+  getVersion: () => number | null;
+  /** Moves the cursor to a line (and column) and scrolls it into view. */
+  revealLine: (line: number, column?: number) => void;
+  focus: () => void;
+  /**
+   * Replaces the whole content as one undoable edit. Returns false when the editor is not
+   * ready, so the caller can fall back to replacing the value another way.
+   */
+  replaceContent: (text: string) => boolean;
+}
 
 interface Props {
   value: string;
   language: EditorLanguage;
   onChange: (value: string) => void;
+  /** Cmd/Ctrl+Enter: runs C# sources; for JSON it applies the edit immediately. */
   onCsharpConvert?: (code: string) => Promise<void>;
+  /** Server and local findings with a line, shown in the gutter and as squiggles. */
+  markers?: readonly CodeDiagnostic[];
+  readOnly?: boolean;
+  onCursor?: (line: number, column: number) => void;
+  /** Accessible name of the editing area. */
+  label?: string;
 }
 
 const DEBOUNCE_MS = 400;
@@ -73,116 +98,106 @@ function updateJsonMarker(monaco: Monaco, model: any, raw: string) {
   }] : []);
 }
 
-export default function JsonEditorPane({ value, language, onChange, onCsharpConvert }: Props) {
-  const { t } = useTranslation('codeEditor');
+const JsonEditorPane = forwardRef<CodeEditorHandle, Props>(function JsonEditorPane(
+  { value, language, onChange, onCsharpConvert, markers = [], readOnly = false, onCursor, label }, ref,
+) {
   const editorRef = useRef<any>(null);
   const monacoRef = useRef<Monaco | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [isRunning, setIsRunning] = useState(false);
-  const [statistics, setStatistics] = useState(() => ({ lines: value.split(/\r?\n/).length, characters: value.length }));
+  const pendingReveal = useRef<{ line: number; column: number } | null>(null);
+  const onCursorRef = useRef(onCursor);
+  onCursorRef.current = onCursor;
+  const markersRef = useRef(markers);
+  markersRef.current = markers;
+
+  const reveal = (editor: any, line: number, column: number) => {
+    editor.revealLineInCenter(line);
+    editor.setPosition({ lineNumber: line, column });
+    editor.focus();
+    onCursorRef.current?.(line, column);
+  };
+
+  useImperativeHandle(ref, () => ({
+    format: () => { editorRef.current?.getAction('editor.action.formatDocument')?.run(); },
+    getValue: () => editorRef.current?.getValue() ?? value,
+    getVersion: () => editorRef.current?.getModel()?.getAlternativeVersionId() ?? null,
+    revealLine: (line: number, column = 1) => {
+      // Monaco loads asynchronously; a jump requested before it is ready runs on mount.
+      if (!editorRef.current) { pendingReveal.current = { line, column }; return; }
+      reveal(editorRef.current, line, column);
+    },
+    focus: () => editorRef.current?.focus(),
+    replaceContent: (text: string) => {
+      const editor = editorRef.current;
+      const model = editor?.getModel();
+      if (!editor || !model) return false;
+      editor.pushUndoStop();
+      editor.executeEdits('pvad-insert-example', [{ range: model.getFullModelRange(), text, forceMoveMarkers: true }]);
+      editor.pushUndoStop();
+      editor.setPosition({ lineNumber: 1, column: 1 });
+      editor.focus();
+      return true;
+    },
+  }), [value]);
+
+  const applyMarkers = useCallback(() => {
+    const monaco = monacoRef.current;
+    const model = editorRef.current?.getModel();
+    if (!monaco || !model) return;
+    monaco.editor.setModelMarkers(model, 'pvad-workspace', markersRef.current
+      .filter(item => item.line && item.line > 0)
+      .map(item => ({
+        startLineNumber: item.line!,
+        startColumn: item.column ?? 1,
+        endLineNumber: item.line!,
+        endColumn: item.column ? item.column + 1 : model.getLineMaxColumn(Math.min(item.line!, model.getLineCount())),
+        message: item.message,
+        code: item.code,
+        severity: item.severity === 'error' ? monaco.MarkerSeverity.Error
+          : item.severity === 'warning' ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Info,
+      })));
+  }, [markers]);
+
+  useEffect(() => { applyMarkers(); }, [applyMarkers]);
 
   const handleMount: OnMount = (editor, monaco) => {
     editorRef.current = editor;
     monacoRef.current = monaco;
     if (language === 'json') configureSchema(monaco); // JSON schema only in JSON mode
     if (language === 'json') updateJsonMarker(monaco, editor.getModel(), editor.getValue());
+    applyMarkers();
+    editor.onDidChangeCursorPosition((event: { position: { lineNumber: number; column: number } }) =>
+      onCursorRef.current?.(event.position.lineNumber, event.position.column));
+    if (pendingReveal.current) {
+      const { line, column } = pendingReveal.current;
+      pendingReveal.current = null;
+      reveal(editor, line, column);
+    }
 
-    // Cmd/Ctrl+Enter → force immediate emit / convert
+    // Cmd/Ctrl+Enter → apply the edit now; for C# also run it.
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, async () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       const v = editor.getValue();
       onChange(v);
-      if (language !== 'json' && onCsharpConvert) {
-        setIsRunning(true);
-        await onCsharpConvert(v);
-        setIsRunning(false);
-      }
+      if (language !== 'json' && onCsharpConvert) await onCsharpConvert(v);
     });
   };
 
   const handleChange = useCallback(
     (raw: string | undefined) => {
       const v = raw ?? '';
-      setStatistics({ lines: v.split(/\r?\n/).length, characters: v.length });
       if (language === 'json' && monacoRef.current && editorRef.current?.getModel())
         updateJsonMarker(monacoRef.current, editorRef.current.getModel(), v);
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => onChange(v), DEBOUNCE_MS);
     },
-    [onChange],
+    [language, onChange],
   );
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
-  const handleFormat = () => {
-    editorRef.current?.getAction('editor.action.formatDocument')?.run();
-  };
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(editorRef.current?.getValue() ?? value);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch { /* ignore */ }
-  };
-
-  const handleStarter = (key: StarterKey) => {
-    const json = JSON.stringify(STARTER_TEMPLATES[key], null, 2);
-    editorRef.current?.setValue(json);
-    onChange(json);
-  };
-
-  const handleRun = async () => {
-    if (!onCsharpConvert) return;
-    setIsRunning(true);
-    await onCsharpConvert(editorRef.current?.getValue() ?? value);
-    setIsRunning(false);
-  };
-
   return (
     <div className="code-editor-pane">
-      <div className="code-editor-toolbar">
-        <span className="code-editor-toolbar-label">
-          {language === 'csharpPdf' ? 'C# PDF' : language === 'csharpModel' ? 'C# Model' : language === 'csharpBase64' ? 'FromBase64String' : 'JSON'}
-        </span>
-
-        <div className="code-editor-toolbar-group">
-          <span className="code-editor-hint">⌘↵ {t(language === 'json' ? 'editor.refresh' : 'editor.run')}</span>
-          <button className="code-editor-btn" onClick={handleFormat} title={t('editor.format')}>
-            {t('editor.format')}
-          </button>
-          <button className="code-editor-btn" onClick={handleCopy} title={t('editor.copy')}>
-            {copied ? t('editor.copied') : t('editor.copy')}
-          </button>
-          {language !== 'json' && (
-            <button
-              className={`code-editor-run-btn${isRunning ? ' is-running' : ''}`}
-              onClick={handleRun}
-              disabled={isRunning}
-              title={t('editor.runTitle')}
-            >
-              {isRunning ? t('editor.running') : t('editor.run')}
-            </button>
-          )}
-        </div>
-
-        {language === 'json' && (
-          <div className="code-editor-starter-group">
-            {(Object.keys(STARTER_LABELS) as StarterKey[]).map(key => (
-              <button
-                key={key}
-                className="code-editor-starter-btn"
-                onClick={() => handleStarter(key)}
-                title={t('editor.loadStarter', { name: STARTER_LABELS[key] })}
-              >
-                {STARTER_LABELS[key]}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
       <div className="code-editor-monaco-wrap">
         <Editor
           defaultValue={value}
@@ -201,16 +216,16 @@ export default function JsonEditorPane({ value, language, onChange, onCsharpConv
             automaticLayout: true,
             bracketPairColorization: { enabled: true },
             guides: { bracketPairs: true },
+            readOnly,
+            ariaLabel: label,
           }}
         />
       </div>
-      <div className="code-editor-status" role="status">
-        <span>{t('editor.lineCount', { count: statistics.lines })}</span>
-        <span>{t('editor.characterCount', { count: statistics.characters })}</span>
-      </div>
     </div>
   );
-}
+});
+
+export default JsonEditorPane;
 
 function configureSchema(monaco: Monaco) {
   monaco.languages.json.jsonDefaults.setDiagnosticsOptions({

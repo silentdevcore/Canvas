@@ -504,7 +504,6 @@ const CreatePage: React.FC = () => {
       onDismiss={projectImport.dismiss}
       onReviewDecision={projectImport.decideReview}
     />
-    {subView === 'code' && codeWorkspace && <div className="editor-workspace-viewbar">{workspaceActions}</div>}
     {subView === 'code' && !canCode && <section className="designer-document-state" role="alert">{t('common:permissions.requiredMessage')}</section>}
     <>
       {(
@@ -621,7 +620,7 @@ const CreatePage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.25 }}
-          style={{ height: '100vh' }}
+          style={{ height: 'calc(100dvh - var(--hub-header, 56px))' }}
         >
           <LiveCodeEditor
             onBack={() => void changeView('editor')}
@@ -630,6 +629,9 @@ const CreatePage: React.FC = () => {
             initialDesign={codeDesign}
             onApply={handleCodeApply}
             onBeforeCompare={autosave.flush}
+            headerStart={previewToolbar?.toolbarStart}
+            headerEnd={workspaceActions}
+            onSaveTemplate={autosave.save}
           />
         </motion.div>
       )}

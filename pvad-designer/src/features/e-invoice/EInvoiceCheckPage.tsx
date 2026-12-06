@@ -111,7 +111,11 @@ const EInvoiceCheckPage: React.FC = () => {
   const [detected, setDetected] = useState<EInvoiceStandard | null>(null);
   const [settings, setSettings] = useState<EInvoiceSettings>(defaultSettings('ZUGFeRD'));
   const [state, setState] = useState<CheckState>({ status: 'idle' });
+  const [detecting, setDetecting] = useState(false);
+  // A result belongs to one exact snapshot of file and settings: every change of either
+  // invalidates the request in flight (`request`) and any pending standard detection (`selection`).
   const request = useRef(0);
+  const selection = useRef(0);
 
   const inspectPdf = useCallback(async (pdf: File) => {
     const id = ++request.current;
@@ -127,15 +131,21 @@ const EInvoiceCheckPage: React.FC = () => {
   }, [t]);
 
   const chooseFile = useCallback(async (next: File | null) => {
+    const chosen = ++selection.current;
     request.current += 1;
     setFile(next);
     setState({ status: 'idle' });
     setDetected(null);
+    setDetecting(false);
     if (!next) { setKind(null); return; }
     const isXml = /\.xml$/i.test(next.name) || /xml/.test(next.type);
     if (isXml) {
       setKind('xml');
+      setDetecting(true);
       const standard = sniffInvoiceStandard(await next.text().catch(() => ''));
+      // A newer file, a removal or a manual choice made meanwhile wins over this late answer.
+      if (chosen !== selection.current) return;
+      setDetecting(false);
       setDetected(standard);
       if (standard) setSettings(defaultSettings(standard));
       return;
@@ -143,6 +153,14 @@ const EInvoiceCheckPage: React.FC = () => {
     setKind('pdf');
     void inspectPdf(next);
   }, [inspectPdf]);
+
+  const changeSettings = useCallback((next: EInvoiceSettings) => {
+    selection.current += 1;
+    request.current += 1;
+    setDetecting(false);
+    setSettings(next);
+    setState({ status: 'idle' });
+  }, []);
 
   const validateXml = useCallback(async () => {
     if (!file) return;
@@ -214,12 +232,12 @@ const EInvoiceCheckPage: React.FC = () => {
 
         {kind === 'xml' && (
           <div className="einv-xml-settings">
-            <StandardChoice settings={settings} detected={detected} idPrefix="einv-check" onChange={setSettings} />
+            <StandardChoice settings={settings} detected={detected} idPrefix="einv-check" onChange={changeSettings} />
             <button
               type="button"
               className="einv-btn einv-btn-primary"
               data-testid="einvoice-check-validate"
-              disabled={!canValidate || state.status === 'busy'}
+              disabled={!canValidate || detecting || state.status === 'busy'}
               onClick={() => void validateXml()}
             >
               <FiShield aria-hidden="true" />

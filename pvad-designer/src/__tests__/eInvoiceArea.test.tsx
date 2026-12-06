@@ -123,6 +123,29 @@ function xmlFile(content: string, name = 'invoice.xml'): File {
   return file;
 }
 
+/** An XML whose content arrives only when `release()` is called, to order detections. */
+function slowXmlFile(content: string, name: string): { file: File; release: () => Promise<void> } {
+  let resolve: (value: string) => void = () => {};
+  const pending = new Promise<string>(done => { resolve = done; });
+  const file = new File([content], name, { type: 'application/xml' });
+  Object.defineProperty(file, 'text', { value: () => pending });
+  return { file, release: async () => { await act(async () => { resolve(content); await pending; }); await flush(); } };
+}
+
+function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
+  let resolve: (value: T) => void = () => {};
+  const promise = new Promise<T>(done => { resolve = done; });
+  return { promise, resolve };
+}
+
+async function selectValue(id: string, value: string): Promise<void> {
+  const element = container.querySelector<HTMLSelectElement>(`#${id}`)!;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(element, value);
+    element.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+}
+
 const CII_XRECHNUNG = '<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"><ram:GuidelineSpecifiedDocumentContextParameter><ram:ID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</ram:ID>';
 const CII_ZUGFERD = '<rsm:CrossIndustryInvoice><ram:ID>urn:cen.eu:en16931:2017#conformant#urn:zugferd.de:2p0:extended</ram:ID>';
 const UBL = '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">';
@@ -404,5 +427,126 @@ describe('attach', () => {
 
     await chooseFile('einvoice-attach-pdf', new File(['%PDF'], 'b.pdf', { type: 'application/pdf' }));
     expect(container.querySelector('[data-testid="einvoice-attach-consequences"]')).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------- input snapshots (handoff N-F-01, N-F-02)
+
+describe('results belong to the exact input snapshot', () => {
+  const report = {
+    isStructurallyValid: true, isConformanceValidated: false, syntax: 'CII', diagnostics: [],
+    conformanceStatus: 'notEvaluated',
+  };
+
+  it.each([
+    ['standard', 'einv-check-standard', 'XRechnung'],
+    ['profile', 'einv-check-profile', 'BASIC'],
+  ])('check: changing the %s removes the earlier XML result', async (_name, id, value) => {
+    fetchMock.mockResolvedValueOnce(json(report));
+    await render(<EInvoiceCheckPage />);
+    await chooseFile('einvoice-check-file', xmlFile(CII_ZUGFERD));
+    await click(testId('einvoice-check-validate'));
+    await flush();
+    expect(container.querySelector('[data-testid="einvoice-check-result"]')).toBeTruthy();
+
+    await selectValue(id, value);
+    expect(container.querySelector('[data-testid="einvoice-check-result"]')).toBeNull();
+  });
+
+  it('check: a validation answer for older settings is not shown, and a new check works', async () => {
+    const slow = deferred<Response>();
+    fetchMock.mockReturnValueOnce(slow.promise).mockResolvedValueOnce(json({ ...report, syntax: 'UBL' }));
+    await render(<EInvoiceCheckPage />);
+    await chooseFile('einvoice-check-file', xmlFile(CII_ZUGFERD));
+    await click(testId('einvoice-check-validate'));
+    await selectValue('einv-check-standard', 'XRechnung');
+    await act(async () => { slow.resolve(json(report)); });
+    await flush();
+    expect(container.querySelector('[data-testid="einvoice-check-result"]')).toBeNull();
+
+    await click(testId('einvoice-check-validate'));
+    await flush();
+    expect((fetchMock.mock.calls[1][1].body as FormData).get('standard')).toBe('XRechnung');
+    expect(testId('einvoice-check-result').textContent).toContain('Recognised as UBL');
+  });
+
+  it('check: an unchanged snapshot keeps showing its result', async () => {
+    fetchMock.mockResolvedValueOnce(json(report));
+    await render(<EInvoiceCheckPage />);
+    await chooseFile('einvoice-check-file', xmlFile(CII_ZUGFERD));
+    await click(testId('einvoice-check-validate'));
+    await flush();
+    await flush();
+    expect(testId('einvoice-check-result').textContent).toContain('Recognised as CII');
+  });
+
+  it('check: a late detection for an older file does not overwrite the newer one', async () => {
+    await render(<EInvoiceCheckPage />);
+    const older = slowXmlFile(CII_ZUGFERD, 'older.xml');
+    await chooseFile('einvoice-check-file', older.file);
+    expect((testId('einvoice-check-validate') as HTMLButtonElement).disabled).toBe(true);
+    await chooseFile('einvoice-check-file', xmlFile(UBL, 'newer.xml'));
+    expect(container.querySelector<HTMLSelectElement>('#einv-check-standard')!.value).toBe('XRechnung');
+    await older.release();
+    expect(container.querySelector<HTMLSelectElement>('#einv-check-standard')!.value).toBe('XRechnung');
+    expect(testId('einvoice-check-file').textContent).toContain('newer.xml');
+  });
+
+  it('check: a manual choice made during detection is not overwritten', async () => {
+    await render(<EInvoiceCheckPage />);
+    const pending = slowXmlFile(CII_ZUGFERD, 'invoice.xml');
+    await chooseFile('einvoice-check-file', pending.file);
+    await selectValue('einv-check-standard', 'FacturX');
+    await pending.release();
+    expect(container.querySelector<HTMLSelectElement>('#einv-check-standard')!.value).toBe('FacturX');
+  });
+
+  it('attach: a late detection for an older XML does not overwrite the newer one', async () => {
+    await render(<EInvoiceAttachPage />);
+    await chooseFile('einvoice-attach-pdf', new File(['%PDF'], 'a.pdf', { type: 'application/pdf' }));
+    const older = slowXmlFile(CII_ZUGFERD, 'older.xml');
+    await chooseFile('einvoice-attach-xml', older.file);
+    // No preflight while the standard is still being detected.
+    expect((testId('einvoice-attach-preflight') as HTMLButtonElement).disabled).toBe(true);
+    await chooseFile('einvoice-attach-xml', xmlFile(UBL, 'newer.xml'));
+    expect(container.querySelector<HTMLSelectElement>('#einv-attach-standard')!.value).toBe('XRechnung');
+    await older.release();
+    expect(container.querySelector<HTMLSelectElement>('#einv-attach-standard')!.value).toBe('XRechnung');
+    expect(testId('einvoice-attach-xml').textContent).toContain('newer.xml');
+  });
+
+  it('attach: removing the XML is not undone by its late detection', async () => {
+    await render(<EInvoiceAttachPage />);
+    const pending = slowXmlFile(CII_ZUGFERD, 'invoice.xml');
+    await chooseFile('einvoice-attach-xml', pending.file);
+    await click(testId('einvoice-attach-xml').querySelector('button[aria-label^="Remove"]'));
+    await pending.release();
+    expect(container.querySelector('#einv-attach-standard')).toBeNull();
+    expect(testId('einvoice-attach-xml').textContent).not.toContain('invoice.xml');
+  });
+
+  it('attach: the preflight and consents describe exactly the inputs that are attached', async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(preflight({ signatureCount: 1, invalidatesSignatures: true })))
+      .mockResolvedValueOnce(json(preflight()))
+      .mockResolvedValueOnce({ ok: true, status: 200, blob: async () => new Blob(['%PDF']), headers: new Headers() } as unknown as Response);
+    await render(<EInvoiceAttachPage />);
+    await chooseFile('einvoice-attach-pdf', new File(['%PDF'], 'a.pdf', { type: 'application/pdf' }));
+    await chooseFile('einvoice-attach-xml', xmlFile(CII_ZUGFERD));
+    await click(testId('einvoice-attach-preflight'));
+    await flush();
+    await click(testId('einvoice-attach-consequences').querySelector('input[type="checkbox"]'));
+
+    // A manual settings change discards the preflight and its consents.
+    await selectValue('einv-attach-profile', 'BASIC');
+    expect(container.querySelector('[data-testid="einvoice-attach-consequences"]')).toBeNull();
+    await click(testId('einvoice-attach-preflight'));
+    await flush();
+    expect((fetchMock.mock.calls[1][1].body as FormData).get('profile')).toBe('BASIC');
+    await click(testId('einvoice-attach-run'));
+    await flush();
+    const attached = fetchMock.mock.calls[2][1].body as FormData;
+    expect(attached.get('profile')).toBe('BASIC');
+    expect(attached.get('allowSignatureInvalidation')).toBe('false');
   });
 });

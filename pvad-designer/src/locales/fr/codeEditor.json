@@ -2,20 +2,20 @@
   "back": "← Retour",
   "title": "Éditeur de code",
   "lang": {
-    "json": "JSON",
-    "csharpCode": "C# PDF",
-    "csharpDto": "Modèle C#",
-    "csharpBase64": "FromBase64String"
+    "json": "Design JSON",
+    "csharpCode": "Programme PDF C#",
+    "csharpDto": "Modèle de données C#",
+    "csharpBase64": "Intégration C# (Base64)"
   },
-  "actions": { "validate": "Valider", "run": "Exécuter", "convert": "Convertir", "restore": "Restaurer", "apply": "Appliquer au Designer", "accept": "Appliquer le brouillon généré", "cancel": "Annuler", "importLegacy": "Importer le brouillon", "dismiss": "Fermer" },
-  "status": { "saved": "Enregistré", "modified": "Modifié", "generated": "Généré", "outdated": "Obsolète", "invalid": "Invalide", "conflict": "Conflit" },
-  "workspace": { "legacy": "Un brouillon local de l'ancien éditeur est disponible.", "waiting": "L'espace serveur sera disponible après l'enregistrement du modèle.", "target": "Cible de conversion", "fidelity": "Fidélité", "documentFidelity": "Fidélité du document", "sourcePreservation": "Préservation du code source", "added": "Ajouté", "changed": "Modifié", "removed": "Supprimé" },
+  "actions": { "validate": "Vérifier", "run": "Exécuter", "convert": "Convertir", "restore": "Revenir à l’état du design …", "apply": "Appliquer au design", "accept": "Utiliser le code généré", "cancel": "Annuler", "importLegacy": "Importer le brouillon", "dismiss": "Fermer", "convertTo": "Convertir en …", "convertInto": "{{target}}" },
+  "status": { "saved": "à jour", "modified": "modifié", "generated": "généré", "outdated": "obsolète", "invalid": "erreurs", "conflict": "conflit" },
+  "workspace": { "legacy": "Un ancien brouillon JSON de l’éditeur précédent se trouve encore dans ce navigateur.", "waiting": "Vérifier, exécuter et appliquer se font sur le serveur et nécessitent un modèle enregistré. Vous pouvez déjà modifier le design JSON.", "target": "Cible de conversion", "fidelity": "Fidélité", "documentFidelity": "Fidélité du document", "sourcePreservation": "Préservation du code source", "added": "Ajouté", "changed": "Modifié", "removed": "Supprimé", "saveFirst": "Enregistrez d’abord le modèle ; vérifier, exécuter et appliquer en ont besoin.", "saveFirstTitle": "Enregistrez d’abord, puis exécutez.", "saveTemplate": "Enregistrer le modèle", "phoneReadOnly": "Le code se modifie sur un ordinateur. Ici, vous pouvez le lire, le copier et le télécharger.", "outdatedHint": "{{source}} est plus ancien que le design JSON. Générez-le à nouveau à partir du design JSON pour le mettre à jour.", "generate": "Générer à nouveau", "splitter": "Redimensionner l’éditeur et l’aperçu" },
   "applyReview": {
-    "title": "Comparer avec le Designer", "confirm": "Remplacer le brouillon Designer vérifié",
-    "staleBase": "L'espace de code repose sur la révision {{base}}. Le Designer est maintenant à la révision {{current}}.",
-    "replaceWarning": "Confirmez pour remplacer le brouillon Designer vérifié par ce résultat. Les autres brouillons de code sont conservés. Toute modification ultérieure du serveur bloquera cette opération.",
-    "pageChanges": "Ordre ou mise en page modifiés", "settingsChanges": "Champs du document modifiés",
-    "currentDesigner": "Document Designer actuel", "codeResult": "Résultat proposé",
+    "title": "Appliquer au design ?", "confirm": "Appliquer",
+    "staleBase": "Le design a changé après que ce code s’est appuyé dessus (version {{base}} → {{current}}). Appliquer écrase cette modification.",
+    "replaceWarning": "Le design est remplacé par le résultat de {{source}}. Les autres sources de code restent inchangées.",
+    "pageChanges": "Ordre ou mise en page des pages modifié", "settingsChanges": "Champs du document modifiés",
+    "currentDesigner": "Design actuel (JSON)", "codeResult": "Résultat du code (JSON)",
     "yes": "Oui", "no": "Non", "none": "Aucun",
     "sourceChanged": "Le code a changé pendant la comparaison. Comparez à nouveau.",
     "saveRequired": "Enregistrez ou résolvez les modifications du Designer avant de comparer le code."
@@ -23,7 +23,7 @@
   "converting": "Conversion en cours…",
   "generating": "Génération en cours…",
   "exportPdf": "Exporter en PDF",
-  "editor": { "refresh": "actualiser", "run": "Exécuter", "running": "Exécution...", "runTitle": "Exécuter C# et actualiser l’aperçu", "format": "Formater", "copy": "Copier", "copied": "Copié", "loadStarter": "Charger le modèle {{name}}", "lineCount_zero": "{{count}} ligne", "lineCount_one": "{{count}} ligne", "lineCount_two": "{{count}} lignes", "lineCount_few": "{{count}} lignes", "lineCount_many": "{{count}} lignes", "lineCount_other": "{{count}} lignes", "characterCount_zero": "{{count}} caractère", "characterCount_one": "{{count}} caractère", "characterCount_two": "{{count}} caractères", "characterCount_few": "{{count}} caractères", "characterCount_many": "{{count}} caractères", "characterCount_other": "{{count}} caractères" },
+  "editor": { "refresh": "actualiser", "run": "Exécuter", "running": "Exécution...", "runTitle": "Exécuter C# et actualiser l’aperçu", "format": "Mettre en forme", "copy": "Copier", "copied": "Copié", "loadStarter": "Charger le modèle {{name}}", "lineCount_zero": "{{count}} ligne", "lineCount_one": "{{count}} ligne", "lineCount_two": "{{count}} lignes", "lineCount_few": "{{count}} lignes", "lineCount_many": "{{count}} lignes", "lineCount_other": "{{count}} lignes", "characterCount_zero": "{{count}} caractère", "characterCount_one": "{{count}} caractère", "characterCount_two": "{{count}} caractères", "characterCount_few": "{{count}} caractères", "characterCount_many": "{{count}} caractères", "characterCount_other": "{{count}} caractères" },
   "preview": { "runningPdf": "Exécution du code PDF C#...", "converting": "Conversion en cours...", "pdfError": "Erreur PDF C# - corrigez-la puis relancez", "modelError": "Erreur de modèle C# - corrigez-la puis relancez", "base64Error": "Erreur FromBase64String - corrigez-la puis relancez", "runPdf": "Exécutez le code pour générer le PDF.", "pdfReturn": "Le script doit renvoyer un PvadPdfCodeDocument ou un ancien PdfDocument.", "runModel": "Exécutez le code pour afficher l'aperçu.", "modelReturn": "L'expression doit renvoyer une instance de DesignExportDto.", "emptyJson": "Saisissez du JSON pour afficher un aperçu en direct.", "emptyJsonHint": "Utilisez un modèle de départ pour commencer rapidement.", "jsonError": "Corrigez les erreurs JSON pour afficher l'aperçu." },
   "errors": {
     "syntaxError": "Erreur de syntaxe : {{message}}",
@@ -43,5 +43,19 @@
     "conversionFailed": "Échec de la conversion.",
     "runFailed": "Échec de l'exécution.",
     "exportFailed": "Échec de l'exportation."
-  }
+  },
+  "sources": {"label": "Sources de code"},
+  "statusHint": {"saved": "Le brouillon est enregistré sur le serveur.", "modified": "Modifié ; enregistré automatiquement après une courte pause.", "generated": "Généré à partir d’une autre source ; enregistré automatiquement.", "outdated": "Plus ancien que le design JSON. Générez-le à nouveau pour le mettre à jour.", "invalid": "La dernière vérification a trouvé des erreurs. Voir « Problèmes » sous le code.", "conflict": "Modifié dans une autre fenêtre. Rechargez ou conservez votre version."},
+  "draftState": {"saved": "Brouillon de code enregistré", "pending": "Modifications non enregistrées", "saving": "Enregistrement …", "conflict": "Modifié ailleurs"},
+  "menu": {"more": "Autres actions", "edit": "Modifier", "output": "Sortie", "insertExample": "Insérer un exemple …", "downloadSource": "Télécharger le code source"},
+  "busy": {"loading": "Chargement de l’espace de code …", "saving": "Enregistrement …", "validating": "Vérification …", "running": "Exécution …", "converting": "Conversion …", "comparing": "Comparaison avec le design …", "applying": "Application au design …"},
+  "convertReview": {"title": "Convertir"},
+  "fidelity": {"exact": "Résultat équivalent : le design reste identique élément par élément.", "compatible": "Résultat compatible : le design a le même aspect, certains détails sont écrits autrement.", "reviewRequired": "À vérifier : certaines parties n’ont pas pu être converties exactement.", "unsupported": "Certaines parties ne sont pas prises en charge dans cette source et sont omises."},
+  "preservation": {"preserved": "Le code existant de {{target}} est conservé autant que possible.", "regenerated": "Le code existant de {{target}} est généré à nouveau. Vos commentaires et votre mise en forme sont perdus.", "structureLost": "Le code existant de {{target}} est remplacé ; sa structure n’est pas conservée."},
+  "examples": {"title": "Insérer un exemple", "replaces": "Un exemple remplace le contenu du design JSON. Annuler (⌘Z ou Ctrl+Z) rétablit votre brouillon.", "insert": "Insérer {{name}}", "blank": {"name": "Page vierge", "text": "A4, aucun élément"}, "hello": {"name": "Bonjour le monde", "text": "Un titre et un texte"}, "invoice": {"name": "Facture", "text": "En-tête, lignes, totaux"}, "multipage": {"name": "Plusieurs pages", "text": "En-tête et pied de page, numéros de page"}},
+  "restoreReview": {"title": "Réinitialiser {{source}} ?", "json": "Le design JSON revient au design actuel. Vos modifications sont perdues.", "csharp": "Cette source est vidée et marquée obsolète. Vous pouvez la générer à nouveau à partir du design JSON.", "confirm": "Réinitialiser"},
+  "problems": {"title": "Problèmes", "errors_one": "{{count}} erreur", "errors_other": "{{count}} erreurs", "warnings_one": "{{count}} avertissement", "warnings_other": "{{count}} avertissements", "none": "Aucun problème trouvé", "checkedAt": "Dernière vérification {{time}}", "line": "Ligne {{line}}", "element": "Élément {{id}}"},
+  "previewTabs": {"label": "Aperçu et modifications", "preview": "Aperçu", "changes": "Modifications du design", "liveJson": "En direct depuis le design JSON", "fromRun": "Exécution de {{time}}", "notRun": "Pas encore exécuté pour ce code"},
+  "changes": {"unknown": "Exécutez le code pour voir ce qu’il modifie.", "none": "Aucune modification par rapport au design."},
+  "statusbar": {"position": "Ligne {{line}}, colonne {{column}}", "base": "Basé sur la version {{revision}} du design", "baseStale": "Basé sur la version {{base}} · le design est maintenant à {{current}}"}
 }

@@ -2,20 +2,20 @@
   "back": "← Indietro",
   "title": "Editor di codice",
   "lang": {
-    "json": "JSON",
-    "csharpCode": "C# PDF",
-    "csharpDto": "Modello C#",
-    "csharpBase64": "FromBase64String"
+    "json": "Design JSON",
+    "csharpCode": "Programma PDF C#",
+    "csharpDto": "Modello dati C#",
+    "csharpBase64": "Incorporamento C# (Base64)"
   },
-  "actions": { "validate": "Convalida", "run": "Esegui", "convert": "Converti", "restore": "Ripristina", "apply": "Applica al Designer", "accept": "Applica bozza generata", "cancel": "Annulla", "importLegacy": "Importa bozza", "dismiss": "Chiudi" },
-  "status": { "saved": "Salvato", "modified": "Modificato", "generated": "Generato", "outdated": "Obsoleto", "invalid": "Non valido", "conflict": "Conflitto" },
-  "workspace": { "legacy": "È disponibile una bozza locale dell'editor precedente.", "waiting": "Lo spazio di lavoro del server sarà disponibile dopo il salvataggio del modello.", "target": "Destinazione conversione", "fidelity": "Fedeltà", "documentFidelity": "Fedeltà del documento", "sourcePreservation": "Conservazione del codice sorgente", "added": "Aggiunto", "changed": "Modificato", "removed": "Rimosso" },
+  "actions": { "validate": "Verifica", "run": "Esegui", "convert": "Converti", "restore": "Ripristina lo stato del design …", "apply": "Applica al design", "accept": "Usa il codice generato", "cancel": "Annulla", "importLegacy": "Importa bozza", "dismiss": "Chiudi", "convertTo": "Converti in …", "convertInto": "{{target}}" },
+  "status": { "saved": "aggiornato", "modified": "modificato", "generated": "generato", "outdated": "non aggiornato", "invalid": "errori", "conflict": "conflitto" },
+  "workspace": { "legacy": "In questo browser c’è ancora una vecchia bozza JSON dell’editor precedente.", "waiting": "Verifica, esecuzione e applicazione avvengono sul server e richiedono un modello salvato. Potete già modificare il design JSON.", "target": "Destinazione conversione", "fidelity": "Fedeltà", "documentFidelity": "Fedeltà del documento", "sourcePreservation": "Conservazione del codice sorgente", "added": "Aggiunto", "changed": "Modificato", "removed": "Rimosso", "saveFirst": "Salvate prima il modello; verifica, esecuzione e applicazione ne hanno bisogno.", "saveFirstTitle": "Prima salvare, poi eseguire.", "saveTemplate": "Salva modello", "phoneReadOnly": "Il codice si modifica al computer. Qui potete leggerlo, copiarlo e scaricarlo.", "outdatedHint": "{{source}} è più vecchio del design JSON. Generatelo di nuovo dal design JSON per aggiornarlo.", "generate": "Genera di nuovo", "splitter": "Ridimensiona editor e anteprima" },
   "applyReview": {
-    "title": "Confronta con il Designer", "confirm": "Sostituisci la bozza Designer verificata",
-    "staleBase": "Lo spazio di codice si basa sulla revisione {{base}}. Il Designer è ora alla revisione {{current}}.",
-    "replaceWarning": "Conferma per sostituire la bozza Designer verificata con questo risultato. Le altre bozze di codice restano invariate. Modifiche successive sul server bloccheranno l'operazione.",
-    "pageChanges": "Ordine o impaginazione modificati", "settingsChanges": "Campi del documento modificati",
-    "currentDesigner": "Documento Designer attuale", "codeResult": "Risultato proposto",
+    "title": "Applicare al design?", "confirm": "Applica",
+    "staleBase": "Il design è cambiato dopo che questo codice si è basato su di esso (versione {{base}} → {{current}}). Applicando si sovrascrive quella modifica.",
+    "replaceWarning": "Il design viene sostituito dal risultato di {{source}}. Le altre fonti di codice restano invariate.",
+    "pageChanges": "Ordine o layout delle pagine modificato", "settingsChanges": "Campi del documento modificati",
+    "currentDesigner": "Design attuale (JSON)", "codeResult": "Risultato del codice (JSON)",
     "yes": "Sì", "no": "No", "none": "Nessuno",
     "sourceChanged": "Il codice è cambiato durante il confronto. Ripeti il confronto.",
     "saveRequired": "Salva o risolvi le modifiche del Designer prima di confrontare il codice."
@@ -43,5 +43,19 @@
     "conversionFailed": "Conversione non riuscita.",
     "runFailed": "Esecuzione non riuscita.",
     "exportFailed": "Esportazione non riuscita."
-  }
+  },
+  "sources": {"label": "Fonti di codice"},
+  "statusHint": {"saved": "La bozza è salvata sul server.", "modified": "Modificato; salvato automaticamente dopo una breve pausa.", "generated": "Generato da un’altra fonte; salvato automaticamente.", "outdated": "Più vecchio del design JSON. Generatelo di nuovo per aggiornarlo.", "invalid": "L’ultima verifica ha trovato errori. Vedete «Problemi» sotto il codice.", "conflict": "Modificato in un’altra finestra. Ricaricate o mantenete la vostra versione."},
+  "draftState": {"saved": "Bozza di codice salvata", "pending": "Modifiche non salvate", "saving": "Salvataggio …", "conflict": "Modificato altrove"},
+  "menu": {"more": "Altre azioni", "edit": "Modifica", "output": "Output", "insertExample": "Inserisci esempio …", "downloadSource": "Scarica il codice sorgente"},
+  "busy": {"loading": "Caricamento dell’area codice …", "saving": "Salvataggio …", "validating": "Verifica in corso …", "running": "Esecuzione …", "converting": "Conversione …", "comparing": "Confronto con il design …", "applying": "Applicazione al design …"},
+  "convertReview": {"title": "Converti"},
+  "fidelity": {"exact": "Risultato equivalente: il design resta uguale elemento per elemento.", "compatible": "Risultato compatibile: il design appare uguale, alcuni dettagli sono scritti diversamente.", "reviewRequired": "Da controllare: alcune parti non si sono potute convertire esattamente.", "unsupported": "Alcune parti non sono supportate in questa fonte e vengono omesse."},
+  "preservation": {"preserved": "Il codice esistente di {{target}} viene mantenuto per quanto possibile.", "regenerated": "Il codice esistente di {{target}} viene generato di nuovo. Commenti e formattazione propri vanno persi.", "structureLost": "Il codice esistente di {{target}} viene sostituito; la sua struttura non viene mantenuta."},
+  "examples": {"title": "Inserisci esempio", "replaces": "Un esempio sostituisce il contenuto del design JSON. Annulla (⌘Z o Ctrl+Z) ripristina la vostra bozza.", "insert": "Inserisci {{name}}", "blank": {"name": "Pagina vuota", "text": "A4, nessun elemento"}, "hello": {"name": "Ciao mondo", "text": "Un titolo e un testo"}, "invoice": {"name": "Fattura", "text": "Intestazione, righe, totali"}, "multipage": {"name": "Più pagine", "text": "Intestazione e piè di pagina, numeri di pagina"}},
+  "restoreReview": {"title": "Ripristinare {{source}}?", "json": "Il design JSON torna al design attuale. Le vostre modifiche vanno perse.", "csharp": "Questa fonte viene svuotata e segnata come non aggiornata. Potete generarla di nuovo dal design JSON.", "confirm": "Ripristina"},
+  "problems": {"title": "Problemi", "errors_one": "{{count}} errore", "errors_other": "{{count}} errori", "warnings_one": "{{count}} avviso", "warnings_other": "{{count}} avvisi", "none": "Nessun problema trovato", "checkedAt": "Ultima verifica {{time}}", "line": "Riga {{line}}", "element": "Elemento {{id}}"},
+  "previewTabs": {"label": "Anteprima e modifiche", "preview": "Anteprima", "changes": "Modifiche al design", "liveJson": "In diretta dal design JSON", "fromRun": "Dall’esecuzione delle {{time}}", "notRun": "Non ancora eseguito per questo codice"},
+  "changes": {"unknown": "Eseguite il codice per vedere cosa cambia.", "none": "Nessuna modifica rispetto al design."},
+  "statusbar": {"position": "Riga {{line}}, colonna {{column}}", "base": "Basato sulla versione {{revision}} del design", "baseStale": "Basato sulla versione {{base}} · il design è ora alla {{current}}"}
 }

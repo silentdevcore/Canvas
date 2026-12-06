@@ -520,3 +520,705 @@ Merge checks: 1,459 Designer tests and one snapshot passed; 137 documentation te
 Remaining verification limits:
 - Browser storage validator fails: seven unregistered sources (`CodeView.tsx`, `ContentLibraryPanel.tsx`, `LivePreview.tsx`, `PdfViewer.tsx`, `useTemplateFavorites.ts`, `useAutosavePreference.ts`, `useCollapsibleSections.ts`), plus `pvad-designer-recent-content-v1` missing from its registered source. Inventory/source mappings require follow-up.
 - MCP toolchain test cannot execute: local `tools/PVAD.Mcp/node_modules/typescript/package.json` is absent. This is not a passing MCP packaging check.
+
+## 10. Review E-Rechnungen und Code-Workspace — 2026-12-06
+
+**Status: vier offene Befunde; Korrekturen und dauerhafte Regressionstests ausstehend.**
+
+### Umfang und Arbeitsauftrag
+
+Geprüft wurden der neue Commit `1e55fd77` (E-Rechnungsbereich, gegenüber
+`f0557300`) und die darauf aufbauenden uncommitteten Code-Workspace-Änderungen,
+einschließlich Tests, sechs Sprachdateien, neuer CSS-Datei und Planungsdatei.
+Die folgenden Befunde korrigieren keine früheren Abnahmeergebnisse rückwirkend.
+Vorherige offene Inventar-, MCP-, Dokumentations- und Fachaufgaben bleiben offen.
+
+Die nachfolgende AI soll die vier Befunde beheben und ihre Regressionstests
+ergänzen. Keine allgemeinen Company-Designänderungen, keine neuen Cloud- oder
+Lizenzentscheidungen. Commit oder Push nur auf gesonderten Auftrag des Nutzers.
+
+### Fehler
+
+#### N-F-01 — P1: XML-Prüfergebnis bleibt nach Standard-/Profilwechsel gültig sichtbar
+
+**Datei:** `pvad-designer/src/features/e-invoice/EInvoiceCheckPage.tsx`,
+`StandardChoice` mit `onChange={setSettings}` sowie `validateXml`.
+
+**Ablauf:** XML auswählen, erfolgreich prüfen, anschließend Standard oder Profil
+ändern. Das alte Ergebnis bleibt stehen. Ein Einstellungswechsel während einer
+laufenden Prüfung entwertet außerdem deren Anfragekennung nicht; die alte Antwort
+kann unter den inzwischen geänderten Einstellungen angezeigt werden.
+
+**Auswirkung:** Ein positives Konformitäts-/Prüfergebnis kann als Ergebnis für eine
+andere Standard-/Profilkombination verstanden werden.
+
+**Korrekturvorschlag:** Jede Änderung relevanter Eingaben entwertet Bericht und
+laufende Anfrage. Ergebnisse gehören zu einem exakten Snapshot aus Datei und
+Prüfeinstellungen. Alte Antworten dürfen diesen Zustand nicht wiederherstellen.
+
+**Abnahme:**
+
+- [ ] Nach erfolgreicher Prüfung Standard ändern: alter Bericht verschwindet.
+- [ ] Dasselbe separat für den Profilwechsel prüfen.
+- [ ] Verzögerte Prüfung starten, Einstellungen ändern, alte Antwort auflösen:
+      kein alter Bericht erscheint; erneute Prüfung mit aktuellen Einstellungen möglich.
+- [ ] Ein unveränderter Eingabesnapshot zeigt sein Ergebnis weiterhin korrekt an.
+
+**Nachweis:** Temporäre unabhängige React/Jest-Gegenprobe reproduzierte den Fehler:
+Der Bericht blieb nach einem Wechsel von ZUGFeRD zu XRechnung im DOM.
+
+#### N-F-02 — P2: Verspätete XML-Erkennung überschreibt neuere Eingaben
+
+**Dateien:**
+
+- `pvad-designer/src/features/e-invoice/EInvoiceAttachPage.tsx`, `chooseXml`.
+- `pvad-designer/src/features/e-invoice/EInvoiceCheckPage.tsx`, `chooseFile`.
+
+**Ablauf:** XML A auswählen und dessen `text()` verzögern. XML B auswählen und
+vollständig erkennen lassen. Danach A auflösen. Nach dem `await` fehlt eine
+Gültigkeitsprüfung; A kann Erkennung und Standardeinstellungen von B überschreiben.
+Eine inzwischen manuell gewählte Einstellung kann ebenfalls überschrieben werden.
+In „Anhängen“ umgeht `setSettingsState` dabei die normale Preflight-Invalidierung.
+
+**Auswirkung:** Die sichtbare Datei und die verwendeten Standardeinstellungen
+passen nicht mehr zusammen; ein vorhandener Preflight kann andere Einstellungen
+beschreiben als der anschließende Attach-Aufruf.
+
+**Korrekturvorschlag:** Dateierkennung mit einer gültigen Auswahl-/Anfragekennung
+absichern. Entfernen, Ersetzen und manuelle Einstellungsänderungen müssen alte
+Erkennungsantworten entwerten. Während noch keine endgültigen Einstellungen
+feststehen, keinen dazu inkonsistenten Preflight zulassen oder behalten.
+
+**Abnahme:**
+
+- [ ] Auf beiden Seiten: A langsam, B schnell, A zuletzt auflösen; Datei, Erkennung
+      und Einstellungen bleiben bei B.
+- [ ] Datei entfernen und danach deren alte Erkennung auflösen: keine Wiederherstellung.
+- [ ] Während der Erkennung Einstellungen manuell ändern: spätere Erkennung
+      überschreibt diese Entscheidung nicht unbemerkt.
+- [ ] Preflight und Freigaben gelten nur für die tatsächlich beim Anhängen verwendeten Eingaben.
+
+**Nachweis:** Temporäre React/Jest-Gegenprobe auf der Attach-Seite reproduzierte:
+Die neue Datei war XRechnung, nach Auflösen der alten Erkennung stand ZUGFeRD im
+Standardfeld. Derselbe fehlende Schutz nach `await` wurde auf der Check-Seite im
+Quellcode festgestellt; dort wurde die Dateierkennungs-Gegenprobe nicht separat ausgeführt.
+
+### Unstimmigkeiten
+
+#### N-U-01 — P2: Neuer Reset-Dialog verspricht Rückkehr zum Design, Handler behält Änderungen
+
+**Datei:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`, `restore`;
+Texte `restoreReview.json` in den sechs `codeEditor.json`-Sprachdateien.
+
+**Ablauf:** Gültiges JSON ändern, „Zurücksetzen“ öffnen und bestätigen. Der Handler
+liest `previewDesign`, das durch die Live-Vorschau bereits den geänderten Entwurf
+enthält. Der geänderte Inhalt bleibt erhalten und wird als `Saved` markiert.
+
+**Einordnung:** Die Handler-Logik bestand bereits vor dem neuen Redesign; der neue
+Bestätigungsdialog verspricht nun ausdrücklich, Änderungen zu verwerfen und zum
+aktuellen Design zurückzukehren. Das ist keine neu eingeführte Handler-Regression,
+aber ein bestätigter Widerspruch im geprüften neuen Bedienablauf.
+
+**Korrekturvorschlag:** Fachlich passende kanonische Designbasis verwenden und
+Dokumentrevision sowie serverseitigen Speicherzustand berücksichtigen. `Saved`
+nur anzeigen, wenn der zurückgesetzte Inhalt tatsächlich entsprechend gespeichert
+ist. Lokale Änderungen nicht als kanonische Basis behandeln.
+
+**Abnahme:**
+
+- [ ] Gültige JSON-Änderung zurücksetzen: Inhalt entspricht der festgelegten
+      kanonischen Basis, nicht der bearbeiteten Live-Vorschau.
+- [ ] Ungültiges JSON und Zurücksetzen nach einem C#-Lauf separat prüfen.
+- [ ] Abbrechen erhält den Entwurf.
+- [ ] Status und serverseitiger Entwurf stimmen nach dem Reset überein.
+- [ ] Bestehenden Test korrigieren, der nach dem Reset weiterhin `Changed` erwartet.
+
+**Nachweis:** Temporäre React/Jest-Gegenprobe erwartete `initialDesign`; tatsächlich
+blieben Name `Changed` und das neu hinzugefügte Linienelement erhalten.
+
+#### N-U-02 — P2: Beispieleinfügung verspricht Undo, ersetzt aber die Editorinstanz
+
+**Dateien:** `LiveCodeEditor.tsx`, `insertStarter` und `JsonEditorPane`-Schlüssel;
+`JsonEditorPane.tsx`; Texte `examples.replaces` in den sechs Sprachdateien.
+
+**Befund:** Der Dialog verspricht Wiederherstellung des bisherigen Entwurfs mit
+⌘Z. `insertStarter` erhöht jedoch `editorKey`; dadurch wird der Monaco-Wrapper neu
+montiert. Eine Übernahme der bisherigen Modell-/Undo-Historie ist nicht implementiert.
+Die vorhandenen Workspace-Tests ersetzen `JsonEditorPane` durch eine Attrappe und
+können dieses Undo-Versprechen nicht belegen.
+
+**Auswirkung:** Der Nutzer bestätigt das Überschreiben im Vertrauen auf eine
+Wiederherstellungsmöglichkeit, die dieser Ablauf nicht zuverlässig bietet.
+
+**Korrekturvorschlag:** Beispiel als rückgängig machbare Monaco-Editoperation in
+das bestehende Modell einfügen, mit definierten Undo-Grenzen. Alternativ eine
+explizite Wiederherstellungsfunktion bereitstellen und alle Sprachtexte entsprechend
+anpassen; keine unbelegte Undo-Zusage stehen lassen.
+
+**Abnahme:**
+
+- [ ] Mit echtem Monaco: eigenen Entwurf ändern, Beispiel bestätigen, Undo ausführen;
+      der vollständige vorherige Entwurf kehrt zurück.
+- [ ] Redo stellt das Beispiel wieder her.
+- [ ] Abbrechen verändert weder Inhalt noch Undo-Historie.
+- [ ] Alle sechs Sprachtexte entsprechen dem tatsächlich unterstützten Ablauf.
+
+**Nachweisgrenze:** Quellcodebefund zum Remount und zur fehlenden Undo-Übernahme;
+kein eigener Browser-/Monaco-Undo-Lauf in diesem Review.
+
+### Ausgeführte Prüfungen und Grenzen
+
+```sh
+npm test --prefix pvad-designer -- --runInBand
+# 135 Suiten, 1482 Tests und ein Snapshot bestanden.
+
+npm run type-check --prefix pvad-designer
+# bestanden
+
+node tools/documentation/pvad-docs.mjs check
+# gemeinsame Prüfungen und 137 Tests bestanden
+
+git diff --check
+# bestanden
+```
+
+Zusätzliche temporäre Gegenproben, ohne dauerhafte Änderung der Testdateien:
+
+- E-Rechnungs-Harness: 17 bestehende Tests bestanden; die zwei ergänzten
+  Sollverhaltensprüfungen für N-F-01 und N-F-02 scheiterten reproduzierbar.
+- Code-Workspace-Harness: 15 bestehende Tests bestanden; die ergänzte
+  Sollverhaltensprüfung für N-U-01 scheiterte reproduzierbar.
+- Die temporären Testkopien wurden danach entfernt. Die korrigierende AI muss
+  dauerhafte Regressionstests hinzufügen; die Gegenproben sind kein grüner Fix-Nachweis.
+
+Browser-, Backend-, Native- und externe Konformitätsprüfungen wurden in diesem
+Review nicht erneut ausgeführt. Die grünen vorhandenen Tests widerlegen die vier
+Befunde nicht. Der Review änderte keine Produktdateien und erstellte keinen Commit.
+Dieser Nachtrag dokumentiert nur die Ergebnisse und die nächste Abnahme.
+
+## 11. Umsetzung N-F-01, N-F-02, N-U-01 und N-U-02 — 2026-12-06
+
+**Status: alle vier Befunde aus Abschnitt 10 behoben, mit dauerhaften Regressionstests. Nicht committet.**
+
+### N-F-01 — Prüfergebnis gehört zu genau einem Eingabesnapshot
+
+`EInvoiceCheckPage.tsx`: Neues `changeSettings` ersetzt `setSettings` an `StandardChoice`. Jede Standard- oder Profiländerung erhöht die Anfragekennung (`request`), entwertet eine laufende Erkennung (`selection`) und entfernt das bisherige Ergebnis. Verspätete Antworten für ältere Einstellungen werden verworfen.
+
+- [x] Nach erfolgreicher Prüfung Standard ändern: alter Bericht verschwindet (`eInvoiceArea.test.tsx`, „changing the standard …“).
+- [x] Dasselbe separat für den Profilwechsel („changing the profile …“).
+- [x] Verzögerte Prüfung, Einstellungen ändern, alte Antwort auflösen: kein alter Bericht; erneute Prüfung sendet die aktuellen Einstellungen und zeigt deren Ergebnis.
+- [x] Ein unveränderter Snapshot zeigt sein Ergebnis weiterhin an.
+
+### N-F-02 — Verspätete XML-Erkennung überschreibt keine neueren Eingaben
+
+`EInvoiceCheckPage.tsx` (`chooseFile`) und `EInvoiceAttachPage.tsx` (`chooseXml`): Die Erkennung trägt eine Auswahlkennung und prüft sie nach dem `await`. Eine neue Datei, das Entfernen oder eine manuelle Einstellungsänderung entwertet sie. Während der Erkennung sind „Prüfen“ bzw. „Prüfen, was sich ändert“ (Preflight) gesperrt. Übernimmt die Erkennung Einstellungen, verwirft „Anhängen“ zuvor Preflight und Freigaben über `invalidate()`; das umgeht diese Invalidierung nicht mehr.
+
+- [x] Auf beiden Seiten: A langsam, B schnell, A zuletzt: Datei, Erkennung und Standard bleiben bei B.
+- [x] Datei entfernen, danach alte Erkennung auflösen: keine Wiederherstellung (Attach).
+- [x] Manuelle Einstellung während der Erkennung bleibt erhalten (Check).
+- [x] Preflight und Freigaben gelten nur für die beim Anhängen verwendeten Eingaben: Ein Profilwechsel verwirft Preflight und Freigabe, und der Attach-Aufruf sendet das neue Profil ohne die alte Freigabe.
+
+### N-U-01 — „Zurücksetzen“ kehrt zum kanonischen Design zurück
+
+`LiveCodeEditor.tsx`, `restore`: Bei einem gespeicherten Workspace wird der vorhandene Server-Endpunkt `POST …/code-workspace/restore` genutzt (neu im Client: `restoreCodeDraft`). JSON kehrt zu `CanonicalDesignJson` zurück, eine C#-Quelle wird geleert. Angezeigt wird genau die Quelle, die der Server zurückgibt. „Aktuell“ bzw. „Veraltet“ wird erst nach erfolgreicher Antwort gesetzt; ein 409 zeigt „Konflikt“ und behält den Entwurf. Ohne gespeicherten Workspace wird lokal auf die kanonische Basis zurückgesetzt (`baseline` = `canonicalDesign` des Workspace, nach Übernehmen das übernommene Design), nie auf die bearbeitete Live-Vorschau.
+
+- [x] Gültige JSON-Änderung zurücksetzen: Inhalt entspricht der kanonischen Basis, das neue Linienelement ist weg (`codeWorkspace.test.tsx`, „reset returns the JSON design …“).
+- [x] Zurücksetzen nach einem C#-Lauf geprüft (C#: leer, „veraltet“, Server-Restore mit `csharpPdf`).
+  Korrektur laut R-04 (Abschnitt 12): ungültiges JSON war hier entgegen der ursprünglichen Abhakung
+  nicht geprüft; der Nachweis folgt in Abschnitt 13.
+- [x] Abbrechen erhält den Entwurf, kein Server-Aufruf.
+- [x] Status und Server stimmen überein: nach dem Reset kein weiterer Autosave, Status „aktuell“ nur nach Server-Antwort. Fehlerfall (409) getestet.
+- [x] Bestehenden Test korrigiert: Nach „Übernehmen“ ist das übernommene Design die Basis, ein späterer Reset verwirft die Folgeänderung „Newer edit“.
+
+Gegenprobe: Mit der alten Logik (Reset auf die Live-Vorschau, ohne Server) schlagen 4 der 18 Workspace-Tests fehl.
+
+### N-U-02 — „Beispiel einfügen“ ist wirklich rückgängig zu machen
+
+`JsonEditorPane.tsx`: Neue Handle-Methode `replaceContent` fügt das Beispiel als eine Monaco-Bearbeitung mit Undo-Grenzen ein (`pushUndoStop`/`executeEdits`). Der Editor wird nicht mehr neu montiert. `LiveCodeEditor.tsx` gibt den Fokus dem Editor zurück, sobald der Dialog geschlossen ist, damit Rückgängig direkt im Editor wirkt. Nur wenn Monaco noch nicht bereit ist, gilt der alte Weg. Der Dialogtext nennt jetzt „⌘Z bzw. Strg+Z“, in allen sechs Sprachen.
+
+- [x] Mit echtem Monaco (Playwright „PDF with Code …“): Beispiel bestätigen, Rückgängig bringt den vollständigen vorherigen Entwurf zurück.
+- [x] Wiederherstellen stellt das Beispiel wieder her; erneutes Rückgängig geht wieder zurück.
+- [x] Abbrechen verändert weder Inhalt noch Undo-Historie (Rückgängig danach lässt den Inhalt unverändert).
+- [x] Sprachtexte entsprechen dem Ablauf.
+
+Hinweis zur Prüfumgebung: Der emulierte Desktop-Browser ist kein Mac, Monaco nutzt dort Strg+Z/Strg+Y. Der Test verwendet diese Tasten; auf dem Mac gelten ⌘Z/⇧⌘Z. Gegenprobe: Mit dem alten Einfügen per Neumontage schlägt der Browser-Test bei Rückgängig fehl.
+
+### Prüfungen
+
+```sh
+npm run type-check --prefix pvad-designer            # bestanden
+npm test --prefix pvad-designer                      # 135 Suiten, 1494 Tests bestanden
+node tools/documentation/pvad-docs.mjs check         # 137 Tests bestanden
+git diff --check                                     # bestanden
+npx playwright test -c playwright.account-policy.config.ts -g "PDF with Code" --repeat-each 3   # 6/6
+```
+
+E-Rechnungs-Gegenprobe: Mit den Seiten aus `1e55fd77` schlagen 6 der 9 neuen Snapshot-Tests fehl. Die übrigen drei sichern Verhalten ab, das schon vorher stimmte: unveränderter Snapshot (Check), Entfernen der XML (Attach; das Standardfeld war bereits ausgeblendet) sowie Preflight und Freigaben nach einem Profilwechsel (Attach).
+
+Nicht ausgeführt: Tests gegen den echten Server (`e2e/account-designer-flow.spec.ts`, `e2e/code-workspace-authenticated.spec.ts`), Backend- und Native-Prüfungen. Die offenen Punkte aus „Merge verification“ (Browser-Storage-Inventar, MCP-Toolchain) bleiben offen.
+
+## 12. Unabhängiger Nachreview der Korrekturen aus Abschnitt 11 — 2026-12-06
+
+**Status: bisherige vier Befunde grundsätzlich adressiert; neuer Fehler R-03 und
+Nachweislücke R-04 offen. Keine vollständige Freigabe des neuen Restore-Ablaufs.**
+
+Geprüft wurden die uncommitteten Korrekturen für N-F-01, N-F-02, N-U-01 und
+N-U-02 einschließlich Client-/Serververtrag des bestehenden Restore-Endpunkts,
+Regressionstests und Handoff-Angaben. Frühere offene Inventar-, MCP-, Dokumentations-
+und Fachaufgaben werden dadurch nicht geschlossen. Die nächste AI soll R-03
+beheben und R-04 mit einem tatsächlichen Test abdecken. Commit/Push nur auf
+separaten Nutzerauftrag.
+
+### Fehler
+
+#### R-03 — P1: Verzögerte Restore-Antwort überschreibt nachträglich eingegebenen Code
+
+**Datei:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`, `restore`,
+insbesondere `show(sourceOf(workspace, source))` nach `await restoreCodeDraft(...)`
+und der anschließende Statuswechsel. `JsonEditorPane` erhält weiterhin nur
+`readOnly={readOnlyViewport}`; die laufende Restore-Anfrage sperrt die Bearbeitung nicht.
+
+**Reproduktion:**
+
+1. Einen gespeicherten Workspace öffnen und den JSON-Entwurf ändern.
+2. Zurücksetzen bestätigen, die Serverantwort aber noch nicht auflösen.
+3. Während die Anfrage läuft, neuen Code eingeben, etwa den Namen `Newer edit`.
+4. Die erfolgreiche Restore-Antwort mit der kanonischen Quelle auflösen.
+5. Die Antwort ersetzt die inzwischen neu eingegebene Quelle durch `Original`
+   und markiert diese als gespeichert. Die neueren Eingaben gehen verloren.
+
+**Ursache:** Die neue asynchrone Restore-Logik übernimmt die Antwort ohne Vergleich
+mit der inzwischen bearbeiteten Quellversion. Deaktivierte Tabs und Aktionen
+verhindern das Tippen im Monaco-Editor nicht.
+
+**Korrekturvorschlag:** Entweder die Bearbeitung für die gesamte Restore-Operation
+wirksam sperren oder Änderungen anhand einer Quell-/Änderungskennung schützen.
+Bei weiterhin erlaubter Bearbeitung muss die neue Serverrevision übernommen werden,
+ohne die späteren lokalen Eingaben zu verwerfen oder fälschlich als gespeichert
+zu markieren. Auch noch ausstehende Editor-Debounce-Callbacks berücksichtigen.
+
+**Abnahme:**
+
+- [ ] Erfolgreiches Zurücksetzen ohne nachträgliche Eingabe funktioniert weiterhin.
+- [ ] Verzögerte Restore-Antwort plus nachträgliche Eingabe: Die Eingabe wird entweder
+      tatsächlich verhindert oder bleibt nach der Antwort vollständig erhalten.
+- [ ] Bei erlaubter Eingabe: Status bleibt für die neueren Eingaben ungespeichert;
+      ein nachfolgendes Speichern verwendet die neue Serverrevision.
+- [ ] Noch ausstehende Editor-Debounce-Callbacks können den geschützten Zustand
+      nicht nachträglich überschreiben oder falsch markieren.
+- [ ] Fehler-/409-Pfad erhält den lokalen Entwurf und bleibt bedienbar.
+- [ ] Dauerhaften Regressionstest mit verzögerter Antwort ergänzen; bei einer
+      Editor-Sperre deren tatsächliche Monaco-Wirkung prüfen, nicht nur den Buttonstatus.
+
+**Unabhängiger Nachweis:** Temporäre Kopie des Workspace-Testharness mit einer
+zusätzlichen Sollverhaltensprüfung: 18 bestehende Tests bestanden; der neue Test
+scheiterte reproduzierbar. Vor Auflösen der Antwort enthielt die Quelle `Newer edit`,
+danach `Original`. Die temporäre Testdatei wurde entfernt; dies ist kein dauerhafter
+Regressionstest und kein Fix-Nachweis.
+
+### Unstimmigkeiten / Nachweislücke
+
+#### R-04 — Ungültiges JSON ist entgegen Testname und Handoff nicht geprüft
+
+**Datei:** `pvad-designer/src/__tests__/codeWorkspace.test.tsx`, Test
+`reset also works for invalid JSON and after a C# run`.
+
+Der JSON-Teil betätigt lediglich `edit draft`. Diese Testattrappe übergibt
+`JSON.stringify(changedDesign)` und damit gültiges JSON. Die in Abschnitt 11
+abgehakte Prüfung „Ungültiges JSON … separat geprüft“ ist durch diesen Test
+nicht belegt. Daraus folgt kein bewiesener Produktfehler bei ungültigem JSON,
+sondern eine konkrete Lücke im Nachweis.
+
+**Abnahme:**
+
+- [ ] Tatsächlich syntaktisch ungültigen Quelltext in den JSON-Editor geben.
+- [ ] Vor dem Reset den ungültigen Zustand belegen.
+- [ ] Reset bestätigen: kanonische gültige Quelle und passender Status erscheinen;
+      veraltete Syntaxdiagnostik verschwindet.
+- [ ] Abbrechen erhält den ungültigen Entwurf.
+- [ ] Testbezeichnung und Handoff-Abhakung entsprechen dem tatsächlich geprüften Fall.
+
+### Selbst ausgeführte Prüfungen
+
+```sh
+npm test --prefix pvad-designer -- --runInBand
+# 135 Suiten, 1494 Tests und ein Snapshot bestanden.
+
+npm run type-check --prefix pvad-designer
+# bestanden
+
+node tools/documentation/pvad-docs.mjs check
+# gemeinsame Prüfungen und 137 Tests bestanden
+
+# Im Verzeichnis pvad-designer:
+./node_modules/.bin/playwright test -c playwright.account-policy.config.ts \
+  -g 'PDF with Code' --reporter=list --output=/tmp/pvad-rereview-browser
+# 2/2 bestanden: Chromium Desktop und Mobil.
+
+git diff --check
+# bestanden
+```
+
+Der Desktop-Browserfall bestätigt mit echtem Monaco Beispieleinfügung sowie
+Undo/Redo; der mobile Fall prüft die mobile Oberfläche. Die Browserfälle verwenden
+synthetische API-Antworten und belegen keine echte Backendintegration. Der erste
+Browserstart scheiterte an der Sandbox-Portfreigabe (`EPERM`); der anschließende
+Lauf mit freigegebenen lokalen Testservern bestand. Die in Abschnitt 11 genannten
+sechs Wiederholungsläufe wurden hier nicht erneut ausgeführt.
+
+Tests gegen den echten Server, Native- und externe Konformitätsprüfungen wurden
+nicht ausgeführt. Der Nachreview änderte keine Produktdateien und erstellte keinen
+Commit. Dieser Nachtrag ergänzt ausschließlich den Handoff; er ersetzt weder die
+historischen Nachweise noch schließt er R-03/R-04.
+
+## 13. Umsetzung R-03 und R-04 — 2026-12-06
+
+**Status: R-03 behoben, R-04 mit tatsächlichem Test geschlossen. Nicht committet.**
+
+### R-03 — Verzögerte Restore-Antwort überschreibt nachträglich eingegebenen Code
+
+**Entscheidung:** Bearbeitung bleibt während des Zurücksetzens erlaubt; spätere Eingaben haben Vorrang.
+Eine reine Button-Sperre hätte Monaco nicht gesperrt, und eine Editor-Sperre hätte bei langsamer
+Antwort das Tippen ohne Erklärung blockiert.
+
+**Umsetzung** (`LiveCodeEditor.tsx`, `restore`):
+
+- Beim Start wird die Quelle gemerkt, die zurückgesetzt werden soll (`requested`).
+- Nach der Serverantwort werden Workspace-Revision, Basisversion und kanonische Vergleichsbasis
+  immer übernommen.
+- Danach wird verglichen mit dem aktuellen Entwurf **und** dem Editorinhalt
+  (`editorRef.getValue()`), damit auch Tastenanschläge zählen, deren 400-ms-Debounce noch nicht
+  gefeuert hat.
+- Unterscheidet sich eines davon: Die neuere Eingabe bleibt stehen, Status „Geändert“, bei JSON
+  werden Vorschau und lokale Diagnose neu berechnet. Das automatische Speichern läuft danach mit der
+  **neuen** Serverrevision.
+- Sonst wie bisher: kanonische Quelle, Status „Aktuell“ (JSON) bzw. „Veraltet“ (C#).
+- Ein später feuernder Debounce-Callback setzt nur den ohnehin gezeigten Text und „Geändert“; er kann
+  nichts fälschlich als gespeichert markieren. Beim erfolgreichen Zurücksetzen ohne Eingabe wird der
+  Editor neu aufgebaut, dessen Unmount verwirft den Timer.
+- Fehler-/409-Pfad unverändert: Entwurf bleibt, Status „Konflikt“, Fehlermeldung, bedienbar.
+- Quell-Tabs sind während `busy` gesperrt, die Quelle kann also nicht mitten in der Anfrage wechseln.
+
+**Abnahme:**
+
+- [x] Erfolgreiches Zurücksetzen ohne nachträgliche Eingabe funktioniert weiterhin (bestehende Tests).
+- [x] Verzögerte Antwort plus nachträgliche Eingabe: Eingabe bleibt vollständig erhalten.
+- [x] Status bleibt „Geändert“; das folgende Speichern verwendet die neue Serverrevision (2), danach „Aktuell“.
+- [x] Noch ausstehende Debounce-Eingabe wird nicht überschrieben (eigener Test).
+- [x] Fehler-/409-Pfad erhält den Entwurf (bestehender Test `a failed reset keeps the draft …`).
+- [x] Dauerhafte Regressionstests mit verzögerter Antwort (keine Editor-Sperre, daher keine Monaco-Sperrprüfung nötig).
+
+### R-04 — Ungültiges JSON tatsächlich prüfen
+
+- [x] Die Testattrappe hat einen Knopf `type invalid json`, der syntaktisch ungültigen Text liefert.
+- [x] Vor dem Reset belegt: Entwurf ist der ungültige Text, Problems zeigt den Syntaxfehler, Vorschau leer.
+- [x] Abbrechen: kein Serveraufruf, ungültiger Entwurf und Syntaxfehler bleiben.
+- [x] Bestätigen: kanonische gültige Quelle, Status „Aktuell“, Syntaxfehler weg („Keine Probleme“), Vorschau wieder `Original`.
+- [x] Der alte Test heißt jetzt `reset also works after a C# run`; der neue `reset replaces syntactically
+      invalid JSON with the canonical design; cancel keeps it`. Abschnitt 11 ist korrigiert.
+
+### Tests und Gegenprobe
+
+`src/__tests__/codeWorkspace.test.tsx`, jetzt 21 Tests. Die Attrappe von `JsonEditorPane` ist ein
+`forwardRef` mit `getValue`, der noch nicht gemeldeten Text simulieren kann. Neu:
+
+- `reset replaces syntactically invalid JSON with the canonical design; cancel keeps it`
+- `code typed while a reset is pending survives the late answer and is saved on the new revision`
+- `keystrokes still waiting in the editor debounce are not overwritten by a late reset`
+
+Gegenprobe: Mit deaktivierter Schutzbedingung scheitern genau die beiden R-03-Tests (19/21); Datei danach
+wiederhergestellt.
+
+```sh
+npm run type-check --prefix pvad-designer            # bestanden
+npx jest --runInBand   (pvad-designer)               # 135 Suiten, 1497 Tests bestanden
+playwright test -c playwright.account-policy.config.ts -g 'PDF with Code'   # 2/2 (Desktop, Mobil)
+git diff --check                                     # bestanden
+```
+
+Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.
+
+## 14. Unabhängiger Nachreview zu Abschnitt 13 — 2026-12-06
+
+**Status: R-03 und R-04 behoben; neuer Reset-Randfall R-05 offen (P2).**
+
+Die Korrekturen schützen während einer laufenden Restore-Anfrage neu eingegebenen
+Code und prüfen jetzt tatsächlich syntaktisch ungültiges JSON. Die Prüfung dieses
+Korrekturumfangs ergab folgenden weiteren Randfall. Frühere offene Aufgaben bleiben
+unverändert offen; dies ist keine vollständige Branch-Freigabe.
+
+### R-05 — P2: Noch nicht gemeldete Eingabe vor der Bestätigung wird fälschlich geschützt
+
+**Datei:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`, `restore`,
+insbesondere `const requested = latestDrafts.current[source]` und der Vergleich
+nach `await restoreCodeDraft(...)` mit `editorRef.current?.getValue()`.
+
+**Reproduktion:**
+
+1. Einen gespeicherten Workspace mit kanonischer Quelle `Original` öffnen.
+2. Im Editor Änderungen eingeben, etwa `Changed` und ein zusätzliches Linienelement.
+3. Zurücksetzen bestätigen, bevor der 400-ms-Debounce die Eingabe an den
+   React-Zustand gemeldet hat. Nach der Bestätigung nichts mehr eingeben.
+4. Die erfolgreiche Serverantwort mit der kanonischen Quelle auflösen.
+5. Der geänderte Text bleibt erhalten und wird als `Modified` behandelt, statt
+   durch die bestätigte kanonische Quelle ersetzt zu werden. Der Autosave kann
+   diese eigentlich zum Verwerfen bestätigten Änderungen anschließend wieder speichern.
+
+**Ursache:** `requested` erfasst den älteren React-Entwurf, nicht den tatsächlichen
+Editorinhalt zum Zeitpunkt der Bestätigung. Beim Eingang der Antwort unterscheidet
+sich der Editorinhalt deshalb von `requested`, obwohl seit der Bestätigung keine
+neue Eingabe erfolgte. Die R-03-Schutzbedingung verwechselt vor der Bestätigung
+vorhandene, noch nicht gemeldete Änderungen mit nachträglichen Eingaben.
+
+**Korrekturvorschlag:** Bei Bestätigung den tatsächlichen Editorinhalt und eine
+geeignete Änderungskennung erfassen. Nur Eingaben nach dieser Bestätigung dürfen
+den Reset überholen. Dabei berücksichtigen, dass ein später ausgelöster
+Debounce-Callback älteren Text in den React-Zustand melden kann; dieser Callback
+allein ist kein Beleg für eine neue Benutzereingabe. Die R-03-Sicherung darf nicht
+entfernt werden.
+
+**Abnahme:**
+
+- [ ] Noch ausstehende Debounce-Eingabe existiert bereits vor der Bestätigung,
+      danach keine Eingabe: Reset zeigt die kanonische Quelle mit korrektem Status.
+- [ ] Ein Debounce-Callback, der nur diese frühere Eingabe meldet, verhindert den
+      Reset nicht und stellt den verworfenen Text auch nach der Antwort nicht wieder her.
+- [ ] Kein nachfolgender Autosave speichert die bewusst verworfene Quelle erneut.
+- [ ] Tatsächlich nach der Bestätigung eingegebener Code bleibt weiterhin erhalten,
+      auch wenn dessen Debounce noch aussteht (R-03).
+- [ ] Bei erhaltenen neueren Eingaben verwendet das anschließende Speichern die
+      neue Serverrevision; Fehler-/409-Pfade bleiben unverändert korrekt.
+- [ ] Dauerhaften Regressionstest für die zeitliche Trennung vor/nach Bestätigung
+      ergänzen, nicht nur einen weiteren Test mit Eingabe während der Anfrage.
+
+**Unabhängiger Nachweis:** Temporäre Kopie des aktuellen Workspace-Testharness.
+`unflushedTyping` wurde bereits vor der Reset-Bestätigung auf den geänderten
+Quelltext gesetzt; nach der Bestätigung erfolgte keine weitere Eingabe. Erwartet
+war nach der Antwort `Original`, tatsächlich blieben `Changed` und das zusätzliche
+Linienelement erhalten. 21 bestehende Tests bestanden, die ergänzte
+Sollverhaltensprüfung scheiterte reproduzierbar. Die temporäre Testdatei wurde
+anschließend entfernt; die korrigierende AI muss den dauerhaften Test ergänzen.
+
+### Im Nachreview selbst ausgeführte Prüfungen
+
+```sh
+npm test --prefix pvad-designer -- --runInBand
+# 135 Suiten, 1497 Tests und ein Snapshot bestanden.
+
+npm run type-check --prefix pvad-designer
+# bestanden
+
+node tools/documentation/pvad-docs.mjs check
+# gemeinsame Prüfungen und 137 Tests bestanden
+
+git diff --check
+# bestanden
+```
+
+Browser-, echte Backend-, Native- und externe Konformitätsprüfungen wurden diesmal
+nicht erneut ausgeführt. Die Browserangaben in Abschnitt 13 sind historische
+Umsetzungsnachweise und kein neuer Lauf dieses Nachreviews. Keine Produktdateien
+wurden dauerhaft geändert, kein Commit erstellt. Dieser Nachtrag ergänzt nur den
+Handoff; R-05 bleibt bis zur Korrektur und erneuten Prüfung offen. Commit/Push nur
+auf separaten Nutzerauftrag.
+
+## 15. Umsetzung R-05 — 2026-12-06
+
+**Status: R-05 behoben, R-03-Schutz bleibt erhalten. Nicht committet.**
+
+**Umsetzung** (`LiveCodeEditor.tsx`, `restore`):
+
+- Bei der Bestätigung werden zwei Stände erfasst: `reported` (der zuletzt an React gemeldete Entwurf)
+  und `requested` (der tatsächliche Editorinhalt via `editorRef.getValue()`, also inklusive noch nicht
+  gemeldeter Debounce-Eingabe). `requested` ist das, was die Person verwerfen wollte.
+- Nach der Antwort gilt eine Eingabe nur dann als neuer, wenn
+  - der Editorinhalt von `requested` abweicht (Eingabe nach der Bestätigung, auch mit ausstehendem
+    Debounce — R-03), oder
+  - der React-Entwurf weder `requested` noch `reported` ist. Ein später Debounce-Callback, der nur den
+    Text von vor der Bestätigung meldet, erfüllt das nicht und verhindert den Reset daher nicht.
+- Sonst: kanonische Quelle, Status „Aktuell“ (JSON) bzw. „Veraltet“ (C#); der Editor wird neu
+  aufgebaut, ausstehende Timer werden verworfen, der Autosave hat nichts zu speichern.
+- Neuere Eingaben, Speichern mit neuer Serverrevision und Fehler-/409-Pfad unverändert.
+
+**Abnahme:**
+
+- [x] Ausstehende Debounce-Eingabe vor der Bestätigung, danach keine Eingabe: kanonische Quelle, „Aktuell“.
+- [x] Ein Debounce-Callback, der nur diese frühere Eingabe meldet, verhindert den Reset nicht und stellt
+      den verworfenen Text nach der Antwort nicht wieder her.
+- [x] Kein nachfolgender Autosave (5 s vorgespult, `saveCodeDraft` nicht aufgerufen).
+- [x] Nach der Bestätigung eingegebener Code bleibt erhalten, auch mit ausstehendem Debounce (R-03-Tests unverändert grün).
+- [x] Erhaltene neuere Eingaben speichern mit der neuen Serverrevision; 409-Pfad unverändert (bestehende Tests).
+- [x] Dauerhafte Regressionstests mit zeitlicher Trennung vor/nach Bestätigung.
+
+**Tests** (`src/__tests__/codeWorkspace.test.tsx`, jetzt 23). Die Attrappe hat zusätzlich den Knopf
+`debounce fires`, der den noch nicht gemeldeten Text nachträglich meldet. Neu:
+
+- `typing not yet reported before the confirmation is discarded by the reset, also when its debounce fires late`
+- `typing not yet reported before the confirmation is discarded when no debounce fires`
+
+Gegenprobe: Mit der Logik aus Abschnitt 13 (`requested = reported`, Vergleich nur gegen `requested`)
+scheitern genau diese beiden Tests (21/23); Datei danach wiederhergestellt.
+
+```sh
+npm run type-check --prefix pvad-designer            # bestanden
+npx jest --runInBand   (pvad-designer)               # 135 Suiten, 1499 Tests bestanden
+playwright test -c playwright.account-policy.config.ts -g 'PDF with Code'   # 2/2 (Desktop, Mobil)
+git diff --check                                     # bestanden
+```
+
+Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.
+
+## 16. Unabhängiger Nachreview zu Abschnitt 15 — 2026-12-06
+
+**Status: R-05 behoben; weiterer Undo-Randfall R-06 offen (P2).**
+
+Geprüft wurde die neue Unterscheidung zwischen `reported`, `requested`, aktuellem
+Editorinhalt und React-Entwurf beim asynchronen Zurücksetzen. Die bisherigen
+R-03-/R-04-/R-05-Regressionstests bestehen. Frühere offene Aufgaben bleiben offen;
+dies ist keine vollständige Branch-Freigabe.
+
+### R-06 — P2: Undo während Restore lässt einen verworfenen Zwischenstand wieder auftauchen
+
+**Datei:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`, `restore`,
+insbesondere `draftIsNewer` und `const newer = typed !== requested ? typed : draft`
+(zum Reviewzeitpunkt Zeilen 532–534).
+
+**Reproduktion:**
+
+1. Gespeicherten Workspace öffnen, Quelle auf `Changed` bearbeiten und diese
+   Änderung an React melden lassen.
+2. Zurücksetzen bestätigen und die Serverantwort verzögern.
+3. Während der Anfrage den Text auf `Newer edit` ändern; der Debounce meldet
+   diesen Zwischenstand an React.
+4. Mit Undo zum Text bei der Bestätigung (`Changed`) zurückkehren. Dieser Undo
+   steht bereits im Editor, sein Debounce ist aber noch nicht ausgelöst.
+5. Die erfolgreiche Restore-Antwort auflösen.
+6. `typed` entspricht nun `requested`; `draft` enthält noch `Newer edit`.
+   `draftIsNewer` wird wahr und die Logik übernimmt gerade diesen bereits
+   rückgängig gemachten Zwischenstand wieder als React-Entwurf und Vorschau.
+
+**Auswirkung und Nachweisgrenze:** Der gespeicherte lokale Entwurfszustand und
+seine Vorschau folgen dem veralteten React-Zwischenstand statt dem tatsächlichen
+Editorinhalt. Der Befund belegt nicht, dass die sichtbare Monaco-Quelle im selben
+Moment ersetzt wird: Der Wrapper arbeitet mit `defaultValue`. Die Zustände laufen
+jedoch auseinander. Ein späterer Undo-Debounce kann sie wieder angleichen; das
+macht die falsche Übernahme bei Eingang der Antwort nicht korrekt.
+
+**Ursache:** Ungleichheit von Textwerten wird als zeitlicher Nachweis verwendet.
+Nach Undo kann der aktuelle Editortext wieder dem Bestätigungstext entsprechen,
+obwohl ein älterer Zwischenstand im React-Zustand noch davon abweicht. In diesem
+Fall erhält der veraltete React-Wert fälschlich Vorrang.
+
+**Korrekturvorschlag:** Die zeitliche Reihenfolge über eine passende
+Editor-Änderungskennung verfolgen und den tatsächlichen Editorinhalt als maßgeblich
+behandeln. Ausstehende Meldungen dürfen weder eine neue Eingabe vortäuschen noch
+einen rückgängig gemachten Zwischenstand wiederherstellen. Die bisherige
+Absicherung für Eingaben vor/nach der Bestätigung (R-03 und R-05) erhalten.
+
+**Abnahme:**
+
+- [ ] Verzögerter Restore, neue Eingabe an React gemeldet, Undo zum Bestätigungstext
+      noch nicht gemeldet, Antwort trifft ein: Der verworfene Zwischenstand taucht
+      weder im React-Entwurf noch in der Vorschau wieder auf.
+- [ ] Festlegen, ob Undo zum Bestätigungstext als nachträgliche Bearbeitung den
+      Reset überholt oder der Reset kanonisch abgeschlossen wird. In beiden Fällen
+      darf der rückgängig gemachte Zwischenstand nicht das Ergebnis sein.
+- [ ] Spätere Debounce-Callbacks können den gewählten konsistenten Zustand nicht
+      durch ältere Zwischenstände ersetzen; ein Autosave speichert keinen solchen Zwischenstand.
+- [ ] Entwurf, tatsächlicher Editorinhalt, Vorschau und Speicherstatus stimmen überein.
+- [ ] Bestehende R-03-/R-04-/R-05-Tests bleiben grün, einschließlich neuer
+      Serverrevision beim Speichern erhaltener späterer Eingaben.
+- [ ] Dauerhaften Regressionstest für Undo während der Anfrage ergänzen.
+
+**Unabhängiger Nachweis:** Temporäre Kopie des aktuellen Workspace-Testharness.
+Nach Start der Anfrage wurde `edit again` an React gemeldet; anschließend
+simulierte `unflushedTyping = JSON.stringify(changedDesign)` den noch nicht
+weitergemeldeten Undo im Editor. Nach Auflösen der Antwort enthielt der
+React-Entwurf wieder `Newer edit`. 23 bestehende Tests bestanden, die ergänzte
+Sollverhaltensprüfung scheiterte reproduzierbar. Die temporäre Testdatei wurde
+entfernt. Dies ersetzt keinen dauerhaften Regressionstest oder Browsernachweis.
+
+### Im Nachreview selbst ausgeführte Prüfungen
+
+```sh
+npm test --prefix pvad-designer -- --runInBand
+# 135 Suiten, 1499 Tests und ein Snapshot bestanden.
+
+npm run type-check --prefix pvad-designer
+# bestanden
+
+node tools/documentation/pvad-docs.mjs check
+# gemeinsame Prüfungen und 137 Tests bestanden
+
+git diff --check
+# bestanden
+```
+
+Browser-, echte Backend-, Native- und externe Konformitätsprüfungen wurden diesmal
+nicht wiederholt. Browserangaben aus Abschnitt 15 sind keine neuen Läufe dieses
+Nachreviews. Keine Produktdateien wurden dauerhaft geändert, kein Commit erstellt.
+Dieser Nachtrag ergänzt nur den Handoff; R-06 bleibt bis zur Korrektur und erneuten
+Prüfung offen. Commit/Push nur auf separaten Nutzerauftrag.
+
+## 17. Umsetzung R-06 — 2026-12-06
+
+**Status: R-06 behoben; R-03/R-05-Schutz bleibt. Nicht committet.**
+
+**Entscheidung (Abnahmepunkt 2):** Kehrt die Person per Undo genau zum bestätigten Stand zurück, wird der
+Reset kanonisch abgeschlossen — sie hat den Editor in den Zustand gebracht, dessen Verwerfen sie bestätigt
+hat. Der rückgängig gemachte Zwischenstand ist in keinem Fall das Ergebnis.
+
+**Umsetzung:**
+
+- `JsonEditorPane`: `CodeEditorHandle.getVersion()` liefert Monacos `getAlternativeVersionId()`. Jede
+  Bearbeitung ändert sie; Undo zu einem früheren Stand liefert wieder dessen Kennung. `null`, solange Monaco
+  nicht bereit ist.
+- `LiveCodeEditor.restore`: Bei der Bestätigung wird die Editorversion erfasst. Nach der Antwort entscheidet
+  allein die Editorversion über die Reihenfolge, keine Textvergleiche mehr:
+  - Version unverändert (auch nach Bearbeitung + Undo zurück): kanonische Quelle, Status „Aktuell“/„Veraltet“;
+    der Editor wird neu aufgebaut, ein ausstehender Debounce damit verworfen.
+  - Version geändert: der **tatsächliche Editorinhalt** bleibt (nicht der zuletzt an React gemeldete Text),
+    Status „Geändert“, Vorschau/Diagnose daraus; Speichern mit der neuen Serverrevision.
+  - Ohne bereiten Editor (niemand konnte tippen): nur eine neuere React-Meldung zählt.
+- Ein später Debounce-Callback trägt immer den aktuellen Editortext (Monaco setzt den Timer bei jeder Änderung
+  neu), kann also keinen älteren Zwischenstand zurückbringen.
+
+**Abnahme:**
+
+- [x] Neue Eingabe gemeldet, Undo zum Bestätigungstext nicht gemeldet, Antwort trifft ein: Zwischenstand
+      erscheint weder im Entwurf noch in der Vorschau.
+- [x] Festgelegt: Undo zum Bestätigungstext schließt den Reset kanonisch ab.
+- [x] Spätere Debounce-Callbacks bringen keinen Zwischenstand zurück; kein Autosave (Unit: 5 s vorgespult;
+      Browser: 2,5 s gewartet, keine Speicheranfrage).
+- [x] Entwurf, Editorinhalt, Vorschau und Status stimmen überein (Unit und echter Monaco).
+- [x] R-03-/R-04-/R-05-Tests grün, inkl. neuer Serverrevision beim Speichern erhaltener Eingaben.
+- [x] Dauerhafte Regressionstests für Undo während der Anfrage (Unit und Browser).
+
+**Tests:**
+
+- `codeWorkspace.test.tsx` (jetzt 25): Die Attrappe vergibt Versionskennungen wie Monaco (gleicher
+  Editorzustand → gleiche Kennung). Neu:
+  - `undo back to the confirmed text during a reset does not bring back the undone intermediate edit`
+  - `an edit after the confirmation that is still unreported wins over an older reported intermediate`
+    (Schutz, damit die R-03-Garantie mit der neuen Logik erhalten bleibt)
+- `e2e/account-policy-review.spec.ts`: `PDF with Code: undo during a pending reset does not bring back the
+  undone edit (real Monaco)` — Restore-Antwort zurückgehalten, Bearbeitung gemeldet, `Control+z`, Antwort
+  freigegeben; prüft Monaco-Inhalt, Status und dass nichts gespeichert wird. Nur Desktop.
+
+**Gegenproben** mit der Logik aus Abschnitt 15: Unit 24/25 (der Undo-Test scheitert), Browsertest scheitert
+ebenfalls. Damit ist auch belegt, dass Undo in echtem Monaco die Versionskennung zurückgibt. Datei jeweils
+wiederhergestellt.
+
+```sh
+npm run type-check --prefix pvad-designer            # bestanden
+npx jest --runInBand   (pvad-designer)               # 135 Suiten, 1501 Tests bestanden
+playwright test -c playwright.account-policy.config.ts   # 96 bestanden, 40 übersprungen
+git diff --check                                     # bestanden
+```
+
+**Beobachtung außerhalb des Umfangs:** Im Vite-Log aller Läufe erscheint
+`TypeError: Cannot read properties of null (reading 'clientWidth')` aus
+`src/components/Preview/LivePreview.tsx` Zeile 129 (`previewPagesRef.current!` nach dem Unmount). Die Datei ist
+seit `01c10a89` unverändert; kein Test scheitert daran. Nicht behoben, nur festgehalten.
+
+Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.

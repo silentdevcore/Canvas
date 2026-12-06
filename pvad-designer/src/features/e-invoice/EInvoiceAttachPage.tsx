@@ -64,7 +64,10 @@ const EInvoiceAttachPage: React.FC = () => {
   const [busy, setBusy] = useState<'preflight' | 'attach' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AttachmentResult | null>(null);
+  const [detecting, setDetecting] = useState(false);
   const request = useRef(0);
+  // Invalidates a pending standard detection when the XML or the settings change.
+  const selection = useRef(0);
 
   const invalidate = useCallback(() => {
     request.current += 1;
@@ -77,15 +80,30 @@ const EInvoiceAttachPage: React.FC = () => {
 
   const choosePdf = (file: File | null) => { invalidate(); setPdf(file); };
   const chooseXml = async (file: File | null) => {
+    const chosen = ++selection.current;
     invalidate();
     setXml(file);
     setDetected(null);
+    setDetecting(false);
     if (!file) return;
+    setDetecting(true);
     const standard = sniffInvoiceStandard(await file.text().catch(() => ''));
+    // A newer file, a removal or a manual choice made meanwhile wins over this late answer.
+    if (chosen !== selection.current) return;
+    setDetecting(false);
     setDetected(standard);
-    if (standard) setSettingsState(defaultSettings(standard));
+    if (standard) {
+      // The detected settings are new input: anything checked before no longer applies.
+      invalidate();
+      setSettingsState(defaultSettings(standard));
+    }
   };
-  const setSettings = (next: EInvoiceSettings) => { invalidate(); setSettingsState(next); };
+  const setSettings = (next: EInvoiceSettings) => {
+    selection.current += 1;
+    setDetecting(false);
+    invalidate();
+    setSettingsState(next);
+  };
 
   const runPreflight = useCallback(async () => {
     if (!pdf || !xml) return;
@@ -166,7 +184,7 @@ const EInvoiceAttachPage: React.FC = () => {
             type="button"
             className="einv-btn einv-btn-secondary"
             data-testid="einvoice-attach-preflight"
-            disabled={!pdf || !xml || busy !== null}
+            disabled={!pdf || !xml || detecting || busy !== null}
             onClick={() => void runPreflight()}
           >
             <FiSearch aria-hidden="true" />

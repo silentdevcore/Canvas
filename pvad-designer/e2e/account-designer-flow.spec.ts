@@ -345,35 +345,33 @@ test('customer can register, verify, enter Designer, persist and version a templ
   const codeUrl = new URL(templateUrl);
   codeUrl.searchParams.set('mode', 'code');
   await page.goto(codeUrl.toString());
-  await expect(page.getByText('Code Editor')).toBeVisible();
-  await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /C# Model/ })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /C# PDF/ })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /FromBase64String/ })).toBeVisible();
+  const sources = page.getByRole('tablist', { name: 'Code sources' });
+  await expect(sources.getByRole('tab', { name: /JSON design/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# data model/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# PDF program/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# embedding \(Base64\)/ })).toBeVisible();
 
-  const target = page.getByLabel('Conversion target');
   for (const conversion of [
-    { target: 'csharpModel', tab: /C# Model Generated/ },
-    { target: 'csharpPdf', tab: /C# PDF Generated/ },
-    { target: 'csharpBase64', tab: /FromBase64String Generated/ },
-    { target: 'json', tab: /JSON Generated/ },
+    { target: 'C# data model', tab: /C# data model\s*Generated/ },
+    { target: 'C# PDF program', tab: /C# PDF program\s*Generated/ },
+    { target: 'C# embedding (Base64)', tab: /C# embedding \(Base64\)\s*Generated/ },
+    { target: 'JSON design', tab: /JSON design\s*Generated/ },
   ]) {
-    await target.selectOption(conversion.target);
-    await page.getByRole('button', { name: 'Convert' }).click();
-    const review = page.getByRole('dialog', { name: 'Conversion review' });
-    await expect(review).toContainText('Document fidelity: exact');
-    await expect(review).toContainText(/Source preservation: (regenerated|structureLost)/);
-    await review.getByRole('button', { name: 'Apply generated draft' }).click();
-    await expect(page.getByRole('tab', { name: conversion.tab })).toBeVisible();
+    await page.getByRole('button', { name: 'Convert to …' }).click();
+    await page.getByRole('menuitem', { name: conversion.target, exact: true }).click();
+    const review = page.getByRole('dialog', { name: 'Convert' });
+    await expect(review).toContainText('Equivalent result');
+    await review.getByRole('button', { name: 'Use generated code' }).click();
+    await expect(sources.getByRole('tab', { name: conversion.tab })).toBeVisible();
   }
-  await page.getByRole('button', { name: 'Run' }).click();
+  await page.locator('.lce-bar').getByRole('button', { name: /^Run/ }).click();
   await expect(page.locator('.code-workspace-error')).toHaveCount(0);
   await expect(page.locator('.diagnostic-error')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Apply to Designer' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Apply to Designer' }).click();
-  const applyReview = page.getByRole('dialog', { name: 'Compare with Designer' });
+  await expect(page.getByRole('button', { name: 'Apply to design' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Apply to design' }).click();
+  const applyReview = page.getByRole('dialog', { name: 'Apply to design?' });
   await expect(applyReview).toBeVisible();
-  await expect(applyReview).toContainText('Current Designer document');
+  await expect(applyReview).toContainText('Current design (JSON)');
   await page.screenshot({ path: testInfo.outputPath('code-apply-review-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(applyReview).toBeVisible();
@@ -381,14 +379,14 @@ test('customer can register, verify, enter Designer, persist and version a templ
   expect(comparisonBounds!.width).toBeLessThanOrEqual(390);
   await page.screenshot({ path: testInfo.outputPath('code-apply-review-mobile.png') });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await applyReview.getByRole('button', { name: 'Replace reviewed Designer draft' }).click();
-  await expect(page.getByRole('tab', { name: /JSON Saved/ })).toBeVisible({ timeout: 20_000 });
+  await applyReview.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByRole('tab', { name: /JSON design\s*Up to date/ })).toBeVisible({ timeout: 20_000 });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(codeUrl.toString());
-  await expect(page.getByText('Code Editor')).toBeVisible();
-  await page.getByRole('tab', { name: /FromBase64String/ }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole('tab', { name: /FromBase64String/ })).toBeVisible();
+  await expect(page.getByText('Code is edited on a computer.')).toBeVisible();
+  await page.getByRole('tab', { name: /C# embedding/ }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('tab', { name: /C# embedding/ })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
     .toBe(true);
   await page.setViewportSize({ width: 1440, height: 900 });

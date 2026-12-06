@@ -120,3 +120,13 @@ export const applyCodeDraft = (templateId: string, workspaceRevision: number, te
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ workspaceRevision, templateRevision, language, source, reviewedChecksum }),
   });
+
+/**
+ * Resets one source on the server: JSON returns to the workspace's canonical design, a C# source
+ * is emptied. The response is the stored workspace, so the client shows exactly what was saved.
+ */
+export const restoreCodeDraft = (templateId: string, revision: number, language: CodeLanguage) =>
+  request<CodeWorkspace>(templateId, '/restore', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ revision, language }),
+  });

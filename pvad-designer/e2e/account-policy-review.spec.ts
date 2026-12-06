@@ -947,8 +947,8 @@ for (const company of [false, true]) {
     if (test.info().project.use.isMobile) await expect(page.locator('.editor-mobile-overlay')).toBeVisible();
     else await expect(page.getByRole('button', { name: 'Preview', exact: true })).toBeVisible();
     await page.goto(`${designer}/pdf/create?mode=code`);
-    await expect(page.locator('.live-code-lang-toggle')).toBeVisible();
-    await expect(page.locator('.live-code-topbar-right')).toBeVisible();
+    await expect(page.locator('.lce-sources')).toBeVisible();
+    await expect(page.locator('.lce-bar')).toBeVisible();
   });
 
   test(`${company ? 'company' : 'private'}: PDF import follows the account policy; unapproved migration is inaccessible`, async ({ page }) => {
@@ -3124,4 +3124,166 @@ test('E-invoice: a private account sees what the area does and where to get it',
   if (process.env.PVAD_EINV_SHOTS) {
     await page.screenshot({ path: `${process.env.PVAD_EINV_SHOTS}/einv-locked-${test.info().project.use.isMobile ? 'mobile' : 'desktop'}.png` });
   }
+});
+
+test('PDF with Code: one header, readable sources, problems at the code, confirmations', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const shots = process.env.PVAD_CODE_SHOTS;
+  const name = (shot: string) => `${shots}/code-${shot}-${mobile ? 'mobile' : 'desktop'}.png`;
+  const id = '66666666-6666-6666-6666-666666666666';
+  const template = { id, name: 'Invoice north', category: 'invoice', description: '',
+    pages: [{ id: 'page-1', elements: [
+      { id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: 'Invoice' },
+      { id: 'box', type: 'rect', x: 40, y: 100, width: 500, height: 120 },
+    ] }], sharedElements: [], data: {} };
+  const design = { template, pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+  const csharp = 'using PVAD.Pdf;\n\nvar document = PvadDocument.Create(page =>\n{\n    page.Text("Invoice").At(40, 40);\n    page.Rectangle().At(40, 100).Size(500, 120);\n});\n';
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+    const url = new URL(route.request().url()).pathname;
+    if (url.endsWith('code-workspace')) return route.fulfill({ json: {
+      id: 'w', templateId: id, revision: 1, baseTemplateRevision: 3, persisted: true,
+      json: { source: JSON.stringify({ ...template, pageSettings: design.pageSettings }, null, 2), checksum: 'x' },
+      cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: csharp, checksum: 'y' }, cSharpBase64: { source: '', checksum: '' },
+      canonicalDesign: { ...template, pageSettings: design.pageSettings }, sourceMap: [], canonicalChecksum: 'x' } });
+    if (url.includes('code-workspace/validate')) return route.fulfill({ json: { diagnostics: [
+      { code: 'PVADCODE012', severity: 'error', message: 'The method Size does not exist for rectangles.', line: 6 },
+      { code: 'PVADCODE020', severity: 'warning', message: 'The font is not embedded; a fallback is used.', line: 5 } ] } });
+    return route.fulfill({ json: { id, name: template.name, description: '', status: 'Draft', revision: 3, designDocument: design,
+      checksum: 's', schemaVersion: '1.0', designerVersion: '1.1.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] } });
+  });
+  await page.goto(`${designer}/pdf/create?templateId=${id}&mode=code`);
+
+  // One header with the document name and the view switch; no second "Code Editor / Back" bar.
+  await expect(page.locator('.lce-top')).toContainText('Invoice north');
+  await expect(page.getByText('Code Editor', { exact: true })).toHaveCount(0);
+  const sources = page.getByRole('tablist', { name: 'Code sources' });
+  for (const source of ['JSON design', 'C# data model', 'C# PDF program', 'C# embedding (Base64)']) {
+    await expect(sources.getByRole('tab', { name: new RegExp(source.replace(/[()#]/g, '\\$&')) })).toBeVisible();
+  }
+  await expect(sources.getByRole('tab', { name: /C# data model/ })).toContainText('Outdated');
+
+  if (mobile) {
+    // Phones read code; editing stays on a computer.
+    await expect(page.getByText('Code is edited on a computer.')).toBeVisible();
+    await expect(page.locator('.lce-bar').getByRole('button', { name: /Run/ })).toHaveCount(0);
+    await expect(page.locator('.lce-bar').getByRole('button', { name: 'Copy' })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    if (shots) await page.screenshot({ path: name('workspace') });
+    return;
+  }
+
+  await sources.getByRole('tab', { name: /C# PDF program/ }).click();
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  const problems = page.getByRole('region', { name: 'Problems' });
+  await expect(problems).toContainText('1 error');
+  await expect(problems).toContainText('1 warning');
+  await expect(problems.getByRole('button', { name: /Line 6.*The method Size does not exist/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# PDF program/ })).toContainText('Errors');
+  await problems.getByRole('button', { name: /Line 6/ }).click();
+  await expect(page.locator('.lce-status')).toContainText('Line 6');
+  if (shots) await page.screenshot({ path: name('problems') });
+
+  // Replacing code always asks first.
+  await sources.getByRole('tab', { name: /JSON design/ }).click();
+  // Problems belong to their source: the C# findings do not follow onto the JSON design.
+  await expect(problems).toContainText('No problems found');
+  await page.getByRole('button', { name: 'More actions' }).click();
+  await expect(page.getByRole('menu')).toContainText('Download source');
+  await page.getByRole('menuitem', { name: 'Insert example …' }).click();
+  const example = page.getByRole('dialog', { name: 'Insert example' });
+  await expect(example).toContainText('Undo (⌘Z or Ctrl+Z) brings your draft back.');
+  if (shots) await page.screenshot({ path: name('example') });
+  await example.getByRole('button', { name: 'Cancel' }).click();
+  await expect(example).toHaveCount(0);
+  const editorValue = () => page.evaluate(() => (window as any).monaco.editor.getEditors()[0].getValue() as string);
+  const original = await editorValue();
+  // The emulated desktop browser is not a Mac, so Monaco's undo/redo keys are Ctrl+Z / Ctrl+Y here (⌘Z / ⇧⌘Z on a Mac).
+  // Cancelling changes neither the content nor the undo history.
+  await page.locator('.monaco-editor').first().click({ position: { x: 200, y: 40 } });
+  await page.keyboard.press('Control+z');
+  expect(await editorValue()).toBe(original);
+
+  // Inserting an example is one undoable edit in the open editor: ⌘Z brings the draft back, ⇧⌘Z redoes it.
+  await page.getByRole('button', { name: 'More actions' }).click();
+  await page.getByRole('menuitem', { name: 'Insert example …' }).click();
+  await example.getByRole('radio', { name: /Hello world/ }).check();
+  await example.getByRole('button', { name: 'Insert Hello world' }).click();
+  await expect.poll(editorValue).not.toBe(original);
+  const inserted = await editorValue();
+  await expect(sources.getByRole('tab', { name: /JSON design/ })).toContainText('Changed');
+  await page.keyboard.press('Control+z');
+  await expect.poll(editorValue).toBe(original);
+  await page.keyboard.press('Control+y');
+  await expect.poll(editorValue).toBe(inserted);
+  await page.keyboard.press('Control+z');
+  await expect.poll(editorValue).toBe(original);
+
+  await page.getByRole('button', { name: 'Convert to …' }).click();
+  await expect(page.getByRole('menuitem', { name: 'C# data model' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('tab', { name: /Changes to the design/ }).click();
+  await expect(page.getByText('No changes compared with the design.')).toBeVisible();
+  await expect(page.locator('.lce-status')).toContainText('Based on design version 3');
+});
+
+test('PDF with Code: undo during a pending reset does not bring back the undone edit (real Monaco)', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Editing code happens on a computer.');
+  await fixture(page, true);
+  const id = '77777777-7777-7777-7777-777777777777';
+  const template = { id, name: 'Reset north', category: 'invoice', description: '',
+    pages: [{ id: 'page-1', elements: [{ id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: 'Invoice' }] }],
+    sharedElements: [], data: {} };
+  const design = { template, pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+  const canonical = { ...template, pageSettings: design.pageSettings };
+  const canonicalSource = JSON.stringify(canonical, null, 2);
+  const workspace = (revision: number) => ({
+    id: 'w', templateId: id, revision, baseTemplateRevision: 3, persisted: true,
+    json: { source: canonicalSource, checksum: 'x' },
+    cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: '', checksum: '' }, cSharpBase64: { source: '', checksum: '' },
+    canonicalDesign: canonical, sourceMap: [], canonicalChecksum: 'x' });
+  let releaseRestore!: () => void;
+  const restoreHeld = new Promise<void>(resolve => { releaseRestore = resolve; });
+  const saves: string[] = [];
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, async route => {
+    const url = new URL(route.request().url()).pathname;
+    if (url.endsWith('code-workspace/restore')) { await restoreHeld; return route.fulfill({ json: workspace(2) }); }
+    if (url.includes('code-workspace') && route.request().method() !== 'GET') { saves.push(url); return route.fulfill({ json: workspace(9) }); }
+    if (url.endsWith('code-workspace')) return route.fulfill({ json: workspace(1) });
+    return route.fulfill({ json: { id, name: template.name, description: '', status: 'Draft', revision: 3, designDocument: design,
+      checksum: 's', schemaVersion: '1.0', designerVersion: '1.1.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] } });
+  });
+  await page.goto(`${designer}/pdf/create?templateId=${id}&mode=code`);
+  const sources = page.getByRole('tablist', { name: 'Code sources' });
+  const jsonTab = sources.getByRole('tab', { name: /JSON design/ });
+  await expect(jsonTab).toContainText('Up to date');
+  const editorValue = () => page.evaluate(() => (window as any).monaco?.editor.getEditors()[0]?.getValue() as string | undefined);
+  await expect.poll(editorValue, { timeout: 15000 }).toBe(canonicalSource);
+
+  // An edit that is reported, then confirmed to be discarded.
+  await page.locator('.monaco-editor').first().click({ position: { x: 200, y: 40 } });
+  await page.keyboard.press('End');
+  await page.keyboard.type(' ');
+  await expect(jsonTab).toContainText('Changed');
+  const confirmed = await editorValue();
+  await page.getByRole('button', { name: 'More actions' }).click();
+  await page.getByRole('menuitem', { name: 'Reset to the design …' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Reset', exact: true }).click();
+
+  // While the server answers: a newer edit is reported, then undone back to the confirmed text.
+  await page.locator('.monaco-editor').first().click({ position: { x: 200, y: 60 } });
+  await page.keyboard.press('End');
+  await page.keyboard.type('"intermediate"');
+  await page.waitForTimeout(600); // the editor reports it (400 ms debounce)
+  await page.keyboard.press('Control+z');
+  expect(await editorValue()).toBe(confirmed);
+  releaseRestore();
+
+  // The reset completes on the canonical source; the undone intermediate never comes back.
+  await expect.poll(editorValue).toBe(canonicalSource);
+  await expect(jsonTab).toContainText('Up to date');
+  await page.waitForTimeout(2500);
+  expect(await editorValue()).toBe(canonicalSource);
+  await expect(jsonTab).toContainText('Up to date');
+  expect(saves).toEqual([]);
 });
