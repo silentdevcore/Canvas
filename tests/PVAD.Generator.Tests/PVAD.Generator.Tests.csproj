@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <Compile Include="../../docs/examples/first-pdf/FirstPdfExample.cs" Link="Documentation/FirstPdfExample.cs" />
   </ItemGroup>
 
   <ItemGroup>

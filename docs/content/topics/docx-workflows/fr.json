@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "docx-workflows",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/word-features",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "DOCX dispose de fonctions propres. Vérifiez leur prise en charge dans le format d’export choisi.",
+    "parts": [
+      {
+        "title": "Structure et mise en forme",
+        "body": "Styles nommés, sections et propriétés décrivent la structure. Utilisez les propriétés adaptées plutôt que des substituts purement visuels."
+      },
+      {
+        "title": "Contenu avancé",
+        "body": "Notes, signets, commentaires et contrôles de contenu possèdent leurs propres champs. La référence décrit le modèle ; les formats de sortie ne conservent pas tous la même sémantique."
+      },
+      {
+        "title": "Contrôler le résultat",
+        "body": "Ouvrez le DOCX exporté dans l’application cible. Vérifiez pagination, champs et protection. Suivi des modifications et protection ne remplacent pas une signature numérique."
+      }
+    ]
+  }
+}

@@ -31,7 +31,9 @@ export interface DesignerTemplateSummary {
   status: string;
   revision: number;
   publishedVersionId: string | null;
+  createdAt?: string;
   updatedAt: string;
+  archivedAt?: string | null;
 }
 
 export interface DesignerTemplatePage {
@@ -178,3 +180,34 @@ export const archiveDesignerTemplate = (
   });
 import type { PageSettings } from '@/types';
 import { designerVersion } from '@/product/productMetadata';
+
+export const restoreDesignerTemplate = (
+  id: string,
+  revision: number,
+): Promise<DesignerTemplateDocument> =>
+  request<DesignerTemplateDocument>(`/${encodeURIComponent(id)}/restore`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ revision }),
+  });
+
+export const updateDesignerTemplateMetadata = (
+  id: string,
+  revision: number,
+  metadata: { name: string; description: string | null; tags: string[] },
+): Promise<DesignerTemplateDocument> =>
+  request<DesignerTemplateDocument>(`/${encodeURIComponent(id)}/metadata`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ revision, ...metadata }),
+  });
+
+/** Creates a new draft with the current draft content of an existing template. */
+export async function duplicateDesignerTemplate(id: string, name: string): Promise<DesignerTemplateDocument> {
+  const source = await getDesignerTemplate(id);
+  const designDocument: PersistedDesignDocument = {
+    ...source.designDocument,
+    template: { ...source.designDocument.template, name },
+  };
+  return createDesignerTemplate(name, source.description ?? '', designDocument);
+}

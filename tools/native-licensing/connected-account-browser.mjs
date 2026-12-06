@@ -81,7 +81,10 @@ export async function runConnectedAccountBrowser() {
     const native = { PVAD_NATIVE_LICENSE_PATH: paths.integrated, NativeLicensing__LicensePath: paths.integrated,
       PVAD_TEST_NATIVE_ISSUER_PRIVATE_KEY: paths.issuerPrivateKey, PVAD_REQUIRE_NATIVE_ISSUER: '1' };
     const props = [`-p:PvadLicenseTrustStorePath=${paths.trustPath}`, '-p:PvadNativeLicenseTestBootstrap=true'];
-    step('restore'); await finish(command('restore', 'dotnet', ['restore', project, '--artifacts-path', build, '--disable-parallel', ...props], root, native), 'Restore');
+    // Restore must use the same process-isolation policy as build; do not leave reusable nodes behind.
+    native.MSBUILDDISABLENODEREUSE = '1';
+    step('restore'); await finish(command('restore', 'dotnet', ['restore', project, '--artifacts-path', build, '--disable-parallel',
+      '--disable-build-servers', '-m:1', '-nr:false', ...props], root, native), 'Restore');
     step('build'); await finish(command('build', 'dotnet', ['build', project, '--no-restore', '--artifacts-path', build,
       '--disable-build-servers', '-m:1', '-nr:false', '-p:UseSharedCompilation=false', '-p:BuildInParallel=false', ...props,
       '--verbosity', 'minimal'], root, native), 'Build');
@@ -128,14 +131,16 @@ export async function runConnectedAccountBrowser() {
       'workspace-favorites-drag-undo-redo-real-persistence', 'workspace-reopened-real-template-and-favorites',
       'workspace-fit-and-manual-zoom-real-session', 'workspace-page-add-duplicate-delete-preserves-document',
       'workspace-rulers-context-and-status-real-session', 'workspace-view-group-and-direct-pdf-real-backend', 'workspace-group-transform-real-persistence', 'workspace-guides-drag-edit-reload-real-backend', 'workspace-multi-properties-real-persistence', 'workspace-focus-history-real-persistence', 'workspace-nested-group-real-persistence',
-      'migration-approval-request', 'migration-approved-framework-conversion'];
+      'migration-approval-request', 'migration-approved-framework-conversion',
+      'documentation-real-pdf-preview', 'documentation-cancel-preserves-work', 'documentation-opened-in-designer'];
     for (const check of workspaceChecks) assert.ok(proof.every(result => result.checks.includes(check)), `Missing connected check: ${check}`);
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-native-project-download-reopen-real-backend'));
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-group-transform-mixed-visual-real-pdf'));
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-nested-area-visual-real-pdf'));
     assert.ok(proof.find(result => result.accountType === 'Company')?.checks.includes('workspace-guides-native-project-and-nonprinting-real-pdf'));
     const summary = await control('summary');
-    assert.equal(summary.customers, 2); assert.equal(summary.templates, 2); assert.equal(summary.published, 2);
+    // Each account retains its original authored template and the explicitly opened documentation example.
+    assert.equal(summary.customers, 2); assert.equal(summary.templates, 4); assert.equal(summary.published, 2);
     assert.ok(summary.versions >= 2 && summary.codeWorkspaces === 2);
     assert.equal(summary.authoredCodeWorkspaces, 2);
     assert.equal(summary.licenses, 4); assert.equal(summary.renewals, 2); assert.equal(summary.completedRegistrations, 2);

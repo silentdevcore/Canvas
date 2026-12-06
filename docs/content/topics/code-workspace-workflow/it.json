@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "code-workspace-workflow",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/json-to-csharp",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "La vista codice del Designer visivo è di sola lettura. Usa l’azione esplicita di modifica per aprire lo spazio Code di un documento salvato nell’account.",
+    "parts": [
+      {
+        "title": "Spazio Code e bozze indipendenti",
+        "body": "La vista codice del Designer visivo è di sola lettura. Usa l’azione esplicita di modifica per aprire lo spazio Code di un documento salvato nell’account.",
+        "instructions": "Attendi il salvataggio del documento visivo e apri lo spazio Code modificabile. La sola vista del codice non modifica le sorgenti.\nScegli JSON, C# Model, C# PDF o FromBase64String. Ogni variante ha una bozza indipendente; cambiare scheda non converte le sorgenti.\nIl salvataggio automatico del codice conserva solo la variante attiva dopo una pausa. Non applica automaticamente il codice al documento visivo.\nUsa Convalida per i controlli. JSON alimenta direttamente l’anteprima; C# e FromBase64String richiedono Esegui. Ripeti l’esecuzione dopo modifiche alla sorgente."
+      },
+      {
+        "title": "Convertire e verificare il risultato",
+        "body": "Converti genera una proposta di bozza di destinazione. La fedeltà del documento e la conservazione della struttura sorgente sono risultati distinti.",
+        "instructions": "Convalida o esegui la sorgente attiva con dati riproducibili. Seleziona la variante di destinazione e Converti.\nLeggi la diagnostica e confronta contenuti aggiunti, modificati e rimossi. Un documento esatto non garantisce di conservare commenti, variabili o cicli.\nControlla separatamente documentFidelity e sourcePreservation. reviewRequired richiede verifica; unsupported non è un risultato applicabile in sicurezza.\nAccetta la bozza generata solo dopo la verifica. Cambiare scheda o mostrare un risultato non sostituisce le altre bozze o il documento visivo."
+      },
+      {
+        "title": "Applicare codice verificato al Designer",
+        "body": "Applica al Designer confronta la bozza attiva con l’ultimo documento visivo salvato. La conferma sostituisce esattamente lo stato esaminato, senza fusione automatica.",
+        "instructions": "Attendi il salvataggio corretto delle modifiche visive pendenti. Riesegui C# o FromBase64String modificati e avvia il confronto.\nEsamina pagine, layout, campi, elementi e i due documenti completi. Controlla la revisione base del workspace e quella del modello esaminato.\nConferma la sostituzione esplicita solo per il risultato verificato. Annulla conserva le bozze. Un’applicazione riuscita aggiorna insieme modello e workspace.\nHTTP 409 o un risultato diverso invalida il confronto. Conserva le sorgenti locali prima di ricaricare e confronta nuovamente; le modifiche di altre sessioni non vengono unite automaticamente."
+      }
+    ]
+  }
+}

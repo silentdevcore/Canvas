@@ -111,23 +111,20 @@ try {
 
           const gallery = await page.goto(`${origin}/pdf/template`, { waitUntil: 'networkidle' });
           assert.equal(gallery.status(), 200, 'SPA deep links must return the application');
-          await expect(page.locator('.tpl-toolbar-heading')).toHaveText('Templates');
+          await expect(page.locator('.tv-head h1')).toHaveText('Templates');
           if (device === 'mobile') {
             const toggle = page.locator('.hub-sidebar-toggle');
             if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
             await expect(toggle).toHaveAttribute('aria-expanded', 'false');
           }
-          await expect(page.locator('.pdf-template-grid')).toBeVisible();
-          await page.locator('.pdf-search input').fill('no-such-tooling-template');
-          await expect(page.locator('.pdf-empty-results')).toBeVisible();
-          await page.locator('.pdf-empty-results button').click();
-          await expect(page.locator('.pdf-template-grid')).toBeVisible();
+          await expect(page.locator('.tv-grid')).toBeVisible();
+          await page.locator('.tv-search input').fill('no-such-tooling-template');
+          await expect(page.locator('.tv-empty')).toBeVisible();
+          await page.locator('.tv-empty button').first().click();
+          await expect(page.locator('.tv-grid')).toBeVisible();
           await page.mouse.move(0, 0);
-          await expect(page.locator('.pdf-template-card').first().locator('..')).toHaveCSS('opacity', '1');
-          await page.waitForFunction(() => [...document.querySelectorAll('.pdf-template-card')].every(card => {
-            const style = getComputedStyle(card.parentElement);
-            return style.opacity === '1' && (style.transform === 'none' || new DOMMatrixReadOnly(style.transform).m42 === 0);
-          }));
+          await expect(page.locator('.tv-card').first()).toHaveCSS('opacity', '1');
+          await page.waitForFunction(() => [...document.querySelectorAll('.tv-card')].every(card => getComputedStyle(card).opacity === '1'));
           await page.evaluate(() => {
             window.scrollTo(0, 0);
             document.querySelector('.hub-layout-content')?.scrollTo(0, 0);
@@ -142,7 +139,7 @@ try {
             await expect(page.locator('.importer-page')).toBeVisible();
             await page.goBack();
             await expect(page).toHaveURL(`${origin}/pdf/template`);
-            await expect(page.locator('.pdf-template-grid')).toBeVisible();
+            await expect(page.locator('.tv-grid')).toBeVisible();
             await page.goForward();
             await expect(page).toHaveURL(`${origin}/pdf/import`);
             await expect(page.locator('.importer-page')).toBeVisible();

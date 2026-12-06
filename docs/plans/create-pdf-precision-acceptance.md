@@ -149,3 +149,19 @@ sammelt den anschließenden Nutzerwunsch: Elemente als mögliche Eltern,
 Kindeskinder, Zuordnung durch Mausziehen und Prüfung von Backend sowie
 Migration. Er ist unverbindlich und wird später verfeinert. Der hier abgenommene
 Gruppen-/Präzisionsumfang wird dadurch nicht wieder geöffnet.
+
+## Nachlauf: CI-Verträge vor dem Merge
+
+- Die Namensprüfung fand im unveränderten Referenz-PNG eine zufällige Folge
+  innerhalb komprimierter IDAT-Daten (Byteoffset 628682). Das Bild ist nun als
+  komprimierte Bilddaten mit exakter SHA-256-Prüfsumme in der bestehenden
+  überprüften Ausnahmeliste erfasst. Weder Bildbytes noch Prüfregeln wurden
+  verändert; sichtbare Gestaltung und Referenz bleiben erhalten.
+- Der isolierte WebAPI-Schutztest verwendete einen impliziten Kontotyp und
+  erwartete eine Designer-Migration mit einer reinen Editionsvorgabe. Er verwendet
+  jetzt ausdrücklich ein synthetisches Firmenkonto, prüft zunächst die Ablehnung
+  ohne Admin-Freigabe und gewährt anschließend ausschließlich
+  `migration.pdf.designer` als `NegotiatedOverride` für den positiven Fall.
+  Produktionsberechtigungen und native Lizenzanforderungen werden nicht gelockert.
+- Release-Fragment: `designer-precision-ci-contracts.json`, Impact `none`.
+  Ergebnisse des vollständigen Schutzlaufs werden vor dem Merge ergänzt.

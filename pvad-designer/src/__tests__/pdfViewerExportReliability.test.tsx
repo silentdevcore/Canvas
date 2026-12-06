@@ -85,7 +85,9 @@ describe('PDF Viewer download and print reliability', () => {
 
     expect(downloads).toEqual([{ name: 'Remote-Report.pdf', href: 'blob:validated-pdf' }]);
     expect(global.fetch).toHaveBeenCalledWith('/remote.pdf');
-    expect(container.textContent).toContain('download:completed');
+    // Viewer events are listed in the document info panel.
+    act(() => (container.querySelector('.pdfv-rail button[aria-label="Document info"]') as HTMLButtonElement).click());
+    expect(container.querySelector('.pdfv-events')?.textContent).toContain('download:completed');
   });
 
   test('opens a dedicated validated PDF target before invoking print', async () => {

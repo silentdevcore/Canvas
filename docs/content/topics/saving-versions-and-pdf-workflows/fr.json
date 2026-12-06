@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "saving-versions-and-pdf-workflows",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/document-ops",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "Modifiez le contenu ou appliquez une opération adaptée au format et à vos droits.",
+    "parts": [
+      {
+        "title": "Enregistrer et résoudre les conflits",
+        "body": "Lorsque l’automatisme est actif, le brouillon visuel est enregistré dans votre compte après environ deux secondes sans modification. Cet état ne concerne pas un fichier de projet téléchargé.",
+        "instructions": "Contrôlez l’état après modification. Si l’automatisme est désactivé, utilisez l’enregistrement manuel et attendez la confirmation.\nUn état hors ligne, en échec ou en conflit ne confirme pas la sauvegarde du travail actuel sur le serveur. Conservez-le avec la sauvegarde locale proposée avant de fermer.\nUn conflit HTTP 409 signale un brouillon serveur plus récent. Le recharger remplace le travail local : sauvegardez-le d’abord ou utilisez Enregistrer comme nouveau.\nL’enregistrement automatique ne publie pas volontairement le document. Conservez au besoin un projet PVADP ; export PDF et sauvegarde locale sont des actions distinctes."
+      },
+      {
+        "title": "Créer une version et publier",
+        "body": "Une version conserve un instantané du brouillon. Publier est une action distincte, soumise à autorisation, qui référence une version publiée.",
+        "instructions": "Attendez l’état Enregistré. Ouvrez le menu des actions de l’éditeur visuel ; version et publication exigent un document enregistré.\nChoisissez Créer une version pour figer un état. Si le contenu correspond déjà à la version actuelle, celle-ci peut être réutilisée.\nPubliez seulement un état vérifié. L’action publie le brouillon enregistré en créant ou réutilisant une version ; elle ne rend pas public un fichier de projet local.\nEn cas de conflit, sauvegardez les modifications locales avant de recharger. Examinez le nouvel état puis répétez volontairement l’action voulue."
+      },
+      {
+        "title": "Inspection PDF et facturation électronique",
+        "body": "Signature, application du masquage, conversion de conformité et création/validation de factures électroniques sont interdites aux comptes individuels. Les autres droits de lecture sont distincts ; les entreprises ont aussi besoin des rôles et fonctions déployées.",
+        "instructions": "Ouvrez la zone de confiance du lecteur PDF pour les inspections proposées. Intégrité de signature, confiance du certificat et révocation sont distinctes ; une clé de licence fabricant n’est pas un certificat personnel de signature PDF.\nMarquage, contrôle préalable, application et vérification du masquage sont des étapes distinctes. Une marque visible ne supprime pas le contenu. Examinez les blocages et le résultat vérifié.\nPour PDF/A, vérifiez le profil et les limites de validation/conversion. Les métadonnées PDF/UA ne prouvent pas l’accessibilité ; validation indépendante et contrôles manuels restent nécessaires.\nOuvrez Factures électroniques dans l’espace PDF. Choisissez norme/version, saisissez la facture et examinez les diagnostics. Structure, règles métier et conformité officielle sont distinctes ; contrôlez XML et PDF."
+      }
+    ]
+  }
+}

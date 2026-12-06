@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "migration-approval-and-workflows",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/migrations",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "Importa codice o definizioni di report con un fornitore adatto e controlla il risultato.",
+    "parts": [
+      {
+        "title": "Scegliere origine e fornitore",
+        "body": "Distingui codice PDF, codice per fogli e report. Scegli secondo libreria o formato originale; non tutte le costruzioni vengono migrate senza perdite."
+      },
+      {
+        "title": "Richiedere l’approvazione alla migrazione",
+        "body": "La politica richiede un’approvazione separata dell’amministratore del produttore per capacità e fornitore di migrazione. Un ruolo nell’organizzazione non basta.",
+        "instructions": "Apri l’area corretta: codice PDF, visualizzatore, designer/report o codice di fogli di calcolo. Controlla fornitore e spazio attivo.\nSe la richiesta è disponibile, invia una breve motivazione per quella combinazione. pending significa in attesa, non approvato.\nLeggi stato e nota: approved è approvato, declined rifiutato e cancelled ritirato. Puoi ritirare una tua richiesta ancora in attesa.\nL’approvazione richiede comunque ruoli, validità e diritti firmati applicabili. Non copre automaticamente altri fornitori; confronta i diagnostici con la fonte."
+      },
+      {
+        "title": "Risolvere i rilievi",
+        "body": "Leggi diagnostica e rilievi collegati alle sorgenti. Confronta con l’originale e prova dati rappresentativi. Le costruzioni non supportate richiedono modifiche manuali."
+      }
+    ]
+  }
+}

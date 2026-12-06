@@ -1,0 +1,16 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "documentation-examples-execution",
+  "impact": "patch",
+  "components": [
+    "documentation",
+    "demo"
+  ],
+  "category": "improved",
+  "summary": "Distinguish browser parser previews, illustrative demo outputs and reproducible source results, and provide a complete native PDF example with explicit prerequisites.",
+  "breaking": false,
+  "documentation": [
+    "/checklists/Documentation-Examples-and-Demos.md",
+    "/docs/examples/first-pdf/README.md"
+  ]
+}

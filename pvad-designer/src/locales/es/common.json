@@ -12,13 +12,113 @@
     "logoHome": "Inicio de PVADE",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "mobileMenu": "Menú móvil"
+    "mobileMenu": "Menú móvil",
+    "areas": {
+      "label": "Áreas",
+      "home": "Inicio",
+      "pdf": "PDF",
+      "spreadsheet": "Hojas de cálculo"
+    },
+    "primary": "Navegación principal",
+    "search": {
+      "open": "Buscar o ejecutar un comando",
+      "placeholder": "Buscar o comando…",
+      "short": "Buscar",
+      "empty": "No se encontró nada para «{{query}}».",
+      "hint": "Plantillas, sus documentos, herramientas y ayuda",
+      "keys": {
+        "move": "↑↓ elegir",
+        "open": "↵ abrir",
+        "close": "Esc cerrar"
+      },
+      "groups": {
+        "actions": "Acciones",
+        "documents": "Sus documentos",
+        "templates": "Plantillas",
+        "tools": "Herramientas",
+        "help": "Ayuda"
+      },
+      "actions": {
+        "blank": "Nuevo PDF en blanco",
+        "template": "Nuevo PDF desde una plantilla",
+        "code": "Nuevo PDF con código",
+        "sheet": "Nueva hoja de cálculo"
+      },
+      "locked": "no disponible"
+    },
+    "help": {
+      "open": "Ayuda",
+      "docs": "Documentación",
+      "shortcuts": "Atajos de teclado",
+      "news": "Novedades",
+      "about": "Acerca de PVADE"
+    },
+    "user": {
+      "open": "Abrir el menú de usuario de {{name}}",
+      "workspace": "Espacio de trabajo",
+      "noWorkspace": "Sin espacio de trabajo",
+      "switchFailed": "No se pudo cambiar el espacio de trabajo.",
+      "account": "Cuenta",
+      "profile": "Perfil y cuenta",
+      "subscription": "Suscripción y derechos",
+      "organization": "Organización",
+      "security": "Seguridad",
+      "external": "abre el portal de la cuenta",
+      "settings": "Configuración",
+      "language": "Idioma",
+      "experimental": "Funciones experimentales",
+      "signOut": "Cerrar sesión",
+      "signOutFailed": "No se pudo cerrar la sesión.",
+      "back": "Volver",
+      "helpAndNews": "Ayuda y novedades"
+    }
   },
   "sidebar": {
+    "newSheet": {"label": "Nueva hoja de cálculo", "blank": "Hoja vacía", "blankHint": "en el editor de cuadrícula", "data": "A partir de datos", "dataHint": "filas JSON se convierten en tabla", "file": "Desde un archivo", "fileHint": "Excel, CSV o JSON", "json": "Workbook JSON", "jsonHint": "para desarrolladores"},
+    "recentSheet": {"title": "Abiertos recientemente", "local": "en este navegador", "more": "Abrir un archivo"},
     "expand": "Expandir barra lateral",
     "collapse": "Contraer barra lateral",
     "sectionNav": "Navegación de sección",
-    "comingSoon": "Próximamente"
+    "comingSoon": "Próximamente",
+    "locked": "no disponible",
+    "close": "Cerrar",
+    "help": "Ayuda y documentación",
+    "shortcuts": "Atajos de teclado",
+    "groups": {
+      "create": "Crear",
+      "files": "Archivos",
+      "check": "Revisar",
+      "switch": "Migrar"
+    },
+    "new": {
+      "label": "Nuevo PDF",
+      "blank": "Documento en blanco",
+      "blankHint": "en el editor visual",
+      "template": "Desde una plantilla",
+      "templateHint": "elegir del catálogo",
+      "code": "Con código",
+      "codeHint": "C# o JavaScript",
+      "file": "Desde un archivo",
+      "fileHint": "Word, imagen, PDF …"
+    },
+    "recent": {
+      "title": "Abiertos recientemente",
+      "more": "Todas mis plantillas"
+    },
+    "explain": {
+      "role": "Su rol en la organización no incluye esta función. Pregunte a un administrador.",
+      "account": "Esta función no forma parte de los derechos de su cuenta.",
+      "accountAction": "Ver derechos de la cuenta",
+      "approval": "Primero hace falta una aprobación.",
+      "approvalAction": "Solicitar aprobación"
+    },
+    "shortcutList": {
+      "newPdf": "Nuevo PDF",
+      "sidebar": "Mostrar u ocultar la barra lateral",
+      "search": "Buscar en la página",
+      "all": "Todos los atajos",
+      "note": "Los atajos funcionan fuera de los campos de entrada."
+    }
   },
   "permissions": {
     "requiredTitle": "Permiso necesario",
@@ -36,9 +136,9 @@
     "importFailed": "No se pudo importar la hoja de cálculo. Comprueba el archivo e inténtalo de nuevo."
   },
   "pdfSidebar": {
-    "createPdf": "Crear PDF",
-    "editPdf": "PDF con código",
-    "useTemplate": "Usar plantilla",
+    "createPdf": "Editor",
+    "editPdf": "Con código",
+    "useTemplate": "Plantillas",
     "importPdf": "Importar PDF",
     "convertToPdf": "Convertir a PDF",
     "pdfViewer": "Visor de PDF",
@@ -46,10 +146,10 @@
     "migrations": "Migraciones"
   },
   "spreadsheetSidebar": {
-    "createSpreadsheet": "Crear hoja de cálculo",
-    "editSpreadsheet": "Editar hoja de cálculo",
-    "importSpreadsheet": "Importar hoja de cálculo",
-    "convertToSpreadsheet": "Convertir a hoja de cálculo",
+    "createSpreadsheet": "Editor",
+    "editSpreadsheet": "Workbook JSON",
+    "importSpreadsheet": "Importar",
+    "convertToSpreadsheet": "Crear a partir de datos",
     "migrations": "Migraciones"
   },
   "reportSidebar": { "designerMigration": "Migración del diseñador de informes" },

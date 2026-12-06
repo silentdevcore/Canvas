@@ -9,6 +9,7 @@ import MigrationHubPage from '@/pages/MigrationHubPage';
 import ImporterPage from '@/pages/ImporterPage';
 import ConvertToPdfPage from '@/pages/ConvertToPdfPage';
 import SpreadsheetImportPage from '@/pages/SpreadsheetImportPage';
+import SpreadsheetFromDataPage from '@/pages/SpreadsheetFromDataPage';
 import PdfLayout from '@/components/Layout/PdfLayout';
 import SpreadsheetLayout from '@/components/Layout/SpreadsheetLayout';
 import LocaleProvider from '@/components/Layout/LocaleProvider';
@@ -155,6 +156,11 @@ const App: React.FC = () => {
         <Route path="import" element={(
           <RequireDesignerPermission permission={designerPermissions.spreadsheetImport}>
             <SpreadsheetImportPage variant="import" />
+          </RequireDesignerPermission>
+        )} />
+        <Route path="convert" element={(
+          <RequireDesignerPermission permission={designerPermissions.spreadsheetCreate}>
+            <SpreadsheetFromDataPage />
           </RequireDesignerPermission>
         )} />
         <Route path="migrations" element={<MigrationHubPage scope="spreadsheet" />} />

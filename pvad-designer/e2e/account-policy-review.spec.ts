@@ -84,6 +84,16 @@ function capabilities(company: boolean) {
     .filter(row => (company ? row[3] ?? 'Allow' : row[2]) === 'Allow').map(row => row[1]);
 }
 
+
+/** Switches the interface language through the account menu (desktop dropdown or phone sheet). */
+async function chooseLanguage(page: Page, language: string) {
+  await page.locator('.designer-user-trigger:visible').first().click();
+  await page.locator('[data-menu="language"]:visible').first().click();
+  await page.locator(`button[lang="${language}"]:visible`).first().click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('html')).toHaveAttribute('lang', language);
+}
+
 async function fixture(page: Page, company: boolean) {
   let renewals = 0, imports = 0;
   const license = (id: string) => ({ id, organizationId: company ? organization : null, ownerUserId: company ? null : owner,
@@ -162,7 +172,9 @@ test('Migration overview: sidebar entry, areas and approval per framework', asyn
   });
 
   await page.goto(`${designer}/pdf/import`);
-  await expect(page.locator('.pdf-nav-links').getByRole('button', { name: 'Migration' })).toHaveCount(0);
+  await expect(page.locator('.ah-areas').getByRole('link', { name: 'Migration' })).toHaveCount(0);
+  // Phones open the area menu from the bar below the header first.
+  if (test.info().project.use.isMobile) await page.getByRole('button', { name: 'Expand sidebar' }).click();
   await page.getByRole('link', { name: 'Migrations' }).click();
   await expect(page).toHaveURL(/\/pdf\/migrations$/);
   await expect(page.getByRole('heading', { name: 'Migrate to PVAD' })).toBeVisible();
@@ -223,7 +235,6 @@ test('Migration workspace: framework dropdown, one-step convert with preview, su
   });
 
   await page.goto(`${designer}/pdf/migrations/code`);
-  if (test.info().project.name.includes('mobile')) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
   const framework = page.getByRole('combobox', { name: 'Source' });
   await expect(framework).toHaveValue('itext7');
   await expect(framework.locator('option')).toHaveText(['iText 7']);
@@ -238,7 +249,7 @@ test('Migration workspace: framework dropdown, one-step convert with preview, su
   expect(calls).toEqual(['convert', 'preview']);
   await expect(page.locator('.mgr-pdf-frame')).toBeVisible();
   const summary = page.getByLabel('Summary');
-  await expect(summary.getByText('42')).toBeVisible();
+  await expect(summary.getByText('42', { exact: true })).toBeVisible();
   await expect(summary.locator('.is-missing dd')).toHaveText('1');
   await expect(page.locator('.mgr-step-item.is-current')).toHaveText(/Review & use/);
   await expect(page.getByRole('button', { name: 'Generate Preview' })).toHaveCount(0);
@@ -277,7 +288,6 @@ test('Migration overview: drop a file, open it in the workspace and reopen it fr
   const source = 'using iText.Kernel.Pdf;\nusing iText.Layout;\nvar document = new Document(pdf);\n';
 
   await page.goto(`${designer}/pdf/migrations`);
-  if (mobile) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
   await expect(page.getByRole('heading', { name: 'Recent migrations' })).toBeVisible();
   await expect(page.getByText('No migrations in this browser yet.')).toBeVisible();
   await page.getByLabel('Choose file', { exact: true }).setInputFiles({ name: 'Invoice.cs', mimeType: 'text/x-csharp', buffer: Buffer.from(source) });
@@ -334,7 +344,6 @@ test('Migration workspace: report images are listed and an uploaded image is emb
     body: readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfa2b.pdf')) }));
 
   await page.goto(`${designer}/pdf/migrations/designer`);
-  if (test.info().project.name.includes('mobile')) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
   await expect(page.getByRole('combobox', { name: 'Source' })).toHaveValue('rdl');
   await page.locator('#mgr-source-file').setInputFiles({ name: 'Invoice.rdl', mimeType: 'application/xml', buffer: Buffer.from('<Report Name="Invoice"/>') });
   await page.getByRole('button', { name: /^Convert/ }).click();
@@ -517,7 +526,7 @@ test('Create PDF fits the page and keeps manual zoom across layout changes', asy
   await expect(element).toHaveCount(1);
   await assertFits();
   for (const [language, label] of [['de', 'Seite einpassen'], ['fr', 'Ajuster la page'], ['es', 'Ajustar página'], ['it', 'Adatta pagina'], ['ar', 'ملاءمة الصفحة']]) {
-    await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+    await chooseLanguage(page, language);
     await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
     await assertFits();
     await expect(page.locator('.editor-topbar-actions .editor-primary-button')).toBeInViewport();
@@ -609,7 +618,7 @@ test('Contextual PDF inspector keeps editing, disclosures and multiple selection
   await expect(inspector.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(inspector.getByRole('button', { name: 'Element', exact: true })).toBeDisabled();
   for (const language of ['de', 'fr', 'es', 'it', 'ar']) {
-    await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+    await chooseLanguage(page, language);
     await expect(inspector.locator('.editor-inspector-group > summary').first()).toBeVisible();
   }
   // Word keeps the workspace inspector (it is an output mode of the same document).
@@ -671,7 +680,7 @@ test('PDF rulers follow document units, orientation, zoom, scrolling and RTL', a
   await checkAlignment(1);
   await page.getByRole('button', { name: /single line text block/i }).first().click();
   await expect(page.locator('.editor-canvas-element:not(.is-shared)')).toHaveCount(1);
-  await page.locator('.pdf-language-switcher:visible').first().selectOption('ar');
+  await chooseLanguage(page, 'ar');
   await checkAlignment(1);
   const bounds = await viewport.boundingBox();
   const side = await vertical.boundingBox();
@@ -906,7 +915,7 @@ test('PDF status bar follows the active page and stays visible through layout ch
   await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
   await expect(status).toContainText('Page 1 of 2');
   for (const [language, label] of [['de', 'Seite 1 von 2'], ['fr', 'Page 1 sur 2'], ['es', 'Página 1 de 2'], ['it', 'Pagina 1 di 2'], ['ar', 'الصفحة 1 من 2']]) {
-    await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+    await chooseLanguage(page, language);
     await expect(status).toContainText(label);
     await expect(status).toBeInViewport();
   }
@@ -955,8 +964,7 @@ for (const company of [false, true]) {
     await page.screenshot({ path: test.info().outputPath('pdf-import-policy.png'), fullPage: true });
     await page.goto(`${designer}/pdf/migrations/code`);
     await expect(page.getByRole('heading', { name: 'PDF code: approval needed' })).toBeVisible();
-    if (test.info().project.name.includes('mobile')) await page.getByRole('button', { name: 'Collapse sidebar' }).click();
-    await page.getByRole('button', { name: 'Request approval' }).click();
+      await page.getByRole('button', { name: 'Request approval' }).click();
     await expect(page.getByLabel('Framework')).toHaveValue('itext7');
     await expect(page.getByRole('link', { name: 'Back to Migration overview' })).toHaveAttribute('href', '/pdf/migrations');
   });
@@ -1007,7 +1015,7 @@ for (const company of [false, true]) {
     await page.goto(`${designer}/spreadsheet/import`);
     const input = page.locator('input[type=file]');
     await expect(input).toHaveAttribute('accept', '.xlsx,.csv,.tsv,.json');
-    await expect(page.locator('.mgr-heading')).not.toContainText('.xls,');
+    await expect(page.locator('.sa-head')).not.toContainText('.xls,');
     await input.setInputFiles({ name: 'synthetic.xls', mimeType: 'application/vnd.ms-excel', buffer: Buffer.from('synthetic') });
     await expect(page.getByRole('alert')).toHaveText('XLS import is not available yet. Choose one of the listed formats.');
     expect(state.imports()).toBe(0);
@@ -1400,7 +1408,7 @@ for (const language of ['en', 'de', 'fr', 'es', 'it', 'ar']) {
       await fixture(page, true); await page.setViewportSize({ width, height: 1000 });
       await page.goto(`${designer}/pdf/create`);
       await expect(page.locator('.editor-shell--pdf-workspace')).toBeVisible();
-      await page.locator('.pdf-language-switcher:visible').first().selectOption(language);
+      await chooseLanguage(page, language);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
       await expect(page.locator('html')).toHaveAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
       const labels = JSON.parse(readFileSync(path.resolve(`src/locales/${language}/editor.json`), 'utf8'));
@@ -2400,4 +2408,628 @@ test('Data preview: the page shows sample values, tables grow from lists, the st
   await expect(page.locator('.editor-preview-data-note.is-failed')).toContainText('offline');
   await expect(page.locator('.editor-preview-stage')).toContainText('Dear Muster GmbH');
   await expect(page.locator('.editor-preview-stage')).toContainText('1 × Support');
+});
+
+test('Templates: saved templates, catalog filters, detail, favorites and duplicate', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const savedId = '55555555-5555-5555-5555-555555555555';
+  const summary = (id: string, name: string, extra: Record<string, unknown> = {}) => ({ id, name, description: null, tags: [],
+    status: 'Draft', revision: 3, publishedVersionId: null, createdAt: '2026-11-01T10:00:00Z', updatedAt: new Date().toISOString(), archivedAt: null, ...extra });
+  const items = [summary(savedId, 'Synthetic invoice'), summary('66666666-6666-6666-6666-666666666666', 'Synthetic offer', { publishedVersionId: 'v1' })];
+  const created: Array<Record<string, unknown>> = [];
+  await page.route('**/api/pvad/v1/designer/templates**', async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.method() === 'POST' && url.pathname.endsWith('/designer/templates')) {
+      created.push(request.postDataJSON());
+      const copy = summary('77777777-7777-7777-7777-777777777777', String(created.at(-1)?.name));
+      items.unshift(copy);
+      return route.fulfill({ json: { ...copy, designDocument: created.at(-1)?.designDocument } });
+    }
+    if (url.pathname.endsWith('/designer/templates')) {
+      const list = url.searchParams.get('archived') === 'true' ? [] : items;
+      return route.fulfill({ json: { items: list, page: 1, pageSize: 100, total: list.length } });
+    }
+    const id = url.pathname.split('/').at(-1);
+    const item = items.find(value => value.id === id) ?? items[0];
+    return route.fulfill({ json: { ...item, checksum: 'x', schemaVersion: '1.0', designerVersion: '1', designDocument: {
+      template: { id, name: item.name, pages: [{ id: 'page-1', elements: [
+        { id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: item.name, style: { fontSize: 24 } }] }] },
+      pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 } } });
+  });
+
+  await page.goto(`${designer}/pdf/template`);
+  const toggle = page.locator('.hub-sidebar-toggle');
+  if (mobile && await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+  await expect(page.getByRole('heading', { name: 'Templates', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Recently edited' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Synthetic invoice' })).toBeVisible();
+  await expect(page.locator('.tv-recent .tv-status').first()).toHaveText('Draft');
+  await expect(page.locator('.tv-recent .tv-status.is-published')).toHaveText('Published');
+  await expect(page.locator('.tv-card')).toHaveCount(169);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('templates-overview.png'), fullPage: false });
+
+  // Arabic templates live in their document category; right-to-left is a property.
+  if (mobile) {
+    await page.locator('.tv-group-scroller').getByRole('button', { name: 'Invoices' }).click();
+  } else {
+    await page.locator('.tv-filter-column').getByRole('button', { name: /^Invoices/ }).click();
+  }
+  await expect(page).toHaveURL(/category=invoices/);
+  await expect(page.locator('.tv-card')).toHaveCount(11);
+  if (mobile) {
+    await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Filters' }).getByLabel('Right-to-left (Arabic)').check();
+    await page.getByRole('button', { name: 'Show 1 template' }).click();
+  } else {
+    await page.locator('.tv-filter-column').getByLabel('Right-to-left (Arabic)').check();
+  }
+  await expect(page.locator('.tv-card')).toHaveCount(1);
+  await expect(page.locator('.tv-card').first().locator('.tv-badge--rtl')).toBeVisible();
+  if (!mobile) await page.locator('.tv-filter-column').getByRole('button', { name: 'Reset filters' }).click();
+
+  await page.getByRole('searchbox', { name: 'Search templates' }).fill('no-such-template-xyz');
+  await expect(page.getByText('No template for “no-such-template-xyz”')).toBeVisible();
+  await page.locator('.tv-empty').getByRole('button', { name: 'Reset filters' }).click();
+  await expect(page.locator('.tv-card')).toHaveCount(169);
+
+  // Detail: facts, form fields, favorite, keyboard close.
+  await page.getByRole('button', { name: 'Preview Agency Invoice' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Agency Invoice' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.tv-facts')).toContainText('A4 Portrait');
+  await expect(dialog.locator('.tv-facts')).toContainText('English');
+  await expect(dialog.getByRole('button', { name: 'Use template' })).toBeFocused();
+  await page.screenshot({ path: test.info().outputPath('templates-detail.png') });
+  await dialog.getByRole('button', { name: 'Favorite', exact: true }).click();
+  await expect(dialog.getByRole('button', { name: 'In favorites' })).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await page.getByRole('button', { name: /^Favorites/ }).click();
+  await expect(page).toHaveURL(/view=favorites/);
+  await expect(page.locator('.tv-card')).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('.tv-card')).toHaveCount(1);
+
+  // My templates: list and duplicate.
+  await page.getByRole('button', { name: /^My templates/ }).click();
+  await expect(page.locator('.tv-table tbody tr')).toHaveCount(2);
+  await page.screenshot({ path: test.info().outputPath('templates-mine.png') });
+  await page.getByRole('button', { name: 'More actions for Synthetic invoice' }).click();
+  await page.getByRole('menuitem', { name: 'Duplicate' }).click();
+  await expect(page.getByRole('status')).toContainText('“Synthetic invoice (copy)” was created.');
+  expect(created[0]).toMatchObject({ name: 'Synthetic invoice (copy)' });
+  await expect(page.locator('.tv-table tbody tr')).toHaveCount(3);
+
+  await page.getByRole('button', { name: 'Open Synthetic invoice', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/pdf/create\\?templateId=${savedId}`));
+});
+
+test('PDF viewer: one header, automatic check, annotations beside the page, search hits, guided signing', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  let inspections = 0;
+  await page.route('**/api/pvad/v1/pdf/trust/inspect/jobs', route => {
+    inspections++;
+    return route.fulfill({ status: 202, json: { jobId: 'j', status: 'accepted', statusUrl: '/api/pvad/v1/jobs/j' } });
+  });
+  await page.route('**/api/pvad/v1/jobs/j', route => route.fulfill({ json: { id: 'j', status: 'completed', downloadUrl: '/api/pvad/v1/jobs/j/result' } }));
+  await page.route('**/api/pvad/v1/jobs/j/result', route => route.fulfill({ json: {
+    status: 0, structureStatus: 0, sha256: 'a'.repeat(64), fileSizeBytes: 2307795, pdfVersion: '1.6', revisionCount: 1, objectCount: 900,
+    encryption: { isEncrypted: false, status: 4 }, signatures: [],
+    pdfA: { standard: 'PDF/A', isClaimed: false, status: 4, evidence: 'none' },
+    pdfUa: { standard: 'PDF/UA', isClaimed: true, profile: 'PDF/UA-1', status: 2, evidence: 'tagged' },
+    risk: { status: 0, javaScriptActionCount: 0, launchActionCount: 0, embeddedFileCount: 0, fileAttachmentCount: 0, richMediaCount: 0, xfaFormCount: 0, externalLinkCount: 4 },
+    revisions: [], diagnostics: [] } }));
+  if (!mobile) await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/viewer`);
+  const toggle = page.locator('.hub-sidebar-toggle');
+  if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+  await expect(page.locator('.pdfv-empty')).toBeVisible();
+  await expect(page.getByText('Language', { exact: true })).toHaveCount(0);
+  await page.locator('.pdfv-empty input[type=file]').setInputFiles(path.resolve('../test-assets/document-fidelity/real-world/ukgi-annual-report-2019.pdf'));
+  await expect(page.locator('.pdfv-file-name')).toContainText('62 pages');
+  await expect.poll(() => inspections).toBe(1);
+  await expect(page.locator('.pdfv-rail-dot')).toHaveAttribute('data-state', 'warn');
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+  // Fit page keeps the whole page inside the stage.
+  const fits = await page.evaluate(() => {
+    const stage = document.querySelector('.pdfv-stage')!.getBoundingClientRect();
+    const pageBox = document.querySelector('.pdfv-page-frame .react-pdf__Page')!.getBoundingClientRect();
+    return pageBox.height <= stage.height && pageBox.width <= stage.width;
+  });
+  expect(fits).toBe(true);
+
+  await page.locator('.pdfv-rail').getByRole('button', { name: 'PDF Trust' }).click();
+  await expect(page.locator('.pdfv-verdict')).toContainText('1 point to review');
+  await expect(page.locator('.pdfv-verdict')).toContainText('Accessibility (PDF/UA)');
+
+  await page.locator('.pdfv-rail').getByRole('button', { name: 'Review' }).click();
+  await page.getByRole('toolbar', { name: 'Annotation tools' }).getByRole('button', { name: 'Note' }).click();
+  await page.locator('.pdfv-page-stack').click({ position: { x: 120, y: 160 } });
+  await page.getByRole('toolbar', { name: 'Annotation tools' }).getByRole('button', { name: 'View' }).click();
+  await expect(page.locator('.pdfv-annotation-list')).toContainText('Note');
+  await expect(page.locator('.pdfv-rail-count')).toHaveText('1');
+
+  await page.locator('.pdfv-search-form input').fill('investments');
+  await page.locator('.pdfv-search-form input').press('Enter');
+  await expect(page.locator('.pdfv-hits li').first()).toContainText('p. 1');
+  await page.locator('.pdfv-hits button').nth(1).click();
+  await expect(page.locator('.pdfv-page-jump input')).toHaveValue('2');
+
+  if (!mobile) {
+    await page.locator('.pdfv-rail').getByRole('button', { name: 'Sign PDF' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Sign PDF' });
+    await expect(dialog.locator('[aria-current="step"]')).toContainText('Certificate');
+    await expect(dialog.getByRole('button', { name: 'Next' })).toBeDisabled();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await page.getByRole('button', { name: 'Print', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Print' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'Print' })).toBeHidden();
+  }
+});
+
+test('PDF import: page choice, chart option, progress, notes before the editor, readable errors', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const requests: string[] = [];
+  let failNext = true;
+  await page.route('**/api/document/import-pdf-engine**', async route => {
+    requests.push(new URL(route.request().url()).search);
+    expect(route.request().headers()['x-pvad-csrf']).toBe('synthetic-ui-csrf');
+    if (failNext) {
+      failNext = false;
+      return route.fulfill({ status: 400, json: { error: 'Could not parse PDF (Engine): Unexpected token at offset 1834.' } });
+    }
+    const pageOf = (n: number) => ({ id: `page-${n}`, elements: [
+      { id: `t${n}`, type: 'text', x: 10, y: 10, width: 100, height: 20, content: `Page ${n}` },
+      { id: `r${n}`, type: 'rect', x: 10, y: 40, width: 100, height: 20 },
+    ] });
+    return route.fulfill({ json: {
+      id: 'imported', name: 'ukgi', pages: Array.from({ length: 62 }, (_, i) => pageOf(i + 1)), sharedElements: [],
+      pageSettings: { width: 595, height: 842, orientation: 'portrait' },
+      importDiagnostics: [
+        { code: 'PVADCHART002', severity: 'warning', source: 'PDF page 2', message: 'A possible chart was reconstructed with 72% confidence and requires review.' },
+        { code: 'PVADCHART002', severity: 'warning', source: 'PDF page 40', message: 'Outside the selection.' },
+      ] } });
+  });
+  if (!mobile) await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/import`);
+  const toggle = page.locator('.hub-sidebar-toggle');
+  if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+  await expect(page.getByRole('heading', { name: 'Import a PDF', level: 1 })).toBeVisible();
+  await expect(page.locator('.imp-steps [aria-current="step"]')).toContainText('Choose file');
+  await page.locator('input[type=file]').setInputFiles(path.resolve('../test-assets/document-fidelity/real-world/ukgi-annual-report-2019.pdf'));
+
+  await expect(page.locator('.imp-file')).toContainText('62 pages');
+  await expect(page.locator('.imp-page')).toHaveCount(62);
+  await expect(page.getByText('62 of 62 pages selected')).toBeVisible();
+  await page.getByLabel('Range').fill('1-3');
+  await page.getByLabel('Range').press('Enter');
+  await expect(page.getByText('3 of 62 pages selected')).toBeVisible();
+  await page.getByLabel('Page 3', { exact: true }).uncheck();
+  await expect(page.getByLabel('Range')).toHaveValue('1-2');
+  await page.getByRole('radio', { name: /With review/ }).check();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('pdf-import-pages.png') });
+
+  // First attempt: the engine error is explained, the raw text stays in the details.
+  await page.getByRole('button', { name: 'Import 2 pages' }).click();
+  const failure = page.getByRole('alert');
+  await expect(failure).toContainText('The PDF cannot be read');
+  await expect(failure.locator('details')).toContainText('Unexpected token at offset 1834');
+  await expect(failure.locator('details')).not.toHaveAttribute('open', '');
+
+  await page.getByRole('button', { name: 'Import 2 pages' }).click();
+  await expect(page.getByRole('heading', { name: 'Import finished – 1 note' })).toBeVisible();
+  expect(requests.at(-1)).toBe('?chartRecognition=review');
+  await expect(page.locator('.imp-kpis')).toContainText('2');
+  await expect(page.locator('.imp-hints li')).toHaveCount(1);
+  await page.screenshot({ path: test.info().outputPath('pdf-import-result.png') });
+  await page.locator('.imp-hints').getByRole('button', { name: 'Show in the editor' }).click();
+  await expect(page).toHaveURL(/\/pdf\/create/);
+  const state = await page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts');
+    const current = useEditorStore.getState();
+    return { pages: current.currentTemplate?.pages.length, index: current.currentPageIndex };
+  });
+  expect(state).toEqual({ pages: 2, index: 1 });
+});
+
+test('Convert to PDF: several files, goal, direct PDF, per-file results and errors', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const pdfBytes = readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfua1.pdf'));
+  const design = (name: string) => ({ id: name, name, pages: [{ id: 'page-1', elements: [
+    { id: 't', type: 'text', x: 40, y: 40, width: 200, height: 24, content: name }] }], sharedElements: [],
+    pageSettings: { width: 595, height: 842, orientation: 'portrait' } });
+  const renders: unknown[] = [];
+  await page.route('**/api/document/import-docx', route => route.fulfill({ json: design('Offer') }));
+  await page.route('**/api/document/import-pptx', route => route.fulfill({ json: { ...design('Pitch'),
+    importDiagnostics: [{ code: 'PPTX001', severity: 'warning', message: 'One animation was not taken over.' }] } }));
+  await page.route('**/api/templates/render-design', route => {
+    renders.push(route.request().postDataJSON());
+    return route.fulfill({ contentType: 'application/pdf', body: pdfBytes });
+  });
+  if (!mobile) await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/convert`);
+  const toggle = page.locator('.hub-sidebar-toggle');
+  if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+  await expect(page.getByRole('heading', { name: 'Convert to PDF', level: 1 })).toBeVisible();
+  await expect(page.locator('#cvt-panel-documents .imp-steps [aria-current="step"]')).toContainText('Choose files');
+
+  await page.locator('input[type=file][multiple][accept*=".docx"]').setInputFiles([
+    { name: 'Offer.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('docx') },
+    { name: 'Pitch.pptx', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', buffer: Buffer.from('pptx') },
+    { name: 'Scan.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('jpg') },
+    { name: 'Report.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7') },
+    { name: 'Budget.xlsx', mimeType: 'application/vnd.ms-excel', buffer: Buffer.from('xlsx') },
+  ]);
+  // Images are split off into their own area.
+  await expect(page.locator('.cvt-split')).toContainText('4 documents and 1 images');
+  await expect(page.getByRole('heading', { name: '4 files' })).toBeVisible();
+  const row = (name: string) => page.locator('.cvt-row').filter({ hasText: name });
+  await expect(row('Report.pdf')).toContainText('already a PDF');
+  await expect(row('Report.pdf').getByRole('link', { name: 'Make editable' })).toHaveAttribute('href', '/pdf/import');
+  await expect(row('Budget.xlsx').getByRole('link', { name: 'Use the spreadsheet import' })).toBeVisible();
+  // The editor is only offered for a single file; several files convert straight to PDF.
+  await expect(page.getByRole('radio', { name: /Edit in the editor/ })).toBeDisabled();
+  await page.getByRole('button', { name: 'Remove Budget.xlsx' }).click();
+  await expect(page.getByRole('heading', { name: '3 files' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+  await page.getByRole('button', { name: 'Convert 2 files' }).click();
+  await expect(row('Offer.docx')).toContainText('done');
+  await expect(row('Pitch.pptx')).toContainText('done with a note');
+  await expect(row('Pitch.pptx')).toContainText('One animation was not taken over.');
+  expect(renders).toHaveLength(2);
+  await expect(page.getByRole('button', { name: 'Download all PDFs (2)' })).toBeVisible();
+  const download = page.waitForEvent('download');
+  await row('Offer.docx').getByRole('button', { name: 'Download Offer.pdf' }).click();
+  expect((await download).suggestedFilename()).toBe('Offer.pdf');
+  await page.screenshot({ path: test.info().outputPath('convert-list.png') });
+
+  await page.getByRole('button', { name: 'Continue with 1 image' }).click();
+  await expect(page.locator('.cvt-thumb')).toHaveCount(1);
+  await page.getByRole('tab', { name: /Documents/ }).click();
+
+  // One file: a result card with preview, then the viewer.
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await page.locator('input[type=file][multiple][accept*=".docx"]').setInputFiles([
+    { name: 'Offer.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('docx') }]);
+  await page.getByRole('button', { name: 'Convert 1 file' }).click();
+  await expect(page.getByRole('heading', { name: 'Offer.pdf is ready' })).toBeVisible();
+  await expect(page.locator('.cvt-preview canvas')).toBeVisible();
+  await expect(page.locator('.cvt-facts')).toContainText('Pages');
+  await page.screenshot({ path: test.info().outputPath('convert-result.png') });
+  await page.locator('.cvt-result').getByRole('button', { name: 'Open in the viewer' }).click();
+  await expect(page).toHaveURL(/\/pdf\/viewer\?handoff=session/);
+  await expect(page.locator('.pdfv-file-name')).toContainText('Offer.pdf');
+});
+
+test('Images to PDF: collect, reorder, rotate, text recognition, one merged PDF', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const photo = readFileSync(path.resolve('../tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/RealSamples/invoice-photo-01.jpg'));
+  const scan = readFileSync(path.resolve('../tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/RealSamples/scanned-report-01.jpg'));
+  const png = readFileSync(path.resolve('public/icons/project-192.png'));
+  const ocrPdf = readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfua1.pdf'));
+  const ocrCalls: Array<{ name: string; languages: string }> = [];
+  await page.route('**/api/document/convert-image-to-pdf', route => {
+    const body = route.request().postDataBuffer()?.toString('latin1') ?? '';
+    ocrCalls.push({ name: /filename="([^"]+)"/.exec(body)?.[1] ?? '', languages: /name="languages"\r\n\r\n([^\r]+)/.exec(body)?.[1] ?? '' });
+    return route.fulfill({ contentType: 'application/pdf', body: ocrPdf });
+  });
+  if (!mobile) await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/convert`);
+  const toggle = page.locator('.hub-sidebar-toggle');
+  if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+  await page.getByRole('tab', { name: /Images/ }).click();
+  await expect(page.getByText('Drop images here')).toBeVisible();
+  await page.locator('#cvt-panel-images input[type=file][multiple]').setInputFiles([
+    { name: 'b-scan.jpg', mimeType: 'image/jpeg', buffer: scan },
+    { name: 'a-photo.jpg', mimeType: 'image/jpeg', buffer: photo },
+    { name: 'c-logo.png', mimeType: 'image/png', buffer: png },
+  ]);
+  await expect(page.locator('.cvt-thumb')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Sort by name' }).click();
+  await expect(page.locator('.cvt-thumb-name').first()).toHaveText('a-photo.jpg');
+  await page.getByRole('button', { name: 'Move a-photo.jpg later' }).click();
+  await expect(page.locator('.cvt-thumb-name').first()).toHaveText('b-scan.jpg');
+  await page.getByRole('button', { name: 'Rotate c-logo.png' }).click();
+  await expect(page.getByRole('switch', { name: /Recognize text/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Narrow' })).toBeDisabled();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('images-collect.png') });
+
+  await page.getByRole('button', { name: 'Create a PDF with 3 pages' }).click();
+  await expect(page.getByRole('heading', { name: /is ready/ })).toBeVisible();
+  // One OCR request per image, in the chosen order; the rotated PNG is sent redrawn.
+  expect(ocrCalls.map(call => call.name)).toEqual(['b-scan.jpg', 'a-photo.jpg', 'c-logo.png']);
+  expect(ocrCalls[0].languages).toBe('deu+eng');
+  await expect(page.locator('.cvt-image-result .cvt-facts')).toContainText('Pages3');
+  await expect(page.locator('.cvt-image-result .cvt-facts')).toContainText('Searchable');
+  await page.screenshot({ path: test.info().outputPath('images-result.png') });
+
+  // Without text recognition the PDF is built in the browser, with margin and quality.
+  await page.getByRole('button', { name: 'Change settings' }).click();
+  await page.getByRole('switch', { name: /Recognize text/ }).uncheck();
+  await page.getByRole('radio', { name: 'Wide' }).click();
+  await page.getByRole('radio', { name: 'One PDF per image' }).check();
+  await page.getByRole('button', { name: 'Create 3 PDFs' }).click();
+  await expect(page.getByRole('heading', { name: '3 PDFs are ready' })).toBeVisible();
+  expect(ocrCalls).toHaveLength(3);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download b-scan.pdf' }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe('b-scan.pdf');
+  const bytes = readFileSync(await file.path());
+  expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
+});
+
+test('PDF sidebar: new menu, groups, locked explanation, recent documents, shortcuts and phone menu', async ({ page }) => {
+  await fixture(page, false);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  await page.route('**/api/pvad/v1/designer/templates?*', route => route.fulfill({ json: { items: [
+    { id: 'tpl-1', name: 'Quarterly offer', description: '', updatedAt: new Date().toISOString(), createdAt: new Date().toISOString() },
+  ], total: 1 } }));
+  await page.goto(`${designer}/pdf/convert`);
+  const sidebar = page.locator('.hub-sidebar');
+  const toggle = page.locator('.hub-sidebar-toggle');
+  if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+  await expect(sidebar).not.toHaveClass(/is-collapsed/);
+
+  // Groups and the "New" menu.
+  await expect(sidebar.getByRole('group', { name: 'Create' })).toBeVisible();
+  await sidebar.getByRole('button', { name: 'New PDF' }).click();
+  const menu = sidebar.getByRole('menu');
+  await expect(menu.getByRole('menuitem')).toHaveCount(4);
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+
+  // Recently edited documents.
+  await expect(sidebar.locator('.hub-sidebar-recent')).toContainText('Quarterly offer');
+
+  // A locked item explains itself instead of doing nothing.
+  const locked = sidebar.locator('.hub-sidebar-link.is-disabled').first();
+  if (await locked.count()) {
+    // aria-disabled keeps it focusable and clickable; Playwright treats it as disabled.
+    await locked.click({ force: true });
+    await expect(sidebar.locator('.hub-sidebar-explain')).toBeVisible();
+    if (process.env.PVAD_SIDEBAR_SHOTS) await page.screenshot({ path: `${process.env.PVAD_SIDEBAR_SHOTS}/sidebar-${mobile ? 'mobile' : 'desktop'}-locked.png` });
+    await sidebar.locator('.hub-sidebar-explain').getByRole('button', { name: 'Close' }).click();
+    await expect(sidebar.locator('.hub-sidebar-explain')).toHaveCount(0);
+  }
+  if (process.env.PVAD_SIDEBAR_SHOTS) await page.screenshot({ path: `${process.env.PVAD_SIDEBAR_SHOTS}/sidebar-${mobile ? 'mobile' : 'desktop'}-open.png` });
+
+  if (mobile) {
+    // The phone menu closes after choosing a page and reopens from a tab below the header.
+    await sidebar.getByRole('link', { name: 'Templates', exact: true }).click();
+    await expect(page).toHaveURL(/\/pdf\/template/);
+    await expect(sidebar).toHaveClass(/is-collapsed/);
+    await expect(toggle).toContainText('Templates');
+    await page.waitForTimeout(300); // slide-out transition
+    const nav = await page.locator('.pdf-nav').boundingBox();
+    const tab = await toggle.boundingBox();
+    const width = page.viewportSize()!.width;
+    expect(tab!.y).toBeGreaterThanOrEqual(nav!.y + nav!.height);
+    expect(tab!.x).toBeGreaterThanOrEqual(0);
+    expect(tab!.x + tab!.width).toBeLessThanOrEqual(width);
+    if (process.env.PVAD_SIDEBAR_SHOTS) await page.screenshot({ path: `${process.env.PVAD_SIDEBAR_SHOTS}/sidebar-mobile-closed.png` });
+    await toggle.click();
+    await expect(sidebar).not.toHaveClass(/is-collapsed/);
+    await page.keyboard.press('Escape');
+    await expect(sidebar).toHaveClass(/is-collapsed/);
+  } else {
+    // ⌘\ / Ctrl+\ collapses to an icon rail, ? lists the shortcuts, N opens "New PDF".
+    await page.locator('body').click({ position: { x: 900, y: 600 } });
+    await page.keyboard.press('Control+Backslash');
+    await expect(sidebar).toHaveClass(/is-collapsed/);
+    await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(64);
+    if (process.env.PVAD_SIDEBAR_SHOTS) await page.screenshot({ path: `${process.env.PVAD_SIDEBAR_SHOTS}/sidebar-desktop-collapsed.png` });
+    await page.keyboard.press('Control+Backslash');
+    await expect(sidebar).not.toHaveClass(/is-collapsed/);
+    await page.keyboard.press('Shift+?');
+    const dialog = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await page.keyboard.press('n');
+    await expect(sidebar.getByRole('menu')).toBeVisible();
+  }
+});
+
+test('Start page: greeting, drop a file and choose the way, continue, tools with locks, product overview', async ({ page }) => {
+  await fixture(page, false);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const shots = process.env.PVAD_HOME_SHOTS;
+  const now = new Date().toISOString();
+  await page.route('**/api/pvad/v1/designer/templates?*', route => route.fulfill({ json: { items: [
+    { id: 'tpl-1', name: 'Quarterly offer', description: '', tags: [], status: 'Draft', revision: 1, publishedVersionId: null, updatedAt: now, createdAt: now },
+    { id: 'tpl-2', name: 'Delivery note north', description: '', tags: [], status: 'Draft', revision: 2, publishedVersionId: 'v1', updatedAt: now, createdAt: now },
+  ], total: 2 } }));
+  await page.goto(`${designer}/`);
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/Good (morning|evening)|Hello/);
+  await expect(page.getByRole('link', { name: 'Open Quarterly offer' })).toBeVisible();
+  await expect(page.getByText('Discover PVADE')).toBeVisible();
+  await expect(page.getByText(/no account required|Sign DOCX/i)).toHaveCount(0);
+  if (shots) await page.screenshot({ path: `${shots}/home-${mobile ? 'mobile' : 'desktop'}.png` });
+
+  // A locked tool explains itself; the account line names what is missing.
+  const tools = page.getByRole('region', { name: 'PDF' });
+  await tools.getByRole('button', { name: /Import PDF/ }).click({ force: true });
+  await expect(tools.getByRole('note')).toContainText("not included in your account's rights");
+  await expect(page.locator('.hs-account')).toContainText('Not included: Import PDF');
+
+  // Search finds templates, own documents and tools.
+  await page.getByRole('searchbox').fill('offer');
+  await expect(page.locator('#hs-search-results')).toContainText('Quarterly offer');
+  await page.getByRole('searchbox').fill('');
+
+  // Dropped files: first ask what should happen.
+  const pdfBytes = readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfua1.pdf'));
+  await page.getByTestId('home-file-input').setInputFiles([
+    { name: 'contract.pdf', mimeType: 'application/pdf', buffer: pdfBytes },
+    { name: 'offer.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK') },
+  ]);
+  const dialog = page.getByRole('dialog', { name: 'What would you like to do?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('region', { name: 'PDF' })).toContainText('Edit as a design');
+  await expect(dialog.getByRole('region', { name: 'PDF' })).toContainText("not included in your account's rights");
+  if (shots) await page.screenshot({ path: `${shots}/home-${mobile ? 'mobile' : 'desktop'}-routes.png` });
+  await dialog.getByRole('button', { name: 'Convert to PDF: offer.docx' }).click();
+  await expect(page).toHaveURL(/\/pdf\/convert/);
+  await expect(page.locator('#cvt-panel-documents')).toContainText('offer.docx');
+
+  // A PDF opens in the viewer.
+  await page.goto(`${designer}/`);
+  await page.getByTestId('home-file-input').setInputFiles([{ name: 'contract.pdf', mimeType: 'application/pdf', buffer: pdfBytes }]);
+  await page.getByRole('dialog').getByRole('button', { name: 'View and check: contract.pdf' }).click();
+  await expect(page).toHaveURL(/\/pdf\/viewer\?handoff=session/);
+
+  if (shots) {
+    await page.goto(`${designer}/`);
+    await expect(page.getByText('Discover PVADE')).toBeVisible();
+    await page.screenshot({ path: `${shots}/home-${mobile ? 'mobile' : 'desktop'}-full.png`, fullPage: true });
+  }
+});
+
+test('Main navigation: areas as links, search or command, help, translated account menu and phone area bar', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const shots = process.env.PVAD_NAV_SHOTS;
+  const now = new Date().toISOString();
+  await page.route('**/api/pvad/v1/designer/templates?*', route => route.fulfill({ json: { items: [
+    { id: 'tpl-1', name: 'Invoice north', description: '', tags: [], status: 'Draft', revision: 1, publishedVersionId: null, updatedAt: now, createdAt: now },
+  ], total: 1 } }));
+  await page.goto(`${designer}/pdf/template`);
+
+  // Phones start with the PDF sidebar closed; the header stays usable.
+  if (mobile) await expect(page.locator('.hub-sidebar')).toHaveClass(/is-collapsed/);
+
+  const areas = mobile ? page.getByRole('navigation', { name: 'Areas' }) : page.getByRole('navigation', { name: 'Primary navigation' });
+  await expect(areas.getByRole('link', { name: /PDF/ })).toHaveAttribute('aria-current', 'page');
+  await expect(areas.getByRole('link', { name: /Spreadsheets/ })).toHaveAttribute('href', '/spreadsheet');
+  if (shots) await page.screenshot({ path: `${shots}/nav-${mobile ? 'mobile' : 'desktop'}.png` });
+
+  // Search or command, by keyboard shortcut and by the header button.
+  if (mobile) await page.getByRole('button', { name: /Search or run a command/ }).click();
+  else await page.keyboard.press('Control+k');
+  const palette = page.getByRole('dialog', { name: 'Search or run a command' });
+  await expect(palette).toBeVisible();
+  await palette.getByRole('combobox').fill('invoice');
+  await expect(palette.getByRole('option', { name: /Invoice north/ })).toBeVisible();
+  await expect(palette.getByRole('option').first()).toHaveAttribute('aria-selected', 'true');
+  if (shots) await page.screenshot({ path: `${shots}/nav-${mobile ? 'mobile' : 'desktop'}-search.png` });
+  await palette.getByRole('combobox').fill('data binding');
+  await palette.getByRole('combobox').press('Enter');
+  await expect(page).toHaveURL(/\/docs#data-binding$/);
+
+  if (!mobile) {
+    // Help menu.
+    await page.getByRole('button', { name: 'Help', exact: true }).click();
+    await page.getByRole('button', { name: /Keyboard shortcuts/ }).click();
+    const shortcuts = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
+    await expect(shortcuts).toContainText('Search or run a command');
+    await page.keyboard.press('Escape');
+
+    // Account menu in the chosen language.
+    await page.getByRole('button', { name: /Open the user menu/ }).click();
+    await expect(page.getByRole('link', { name: /Subscription and rights/ })).toBeVisible();
+    if (shots) await page.screenshot({ path: `${shots}/nav-desktop-user.png` });
+    await page.getByRole('button', { name: /^Language/ }).click();
+    await page.getByRole('button', { name: 'Deutsch' }).click();
+    await expect(page.getByRole('link', { name: /Abo und Rechte/ })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: /Tabellen/ })).toBeVisible();
+    await page.getByRole('button', { name: /^Sprache/ }).click();
+    await page.getByRole('button', { name: 'English' }).click();
+  } else {
+    // The account opens as a sheet that also holds help.
+    await page.getByRole('button', { name: /Open the user menu/ }).click();
+    const sheet = page.getByRole('dialog', { name: 'Account' });
+    await expect(sheet.getByRole('button', { name: /What’s new/ })).toBeVisible();
+    if (shots) await page.screenshot({ path: `${shots}/nav-mobile-sheet.png` });
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await page.getByRole('navigation', { name: 'Areas' }).getByRole('link', { name: /Start/ }).click();
+    await expect(page).toHaveURL(`${designer}/`);
+  }
+});
+
+test('Spreadsheets: from data, workbook name, ribbon tabs, sort, rules, sheet dialogs and all export formats', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const shots = process.env.PVAD_SHEET_SHOTS;
+  const pdfBytes = readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfua1.pdf'));
+  const rendered: string[] = [];
+  const cell = (row: number, col: number, value: unknown) => ({ row, col, type: typeof value === 'number' ? 'number' : 'text', value });
+  const workbook = (rows: Array<[string, number]>) => ({ id: 'wb', name: 'Regions', schemaVersion: '1.0', definedNames: [], sheets: [{ id: 's1', name: 'Regions', rowCount: 100, colCount: 26,
+    columns: [], rows: [], frozenRows: 0, frozenCols: 0, merges: [], images: [],
+    cells: [cell(0, 0, 'region'), cell(0, 1, 'q1'), ...rows.flatMap(([region, q1], index) => [cell(index + 1, 0, region), cell(index + 1, 1, q1)])] }] });
+  await page.route('**/api/spreadsheet/from-data**', route => route.fulfill({ json: workbook([['North', 12400], ['South', 9800]]) }));
+  await page.route('**/api/spreadsheet/sort**', route => route.fulfill({ json: workbook([['South', 9800], ['North', 12400]]) }));
+  await page.route('**/api/spreadsheet/render**', route => {
+    rendered.push(new URL(route.request().url()).searchParams.get('format') ?? '');
+    return route.fulfill({ contentType: 'application/pdf', body: pdfBytes });
+  });
+
+  // Create from data: preview, then a real workbook in the editor.
+  await page.goto(`${designer}/spreadsheet/convert`);
+  await expect(page.getByRole('heading', { name: 'Create from data' })).toBeVisible();
+  await page.getByLabel('JSON rows').fill('[{ "region": "North", "q1": 12400 }, { "region": "South", "q1": 9800 }]');
+  await expect(page.getByText('Preview · 2 rows, 2 columns')).toBeVisible();
+  if (shots) await page.screenshot({ path: `${shots}/sheets-${mobile ? 'mobile' : 'desktop'}-data.png` });
+  await page.getByRole('button', { name: 'Create spreadsheet' }).click();
+  await expect(page).toHaveURL(/\/spreadsheet\/create$/);
+  await expect(page.locator('.sx-status')).toContainText('Only in this browser');
+
+  // The workbook name can be changed in place.
+  await page.getByRole('button', { name: /Rename workbook/ }).click();
+  await page.getByLabel('Workbook name').fill('Budget 2027');
+  await page.getByLabel('Workbook name').press('Enter');
+  await expect(page.getByRole('button', { name: /Rename workbook: Budget 2027/ })).toBeVisible();
+
+  // Tools in tabs; sorting and rules live under "Data".
+  await page.getByRole('tab', { name: 'Data' }).click();
+  await page.getByRole('button', { name: 'Sort A → Z' }).click();
+  await expect(page.getByText('Sorted A2:B3.')).toBeVisible();
+  await page.getByRole('button', { name: 'Rules' }).click();
+  const rules = page.getByRole('complementary');
+  await rules.getByLabel('Value', { exact: true }).first().fill('10000');
+  await rules.getByRole('button', { name: /^Add for/ }).first().click();
+  await expect(rules.getByRole('listitem').first()).toContainText('greater than 10000');
+  if (shots) await page.screenshot({ path: `${shots}/sheets-${mobile ? 'mobile' : 'desktop'}-editor.png` });
+  await rules.getByRole('button', { name: 'Close' }).click();
+
+  // Sheet rename happens in a dialog instead of a browser prompt.
+  await page.getByRole('button', { name: /Options for Regions/ }).click();
+  await page.getByRole('menuitem', { name: 'Rename' }).click();
+  await page.getByLabel('Sheet name').fill('Sales');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('.sx-sheet-name').first()).toHaveText('Sales');
+
+  // Every export format is offered; PDF goes through the server renderer.
+  await page.getByRole('button', { name: /^Export/ }).click();
+  const menu = page.getByRole('menu', { name: 'Export' });
+  for (const label of ['Excel', 'Excel 97–2003', 'CSV', 'TSV', 'Workbook JSON', 'PDF', 'HTML', 'PNG', 'Use in a PDF document'])
+    await expect(menu.getByRole('menuitem', { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) }).first()).toBeVisible();
+  if (shots) await page.screenshot({ path: `${shots}/sheets-${mobile ? 'mobile' : 'desktop'}-export.png` });
+  const download = page.waitForEvent('download');
+  await menu.getByRole('menuitem', { name: /^PDF/ }).click();
+  expect((await download).suggestedFilename()).toBe('Budget-2027.pdf');
+  expect(rendered).toEqual(['pdf']);
+
+  // Starting over asks before replacing the browser-only workbook.
+  await page.getByRole('button', { name: /^File/ }).click();
+  await page.getByRole('menuitem', { name: 'New empty workbook' }).click();
+  const guard = page.getByRole('alertdialog', { name: /Replace “Budget 2027”/ });
+  await expect(guard).toBeVisible();
+  await guard.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByRole('button', { name: /Rename workbook: Budget 2027/ })).toBeVisible();
 });

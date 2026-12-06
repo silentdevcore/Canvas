@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "spreadsheet-workflows",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/spreadsheets",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "Le tableur existant utilise des classeurs et feuilles. Sa refonte visuelle reste reportée séparément.",
+    "parts": [
+      {
+        "title": "Modifier le classeur",
+        "body": "Un classeur contient des feuilles avec cellules, formules et mise en forme. Vérifiez la feuille active et la sélection avant modification."
+      },
+      {
+        "title": "Calculer et échanger",
+        "body": "Les formules peuvent être calculées dans l’éditeur ou sur le serveur. Fonctions et formats diffèrent ; contrôlez diagnostics et valeurs calculées."
+      },
+      {
+        "title": "Vérifier projet et sortie",
+        "body": "Conservez un projet PVADS modifiable et contrôlez les exports dans l’application cible. La décision sur l’ancien format XLS reste reportée ; aucune nouvelle prise en charge n’est promise."
+      }
+    ]
+  }
+}

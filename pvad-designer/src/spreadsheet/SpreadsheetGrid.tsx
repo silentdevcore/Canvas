@@ -23,8 +23,17 @@ function buildTheme(style: CellStyle): Partial<Theme> {
   return t;
 }
 
+export interface GridContextTarget {
+  kind: 'cell' | 'column';
+  row: number;
+  col: number;
+  /** Viewport position of the pointer. */
+  x: number;
+  y: number;
+}
+
 /** The cell grid — renders the active sheet's computed values with inline editing (glide-data-grid). */
-export const SpreadsheetGrid: React.FC = () => {
+export const SpreadsheetGrid: React.FC<{ onContextMenu?: (target: GridContextTarget) => void }> = ({ onContextMenu }) => {
   const sheet = useSpreadsheetStore((s) => s.sheets[s.active]);
   const computed = useSpreadsheetStore((s) => s.computed);
   const setCellInput = useSpreadsheetStore((s) => s.setCellInput);
@@ -124,6 +133,23 @@ export const SpreadsheetGrid: React.FC = () => {
       getCellsForSelection={true}
       onPaste={(target, values) => { pasteValues(target[1], target[0], values); return false; }}
       onDelete={(sel) => { clearRange(); return sel; }}
+      onCellContextMenu={onContextMenu ? ([col, row], event) => {
+        event.preventDefault();
+        const inRange = gridSelection.current?.range;
+        const covered = inRange && col >= inRange.x && col < inRange.x + inRange.width && row >= inRange.y && row < inRange.y + inRange.height;
+        if (!covered) {
+          setGridSelection({ columns: CompactSelection.empty(), rows: CompactSelection.empty(),
+            current: { cell: [col, row], range: { x: col, y: row, width: 1, height: 1 }, rangeStack: [] } });
+          select(row, col);
+          selectRange(null);
+        }
+        onContextMenu({ kind: 'cell', row, col, x: event.bounds.x + event.localEventX, y: event.bounds.y + event.localEventY });
+      } : undefined}
+      onHeaderContextMenu={onContextMenu ? (col, event) => {
+        event.preventDefault();
+        select(0, col);
+        onContextMenu({ kind: 'column', row: 0, col, x: event.bounds.x + event.localEventX, y: event.bounds.y + event.localEventY });
+      } : undefined}
       rowMarkers="number"
       smoothScrollX
       smoothScrollY

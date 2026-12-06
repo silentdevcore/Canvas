@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "complete-csharp-examples",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/csharp-examples",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "Les exemples illustrent la création, la lecture et le rendu de modèles en C#.",
+    "parts": [
+      {
+        "title": "Préparer l’exemple",
+        "body": "Choisissez selon votre API ou bibliothèque. Vérifiez les versions de paquets et les licences requises ; la documentation ne fournit pas de clés de production."
+      },
+      {
+        "title": "Traiter le modèle",
+        "body": "Lisez un modèle existant ou créez pages et éléments. Utilisez des identifiants uniques et vérifiez les propriétés nécessaires."
+      },
+      {
+        "title": "Contrôler la sortie",
+        "body": "Sérialisez ou produisez par le parcours prévu. Utilisez de petites données synthétiques et comparez les résultats. Adaptez les anciens appels au contrat actuel."
+      }
+    ]
+  }
+}

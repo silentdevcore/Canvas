@@ -68,6 +68,29 @@ describe('Designer export reliability', () => {
     expect(click).not.toHaveBeenCalled();
   });
 
+  test('a cancelled preview does not issue a PDF request', async () => {
+    const controller = new AbortController(); controller.abort();
+    global.fetch = jest.fn();
+    await expect(ExportService.renderDesignPdfBlob(template, pages, [], DEFAULT_PAGE_SETTINGS, undefined, controller.signal))
+      .rejects.toMatchObject({ name: 'AbortError' });
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  test('PDF preview uses the same-origin API, forwards cancellation and validates the returned PDF', async () => {
+    const controller = new AbortController();
+    global.fetch = jest.fn().mockResolvedValue(response([0x25, 0x50, 0x44, 0x46, 0x2d], 'application/pdf', 'preview.pdf'));
+    const blob = await ExportService.renderDesignPdfBlob(template, pages, [], DEFAULT_PAGE_SETTINGS, undefined, controller.signal);
+    expect(global.fetch).toHaveBeenCalledWith('/api/templates/render-design', expect.objectContaining({ method: 'POST', signal: controller.signal }));
+    expect(blob.type).toBe('application/pdf');
+    global.fetch = jest.fn().mockResolvedValue(response([0x7b, 0x7d], 'application/json', 'error.json'));
+    await expect(ExportService.renderDesignPdfBlob(template, pages, [], DEFAULT_PAGE_SETTINGS)).rejects.toThrow(/instead of application\/pdf/i);
+  });
+
+  test('PDF preview retains a server permission status for localized UI errors', async () => {
+    global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({ title: 'Forbidden', code: 'PVAD_ACCOUNT_CAPABILITY_DENIED' }) });
+    await expect(ExportService.renderDesignPdfBlob(template, pages, [], DEFAULT_PAGE_SETTINGS)).rejects.toMatchObject({ status: 403 });
+  });
+
   test('multi-page PNG export downloads the ZIP declared by the server', async () => {
     global.fetch = jest.fn().mockResolvedValue(
       response([0x50, 0x4b, 0x03, 0x04], 'application/zip', 'Quarterly-Report-png-pages.zip'),

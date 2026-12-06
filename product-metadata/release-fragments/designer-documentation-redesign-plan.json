@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-documentation-redesign-plan",
+  "impact": "none",
+  "components": ["documentation"],
+  "category": "improved",
+  "summary": "Record the Designer documentation redesign plan and map existing articles to the proposed topic navigation.",
+  "breaking": false,
+  "reason": "Internal planning and content inventory only; the documentation interface, application behavior and product contracts are unchanged.",
+  "documentation": ["/checklists/Documentation-Redesign.md"]
+}

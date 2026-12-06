@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "first-pdf",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/quick-start",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Create a document, design its pages and save an editable project alongside the finished PDF.",
+    "parts": [
+      {
+        "title": "Create a document",
+        "body": "Open a blank document in the PDF workspace or choose a template from the template catalog. Check page size and orientation in the page properties."
+      },
+      {
+        "title": "Design the content",
+        "body": "Add content through the Elements panel on the left. Switch to Pages to manage pages or Layers to change their order. Edit page or selected-element properties on the right."
+      },
+      {
+        "title": "Save and export",
+        "body": "Check the displayed save status. Use the actions menu to download a PVADP project (.pvadp) for later editing; the same menu also opens projects. Review the preview and export the final PDF separately. JSON is a technical export, not a replacement for the native project file. Available actions depend on your permissions."
+      }
+    ]
+  }
+}

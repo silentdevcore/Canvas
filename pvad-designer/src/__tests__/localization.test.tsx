@@ -169,24 +169,27 @@ describe('localization', () => {
   test('switching locale changes rendered Home text to a real translation', async () => {
     root = await renderApp(container, '/');
     await waitUntil(() => {
-      expect(getByText(container, 'Every PDF tool you need')).toBeTruthy();
+      expect(getByText(container, 'Drop a file here')).toBeTruthy();
     });
 
     await act(async () => {
       await i18n.changeLanguage('de');
     });
+    await waitUntil(() => {
+      expect(getByText(container, 'Datei hier ablegen')).toBeTruthy();
+    });
 
-    // "Home" -> "Startseite" is a real, hand-translated string in common/de.json
+    // "Spreadsheets" -> "Tabellen" is a real, hand-translated string in common/de.json
     // (not a fallback) — proves the switch actually re-renders with German text.
     await waitUntil(() => {
-      expect(getByText(container, 'Startseite')).toBeTruthy();
+      expect(getByText(container, 'Tabellen')).toBeTruthy();
     });
   });
 
   test('switching to Arabic sets dir="rtl" on <html>, and reverts on switching back', async () => {
     root = await renderApp(container, '/');
     await waitUntil(() => {
-      expect(getByText(container, 'Every PDF tool you need')).toBeTruthy();
+      expect(getByText(container, 'Drop a file here')).toBeTruthy();
     });
 
     await act(async () => {

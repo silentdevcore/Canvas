@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "orientation-and-licenses",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/documentation-map",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "Trova le fonti adatte a uso, contratti dati ed estensioni tecniche.",
+    "parts": [
+      {
+        "title": "Consultare le guide",
+        "body": "La documentazione integrata spiega i flussi del Designer. Usa argomenti, indice e articoli correlati."
+      },
+      {
+        "title": "Usare fonti tecniche",
+        "body": "Schemi, contratti API e documenti del repository integrano le guide. Verifica la corrispondenza con la versione del prodotto."
+      },
+      {
+        "title": "Rinnovare una licenza gratuita e usarla offline",
+        "body": "Gratuito non significa senza licenza. La licenza nativa gratuita ha una durata firmata di tre mesi di calendario senza tolleranza alla scadenza. Non stabilisce una data per il passaggio a pagamento.",
+        "instructions": "Apri le licenze dell’account e i dettagli della licenza nativa. Controlla titolare, prodotti, diritti e scadenza. Un’emissione in attesa o da verificare non è una licenza attiva.\nSe il rinnovo gratuito è offerto e abilitato, rinnova dalla data indicata. Scarica il nuovo file; quello precedente non si rinnova da solo.\nCarica il nuovo file tramite la funzione licenza dell’applicazione nativa. I diritti firmati ne definiscono l’ambito; il rinnovo non aggiunge funzioni o fornitori.\nL’applicazione nativa può verificare firma e durata localmente. Nuove elaborazioni con licenza si bloccano alla scadenza senza tolleranza; rinnovo e download richiedono emissione online. Il Designer web non diventa utilizzabile offline e le chiavi private del produttore non vengono consegnate agli utenti."
+      }
+    ]
+  }
+}

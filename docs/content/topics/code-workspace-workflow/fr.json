@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "code-workspace-workflow",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/json-to-csharp",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "La vue Code du Designer visuel est en lecture seule. Utilisez son action explicite de modification pour ouvrir l’espace Code d’un document enregistré dans votre compte.",
+    "parts": [
+      {
+        "title": "Espace Code et brouillons indépendants",
+        "body": "La vue Code du Designer visuel est en lecture seule. Utilisez son action explicite de modification pour ouvrir l’espace Code d’un document enregistré dans votre compte.",
+        "instructions": "Attendez l’enregistrement du document visuel puis ouvrez l’espace Code modifiable. La simple vue du code ne modifie pas les sources.\nChoisissez JSON, C# Model, C# PDF ou FromBase64String. Chaque variante a son brouillon ; changer d’onglet ne convertit rien.\nL’enregistrement automatique du code conserve uniquement la variante active après une pause. Il ne l’applique pas au document visuel.\nUtilisez Valider pour les diagnostics. JSON alimente directement l’aperçu ; C# et FromBase64String exigent Exécuter. Relancez après modification des sources."
+      },
+      {
+        "title": "Convertir et vérifier le résultat",
+        "body": "Convertir produit un brouillon cible proposé. Fidélité du document et conservation de la structure source sont deux résultats distincts.",
+        "instructions": "Validez ou exécutez la source active avec des entrées reproductibles. Choisissez la variante cible et Convertir.\nLisez les diagnostics et comparez ajouts, modifications et suppressions. Un document exact ne garantit pas la conservation des commentaires, variables ou boucles.\nExaminez séparément documentFidelity et sourcePreservation. reviewRequired demande une vérification ; unsupported ne permet pas une application sûre.\nAcceptez le brouillon généré seulement après examen. Changer d’onglet ou afficher un résultat ne remplace ni les autres brouillons ni le document visuel."
+      },
+      {
+        "title": "Appliquer le code vérifié au Designer",
+        "body": "Appliquer au Designer compare le brouillon actif au dernier document visuel enregistré. La confirmation remplace exactement l’état examiné, sans fusion automatique.",
+        "instructions": "Laissez réussir l’enregistrement visuel en attente. Réexécutez le code C# ou FromBase64String modifié puis lancez la comparaison.\nExaminez pages, mise en page, champs, éléments et les deux documents complets. Vérifiez la révision de base du workspace et celle du modèle examiné.\nConfirmez le remplacement explicite seulement pour le résultat examiné. Annuler conserve les brouillons. Une application réussie met à jour modèle et workspace ensemble.\nHTTP 409 ou un résultat d’exécution différent invalide la comparaison. Conservez vos sources avant de recharger et comparez à nouveau ; les changements d’une autre session ne sont pas fusionnés automatiquement."
+      }
+    ]
+  }
+}

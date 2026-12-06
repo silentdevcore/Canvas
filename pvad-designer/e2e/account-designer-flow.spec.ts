@@ -230,8 +230,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await expect(page.locator('.editor-pages-panel .editor-sidebar-page')).toHaveCount(2);
   await waitUntilSaved(page);
   await page.goto(`${designerUrl}/pdf/template`);
-  await expect(page.getByRole('heading', { name: 'Saved templates' })).toBeVisible();
-  await page.getByRole('button', { name: /Designer E2E Report/ }).first().click();
+  await expect(page.getByRole('heading', { name: 'Recently edited' })).toBeVisible();
+  await page.getByRole('button', { name: /^Open Designer E2E Report/ }).first().click();
   await expect(page).toHaveURL(/\/pdf\/create\?templateId=/);
   const templateUrl = page.url();
   await expect(page.getByRole('button', { name: 'Rename Designer E2E Report' })).toBeVisible();
@@ -425,20 +425,26 @@ test('customer can register, verify, enter Designer, persist and version a templ
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${designerUrl}/pdf/template`);
-  await expect(page.getByRole('heading', { name: 'Saved templates' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Recently edited' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
     .toBe(true);
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(designerUrl);
   await dismissProductPanel(page);
-  await page.getByRole('button', { name: /Sign DOCX/ }).click();
-  await expect(page.getByRole('status')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Convert to Spreadsheet/ })).toBeDisabled();
+  // The start page no longer offers "Sign DOCX"; converting to a spreadsheet is marked "soon".
+  await expect(page.getByText(/Sign DOCX/)).toHaveCount(0);
+  await expect(page.locator('.hs-tool.is-soon')).toContainText(/Convert to spreadsheet/);
 
-  const languageSwitcher = page.locator('select.pdf-language-switcher').first();
+  // The language is chosen in the account menu.
+  const chooseLanguage = async (locale: string) => {
+    await page.locator('.designer-user-trigger:visible').first().click();
+    await page.locator('[data-menu="language"]:visible').first().click();
+    await page.locator(`button[lang="${locale}"]:visible`).first().click();
+    await page.keyboard.press('Escape');
+  };
   for (const locale of ['de', 'fr', 'es', 'it', 'ar', 'en']) {
-    await languageSwitcher.selectOption(locale);
+    await chooseLanguage(locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
     if (locale === 'ar') {
@@ -446,11 +452,11 @@ test('customer can register, verify, enter Designer, persist and version a templ
         .toContain('Noto Sans Arabic');
     }
   }
-  await languageSwitcher.selectOption('ar');
+  await chooseLanguage('ar');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.locator('select.pdf-language-switcher').first().selectOption('en');
+  await chooseLanguage('en');
 
   await page.goto(`${designerUrl}/pdf/import`);
   const sidebarToggle = page.getByRole('button', { name: 'Collapse sidebar' });
@@ -479,6 +485,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
     localStorage.setItem('canvas-spreadsheet', raw);
   }, legacyWorkbook);
   await page.goto(`${designerUrl}/spreadsheet/create`);
+  // Old local drafts are offered in the editor's File menu.
+  await page.getByRole('button', { name: /^File/ }).click();
   await expect(page.getByRole('button', { name: 'Find old local drafts' })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('canvas-spreadsheet'))).toBe(legacyWorkbook);
   expect(await page.evaluate(() => localStorage.getItem('pvad-spreadsheet'))).toBeNull();

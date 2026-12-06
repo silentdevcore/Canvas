@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "data-binding-workflows",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/data-binding",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Connect a design to data to reuse content and generate documents dynamically.",
+    "parts": [
+      {
+        "title": "Map fields",
+        "body": "Use data paths for fields and bindings. Check small sample datasets for expected values and make sure missing fields remain understandable."
+      },
+      {
+        "title": "Expressions and repeats",
+        "body": "Expressions calculate content; repeats create entries from lists. Keep formatting and calculations clear and test empty lists and missing values."
+      },
+      {
+        "title": "Render with data",
+        "body": "Use the documented rendering flow with design and data. Check the generated document, not just its JSON structure. Technical examples explain fields, formats and language selection."
+      }
+    ]
+  }
+}

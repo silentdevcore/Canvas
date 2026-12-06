@@ -312,7 +312,9 @@ part of the canonical Workbook contract.
 - Native packages currently externalize PNG and JPEG element or worksheet images.
 - The envelope supports typed fonts, previews, source PDFs, and JSON data, but current
   Designer save flows do not yet discover and attach every such resource.
-- PDF background images and Code Workspace snapshots are not yet package components.
+- PDF background images are not yet package components.
+- PVADP may preserve the optional Code Workspace component described above. Opening it
+  does not execute its drafts; PVADS does not carry that component.
 - Spreadsheet external workbook links are preserved as formulas and require review;
   PVAD does not fetch or refresh the referenced workbook while opening a project.
 - Macro/VBA and provider-specific extension metadata remain inert and are reported;

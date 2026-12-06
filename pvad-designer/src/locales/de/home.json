@@ -1,143 +1,222 @@
 {
-  "hero": {
-    "eyebrow": "Dokumente an einem Ort gestalten, importieren und exportieren",
-    "title": "Geschäftsdokumente schneller erstellen, ausfüllen und vorbereiten",
-    "description": "PVADE hilft Ihnen, mit einer Vorlage zu beginnen oder eine vorhandene PDF-, Word- oder ODT-Datei zu importieren. Fügen Sie Felder, Signaturen und Datenbindungen hinzu — exportieren Sie dann nach PDF, DOCX, ODT, TIFF und mehr.",
-    "templateCard": {
-      "title": "Mit einer Vorlage beginnen",
-      "copy": "{{count}} fertige Dokumentvorlagen durchsuchen",
-      "action": "Vorlagen durchsuchen"
+  "hello": {
+    "morning": "Guten Morgen, {{name}}",
+    "day": "Hallo, {{name}}",
+    "evening": "Guten Abend, {{name}}",
+    "sub": "Was möchten Sie heute erstellen?"
+  },
+  "search": {
+    "label": "Vorlagen, eigene Dokumente und Werkzeuge suchen",
+    "placeholder": "Vorlagen, eigene Dokumente und Werkzeuge suchen",
+    "empty": "Nichts gefunden für „{{query}}“.",
+    "documents": "Eigenes Dokument",
+    "tools": "Werkzeug",
+    "templates": "Vorlage"
+  },
+  "drop": {
+    "label": "Dateien hier ablegen oder auswählen",
+    "title": "Datei hier ablegen",
+    "over": "Loslassen und Weg wählen",
+    "text": "PVADE schlägt den passenden Weg vor: ansehen, umwandeln, als Design bearbeiten oder als Tabelle öffnen.",
+    "choose": "Dateien wählen"
+  },
+  "quick": {
+    "blank": {
+      "label": "Leeres PDF",
+      "hint": "im visuellen Editor"
     },
-    "importCard": {
-      "title": "Datei importieren",
-      "importing": "Wird importiert…",
-      "copy": "Öffnen Sie eine PDF-, Word-, ODT- oder Bilddatei als bearbeitbares Design",
-      "action": "Datei auswählen",
-      "tooltip": "Eine PDF-Datei, ein Word-Dokument (.doc/.docx), eine ODT-Datei oder ein Bild (PNG/JPG/WebP/…) als PVADE-Design importieren",
-      "importFailed": "Import fehlgeschlagen"
+    "template": {
+      "label": "Aus Vorlage",
+      "hint": "{{count}} Vorlagen"
     },
-    "blankCard": {
-      "title": "Leeres Dokument",
-      "copy": "Editor mit einer leeren Seite öffnen — ohne Starterelemente",
-      "action": "Leer beginnen"
+    "code": {
+      "label": "PDF mit Code",
+      "hint": "JSON oder C#"
     },
-    "codeCard": {
-      "title": "Code-Editor",
-      "copy": "JSON direkt schreiben und beim Tippen eine Live-PDF-Vorschau sehen",
-      "action": "Editor öffnen"
+    "sheet": {
+      "label": "Neue Tabelle",
+      "hint": "mit Formeln"
     }
   },
-  "pdfTools": {
-    "sectionLabel": "Jedes benötigte PDF-Werkzeug",
-    "sectionTitle": "Nutzen Sie diese Werkzeuge, um Ihre PDFs fertigzustellen",
-    "createPdf": {
-      "label": "PDF erstellen",
-      "copy": "Ein leeres Dokument starten und visuell gestalten."
+  "recent": {
+    "title": "Weitermachen",
+    "more": "Alle eigenen Vorlagen",
+    "open": "{{name}} öffnen",
+    "draft": "Entwurf"
+  },
+  "first": {
+    "title": "Erste Schritte",
+    "account": {
+      "title": "Konto eingerichtet",
+      "personal": "Privatkonto – PDF und Tabellen.",
+      "company": "Konto: {{name}}."
     },
-    "editPdf": {
-      "label": "PDF bearbeiten",
-      "copy": "JSON- oder C#-Code einfügen und live im Designer anpassen."
+    "create": {
+      "title": "Erstes Dokument anlegen",
+      "text": "Mit einer Vorlage geht es am schnellsten.",
+      "action": "Vorlage wählen"
     },
-    "useTemplate": {
-      "label": "Vorlage verwenden",
-      "copy": "{{count}} fertige Rechnungen, Quittungen, Zertifikate und mehr durchsuchen."
-    },
-    "importPdf": {
-      "label": "PDF importieren",
-      "copy": "Öffnen Sie schnell ein PDF als bearbeitbares Design im visuellen Editor."
-    },
-    "convertToPdf": {
-      "label": "In PDF konvertieren",
-      "copy": "Verwandeln Sie PDF, Word, PowerPoint, Bilder oder SVG in ein bearbeitbares Design — oder wandeln Sie ein gescanntes Bild per OCR in ein durchsuchbares PDF um."
-    },
-    "pdfViewer": {
-      "label": "PDF-Viewer",
-      "copy": "Ein PDF öffnen, prüfen und kommentieren, ohne den Browser zu verlassen."
-    },
-    "migrations": {
-      "label": "Migrationen",
-      "copy": "Hersteller-C#-Code oder Report-Designer-Dateien (RDL, DevExpress, Crystal und mehr) in PVADE umwandeln."
-    },
-    "signDocx": {
-      "label": "DOCX signieren",
-      "copy": "Eine X.509-digitale Signatur auf eine DOCX anwenden.",
-      "toast": "Exportieren Sie Ihr Design zuerst als DOCX und verwenden Sie dann die Schaltfläche „Signieren“ im Exportdialog."
+    "export": {
+      "title": "Als PDF exportieren",
+      "text": "Im Editor oben rechts „Exportieren“ wählen."
     }
   },
-  "spreadsheetTools": {
-    "sectionLabel": "Jedes benötigte Tabellenwerkzeug",
-    "sectionTitle": "Erstellen und importieren Sie Tabellen genauso einfach",
-    "createSpreadsheet": {
-      "label": "Tabelle erstellen",
-      "copy": "Eine leere Tabelle mit dem vollständigen Rastereditor starten."
-    },
-    "editSpreadsheet": {
-      "label": "Tabelle bearbeiten",
-      "copy": "Eine PVADE-Arbeitsmappen-JSON-Datei im Raster bearbeiten."
-    },
-    "importSpreadsheet": {
-      "label": "Tabelle importieren",
-      "copy": "Eine Excel- oder CSV-Datei importieren, Formeln und Formatierung bleiben erhalten."
-    },
-    "convertToSpreadsheet": {
-      "label": "In Tabelle konvertieren",
-      "copy": "Ein externes Format in eine Tabelle umwandeln."
-    },
-    "migrations": {
-      "label": "Migrationen",
-      "copy": "Hersteller-C#-Tabellencode (ClosedXML, EPPlus, GemBox, Aspose.Cells) in PVADE umwandeln."
+  "tools": {
+    "title": "Werkzeuge",
+    "pdf": "PDF",
+    "openArea": "Zum Bereich",
+    "soon": "bald",
+    "sheets": {
+      "title": "Tabellen",
+      "create": "Neue Tabelle",
+      "json": "Workbook-JSON",
+      "import": "Excel/CSV importieren",
+      "convert": "In Tabelle umwandeln",
+      "migrations": "Migrationen"
     }
-  },
-  "toolGrid": {
-    "startNow": "Jetzt starten",
-    "comingSoon": "Demnächst verfügbar"
-  },
-  "trustBand": {
-    "templatesCount": "{{count}} Vorlagen",
-    "templatesSub": "bereit zum Öffnen im Editor",
-    "exportFormats": "10 Exportformate",
-    "exportFormatsSub": "PDF, DOCX, ODT, TIFF, HTML & mehr",
-    "importFormats": "7 Importformate",
-    "importFormatsSub": "PDF, DOCX, PPTX, DOC, ODT, SVG, Bilder",
-    "browserBased": "100 % browserbasiert",
-    "browserBasedSub": "kein Konto erforderlich"
   },
   "categories": {
-    "sectionLabel": "Vorlagenkategorien",
-    "sectionTitle": "Wählen Sie einen Dokumenttyp zum Erkunden",
-    "browseAll": "Alle Vorlagen durchsuchen"
+    "title": "Vorlagen nach Art",
+    "all": "Alle {{count}} Vorlagen",
+    "count_one": "{{count}} Vorlage",
+    "count_other": "{{count}} Vorlagen"
   },
-  "features": {
-    "sectionLabel": "PVADE",
-    "sectionTitle": "Alles, was Sie für die Verwaltung von Dokumenten und Tabellen benötigen"
+  "account": {
+    "personal": "Privatkonto.",
+    "company": "Konto: {{name}}.",
+    "missing": "Nicht enthalten: {{list}}.",
+    "allIncluded": "Alle Werkzeuge sind enthalten."
   },
-  "featureCards": {
-    "multiFormat": {
-      "title": "Multi-Format-Editor",
-      "copy": "Vorlagen visuell gestalten und dann nach PDF, DOCX, ODT, XLSX, TIFF und mehr exportieren — oder vorhandene PDFs und Word-Dokumente als bearbeitbare Designs importieren."
+  "routes": {
+    "title": "Was möchten Sie tun?",
+    "files_one": "{{count}} Datei",
+    "files_other": "{{count}} Dateien",
+    "kindCount": "{{kind}} ({{files}} Dateien)",
+    "firstOnly": "Es wird nur die erste Datei verwendet.",
+    "failed": "Die Datei konnte nicht übergeben werden. Bitte erneut versuchen.",
+    "open": "Öffnen",
+    "locked": "Nicht verfügbar",
+    "cancel": "Schließen",
+    "kinds": {
+      "pdf": "PDF",
+      "document": "Dokumente",
+      "image": "Bilder",
+      "spreadsheet": "Tabellen",
+      "report": "Berichte oder Code",
+      "json": "JSON",
+      "unknown": "Andere Dateien"
     },
-    "templateWorkflows": {
-      "title": "Vorlagen-Workflows",
-      "copy": "Beginnen Sie mit Rechnungen, Quittungen, Zertifikaten und Geschäftsdokumenten. Fügen Sie Datenbindungen, Schleifen und Ausdrücke für dynamische Inhaltserstellung hinzu."
+    "viewer": {
+      "label": "Ansehen und prüfen",
+      "hint": "PDF-Viewer: Kommentare, Signaturen, PDF Trust"
     },
-    "wordFidelity": {
-      "title": "Word-getreuer Export",
-      "copy": "Die DOCX-Ausgabe enthält benannte Formatvorlagen, Fußnoten, Lesezeichen, Änderungsverfolgung, Dokumentschutz, benutzerdefinierte Eigenschaften und X.509-digitale Signaturen."
+    "import": {
+      "label": "Als Design bearbeiten",
+      "hint": "PDF-Import in den Editor"
     },
-    "spreadsheetFormulas": {
-      "title": "Tabellenformeln & -formatierung",
-      "copy": "Bearbeiten Sie ein vollständiges Raster mit Formeln, die in Echtzeit neu berechnet werden, Zellformatierungen und Zellzusammenführungen — importieren Sie Excel/CSV oder eine native PVADE-Arbeitsmappe und exportieren Sie sie mit erhaltener Formatierung."
+    "convert": {
+      "label": "In PDF umwandeln",
+      "hint": "Direkt herunterladen oder im Editor bearbeiten"
+    },
+    "images": {
+      "label": "Bilder zu PDF",
+      "hint": "Ordnen, drehen und Text erkennen"
+    },
+    "spreadsheet": {
+      "label": "Als Tabelle öffnen",
+      "hint": "Excel, CSV oder Workbook-JSON"
+    },
+    "migration": {
+      "label": "Zu PVADE migrieren",
+      "hint": "Report-Designer und Code anderer Bibliotheken"
     }
   },
-  "security": {
-    "title": "Konzipiert für sensible Geschäftsdokumente",
-    "copy": "Halten Sie die Oberfläche ruhig, strukturiert und vorhersehbar für Verträge, Rechnungen, HR-Dokumente und Freigaben.",
-    "action": "Mit dem Gestalten beginnen"
-  },
-  "usage": {
-    "documentSingular": "Dokument",
-    "documentPlural": "Dokumente",
-    "openedThisSession": "in dieser Sitzung geöffnet",
-    "lastOpenedTemplate": "zuletzt geöffnete Vorlage"
+  "showcase": {
+    "title": "PVADE entdecken",
+    "eyebrow": "Gestalten, importieren und exportieren an einem Ort",
+    "headline": "Geschäftsdokumente schneller bauen, befüllen und ausliefern",
+    "text": "Mit einer Vorlage starten oder eine vorhandene Datei übernehmen, Felder, Unterschriften und Daten verbinden – und als PDF, Word, ODT, Bild oder Tabelle ausgeben.",
+    "chooseTemplate": "Vorlage wählen",
+    "readDocs": "Dokumentation lesen",
+    "stats": {
+      "templates": "Vorlagen – Rechnungen, Verträge, Urkunden …",
+      "export": "Exportformate – PDF, DOCX, ODT, XLSX, Bilder …",
+      "import": "Importformate für Dokumente, Bilder und Tabellen",
+      "languages": "Sprachen der Oberfläche, auch Arabisch (rechts nach links)"
+    },
+    "in": "Hinein",
+    "inNote": "dazu Berichte aus {{designers}} Report-Designern über die Migration",
+    "core": "gestalten · Daten · prüfen",
+    "out": "Heraus",
+    "outNote": "Welche Formate Sie nutzen können, hängt vom Konto ab.",
+    "features": {
+      "editor": {
+        "title": "Visueller Editor mit Daten",
+        "text": "Seiten frei gestalten, Felder per Ziehen an Daten binden, Listen wachsen zu Tabellen – mit Beispieldaten in der Vorschau.",
+        "action": "Editor öffnen",
+        "fields": "Datenfelder"
+      },
+      "word": {
+        "title": "Word-treuer Export",
+        "text": "DOCX mit Formatvorlagen, Fußnoten, Lesezeichen, Änderungsverfolgung, Dokumentschutz und digitaler Signatur.",
+        "action": "Mehr zum Word-Export",
+        "points": {
+          "styles": "Formatvorlagen",
+          "notes": "Fußnoten und Lesezeichen",
+          "changes": "Änderungsverfolgung",
+          "protection": "Dokumentschutz"
+        }
+      },
+      "trust": {
+        "title": "PDFs prüfen und unterschreiben",
+        "text": "Im PDF-Viewer Signaturen, Barrierefreiheit und Veränderungen prüfen, kommentieren und geführt unterschreiben.",
+        "action": "PDF-Viewer öffnen",
+        "valid": "Signatur gültig",
+        "detail": "Vertrauenswürdiges Zertifikat · seit der Unterschrift unverändert"
+      },
+      "migration": {
+        "title": "Umstieg ohne Neuanfang",
+        "text": "Berichte aus {{designers}} Report-Designern und C#-Code anderer Bibliotheken übernehmen – mit Vorschau und Vergleich.",
+        "action": "Zu den Migrationen"
+      },
+      "sheets": {
+        "title": "Tabellen mit Formeln",
+        "text": "Raster mit Formeln, Zellformaten und verbundenen Zellen; Excel und CSV importieren und mit Formatierung exportieren.",
+        "action": "Tabelle anlegen"
+      },
+      "languages": {
+        "title": "Mehrsprachige PDFs",
+        "text": "Eingebettete Schriften für viele Schriftsysteme, Texte je Sprache und Rechts-nach-links-Satz.",
+        "action": "Mehr dazu"
+      }
+    },
+    "news": {
+      "title": "Neu in PVADE",
+      "tag": "Neu",
+      "images": {
+        "title": "Bilder zu PDF",
+        "text": "Mehrere Bilder sammeln, drehen, ordnen und mit Texterkennung zu einem PDF verbinden."
+      },
+      "viewer": {
+        "title": "PDF-Viewer",
+        "text": "Prüfung beim Öffnen, Anmerkungen neben der Seite, geführtes Unterschreiben."
+      },
+      "templates": {
+        "title": "Vorlagen-Seite",
+        "text": "Eigene Vorlagen mit Status, Katalog mit echten Vorschauen und Filtern."
+      },
+      "sidebar": {
+        "title": "Seitenleiste",
+        "text": "„Neues PDF“, Gruppen, zuletzt geöffnet und Tastenkürzel."
+      }
+    },
+    "security": {
+      "title": "Für vertrauliche Geschäftsdokumente",
+      "text": "Verträge, Rechnungen, Personal- und Freigabedokumente – mit klaren Rechten je Konto und Rolle.",
+      "rights": "Rechte je Konto und Rolle",
+      "approvals": "Freigaben für Migrationen",
+      "signatures": "Signaturprüfung",
+      "action": "Mehr zur Sicherheit"
+    }
   }
 }

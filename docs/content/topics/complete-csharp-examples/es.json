@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "complete-csharp-examples",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/csharp-examples",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "Los ejemplos ilustran cómo crear, leer y generar diseños con C#.",
+    "parts": [
+      {
+        "title": "Preparar el ejemplo",
+        "body": "Elige según tu API o biblioteca. Comprueba paquetes y licencias; la documentación no proporciona claves de producción."
+      },
+      {
+        "title": "Procesar el diseño",
+        "body": "Lee un diseño o crea páginas y elementos en el modelo. Usa identificadores únicos y comprueba las propiedades necesarias."
+      },
+      {
+        "title": "Revisar la salida",
+        "body": "Serializa o genera mediante el flujo previsto. Usa datos sintéticos pequeños y compara resultados. Adapta llamadas antiguas al contrato actual."
+      }
+    ]
+  }
+}

@@ -40,6 +40,9 @@ jest.mock('react-pdf', () => ({
   ),
 }));
 
+const railButton = (container: HTMLElement, label: string) =>
+  container.querySelector<HTMLButtonElement>(`.pdfv-rail button[aria-label="${label}"]`);
+
 describe('pdf viewer smoke test', () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -59,7 +62,8 @@ describe('pdf viewer smoke test', () => {
     delete (global as unknown as { fetch?: typeof fetch }).fetch;
   });
 
-  test('renders toolbar, switches language, opens review panel, and focuses search with keyboard', async () => {
+  test('renders the header, follows the app language, opens the annotation tools, and focuses search with keyboard', async () => {
+    await i18n.changeLanguage('en');
     await act(async () => {
       root.render(
         <PdfViewer
@@ -74,35 +78,29 @@ describe('pdf viewer smoke test', () => {
       );
     });
 
-    expect(container.textContent).toContain('Open PDF');
+    expect(container.querySelector('.pdfv-file-name')?.textContent).toContain('sample.pdf');
     await act(async () => {
       await new Promise(resolve => window.setTimeout(resolve, 0));
     });
     expect(container.textContent).toContain('/ 2');
+    // The viewer no longer has its own language picker; it follows the application language.
+    expect(Array.from(container.querySelectorAll('label')).some(label => label.textContent?.includes('Language'))).toBe(false);
 
-    const labels = Array.from(container.querySelectorAll('label')) as HTMLLabelElement[];
-    const languageSelect = labels
-      .find(label => label.textContent?.includes('Language'))
-      ?.querySelector('select');
-    expect(languageSelect).toBeTruthy();
-    // Language now switches via the global i18next instance (i18n.changeLanguage),
-    // which is async — flush pending microtasks so the re-render lands before asserting.
     await act(async () => {
-      languageSelect!.value = 'de';
-      languageSelect!.dispatchEvent(new Event('change', { bubbles: true }));
+      await i18n.changeLanguage('de');
       await new Promise(resolve => window.setTimeout(resolve, 0));
     });
-    expect(container.textContent).toContain('PDF öffnen');
+    expect(container.querySelector('.pdfv-menu > summary')?.textContent).toContain('Öffnen');
 
-    const buttons = Array.from(container.querySelectorAll('button')) as HTMLButtonElement[];
-    const reviewButton = buttons
-      .find(button => button.textContent === 'Überprüfen');
+    const reviewButton = container.querySelector<HTMLButtonElement>('.pdfv-rail button[aria-label="Überprüfen"]');
     expect(reviewButton).toBeTruthy();
     act(() => {
       reviewButton!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
-    expect(container.textContent).toContain('Notiz');
-    expect(container.textContent).toContain('Schwärzen');
+    expect(reviewButton!.getAttribute('aria-pressed')).toBe('true');
+    const toolbar = container.querySelector('[role="toolbar"]');
+    expect(toolbar?.querySelector('button[aria-label="Notiz"]')).not.toBeNull();
+    expect(toolbar?.textContent).toContain('Schwärzen');
 
     act(() => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
@@ -111,6 +109,8 @@ describe('pdf viewer smoke test', () => {
       await new Promise(resolve => window.setTimeout(resolve, 0));
     });
     expect(document.activeElement).toBe(container.querySelector('input[placeholder="Dokumenttext suchen"]'));
+    expect(container.querySelector('.pdfv-side-panel')?.getAttribute('aria-label')).toBe('Suchen');
+    await act(async () => { await i18n.changeLanguage('en'); });
   });
 
   test('renders annotations supplied by a migrated Viewer package', async () => {
@@ -227,16 +227,21 @@ describe('pdf viewer smoke test', () => {
     });
     await act(async () => {
       root.render(<PdfViewer initialSource={{ file: sourceFile, kind: 'file', name: 'signed.pdf' }} canSign />);
-    });
-    const trustButton = Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'PDF Trust');
-    act(() => trustButton?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
-    expect(container.textContent).toContain('PKCS#12 certificate');
-
-    const inspectButton = Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Inspect trust');
-    await act(async () => {
-      inspectButton?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      // The document check starts on its own when the PDF opens.
       await new Promise(resolve => window.setTimeout(resolve, 20));
     });
+    for (let attempt = 0; attempt < 20 && (global.fetch as jest.Mock).mock.calls.length < 3; attempt += 1) {
+      await act(async () => { await new Promise(resolve => window.setTimeout(resolve, 20)); });
+    }
+    expect(global.fetch).toHaveBeenCalledTimes(3);
+    act(() => railButton(container, 'PDF Trust')?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(container.querySelector('.pdfv-verdict')?.getAttribute('data-state')).toBe('warn');
+    expect(container.querySelector('.pdfv-check-rows')?.textContent).toContain('1 signature');
+
+    act(() => railButton(container, 'Sign PDF')?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain('PKCS#12 certificate');
+    act(() => (container.querySelector('[role="dialog"] button[aria-label="Close"]') as HTMLButtonElement).click());
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
 
     expect(container.textContent).toContain('CN=Synthetic Signer');
     expect(container.querySelector('[aria-label^="Valid."]')).not.toBeNull();
@@ -258,8 +263,7 @@ describe('pdf viewer smoke test', () => {
     expect(container.querySelector('[data-testid="mock-pdf-page-2"]')).not.toBeNull();
     expect(objectNavigation).toHaveBeenCalledTimes(1);
 
-    const reviewButton = Array.from(container.querySelectorAll('button')).find(button => button.textContent === 'Review');
-    act(() => reviewButton?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    act(() => railButton(container, 'Review')?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     expect(container.textContent).toContain('This document has trust properties');
 
   });
@@ -272,16 +276,21 @@ describe('pdf viewer smoke test', () => {
     Object.defineProperty(file, 'arrayBuffer', {
       value: async () => new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x37]).buffer,
     });
-    await act(async () => root.render(<PdfViewer initialSource={{ file, kind: 'file', name: file.name }} canSign />));
-    const trust = [...container.querySelectorAll('button')].find(button => button.textContent === 'PDF Trust');
-    act(() => trust?.click());
+    await act(async () => root.render(<PdfViewer initialSource={{ file, kind: 'file', name: file.name }} canSign canInspectTrust={false} />));
+    act(() => railButton(container, 'Sign PDF')?.click());
     const certificate = container.querySelector('.pdfv-signing-panel input[type="file"]') as HTMLInputElement;
     Object.defineProperty(certificate, 'files', { configurable: true, value: [new File(['synthetic'], 'test.p12')] });
     act(() => certificate.dispatchEvent(new Event('change', { bubbles: true })));
-    await act(async () => {
+    const submit = async () => act(async () => {
       container.querySelector('.pdfv-signing-panel')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       await Promise.resolve();
     });
+    await submit();
+    expect(container.querySelector('.pdfv-steps [aria-current="step"]')?.textContent).toContain('Placement');
+    await submit();
+    expect(container.querySelector('.pdfv-steps [aria-current="step"]')?.textContent).toContain('Confirm');
+    expect(global.fetch).not.toHaveBeenCalled();
+    await submit();
     expect(container.querySelector('.pdfv-signing-panel [role="status"]')?.textContent)
       .toContain('PVADPDFTRUSTAPI003: Signing is unavailable.');
     expect(container.querySelector('.pdfv-signing-panel [role="status"]')?.textContent).not.toContain('PXA');
@@ -299,17 +308,20 @@ describe('pdf viewer smoke test', () => {
     Object.defineProperty(file, 'arrayBuffer', {
       value: async () => new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x37]).buffer,
     });
-    await act(async () => root.render(<PdfViewer initialSource={{ file, kind: 'file', name: file.name }} />));
-    act(() => [...container.querySelectorAll('button')].find(button => button.textContent === 'PDF Trust')?.click());
     await act(async () => {
-      [...container.querySelectorAll('button')].find(button => button.textContent === 'Inspect trust')?.click();
-      await Promise.resolve();
+      root.render(<PdfViewer initialSource={{ file, kind: 'file', name: file.name }} />);
+      await new Promise(resolve => window.setTimeout(resolve, 0));
     });
-    expect(container.querySelector('.pdfv-trust-error')?.textContent).toContain('PVADPDFTRUSTAPI001: Inspection is unavailable.');
-    act(() => [...container.querySelectorAll('button')].find(button => button.textContent === 'Review')?.click());
-    expect(container.querySelector('.pdfv-review-panel .pdfv-trust-mutation-warning')?.textContent)
+    act(() => railButton(container, 'PDF Trust')?.click());
+    expect(container.querySelector('.pdfv-rail-dot')?.getAttribute('data-state')).toBe('bad');
+    const failure = container.querySelector('.pdfv-trust-error');
+    expect(failure?.textContent).toContain('The check service answered unexpectedly');
+    // The technical message is kept, but only inside the disclosure.
+    expect(failure?.querySelector('details')?.textContent).toContain('PVADPDFTRUSTAPI001: Inspection is unavailable.');
+    act(() => railButton(container, 'Review')?.click());
+    expect(container.querySelector('.pdfv-side-panel .pdfv-trust-mutation-warning')?.textContent)
       .toContain('PVADPDFTRUSTAPI001: Inspection is unavailable.');
-    expect(container.querySelector('.pdfv-review-panel .pdfv-trust-mutation-warning')?.textContent).not.toContain('PXA');
+    expect(container.querySelector('.pdfv-side-panel .pdfv-trust-mutation-warning')?.textContent).not.toContain('PXA');
     expect(problem.detail).toBe('PVADPDFTRUSTAPI001: Inspection is unavailable.');
   });
 });

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "designer-workspace",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/editor-overview",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "El espacio de trabajo reúne páginas, elementos, capas y propiedades. Muestra los paneles que necesitas.",
+    "parts": [
+      {
+        "title": "Seleccionar y ordenar capas",
+        "body": "Abre Capas junto a la página. El árbol muestra el documento, los elementos compartidos, las páginas y sus elementos o grupos. Vista permite mostrar paneles ocultos o restaurar la disposición predeterminada.",
+        "instructions": "Expande la página o el grupo que necesitas. Busca por nombre para mostrar las ramas coincidentes.\nSelecciona un elemento en el árbol o en la página. La selección en la página revela sus antecesores en el árbol.\nAñade elementos a la selección con Mayús, Ctrl o Cmd en el árbol. Agrupar requiere al menos dos elementos con el mismo padre y ámbito.\nUsa Adelantar o Retrasar para cambiar la superposición. Revisa qué contenidos cubren a otros.\nArrastra una entrada del árbol a un grupo o usa Mover a y Reasignar. El movimiento permanece en la misma página o entre elementos compartidos; un grupo no puede contenerse a sí mismo.\nSoltar sobre un elemento cambia el orden en su rama padre, sin convertirlo en contenedor padre. Superponer Area, Circle, Rectangle, Image o Textbox en la página no crea relaciones de hijos."
+      },
+      {
+        "title": "Grupos, visibilidad y bloqueo",
+        "body": "Los grupos pueden contener elementos y otros grupos. Esta agrupación existente es distinta de las propuestas de contenedores previstas para más adelante.",
+        "instructions": "Selecciona al menos dos elementos compatibles, escribe un nombre descriptivo y elige Agrupar.\nSelecciona el grupo y usa Mover a y Reasignar para anidarlo en otro grupo del mismo ámbito. Revisa cualquier confirmación sobre el orden de dibujo.\nUsa el ojo y el candado para la visibilidad y la protección de edición. El estado de un grupo afecta a sus descendientes; desbloquea primero el grupo antecesor.\nOcultar contenido lo excluye del PDF sin eliminarlo. Ocultar un panel mediante Vista solo cambia el espacio de trabajo. Revisa la vista previa PDF.\nMueve el grupo seleccionado o transfórmalo con un porcentaje y un ángulo. Algunas selecciones no admiten una transformación conjunta; revisa los avisos sobre elementos interactivos o de flujo.\nDesagrupar conserva los elementos; Eliminar grupo también elimina su contenido. Usa Deshacer o Rehacer y comprueba el resultado."
+      },
+      {
+        "title": "Reglas, guías y ajuste",
+        "body": "Las reglas se refieren a la página y usan la unidad del documento. El zoom cambia la visualización, no las dimensiones guardadas. Las guías pertenecen a cada página y no se dibujan en el PDF.",
+        "instructions": "Muestra las guías desde Vista. Arrastra desde una regla hasta la página y suelta en la posición deseada.\nTambién puedes abrir Guías en las propiedades de página y añadir una guía horizontal o vertical.\nIntroduce una posición exacta en la unidad mostrada. Intro o salir del campo confirma; Esc descarta la edición.\nBloquea una guía para evitar moverla por accidente. Desbloquéala antes de cambiar su posición o eliminarla.\nElimina una guía desbloqueada con su acción de eliminación o arrástrala fuera de la página y suelta. Esc cancela un arrastre activo.\nActiva el ajuste inteligente desde Vista. Alt suspende el ajuste durante el arrastre. Configura la cuadrícula y su ajuste por separado en los ajustes de página; comprueba los valores finales en las propiedades."
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "first-pdf",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/quick-start",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "Crea un documento e conserva un progetto modificabile oltre al PDF finale.",
+    "parts": [
+      {
+        "title": "Creare un documento",
+        "body": "Apri un documento vuoto nell’area PDF oppure scegli un modello dal catalogo. Controlla formato e orientamento nelle proprietà della pagina."
+      },
+      {
+        "title": "Comporre i contenuti",
+        "body": "Aggiungi contenuti dal pannello Elementi a sinistra. Passa a Pagine per gestire le pagine o a Livelli per modificarne l’ordine. A destra modifica le proprietà della pagina o degli elementi selezionati."
+      },
+      {
+        "title": "Salvare ed esportare",
+        "body": "Controlla lo stato di salvataggio. Usa il menu delle azioni per scaricare un progetto PVADP (.pvadp) da modificare in seguito; lo stesso menu permette di aprire i progetti. Controlla l’anteprima ed esporta separatamente il PDF finale. JSON è un’esportazione tecnica e non sostituisce il file di progetto nativo. Le azioni disponibili dipendono dai permessi."
+      }
+    ]
+  }
+}

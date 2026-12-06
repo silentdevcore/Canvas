@@ -1,28 +1,26 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trans, useTranslation } from 'react-i18next';
-import { FiUpload, FiGrid } from 'react-icons/fi';
-import { SpreadsheetImportError, SpreadsheetService } from '@/services/SpreadsheetService';
+import { useTranslation } from 'react-i18next';
+import { FiCode, FiUploadCloud } from 'react-icons/fi';
+import { SpreadsheetImportError } from '@/services/SpreadsheetService';
 import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
-import { formatCapability, hasAccountCapability } from '@/auth/designerPermissions';
 import { useSpreadsheetStore } from '@/spreadsheet/store';
-import { jsonToWorkbook } from '@/spreadsheet/io';
-import '@/styles/migrations.css';
+import { acceptAttribute, importRefusal, readSpreadsheetFile, spreadsheetImportFormats } from '@/spreadsheet/importFormats';
+import { useReplaceGuard } from '@/spreadsheet/useReplaceGuard';
+import { takeIncomingFiles } from '@/features/home/incomingFiles';
+import '../styles/spreadsheet-area.css';
 
 interface SpreadsheetImportPageProps {
   /**
-   * 'import' (default): accepts account-allowed .xlsx/.csv/.tsv plus native .json, matches the
-   * "Import Spreadsheet" sidebar item. 'edit': narrows to the native PVADE
-   * Workbook .json format, matching "Edit Spreadsheet" — the closest existing
-   * equivalent to Edit PDF's paste-code-then-adjust flow, since no live
-   * code editor exists for spreadsheets yet.
+   * 'import' (default): accepts account-allowed .xlsx/.csv/.tsv plus native .json.
+   * 'edit': narrows to the native PVADE Workbook .json format.
    */
   variant?: 'import' | 'edit';
 }
 
 /**
- * Imports a spreadsheet file (.xlsx/.csv/.tsv via the backend, or a PVADE
- * Workbook .json) into the spreadsheet model and opens it in the editor.
+ * Imports a spreadsheet file (.xlsx/.csv/.tsv via the backend, or a PVADE Workbook .json) into the
+ * spreadsheet model and opens it in the editor. A workbook with content is protected first.
  */
 const SpreadsheetImportPage: React.FC<SpreadsheetImportPageProps> = ({ variant = 'import' }) => {
   const { t } = useTranslation('spreadsheet');
@@ -30,31 +28,21 @@ const SpreadsheetImportPage: React.FC<SpreadsheetImportPageProps> = ({ variant =
   const auth = useOptionalDesignerAuth();
   const navigate = useNavigate();
   const loadWorkbook = useSpreadsheetStore((s) => s.loadWorkbook);
+  const replaceGuard = useReplaceGuard();
   const fileInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dragOver, setDragOver] = useState(false);
   const isEdit = variant === 'edit';
-  const formats = isEdit ? ['json'] : [
-    ...['xlsx', 'csv', 'tsv'].filter(format => hasAccountCapability(auth?.user, formatCapability('import', format))), 'json',
-  ];
-  const accept = formats.map(format => `.${format}`).join(',');
+  // The same formats and checks as the editor's File menu (see importFormats).
+  const formats = spreadsheetImportFormats(auth?.user, variant);
+  const accept = acceptAttribute(formats);
 
-  const onFile = async (file: File | undefined) => {
-    if (!file) return;
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-    if (ext === 'xls' || !formats.includes(ext)) {
-      setError(common(ext === 'xls' ? 'permissions.xlsDeferred' : 'permissions.formatDenied'));
-      if (fileInput.current) fileInput.current.value = '';
-      return;
-    }
+  const importFile = async (file: File) => {
     setBusy(true);
     setError(null);
     try {
-      // External formats are dispatched by extension; .json is the native workbook format.
-      const workbook = ext === 'json'
-        ? jsonToWorkbook(await file.text())
-        : await SpreadsheetService.importXlsx(file);
-      loadWorkbook(workbook);
+      loadWorkbook(await readSpreadsheetFile(file));
       navigate('/spreadsheet/create');
     } catch (err) {
       const key = err instanceof SpreadsheetImportError ? ({ account: 'accountMessage', role: 'requiredMessage',
@@ -66,39 +54,60 @@ const SpreadsheetImportPage: React.FC<SpreadsheetImportPageProps> = ({ variant =
     }
   };
 
-  return (
-    <div className="mgr-page">
-      <main className="mgr-main">
-        <div className="mgr-heading">
-          <div className="mgr-heading-left">
-            <FiGrid className="mgr-heading-icon" />
-            <div>
-              <h1>{isEdit ? t('import.editHeading') : t('import.importHeading')}</h1>
-              {isEdit ? (
-                <p><Trans t={t} i18nKey="import.editSubheading" components={{ code: <code /> }} /></p>
-              ) : (
-                <p><Trans t={t} i18nKey="import.importSubheading" values={{ formats: formats.map(format => `.${format}`).join(', ') }} components={{ code: <code /> }} /></p>
-              )}
-            </div>
-          </div>
-        </div>
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    const refusal = importRefusal(file, formats);
+    if (refusal) {
+      setError(common(refusal));
+      if (fileInput.current) fileInput.current.value = '';
+      return;
+    }
+    replaceGuard.guard(() => { void importFile(file); });
+  };
 
-        <div className="mgr-import-drop">
-          <FiUpload size={28} />
-          <p>{busy ? t('import.importing') : isEdit ? t('import.chooseWorkbookJson') : t('import.chooseSpreadsheetFile')}</p>
-          <button className="mgr-import-btn" disabled={busy} onClick={() => fileInput.current?.click()}>
-            {t('import.chooseFile')}
-          </button>
-          <input
-            ref={fileInput}
-            type="file"
-            accept={accept}
-            hidden
-            onChange={(e) => onFile(e.target.files?.[0])}
-          />
-          {error && <p className="mgr-import-error" role="alert">{error}</p>}
+  // Files dropped on the start page.
+  useEffect(() => {
+    const incoming = takeIncomingFiles('spreadsheet');
+    if (incoming?.[0]) void onFile(incoming[0]);
+    // Runs once on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const shownFormats = isEdit ? ['JSON'] : ['XLSX', 'CSV', 'TSV', 'JSON'];
+
+  return (
+    <div className="sa-page">
+      <header className="sa-head">
+        <h1>{isEdit ? t('importPage.editTitle') : t('importPage.title')}</h1>
+        <p>{isEdit ? t('importPage.editText') : t('importPage.text')}</p>
+      </header>
+
+      <div
+        className={`sa-drop${dragOver ? ' is-over' : ''}`}
+        role="group"
+        aria-label={t('importPage.drop')}
+        onDragOver={event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); setDragOver(true); } }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={event => { event.preventDefault(); setDragOver(false); void onFile(event.dataTransfer.files?.[0]); }}
+      >
+        <span className="sa-drop-icon" aria-hidden="true">{isEdit ? <FiCode /> : <FiUploadCloud />}</span>
+        <div>
+          <h2>{busy ? t('import.importing') : t('importPage.drop')}</h2>
+          {!isEdit && <p>{t('importPage.kept')}</p>}
+          <ul className="sa-formats" aria-label={t('importPage.choose')}>
+            {shownFormats.map(format => (
+              <li key={format} className={formats.includes(format.toLowerCase()) ? '' : 'is-locked'}>{format}</li>
+            ))}
+            {!isEdit && <li className="is-soon">XLS · {t('importPage.soon')}</li>}
+          </ul>
         </div>
-      </main>
+        <button type="button" className="sx-btn is-primary" disabled={busy} onClick={() => fileInput.current?.click()}>
+          {t('importPage.choose')}
+        </button>
+        <input ref={fileInput} type="file" accept={accept} hidden onChange={(e) => void onFile(e.target.files?.[0])} />
+      </div>
+      {error && <p className="sa-error" role="alert">{error}</p>}
+      {replaceGuard.element}
     </div>
   );
 };

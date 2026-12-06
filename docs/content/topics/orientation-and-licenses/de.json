@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "orientation-and-licenses",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/documentation-map",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Finde die passende Quelle für Bedienung, Datenverträge und technische Erweiterungen.",
+    "parts": [
+      {
+        "title": "Bedienung nachlesen",
+        "body": "Die In-App-Dokumentation erklärt Arbeitsabläufe im Designer. Nutze Themenbaum, Inhaltsverzeichnis und verwandte Artikel, um passende Anleitungen zu finden."
+      },
+      {
+        "title": "Technische Quellen nutzen",
+        "body": "Schemas, API-Verträge und Repository-Dokumente ergänzen die Anleitungen. Achte darauf, dass Quelle und eingesetzte Produktversion zusammenpassen."
+      },
+      {
+        "title": "Kostenlose Lizenz verlängern und offline nutzen",
+        "body": "Kostenlos bedeutet nicht lizenzfrei. Die kostenlose native Lizenz hat eine signierte Laufzeit von drei Kalendermonaten und keine Kulanz nach dem Ablaufzeitpunkt. Eine spätere Preisumstellung ist damit nicht terminiert.",
+        "instructions": "Öffne im Account die Lizenzübersicht und die Details deiner nativen Lizenz. Prüfe Eigentümer, Produkte, Funktionsrechte und Ablaufzeitpunkt. Noch ausstehende oder prüfbedürftige Ausstellung ist keine aktive Lizenz.\nWenn die kostenlose Verlängerung angeboten und freigeschaltet ist, führe sie ab dem angezeigten Zeitpunkt aus. Lade anschließend die neu ausgestellte Lizenzdatei herunter; der alte Download verlängert sich nicht selbst.\nLade die neue Datei in der nativen Anwendung über deren Lizenzfunktion. Ihre signierten Rechte bestimmen den Umfang; Verlängerung erteilt keine zusätzlichen Funktionen oder Migrationsanbieter.\nDie native Anwendung kann die Signatur und Laufzeit lokal prüfen. Neue lizenzpflichtige Verarbeitung ist am signierten Ablaufzeitpunkt ohne Kulanz gesperrt; für Verlängerung und Download benötigst du die Online-Ausstellung. Das macht den Web-Designer nicht offlinefähig; private Hersteller-Signierschlüssel werden Nutzern nicht ausgehändigt."
+      }
+    ]
+  }
+}

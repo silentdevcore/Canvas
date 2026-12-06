@@ -1,4 +1,5 @@
 import { exerciseDesignerWorkspace } from './designer-workspace-scenario.mjs';
+import { exerciseDocumentationExample } from './documentation-example-scenario.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -77,6 +78,7 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       const templateUrl = `${urls.designer}/pdf/create?templateId=${template.id}`;
       await saved(page); await dismissPanels(page);
       mark('real-login-designer-and-persistence');
+      await exerciseDocumentationExample({ page, urls, mark, templateUrl, output, label });
       const name = 'Connected ' + label + ' document';
       await page.getByRole('button', { name: 'Rename Untitled document' }).click();
       const title = page.getByRole('textbox', { name: 'Document name' }); await title.fill(name); await title.press('Enter');
@@ -125,7 +127,8 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       mark('browser-pdf-download-real-bytes');
       // The preview shares the workspace toolbar; the view switch returns to the design.
       await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
-      await page.getByRole('link', { name: 'PDF with Code', exact: true }).click();
+      await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Code', exact: true }).click();
+      await page.getByRole('button', { name: 'Edit in “PDF with Code”', exact: true }).click();
       await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
       await expect(page.locator('.monaco-editor').first()).toBeVisible();
       await page.getByLabel('Conversion target').selectOption('csharpPdf');
@@ -258,7 +261,7 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       cases.push({ accountType: kind, checks, original: originalProof, renewed: renewedProof,
         apiResponseCount: apiResponses.length, templateId: template.id, noApiResponseMocks: true });
     } catch (error) {
-      writeFileSync(join(output, label + '-failure-diagnostics.json'), JSON.stringify({ browserErrors, apiResponses }, null, 2));
+      writeFileSync(join(output, label + '-failure-diagnostics.json'), JSON.stringify({ checks, browserErrors, apiResponses }, null, 2));
       await page.screenshot({ path: join(output, label + '-failure.png'), fullPage: true }).catch(() => {});
       throw new Error(label + '/' + checks.at(-1) + ': ' + error.message);
     } finally { await context.close(); }

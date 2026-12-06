@@ -1,4 +1,4 @@
-import React, { useId, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheckCircle, FiClock, FiFileText, FiHelpCircle, FiSend, FiUploadCloud, FiX } from 'react-icons/fi';
@@ -9,6 +9,7 @@ import { detectMigrationSource } from '@/features/migrations/detectSource';
 import { bytesToBase64, startsWithZipSignature } from '@/features/migrations/sourceFiles';
 import { handOverMigrationSource, migrationWorkspaceUrl } from '@/features/migrations/sourceHandoff';
 import { areaForCapability, frameworkAccess } from './migrationAreas';
+import { takeIncomingFiles } from '@/features/home/incomingFiles';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -77,6 +78,14 @@ const MigrationDropZone: React.FC<Props> = ({ providers, approvals }) => {
       setError(t('errors.couldNotReadFile', { fileName: file.name }));
     }
   };
+
+  // Files dropped on the start page.
+  useEffect(() => {
+    const incoming = takeIncomingFiles('migration');
+    if (incoming?.[0]) void readFile(incoming[0]);
+    // Runs once on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const openWorkspace = () => {
     if (!selected || !area?.route || !dropped) return;

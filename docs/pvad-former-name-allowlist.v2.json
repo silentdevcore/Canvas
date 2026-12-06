@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-11-14",
+  "reviewedAt": "2026-11-29",
   "decision": "checklists/PVAD.Legacy-Name-Retirement.md",
   "rule": "Every tracked or untracked non-ignored file containing the former short or expanded product name must be listed by exact path. Pinned reasons must keep their exact bytes.",
   "entries": [
@@ -163,6 +163,11 @@
       "path": "designer-simples/syncfustion/resources-master/video-tutorial/Reports/map-report.rdl",
       "reason": "third-party-bytes",
       "sha256": "cbd90680c7950a6a864a47e42e36ca78af5808187946d7f47aaf7ac78e388707"
+    },
+    {
+      "path": "docs/design/create-pdf-precision-concept.png",
+      "reason": "third-party-bytes",
+      "sha256": "a875ee79f5ee433c5cacf58af8629cac30dfa8efabed35910355f4b091075ac3"
     },
     {
       "path": "docs/fixtures/native-projects/SHA256SUMS",

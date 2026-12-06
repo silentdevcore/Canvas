@@ -2,11 +2,11 @@ import { displayDiagnosticCode, displaySystemMessage } from '@/utils/presentatio
 import React, { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '@/i18n';
-import { SUPPORTED_LANGUAGES } from '@/i18n';
 import { PDFDocument as PdfLibDocument } from 'pdf-lib';
 import { Document, Page } from 'react-pdf';
 import type { PDFDocumentProxy, TextItem, TextMarkedContent } from 'pdfjs-dist/types/src/display/api';
 import {
+  FiChevronDown,
   FiChevronLeft,
   FiChevronRight,
   FiColumns,
@@ -15,11 +15,12 @@ import {
   FiEyeOff,
   FiFileText,
   FiImage,
+  FiInfo,
   FiLink,
   FiLock,
-  FiMaximize2,
   FiMessageSquare,
   FiMinus,
+  FiMousePointer,
   FiPenTool,
   FiPrinter,
   FiCircle,
@@ -35,6 +36,7 @@ import {
   FiUpload,
   FiZoomIn,
   FiZoomOut,
+  FiX,
 } from 'react-icons/fi';
 import {
   STAMP_LABELS,
@@ -64,6 +66,7 @@ import { convertPdfA2b, inspectPdfTrust, PdfTrustOperationError, preflightPdfA2b
 import { TrustStatusBadge } from './TrustStatusBadge';
 import { extractEInvoice, inspectEInvoices, type EInvoiceAttachmentSummary } from './eInvoiceApi';
 import { notify } from '@/notifications/toast';
+import { useDialogFocus } from '@/components/Templates/useDialogFocus';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 
@@ -255,6 +258,103 @@ const annotationBoundsFromQuads = (quadPoints: MarkupQuadPoint[]): Pick<PdfAnnot
   };
 };
 
+type ViewerPanel = 'search' | 'review' | 'forms' | 'trust' | 'info';
+
+interface OutlineEntry {
+  id: string;
+  title: string;
+  depth: number;
+  dest: unknown;
+  pageNumber: number | null;
+}
+
+interface SignatureRect {
+  /** Fractions of the page (0..1), measured from the top-left corner. */
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/** Page number of an outline destination, or null when it cannot be resolved. */
+async function resolveDestinationPage(doc: PDFDocumentProxy, dest: unknown): Promise<number | null> {
+  try {
+    const explicit = typeof dest === 'string' ? await doc.getDestination(dest) : dest;
+    if (!Array.isArray(explicit) || explicit.length === 0) return null;
+    const target = explicit[0];
+    if (typeof target === 'number') return target + 1;
+    if (target && typeof target === 'object') return (await doc.getPageIndex(target as Parameters<PDFDocumentProxy['getPageIndex']>[0])) + 1;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const AUTO_INSPECT_KEY = 'pvad.pdfViewer.autoInspect.v1';
+
+function readAutoInspect(): boolean {
+  try {
+    return window.localStorage.getItem(AUTO_INSPECT_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+export function formatBytes(bytes: number, locale: string): string {
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit += 1;
+  }
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: unit === 0 ? 0 : 1 }).format(value)} ${units[unit]}`;
+}
+
+/** Modal frame: backdrop, focus kept inside, Escape closes. */
+const ViewerDialog: React.FC<{ className?: string; label: string; onClose: () => void; children: React.ReactNode }> = ({ className, label, onClose, children }) => {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useDialogFocus(ref, onClose);
+  return (
+    <div className="pdfv-modal-root">
+      <div className="pdfv-modal-backdrop" onClick={onClose} aria-hidden="true" />
+      <div ref={ref} className={className ? `pdfv-modal ${className}` : 'pdfv-modal'} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+/** A page thumbnail that renders only once it scrolls near the visible part of the list. */
+const LazyThumbnail: React.FC<{ pageNumber: number; loadingLabel: string }> = ({ pageNumber, loadingLabel }) => {
+  const holderRef = useRef<HTMLSpanElement | null>(null);
+  const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined' || pageNumber <= 6);
+  useEffect(() => {
+    if (visible || !holderRef.current) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '400px' });
+    observer.observe(holderRef.current);
+    return () => observer.disconnect();
+  }, [visible]);
+  return (
+    <span ref={holderRef} className="pdfv-thumb-holder">
+      {visible ? (
+        <Page
+          pageNumber={pageNumber}
+          width={104}
+          renderTextLayer={false}
+          renderAnnotationLayer={false}
+          loading={<span className="pdfv-thumb-loading">{loadingLabel}</span>}
+        />
+      ) : <span className="pdfv-thumb-loading">{loadingLabel}</span>}
+    </span>
+  );
+};
+
 const PdfViewer: React.FC<PdfViewerProps> = ({
   initialSource = null,
   initialPageNumber = 1,
@@ -278,8 +378,17 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   const [pageInput, setPageInput] = useState(String(Math.max(1, Math.trunc(initialPageNumber))));
   const [zoom, setZoom] = useState(1);
   const [fitMode, setFitMode] = useState<PdfViewerFitMode>(initialFitMode);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [searchPanelOpen, setSearchPanelOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(() => typeof window === 'undefined' || !window.matchMedia || !window.matchMedia('(max-width: 900px)').matches);
+  const [activePanel, setActivePanel] = useState<ViewerPanel | null>(null);
+  const [sidebarTab, setSidebarTab] = useState<'pages' | 'outline'>('pages');
+  const [outline, setOutline] = useState<OutlineEntry[]>([]);
+  const [autoInspect, setAutoInspect] = useState(readAutoInspect);
+  const [signDialogOpen, setSignDialogOpen] = useState(false);
+  const [signStep, setSignStep] = useState(1);
+  const [signPage, setSignPage] = useState(1);
+  const [signRect, setSignRect] = useState<SignatureRect | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [pageSizeLabel, setPageSizeLabel] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [caseSensitive, setCaseSensitive] = useState(false);
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
@@ -293,7 +402,6 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   const [printError, setPrintError] = useState<string | null>(null);
   const [downloadPending, setDownloadPending] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
-  const [trustPanelOpen, setTrustPanelOpen] = useState(false);
   const [trustReport, setTrustReport] = useState<PdfTrustReport | null>(null);
   const [trustLoading, setTrustLoading] = useState(false);
   const [trustError, setTrustError] = useState<{ kind: PdfTrustFailureKind; message: string } | null>(null);
@@ -313,7 +421,6 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   const [signingVisible, setSigningVisible] = useState(false);
   const [signingBusy, setSigningBusy] = useState(false);
   const [signingStatus, setSigningStatus] = useState<string | null>(null);
-  const [reviewPanelOpen, setReviewPanelOpen] = useState(false);
   const [reviewTool, setReviewTool] = useState<ReviewTool>('view');
   const [annotations, setAnnotations] = useState<PdfAnnotation[]>(initialAnnotations);
   const [selectedAnnotationId, setSelectedAnnotationId] = useState<string | null>(null);
@@ -330,11 +437,13 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   const [redactedResult, setRedactedResult] = useState<Blob | null>(null);
   const [redactionCompareOpen, setRedactionCompareOpen] = useState(false);
   const [redactionBusy, setRedactionBusy] = useState(false);
-  const [formPanelOpen, setFormPanelOpen] = useState(false);
   const [formFields, setFormFields] = useState<PdfFormFieldInfo[]>([]);
   const [formStatus, setFormStatus] = useState<string | null>(null);
   const [flattenFormFields, setFlattenFormFields] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const openMenuRef = useRef<HTMLDetailsElement | null>(null);
+  const signDialogRef = useRef<HTMLFormElement | null>(null);
+  const signDragRef = useRef<{ x: number; y: number } | null>(null);
   const pageStackRef = useRef<HTMLDivElement | null>(null);
   const eventIdRef = useRef(0);
   const annotationInteractionRef = useRef<AnnotationInteraction | null>(null);
@@ -350,6 +459,10 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   const currentPageBoxAnnotations = currentPageAnnotations.filter(annotation => annotation.type !== 'ink');
   const selectedAnnotation = annotations.find(annotation => annotation.id === selectedAnnotationId) ?? null;
   const documentId = useMemo(() => documentIdFromSource(source), [source]);
+  const reviewPanelOpen = activePanel === 'review';
+  const reviewOpen = reviewPanelOpen;
+  const sourceSize = source?.file instanceof File ? source.file.size : null;
+  const ui = useCallback((key: string, options?: Record<string, unknown>) => t(`ui.${key}`, options ?? {}), [t]);
   const labels = {
     openPdf: t('openPdf'),
     openUrl: t('openUrl'),
@@ -662,6 +775,53 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   }, [applyFitMode, fitMode, numPages]);
 
   useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === 'undefined' || fitMode === 'custom') return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => { void applyFitMode(fitMode); });
+    });
+    observer.observe(stage);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  }, [applyFitMode, fitMode, pdfDoc]);
+
+  // Outline (bookmarks) and page size of the loaded document.
+  useEffect(() => {
+    let active = true;
+    setOutline([]);
+    setPageSizeLabel(null);
+    if (!pdfDoc) return;
+    void (async () => {
+      try {
+        const page = await pdfDoc.getPage(1);
+        const viewport = page.getViewport({ scale: 1 });
+        const mm = (points: number) => Math.round(points / 72 * 25.4);
+        if (active) setPageSizeLabel(`${mm(viewport.width)} × ${mm(viewport.height)} mm`);
+      } catch {
+        // The size is informational only.
+      }
+      try {
+        const items = await pdfDoc.getOutline();
+        const flat: OutlineEntry[] = [];
+        const walk = (nodes: Array<{ title: string; dest: unknown; items?: unknown[] }>, depth: number) => {
+          nodes.forEach(node => {
+            if (flat.length >= 500) return;
+            flat.push({ id: `${depth}-${flat.length}`, title: node.title || '-', depth, dest: node.dest, pageNumber: null });
+            if (Array.isArray(node.items) && node.items.length > 0) walk(node.items as typeof nodes, depth + 1);
+          });
+        };
+        walk((items ?? []) as Array<{ title: string; dest: unknown; items?: unknown[] }>, 0);
+        const resolved = await Promise.all(flat.map(async entry => ({ ...entry, pageNumber: await resolveDestinationPage(pdfDoc, entry.dest) })));
+        if (active) setOutline(resolved);
+      } catch {
+        if (active) setOutline([]);
+      }
+    })();
+    return () => { active = false; };
+  }, [pdfDoc]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (isEditableTarget(event.target)) {
         return;
@@ -697,7 +857,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
 
       if (event.key === '/') {
         event.preventDefault();
-        setSearchPanelOpen(true);
+        setActivePanel('search');
         window.setTimeout(() => {
           document.querySelector<HTMLInputElement>('.pdfv-search-form input')?.focus();
         }, 0);
@@ -709,7 +869,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
         event.preventDefault();
         setSelectedAnnotationId(null);
         setPrintDialogOpen(false);
-        setSearchPanelOpen(false);
+        setActivePanel(previous => (previous === 'search' ? null : previous));
         emitViewerEvent('keyboard:escape');
         return;
       }
@@ -1019,10 +1179,11 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   }, [emitViewerEvent, getSourceBytes, labels.eInvoiceFailed, labels.invalidPdf, labels.trustFailed, source]);
 
   useEffect(() => {
-    if (reviewPanelOpen && canInspectTrust && source && !trustReport && !trustLoading && !trustError) {
+    // Automatic checks wait until the PDF has loaded, so an unreadable file is not sent to the service.
+    if ((reviewPanelOpen || (autoInspect && pdfDoc)) && canInspectTrust && source && !trustReport && !trustLoading && !trustError) {
       void runTrustInspection();
     }
-  }, [canInspectTrust, reviewPanelOpen, runTrustInspection, source, trustError, trustLoading, trustReport]);
+  }, [autoInspect, canInspectTrust, pdfDoc, reviewPanelOpen, runTrustInspection, source, trustError, trustLoading, trustReport]);
 
   const sourceFile = useCallback(async (): Promise<File> => {
     const bytes = await getSourceBytes();
@@ -1087,6 +1248,21 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
     }
   }, [allowSignatureInvalidation, complianceProfile, emitViewerEvent, labels.trustFailed, source, sourceFile]);
 
+  /** The box drawn in the signing dialog, converted to PDF points (origin bottom-left). */
+  const signatureRectangleInPoints = useCallback(async () => {
+    if (!pdfDoc || !signRect) return undefined;
+    const page = await pdfDoc.getPage(clamp(signPage, 1, pdfDoc.numPages));
+    const [x0, y0, x1, y1] = page.view;
+    const width = x1 - x0;
+    const height = y1 - y0;
+    return {
+      x: x0 + signRect.left * width,
+      y: y0 + (1 - signRect.top - signRect.height) * height,
+      width: signRect.width * width,
+      height: signRect.height * height,
+    };
+  }, [pdfDoc, signPage, signRect]);
+
   const runPdfSigning = useCallback(async () => {
     if (!signingCertificate) {
       setSigningStatus(labels.signingCertificateRequired);
@@ -1103,7 +1279,8 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
         fieldName: signingFieldName,
         reason: signingReason,
         visible: signingVisible,
-        pageNumber: currentPage,
+        pageNumber: signingVisible ? signPage : currentPage,
+        rectangle: signingVisible ? await signatureRectangleInPoints() : undefined,
       });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -1123,7 +1300,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
     } finally {
       setSigningBusy(false);
     }
-  }, [currentPage, emitViewerEvent, labels.signingCertificateRequired, labels.signingComplete, labels.trustFailed, signingCertificate, signingFieldName, signingPassword, signingProfile, signingReason, signingVisible, source?.name, sourceFile, trustFailureLabel]);
+  }, [currentPage, emitViewerEvent, labels.signingCertificateRequired, labels.signingComplete, labels.trustFailed, signPage, signatureRectangleInPoints, signingCertificate, signingFieldName, signingPassword, signingProfile, signingReason, signingVisible, source?.name, sourceFile, trustFailureLabel]);
 
   useEffect(() => {
     trustInspectionAbortRef.current?.abort();
@@ -1983,453 +2160,453 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
     return `${searchResults.length} ${searchResults.length === 1 ? labels.result : labels.results}`;
   }, [isSearching, labels, searchQuery, searchResults.length]);
 
-  return (
-    <main className="pdfv-shell">
-        <section className="pdfv-toolbar" aria-label="PDF viewer toolbar">
-          <div className="pdfv-source-group">
-            <label className="pdfv-button pdfv-button-primary">
-              <FiUpload />
-              <span>{labels.openPdf}</span>
+  const togglePanel = (panel: ViewerPanel) => {
+    setActivePanel(previous => (previous === panel ? null : panel));
+    if (panel === 'search') {
+      window.setTimeout(() => document.querySelector<HTMLInputElement>('.pdfv-search-form input')?.focus(), 0);
+    }
+  };
+
+  const closeMenus = () => {
+    document.querySelectorAll<HTMLDetailsElement>('.pdfv-menu[open]').forEach(menu => { menu.open = false; });
+  };
+
+  const changeAutoInspect = (enabled: boolean) => {
+    setAutoInspect(enabled);
+    try {
+      window.localStorage.setItem(AUTO_INSPECT_KEY, enabled ? 'on' : 'off');
+    } catch {
+      // The choice then lasts for this visit only.
+    }
+  };
+
+  const openSignDialog = () => {
+    setSignStep(1);
+    setSignPage(currentPage);
+    setSigningStatus(null);
+    setSignDialogOpen(true);
+  };
+
+  const panelTitle = activePanel === 'search' ? labels.search
+    : activePanel === 'review' ? labels.review
+      : activePanel === 'forms' ? labels.formFields
+        : activePanel === 'trust' ? ui('checkTitle')
+          : ui('info');
+
+  type CheckState = 'ok' | 'warn' | 'bad' | 'none';
+  const stateOf = (status: PdfTrustStatus): CheckState => (
+    status === 0 ? 'ok' : status === 1 ? 'bad' : status === 4 ? 'none' : 'warn'
+  );
+  const worst = (states: CheckState[]): CheckState => (
+    states.includes('bad') ? 'bad' : states.includes('warn') ? 'warn' : states.includes('ok') ? 'ok' : 'none'
+  );
+
+  const checkRows = (report: PdfTrustReport) => {
+    const risk = report.risk;
+    const riskCount = risk
+      ? risk.javaScriptActionCount + risk.launchActionCount + risk.embeddedFileCount + risk.fileAttachmentCount + risk.richMediaCount + risk.xfaFormCount
+      : 0;
+    const xmlInvoices = eInvoices.filter(item => item.isXml);
+    const signatureState = report.signatures.length === 0
+      ? 'none' as CheckState
+      : worst(report.signatures.flatMap(signature => [
+        signature.status, signature.integrityStatus, signature.coverageStatus,
+        signature.certificateStatus, signature.revocationStatus, signature.timestampStatus,
+      ].map(stateOf)));
+    return [
+      { key: 'structure', label: labels.structure, state: stateOf(report.structureStatus), detail: [report.pdfVersion ? `PDF ${report.pdfVersion}` : null, ui('revisionsCount', { count: report.revisionCount })].filter(Boolean).join(' · ') },
+      { key: 'signatures', label: labels.signatures, state: signatureState, detail: report.signatures.length === 0 ? ui('noneFound') : ui('signaturesCount', { count: report.signatures.length }) },
+      { key: 'encryption', label: labels.encryption, state: report.encryption.isEncrypted ? stateOf(report.encryption.status) : 'none' as CheckState, detail: report.encryption.isEncrypted ? (report.encryption.algorithm ?? labels.encryption) : ui('noneFound') },
+      { key: 'pdfa', label: ui('archivingPdfA'), state: report.pdfA.isClaimed ? stateOf(report.pdfA.status) : 'none' as CheckState, detail: report.pdfA.isClaimed ? (report.pdfA.profile ?? 'PDF/A') : ui('notClaimed') },
+      { key: 'pdfua', label: ui('accessibility'), state: report.pdfUa.isClaimed ? stateOf(report.pdfUa.status) : 'none' as CheckState, detail: report.pdfUa.isClaimed ? (report.pdfUa.profile ?? 'PDF/UA') : ui('notClaimed') },
+      { key: 'risk', label: labels.riskyContent, state: risk ? stateOf(risk.status) : 'none' as CheckState, detail: risk ? (riskCount === 0 ? ui('noneFound') : ui('riskCount', { count: riskCount })) : ui('notChecked') },
+      { key: 'einvoice', label: labels.eInvoices, state: xmlInvoices.length > 0 ? (xmlInvoices.some(item => item.conformanceStatus === 'invalid') ? 'bad' : 'ok') as CheckState : 'none' as CheckState, detail: eInvoiceLoading ? labels.eInvoiceInspecting : xmlInvoices.length > 0 ? xmlInvoices.map(item => item.standard ?? item.fileName).join(', ') : ui('noneFound') },
+    ];
+  };
+
+  const verdictState: CheckState = trustReport
+    ? worst([stateOf(trustReport.status), ...checkRows(trustReport).map(row => row.state)])
+    : trustError ? 'bad' : 'none';
+
+  const renderVerdict = (report: PdfTrustReport) => {
+    const rows = checkRows(report);
+    const attention = rows.filter(row => row.state === 'warn' || row.state === 'bad').length;
+    const state = worst([stateOf(report.status), ...rows.map(row => row.state)]);
+    return (
+      <div className="pdfv-verdict" data-state={state} role="status">
+        <span className="pdfv-verdict-icon" aria-hidden="true">{state === 'ok' || state === 'none' ? '✓' : '!'}</span>
+        <div>
+          <strong>{state === 'bad' ? ui('verdictBad') : state === 'warn' ? ui('verdictWarn', { count: Math.max(1, attention) }) : ui('verdictOk')}</strong>
+          <small>{attention > 0 ? rows.filter(row => row.state === 'warn' || row.state === 'bad').map(row => row.label).join(' · ') : ui('verdictOkHint')}</small>
+        </div>
+      </div>
+    );
+  };
+
+  const renderCheckRows = (report: PdfTrustReport) => (
+    <ul className="pdfv-check-rows">
+      {checkRows(report).map(row => (
+        <li key={row.key} data-state={row.state}>
+          <span className="pdfv-check-dot" aria-hidden="true">{row.state === 'ok' ? '✓' : row.state === 'none' ? '–' : '!'}</span>
+          <span><strong>{row.label}</strong><small>{row.detail}</small></span>
+          <span className="sr-only">{row.state === 'ok' ? ui('stateOk') : row.state === 'warn' ? ui('stateWarn') : row.state === 'bad' ? ui('stateBad') : ui('stateNone')}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const annotationGroups = useMemo(() => {
+    const pages = new Map<number, PdfAnnotation[]>();
+    [...annotations].sort((a, b) => a.pageNumber - b.pageNumber || a.yPct - b.yPct).forEach(annotation => {
+      pages.set(annotation.pageNumber, [...(pages.get(annotation.pageNumber) ?? []), annotation]);
+    });
+    return [...pages.entries()].map(([pageNumber, items]) => ({ pageNumber, items }));
+  }, [annotations]);
+
+  const annotationTypeLabel = (type: PdfAnnotation['type']): string => ({
+    note: labels.note, freeText: labels.text, stamp: labels.stamp, image: labels.image, redaction: labels.redact,
+    line: labels.line, rectangle: labels.rect, circle: labels.circle, ink: labels.ink, highlight: labels.highlight,
+    underline: labels.underline, strikeout: labels.strike,
+  } as Record<string, string>)[type] ?? type;
+
+  const openOutlineItem = async (item: OutlineEntry) => {
+    const pageNumber = item.pageNumber ?? (pdfDoc ? await resolveDestinationPage(pdfDoc, item.dest) : null);
+    if (pageNumber) goToPage(pageNumber);
+  };
+
+  const toolButton = (tool: ReviewTool, icon: React.ReactNode, label: string) => (
+    <button
+      key={tool}
+      type="button"
+      className={reviewTool === tool ? 'is-active' : ''}
+      aria-pressed={reviewTool === tool}
+      aria-label={label}
+      title={label}
+      onClick={() => setReviewTool(tool)}
+    >
+      {icon}
+    </button>
+  );
+
+  const renderReviewToolbar = () => (
+    <div className="pdfv-floating-tools" role="toolbar" aria-label={ui('annotationTools')}>
+      {toolButton('view', <FiMousePointer aria-hidden="true" />, labels.view)}
+      {canAnnotate && (
+        <>
+          <span className="pdfv-tool-sep" aria-hidden="true" />
+          {toolButton('highlight', <FiEdit3 aria-hidden="true" />, labels.highlight)}
+          {toolButton('underline', <FiUnderline aria-hidden="true" />, labels.underline)}
+          {toolButton('strikeout', <span className="pdfv-strike-icon" aria-hidden="true">S</span>, labels.strike)}
+          <span className="pdfv-tool-sep" aria-hidden="true" />
+          {toolButton('note', <FiMessageSquare aria-hidden="true" />, labels.note)}
+          {toolButton('freeText', <FiType aria-hidden="true" />, labels.text)}
+          <span className="pdfv-tool-sep" aria-hidden="true" />
+          {toolButton('line', <FiMinus aria-hidden="true" />, labels.line)}
+          {toolButton('rectangle', <FiSquare aria-hidden="true" />, labels.rect)}
+          {toolButton('circle', <FiCircle aria-hidden="true" />, labels.circle)}
+          {toolButton('ink', <FiPenTool aria-hidden="true" />, labels.ink)}
+          {toolButton('inkEraser', <FiTrash2 aria-hidden="true" />, labels.eraser)}
+          <span className="pdfv-tool-sep" aria-hidden="true" />
+          {toolButton('stamp', <FiTag aria-hidden="true" />, labels.stamp)}
+          <label className={reviewTool === 'image' ? 'pdfv-tool-file is-active' : 'pdfv-tool-file'} title={labels.image}>
+            <FiImage aria-hidden="true" />
+            <span className="sr-only">{labels.image}</span>
+            <input
+              className="sr-only"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={event => {
+                void selectImageAnnotationFile(event.target.files?.[0] ?? null);
+                event.target.value = '';
+              }}
+            />
+          </label>
+        </>
+      )}
+      {canRedact && (
+        <>
+          <span className="pdfv-tool-sep" aria-hidden="true" />
+          <button
+            type="button"
+            className={reviewTool === 'redaction' ? 'is-active pdfv-tool-text' : 'pdfv-tool-text'}
+            aria-pressed={reviewTool === 'redaction'}
+            aria-label={labels.redact}
+            title={labels.redact}
+            onClick={() => setReviewTool('redaction')}
+          >
+            <FiEyeOff aria-hidden="true" /><span>{labels.redact}</span>
+          </button>
+        </>
+      )}
+      {reviewTool === 'stamp' && (
+        <div className="pdfv-tool-options">
+          <label className="pdfv-stamp-select">
+            <span>{labels.stamp}</span>
+            <select value={selectedStamp} onChange={event => setSelectedStamp(event.target.value as StampLabel)}>
+              {STAMP_LABELS.map(label => (
+                <option key={label} value={label}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label className="pdfv-author-input pdfv-stamp-text-input">
+            <span>{labels.custom}</span>
+            <input value={customStampText} maxLength={48} placeholder={selectedStamp} onChange={event => setCustomStampText(event.target.value)} />
+          </label>
+        </div>
+      )}
+      {reviewTool !== 'view' && <p className="pdfv-tool-hint">{ui(`toolHint.${reviewTool}`)}</p>}
+    </div>
+  );
+
+  const beginSignatureBox = (event: React.PointerEvent<HTMLDivElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = clamp((event.clientX - box.left) / box.width, 0, 1);
+    const y = clamp((event.clientY - box.top) / box.height, 0, 1);
+    signDragRef.current = { x, y };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    setSignRect({ left: x, top: y, width: 0, height: 0 });
+  };
+
+  const moveSignatureBox = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = signDragRef.current;
+    if (!start) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = clamp((event.clientX - box.left) / box.width, 0, 1);
+    const y = clamp((event.clientY - box.top) / box.height, 0, 1);
+    setSignRect({ left: Math.min(start.x, x), top: Math.min(start.y, y), width: Math.abs(x - start.x), height: Math.abs(y - start.y) });
+  };
+
+  const endSignatureBox = () => {
+    signDragRef.current = null;
+    setSignRect(rect => (rect && (rect.width < 0.04 || rect.height < 0.02) ? null : rect));
+  };
+
+  const renderSignDialog = () => (
+    <ViewerDialog className="pdfv-sign-dialog" label={labels.signPdf} onClose={() => setSignDialogOpen(false)}>
+      <form
+        ref={signDialogRef}
+        className="pdfv-signing-panel"
+        onSubmit={event => {
+          event.preventDefault();
+          if (signStep < 3) {
+            setSignStep(step => step + 1);
+            return;
+          }
+          void runPdfSigning();
+        }}
+      >
+        <header className="pdfv-modal-header">
+          <h2>{labels.signPdf}</h2>
+          <button className="pdfv-icon-button" type="button" onClick={() => setSignDialogOpen(false)} aria-label={labels.close} title={labels.close}>
+            <FiX aria-hidden="true" />
+          </button>
+        </header>
+        <ol className="pdfv-steps">
+          {[ui('signStepCertificate'), ui('signStepPlacement'), ui('signStepConfirm')].map((label, index) => (
+            <li key={label} className={signStep === index + 1 ? 'is-active' : signStep > index + 1 ? 'is-done' : ''} aria-current={signStep === index + 1 ? 'step' : undefined}>
+              <b>{signStep > index + 1 ? '✓' : index + 1}</b><span>{label}</span>
+            </li>
+          ))}
+        </ol>
+
+        {signStep === 1 && (
+          <div className="pdfv-sign-step">
+            <label>
+              <span>{labels.signingCertificate}</span>
               <input
-                className="sr-only"
+                key={signingCertificate?.name ?? 'empty-certificate'}
                 type="file"
-                accept="application/pdf,.pdf"
-                onChange={event => openLocalFile(event.target.files?.[0] ?? null)}
+                accept=".p12,.pfx,application/x-pkcs12"
+                onChange={event => setSigningCertificate(event.target.files?.[0] ?? null)}
+                disabled={signingBusy}
               />
             </label>
-
-            <form className="pdfv-url-form" onSubmit={openUrl}>
-              <FiLink aria-hidden="true" />
-              <input
-                type="url"
-                value={urlInput}
-                placeholder="https://example.com/file.pdf"
-                onChange={event => setUrlInput(event.target.value)}
-                aria-label={labels.pdfUrl}
-              />
-              <button type="submit" className="pdfv-button">{labels.openUrl}</button>
-            </form>
+            {signingCertificate && <p className="pdfv-panel-note">{signingCertificate.name}</p>}
+            <label>
+              <span>{labels.signingPassword}</span>
+              <input type="password" value={signingPassword} onChange={event => setSigningPassword(event.target.value)} autoComplete="off" disabled={signingBusy} />
+            </label>
+            <small>{labels.signingPrivacy}</small>
           </div>
-
-          <div className="pdfv-tool-group" aria-label="Viewer controls">
-            <button className="pdfv-icon-button" type="button" onClick={() => setSidebarOpen(value => !value)} title={labels.thumbnails}>
-              <FiSidebar />
-            </button>
-            <button className="pdfv-icon-button" type="button" onClick={() => setSearchPanelOpen(value => !value)} title={labels.search}>
-              <FiSearch />
-            </button>
-            <button className="pdfv-icon-button" type="button" onClick={() => goToPage(currentPage - 1)} disabled={currentPage <= 1} title={labels.previousPage}>
-              <FiChevronLeft />
-            </button>
-            <label className="pdfv-page-jump">
-              <span className="sr-only">{labels.pageNumber}</span>
-              <input
-                value={pageInput}
-                inputMode="numeric"
-                onChange={event => setPageInput(event.target.value)}
-                onBlur={commitPageInput}
-                onKeyDown={event => {
-                  if (event.key === 'Enter') {
-                    commitPageInput();
-                  }
-                }}
-                disabled={!numPages}
-              />
-              <span>/ {numPages || '-'}</span>
-            </label>
-            <button className="pdfv-icon-button" type="button" onClick={() => goToPage(currentPage + 1)} disabled={!numPages || currentPage >= numPages} title={labels.nextPage}>
-              <FiChevronRight />
-            </button>
-            <button className="pdfv-icon-button" type="button" onClick={() => changeZoom(-0.1)} disabled={!source} title={labels.zoomOut}>
-              <FiZoomOut />
-            </button>
-            <span className="pdfv-zoom-value">{Math.round(zoom * 100)}%</span>
-            <button className="pdfv-icon-button" type="button" onClick={() => changeZoom(0.1)} disabled={!source} title={labels.zoomIn}>
-              <FiZoomIn />
-            </button>
-            <button className={fitMode === 'page' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setFitMode('page')} disabled={!source}>
-              <FiMaximize2 />
-              <span>{labels.fitPage}</span>
-            </button>
-            <button className={fitMode === 'width' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setFitMode('width')} disabled={!source}>
-              <FiColumns />
-              <span>{labels.fitWidth}</span>
-            </button>
-            {canDownload && (
-              <button className="pdfv-icon-button" type="button" onClick={() => void downloadCurrentPdf()} disabled={!source || downloadPending} title={downloadError ?? labels.download} aria-busy={downloadPending}>
-                <FiDownload />
-              </button>
-            )}
-            {canPrint && (
-              <button className="pdfv-icon-button" type="button" onClick={() => setPrintDialogOpen(true)} disabled={!source} title={labels.print}>
-                <FiPrinter />
-              </button>
-            )}
-            {(canAnnotate || canRedact) && (
-              <button className={reviewPanelOpen ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewPanelOpen(value => !value)} disabled={!source} aria-label={labels.review} title={labels.review}>
-                <FiEdit3 />
-                <span>{labels.review}</span>
-              </button>
-            )}
-            {canFillForms && (
-              <button className={formPanelOpen ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setFormPanelOpen(value => !value)} disabled={!source}>
-                <FiFileText />
-                <span>{labels.forms}</span>
-              </button>
-            )}
-            {canInspectTrust && (
-              <button className={trustPanelOpen ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setTrustPanelOpen(value => !value)} disabled={!source} aria-label={labels.trust} title={labels.trust}>
-                <FiShield />
-                <span>{labels.trust}</span>
-              </button>
-            )}
-            <label className="pdfv-stamp-select">
-              <span>{labels.language}</span>
-              <select value={i18n.language} onChange={event => i18n.changeLanguage(event.target.value)}>
-                {SUPPORTED_LANGUAGES.map(code => (
-                  <option key={code} value={code}>{code.toUpperCase()}</option>
-                ))}
-              </select>
-            </label>
-            {downloadError && <span className="pdfv-action-error" role="alert">{downloadError}</span>}
-          </div>
-        </section>
-
-        {trustPanelOpen && (
-          <section className="pdfv-trust-panel" aria-label={labels.trust}>
-            <div className="pdfv-trust-header">
-              <div>
-                <strong>{labels.trust}</strong>
-                <span>{trustReport ? `SHA-256 ${trustReport.sha256.slice(0, 16)}...` : labels.trustEmpty}</span>
-              </div>
-              <button className="pdfv-button" type="button" onClick={() => void runTrustInspection()} disabled={!source || trustLoading} aria-label={trustLoading ? labels.trustLoading : labels.inspectTrust}>
-                <FiShield />
-                <span>{trustLoading ? labels.trustLoading : labels.inspectTrust}</span>
-              </button>
-            </div>
-            {trustLoading && (
-              <div className="pdfv-trust-operation" role="status" aria-live="polite">
-                <span>{labels.trustLoading}</span>
-                <button className="pdfv-button" type="button" onClick={() => trustInspectionAbortRef.current?.abort()}>
-                  {labels.trustCancel}
-                </button>
-              </div>
-            )}
-            {trustError && (
-              <div className="pdfv-trust-error" role="alert" data-failure={trustError.kind}>
-                <strong>{trustFailureLabel(trustError.kind)}</strong>
-                <span>{displaySystemMessage(trustError.message)}</span>
-                {trustError.kind !== 'cancelled' && (
-                  <button className="pdfv-button" type="button" onClick={() => void runTrustInspection()}>
-                    {labels.trustRetry}
-                  </button>
-                )}
-              </div>
-            )}
-            {canSign && (
-              <form
-                className="pdfv-signing-panel"
-                onSubmit={event => {
-                  event.preventDefault();
-                  void runPdfSigning();
-                }}
-              >
-                <strong>{labels.signPdf}</strong>
-                <label>
-                  <span>{labels.signingCertificate}</span>
-                  <input
-                    key={signingCertificate?.name ?? 'empty-certificate'}
-                    type="file"
-                    accept=".p12,.pfx,application/x-pkcs12"
-                    onChange={event => setSigningCertificate(event.target.files?.[0] ?? null)}
-                    disabled={signingBusy}
-                  />
-                </label>
-                <label>
-                  <span>{labels.signingPassword}</span>
-                  <input type="password" value={signingPassword} onChange={event => setSigningPassword(event.target.value)} autoComplete="off" disabled={signingBusy} />
-                </label>
-                <label>
-                  <span>{labels.signingProfile}</span>
-                  <select value={signingProfile} onChange={event => setSigningProfile(event.target.value as PdfPadesProfile)} disabled={signingBusy}>
-                    <option value="BaselineB">PAdES B-B</option>
-                    <option value="BaselineT">PAdES B-T</option>
-                    <option value="BaselineLT">PAdES B-LT</option>
-                    <option value="BaselineLTA">PAdES B-LTA</option>
-                  </select>
-                </label>
-                <label>
-                  <span>{labels.signingFieldName}</span>
-                  <input value={signingFieldName} maxLength={128} onChange={event => setSigningFieldName(event.target.value)} disabled={signingBusy} />
-                </label>
-                <label>
-                  <span>{labels.signingReason}</span>
-                  <input value={signingReason} maxLength={256} onChange={event => setSigningReason(event.target.value)} disabled={signingBusy} />
-                </label>
-                <label className="pdfv-checkbox">
-                  <input type="checkbox" checked={signingVisible} onChange={event => setSigningVisible(event.target.checked)} disabled={signingBusy} />
-                  <span>{labels.signingVisible}</span>
-                </label>
-                <button className="pdfv-button" type="submit" disabled={!source || !signingCertificate || signingBusy} aria-label={signingBusy ? labels.signingInProgress : labels.signPdf}>
-                  <FiPenTool />
-                  <span>{signingBusy ? labels.signingInProgress : labels.signPdf}</span>
-                </button>
-                <small>{labels.signingPrivacy}</small>
-                {signingStatus && <span className="pdfv-api-status" role="status">{displaySystemMessage(signingStatus)}</span>}
-              </form>
-            )}
-            {canConvertCompliance && (
-              <div className="pdfv-compliance-actions">
-                <label>
-                  <span>{labels.pdfAProfile}</span>
-                  <select
-                    value={complianceProfile}
-                    onChange={event => {
-                      setComplianceProfile(event.target.value as PdfArchiveProfile);
-                      setCompliancePreflight(null);
-                      setAllowSignatureInvalidation(false);
-                    }}
-                    disabled={complianceLoading}
-                  >
-                    <option value="PDF/A-2b">PDF/A-2b</option>
-                    <option value="PDF/A-3b">PDF/A-3b</option>
-                  </select>
-                </label>
-                <button className="pdfv-button" type="button" onClick={() => void runCompliancePreflight()} disabled={!source || complianceLoading} aria-label={labels.pdfAPreflight}>
-                  <FiShield />
-                  <span>{labels.pdfAPreflight}</span>
-                </button>
-                {compliancePreflight && (
-                  <>
-                    <span data-status={compliancePreflight.capability === 0 ? 0 : compliancePreflight.capability === 1 ? 2 : 1}>
-                      {compliancePreflight.capability === 0 ? labels.pdfAReady : compliancePreflight.capability === 1 ? labels.pdfAReviewRequired : labels.pdfAUnsupported}
-                    </span>
-                    {compliancePreflight.invalidatesSignatures && (
-                      <label>
-                        <input type="checkbox" checked={allowSignatureInvalidation} onChange={event => setAllowSignatureInvalidation(event.target.checked)} />
-                        {labels.pdfAAllowSignatureInvalidation}
-                      </label>
-                    )}
-                    <button
-                      className="pdfv-button"
-                      type="button"
-                      onClick={() => void runComplianceConversion()}
-                      disabled={complianceLoading || compliancePreflight.capability === 2 || (compliancePreflight.invalidatesSignatures && !allowSignatureInvalidation)}
-                      aria-label={complianceLoading ? labels.pdfAConverting : labels.pdfAConvert}
-                    >
-                      <FiDownload />
-                      <span>{complianceLoading ? labels.pdfAConverting : labels.pdfAConvert}</span>
-                    </button>
-                    <ul className="pdfv-trust-diagnostics">
-                      {compliancePreflight.findings.map((finding, index) => (
-                        <li key={`${finding.code}-${index}`} data-severity={finding.severity}>
-                          {renderDiagnostic(finding)}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </div>
-            )}
-            {trustReport && (
-              <div className="pdfv-trust-content">
-                <dl className="pdfv-trust-grid">
-                  <div><dt>{labels.structure}</dt><dd>{renderTrustStatus(trustReport.structureStatus)}</dd></div>
-                  <div><dt>{labels.encryption}</dt><dd>{trustReport.encryption.isEncrypted ? <>{trustReport.encryption.algorithm ?? labels.encryption} {renderTrustStatus(trustReport.encryption.status)}</> : renderTrustStatus(4)}</dd></div>
-                  <div><dt>{labels.signatures}</dt><dd>{trustReport.signatures.length || labels.notDetected}</dd></div>
-                  <div><dt>PDF/A</dt><dd>{trustReport.pdfA.isClaimed ? <>{trustReport.pdfA.profile} {renderTrustStatus(trustReport.pdfA.status)}</> : renderTrustStatus(4)}</dd></div>
-                  {trustReport.pdfA.isClaimed && trustReport.pdfA.validator && (
-                    <div><dt>PDF/A validator</dt><dd title={trustReport.pdfA.evidence}>{trustReport.pdfA.validator}</dd></div>
-                  )}
-                  <div><dt>PDF/UA</dt><dd>{trustReport.pdfUa.isClaimed ? <>{trustReport.pdfUa.profile} {renderTrustStatus(trustReport.pdfUa.status)}</> : renderTrustStatus(4)}</dd></div>
-                  <div><dt>{labels.revisions}</dt><dd>{trustReport.revisionCount}</dd></div>
-                  <div><dt>{labels.objects}</dt><dd>{trustReport.objectCount}</dd></div>
-                  <div><dt>PDF</dt><dd>{trustReport.pdfVersion ?? labels.notDetected}</dd></div>
-                  {trustReport.embeddedValidationMaterial && (
-                    <div>
-                      <dt>{labels.embeddedValidationMaterial}</dt>
-                      <dd>
-                        {labels.certificates}: {trustReport.embeddedValidationMaterial.certificateCount} · {labels.crls}: {trustReport.embeddedValidationMaterial.crlCount} · {labels.ocspResponses}: {trustReport.embeddedValidationMaterial.ocspResponseCount} · {labels.vriEntries}: {trustReport.embeddedValidationMaterial.vriEntryCount}
-                        {' '}{renderTrustStatus(trustReport.embeddedValidationMaterial.status)}
-                      </dd>
-                    </div>
-                  )}
-                  {trustReport.risk && (
-                    <div>
-                      <dt>{labels.riskyContent}</dt>
-                      <dd>{renderTrustStatus(trustReport.risk.status)}</dd>
-                    </div>
-                  )}
-                </dl>
-                {trustReport.risk && (
-                  <dl className="pdfv-trust-grid" aria-label={labels.riskyContent}>
-                    <div><dt>{labels.javaScriptActions}</dt><dd>{trustReport.risk.javaScriptActionCount}</dd></div>
-                    <div><dt>{labels.launchActions}</dt><dd>{trustReport.risk.launchActionCount}</dd></div>
-                    <div><dt>{labels.embeddedFiles}</dt><dd>{trustReport.risk.embeddedFileCount}</dd></div>
-                    <div><dt>{labels.fileAttachments}</dt><dd>{trustReport.risk.fileAttachmentCount}</dd></div>
-                    <div><dt>{labels.richMedia}</dt><dd>{trustReport.risk.richMediaCount}</dd></div>
-                    <div><dt>{labels.xfaForms}</dt><dd>{trustReport.risk.xfaFormCount}</dd></div>
-                    <div><dt>{labels.externalLinks}</dt><dd>{trustReport.risk.externalLinkCount}</dd></div>
-                  </dl>
-                )}
-                {(eInvoiceLoading || eInvoiceError || eInvoices.some(item => item.isXml)) && (
-                  <section className="pdfv-signature-list" aria-label={labels.eInvoices}>
-                    <header><strong>{labels.eInvoices}</strong></header>
-                    {eInvoiceLoading && <p role="status">{labels.eInvoiceInspecting}</p>}
-                    {eInvoiceError && <p role="alert" className="pdfv-trust-error">{eInvoiceError}</p>}
-                    {eInvoices.filter(item => item.isXml).map(attachment => (
-                      <section key={attachment.fileName} className="pdfv-signature-item">
-                        <header>
-                          <strong>{attachment.fileName}</strong>
-                          <span>{labels.eInvoiceConformance[attachment.conformanceStatus]}</span>
-                        </header>
-                        <dl>
-                          <div><dt>{labels.eInvoiceStandard}</dt><dd>{attachment.standard ?? labels.notDetected}</dd></div>
-                          <div><dt>{labels.eInvoiceProfile}</dt><dd>{attachment.profile ?? labels.notDetected}</dd></div>
-                          <div><dt>{labels.eInvoiceSyntax}</dt><dd>{attachment.syntax ?? labels.notDetected}</dd></div>
-                          <div><dt>{labels.eInvoiceValidation}</dt><dd>{attachment.isStructurallyValid ? labels.eInvoiceStructuralValid : labels.eInvoiceStructuralInvalid} · {labels.eInvoiceConformance[attachment.conformanceStatus]}</dd></div>
-                          {attachment.semanticData && <>
-                            <div><dt>{labels.eInvoiceNumber}</dt><dd>{attachment.semanticData.invoiceNumber ?? labels.notDetected}</dd></div>
-                            <div><dt>{labels.eInvoiceSeller}</dt><dd>{attachment.semanticData.seller.name ?? labels.notDetected}</dd></div>
-                            <div><dt>{labels.eInvoiceBuyer}</dt><dd>{attachment.semanticData.buyer.name ?? labels.notDetected}</dd></div>
-                            <div><dt>{labels.eInvoiceCurrency}</dt><dd>{attachment.semanticData.currency ?? labels.notDetected}</dd></div>
-                            <div><dt>{labels.eInvoicePayable}</dt><dd>{attachment.semanticData.payableAmount != null ? `${attachment.semanticData.payableAmount.toFixed(2)} ${attachment.semanticData.currency ?? ''}`.trim() : labels.notDetected}</dd></div>
-                            <div><dt>{labels.eInvoiceTax}</dt><dd>{attachment.semanticData.taxTotal != null ? `${attachment.semanticData.taxTotal.toFixed(2)} ${attachment.semanticData.currency ?? ''}`.trim() : labels.notDetected}</dd></div>
-                            <div><dt>{labels.eInvoiceLines}</dt><dd>{attachment.semanticData.lines.length}</dd></div>
-                          </>}
-                          <div><dt>{labels.eInvoicePdfConsistency}</dt><dd>{labels.eInvoiceConsistency[attachment.pdfConsistency.status]}</dd></div>
-                        </dl>
-                        {attachment.pdfConsistency.status === 'reviewRequired' && (
-                          <ul className="pdfv-trust-diagnostics">
-                            {attachment.pdfConsistency.findings.filter(finding => finding.status === 'notFound').map(finding => (
-                              <li key={`${attachment.fileName}-${finding.field}`} data-severity="warning">
-                                <code>{finding.field}</code> {finding.message}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        {attachment.diagnostics.length > 0 && (
-                          <ul className="pdfv-trust-diagnostics">
-                            {attachment.diagnostics.map((diagnostic, index) => (
-                              <li key={`${attachment.fileName}-${diagnostic.code}-${index}`} data-severity={diagnostic.severity}>
-                                <code title={displayDiagnosticCode(diagnostic.code)}>{displayDiagnosticCode(diagnostic.code)}</code> {displaySystemMessage(diagnostic.message)}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        <button className="pdfv-button" type="button" onClick={() => void downloadEInvoice(attachment)} disabled={!attachment.sizeMatches || !attachment.checksumMatches}>
-                          <FiDownload aria-hidden="true" />
-                          <span>{labels.eInvoiceDownloadXml}</span>
-                        </button>
-                      </section>
-                    ))}
-                  </section>
-                )}
-                {trustReport.signatures.length > 0 && (
-                  <div className="pdfv-signature-list">
-                    {trustReport.signatures.map((signature, index) => (
-                      <section key={`${signature.objectNumber}-${signature.generation}`} className="pdfv-signature-item">
-                        <header>
-                          <strong>{signature.isDocumentTimestamp ? labels.documentTimestamp : labels.signature} {index + 1}</strong>
-                          {renderTrustStatus(signature.status)}
-                        </header>
-                        <dl>
-                          <div><dt>{labels.integrity}</dt><dd>{renderTrustStatus(signature.integrityStatus)}</dd></div>
-                          <div><dt>{labels.coverage}</dt><dd>{signature.coversWholeDocument ? labels.wholeDocument : labels.earlierRevision} {renderTrustStatus(signature.coverageStatus)}</dd></div>
-                          <div><dt>{labels.certificateTrust}</dt><dd>{renderTrustStatus(signature.certificateStatus)}</dd></div>
-                          <div><dt>{labels.revocation}</dt><dd>{renderTrustStatus(signature.revocationStatus)}</dd></div>
-                          <div><dt>{labels.historicalRevocation}</dt><dd>{renderTrustStatus(signature.historicalRevocationStatus)}</dd></div>
-                          <div><dt>{labels.signatureObject}</dt><dd>#{signature.objectNumber} {signature.generation} obj</dd></div>
-                          {signature.fieldName && <div><dt>{labels.signatureField}</dt><dd>{signature.fieldName}</dd></div>}
-                          {signature.fieldPageNumber != null && (
-                            <div>
-                              <dt>{labels.signatureFieldLocation}</dt>
-                              <dd>
-                                <button className="pdfv-inline-link" type="button" onClick={() => goToPage(signature.fieldPageNumber!)}>
-                                  {labels.pageNumber} {signature.fieldPageNumber}
-                                </button>
-                                {signature.fieldRectangle?.length === 4 ? ` · [${signature.fieldRectangle.map(value => Number(value.toFixed(2))).join(', ')}]` : ''}
-                              </dd>
-                            </div>
-                          )}
-                          <div><dt>{labels.signedRevision}</dt><dd>{trustReport.revisions.find(revision => revision.endOffset === signature.signedRevisionEndOffset)?.sequenceNumber ?? labels.notDetected}</dd></div>
-                          {signature.signedRevisionEndOffset != null && <div><dt>{labels.signedRevisionOffset}</dt><dd>{signature.signedRevisionEndOffset}</dd></div>}
-                          <div><dt>{labels.modificationsAfterSigning}</dt><dd>{signature.coversWholeDocument ? labels.noModifications : labels.laterModifications}</dd></div>
-                          {signature.revocationEvidence?.map((evidence, evidenceIndex) => (
-                            <div key={`signer-evidence-${evidenceIndex}`}>
-                              <dt>{labels.revocationEvidence}</dt>
-                              <dd title={evidence.source}>
-                                {evidence.kind === 0 ? 'CRL' : 'OCSP'} {renderTrustStatus(evidence.status)}
-                                {evidence.nextUpdate ? ` · ${labels.validUntil} ${new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(evidence.nextUpdate))}` : ''}
-                              </dd>
-                            </div>
-                          ))}
-                          <div><dt>PAdES</dt><dd>{signature.padesProfile ?? labels.notDetected}</dd></div>
-                          {signature.embeddedValidationMaterial && (
-                            <div>
-                              <dt>{labels.vriMatched}</dt>
-                              <dd>
-                                {labels.certificates}: {signature.embeddedValidationMaterial.certificateCount} · {labels.crls}: {signature.embeddedValidationMaterial.crlCount} · {labels.ocspResponses}: {signature.embeddedValidationMaterial.ocspResponseCount}
-                                {' '}{renderTrustStatus(signature.embeddedValidationMaterial.status)}
-                              </dd>
-                            </div>
-                          )}
-                          <div><dt>Digest</dt><dd>{signature.digestAlgorithm ?? labels.notDetected}</dd></div>
-                          <div><dt>{labels.signer}</dt><dd title={signature.signerSubject ?? undefined}>{signature.signerSubject ?? labels.notDetected}</dd></div>
-                          {signature.signerThumbprint && <div><dt>{labels.certificateThumbprint}</dt><dd title={signature.signerThumbprint}>{signature.signerThumbprint}</dd></div>}
-                          {signature.signingTime && <div><dt>{labels.signingTime}</dt><dd>{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(signature.signingTime))}</dd></div>}
-                          <div><dt>{labels.timestamp}</dt><dd>{renderTrustStatus(signature.timestampStatus)}</dd></div>
-                          <div><dt>{labels.timestampRevocation}</dt><dd>{renderTrustStatus(signature.timestampRevocationStatus)}</dd></div>
-                          <div><dt>{labels.timestampHistoricalRevocation}</dt><dd>{renderTrustStatus(signature.timestampHistoricalRevocationStatus)}</dd></div>
-                          {signature.isCertification && <div><dt>{labels.certification}</dt><dd>{renderTrustStatus(signature.certificationStatus ?? 2)}</dd></div>}
-                          {signature.certification?.lockedFields.length ? <div><dt>{labels.lockedFields}</dt><dd title={signature.certification.lockedFields.join(', ')}>{signature.certification.lockedFields.join(', ')}</dd></div> : null}
-                          {signature.timestampRevocationEvidence?.map((evidence, evidenceIndex) => (
-                            <div key={`timestamp-evidence-${evidenceIndex}`}>
-                              <dt>{labels.revocationEvidence}</dt>
-                              <dd title={evidence.source}>
-                                {evidence.kind === 0 ? 'CRL' : 'OCSP'} {renderTrustStatus(evidence.status)}
-                                {evidence.nextUpdate ? ` · ${labels.validUntil} ${new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(evidence.nextUpdate))}` : ''}
-                              </dd>
-                            </div>
-                          ))}
-                          {signature.timestampTime && (
-                            <div><dt>{labels.timestampTime}</dt><dd>{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(signature.timestampTime))}</dd></div>
-                          )}
-                          {signature.timestampAuthoritySubject && (
-                            <div><dt>{labels.timestampAuthority}</dt><dd title={signature.timestampAuthoritySubject}>{signature.timestampAuthoritySubject}</dd></div>
-                          )}
-                          {!signature.isDocumentTimestamp && signature.archiveTimestampStatus !== 4 && (
-                            <div><dt>{labels.archiveTimestamp}</dt><dd>{renderTrustStatus(signature.archiveTimestampStatus)}</dd></div>
-                          )}
-                          {signature.archiveTimestampTime && (
-                            <div><dt>{labels.archiveTimestampTime}</dt><dd>{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(signature.archiveTimestampTime))}</dd></div>
-                          )}
-                          {signature.archiveTimestampAuthoritySubject && (
-                            <div><dt>{labels.archiveTimestampAuthority}</dt><dd title={signature.archiveTimestampAuthoritySubject}>{signature.archiveTimestampAuthoritySubject}</dd></div>
-                          )}
-                        </dl>
-                      </section>
-                    ))}
-                  </div>
-                )}
-                <ul className="pdfv-trust-diagnostics">
-                  {trustReport.diagnostics.map((diagnostic, index) => (
-                    <li key={`${diagnostic.code}-${index}`} data-severity={diagnostic.severity}>
-                      {renderDiagnostic(diagnostic)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
         )}
 
-        {searchPanelOpen && (
-          <section className="pdfv-search-panel" aria-label="PDF text search">
+        {signStep === 2 && (
+          <div className="pdfv-sign-step pdfv-sign-placement">
+            <div className="pdfv-sign-options">
+              <label className="pdfv-checkbox">
+                <input type="checkbox" checked={signingVisible} onChange={event => setSigningVisible(event.target.checked)} disabled={signingBusy} />
+                <span>{ui('signVisible')}</span>
+              </label>
+              {signingVisible && (
+                <>
+                  <label>
+                    <span>{labels.pageNumber}</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={numPages || 1}
+                      value={signPage}
+                      onChange={event => { setSignPage(clamp(Number(event.target.value) || 1, 1, numPages || 1)); setSignRect(null); }}
+                    />
+                  </label>
+                  <p className="pdfv-panel-note">{signRect ? ui('signBoxSet') : ui('signBoxHint')}</p>
+                </>
+              )}
+              <label>
+                <span>{labels.signingFieldName}</span>
+                <input value={signingFieldName} maxLength={128} onChange={event => setSigningFieldName(event.target.value)} disabled={signingBusy} />
+              </label>
+            </div>
+            {signingVisible && source && (
+              <div className="pdfv-sign-preview">
+                <Document file={source.file} loading={labels.loadingPdf}>
+                  <Page pageNumber={signPage} width={240} renderAnnotationLayer={false} renderTextLayer={false} />
+                </Document>
+                <div
+                  className="pdfv-sign-canvas"
+                  role="application"
+                  aria-label={ui('signBoxHint')}
+                  onPointerDown={beginSignatureBox}
+                  onPointerMove={moveSignatureBox}
+                  onPointerUp={endSignatureBox}
+                >
+                  {signRect && (
+                    <span
+                      className="pdfv-sign-box"
+                      style={{ left: `${signRect.left * 100}%`, top: `${signRect.top * 100}%`, width: `${signRect.width * 100}%`, height: `${signRect.height * 100}%` }}
+                    >
+                      {signingCertificate?.name.replace(/\.(p12|pfx)$/i, '') ?? labels.signature}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {signStep === 3 && (
+          <div className="pdfv-sign-step">
+            <label>
+              <span>{labels.signingProfile}</span>
+              <select value={signingProfile} onChange={event => setSigningProfile(event.target.value as PdfPadesProfile)} disabled={signingBusy}>
+                <option value="BaselineB">PAdES B-B</option>
+                <option value="BaselineT">PAdES B-T</option>
+                <option value="BaselineLT">PAdES B-LT</option>
+                <option value="BaselineLTA">PAdES B-LTA</option>
+              </select>
+            </label>
+            <label>
+              <span>{labels.signingReason}</span>
+              <input value={signingReason} maxLength={256} onChange={event => setSigningReason(event.target.value)} disabled={signingBusy} />
+            </label>
+            <dl className="pdfv-facts">
+              <div><dt>{labels.signingCertificate}</dt><dd>{signingCertificate?.name ?? '-'}</dd></div>
+              <div><dt>{ui('signVisible')}</dt><dd>{signingVisible ? ui('pageLong', { page: signPage }) : ui('invisible')}</dd></div>
+            </dl>
+          </div>
+        )}
+
+        {signingStatus && <span className="pdfv-api-status" role="status">{displaySystemMessage(signingStatus)}</span>}
+
+        <footer className="pdfv-modal-actions">
+          {signStep > 1 && (
+            <button className="pdfv-button" type="button" onClick={() => setSignStep(step => step - 1)} disabled={signingBusy}>{ui('back')}</button>
+          )}
+          {signStep < 3 ? (
+            <button className="pdfv-button pdfv-button-primary" type="submit" disabled={signStep === 1 && !signingCertificate}>{ui('next')}</button>
+          ) : (
+            <button className="pdfv-button pdfv-button-primary" type="submit" disabled={!source || !signingCertificate || signingBusy} aria-label={signingBusy ? labels.signingInProgress : labels.signPdf}>
+              <FiPenTool aria-hidden="true" />
+              <span>{signingBusy ? labels.signingInProgress : labels.signPdf}</span>
+            </button>
+          )}
+        </footer>
+      </form>
+    </ViewerDialog>
+  );
+
+  return (
+    <main className={source ? 'pdfv-shell' : 'pdfv-shell is-empty'}>
+        <header className="pdfv-bar" aria-label="PDF viewer toolbar">
+          <div className="pdfv-file">
+            <button className="pdfv-icon-button pdfv-sidebar-toggle" type="button" onClick={() => setSidebarOpen(value => !value)} title={labels.thumbnails} aria-label={labels.thumbnails} aria-pressed={sidebarOpen} disabled={!source}>
+              <FiSidebar aria-hidden="true" />
+            </button>
+            {source && (
+              <div className="pdfv-file-name">
+                <strong title={source.name}>{source.name}</strong>
+                <small>{[numPages ? ui('pagesCount', { count: numPages }) : null, sourceSize != null ? formatBytes(sourceSize, i18n.language) : null].filter(Boolean).join(' · ')}</small>
+              </div>
+            )}
+            <details className="pdfv-menu" ref={openMenuRef}>
+              <summary className={source ? 'pdfv-button' : 'pdfv-button pdfv-button-primary'}>
+                <FiUpload aria-hidden="true" /><span>{source ? ui('open') : labels.openPdf}</span><FiChevronDown aria-hidden="true" />
+              </summary>
+              <div className="pdfv-menu-list pdfv-open-menu">
+                <label className="pdfv-menu-item">
+                  <strong>{ui('openFile')}</strong>
+                  <input className="sr-only" type="file" accept="application/pdf,.pdf" onChange={event => { openLocalFile(event.target.files?.[0] ?? null); event.target.value = ''; closeMenus(); }} />
+                </label>
+                <form className="pdfv-url-form" onSubmit={event => { openUrl(event); closeMenus(); }}>
+                  <FiLink aria-hidden="true" />
+                  <input type="url" value={urlInput} placeholder="https://example.com/file.pdf" onChange={event => setUrlInput(event.target.value)} aria-label={labels.pdfUrl} />
+                  <button type="submit" className="pdfv-button">{labels.openUrl}</button>
+                </form>
+              </div>
+            </details>
+          </div>
+
+          <div className="pdfv-controls" aria-label="Viewer controls">
+            <div className="pdfv-group">
+              <button className="pdfv-icon-button" type="button" onClick={() => goToPage(currentPage - 1)} disabled={currentPage <= 1 || !numPages} title={labels.previousPage} aria-label={labels.previousPage}>
+                <FiChevronLeft aria-hidden="true" />
+              </button>
+              <label className="pdfv-page-jump">
+                <span className="sr-only">{labels.pageNumber}</span>
+                <input
+                  value={pageInput}
+                  inputMode="numeric"
+                  onChange={event => setPageInput(event.target.value)}
+                  onBlur={commitPageInput}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter') {
+                      commitPageInput();
+                    }
+                  }}
+                  disabled={!numPages}
+                />
+                <span>/ {numPages || '-'}</span>
+              </label>
+              <button className="pdfv-icon-button" type="button" onClick={() => goToPage(currentPage + 1)} disabled={!numPages || currentPage >= numPages} title={labels.nextPage} aria-label={labels.nextPage}>
+                <FiChevronRight aria-hidden="true" />
+              </button>
+            </div>
+            <div className="pdfv-group">
+              <button className="pdfv-icon-button" type="button" onClick={() => changeZoom(-0.1)} disabled={!source} title={labels.zoomOut} aria-label={labels.zoomOut}>
+                <FiZoomOut aria-hidden="true" />
+              </button>
+              <span className="pdfv-zoom-value">{Math.round(zoom * 100)}%</span>
+              <button className="pdfv-icon-button" type="button" onClick={() => changeZoom(0.1)} disabled={!source} title={labels.zoomIn} aria-label={labels.zoomIn}>
+                <FiZoomIn aria-hidden="true" />
+              </button>
+              <label className="pdfv-fit-select">
+                <span className="sr-only">{ui('fitLabel')}</span>
+                <select value={fitMode} onChange={event => setFitMode(event.target.value as PdfViewerFitMode)} disabled={!source}>
+                  <option value="page">{labels.fitPage}</option>
+                  <option value="width">{labels.fitWidth}</option>
+                  {fitMode === 'custom' && <option value="custom">{Math.round(zoom * 100)}%</option>}
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div className="pdfv-actions">
             <form
               className="pdfv-search-form"
+              role="search"
               onSubmit={event => {
                 event.preventDefault();
+                setActivePanel('search');
                 void runSearch();
               }}
             >
@@ -2437,594 +2614,52 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
               <input
                 value={searchQuery}
                 placeholder={labels.searchDocumentText}
+                aria-label={labels.searchDocumentText}
                 onChange={event => setSearchQuery(event.target.value)}
                 disabled={!pdfDoc}
               />
-              <label className="pdfv-checkbox">
-                <input
-                  type="checkbox"
-                  checked={caseSensitive}
-                  onChange={event => setCaseSensitive(event.target.checked)}
-                  disabled={!pdfDoc}
-                />
-                <span>{labels.caseSensitive}</span>
-              </label>
-              <button className="pdfv-button pdfv-button-primary" type="submit" disabled={!pdfDoc || isSearching}>
-                {labels.search}
-              </button>
-              <span className="pdfv-result-summary">{resultSummary}</span>
+              <button className="sr-only" type="submit" disabled={!pdfDoc || isSearching}>{labels.search}</button>
             </form>
-
-            {searchResults.length > 0 && (
-              <div className="pdfv-result-controls">
-                <button className="pdfv-button" type="button" onClick={() => selectResult(selectedResultIndex - 1)} disabled={selectedResultIndex <= 0}>
-                  {labels.previousResult}
-                </button>
-                <strong>{selectedResultIndex + 1} / {searchResults.length}</strong>
-                <button className="pdfv-button" type="button" onClick={() => selectResult(selectedResultIndex + 1)} disabled={selectedResultIndex >= searchResults.length - 1}>
-                  {labels.nextResult}
-                </button>
-              </div>
+            {canDownload && (
+              <button className="pdfv-icon-button" type="button" onClick={() => void downloadCurrentPdf()} disabled={!source || downloadPending} title={downloadError ?? labels.download} aria-label={labels.download} aria-busy={downloadPending}>
+                <FiDownload aria-hidden="true" />
+              </button>
             )}
-          </section>
-        )}
-
-        {canPrint && printDialogOpen && (
-          <section className="pdfv-print-panel" aria-label="Print options">
-            <div className="pdfv-print-options">
-              <strong>{labels.print}</strong>
-              <label className={printMode === 'all' ? 'pdfv-radio is-active' : 'pdfv-radio'}>
-                <input type="radio" checked={printMode === 'all'} onChange={() => setPrintMode('all')} />
-                <span>{labels.printAllPages}</span>
-              </label>
-              <label className={printMode === 'current' ? 'pdfv-radio is-active' : 'pdfv-radio'}>
-                <input type="radio" checked={printMode === 'current'} onChange={() => setPrintMode('current')} />
-                <span>{labels.printCurrentPage}</span>
-              </label>
-              <label className={printMode === 'range' ? 'pdfv-radio is-active' : 'pdfv-radio'}>
-                <input type="radio" checked={printMode === 'range'} onChange={() => setPrintMode('range')} />
-                <span>{labels.printRange}</span>
-              </label>
-              <input
-                className="pdfv-range-input"
-                value={printRange}
-                onChange={event => {
-                  setPrintMode('range');
-                  setPrintRange(event.target.value);
-                }}
-                placeholder="1-3,5"
-                aria-label={labels.pageRange}
-              />
-            </div>
-            <div className="pdfv-print-actions">
-              {printError && <span className="pdfv-print-error">{printError}</span>}
-              <button className="pdfv-button" type="button" onClick={() => setPrintDialogOpen(false)}>{labels.cancel}</button>
-              <button className="pdfv-button pdfv-button-primary" type="button" onClick={() => void printCurrentPdf()}>{labels.print}</button>
-            </div>
-          </section>
-        )}
-
-        {canFillForms && formPanelOpen && (
-          <section className="pdfv-form-panel" aria-label={labels.formFields}>
-            <div className="pdfv-form-header">
-              <strong>{labels.formFields}</strong>
-              <span className="pdfv-result-summary">
-                {formFields.length} {formFields.length === 1 ? labels.formField : labels.formFieldsPlural}
-                {changedFormFields.length > 0 ? `, ${changedFormFields.length} ${labels.formChanged}` : ''}
-              </span>
-            </div>
-
-            {formFields.length > 0 ? (
-              <div className="pdfv-form-fields">
-                {formFields.map(field => (
-                  <label key={field.name} className="pdfv-form-field">
-                    <span>
-                      <strong>{field.name}</strong>
-                      <small>{field.kind}{field.multiline ? `, ${labels.multiline}` : ''}</small>
-                    </span>
-                    {field.kind === 'text' && field.multiline ? (
-                      <textarea
-                        value={String(field.value)}
-                        onChange={event => updateFormFieldValue(field.name, event.target.value)}
-                      />
-                    ) : field.kind === 'text' ? (
-                      <input
-                        value={String(field.value)}
-                        onChange={event => updateFormFieldValue(field.name, event.target.value)}
-                      />
-                    ) : field.kind === 'checkbox' ? (
-                      <input
-                        type="checkbox"
-                        checked={field.value === true}
-                        onChange={event => updateFormFieldValue(field.name, event.target.checked)}
-                      />
-                    ) : field.kind === 'radio' || field.kind === 'dropdown' ? (
-                      <select
-                        value={String(field.value)}
-                        onChange={event => updateFormFieldValue(field.name, event.target.value)}
-                      >
-                        <option value="">-</option>
-                        {field.options.map(option => (
-                          <option key={option} value={option}>{option}</option>
-                        ))}
-                      </select>
-                    ) : field.kind === 'list' ? (
-                      <select
-                        multiple
-                        value={Array.isArray(field.value) ? field.value : []}
-                        onChange={event => updateFormFieldValue(
-                          field.name,
-                          Array.from(event.target.selectedOptions).map(option => option.value),
-                        )}
-                      >
-                        {field.options.map(option => (
-                          <option key={option} value={option}>{option}</option>
-                        ))}
-                      </select>
-                    ) : (
-                      <em>{labels.unsupportedField}</em>
-                    )}
-                  </label>
-                ))}
-              </div>
-            ) : (
-              <span className="pdfv-form-empty">{formStatus || labels.formNoFields}</span>
+            {canPrint && (
+              <button className="pdfv-icon-button" type="button" onClick={() => setPrintDialogOpen(true)} disabled={!source} title={labels.print} aria-label={labels.print}>
+                <FiPrinter aria-hidden="true" />
+              </button>
             )}
+          </div>
+          {downloadError && <span className="pdfv-action-error" role="alert">{downloadError}</span>}
+        </header>
 
-            <div className="pdfv-form-actions">
-              <label className="pdfv-checkbox">
-                <input
-                  type="checkbox"
-                  checked={flattenFormFields}
-                  onChange={event => setFlattenFormFields(event.target.checked)}
-                  disabled={formFields.length === 0}
-                />
-                <span>{labels.flattenFields}</span>
-              </label>
-              <button className="pdfv-button" type="button" onClick={resetFormFields} disabled={formFields.length === 0 || changedFormFields.length === 0}>
-                {labels.resetForms}
-              </button>
-              <button className="pdfv-button pdfv-button-primary" type="button" onClick={() => void downloadFilledFormPdf()} disabled={formFields.length === 0}>
-                <FiDownload />
-                <span>{labels.downloadFilledPdf}</span>
-              </button>
-              {formStatus && formFields.length > 0 && <span className="pdfv-api-status">{formStatus}</span>}
-            </div>
-          </section>
-        )}
-
-        {(canAnnotate || canRedact) && reviewPanelOpen && (
-          <section className="pdfv-review-panel" aria-label="Review annotations">
-            <div className="pdfv-review-tools">
-              <strong>{labels.review}</strong>
-              <button className={reviewTool === 'view' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('view')}>
-                {labels.view}
-              </button>
-              <button className={reviewTool === 'note' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('note')}>
-                <FiMessageSquare />
-                <span>{labels.note}</span>
-              </button>
-              <button className={reviewTool === 'freeText' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('freeText')}>
-                <FiType />
-                <span>{labels.text}</span>
-              </button>
-              <button className={reviewTool === 'stamp' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('stamp')}>
-                <FiTag />
-                <span>{labels.stamp}</span>
-              </button>
-              <label className={reviewTool === 'image' ? 'pdfv-button is-active' : 'pdfv-button'}>
-                <FiImage />
-                <span>{labels.image}</span>
-                <input
-                  className="sr-only"
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={event => {
-                    void selectImageAnnotationFile(event.target.files?.[0] ?? null);
-                    event.target.value = '';
-                  }}
-                />
-              </label>
-              <button className={reviewTool === 'line' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('line')}>
-                <FiMinus />
-                <span>{labels.line}</span>
-              </button>
-              <button className={reviewTool === 'rectangle' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('rectangle')}>
-                <FiSquare />
-                <span>{labels.rect}</span>
-              </button>
-              <button className={reviewTool === 'circle' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('circle')}>
-                <FiCircle />
-                <span>{labels.circle}</span>
-              </button>
-              <button className={reviewTool === 'ink' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('ink')}>
-                <FiPenTool />
-                <span>{labels.ink}</span>
-              </button>
-              <button className={reviewTool === 'inkEraser' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('inkEraser')}>
-                <FiTrash2 />
-                <span>{labels.eraser}</span>
-              </button>
-              <button className={reviewTool === 'highlight' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('highlight')}>
-                <FiEdit3 />
-                <span>{labels.highlight}</span>
-              </button>
-              <button className={reviewTool === 'underline' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('underline')}>
-                <FiUnderline />
-                <span>{labels.underline}</span>
-              </button>
-              <button className={reviewTool === 'strikeout' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('strikeout')}>
-                <FiMinus />
-                <span>{labels.strike}</span>
-              </button>
-              {canRedact && <button className={reviewTool === 'redaction' ? 'pdfv-button is-active' : 'pdfv-button'} type="button" onClick={() => setReviewTool('redaction')} aria-label={labels.redact}>
-                <FiEyeOff />
-                <span>{labels.redact}</span>
-              </button>}
-              {reviewTool === 'stamp' && (
-                <>
-                  <label className="pdfv-stamp-select">
-                    <span>{labels.stamp}</span>
-                    <select
-                      value={selectedStamp}
-                      onChange={event => setSelectedStamp(event.target.value as StampLabel)}
-                    >
-                      {STAMP_LABELS.map(label => (
-                        <option key={label} value={label}>{label}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="pdfv-author-input pdfv-stamp-text-input">
-                    <span>{labels.custom}</span>
-                    <input
-                      value={customStampText}
-                      maxLength={48}
-                      placeholder={selectedStamp}
-                      onChange={event => setCustomStampText(event.target.value)}
-                    />
-                  </label>
-                </>
-              )}
-              <label className="pdfv-author-input">
-                <span>{labels.author}</span>
-                <input value={reviewAuthor} onChange={event => setReviewAuthor(event.target.value)} />
-              </label>
-              <span className="pdfv-result-summary">{annotations.length} {annotations.length === 1 ? labels.annotation : labels.annotations}</span>
-            </div>
-            {selectedAnnotation && (selectedAnnotation.type === 'redaction' ? canRedact : canAnnotate) && (
-              <div className="pdfv-annotation-controls">
-                <strong>{labels.selected}</strong>
-                <label className="pdfv-color-input">
-                  <span>{labels.color}</span>
-                  <input
-                    type="color"
-                    value={selectedAnnotation.color}
-                    disabled={selectedAnnotation.locked}
-                    onChange={event => updateAnnotation(selectedAnnotation.id, { color: event.target.value })}
-                  />
-                </label>
-                {supportsOpacity(selectedAnnotation.type) && (
-                  <label className="pdfv-size-input pdfv-slider-input">
-                    <span>{labels.opacity}</span>
-                    <input
-                      type="range"
-                      min={10}
-                      max={100}
-                      value={annotationOpacity(selectedAnnotation)}
-                      disabled={selectedAnnotation.locked}
-                      onChange={event => updateAnnotation(selectedAnnotation.id, {
-                        opacity: clamp(Number(event.target.value), 10, 100),
-                      })}
-                    />
-                    <small>{annotationOpacity(selectedAnnotation)}%</small>
-                  </label>
-                )}
-                {supportsStrokeWidth(selectedAnnotation.type) && (
-                  <label className="pdfv-size-input">
-                    <span>{labels.stroke}</span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={16}
-                      value={annotationStrokeWidth(selectedAnnotation)}
-                      disabled={selectedAnnotation.locked}
-                      onChange={event => updateAnnotation(selectedAnnotation.id, {
-                        strokeWidth: clamp(Number(event.target.value), 1, 16),
-                      })}
-                    />
-                  </label>
-                )}
-                {supportsFill(selectedAnnotation.type) && (
-                  <>
-                    <label className="pdfv-checkbox">
-                      <input
-                        type="checkbox"
-                        checked={Boolean(selectedAnnotation.fillEnabled)}
-                        disabled={selectedAnnotation.locked}
-                        onChange={event => updateAnnotation(selectedAnnotation.id, { fillEnabled: event.target.checked })}
-                      />
-                      <span>{labels.fill}</span>
-                    </label>
-                    <label className="pdfv-color-input">
-                      <span>{labels.fillColor}</span>
-                      <input
-                        type="color"
-                        value={selectedAnnotation.fillColor ?? '#ffffff'}
-                        disabled={selectedAnnotation.locked || !selectedAnnotation.fillEnabled}
-                        onChange={event => updateAnnotation(selectedAnnotation.id, { fillColor: event.target.value })}
-                      />
-                    </label>
-                  </>
-                )}
-                {supportsLineEndings(selectedAnnotation.type) && (
-                  <>
-                    <label className="pdfv-stamp-select">
-                      <span>{labels.start}</span>
-                      <select
-                        value={selectedAnnotation.lineEndingStart ?? 'none'}
-                        disabled={selectedAnnotation.locked}
-                        onChange={event => updateAnnotation(selectedAnnotation.id, { lineEndingStart: event.target.value as LineEnding })}
-                      >
-                        <option value="none">{labels.none}</option>
-                        <option value="arrow">{labels.arrow}</option>
-                        <option value="circle">{labels.circle}</option>
-                        <option value="square">{labels.square}</option>
-                      </select>
-                    </label>
-                    <label className="pdfv-stamp-select">
-                      <span>{labels.end}</span>
-                      <select
-                        value={selectedAnnotation.lineEndingEnd ?? 'arrow'}
-                        disabled={selectedAnnotation.locked}
-                        onChange={event => updateAnnotation(selectedAnnotation.id, { lineEndingEnd: event.target.value as LineEnding })}
-                      >
-                        <option value="none">{labels.none}</option>
-                        <option value="arrow">{labels.arrow}</option>
-                        <option value="circle">{labels.circle}</option>
-                        <option value="square">{labels.square}</option>
-                      </select>
-                    </label>
-                  </>
-                )}
-                {selectedAnnotation.type === 'stamp' && (
-                  <label className="pdfv-author-input pdfv-stamp-text-input">
-                    <span>{labels.text}</span>
-                    <input
-                      value={selectedAnnotation.text}
-                      maxLength={48}
-                      disabled={selectedAnnotation.locked}
-                      onChange={event => updateAnnotationText(selectedAnnotation.id, event.target.value)}
-                    />
-                  </label>
-                )}
-                {selectedAnnotation.type !== 'ink' && (
-                  <>
-                    <label className="pdfv-size-input">
-                      <span>{labels.width}</span>
-                      <input
-                        type="number"
-                        min={8}
-                        max={90}
-                        value={Math.round(selectedAnnotation.widthPct)}
-                        disabled={selectedAnnotation.locked}
-                        onChange={event => updateAnnotation(selectedAnnotation.id, {
-                          widthPct: clamp(Number(event.target.value), 8, 100 - selectedAnnotation.xPct),
-                        })}
-                      />
-                    </label>
-                    <label className="pdfv-size-input">
-                      <span>{labels.height}</span>
-                      <input
-                        type="number"
-                        min={6}
-                        max={90}
-                        value={Math.round(selectedAnnotation.heightPct)}
-                        disabled={selectedAnnotation.locked}
-                        onChange={event => updateAnnotation(selectedAnnotation.id, {
-                          heightPct: clamp(Number(event.target.value), 6, 100 - selectedAnnotation.yPct),
-                        })}
-                      />
-                    </label>
-                  </>
-                )}
-                <button
-                  className={selectedAnnotation.locked ? 'pdfv-button is-active' : 'pdfv-button'}
-                  type="button"
-                  onClick={() => {
-                    updateAnnotation(selectedAnnotation.id, { locked: !selectedAnnotation.locked });
-                    emitViewerEvent(selectedAnnotation.locked ? 'annotation:unlocked' : 'annotation:locked', { id: selectedAnnotation.id });
-                  }}
-                >
-                  {selectedAnnotation.locked ? <FiUnlock /> : <FiLock />}
-                  <span>{selectedAnnotation.locked ? labels.unlock : labels.lock}</span>
-                </button>
-                <button
-                  className="pdfv-button"
-                  type="button"
-                  disabled={selectedAnnotation.locked}
-                  onClick={() => deleteAnnotation(selectedAnnotation.id)}
-                >
-                  <FiTrash2 />
-                  <span>{labels.delete}</span>
-                </button>
-              </div>
-            )}
-            {requiresTrustMutationConfirmation && (
-              <div className="pdfv-trust-mutation-warning" role="note">
-                <FiShield aria-hidden="true" />
-                <div>
-                  <strong>{labels.mutationWarningTitle}</strong>
-                  <span>{labels.mutationWarningBody}</span>
-                </div>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={allowTrustMutation}
-                    onChange={event => setAllowTrustMutation(event.target.checked)}
-                  />
-                  {labels.mutationConfirmation}
-                </label>
-              </div>
-            )}
-            {canInspectTrust && !trustReport && (
-              <div className="pdfv-trust-mutation-warning" role={trustError ? 'alert' : 'status'}>
-                <FiShield aria-hidden="true" />
-                <div>
-                  <strong>{labels.inspectTrust}</strong>
-                  <span>{trustError ? `${trustFailureLabel(trustError.kind)}: ${displaySystemMessage(trustError.message)}` : labels.trustInspectionRequired}</span>
-                </div>
-                {!trustLoading && (
-                  <button className="pdfv-button" type="button" onClick={() => void runTrustInspection()}>
-                    {trustError ? labels.trustRetry : labels.inspectTrust}
-                  </button>
-                )}
-              </div>
-            )}
-            <div className="pdfv-review-actions">
-              <label className="pdfv-button">
-                <FiUpload />
-                <span>{labels.importSidecar}</span>
-                <input
-                  className="sr-only"
-                  type="file"
-                  accept="application/json,.json"
-                  onChange={event => {
-                    void importAnnotationSidecar(event.target.files?.[0] ?? null);
-                    event.target.value = '';
-                  }}
-                />
-              </label>
-              <button className="pdfv-button" type="button" onClick={() => void importNativeAnnotationsFromPdf()} disabled={!source}>
-                <FiUpload />
-                <span>{labels.importNativeAnnotations}</span>
-              </button>
-              <button className="pdfv-button" type="button" onClick={downloadAnnotationSidecar} disabled={annotations.length === 0}>
-                <FiDownload />
-                <span>{labels.exportSidecar}</span>
-              </button>
-              <button className="pdfv-button" type="button" onClick={() => void downloadFlattenedPdf()} disabled={!source || annotations.length === 0 || !trustMutationAllowed}>
-                <FiFileText />
-                <span>{labels.flattenPdf}</span>
-              </button>
-              <button className="pdfv-button" type="button" onClick={() => void downloadEmbeddedAnnotationsPdf()} disabled={!source || annotations.length === 0 || !trustMutationAllowed}>
-                <FiFileText />
-                <span>{labels.embedAnnotations}</span>
-              </button>
-              {canRedact && <button
-                className="pdfv-button"
-                type="button"
-                onClick={() => void preflightRedaction()}
-                disabled={!source || redactionAnnotations.length === 0 || redactionBusy}
-                aria-label={labels.redactionPreflight}
-              >
-                <FiEyeOff />
-                <span>{labels.redactionPreflight}</span>
-              </button>}
-              {canRedact && <button
-                className="pdfv-button"
-                type="button"
-                onClick={() => void downloadRedactedPdf()}
-                disabled={!source || redactionAnnotations.length === 0 || redactionBusy || !isApplyAllowed(effectiveRedactionPreflight) || !trustMutationAllowed}
-                title={isApplyAllowed(effectiveRedactionPreflight) ? undefined : labels.redactionRequiresPreflight}
-                aria-label={labels.applyRedactions}
-              >
-                <FiEyeOff />
-                <span>{labels.applyRedactions}</span>
-              </button>}
-              <button className="pdfv-button" type="button" onClick={() => void saveAnnotationSidecar()} disabled={annotations.length === 0}>
-                <FiDownload />
-                <span>{labels.save}</span>
-              </button>
-              <button className="pdfv-button" type="button" onClick={() => void loadAnnotationSidecar()}>
-                <FiUpload />
-                <span>{labels.loadSaved}</span>
-              </button>
-              <button className="pdfv-button" type="button" onClick={() => void deleteSavedAnnotationSidecar()}>
-                <FiTrash2 />
-                <span>{labels.deleteSaved}</span>
-              </button>
-              {annotationApiStatus && <span className="pdfv-api-status">{annotationApiStatus}</span>}
-              {canRedact && effectiveRedactionPreflight && (
-                <div className="pdfv-redaction-report" data-testid="redaction-report">
-                  <p className="pdfv-redaction-step">
-                    {labels.redactionStepPreflight}: {effectiveRedactionPreflight.capability}
-                  </p>
-                  {allFindings(effectiveRedactionPreflight).length > 0 && (
-                    <>
-                      <p className="pdfv-redaction-step">{labels.redactionFindings}</p>
-                      <ul className="pdfv-redaction-findings">
-                        {allFindings(effectiveRedactionPreflight).map((finding, index) => (
-                          <li key={`${finding.code}-${index}`} data-code={finding.code}>
-                            <code title={displayDiagnosticCode(finding.code)}>{displayDiagnosticCode(finding.code)}</code>
-                            <span>{displaySystemMessage(finding.message)}</span>
-                            {finding.pageNumber != null && (
-                              <button
-                                className="pdfv-button"
-                                type="button"
-                                onClick={() => goToPage(finding.pageNumber!)}
-                              >
-                                {labels.pageNumber} {finding.pageNumber}
-                              </button>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {redactionVerification && (
-                    <p className="pdfv-redaction-step">
-                      {labels.redactionStepVerify}: {redactionVerification.passed ? '✓' : '✗'}
-                    </p>
-                  )}
-                  {redactionAudit && (
-                    <p className="pdfv-redaction-step" data-testid="redaction-audit">
-                      {redactionAudit.signed ? labels.redactionAuditSigned : labels.redactionAuditUnsigned}
-                      {redactionAudit.record ? ` (${redactionAudit.record.slice(0, 16)}…)` : ''}
-                    </p>
-                  )}
-                  {redactedResult && redactionVerification?.passed && (
-                    <button className="pdfv-button" type="button" onClick={() => setRedactionCompareOpen(true)} aria-label={labels.redactionCompare}>
-                      <FiColumns />
-                      <span>{labels.redactionCompare}</span>
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {redactionCompareOpen && source && redactedResult && (
-          <section className="pdfv-redaction-compare" role="dialog" aria-modal="true" aria-label={labels.redactionCompareTitle}>
-            <header>
-              <strong>{labels.redactionCompareTitle}</strong>
-              <button className="pdfv-icon-button" type="button" onClick={() => setRedactionCompareOpen(false)} title={labels.close} aria-label={labels.close}>
-                <FiMinus />
-              </button>
-            </header>
-            <div className="pdfv-redaction-compare-grid">
-              <figure>
-                <figcaption>{labels.redactionOriginal}</figcaption>
-                <Document file={source.file} loading={labels.loadingPdf}>
-                  <Page pageNumber={currentPage} width={420} renderAnnotationLayer={false} renderTextLayer={false} />
-                </Document>
-              </figure>
-              <figure>
-                <figcaption>{labels.redactionResult}</figcaption>
-                <Document file={redactedResult} loading={labels.loadingPdf}>
-                  <Page pageNumber={currentPage} width={420} renderAnnotationLayer={false} renderTextLayer={false} />
-                </Document>
-              </figure>
-            </div>
-          </section>
-        )}
-
-        <section className="pdfv-workspace">
+        <section className={activePanel && source ? 'pdfv-workspace has-panel' : 'pdfv-workspace'}>
           {!source && (
-            <div className="pdfv-empty">
-              <FiFileText />
+            <div
+              className={dragOver ? 'pdfv-empty is-over' : 'pdfv-empty'}
+              onDragOver={event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); setDragOver(true); } }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={event => {
+                event.preventDefault();
+                setDragOver(false);
+                openLocalFile(event.dataTransfer.files?.[0] ?? null);
+              }}
+            >
+              <span className="pdfv-empty-icon"><FiUpload aria-hidden="true" /></span>
               <h1>{labels.emptyTitle}</h1>
-              <p>{labels.emptyDescription}</p>
+              <p>{ui('dropHint')}</p>
+              <label className="pdfv-button pdfv-button-primary">
+                <FiFileText aria-hidden="true" />
+                <span>{ui('openFile')}</span>
+                <input className="sr-only" type="file" accept="application/pdf,.pdf" onChange={event => { openLocalFile(event.target.files?.[0] ?? null); event.target.value = ''; }} />
+              </label>
+              <form className="pdfv-url-form" onSubmit={openUrl}>
+                <FiLink aria-hidden="true" />
+                <input type="url" value={urlInput} placeholder="https://example.com/file.pdf" onChange={event => setUrlInput(event.target.value)} aria-label={labels.pdfUrl} />
+                <button type="submit" className="pdfv-button">{labels.openUrl}</button>
+              </form>
+              <small>{labels.emptyDescription}</small>
             </div>
           )}
 
@@ -3038,11 +2673,23 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
               error={<div className="pdfv-state is-error">{loadError || 'PDF could not be loaded.'}</div>}
             >
               {sidebarOpen && (
-                <aside className="pdfv-sidebar" aria-label="Page thumbnails">
-                  <div className="pdfv-sidebar-header">
-                    <strong>{source.name}</strong>
-                    <span>{numPages || '-'} {labels.pages}</span>
+                <aside className="pdfv-sidebar" aria-label={ui('pagesPanel')}>
+                  <div className="pdfv-sidebar-tabs" role="tablist" aria-label={ui('pagesPanel')}>
+                    <button type="button" role="tab" aria-selected={sidebarTab === 'pages'} className={sidebarTab === 'pages' ? 'is-active' : ''} onClick={() => setSidebarTab('pages')}>{ui('pagesTab')}</button>
+                    <button type="button" role="tab" aria-selected={sidebarTab === 'outline'} className={sidebarTab === 'outline' ? 'is-active' : ''} onClick={() => setSidebarTab('outline')} disabled={outline.length === 0} title={outline.length === 0 ? ui('noOutline') : undefined}>{ui('outlineTab')}</button>
                   </div>
+                  {sidebarTab === 'outline' && outline.length > 0 ? (
+                    <ul className="pdfv-outline">
+                      {outline.map(item => (
+                        <li key={item.id} style={{ paddingInlineStart: `${item.depth * 12}px` }}>
+                          <button type="button" className={item.pageNumber === currentPage ? 'is-active' : ''} onClick={() => void openOutlineItem(item)}>
+                            <span>{item.title}</span>
+                            {item.pageNumber != null && <small>{item.pageNumber}</small>}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
                   <div className="pdfv-thumbnails">
                     {Array.from({ length: numPages }, (_, index) => {
                       const pageNumber = index + 1;
@@ -3051,27 +2698,25 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
                           key={pageNumber}
                           className={pageNumber === currentPage ? 'pdfv-thumbnail is-active' : 'pdfv-thumbnail'}
                           type="button"
+                          aria-current={pageNumber === currentPage ? 'page' : undefined}
+                          aria-label={ui('pageOf', { page: pageNumber, count: numPages })}
                           onClick={() => goToPage(pageNumber)}
                         >
-                          <Page
-                            pageNumber={pageNumber}
-                            width={104}
-                            renderTextLayer={false}
-                            renderAnnotationLayer={false}
-                            loading={<span className="pdfv-thumb-loading">...</span>}
-                          />
+                          <LazyThumbnail pageNumber={pageNumber} loadingLabel="..." />
                           <span>{pageNumber}</span>
                         </button>
                       );
                     })}
                   </div>
+                  )}
                 </aside>
               )}
 
               <div className="pdfv-stage" ref={stageRef}>
+                {reviewOpen && renderReviewToolbar()}
                 {currentResult && currentResult.pageNumber === currentPage && (
                   <div className="pdfv-match-banner">
-                    <strong>Search hit on page {currentResult.pageNumber}</strong>
+                    <strong>{ui('searchHit', { page: currentResult.pageNumber })}</strong>
                     <span>{currentResult.snippet}</span>
                   </div>
                 )}
@@ -3298,19 +2943,878 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
                     </div>
                   </div>
                 </div>
+                {numPages > 0 && <span className="pdfv-page-pill" aria-hidden="true">{ui('pageOf', { page: currentPage, count: numPages })}</span>}
               </div>
             </Document>
           )}
+          {source && activePanel && (
+            <aside className={activePanel === 'review' && reviewTool !== 'view' ? 'pdfv-side-panel is-tool-active' : 'pdfv-side-panel'} aria-label={panelTitle}>
+              <header className="pdfv-panel-header">
+                <h2>{panelTitle}</h2>
+                <button className="pdfv-icon-button" type="button" onClick={() => setActivePanel(null)} aria-label={labels.close} title={labels.close}>
+                  <FiX aria-hidden="true" />
+                </button>
+              </header>
+              {activePanel === 'search' && (
+          <div className="pdfv-panel-body">
+            <label className="pdfv-checkbox">
+              <input type="checkbox" checked={caseSensitive} onChange={event => setCaseSensitive(event.target.checked)} disabled={!pdfDoc} />
+              <span>{labels.caseSensitive}</span>
+            </label>
+            <p className="pdfv-result-summary" aria-live="polite">{resultSummary}</p>
+            {searchResults.length > 0 && (
+              <>
+                <div className="pdfv-result-controls">
+                  <button className="pdfv-button" type="button" onClick={() => selectResult(selectedResultIndex - 1)} disabled={selectedResultIndex <= 0}>
+                    {labels.previousResult}
+                  </button>
+                  <strong>{selectedResultIndex + 1} / {searchResults.length}</strong>
+                  <button className="pdfv-button" type="button" onClick={() => selectResult(selectedResultIndex + 1)} disabled={selectedResultIndex >= searchResults.length - 1}>
+                    {labels.nextResult}
+                  </button>
+                </div>
+                <ol className="pdfv-hits">
+                  {searchResults.slice(0, 200).map((result, index) => (
+                    <li key={result.id}>
+                      <button type="button" className={index === selectedResultIndex ? 'is-active' : ''} aria-current={index === selectedResultIndex ? 'true' : undefined} onClick={() => selectResult(index)}>
+                        <small>{ui('pageShort', { page: result.pageNumber })}</small>
+                        <span>{result.snippet}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+              )}
+              {activePanel === 'trust' && (
+          <div className="pdfv-panel-body">
+            {canInspectTrust && (
+              <>
+            <div className="pdfv-check-actions">
+              <button className="pdfv-button" type="button" onClick={() => void runTrustInspection()} disabled={!source || trustLoading} aria-label={trustLoading ? labels.trustLoading : labels.inspectTrust}>
+                <FiShield aria-hidden="true" />
+                <span>{trustLoading ? labels.trustLoading : labels.inspectTrust}</span>
+              </button>
+              <label className="pdfv-checkbox">
+                <input type="checkbox" checked={autoInspect} onChange={event => changeAutoInspect(event.target.checked)} />
+                <span>{ui('autoInspect')}</span>
+              </label>
+            </div>
+            {trustLoading && (
+              <div className="pdfv-trust-operation" role="status" aria-live="polite">
+                <span>{labels.trustLoading}</span>
+                <button className="pdfv-button" type="button" onClick={() => trustInspectionAbortRef.current?.abort()}>
+                  {labels.trustCancel}
+                </button>
+              </div>
+            )}
+            {trustError && (
+              <div className="pdfv-trust-error" role="alert" data-failure={trustError.kind}>
+                <strong>{trustFailureLabel(trustError.kind)}</strong>
+                <span>{ui('trustErrorHint')}</span>
+                <details className="pdfv-diagnostic-technical"><summary>{labels.technicalDetails}</summary><span>{displaySystemMessage(trustError.message)}</span></details>
+                {trustError.kind !== 'cancelled' && (
+                  <button className="pdfv-button" type="button" onClick={() => void runTrustInspection()}>
+                    {labels.trustRetry}
+                  </button>
+                )}
+              </div>
+            )}
+            {!trustReport && !trustLoading && !trustError && <p className="pdfv-panel-note">{labels.trustEmpty}</p>}
+            {trustReport && (
+              <div className="pdfv-trust-content">
+                {renderVerdict(trustReport)}
+                {renderCheckRows(trustReport)}
+                {(eInvoiceLoading || eInvoiceError || eInvoices.some(item => item.isXml)) && (
+                  <section className="pdfv-signature-list" aria-label={labels.eInvoices}>
+                    <header><strong>{labels.eInvoices}</strong></header>
+                    {eInvoiceLoading && <p role="status">{labels.eInvoiceInspecting}</p>}
+                    {eInvoiceError && <p role="alert" className="pdfv-trust-error">{eInvoiceError}</p>}
+                    {eInvoices.filter(item => item.isXml).map(attachment => (
+                      <section key={attachment.fileName} className="pdfv-signature-item">
+                        <header>
+                          <strong>{attachment.fileName}</strong>
+                          <span>{labels.eInvoiceConformance[attachment.conformanceStatus]}</span>
+                        </header>
+                        <dl>
+                          <div><dt>{labels.eInvoiceStandard}</dt><dd>{attachment.standard ?? labels.notDetected}</dd></div>
+                          <div><dt>{labels.eInvoiceProfile}</dt><dd>{attachment.profile ?? labels.notDetected}</dd></div>
+                          <div><dt>{labels.eInvoiceSyntax}</dt><dd>{attachment.syntax ?? labels.notDetected}</dd></div>
+                          <div><dt>{labels.eInvoiceValidation}</dt><dd>{attachment.isStructurallyValid ? labels.eInvoiceStructuralValid : labels.eInvoiceStructuralInvalid} · {labels.eInvoiceConformance[attachment.conformanceStatus]}</dd></div>
+                          {attachment.semanticData && <>
+                            <div><dt>{labels.eInvoiceNumber}</dt><dd>{attachment.semanticData.invoiceNumber ?? labels.notDetected}</dd></div>
+                            <div><dt>{labels.eInvoiceSeller}</dt><dd>{attachment.semanticData.seller.name ?? labels.notDetected}</dd></div>
+                            <div><dt>{labels.eInvoiceBuyer}</dt><dd>{attachment.semanticData.buyer.name ?? labels.notDetected}</dd></div>
+                            <div><dt>{labels.eInvoiceCurrency}</dt><dd>{attachment.semanticData.currency ?? labels.notDetected}</dd></div>
+                            <div><dt>{labels.eInvoicePayable}</dt><dd>{attachment.semanticData.payableAmount != null ? `${attachment.semanticData.payableAmount.toFixed(2)} ${attachment.semanticData.currency ?? ''}`.trim() : labels.notDetected}</dd></div>
+                            <div><dt>{labels.eInvoiceTax}</dt><dd>{attachment.semanticData.taxTotal != null ? `${attachment.semanticData.taxTotal.toFixed(2)} ${attachment.semanticData.currency ?? ''}`.trim() : labels.notDetected}</dd></div>
+                            <div><dt>{labels.eInvoiceLines}</dt><dd>{attachment.semanticData.lines.length}</dd></div>
+                          </>}
+                          <div><dt>{labels.eInvoicePdfConsistency}</dt><dd>{labels.eInvoiceConsistency[attachment.pdfConsistency.status]}</dd></div>
+                        </dl>
+                        {attachment.pdfConsistency.status === 'reviewRequired' && (
+                          <ul className="pdfv-trust-diagnostics">
+                            {attachment.pdfConsistency.findings.filter(finding => finding.status === 'notFound').map(finding => (
+                              <li key={`${attachment.fileName}-${finding.field}`} data-severity="warning">
+                                <code>{finding.field}</code> {finding.message}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {attachment.diagnostics.length > 0 && (
+                          <ul className="pdfv-trust-diagnostics">
+                            {attachment.diagnostics.map((diagnostic, index) => (
+                              <li key={`${attachment.fileName}-${diagnostic.code}-${index}`} data-severity={diagnostic.severity}>
+                                <code title={displayDiagnosticCode(diagnostic.code)}>{displayDiagnosticCode(diagnostic.code)}</code> {displaySystemMessage(diagnostic.message)}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <button className="pdfv-button" type="button" onClick={() => void downloadEInvoice(attachment)} disabled={!attachment.sizeMatches || !attachment.checksumMatches}>
+                          <FiDownload aria-hidden="true" />
+                          <span>{labels.eInvoiceDownloadXml}</span>
+                        </button>
+                      </section>
+                    ))}
+                  </section>
+                )}
+                {trustReport.signatures.length > 0 && (
+                  <div className="pdfv-signature-list">
+                    {trustReport.signatures.map((signature, index) => (
+                      <section key={`${signature.objectNumber}-${signature.generation}`} className="pdfv-signature-item">
+                        <header>
+                          <strong>{signature.isDocumentTimestamp ? labels.documentTimestamp : labels.signature} {index + 1}</strong>
+                          {renderTrustStatus(signature.status)}
+                        </header>
+                        <dl>
+                          <div><dt>{labels.integrity}</dt><dd>{renderTrustStatus(signature.integrityStatus)}</dd></div>
+                          <div><dt>{labels.coverage}</dt><dd>{signature.coversWholeDocument ? labels.wholeDocument : labels.earlierRevision} {renderTrustStatus(signature.coverageStatus)}</dd></div>
+                          <div><dt>{labels.certificateTrust}</dt><dd>{renderTrustStatus(signature.certificateStatus)}</dd></div>
+                          <div><dt>{labels.revocation}</dt><dd>{renderTrustStatus(signature.revocationStatus)}</dd></div>
+                          <div><dt>{labels.historicalRevocation}</dt><dd>{renderTrustStatus(signature.historicalRevocationStatus)}</dd></div>
+                          <div><dt>{labels.signatureObject}</dt><dd>#{signature.objectNumber} {signature.generation} obj</dd></div>
+                          {signature.fieldName && <div><dt>{labels.signatureField}</dt><dd>{signature.fieldName}</dd></div>}
+                          {signature.fieldPageNumber != null && (
+                            <div>
+                              <dt>{labels.signatureFieldLocation}</dt>
+                              <dd>
+                                <button className="pdfv-inline-link" type="button" onClick={() => goToPage(signature.fieldPageNumber!)}>
+                                  {labels.pageNumber} {signature.fieldPageNumber}
+                                </button>
+                                {signature.fieldRectangle?.length === 4 ? ` · [${signature.fieldRectangle.map(value => Number(value.toFixed(2))).join(', ')}]` : ''}
+                              </dd>
+                            </div>
+                          )}
+                          <div><dt>{labels.signedRevision}</dt><dd>{trustReport.revisions.find(revision => revision.endOffset === signature.signedRevisionEndOffset)?.sequenceNumber ?? labels.notDetected}</dd></div>
+                          {signature.signedRevisionEndOffset != null && <div><dt>{labels.signedRevisionOffset}</dt><dd>{signature.signedRevisionEndOffset}</dd></div>}
+                          <div><dt>{labels.modificationsAfterSigning}</dt><dd>{signature.coversWholeDocument ? labels.noModifications : labels.laterModifications}</dd></div>
+                          {signature.revocationEvidence?.map((evidence, evidenceIndex) => (
+                            <div key={`signer-evidence-${evidenceIndex}`}>
+                              <dt>{labels.revocationEvidence}</dt>
+                              <dd title={evidence.source}>
+                                {evidence.kind === 0 ? 'CRL' : 'OCSP'} {renderTrustStatus(evidence.status)}
+                                {evidence.nextUpdate ? ` · ${labels.validUntil} ${new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(evidence.nextUpdate))}` : ''}
+                              </dd>
+                            </div>
+                          ))}
+                          <div><dt>PAdES</dt><dd>{signature.padesProfile ?? labels.notDetected}</dd></div>
+                          {signature.embeddedValidationMaterial && (
+                            <div>
+                              <dt>{labels.vriMatched}</dt>
+                              <dd>
+                                {labels.certificates}: {signature.embeddedValidationMaterial.certificateCount} · {labels.crls}: {signature.embeddedValidationMaterial.crlCount} · {labels.ocspResponses}: {signature.embeddedValidationMaterial.ocspResponseCount}
+                                {' '}{renderTrustStatus(signature.embeddedValidationMaterial.status)}
+                              </dd>
+                            </div>
+                          )}
+                          <div><dt>Digest</dt><dd>{signature.digestAlgorithm ?? labels.notDetected}</dd></div>
+                          <div><dt>{labels.signer}</dt><dd title={signature.signerSubject ?? undefined}>{signature.signerSubject ?? labels.notDetected}</dd></div>
+                          {signature.signerThumbprint && <div><dt>{labels.certificateThumbprint}</dt><dd title={signature.signerThumbprint}>{signature.signerThumbprint}</dd></div>}
+                          {signature.signingTime && <div><dt>{labels.signingTime}</dt><dd>{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(signature.signingTime))}</dd></div>}
+                          <div><dt>{labels.timestamp}</dt><dd>{renderTrustStatus(signature.timestampStatus)}</dd></div>
+                          <div><dt>{labels.timestampRevocation}</dt><dd>{renderTrustStatus(signature.timestampRevocationStatus)}</dd></div>
+                          <div><dt>{labels.timestampHistoricalRevocation}</dt><dd>{renderTrustStatus(signature.timestampHistoricalRevocationStatus)}</dd></div>
+                          {signature.isCertification && <div><dt>{labels.certification}</dt><dd>{renderTrustStatus(signature.certificationStatus ?? 2)}</dd></div>}
+                          {signature.certification?.lockedFields.length ? <div><dt>{labels.lockedFields}</dt><dd title={signature.certification.lockedFields.join(', ')}>{signature.certification.lockedFields.join(', ')}</dd></div> : null}
+                          {signature.timestampRevocationEvidence?.map((evidence, evidenceIndex) => (
+                            <div key={`timestamp-evidence-${evidenceIndex}`}>
+                              <dt>{labels.revocationEvidence}</dt>
+                              <dd title={evidence.source}>
+                                {evidence.kind === 0 ? 'CRL' : 'OCSP'} {renderTrustStatus(evidence.status)}
+                                {evidence.nextUpdate ? ` · ${labels.validUntil} ${new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(evidence.nextUpdate))}` : ''}
+                              </dd>
+                            </div>
+                          ))}
+                          {signature.timestampTime && (
+                            <div><dt>{labels.timestampTime}</dt><dd>{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(signature.timestampTime))}</dd></div>
+                          )}
+                          {signature.timestampAuthoritySubject && (
+                            <div><dt>{labels.timestampAuthority}</dt><dd title={signature.timestampAuthoritySubject}>{signature.timestampAuthoritySubject}</dd></div>
+                          )}
+                          {!signature.isDocumentTimestamp && signature.archiveTimestampStatus !== 4 && (
+                            <div><dt>{labels.archiveTimestamp}</dt><dd>{renderTrustStatus(signature.archiveTimestampStatus)}</dd></div>
+                          )}
+                          {signature.archiveTimestampTime && (
+                            <div><dt>{labels.archiveTimestampTime}</dt><dd>{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(signature.archiveTimestampTime))}</dd></div>
+                          )}
+                          {signature.archiveTimestampAuthoritySubject && (
+                            <div><dt>{labels.archiveTimestampAuthority}</dt><dd title={signature.archiveTimestampAuthoritySubject}>{signature.archiveTimestampAuthoritySubject}</dd></div>
+                          )}
+                        </dl>
+                      </section>
+                    ))}
+                  </div>
+                )}
+                <details className="pdfv-technical">
+                  <summary>{labels.technicalDetails}</summary>
+                  <p className="pdfv-panel-note">SHA-256 {trustReport.sha256}</p>
+                <dl className="pdfv-trust-grid">
+                  <div><dt>{labels.structure}</dt><dd>{renderTrustStatus(trustReport.structureStatus)}</dd></div>
+                  <div><dt>{labels.encryption}</dt><dd>{trustReport.encryption.isEncrypted ? <>{trustReport.encryption.algorithm ?? labels.encryption} {renderTrustStatus(trustReport.encryption.status)}</> : renderTrustStatus(4)}</dd></div>
+                  <div><dt>{labels.signatures}</dt><dd>{trustReport.signatures.length || labels.notDetected}</dd></div>
+                  <div><dt>PDF/A</dt><dd>{trustReport.pdfA.isClaimed ? <>{trustReport.pdfA.profile} {renderTrustStatus(trustReport.pdfA.status)}</> : renderTrustStatus(4)}</dd></div>
+                  {trustReport.pdfA.isClaimed && trustReport.pdfA.validator && (
+                    <div><dt>PDF/A validator</dt><dd title={trustReport.pdfA.evidence}>{trustReport.pdfA.validator}</dd></div>
+                  )}
+                  <div><dt>PDF/UA</dt><dd>{trustReport.pdfUa.isClaimed ? <>{trustReport.pdfUa.profile} {renderTrustStatus(trustReport.pdfUa.status)}</> : renderTrustStatus(4)}</dd></div>
+                  <div><dt>{labels.revisions}</dt><dd>{trustReport.revisionCount}</dd></div>
+                  <div><dt>{labels.objects}</dt><dd>{trustReport.objectCount}</dd></div>
+                  <div><dt>PDF</dt><dd>{trustReport.pdfVersion ?? labels.notDetected}</dd></div>
+                  {trustReport.embeddedValidationMaterial && (
+                    <div>
+                      <dt>{labels.embeddedValidationMaterial}</dt>
+                      <dd>
+                        {labels.certificates}: {trustReport.embeddedValidationMaterial.certificateCount} · {labels.crls}: {trustReport.embeddedValidationMaterial.crlCount} · {labels.ocspResponses}: {trustReport.embeddedValidationMaterial.ocspResponseCount} · {labels.vriEntries}: {trustReport.embeddedValidationMaterial.vriEntryCount}
+                        {' '}{renderTrustStatus(trustReport.embeddedValidationMaterial.status)}
+                      </dd>
+                    </div>
+                  )}
+                  {trustReport.risk && (
+                    <div>
+                      <dt>{labels.riskyContent}</dt>
+                      <dd>{renderTrustStatus(trustReport.risk.status)}</dd>
+                    </div>
+                  )}
+                </dl>
+                {trustReport.risk && (
+                  <dl className="pdfv-trust-grid" aria-label={labels.riskyContent}>
+                    <div><dt>{labels.javaScriptActions}</dt><dd>{trustReport.risk.javaScriptActionCount}</dd></div>
+                    <div><dt>{labels.launchActions}</dt><dd>{trustReport.risk.launchActionCount}</dd></div>
+                    <div><dt>{labels.embeddedFiles}</dt><dd>{trustReport.risk.embeddedFileCount}</dd></div>
+                    <div><dt>{labels.fileAttachments}</dt><dd>{trustReport.risk.fileAttachmentCount}</dd></div>
+                    <div><dt>{labels.richMedia}</dt><dd>{trustReport.risk.richMediaCount}</dd></div>
+                    <div><dt>{labels.xfaForms}</dt><dd>{trustReport.risk.xfaFormCount}</dd></div>
+                    <div><dt>{labels.externalLinks}</dt><dd>{trustReport.risk.externalLinkCount}</dd></div>
+                  </dl>
+                )}
+                <ul className="pdfv-trust-diagnostics">
+                  {trustReport.diagnostics.map((diagnostic, index) => (
+                    <li key={`${diagnostic.code}-${index}`} data-severity={diagnostic.severity}>
+                      {renderDiagnostic(diagnostic)}
+                    </li>
+                  ))}
+                </ul>
+                </details>
+              </div>
+            )}
+              </>
+            )}
+            {canSign && (
+              <button className="pdfv-button pdfv-button-primary pdfv-wide" type="button" onClick={openSignDialog} disabled={!source}>
+                <FiPenTool aria-hidden="true" />
+                <span>{labels.signPdf}</span>
+              </button>
+            )}
+            {canConvertCompliance && (
+              <section className="pdfv-panel-section" aria-label={ui('archiving')}>
+                <h3>{ui('archiving')}</h3>
+            {canConvertCompliance && (
+              <div className="pdfv-compliance-actions">
+                <label>
+                  <span>{labels.pdfAProfile}</span>
+                  <select
+                    value={complianceProfile}
+                    onChange={event => {
+                      setComplianceProfile(event.target.value as PdfArchiveProfile);
+                      setCompliancePreflight(null);
+                      setAllowSignatureInvalidation(false);
+                    }}
+                    disabled={complianceLoading}
+                  >
+                    <option value="PDF/A-2b">PDF/A-2b</option>
+                    <option value="PDF/A-3b">PDF/A-3b</option>
+                  </select>
+                </label>
+                <button className="pdfv-button" type="button" onClick={() => void runCompliancePreflight()} disabled={!source || complianceLoading} aria-label={labels.pdfAPreflight}>
+                  <FiShield />
+                  <span>{labels.pdfAPreflight}</span>
+                </button>
+                {compliancePreflight && (
+                  <>
+                    <span data-status={compliancePreflight.capability === 0 ? 0 : compliancePreflight.capability === 1 ? 2 : 1}>
+                      {compliancePreflight.capability === 0 ? labels.pdfAReady : compliancePreflight.capability === 1 ? labels.pdfAReviewRequired : labels.pdfAUnsupported}
+                    </span>
+                    {compliancePreflight.invalidatesSignatures && (
+                      <label>
+                        <input type="checkbox" checked={allowSignatureInvalidation} onChange={event => setAllowSignatureInvalidation(event.target.checked)} />
+                        {labels.pdfAAllowSignatureInvalidation}
+                      </label>
+                    )}
+                    <button
+                      className="pdfv-button"
+                      type="button"
+                      onClick={() => void runComplianceConversion()}
+                      disabled={complianceLoading || compliancePreflight.capability === 2 || (compliancePreflight.invalidatesSignatures && !allowSignatureInvalidation)}
+                      aria-label={complianceLoading ? labels.pdfAConverting : labels.pdfAConvert}
+                    >
+                      <FiDownload />
+                      <span>{complianceLoading ? labels.pdfAConverting : labels.pdfAConvert}</span>
+                    </button>
+                    <ul className="pdfv-trust-diagnostics">
+                      {compliancePreflight.findings.map((finding, index) => (
+                        <li key={`${finding.code}-${index}`} data-severity={finding.severity}>
+                          {renderDiagnostic(finding)}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
+              </section>
+            )}
+          </div>
+              )}
+              {activePanel === 'forms' && canFillForms && (
+          <div className="pdfv-panel-body pdfv-form-panel">
+            <div className="pdfv-form-header">
+              <strong>{labels.formFields}</strong>
+              <span className="pdfv-result-summary">
+                {formFields.length} {formFields.length === 1 ? labels.formField : labels.formFieldsPlural}
+                {changedFormFields.length > 0 ? `, ${changedFormFields.length} ${labels.formChanged}` : ''}
+              </span>
+            </div>
 
-          {source && viewerEvents.length > 0 && (
-            <aside className="pdfv-events" aria-label="Viewer events">
-              <strong>Events</strong>
-              {viewerEvents.map(event => (
-                <span key={event.id}>{event.label}</span>
-              ))}
+            {formFields.length > 0 ? (
+              <div className="pdfv-form-fields">
+                {formFields.map(field => (
+                  <label key={field.name} className="pdfv-form-field">
+                    <span>
+                      <strong>{field.name}</strong>
+                      <small>{field.kind}{field.multiline ? `, ${labels.multiline}` : ''}</small>
+                    </span>
+                    {field.kind === 'text' && field.multiline ? (
+                      <textarea
+                        value={String(field.value)}
+                        onChange={event => updateFormFieldValue(field.name, event.target.value)}
+                      />
+                    ) : field.kind === 'text' ? (
+                      <input
+                        value={String(field.value)}
+                        onChange={event => updateFormFieldValue(field.name, event.target.value)}
+                      />
+                    ) : field.kind === 'checkbox' ? (
+                      <input
+                        type="checkbox"
+                        checked={field.value === true}
+                        onChange={event => updateFormFieldValue(field.name, event.target.checked)}
+                      />
+                    ) : field.kind === 'radio' || field.kind === 'dropdown' ? (
+                      <select
+                        value={String(field.value)}
+                        onChange={event => updateFormFieldValue(field.name, event.target.value)}
+                      >
+                        <option value="">-</option>
+                        {field.options.map(option => (
+                          <option key={option} value={option}>{option}</option>
+                        ))}
+                      </select>
+                    ) : field.kind === 'list' ? (
+                      <select
+                        multiple
+                        value={Array.isArray(field.value) ? field.value : []}
+                        onChange={event => updateFormFieldValue(
+                          field.name,
+                          Array.from(event.target.selectedOptions).map(option => option.value),
+                        )}
+                      >
+                        {field.options.map(option => (
+                          <option key={option} value={option}>{option}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <em>{labels.unsupportedField}</em>
+                    )}
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <span className="pdfv-form-empty">{formStatus || labels.formNoFields}</span>
+            )}
+
+            <div className="pdfv-form-actions">
+              <label className="pdfv-checkbox">
+                <input
+                  type="checkbox"
+                  checked={flattenFormFields}
+                  onChange={event => setFlattenFormFields(event.target.checked)}
+                  disabled={formFields.length === 0}
+                />
+                <span>{labels.flattenFields}</span>
+              </label>
+              <button className="pdfv-button" type="button" onClick={resetFormFields} disabled={formFields.length === 0 || changedFormFields.length === 0}>
+                {labels.resetForms}
+              </button>
+              <button className="pdfv-button pdfv-button-primary" type="button" onClick={() => void downloadFilledFormPdf()} disabled={formFields.length === 0}>
+                <FiDownload />
+                <span>{labels.downloadFilledPdf}</span>
+              </button>
+              {formStatus && formFields.length > 0 && <span className="pdfv-api-status">{formStatus}</span>}
+            </div>
+          </div>
+              )}
+              {activePanel === 'review' && (canAnnotate || canRedact) && (
+          <div className="pdfv-panel-body">
+            {requiresTrustMutationConfirmation && (
+              <div className="pdfv-trust-mutation-warning" role="note">
+                <FiShield aria-hidden="true" />
+                <div>
+                  <strong>{labels.mutationWarningTitle}</strong>
+                  <span>{labels.mutationWarningBody}</span>
+                </div>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={allowTrustMutation}
+                    onChange={event => setAllowTrustMutation(event.target.checked)}
+                  />
+                  {labels.mutationConfirmation}
+                </label>
+              </div>
+            )}
+            {canInspectTrust && !trustReport && (
+              <div className="pdfv-trust-mutation-warning" role={trustError ? 'alert' : 'status'}>
+                <FiShield aria-hidden="true" />
+                <div>
+                  <strong>{labels.inspectTrust}</strong>
+                  <span>{trustError ? `${trustFailureLabel(trustError.kind)}: ${displaySystemMessage(trustError.message)}` : labels.trustInspectionRequired}</span>
+                </div>
+                {!trustLoading && (
+                  <button className="pdfv-button" type="button" onClick={() => void runTrustInspection()}>
+                    {trustError ? labels.trustRetry : labels.inspectTrust}
+                  </button>
+                )}
+              </div>
+            )}
+              <label className="pdfv-author-input">
+                <span>{labels.author}</span>
+                <input value={reviewAuthor} onChange={event => setReviewAuthor(event.target.value)} />
+              </label>
+            {annotations.length === 0 ? (
+              <p className="pdfv-panel-note">{ui('noAnnotations')}</p>
+            ) : (
+              <ul className="pdfv-annotation-list">
+                {annotationGroups.map(group => (
+                  <li key={group.pageNumber}>
+                    <h3>{ui('pageLong', { page: group.pageNumber })}</h3>
+                    <ul>
+                      {group.items.map(annotation => (
+                        <li key={annotation.id}>
+                          <button type="button" className={annotation.id === selectedAnnotationId ? 'is-active' : ''} onClick={() => { goToPage(annotation.pageNumber); setSelectedAnnotationId(annotation.id); }}>
+                            <i style={{ background: annotation.color }} aria-hidden="true" />
+                            <span><strong>{annotationTypeLabel(annotation.type)}</strong>{annotation.text && annotation.type !== 'image' ? <small>{annotation.text}</small> : null}</span>
+                            <small>{annotation.author}</small>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {selectedAnnotation && (selectedAnnotation.type === 'redaction' ? canRedact : canAnnotate) && (
+              <div className="pdfv-annotation-controls">
+                <strong>{labels.selected}</strong>
+                <label className="pdfv-color-input">
+                  <span>{labels.color}</span>
+                  <input
+                    type="color"
+                    value={selectedAnnotation.color}
+                    disabled={selectedAnnotation.locked}
+                    onChange={event => updateAnnotation(selectedAnnotation.id, { color: event.target.value })}
+                  />
+                </label>
+                {supportsOpacity(selectedAnnotation.type) && (
+                  <label className="pdfv-size-input pdfv-slider-input">
+                    <span>{labels.opacity}</span>
+                    <input
+                      type="range"
+                      min={10}
+                      max={100}
+                      value={annotationOpacity(selectedAnnotation)}
+                      disabled={selectedAnnotation.locked}
+                      onChange={event => updateAnnotation(selectedAnnotation.id, {
+                        opacity: clamp(Number(event.target.value), 10, 100),
+                      })}
+                    />
+                    <small>{annotationOpacity(selectedAnnotation)}%</small>
+                  </label>
+                )}
+                {supportsStrokeWidth(selectedAnnotation.type) && (
+                  <label className="pdfv-size-input">
+                    <span>{labels.stroke}</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={16}
+                      value={annotationStrokeWidth(selectedAnnotation)}
+                      disabled={selectedAnnotation.locked}
+                      onChange={event => updateAnnotation(selectedAnnotation.id, {
+                        strokeWidth: clamp(Number(event.target.value), 1, 16),
+                      })}
+                    />
+                  </label>
+                )}
+                {supportsFill(selectedAnnotation.type) && (
+                  <>
+                    <label className="pdfv-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(selectedAnnotation.fillEnabled)}
+                        disabled={selectedAnnotation.locked}
+                        onChange={event => updateAnnotation(selectedAnnotation.id, { fillEnabled: event.target.checked })}
+                      />
+                      <span>{labels.fill}</span>
+                    </label>
+                    <label className="pdfv-color-input">
+                      <span>{labels.fillColor}</span>
+                      <input
+                        type="color"
+                        value={selectedAnnotation.fillColor ?? '#ffffff'}
+                        disabled={selectedAnnotation.locked || !selectedAnnotation.fillEnabled}
+                        onChange={event => updateAnnotation(selectedAnnotation.id, { fillColor: event.target.value })}
+                      />
+                    </label>
+                  </>
+                )}
+                {supportsLineEndings(selectedAnnotation.type) && (
+                  <>
+                    <label className="pdfv-stamp-select">
+                      <span>{labels.start}</span>
+                      <select
+                        value={selectedAnnotation.lineEndingStart ?? 'none'}
+                        disabled={selectedAnnotation.locked}
+                        onChange={event => updateAnnotation(selectedAnnotation.id, { lineEndingStart: event.target.value as LineEnding })}
+                      >
+                        <option value="none">{labels.none}</option>
+                        <option value="arrow">{labels.arrow}</option>
+                        <option value="circle">{labels.circle}</option>
+                        <option value="square">{labels.square}</option>
+                      </select>
+                    </label>
+                    <label className="pdfv-stamp-select">
+                      <span>{labels.end}</span>
+                      <select
+                        value={selectedAnnotation.lineEndingEnd ?? 'arrow'}
+                        disabled={selectedAnnotation.locked}
+                        onChange={event => updateAnnotation(selectedAnnotation.id, { lineEndingEnd: event.target.value as LineEnding })}
+                      >
+                        <option value="none">{labels.none}</option>
+                        <option value="arrow">{labels.arrow}</option>
+                        <option value="circle">{labels.circle}</option>
+                        <option value="square">{labels.square}</option>
+                      </select>
+                    </label>
+                  </>
+                )}
+                {selectedAnnotation.type === 'stamp' && (
+                  <label className="pdfv-author-input pdfv-stamp-text-input">
+                    <span>{labels.text}</span>
+                    <input
+                      value={selectedAnnotation.text}
+                      maxLength={48}
+                      disabled={selectedAnnotation.locked}
+                      onChange={event => updateAnnotationText(selectedAnnotation.id, event.target.value)}
+                    />
+                  </label>
+                )}
+                {selectedAnnotation.type !== 'ink' && (
+                  <>
+                    <label className="pdfv-size-input">
+                      <span>{labels.width}</span>
+                      <input
+                        type="number"
+                        min={8}
+                        max={90}
+                        value={Math.round(selectedAnnotation.widthPct)}
+                        disabled={selectedAnnotation.locked}
+                        onChange={event => updateAnnotation(selectedAnnotation.id, {
+                          widthPct: clamp(Number(event.target.value), 8, 100 - selectedAnnotation.xPct),
+                        })}
+                      />
+                    </label>
+                    <label className="pdfv-size-input">
+                      <span>{labels.height}</span>
+                      <input
+                        type="number"
+                        min={6}
+                        max={90}
+                        value={Math.round(selectedAnnotation.heightPct)}
+                        disabled={selectedAnnotation.locked}
+                        onChange={event => updateAnnotation(selectedAnnotation.id, {
+                          heightPct: clamp(Number(event.target.value), 6, 100 - selectedAnnotation.yPct),
+                        })}
+                      />
+                    </label>
+                  </>
+                )}
+                <button
+                  className={selectedAnnotation.locked ? 'pdfv-button is-active' : 'pdfv-button'}
+                  type="button"
+                  onClick={() => {
+                    updateAnnotation(selectedAnnotation.id, { locked: !selectedAnnotation.locked });
+                    emitViewerEvent(selectedAnnotation.locked ? 'annotation:unlocked' : 'annotation:locked', { id: selectedAnnotation.id });
+                  }}
+                >
+                  {selectedAnnotation.locked ? <FiUnlock /> : <FiLock />}
+                  <span>{selectedAnnotation.locked ? labels.unlock : labels.lock}</span>
+                </button>
+                <button
+                  className="pdfv-button"
+                  type="button"
+                  disabled={selectedAnnotation.locked}
+                  onClick={() => deleteAnnotation(selectedAnnotation.id)}
+                >
+                  <FiTrash2 />
+                  <span>{labels.delete}</span>
+                </button>
+              </div>
+            )}
+            {canRedact && redactionAnnotations.length > 0 && (
+              <section className="pdfv-panel-section pdfv-redaction-box" aria-label={labels.redact}>
+                <h3>{ui('redactionsMarked', { count: redactionAnnotations.length })}</h3>
+                <p className="pdfv-panel-note">{ui('redactionHint')}</p>
+                <div className="pdfv-row">
+                  <button className="pdfv-button" type="button" onClick={() => void preflightRedaction()} disabled={!source || redactionAnnotations.length === 0 || redactionBusy} aria-label={labels.redactionPreflight}>
+                    <FiEyeOff aria-hidden="true" />
+                    <span>{labels.redactionPreflight}</span>
+                  </button>
+                  <button
+                    className="pdfv-button pdfv-button-primary"
+                    type="button"
+                    onClick={() => void downloadRedactedPdf()}
+                    disabled={!source || redactionAnnotations.length === 0 || redactionBusy || !isApplyAllowed(effectiveRedactionPreflight) || !trustMutationAllowed}
+                    title={isApplyAllowed(effectiveRedactionPreflight) ? undefined : labels.redactionRequiresPreflight}
+                    aria-label={labels.applyRedactions}
+                  >
+                    <FiEyeOff aria-hidden="true" />
+                    <span>{labels.applyRedactions}</span>
+                  </button>
+                </div>
+              {canRedact && effectiveRedactionPreflight && (
+                <div className="pdfv-redaction-report" data-testid="redaction-report">
+                  <p className="pdfv-redaction-step">
+                    {labels.redactionStepPreflight}: {effectiveRedactionPreflight.capability}
+                  </p>
+                  {allFindings(effectiveRedactionPreflight).length > 0 && (
+                    <>
+                      <p className="pdfv-redaction-step">{labels.redactionFindings}</p>
+                      <ul className="pdfv-redaction-findings">
+                        {allFindings(effectiveRedactionPreflight).map((finding, index) => (
+                          <li key={`${finding.code}-${index}`} data-code={finding.code}>
+                            <code title={displayDiagnosticCode(finding.code)}>{displayDiagnosticCode(finding.code)}</code>
+                            <span>{displaySystemMessage(finding.message)}</span>
+                            {finding.pageNumber != null && (
+                              <button
+                                className="pdfv-button"
+                                type="button"
+                                onClick={() => goToPage(finding.pageNumber!)}
+                              >
+                                {labels.pageNumber} {finding.pageNumber}
+                              </button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {redactionVerification && (
+                    <p className="pdfv-redaction-step">
+                      {labels.redactionStepVerify}: {redactionVerification.passed ? '✓' : '✗'}
+                    </p>
+                  )}
+                  {redactionAudit && (
+                    <p className="pdfv-redaction-step" data-testid="redaction-audit">
+                      {redactionAudit.signed ? labels.redactionAuditSigned : labels.redactionAuditUnsigned}
+                      {redactionAudit.record ? ` (${redactionAudit.record.slice(0, 16)}…)` : ''}
+                    </p>
+                  )}
+                  {redactedResult && redactionVerification?.passed && (
+                    <button className="pdfv-button" type="button" onClick={() => setRedactionCompareOpen(true)} aria-label={labels.redactionCompare}>
+                      <FiColumns />
+                      <span>{labels.redactionCompare}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+              </section>
+            )}
+            <div className="pdfv-review-actions">
+              <details className="pdfv-menu">
+                <summary className="pdfv-button"><FiUpload aria-hidden="true" /><span>{ui('import')}</span></summary>
+                <div className="pdfv-menu-list">
+                  <label className="pdfv-menu-item">
+                    <span>{labels.importSidecar}</span>
+                    <input className="sr-only" type="file" accept="application/json,.json" onChange={event => { void importAnnotationSidecar(event.target.files?.[0] ?? null); event.target.value = ''; closeMenus(); }} />
+                  </label>
+                  <button className="pdfv-menu-item" type="button" onClick={() => { closeMenus(); void importNativeAnnotationsFromPdf(); }} disabled={!source}>{labels.importNativeAnnotations}</button>
+                  <button className="pdfv-menu-item" type="button" onClick={() => { closeMenus(); void loadAnnotationSidecar(); }}>{labels.loadSaved}</button>
+                </div>
+              </details>
+              <details className="pdfv-menu pdfv-menu--end">
+                <summary className="pdfv-button pdfv-button-primary"><FiDownload aria-hidden="true" /><span>{ui('saveMenu')}</span></summary>
+                <div className="pdfv-menu-list">
+                  <button className="pdfv-menu-item" type="button" onClick={() => { closeMenus(); void downloadEmbeddedAnnotationsPdf(); }} disabled={!source || annotations.length === 0 || !trustMutationAllowed}>
+                    <strong>{labels.embedAnnotations}</strong><small>{ui('embedHint')}</small>
+                  </button>
+                  <button className="pdfv-menu-item" type="button" onClick={() => { closeMenus(); void downloadFlattenedPdf(); }} disabled={!source || annotations.length === 0 || !trustMutationAllowed}>
+                    <strong>{labels.flattenPdf}</strong><small>{ui('flattenHint')}</small>
+                  </button>
+                  <button className="pdfv-menu-item" type="button" onClick={() => { closeMenus(); downloadAnnotationSidecar(); }} disabled={annotations.length === 0}>
+                    <strong>{labels.exportSidecar}</strong><small>{ui('sidecarHint')}</small>
+                  </button>
+                  <button className="pdfv-menu-item" type="button" onClick={() => { closeMenus(); void saveAnnotationSidecar(); }} disabled={annotations.length === 0}>
+                    <strong>{labels.save}</strong><small>{ui('serverSaveHint')}</small>
+                  </button>
+                  <button className="pdfv-menu-item is-danger" type="button" onClick={() => { closeMenus(); void deleteSavedAnnotationSidecar(); }}>
+                    <strong>{labels.deleteSaved}</strong>
+                  </button>
+                </div>
+              </details>
+            </div>
+              {annotationApiStatus && <span className="pdfv-api-status">{annotationApiStatus}</span>}
+          </div>
+              )}
+              {activePanel === 'info' && (
+          <div className="pdfv-panel-body">
+            <dl className="pdfv-facts">
+              <div><dt>{ui('fileName')}</dt><dd>{source?.name ?? '-'}</dd></div>
+              <div><dt>{ui('pageCount')}</dt><dd>{numPages || '-'}</dd></div>
+              <div><dt>{ui('fileSize')}</dt><dd>{sourceSize != null ? formatBytes(sourceSize, i18n.language) : '-'}</dd></div>
+              <div><dt>{ui('origin')}</dt><dd>{source?.kind === 'url' ? ui('originUrl') : ui('originFile')}</dd></div>
+              {pageSizeLabel && <div><dt>{ui('pageSize')}</dt><dd>{pageSizeLabel}</dd></div>}
+            </dl>
+            <p className="pdfv-panel-note">{ui('shortcuts')}</p>
+            {viewerEvents.length > 0 && (
+              <details className="pdfv-technical">
+                <summary>{ui('events')}</summary>
+                <ul className="pdfv-events" aria-label="Viewer events">
+                  {viewerEvents.map(event => (
+                    <li key={event.id}>{event.label}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+              )}
             </aside>
           )}
+          {source && (
+            <nav className="pdfv-rail" aria-label={ui('tools')}>
+              <button type="button" className={activePanel === 'search' ? 'is-active' : ''} aria-pressed={activePanel === 'search'} aria-label={labels.search} title={labels.search} onClick={() => togglePanel('search')}>
+                <FiSearch aria-hidden="true" /><span>{labels.search}</span>
+              </button>
+              {(canAnnotate || canRedact) && (
+                <button type="button" className={activePanel === 'review' ? 'is-active' : ''} aria-pressed={activePanel === 'review'} aria-label={labels.review} title={labels.review} onClick={() => togglePanel('review')}>
+                  <FiMessageSquare aria-hidden="true" /><span>{labels.review}</span>
+                  {annotations.length > 0 && <b className="pdfv-rail-count">{annotations.length}</b>}
+                </button>
+              )}
+              {canFillForms && (
+                <button type="button" className={activePanel === 'forms' ? 'is-active' : ''} aria-pressed={activePanel === 'forms'} aria-label={labels.forms} title={labels.forms} onClick={() => togglePanel('forms')}>
+                  <FiFileText aria-hidden="true" /><span>{labels.forms}</span>
+                </button>
+              )}
+              {(canInspectTrust || canConvertCompliance) && (
+                <button type="button" className={activePanel === 'trust' ? 'is-active' : ''} aria-pressed={activePanel === 'trust'} aria-label={labels.trust} title={labels.trust} onClick={() => togglePanel('trust')}>
+                  <FiShield aria-hidden="true" /><span>{labels.trust}</span>
+                  {canInspectTrust && <b className="pdfv-rail-dot" data-state={verdictState} aria-hidden="true" />}
+                </button>
+              )}
+              {canSign && (
+                <button type="button" aria-label={labels.signPdf} title={labels.signPdf} onClick={openSignDialog}>
+                  <FiPenTool aria-hidden="true" /><span>{labels.signPdf}</span>
+                </button>
+              )}
+              <button type="button" className={activePanel === 'info' ? 'is-active' : ''} aria-pressed={activePanel === 'info'} aria-label={ui('info')} title={ui('info')} onClick={() => togglePanel('info')}>
+                <FiInfo aria-hidden="true" /><span>{ui('info')}</span>
+              </button>
+            </nav>
+          )}
         </section>
+
+        {canPrint && printDialogOpen && (
+          <ViewerDialog className="pdfv-print-panel" label={labels.print} onClose={() => setPrintDialogOpen(false)}>
+            <div className="pdfv-print-options">
+              <h2>{labels.print}</h2>
+              <label className={printMode === 'all' ? 'pdfv-radio is-active' : 'pdfv-radio'}>
+                <input type="radio" checked={printMode === 'all'} onChange={() => setPrintMode('all')} />
+                <span>{labels.printAllPages}</span>
+              </label>
+              <label className={printMode === 'current' ? 'pdfv-radio is-active' : 'pdfv-radio'}>
+                <input type="radio" checked={printMode === 'current'} onChange={() => setPrintMode('current')} />
+                <span>{labels.printCurrentPage}</span>
+              </label>
+              <label className={printMode === 'range' ? 'pdfv-radio is-active' : 'pdfv-radio'}>
+                <input type="radio" checked={printMode === 'range'} onChange={() => setPrintMode('range')} />
+                <span>{labels.printRange}</span>
+              </label>
+              <input
+                className="pdfv-range-input"
+                value={printRange}
+                onChange={event => {
+                  setPrintMode('range');
+                  setPrintRange(event.target.value);
+                }}
+                placeholder="1-3,5"
+                aria-label={labels.pageRange}
+              />
+            </div>
+            <div className="pdfv-print-actions">
+              {printError && <span className="pdfv-print-error">{printError}</span>}
+              <button className="pdfv-button" type="button" onClick={() => setPrintDialogOpen(false)}>{labels.cancel}</button>
+              <button className="pdfv-button pdfv-button-primary" type="button" onClick={() => void printCurrentPdf()}>{labels.print}</button>
+            </div>
+          </ViewerDialog>
+        )}
+
+        {signDialogOpen && canSign && source && renderSignDialog()}
+
+        {redactionCompareOpen && source && redactedResult && (
+          <section className="pdfv-redaction-compare" role="dialog" aria-modal="true" aria-label={labels.redactionCompareTitle}>
+            <header>
+              <strong>{labels.redactionCompareTitle}</strong>
+              <button className="pdfv-icon-button" type="button" onClick={() => setRedactionCompareOpen(false)} title={labels.close} aria-label={labels.close}>
+                <FiMinus />
+              </button>
+            </header>
+            <div className="pdfv-redaction-compare-grid">
+              <figure>
+                <figcaption>{labels.redactionOriginal}</figcaption>
+                <Document file={source.file} loading={labels.loadingPdf}>
+                  <Page pageNumber={currentPage} width={420} renderAnnotationLayer={false} renderTextLayer={false} />
+                </Document>
+              </figure>
+              <figure>
+                <figcaption>{labels.redactionResult}</figcaption>
+                <Document file={redactedResult} loading={labels.loadingPdf}>
+                  <Page pageNumber={currentPage} width={420} renderAnnotationLayer={false} renderTextLayer={false} />
+                </Document>
+              </figure>
+            </div>
+          </section>
+        )}
     </main>
   );
 };

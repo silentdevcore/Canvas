@@ -50,7 +50,7 @@ internal static class Probe
         {
             var db = scope.ServiceProvider.GetRequiredService<PvadDbContext>();
             db.Organizations.Add(new Organization { Id = OrganizationId, Name = "Synthetic protected host", Slug = "synthetic-protected-host" });
-            var subscription = new OrganizationSubscription { OrganizationId = OrganizationId, Status = SubscriptionStatus.Active, Edition = SubscriptionEdition.Premium };
+            var subscription = new OrganizationSubscription { OrganizationId = OrganizationId, AccountType = SubscriptionAccountType.Company, Status = SubscriptionStatus.Active, Edition = SubscriptionEdition.Premium };
             db.OrganizationSubscriptions.Add(subscription);
             foreach (var capability in new[] { "designer", "api", "generator", "migration" })
                 db.SubscriptionEntitlements.Add(new SubscriptionEntitlement { SubscriptionId = subscription.Id, Capability = capability, Enabled = true });
@@ -136,14 +136,34 @@ internal static class Probe
         }
 
         PvadLicense.LoadFromFile(Path.Combine(licenses, "migration-designer.json"));
-        using (var form = new MultipartFormDataContent())
-        using (var request = new HttpRequestMessage(HttpMethod.Post, "/api/pvad/v1/migrations/pdf/designer/nutrient-viewer/convert"))
+        async Task<HttpRequestMessage> DesignerMigrationRequest()
         {
+            var request = new HttpRequestMessage(HttpMethod.Post, "/api/pvad/v1/migrations/pdf/designer/nutrient-viewer/convert");
+            var form = new MultipartFormDataContent();
             form.Add(new ByteArrayContent(await File.ReadAllBytesAsync(Path.Combine(args[3], "export.pdf"))), "pdf", "synthetic.pdf");
             form.Add(new StringContent("instantJson"), "inputType");
             form.Add(new StringContent("""{"format":"https://pspdfkit.com/instant-json/v1","annotations":[{"id":"synthetic-note","type":"pspdfkit/text","pageIndex":0,"bbox":[20,30,160,24],"text":"Synthetic review"}]}"""), "source");
             request.Content = form;
             request.Headers.Add("X-PVAD-Application", "designer"); request.Headers.Add("X-PVAD-CSRF", token);
+            return request;
+        }
+        // A role and edition-default migration entitlement are not admin approval.
+        using (var deniedMigration = await DesignerMigrationRequest())
+            await Problem(await client.SendAsync(deniedMigration), HttpStatusCode.Forbidden,
+                "PVAD_ACCOUNT_CAPABILITY_DENIED", "unapproved-designer-migration-denied");
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<PvadDbContext>();
+            var subscription = await db.OrganizationSubscriptions.SingleAsync(value => value.OrganizationId == OrganizationId);
+            db.SubscriptionEntitlements.Add(new SubscriptionEntitlement
+            {
+                SubscriptionId = subscription.Id, Capability = "migration.pdf.designer", Enabled = true,
+                Source = EntitlementSource.NegotiatedOverride,
+            });
+            await db.SaveChangesAsync();
+        }
+        using (var request = await DesignerMigrationRequest())
+        {
             using var response = await client.SendAsync(request);
             var body = await response.Content.ReadAsStringAsync();
             Check(response.StatusCode == HttpStatusCode.OK, "nutrient-designer-friend-boundary:" + response.StatusCode);

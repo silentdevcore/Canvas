@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-documentation-saving-code-workflow",
+  "impact": "patch",
+  "components": ["designer", "documentation"],
+  "category": "improved",
+  "summary": "Follow Designer guides for account saving, revision conflicts, versions and publication, and review independent Code workspace drafts before conversion or replacement of a visual document in six languages.",
+  "breaking": false,
+  "documentation": ["/checklists/Documentation-Redesign.md"]
+}

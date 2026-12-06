@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "ai-mcp-walkthrough",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/ai-codegen",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "La IA puede ayudar a redactar JSON o C#. Revisa el resultado como cualquier diseño.",
+    "parts": [
+      {
+        "title": "Definir el objetivo",
+        "body": "Distingue JSON de diseño de C# ejecutable. Usa el esquema, catálogo y ejemplos adecuados para la salida."
+      },
+      {
+        "title": "Validar el resultado",
+        "body": "Revisa estructura, propiedades y enlaces. El código y contenido generados pueden contener errores y necesitan revisión."
+      },
+      {
+        "title": "Ejecutar con control",
+        "body": "Usa el flujo previsto y permisos adecuados. Trabaja con datos de prueba, revisa la salida y evita credenciales o llamadas externas desconocidas."
+      }
+    ]
+  }
+}

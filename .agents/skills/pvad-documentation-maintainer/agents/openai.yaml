@@ -1,0 +1,7 @@
+interface:
+  display_name: "PVAD Documentation Maintainer"
+  short_description: "Maintain Designer reference and public handbook"
+  default_prompt: "Use $pvad-documentation-maintainer to review affected documentation and report current tasks and evidence."
+
+policy:
+  allow_implicit_invocation: true

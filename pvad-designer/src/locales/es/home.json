@@ -1,143 +1,222 @@
 {
-  "hero": {
-    "eyebrow": "Diseña, importa y exporta documentos en un solo lugar",
-    "title": "Crea, completa y prepara documentos empresariales más rápido",
-    "description": "PVADE te ayuda a empezar desde una plantilla o a importar un archivo PDF, Word u ODT existente. Añade campos, firmas y enlaces de datos — luego exporta a PDF, DOCX, ODT, TIFF y más.",
-    "templateCard": {
-      "title": "Empezar con una plantilla",
-      "copy": "Explora {{count}} plantillas de documentos listas para usar",
-      "action": "Explorar plantillas"
+  "hello": {
+    "morning": "Buenos días, {{name}}",
+    "day": "Hola, {{name}}",
+    "evening": "Buenas noches, {{name}}",
+    "sub": "¿Qué le gustaría crear hoy?"
+  },
+  "search": {
+    "label": "Buscar plantillas, sus documentos y herramientas",
+    "placeholder": "Buscar plantillas, sus documentos y herramientas",
+    "empty": "No se encontró nada para «{{query}}».",
+    "documents": "Su documento",
+    "tools": "Herramienta",
+    "templates": "Plantilla"
+  },
+  "drop": {
+    "label": "Suelte archivos aquí o selecciónelos",
+    "title": "Suelte un archivo aquí",
+    "over": "Suelte para elegir qué hacer",
+    "text": "PVADE sugiere el camino adecuado: ver, convertir, editar como diseño o abrir como hoja de cálculo.",
+    "choose": "Elegir archivos"
+  },
+  "quick": {
+    "blank": {
+      "label": "PDF en blanco",
+      "hint": "en el editor visual"
     },
-    "importCard": {
-      "title": "Importar archivo",
-      "importing": "Importando…",
-      "copy": "Abre un archivo PDF, Word, ODT o de imagen como diseño editable",
-      "action": "Elegir archivo",
-      "tooltip": "Importar un archivo PDF, un documento de Word (.doc/.docx), un archivo ODT o una imagen (PNG/JPG/WebP/…) como diseño PVADE",
-      "importFailed": "Error al importar"
+    "template": {
+      "label": "Desde una plantilla",
+      "hint": "{{count}} plantillas"
     },
-    "blankCard": {
-      "title": "Documento en blanco",
-      "copy": "Abrir el editor con una página vacía — sin elementos iniciales",
-      "action": "Empezar en blanco"
+    "code": {
+      "label": "PDF con código",
+      "hint": "JSON o C#"
     },
-    "codeCard": {
-      "title": "Editor de código",
-      "copy": "Escribe JSON directamente y observa una vista previa de PDF en vivo mientras escribes",
-      "action": "Abrir editor"
+    "sheet": {
+      "label": "Nueva hoja de cálculo",
+      "hint": "con fórmulas"
     }
   },
-  "pdfTools": {
-    "sectionLabel": "Todas las herramientas de PDF que necesitas",
-    "sectionTitle": "Prueba estas herramientas para completar tus PDF",
-    "createPdf": {
-      "label": "Crear PDF",
-      "copy": "Inicia un documento en blanco y constrúyelo visualmente."
+  "recent": {
+    "title": "Continuar",
+    "more": "Todas mis plantillas",
+    "open": "Abrir {{name}}",
+    "draft": "Borrador"
+  },
+  "first": {
+    "title": "Primeros pasos",
+    "account": {
+      "title": "Cuenta configurada",
+      "personal": "Cuenta personal: PDF y hojas de cálculo.",
+      "company": "Cuenta: {{name}}."
     },
-    "editPdf": {
-      "label": "Editar PDF",
-      "copy": "Pega código JSON o C# y ajústalo en vivo en el diseñador."
+    "create": {
+      "title": "Cree su primer documento",
+      "text": "Empezar con una plantilla es lo más rápido.",
+      "action": "Elegir plantilla"
     },
-    "useTemplate": {
-      "label": "Usar plantilla",
-      "copy": "Explora {{count}} facturas, recibos, certificados listos para usar y más."
-    },
-    "importPdf": {
-      "label": "Importar PDF",
-      "copy": "Abre rápidamente un PDF como diseño editable en el editor visual."
-    },
-    "convertToPdf": {
-      "label": "Convertir a PDF",
-      "copy": "Convierte un PDF, Word, PowerPoint, imagen o SVG en un diseño editable — o usa OCR para convertir una imagen escaneada en un PDF con texto buscable."
-    },
-    "pdfViewer": {
-      "label": "Visor de PDF",
-      "copy": "Abre, revisa y anota un PDF sin salir del navegador."
-    },
-    "migrations": {
-      "label": "Migraciones",
-      "copy": "Convierte código C# de terceros o archivos de diseñador de informes (RDL, DevExpress, Crystal y más) a PVADE."
-    },
-    "signDocx": {
-      "label": "Firmar DOCX",
-      "copy": "Aplica una firma digital X.509 a un DOCX.",
-      "toast": "Exporta primero tu diseño como DOCX y luego usa el botón Firmar en el cuadro de exportación."
+    "export": {
+      "title": "Exportar como PDF",
+      "text": "En el editor, use «Exportar» arriba a la derecha."
     }
   },
-  "spreadsheetTools": {
-    "sectionLabel": "Todas las herramientas de hojas de cálculo que necesitas",
-    "sectionTitle": "Crea e importa hojas de cálculo con la misma facilidad",
-    "createSpreadsheet": {
-      "label": "Crear hoja de cálculo",
-      "copy": "Inicia una hoja de cálculo en blanco con el editor de cuadrícula completo."
-    },
-    "editSpreadsheet": {
-      "label": "Editar hoja de cálculo",
-      "copy": "Abre un archivo JSON de libro PVADE para editarlo en la cuadrícula."
-    },
-    "importSpreadsheet": {
-      "label": "Importar hoja de cálculo",
-      "copy": "Importa un archivo de Excel o CSV conservando fórmulas y formato."
-    },
-    "convertToSpreadsheet": {
-      "label": "Convertir a hoja de cálculo",
-      "copy": "Convierte un formato externo en una hoja de cálculo."
-    },
-    "migrations": {
-      "label": "Migraciones",
-      "copy": "Convierte código de hoja de cálculo C# de terceros (ClosedXML, EPPlus, GemBox, Aspose.Cells) a PVADE."
+  "tools": {
+    "title": "Herramientas",
+    "pdf": "PDF",
+    "openArea": "Abrir área",
+    "soon": "pronto",
+    "sheets": {
+      "title": "Hojas de cálculo",
+      "create": "Nueva hoja de cálculo",
+      "json": "Workbook JSON",
+      "import": "Importar Excel/CSV",
+      "convert": "Convertir en hoja de cálculo",
+      "migrations": "Migraciones"
     }
-  },
-  "toolGrid": {
-    "startNow": "Empezar ahora",
-    "comingSoon": "Próximamente"
-  },
-  "trustBand": {
-    "templatesCount": "{{count}} plantillas",
-    "templatesSub": "listas para abrir en el editor",
-    "exportFormats": "10 formatos de exportación",
-    "exportFormatsSub": "PDF, DOCX, ODT, TIFF, HTML y más",
-    "importFormats": "7 formatos de importación",
-    "importFormatsSub": "PDF, DOCX, PPTX, DOC, ODT, SVG, imágenes",
-    "browserBased": "100 % basado en el navegador",
-    "browserBasedSub": "no requiere cuenta"
   },
   "categories": {
-    "sectionLabel": "Categorías de plantillas",
-    "sectionTitle": "Elige un tipo de documento para explorar",
-    "browseAll": "Explorar todas las plantillas"
+    "title": "Plantillas por tipo",
+    "all": "Las {{count}} plantillas",
+    "count_one": "{{count}} plantilla",
+    "count_other": "{{count}} plantillas"
   },
-  "features": {
-    "sectionLabel": "PVADE",
-    "sectionTitle": "Todo lo que necesitas para gestionar documentos y hojas de cálculo"
+  "account": {
+    "personal": "Cuenta personal.",
+    "company": "Cuenta: {{name}}.",
+    "missing": "No incluido: {{list}}.",
+    "allIncluded": "Todas las herramientas están incluidas."
   },
-  "featureCards": {
-    "multiFormat": {
-      "title": "Editor multiformato",
-      "copy": "Diseña plantillas visualmente y luego expórtalas a PDF, DOCX, ODT, XLSX, TIFF y más — o importa PDFs y documentos Word existentes como diseños editables."
+  "routes": {
+    "title": "¿Qué desea hacer?",
+    "files_one": "{{count}} archivo",
+    "files_other": "{{count}} archivos",
+    "kindCount": "{{kind}} ({{files}} archivos)",
+    "firstOnly": "Solo se usa el primer archivo.",
+    "failed": "No se pudo transferir el archivo. Inténtelo de nuevo.",
+    "open": "Abrir",
+    "locked": "No disponible",
+    "cancel": "Cerrar",
+    "kinds": {
+      "pdf": "PDF",
+      "document": "Documentos",
+      "image": "Imágenes",
+      "spreadsheet": "Hojas de cálculo",
+      "report": "Informes o código",
+      "json": "JSON",
+      "unknown": "Otros archivos"
     },
-    "templateWorkflows": {
-      "title": "Flujos de trabajo de plantillas",
-      "copy": "Empieza con facturas, recibos, certificados y documentos empresariales. Añade enlaces de datos, bucles y expresiones para generar contenido dinámico."
+    "viewer": {
+      "label": "Ver y comprobar",
+      "hint": "Visor de PDF: comentarios, firmas, PDF Trust"
     },
-    "wordFidelity": {
-      "title": "Exportación fiel a Word",
-      "copy": "La salida DOCX incluye estilos con nombre, notas al pie, marcadores, control de cambios, protección de documentos, propiedades personalizadas y firmas digitales X.509."
+    "import": {
+      "label": "Editar como diseño",
+      "hint": "Importación de PDF al editor"
     },
-    "spreadsheetFormulas": {
-      "title": "Fórmulas y formato de hoja de cálculo",
-      "copy": "Edite una cuadrícula completa con fórmulas recalculadas en tiempo real, estilos de celda y celdas combinadas — importe Excel/CSV o un libro PVADE nativo y expórtelo conservando el formato."
+    "convert": {
+      "label": "Convertir a PDF",
+      "hint": "Descargar directamente o editar en el editor"
+    },
+    "images": {
+      "label": "Imágenes a PDF",
+      "hint": "Ordenar, girar y reconocer texto"
+    },
+    "spreadsheet": {
+      "label": "Abrir como hoja de cálculo",
+      "hint": "Excel, CSV o Workbook JSON"
+    },
+    "migration": {
+      "label": "Migrar a PVADE",
+      "hint": "Diseñadores de informes y código de otras bibliotecas"
     }
   },
-  "security": {
-    "title": "Diseñado para documentos empresariales sensibles",
-    "copy": "Mantén la interfaz calmada, estructurada y predecible para contratos, facturas, documentos de RR. HH. y aprobaciones.",
-    "action": "Empezar a diseñar"
-  },
-  "usage": {
-    "documentSingular": "documento",
-    "documentPlural": "documentos",
-    "openedThisSession": "abierto(s) en esta sesión",
-    "lastOpenedTemplate": "última plantilla abierta"
+  "showcase": {
+    "title": "Descubrir PVADE",
+    "eyebrow": "Diseñar, importar y exportar en un solo lugar",
+    "headline": "Cree, rellene y entregue documentos empresariales más rápido",
+    "text": "Empiece con una plantilla o reutilice un archivo existente, conecte campos, firmas y datos, y genere PDF, Word, ODT, imágenes u hojas de cálculo.",
+    "chooseTemplate": "Elegir plantilla",
+    "readDocs": "Leer la documentación",
+    "stats": {
+      "templates": "plantillas: facturas, contratos, certificados…",
+      "export": "formatos de exportación: PDF, DOCX, ODT, XLSX, imágenes…",
+      "import": "formatos de importación para documentos, imágenes y hojas de cálculo",
+      "languages": "idiomas de la interfaz, incluido el árabe (de derecha a izquierda)"
+    },
+    "in": "Entrada",
+    "inNote": "además de informes de {{designers}} diseñadores de informes mediante la migración",
+    "core": "diseñar · datos · comprobar",
+    "out": "Salida",
+    "outNote": "Los formatos disponibles dependen de su cuenta.",
+    "features": {
+      "editor": {
+        "title": "Editor visual con datos",
+        "text": "Diseñe páginas libremente, vincule campos a datos arrastrando y deje que las listas crezcan como tablas, con datos de ejemplo en la vista previa.",
+        "action": "Abrir el editor",
+        "fields": "Campos de datos"
+      },
+      "word": {
+        "title": "Exportación fiel a Word",
+        "text": "DOCX con estilos, notas al pie, marcadores, control de cambios, protección del documento y firma digital.",
+        "action": "Más sobre la exportación a Word",
+        "points": {
+          "styles": "Estilos",
+          "notes": "Notas al pie y marcadores",
+          "changes": "Control de cambios",
+          "protection": "Protección del documento"
+        }
+      },
+      "trust": {
+        "title": "Comprobar y firmar PDF",
+        "text": "En el visor de PDF, compruebe firmas, accesibilidad y cambios, comente y firme paso a paso.",
+        "action": "Abrir el visor de PDF",
+        "valid": "Firma válida",
+        "detail": "Certificado de confianza · sin cambios desde la firma"
+      },
+      "migration": {
+        "title": "Cambiar sin empezar de cero",
+        "text": "Reutilice informes de {{designers}} diseñadores de informes y código C# de otras bibliotecas, con vista previa y comparación.",
+        "action": "Ir a migraciones"
+      },
+      "sheets": {
+        "title": "Hojas de cálculo con fórmulas",
+        "text": "Cuadrícula con fórmulas, estilos de celda y celdas combinadas; importe Excel y CSV y exporte con formato.",
+        "action": "Crear hoja de cálculo"
+      },
+      "languages": {
+        "title": "PDF multilingües",
+        "text": "Fuentes incrustadas para muchos sistemas de escritura, textos por idioma y composición de derecha a izquierda.",
+        "action": "Más información"
+      }
+    },
+    "news": {
+      "title": "Novedades en PVADE",
+      "tag": "Nuevo",
+      "images": {
+        "title": "Imágenes a PDF",
+        "text": "Reúna, gire y ordene varias imágenes y combínelas en un PDF con reconocimiento de texto."
+      },
+      "viewer": {
+        "title": "Visor de PDF",
+        "text": "Comprobación al abrir, anotaciones junto a la página y firma guiada."
+      },
+      "templates": {
+        "title": "Página de plantillas",
+        "text": "Sus plantillas con estado, un catálogo con vistas previas reales y filtros."
+      },
+      "sidebar": {
+        "title": "Barra lateral",
+        "text": "«Nuevo PDF», grupos, abiertos recientemente y atajos de teclado."
+      }
+    },
+    "security": {
+      "title": "Pensado para documentos empresariales confidenciales",
+      "text": "Contratos, facturas, documentos de personal y de aprobación, con derechos claros por cuenta y rol.",
+      "rights": "Derechos por cuenta y rol",
+      "approvals": "Aprobaciones para migraciones",
+      "signatures": "Validación de firmas",
+      "action": "Más información"
+    }
   }
 }

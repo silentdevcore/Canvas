@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "docx-workflows",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/word-features",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "DOCX has its own document features. Check support in the selected export rather than assuming PDF behavior.",
+    "parts": [
+      {
+        "title": "Structure and formatting",
+        "body": "Named styles, sections and document properties describe structure. Use the appropriate properties rather than visual substitutes."
+      },
+      {
+        "title": "Advanced content",
+        "body": "Footnotes, bookmarks, comments and content controls have dedicated fields. The technical reference describes their model; output formats may preserve different semantics."
+      },
+      {
+        "title": "Inspect the result",
+        "body": "Open the exported DOCX in the target application. Check pagination, fields and protection. Track changes and document protection do not replace a digital signature."
+      }
+    ]
+  }
+}

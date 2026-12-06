@@ -29,6 +29,8 @@ export interface TemplateDefinition {
   format?: 'portrait' | 'landscape' | 'square' | 'widescreen';
   pageWidth?: number;
   pageHeight?: number;
+  /** Writing direction of the template content; left-to-right when omitted. */
+  direction?: 'ltr' | 'rtl';
 }
 
 export interface CategoryConfig {
@@ -93,7 +95,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'invoice-proforma',     name: 'Pro-forma Invoice',        category: 'invoice',
     description: 'Customs and advance-payment pro-forma with validity period and "not a tax document" badge',
     tags: ['proforma', 'export', 'customs', 'import'] },
-  { id: 'invoice-arabic',       name: 'Arabic Invoice',           category: 'arabic',
+  { id: 'invoice-arabic',       name: 'Arabic Invoice',           category: 'invoice', direction: 'rtl',
     description: 'Fully right-to-left invoice with Arabic company details, itemized table, and a mirrored layout',
     tags: ['arabic', 'rtl', 'international', 'business'] },
 
@@ -125,7 +127,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'receipt-pharmacy',     name: 'Pharmacy Receipt',         category: 'receipt',
     description: 'Pharmacy receipt with prescription items, insurance coverage and patient copay',
     tags: ['pharmacy', 'healthcare', 'insurance', 'prescription'] },
-  { id: 'receipt-arabic',       name: 'Arabic Receipt',           category: 'arabic',
+  { id: 'receipt-arabic',       name: 'Arabic Receipt',           category: 'receipt', direction: 'rtl',
     description: 'Fully right-to-left POS receipt with Arabic line items and a mirrored layout',
     tags: ['arabic', 'rtl', 'retail', 'pos'] },
 
@@ -160,7 +162,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'cert-sales',           name: 'Sales Achievement Certificate', category: 'certificate',
     description: 'Dark premium certificate with revenue milestone, leaderboard rank and CEO signature',
     tags: ['sales', 'revenue', 'milestone', 'achievement'] },
-  { id: 'cert-arabic',          name: 'Arabic Certificate',       category: 'arabic',
+  { id: 'cert-arabic',          name: 'Arabic Certificate',       category: 'certificate', direction: 'rtl',
     description: 'Fully right-to-left course completion certificate with Arabic recipient details and a mirrored layout',
     tags: ['arabic', 'rtl', 'education', 'course'] },
 
@@ -195,7 +197,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'card-company',         name: 'Company Generic Card',     category: 'card',
     description: 'Front: company brand; back: blank fields for any staff member',
     tags: ['company', 'generic', 'team'] },
-  { id: 'card-arabic',          name: 'Arabic Business Card',     category: 'arabic',
+  { id: 'card-arabic',          name: 'Arabic Business Card',     category: 'card', direction: 'rtl',
     description: 'Fully right-to-left business card with Arabic name and title, mirrored accent bar',
     tags: ['arabic', 'rtl', 'business', 'contact'] },
 
@@ -227,7 +229,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'letterhead-multilang',    name: 'Multi-language Letterhead',    category: 'letter',
     description: 'Two-column mirrored layout for LTR + RTL languages, dual-colour header',
     tags: ['multilingual', 'bilingual', 'RTL', 'international'] },
-  { id: 'letter-arabic',           name: 'Arabic Letterhead',            category: 'arabic',
+  { id: 'letter-arabic',           name: 'Arabic Letterhead',            category: 'letter', direction: 'rtl',
     description: 'Fully right-to-left corporate letterhead with Arabic body text and a mirrored header',
     tags: ['arabic', 'rtl', 'letterhead', 'corporate'] },
 
@@ -265,7 +267,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'report-summary',       name: 'Executive Summary (1-Pager)',     category: 'report',
     description: 'Single page: situation, findings, recommendation, next steps',
     tags: ['executive', 'summary', 'one-pager'] },
-  { id: 'report-arabic',        name: 'Arabic Report',                   category: 'arabic',
+  { id: 'report-arabic',        name: 'Arabic Report',                   category: 'report', direction: 'rtl',
     description: 'Fully right-to-left KPI dashboard report with Arabic metrics and a mirrored layout',
     tags: ['arabic', 'rtl', 'kpi', 'dashboard'] },
 
@@ -300,7 +302,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'label-price',          name: 'Price Tag / Hang Tag',     category: 'label',
     description: 'Large price display, product name, size/colour variant, brand logo, punch hole at top',
     tags: ['price', 'retail', 'hang tag'] },
-  { id: 'label-arabic',         name: 'Arabic Label',             category: 'arabic',
+  { id: 'label-arabic',         name: 'Arabic Label',             category: 'label', direction: 'rtl',
     description: 'Fully right-to-left food label with Arabic ingredients and nutrition table, mirrored layout',
     tags: ['arabic', 'rtl', 'food', 'nutrition'] },
 
@@ -335,7 +337,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'resume-multilingual',  name: 'Multilingual CV',          category: 'resume',
     description: 'Two-language parallel columns, language proficiency badges, international format',
     tags: ['multilingual', 'bilingual', 'international', 'CV'] },
-  { id: 'resume-arabic',        name: 'Arabic Resume',            category: 'arabic',
+  { id: 'resume-arabic',        name: 'Arabic Resume',            category: 'resume', direction: 'rtl',
     description: 'Fully right-to-left resume with Arabic work history and education, mirrored layout',
     tags: ['arabic', 'rtl', 'resume', 'CV'] },
 
@@ -367,7 +369,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'proposal-insurance',   name: 'Insurance Quotation',      category: 'proposal',
     description: 'Coverage summary card, premium breakdown, excess/deductibles, policy start date',
     tags: ['insurance', 'quotation', 'coverage', 'premium'] },
-  { id: 'proposal-arabic',      name: 'Arabic Proposal',          category: 'arabic',
+  { id: 'proposal-arabic',      name: 'Arabic Proposal',          category: 'proposal', direction: 'rtl',
     description: 'Fully right-to-left service proposal with Arabic scope and pricing, mirrored layout',
     tags: ['arabic', 'rtl', 'proposal', 'consulting'] },
 
@@ -402,7 +404,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'contract-settlement',  name: 'Settlement Agreement',     category: 'contract',
     description: 'Dispute summary, settlement amount, full release of claims, confidentiality',
     tags: ['settlement', 'dispute', 'legal', 'release'] },
-  { id: 'contract-arabic',      name: 'Arabic Contract',          category: 'arabic',
+  { id: 'contract-arabic',      name: 'Arabic Contract',          category: 'contract', direction: 'rtl',
     description: 'Fully right-to-left freelance service agreement with Arabic legal text, mirrored signatures',
     tags: ['arabic', 'rtl', 'contract', 'freelance'] },
 
@@ -437,7 +439,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'form-loan',               name: 'Loan / Credit Application Form', category: 'form',
     description: 'Applicant info, employment/income details, collateral, declaration + signature',
     tags: ['loan', 'credit', 'application', 'finance'] },
-  { id: 'form-arabic',             name: 'Arabic Form',                 category: 'arabic',
+  { id: 'form-arabic',             name: 'Arabic Form',                 category: 'form', direction: 'rtl',
     description: 'Fully right-to-left job application form with Arabic field labels, mirrored 2-column grid',
     tags: ['arabic', 'rtl', 'form', 'application'] },
 
@@ -469,7 +471,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'newsletter-hr',               name: 'Internal HR Newsletter',         category: 'newsletter',
     description: 'Employee spotlight, upcoming events calendar, benefits reminder, policy updates',
     tags: ['HR', 'internal', 'newsletter', 'people'] },
-  { id: 'newsletter-arabic',           name: 'Arabic Newsletter',              category: 'arabic',
+  { id: 'newsletter-arabic',           name: 'Arabic Newsletter',              category: 'newsletter', direction: 'rtl',
     description: 'Fully right-to-left company newsletter with Arabic articles, mirrored two-column layout',
     tags: ['arabic', 'rtl', 'newsletter', 'company'] },
 
@@ -501,7 +503,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'id-lanyard',    name: 'Lanyard / Badge Insert',    category: 'id-card',
     description: 'Double-sided: front with name/role/QR, back with schedule + floor map',
     tags: ['lanyard', 'badge', 'conference', 'double-sided'] },
-  { id: 'id-arabic',     name: 'Arabic ID Card',            category: 'arabic',
+  { id: 'id-arabic',     name: 'Arabic ID Card',            category: 'id-card', direction: 'rtl',
     description: 'Fully right-to-left employee ID card with Arabic name and title, mirrored photo/logo placement',
     tags: ['arabic', 'rtl', 'ID', 'employee'] },
 
@@ -530,7 +532,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'delivery-coldchain',    name: 'Cold-Chain Delivery Note',     category: 'delivery',
     description: 'Temperature range badge, chain-of-custody log, breach protocol instructions',
     tags: ['cold chain', 'temperature', 'pharmaceutical', 'logistics'] },
-  { id: 'delivery-arabic',       name: 'Arabic Delivery Note',         category: 'arabic',
+  { id: 'delivery-arabic',       name: 'Arabic Delivery Note',         category: 'delivery', direction: 'rtl',
     description: 'Fully right-to-left packing slip with Arabic ship-to details and mirrored item table',
     tags: ['arabic', 'rtl', 'delivery', 'logistics'] },
 
@@ -565,7 +567,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'meeting-townhall',      name: 'Town Hall / All-Hands Notes',  category: 'meeting',
     description: 'Speaker topic summaries, Q&A captured, follow-up commitments list',
     tags: ['town hall', 'all-hands', 'company'] },
-  { id: 'meeting-arabic',        name: 'Arabic Meeting Agenda',        category: 'arabic',
+  { id: 'meeting-arabic',        name: 'Arabic Meeting Agenda',        category: 'meeting', direction: 'rtl',
     description: 'Fully right-to-left meeting agenda with mirrored attendee and agenda-item tables',
     tags: ['arabic', 'rtl', 'meeting', 'agenda'] },
 
@@ -599,7 +601,7 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'book-10page',          name: '10-Page Book',         category: 'book', format: 'portrait', pageWidth: 420, pageHeight: 595,
     description: '10-page A5 book with title page, linked table of contents, three chapters, conclusion and bibliography',
     tags: ['book', 'multi-page', 'toc', 'chapters', 'a5', 'complete'] },
-  { id: 'book-arabic',          name: 'Arabic Chapter Cover', category: 'arabic', format: 'portrait', pageWidth: 420, pageHeight: 595,
+  { id: 'book-arabic',          name: 'Arabic Chapter Cover', category: 'book', direction: 'rtl', format: 'portrait', pageWidth: 420, pageHeight: 595,
     description: 'Fully right-to-left A5 chapter opener with mirrored accent bar and Arabic chapter title',
     tags: ['arabic', 'rtl', 'book', 'chapter', 'a5'] },
 ];
@@ -629,7 +631,6 @@ export const CATEGORIES: CategoryItem[] = [
   { id: 'meeting',      name: 'Meetings',           count: TEMPLATES.filter(t => t.category === 'meeting').length },
   { id: 'presentation', name: 'Presentations',      count: TEMPLATES.filter(t => t.category === 'presentation').length },
   { id: 'book',         name: 'Books / Chapters',   count: TEMPLATES.filter(t => t.category === 'book').length },
-  { id: 'arabic',       name: 'Arabic / RTL',       count: TEMPLATES.filter(t => t.category === 'arabic').length },
 ];
 
 export function getTemplatesByCategory(cat: string): TemplateDefinition[] {

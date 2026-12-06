@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useEditorStore } from '@/store';
 import { getTemplateElementsLocalized, getTemplatePagesLocalized } from '@/data/templateContent.i18n';
 import type { TemplateDefinition } from '@/data/templates';
-import type { SimpleElement } from '@/types';
+import type { Page, SimpleElement } from '@/types';
 import ExportService from '@/services/ExportService';
 import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
 import { formatCapability, hasAccountCapability } from '@/auth/designerPermissions';
 
-function createStarterElements(template: TemplateDefinition): SimpleElement[] {
+export function createStarterElements(template: TemplateDefinition): SimpleElement[] {
   const now = Date.now();
   const isFormTemplate = ['invoice', 'receipt', 'certificate', 'letter'].includes(template.category);
 
@@ -83,20 +83,23 @@ function createStarterElements(template: TemplateDefinition): SimpleElement[] {
   ];
 }
 
+/** The pages a catalog template opens with: multi-page content, single-page content, or a starter page. */
+export function resolveTemplatePages(def: TemplateDefinition, locale: string): Page[] {
+  const multiPages = getTemplatePagesLocalized(def.id, locale);
+  if (multiPages) return multiPages;
+  const specificElements = getTemplateElementsLocalized(def.id, locale);
+  const elements = specificElements.length > 0 ? specificElements : createStarterElements(def);
+  return [{ id: 'page-1', elements }];
+}
+
 export function useTemplateLoader() {
   const auth = useOptionalDesignerAuth();
   const { setCurrentTemplate, updatePageSettings } = useEditorStore();
   const navigate = useNavigate();
   const { i18n } = useTranslation();
 
-  const loadTemplate = (def: TemplateDefinition) => {
-    const multiPages = getTemplatePagesLocalized(def.id, i18n.language);
-    const pages = multiPages
-      ?? (() => {
-           const specificElements = getTemplateElementsLocalized(def.id, i18n.language);
-           const elements = specificElements.length > 0 ? specificElements : createStarterElements(def);
-           return [{ id: 'page-1', elements }];
-         })();
+  const loadTemplate = (def: TemplateDefinition, mode: 'editor' | 'code' = 'editor') => {
+    const pages = resolveTemplatePages(def, i18n.language);
     setCurrentTemplate({
       ...def,
       pages,
@@ -115,7 +118,7 @@ export function useTemplateLoader() {
     } else if (def.pageWidth && def.pageHeight) {
       updatePageSettings({ width: def.pageWidth, height: def.pageHeight });
     }
-    navigate('/pdf/create');
+    navigate(mode === 'code' ? '/pdf/create?mode=code' : '/pdf/create');
   };
 
   const loadBlank = (mode: 'editor' | 'code' = 'editor') => {
@@ -299,5 +302,29 @@ export function useTemplateLoader() {
     navigate('/pdf/create');
   };
 
-  return { loadTemplate, loadBlank, loadFromFile };
+  /** Opens a design that was already imported (for example after the PDF import review step). */
+  const openImportedDesign = (design: any, fileName: string, extraData: Record<string, unknown> = {}, pageIndex = 0) => {
+    const ext = fileName.split('.').pop()?.toLowerCase() ?? '';
+    setCurrentTemplate({
+      id: design.id ?? `import-${Date.now()}`,
+      name: design.name ?? fileName.replace(/\.[^.]+$/, ''),
+      category: 'imported',
+      description: `Imported from ${ext.toUpperCase()}`,
+      pages: design.pages?.length ? design.pages : [{ id: 'page-1', elements: [] }],
+      sharedElements: design.sharedElements ?? [],
+      sharedLayerTree: design.sharedLayerTree,
+      data: extraData,
+    });
+    if (design.pageSettings?.width && design.pageSettings?.height) {
+      updatePageSettings({
+        width:       design.pageSettings.width,
+        height:      design.pageSettings.height,
+        orientation: design.pageSettings.orientation ?? 'portrait',
+      });
+    }
+    if (pageIndex > 0) useEditorStore.setState({ currentPageIndex: pageIndex });
+    navigate('/pdf/create');
+  };
+
+  return { loadTemplate, loadBlank, loadFromFile, openImportedDesign };
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "saving-versions-and-pdf-workflows",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/document-ops",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "Edita contenido o aplica una operación adecuada al formato y a tus permisos.",
+    "parts": [
+      {
+        "title": "Guardar borradores y resolver conflictos",
+        "body": "Con el guardado automático activado, el borrador visual se guarda en tu cuenta tras unos dos segundos sin cambios. Ese estado no corresponde a un archivo de proyecto descargado.",
+        "instructions": "Comprueba el estado después de editar. Si el guardado automático está desactivado, guarda manualmente y espera la confirmación.\nUn estado sin conexión, fallido o en conflicto no confirma que el trabajo actual esté guardado en el servidor. Consérvalo con la copia local ofrecida antes de cerrar.\nUn conflicto HTTP 409 indica un borrador de servidor más reciente. Recargarlo sustituye el trabajo local: haz primero una copia o usa Guardar como nuevo.\nEl guardado automático no publica deliberadamente el documento. Guarda un proyecto PVADP si lo necesitas; exportar PDF y hacer una copia local son acciones separadas."
+      },
+      {
+        "title": "Crear versiones y publicar",
+        "body": "Una versión conserva una instantánea del borrador. Publicar es una acción independiente con permiso propio que apunta a una versión publicada.",
+        "instructions": "Espera el estado Guardado. Abre el menú de acciones del editor visual; las acciones de versión y publicación requieren un documento guardado.\nElige Crear versión para fijar un estado. Si el contenido coincide con la versión actual, la aplicación puede reutilizarla.\nPublica solo el estado revisado. La acción publica el borrador guardado y crea o reutiliza una versión; no hace público un archivo de proyecto local.\nEn un conflicto, conserva los cambios locales antes de recargar. Revisa el estado más reciente y repite conscientemente la acción deseada."
+      },
+      {
+        "title": "Inspección PDF y facturación electrónica",
+        "body": "Firmar, aplicar redacción, convertir conformidad y crear/validar facturas electrónicas están bloqueados para particulares. Otros derechos de lectura se revisan aparte; las empresas también necesitan roles y funciones disponibles.",
+        "instructions": "Abre el área de confianza del visor PDF para las inspecciones disponibles. Integridad de firma, confianza del certificado y revocación son resultados distintos; una clave de licencia del fabricante no es un certificado personal de firma PDF.\nMarcar, revisar previamente, aplicar y verificar la redacción son pasos distintos. Una marca visible no elimina contenido. Revisa los bloqueos y el resultado verificado.\nPara PDF/A comprueba el perfil y las limitaciones de validación/conversión. Los metadatos PDF/UA no prueban accesibilidad; se requieren validación independiente y comprobaciones manuales.\nAbre Facturas electrónicas en el área PDF. Elige estándar/versión, introduce la factura y revisa diagnósticos. Estructura, validación de negocio y conformidad oficial son resultados distintos; comprueba XML y PDF."
+      }
+    ]
+  }
+}

@@ -1,9 +1,117 @@
 {
-  "eyebrow": "Importación rápida",
   "heading": "Importar un PDF",
-  "subheading": "Elige un archivo PDF — se abrirá como un diseño editable en el editor visual.",
+  "subheading": "Convierte un PDF en un documento editable con textos, formas, imágenes y gráficos.",
   "chooseFile": "Elegir archivo PDF",
-  "importing": "Importando…",
-  "uploadingFile": "Subiendo archivo…",
-  "importFailed": "Error al importar. Comprueba el archivo e inténtalo de nuevo."
+  "otherFile": "Otro archivo",
+  "openViewer": "Abrir en el visor PDF",
+  "retry": "Reintentar",
+  "technicalDetails": "Detalles técnicos",
+  "dropTitle": "Suelte aquí un PDF",
+  "or": "o",
+  "dropHint": "Elige las páginas y opciones antes de subir nada.",
+  "keeps": {
+    "title": "Qué se conserva",
+    "text": "Textos con fuente, tamaño y color – editables",
+    "graphics": "Líneas, superficies, gráficos vectoriales e imágenes",
+    "charts": "Gráficos editables (si se reconocen)",
+    "scans": "Páginas escaneadas solo como imagen, sin texto editable",
+    "password": "Los PDF con contraseña deben desbloquearse antes"
+  },
+  "alternatives": {
+    "title": "¿Busca otra cosa?",
+    "viewer": "Solo ver, comprobar o comentar un PDF",
+    "viewerHint": "sin convertirlo",
+    "convert": "Word, imagen o Markdown",
+    "convertHint": "convertir en PDF"
+  },
+  "steps": {
+    "label": "Pasos de importación",
+    "choose": "Elegir archivo",
+    "pages": "Páginas y opciones",
+    "import": "Importar",
+    "edit": "Editar en el editor"
+  },
+  "pages": {
+    "title": "Páginas",
+    "count_one": "{{count}} página",
+    "count_other": "{{count}} páginas",
+    "all": "Todas",
+    "none": "Ninguna",
+    "range": "Intervalo",
+    "reading": "Leyendo el PDF…",
+    "page": "Página {{page}}",
+    "scan": "Escaneo",
+    "selected_one": "{{count}} de {{total}} página seleccionada",
+    "selected_other": "{{count}} de {{total}} páginas seleccionadas",
+    "scansSelected_one": "{{count}} página escaneada (solo imagen)",
+    "scansSelected_other": "{{count}} páginas escaneadas (solo imagen)",
+    "checking": "comprobando texto en las páginas…"
+  },
+  "options": {
+    "title": "Opciones",
+    "charts": "Gráficos",
+    "chart": {
+      "off": "Desactivado",
+      "offHint": "Los gráficos siguen siendo líneas y superficies",
+      "safe": "Seguro (recomendado)",
+      "safeHint": "Solo los gráficos claramente reconocidos son editables",
+      "review": "Con revisión",
+      "reviewHint": "También coincidencias dudosas, marcadas para revisar"
+    },
+    "name": "Nombre en el editor",
+    "allScans": "Las páginas elegidas no contienen texto. Se importarán como imágenes.",
+    "import_one": "Importar {{count}} página",
+    "import_other": "Importar {{count}} páginas",
+    "privacy": "La vista previa y la comprobación se hacen en el navegador; el PDF solo se sube al importar."
+  },
+  "running": {
+    "title_one": "Importando {{count}} página",
+    "title_other": "Importando {{count}} páginas",
+    "upload": "Subiendo ({{percent}} %)",
+    "process": "Leyendo páginas y creando elementos",
+    "cancel": "Cancelar"
+  },
+  "result": {
+    "title_one": "Importación terminada – {{count}} aviso",
+    "title_other": "Importación terminada – {{count}} avisos",
+    "open": "Abrir en el editor",
+    "pages": "Páginas",
+    "texts": "Textos",
+    "graphics": "Imágenes y gráficos",
+    "charts": "Gráficos",
+    "hints": "Avisos",
+    "page": "Página {{page}}",
+    "show": "Mostrar en el editor"
+  },
+  "errors": {
+    "notPdf": "Este archivo no es un PDF.",
+    "damaged": {
+      "title": "No se puede leer el PDF",
+      "text": "Puede que el archivo esté dañado. Vuelva a exportarlo o ábralo en el visor PDF y guárdelo de nuevo."
+    },
+    "password": {
+      "title": "El PDF está protegido con contraseña",
+      "text": "Aún no se pueden importar PDF cifrados. Quite la contraseña en el programa de origen e inténtelo de nuevo."
+    },
+    "forbidden": {
+      "title": "No incluido en esta cuenta",
+      "text": "La importación de PDF no forma parte de los derechos de esta cuenta."
+    },
+    "tooLarge": {
+      "title": "El archivo es demasiado grande",
+      "text": "El servidor no acepta un archivo de este tamaño. Reduzca el PDF o divídalo."
+    },
+    "offline": {
+      "title": "El servicio de importación no está disponible",
+      "text": "Compruebe la conexión e inténtelo de nuevo."
+    },
+    "cancelled": {
+      "title": "Importación cancelada",
+      "text": "No se importó nada."
+    },
+    "failed": {
+      "title": "La importación falló",
+      "text": "El servidor no pudo importar este PDF. Inténtelo de nuevo o elija otro archivo."
+    }
+  }
 }

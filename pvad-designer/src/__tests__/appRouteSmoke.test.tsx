@@ -131,6 +131,13 @@ interface MockPdfDocument {
   }>;
 }
 
+// The sidebar's recent-documents list fetches on its own; keep it out of the
+// ordered fetch mocks the route tests set up.
+jest.mock('@/services/designerTemplateApi', () => ({
+  ...jest.requireActual('@/services/designerTemplateApi'),
+  listDesignerTemplates: jest.fn(() => Promise.resolve({ items: [], total: 0 })),
+}));
+
 jest.mock('react-pdf', () => ({
   pdfjs: { GlobalWorkerOptions: { workerSrc: '' } },
   Document: ({
@@ -275,7 +282,7 @@ describe('app route smoke tests', () => {
       expect(getByText(container, 'Migrate to PVAD')).toBeTruthy();
       expect(getByText(container, 'PDF code')).toBeTruthy();
       expect(getByText(container, 'Report designer')).toBeTruthy();
-      expect(getByText(container, 'Create PDF')).toBeTruthy();
+      expect(getByText(container, 'Editor')).toBeTruthy();
     });
   });
 
@@ -285,16 +292,18 @@ describe('app route smoke tests', () => {
     root = await renderRoute(container, '/pdf/import');
 
     await waitUntil(() => {
-      expect(getByText(container, 'Create PDF')).toBeTruthy();
-      expect(getByText(container, 'PDF with Code')).toBeTruthy();
-      expect(getByText(container, 'Use Template')).toBeTruthy();
+      expect(getByText(container, 'Editor')).toBeTruthy();
+      expect(getByText(container, 'With code')).toBeTruthy();
+      expect(getByText(container, 'Templates')).toBeTruthy();
       expect(getByText(container, 'Import PDF')).toBeTruthy();
       expect(getByText(container, 'Convert to PDF')).toBeTruthy();
       expect(getByText(container, /PDF Viewer/)).toBeTruthy();
-      expect(getByText(container, /Electronic invoice/)).toBeTruthy();
+      expect(getByText(container, /E-invoice/)).toBeTruthy();
       expect(getByText(container, 'Migrations')).toBeTruthy();
-      const primaryNavigation = container.querySelector('.pdf-nav-links');
+      const primaryNavigation = container.querySelector('.ah-areas');
+      expect(primaryNavigation?.textContent).toContain('PDF');
       expect(primaryNavigation?.textContent).not.toContain('Reports');
+      expect(primaryNavigation?.querySelector('[aria-current="page"]')?.textContent).toContain('PDF');
     });
   });
 
@@ -356,9 +365,10 @@ describe('app route smoke tests', () => {
     await waitUntil(() => {
       expect(getByText(container, 'PDF Code Migration')).toBeTruthy();
     });
-    for (const label of ['Create PDF', 'PDF with Code', 'Use Template', 'Import PDF', 'Convert to PDF']) {
-      const item = getByText(container, label).closest('.hub-sidebar-link');
-      expect(item?.tagName).toBe('SPAN');
+    for (const label of ['Editor', 'With code', 'Templates', 'Import PDF', 'Convert to PDF']) {
+      const item = Array.from(container.querySelectorAll('.hub-sidebar-link'))
+        .find(link => link.querySelector('.hub-sidebar-link-label')?.textContent?.trim() === label);
+      expect(item?.tagName).toBe('BUTTON');
       expect(item?.className).toContain('is-disabled');
     }
     const migrationItem = getByText(container, 'Migrations').closest('.hub-sidebar-link');
@@ -372,7 +382,7 @@ describe('app route smoke tests', () => {
     await waitUntil(() => expect(getByText(container, /Designer: Untitled document/)).toBeTruthy());
     expect(container.querySelector('.hub-sidebar')?.classList.contains('is-collapsed')).toBe(true);
     const createLink = container.querySelector('a[href="/pdf/create"]')!;
-    expect(createLink.getAttribute('aria-label')).toBe('Create PDF');
+    expect(createLink.getAttribute('aria-label')).toBe('Editor');
     const toggle = container.querySelector<HTMLButtonElement>('.hub-sidebar-toggle')!;
     await click(toggle);
     expect(localStorage.getItem('pvad-designer:pdf-workspace-sidebar-collapsed')).toBe('0');
@@ -440,67 +450,58 @@ describe('app route smoke tests', () => {
     root = await renderRoute(container, '/spreadsheet/import');
 
     await waitUntil(() => {
-      expect(getByText(container, /Create Spreadsheet/)).toBeTruthy();
-      expect(getByText(container, 'Edit Spreadsheet')).toBeTruthy();
-      expect(getByText(container, 'Import Spreadsheet')).toBeTruthy();
-      // Disabled item renders "Convert to Spreadsheet" alongside a "Coming
-      // soon" child <small>, so the two concatenate in textContent — match
-      // the label as a substring rather than requiring an exact-text node.
-      expect(getByText(container, /Convert to Spreadsheet/)).toBeTruthy();
+      const sidebar = container.querySelector('.hub-sidebar')!;
+      expect(sidebar.querySelector('.hub-sidebar-new')?.textContent).toContain('New spreadsheet');
+      const labels = Array.from(sidebar.querySelectorAll('.hub-sidebar-link-label')).map(el => el.textContent?.trim());
+      expect(labels).toEqual(expect.arrayContaining(['Workbook JSON', 'Import', 'Create from data', 'Migrations']));
+      expect(labels.some(label => label?.startsWith('Editor'))).toBe(true);
+      // "Create from data" replaces the former locked "Convert to Spreadsheet" and is a real link now.
+      expect(sidebar.querySelector('a[href="/spreadsheet/convert"]')).toBeTruthy();
     });
   });
 
-  test('Home shows both the PDF tools and Spreadsheet tools sections', async () => {
+  test('Home lists the PDF and spreadsheet tools, the start actions and the product overview', async () => {
     root = await renderRoute(container, '/');
 
     await waitUntil(() => {
-      expect(getByText(container, 'Every PDF tool you need')).toBeTruthy();
-      expect(getByText(container, 'Every spreadsheet tool you need')).toBeTruthy();
-      expect(getByText(container, 'Edit PDF')).toBeTruthy();
-      expect(getByText(container, 'Create Spreadsheet')).toBeTruthy();
-      expect(getByText(container, 'Edit Spreadsheet')).toBeTruthy();
-      expect(getByText(container, 'Import Spreadsheet')).toBeTruthy();
-      expect(getByText(container, /Convert to Spreadsheet/)).toBeTruthy();
+      expect(getByText(container, 'Tools')).toBeTruthy();
+      expect(getByText(container, 'Spreadsheets')).toBeTruthy();
+      expect(getByText(container, 'Editor')).toBeTruthy();
+      expect(getByText(container, 'New spreadsheet')).toBeTruthy();
+      expect(getByText(container, 'Workbook JSON')).toBeTruthy();
+      expect(getByText(container, 'Import Excel/CSV')).toBeTruthy();
+      expect(getByText(container, /Convert to spreadsheet/)).toBeTruthy();
       expect(getByText(container, 'Migrations')).toBeTruthy();
+      expect(getByText(container, 'Drop a file here')).toBeTruthy();
+      expect(getByText(container, 'Discover PVADE')).toBeTruthy();
+      // No saved documents yet: the first steps replace "Continue".
+      expect(getByText(container, 'First steps')).toBeTruthy();
     });
+    expect(container.textContent).not.toMatch(/no account required|Sign DOCX/i);
   });
 
-  test('Home\'s "Create PDF" tool card opens a blank document in the editor', async () => {
-    // Regression test: this card used to `navigate('/pdf/create')` directly with
-    // no template in the store, which made CreatePage's guard bounce straight
-    // back to "/" — clicking looked like it did nothing. It must go through
-    // loadBlank() (like the hero "Blank document" card) so a template exists
-    // before CreatePage ever mounts.
-    root = await renderRoute(container, '/');
-
-    await waitUntil(() => {
-      expect(getByText(container, 'Every PDF tool you need')).toBeTruthy();
-    });
-
-    const label = Array.from(container.querySelectorAll('strong'))
-      .find(el => el.textContent?.trim() === 'Create PDF');
-    const card = label?.closest('.pdf-tool-card') as HTMLElement | undefined;
-    if (!card) throw new Error('"Create PDF" tool card not found');
+  const clickQuickStart = async (label: string) => {
+    const strong = Array.from(container.querySelectorAll('.hs-quick-card strong'))
+      .find(el => el.textContent?.trim() === label);
+    const card = strong?.closest('button') as HTMLButtonElement | null;
+    if (!card) throw new Error(`"${label}" quick start not found`);
+    expect(card.disabled).toBe(false);
     await click(card);
+  };
 
+  test('Home\'s "Blank PDF" quick start opens a blank document in the editor', async () => {
+    root = await renderRoute(container, '/');
+    await waitUntil(() => { expect(getByText(container, 'Blank PDF')).toBeTruthy(); });
+    await clickQuickStart('Blank PDF');
     await waitUntil(() => {
       expect(getByText(container, /Designer: Untitled document/)).toBeTruthy();
     });
   });
 
-  test('Home\'s "Edit PDF" tool card opens the code editor with a blank document', async () => {
+  test('Home\'s "PDF with code" quick start opens the code editor with a blank document', async () => {
     root = await renderRoute(container, '/');
-
-    await waitUntil(() => {
-      expect(getByText(container, 'Every PDF tool you need')).toBeTruthy();
-    });
-
-    const label = Array.from(container.querySelectorAll('strong'))
-      .find(el => el.textContent?.trim() === 'Edit PDF');
-    const card = label?.closest('.pdf-tool-card') as HTMLElement | undefined;
-    if (!card) throw new Error('"Edit PDF" tool card not found');
-    await click(card);
-
+    await waitUntil(() => { expect(getByText(container, 'PDF with code')).toBeTruthy(); });
+    await clickQuickStart('PDF with code');
     await waitUntil(() => {
       expect(getByText(container, 'Code editor')).toBeTruthy();
     });

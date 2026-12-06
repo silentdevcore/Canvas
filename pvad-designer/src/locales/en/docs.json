@@ -10,7 +10,7 @@
   },
   "elementCard": {
     "renderFailedHttp": "Render failed ({{status}})",
-    "renderFailed": "Render failed — is the backend running on :5086?",
+    "renderFailed": "The PDF preview could not be created. Try again.",
     "rendering": "Rendering…",
     "renderPreview": "Render preview",
     "previewTitle": "{{label}} preview",
@@ -43,10 +43,428 @@
     "json-schema": "JSON Schema",
     "csharp-models": "C# Models",
     "csharp-examples": "C# Code Examples",
-    "json-to-csharp": "JSON → C# Mapping",
+    "json-to-csharp": "Code workspace: JSON and C#",
     "rest-api": "REST API",
     "ai-codegen": "AI & Codegen",
     "spreadsheets": "Spreadsheets",
     "documentation-map": "Documentation Map"
+  },
+  "workspace": {
+    "overview": "Overview",
+    "title": "What would you like to do?",
+    "intro": "Guides, examples and references for working with PVADE.",
+    "firstPdf": "Create your first PDF",
+    "firstPdfDescription": "Learn how to create a document and export it as a PDF, step by step.",
+    "start": "Open guide",
+    "topics": "Topics",
+    "onThisPage": "On this page",
+    "backToOverview": "Back to overview",
+    "noHeadings": "This article has no subsections.",
+    "unknownTarget": "This documentation destination could not be found.",
+    "skipToContent": "Skip to content",
+    "breadcrumb": "Breadcrumb",
+    "close": "Close",
+    "readMore": "Explore topic",
+    "groups": {
+      "start": {
+        "title": "Getting started",
+        "description": "Create PDFs and find your way around the documentation."
+      },
+      "designer": {
+        "title": "Designer",
+        "description": "Workspace, elements and document features."
+      },
+      "data": {
+        "title": "Data and bindings",
+        "description": "Fields, expressions and dynamic content."
+      },
+      "formats": {
+        "title": "Import and export",
+        "description": "File formats and existing spreadsheet features."
+      },
+      "migration": {
+        "title": "Migration",
+        "description": "Bring in code and reports from other libraries."
+      },
+      "code": {
+        "title": "API and C#",
+        "description": "Schemas, models, endpoints and code examples."
+      }
+    }
+  },
+  "articles": {
+    "quick-start": {
+      "summary": "Create a document, design its pages and save an editable project alongside the finished PDF.",
+      "parts": [
+        {
+          "title": "Create a document",
+          "body": "Open a blank document in the PDF workspace or choose a template from the template catalog. Check page size and orientation in the page properties."
+        },
+        {
+          "title": "Design the content",
+          "body": "Add content through the Elements panel on the left. Switch to Pages to manage pages or Layers to change their order. Edit page or selected-element properties on the right."
+        },
+        {
+          "title": "Save and export",
+          "body": "Check the displayed save status. Use the actions menu to download a PVADP project (.pvadp) for later editing; the same menu also opens projects. Review the preview and export the final PDF separately. JSON is a technical export, not a replacement for the native project file. Available actions depend on your permissions."
+        }
+      ]
+    },
+    "editor-overview": {
+      "summary": "The workspace combines pages, elements, layers and properties. Choose the panels that suit your task.",
+      "parts": [
+        {
+          "title": "Select and order layers",
+          "body": "Open Layers beside the page. The tree shows the document, shared elements, pages and their elements or groups. Use View to show hidden panels or restore the default workspace.",
+          "instructions": "Expand the required page or group. Search by name to show matching branches.\nSelect an element in the tree or on the page. Canvas selection reveals its ancestors in the tree.\nAdd elements to the selection with Shift, Ctrl or Cmd in the tree. Grouping requires at least two elements with the same parent and scope.\nUse Bring forward or Send backward to change overlap. Review which content covers other content.\nDrag a tree entry onto a group, or use Move to and Reparent. This stays within the same page or shared-element scope; a group cannot contain itself.\nDropping on an element reorders within its parent branch rather than making it a parent container. Overlapping Area, Circle, Rectangle, Image or Textbox on the canvas does not create child relationships."
+        },
+        {
+          "title": "Groups, visibility and locking",
+          "body": "Groups can contain other groups and elements. This existing grouping is separate from the element-container proposals reserved for a later stage.",
+          "instructions": "Select at least two eligible elements, enter a group name and choose Group. Give the group a meaningful name.\nSelect the group and use Move to and Reparent to nest it inside another group in the same scope. Review any paint-order confirmation.\nUse the eye and lock actions for visibility and editing protection. Group states affect descendants; unlock an ancestor group before editing its children.\nHiding content excludes it from PDF output without deleting it. Hiding a panel through View changes only the workspace. Check the PDF preview.\nMove a selected group or transform it with a scale percentage and angle. Some selections cannot be transformed together; review warnings about interactive or flowing elements.\nUngroup retains the contents; Delete group removes the contents as well. Use Undo or Redo and inspect the result."
+        },
+        {
+          "title": "Rulers, guides and snapping",
+          "body": "Rulers refer to the page and show the selected document unit. Zoom changes the display, not stored document dimensions. Guides belong to each page and do not appear as lines in PDF output.",
+          "instructions": "Show guides through View. Drag from a ruler onto the page and release at the required position.\nAlternatively, open Guides in page properties and add a horizontal or vertical guide.\nEnter an exact position in the displayed unit. Enter or leaving the field commits it; Escape discards the edit.\nLock a guide to prevent accidental movement. Unlock it before changing its position or deleting it.\nDelete an unlocked guide with its delete action or drag it outside the page and release. Escape cancels an active drag.\nEnable smart snapping through View for alignment assistance. Alt suspends snapping during a drag. Configure the grid and grid snapping separately in page settings; check final geometry in properties."
+        }
+      ]
+    },
+    "elements": {
+      "summary": "Choose elements by purpose and check their supported properties and output formats.",
+      "parts": [
+        {
+          "title": "Choose an element",
+          "body": "Text, tables, images, form fields and shapes have different properties. The reference uses the same element catalog as the application."
+        },
+        {
+          "title": "Edit properties",
+          "body": "Position and size control placement. Content, style and data bindings complete the element. Technical names such as type, style and binding stay the same in every language."
+        },
+        {
+          "title": "Check output",
+          "body": "The format matrix describes renderer support, not your account permissions. JSON examples and available C# snippets are in the element detail view."
+        }
+      ]
+    },
+    "data-binding": {
+      "summary": "Connect a design to data to reuse content and generate documents dynamically.",
+      "parts": [
+        {
+          "title": "Map fields",
+          "body": "Use data paths for fields and bindings. Check small sample datasets for expected values and make sure missing fields remain understandable."
+        },
+        {
+          "title": "Expressions and repeats",
+          "body": "Expressions calculate content; repeats create entries from lists. Keep formatting and calculations clear and test empty lists and missing values."
+        },
+        {
+          "title": "Render with data",
+          "body": "Use the documented rendering flow with design and data. Check the generated document, not just its JSON structure. Technical examples explain fields, formats and language selection."
+        }
+      ]
+    },
+    "import-export": {
+      "summary": "Import creates editable content; export produces output. A project file supports later editing.",
+      "parts": [
+        {
+          "title": "Account, role and availability",
+          "body": "Account capabilities, your assigned role, deployed features and any required native product license are checked separately. A format list or guide does not enable an action.",
+          "instructions": "Individual accounts may generally create, edit and print documents, create/version/publish templates, edit/run their own code and use API/service-account functions. The applicable role permission is still required.\nCompany rights apply in the organization context; personal licenses belong to the individual user. Check the active company workspace and assigned role.\nA broader role cannot override an account denial. A company account does not receive blanket migration approval; capability and provider are checked separately.\nAllowed does not mean implemented: HTML/XML import is allowed by account policy but is not yet implemented as an import function. Use the actions actually offered."
+        },
+        {
+          "title": "Check import and export rights",
+          "body": "These rules describe free-phase account policy, not a complete list of implemented renderers or a guarantee of identical format fidelity.",
+          "instructions": "Individual imports allowed: DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX and Markdown. PDF, SVG and image import, image analysis and OCR are denied for individual accounts.\nIndividual exports allowed: PDF, DOCX, ODT and XLSX. PPTX, HTML, XML, Markdown, CSV, TSV, SVG and PNG/JPEG/TIFF exports are denied.\nJSON export and certain PDF trust, signature, redaction, compliance and e-invoice read/inspection actions remain undecided for individuals. An undecided action is not a grant.\nXLS import and export remain deferred for both account types. An existing technical component or old format list does not change that policy."
+        },
+        {
+          "title": "Separate project and output",
+          "body": "Save project downloads an editable project file; the save status refers to storage in your account. PDF export produces a separate output file. JSON export downloads technical design data locally. Account capabilities and permissions determine which import and export actions you can use."
+        }
+      ]
+    },
+    "document-ops": {
+      "summary": "Edit content or apply a document operation. Choose an operation that matches the format and your permissions.",
+      "parts": [
+        {
+          "title": "Save drafts and resolve conflicts",
+          "body": "When enabled, visual autosave stores the draft in your account after about two seconds without edits. Its status does not refer to a downloaded project file.",
+          "instructions": "Check the save status after editing. When automatic saving is off, use the manual save action and wait for confirmation.\nOffline, failed or conflict status means the current work is not reliably saved on the server. Preserve it with the offered local backup before closing.\nA conflict (HTTP 409) means a newer server draft exists. Reloading the server draft replaces local work; back it up first or use Save as new for a separate document.\nAutosave does not deliberately publish a document. Save a native PVADP project when needed; PDF export and local backup are separate actions."
+        },
+        {
+          "title": "Create versions and publish",
+          "body": "A saved version captures a draft snapshot. Publishing is a separate permission-controlled action that points to a published version.",
+          "instructions": "Wait for Saved. Open the visual editor actions menu; version and publication actions require a saved document.\nChoose Create version for a fixed snapshot. If the same content already matches the current version, the application may reuse it.\nPublish only reviewed work. The action publishes the current saved draft, creating or reusing a version; it does not make a local project file public.\nOn a revision conflict, do not reload without preserving work or retry blindly. Back up local edits, review the newer state and deliberately repeat the intended action."
+        },
+        {
+          "title": "PDF inspection and electronic invoicing",
+          "body": "Signing, applying redaction, compliance conversion and creating/validating e-invoices are denied for individuals. Other read/inspection rights require separate checking; company accounts also need applicable roles and deployed features.",
+          "instructions": "Open the PDF Viewer trust area for available inspections. Signature integrity, certificate trust and revocation are separate outcomes; a manufacturer license key is not a personal PDF signing certificate.\nRedaction marking, preflight, application and verification are separate steps. A visible mark does not remove content. Review blocking findings and inspect the verified result.\nFor PDF/A, check the exact profile and validation/conversion limitations. PDF/UA metadata does not prove accessibility; independent validation and manual checks are required.\nOpen Electronic invoices in the PDF workspace. Select the standard/version, enter the invoice and review diagnostics. Structural recognition, business validation and official conformance are separate outcomes; inspect XML and PDF."
+        }
+      ]
+    },
+    "migrations": {
+      "summary": "Bring in existing code or report definitions with a suitable migration provider and review the result.",
+      "parts": [
+        {
+          "title": "Choose source and provider",
+          "body": "Distinguish PDF code, spreadsheet code and reports. Match the provider to the original library or report format; not every construct can be migrated without loss."
+        },
+        {
+          "title": "Request migration approval",
+          "body": "Account policy requires separate manufacturer-admin approval for each migration capability and provider. An organization role alone is insufficient.",
+          "instructions": "Open the matching PDF code, viewer, designer/report or Spreadsheet code migration area. Check the provider and current workspace.\nIf requesting is available, submit a short reason for that exact combination. A pending request is not an approval.\nReview status and decision notes: approved means accepted, declined rejected and cancelled withdrawn. You can withdraw your own pending request.\nApproval still requires applicable roles, term and actual signed capability/provider rights. It does not automatically cover other providers; compare migration findings with the source."
+        },
+        {
+          "title": "Resolve findings",
+          "body": "Read diagnostics and source-linked findings. Compare results with the source and test representative data. Unsupported constructs require manual changes."
+        }
+      ]
+    },
+    "word-features": {
+      "summary": "DOCX has its own document features. Check support in the selected export rather than assuming PDF behavior.",
+      "parts": [
+        {
+          "title": "Structure and formatting",
+          "body": "Named styles, sections and document properties describe structure. Use the appropriate properties rather than visual substitutes."
+        },
+        {
+          "title": "Advanced content",
+          "body": "Footnotes, bookmarks, comments and content controls have dedicated fields. The technical reference describes their model; output formats may preserve different semantics."
+        },
+        {
+          "title": "Inspect the result",
+          "body": "Open the exported DOCX in the target application. Check pagination, fields and protection. Track changes and document protection do not replace a digital signature."
+        }
+      ]
+    },
+    "json-schema": {
+      "summary": "Design JSON describes pages, elements and settings. A schema helps check structure before processing.",
+      "parts": [
+        {
+          "title": "Understand the structure",
+          "body": "A design contains pages and elements, with optional shared content and page settings. Use canonical field names; valid JSON syntax alone does not prove a valid design."
+        },
+        {
+          "title": "Use the schema",
+          "body": "Check properties and types against the published design schema. Unknown or conflicting values may need additional validation."
+        },
+        {
+          "title": "Test the document",
+          "body": "Validate and render through the intended product flow. Compare preview and output; schema validation does not replace content or visual review."
+        }
+      ]
+    },
+    "csharp-models": {
+      "summary": "C# models represent the design as typed data. Technical identifiers follow their respective contracts.",
+      "parts": [
+        {
+          "title": "Choose a model",
+          "body": "Use current design, page and element contracts. Older examples may not cover every new optional property."
+        },
+        {
+          "title": "Map JSON",
+          "body": "Follow the configured serialization and mapping between C# properties and JSON fields. Retain required information when reading and writing."
+        },
+        {
+          "title": "Check behavior",
+          "body": "Test a roundtrip with representative elements and settings. Then check rendering; successful deserialization does not establish identical output."
+        }
+      ]
+    },
+    "csharp-examples": {
+      "summary": "These examples illustrate common C# workflows for creating, reading and rendering designs.",
+      "parts": [
+        {
+          "title": "Prepare an example",
+          "body": "Choose an example for the API or library you use. Check current packages and required licenses; documentation does not provide production keys."
+        },
+        {
+          "title": "Process the design",
+          "body": "Read a design or create pages and elements in the model. Use unique IDs and check the required properties."
+        },
+        {
+          "title": "Inspect output",
+          "body": "Serialize or render through the intended flow. Use small synthetic datasets and compare results. Adapt older calls to the current API contract."
+        }
+      ]
+    },
+    "json-to-csharp": {
+      "summary": "The visual Designer code view is read-only. Use its explicit editing action to open the editable Code workspace for a document saved in your account.",
+      "parts": [
+        {
+          "title": "Code workspace and independent drafts",
+          "body": "The visual Designer code view is read-only. Use its explicit editing action to open the editable Code workspace for a document saved in your account.",
+          "instructions": "Wait for the visual document to save, then open the editable Code workspace. The display view alone does not edit sources.\nChoose JSON, C# Model, C# PDF or FromBase64String. Each has an independent draft; switching tabs never converts sources.\nCode autosave stores only the active variant after an editing pause. It does not automatically apply that code to the visual document.\nUse Validate to inspect diagnostics. JSON feeds the preview directly; C# and FromBase64String require Run. Source changes require a fresh execution."
+        },
+        {
+          "title": "Convert and review the result",
+          "body": "Convert generates a proposed target draft. Document fidelity and source-structure preservation are separate outcomes.",
+          "instructions": "Validate or run the active source with reproducible inputs. Select the target variant and Convert.\nRead diagnostics and compare added, changed and removed content. An exact document result does not mean comments, variables or loops were retained.\nReview documentFidelity and sourcePreservation separately. reviewRequired needs review; unsupported is not a safely applicable result.\nAccept the generated target draft only after review. Switching tabs or displaying a result does not replace other language drafts or the visual document."
+        },
+        {
+          "title": "Apply reviewed code to Designer",
+          "body": "Apply to Designer compares the active code draft with the latest saved visual document. Confirmation replaces exactly the reviewed state; it does not automatically merge changes.",
+          "instructions": "Let pending visual changes save successfully. Run changed C# or FromBase64String code again, then start comparison.\nReview pages, layout, document fields, element changes and both complete documents. Check the workspace base revision and reviewed template revision.\nConfirm explicit replacement only for the reviewed result. Cancel keeps the drafts. Successful application updates the template and workspace together.\nHTTP 409 or a changed execution result invalidates the comparison. Preserve local sources before reloading and compare again; another session’s edits are not merged automatically."
+        }
+      ]
+    },
+    "rest-api": {
+      "summary": "The API processes documents and designs through defined endpoints. Authentication and approvals also apply to examples.",
+      "parts": [
+        {
+          "title": "Prepare a request",
+          "body": "In Designer, API calls use the same origin, the signed-in session and a CSRF token for mutations. GET /api/pvad/v1/auth/csrf provides the token but does not sign you in. A service account cannot replace a Designer session on endpoints that explicitly require that session."
+        },
+        {
+          "title": "Follow the contract",
+          "body": "Direct rendering: POST /api/pvad/templates/render-design with the design itself as the body. Stored template: POST /api/pvad/templates/render?templateId=… with data as the body. Asynchronous: render/async with templateId and payload in the body. General export: POST /api/pvad/export?format=pdf with the design as the body."
+        },
+        {
+          "title": "Handle errors",
+          "body": "Check HTTP status and Content-Type first. Missing authentication or permissions, invalid data, revision conflicts and processing failures have different causes. Error responses are not PDF files and do not all have the same structure. Do not retry mutations without checking their outcome."
+        }
+      ]
+    },
+    "ai-codegen": {
+      "summary": "AI can help draft JSON or C#. Review the result like any other document design.",
+      "parts": [
+        {
+          "title": "Choose a target",
+          "body": "Distinguish design JSON from executable C# code. Use the appropriate schema, element catalog and output examples."
+        },
+        {
+          "title": "Validate the result",
+          "body": "Check structure, supported properties and data bindings. AI-generated code and content may contain errors and need review before use."
+        },
+        {
+          "title": "Run in a controlled way",
+          "body": "Run code only through its intended flow and with suitable permissions. Use test data, inspect output and do not adopt unknown credentials or external calls."
+        }
+      ]
+    },
+    "spreadsheets": {
+      "summary": "The existing spreadsheet feature works with workbooks and individual sheets. Its visual redesign is deferred separately.",
+      "parts": [
+        {
+          "title": "Edit a workbook",
+          "body": "A workbook contains sheets with cells, formulas and formatting. Check the active sheet and selected range before making changes."
+        },
+        {
+          "title": "Calculate and exchange",
+          "body": "Formulas can be calculated in the editor and on the server. Supported functions and file formats differ; review import diagnostics and calculated results."
+        },
+        {
+          "title": "Check project and output",
+          "body": "Keep an editable PVADS project and inspect exported files in the target application. The legacy XLS decision remains deferred; this guide promises no new support."
+        }
+      ]
+    },
+    "documentation-map": {
+      "summary": "Find the right source for product workflows, data contracts and technical extensions.",
+      "parts": [
+        {
+          "title": "Read usage guides",
+          "body": "In-app documentation explains Designer workflows. Use topics, the table of contents and related articles to find relevant guides."
+        },
+        {
+          "title": "Use technical sources",
+          "body": "Schemas, API contracts and repository documents supplement the guides. Match sources to the product version in use."
+        },
+        {
+          "title": "Renew a free license and use it offline",
+          "body": "Free does not mean unlicensed. A free native license has a signed three-calendar-month term with zero expiry grace. This does not schedule a future switch to paid access.",
+          "instructions": "Open Account licenses and the native license details. Check owner, products, feature rights and expiry. Pending issuance or issuance awaiting review is not an active license.\nIf free renewal is offered and enabled, renew from the displayed availability time. Download the newly issued license file; the old download does not renew itself.\nLoad the new file through the native application’s license function. Signed rights determine its scope; renewal does not add features or migration providers.\nThe native application can verify signature and term locally. New licensed processing stops at signed expiry with no grace; renewal/download require online issuance. This does not make the web Designer offline-capable, and users do not receive private manufacturer signing keys."
+        }
+      ]
+    }
+  },
+  "article": {
+    "referenceTitle": "Extended technical reference",
+    "referenceNote": "The English technical reference supplements the guide. Some examples are abbreviated fragments or JSON with comments; complete and validate them before use. Not every SDK or format example has been executed end to end.",
+    "previous": "Previous article",
+    "next": "Next article",
+    "related": "Related topics",
+    "handbookLink": "Read the full handbook guide",
+    "handbookContext": "Workflows and complete examples are in the handbook. Technical details are in the reference below.",
+    "handbookDescription": "Step-by-step guide with examples",
+    "handbookOpen": "Open guide",
+    "handbookOpenNewTab": "Open guide: {{title}} (opens in a new tab)"
+  },
+  "examples": {
+    "catalog": "Element catalog",
+    "choose": "Choose an element to view its properties and examples.",
+    "views": "Example views",
+    "open": "Open in Designer",
+    "openDenied": "Opening requires PDF access and permissions to create and edit documents.",
+    "previewDenied": "PDF preview requires permission to export PDF.",
+    "previewFailed": "The PDF preview could not be created. Try again.",
+    "cancelPreview": "Cancel preview",
+    "copyFailed": "Copy failed. Select the code and copy it manually.",
+    "miniatureNote": "Simplified illustration. Check actual output with the PDF preview.",
+    "propertiesNote": "Technical property names and descriptions from the shared catalog are in English.",
+    "snippetNote": "C# snippet: page or document and the required packages and files must exist in the calling project.",
+    "replaceTitle": "Replace the current document?",
+    "replaceDescription": "“{{name}}” is already open. Save your work before replacing it with this example. Cancel keeps the document unchanged.",
+    "cancel": "Cancel",
+    "replace": "Open example",
+    "tabs": {
+      "designer": "Designer",
+      "properties": "Properties",
+      "json": "JSON",
+      "csharp": "C#"
+    },
+    "categories": {
+      "text": "Text",
+      "form": "Forms",
+      "visual": "Visual",
+      "layout": "Shapes and layout",
+      "document": "Document"
+    }
+  },
+  "search": {
+    "title": "Search documentation",
+    "open": "Search documentation",
+    "input": "Search term",
+    "placeholder": "Find articles, elements or properties…",
+    "clear": "Clear search",
+    "filter": "Scope",
+    "count": "Results: {{count}}",
+    "empty": "Enter a search term.",
+    "noResults": "No matches. Try a shorter term or a technical property name.",
+    "results": "Search results",
+    "more": "More results",
+    "keyboard": "↑ ↓ select · Enter open · Esc close. / opens this search; Ctrl/⌘ K remains for global commands.",
+    "propertySnippet": "Property {{property}} in element {{element}}.",
+    "kinds": {
+      "all": "All",
+      "article": "Articles",
+      "section": "Sections",
+      "element": "Elements",
+      "property": "Properties",
+      "reference": "Technical reference"
+    }
+  },
+  "workflowLinks": {
+    "title": "Open the matching workspace",
+    "viewer": "PDF Viewer and inspections",
+    "einvoice": "Electronic invoices",
+    "migrations": "Migration overview",
+    "licenses": "Account licenses"
+  },
+  "compactReference": {
+    "quick-start": "Design JSON describes pages and elements. PVADP is the editable project; PDF is the output.",
+    "documentation-map": "Schemas, DTOs and API contracts are technical sources. Native license verification and web sign-in are separate.",
+    "editor-overview": "Position, size, layer tree, grouping and saved guides belong to the document model.",
+    "elements": "Types, properties and format support are in the element catalog. Not every element is a container.",
+    "document-ops": "Save status and revision are separate states. PDF signature verification is separate from native licensing.",
+    "word-features": "DOCX fields, styles and document properties have format-specific contracts.",
+    "data-binding": "Binding paths, expressions and repeats resolve against data; diagnostics belong to the result.",
+    "import-export": "Format keys and account rights determine available outputs. PVADP and PVADS are editable project formats.",
+    "spreadsheets": "Workbooks, sheets, cell values and formulas form the spreadsheet model.",
+    "migrations": "Provider ID, implementation status and administrator approval are separate.",
+    "csharp-examples": "Snippets illustrate individual contracts; complete scenarios require their own execution evidence.",
+    "json-to-csharp": "JSON, C# Model, C# PDF and FromBase64String are separate code variants. Comparison and application are separate steps.",
+    "ai-codegen": "Schemas and machine-readable resources describe inputs. Generated code requires validation and review."
   }
 }

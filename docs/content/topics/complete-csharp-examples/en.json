@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "complete-csharp-examples",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/csharp-examples",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "These examples illustrate common C# workflows for creating, reading and rendering designs.",
+    "parts": [
+      {
+        "title": "Prepare an example",
+        "body": "Choose an example for the API or library you use. Check current packages and required licenses; documentation does not provide production keys."
+      },
+      {
+        "title": "Process the design",
+        "body": "Read a design or create pages and elements in the model. Use unique IDs and check the required properties."
+      },
+      {
+        "title": "Inspect output",
+        "body": "Serialize or render through the intended flow. Use small synthetic datasets and compare results. Adapt older calls to the current API contract."
+      }
+    ]
+  }
+}

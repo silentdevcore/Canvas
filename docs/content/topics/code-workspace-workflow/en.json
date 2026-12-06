@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "code-workspace-workflow",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/json-to-csharp",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "The visual Designer code view is read-only. Use its explicit editing action to open the editable Code workspace for a document saved in your account.",
+    "parts": [
+      {
+        "title": "Code workspace and independent drafts",
+        "body": "The visual Designer code view is read-only. Use its explicit editing action to open the editable Code workspace for a document saved in your account.",
+        "instructions": "Wait for the visual document to save, then open the editable Code workspace. The display view alone does not edit sources.\nChoose JSON, C# Model, C# PDF or FromBase64String. Each has an independent draft; switching tabs never converts sources.\nCode autosave stores only the active variant after an editing pause. It does not automatically apply that code to the visual document.\nUse Validate to inspect diagnostics. JSON feeds the preview directly; C# and FromBase64String require Run. Source changes require a fresh execution."
+      },
+      {
+        "title": "Convert and review the result",
+        "body": "Convert generates a proposed target draft. Document fidelity and source-structure preservation are separate outcomes.",
+        "instructions": "Validate or run the active source with reproducible inputs. Select the target variant and Convert.\nRead diagnostics and compare added, changed and removed content. An exact document result does not mean comments, variables or loops were retained.\nReview documentFidelity and sourcePreservation separately. reviewRequired needs review; unsupported is not a safely applicable result.\nAccept the generated target draft only after review. Switching tabs or displaying a result does not replace other language drafts or the visual document."
+      },
+      {
+        "title": "Apply reviewed code to Designer",
+        "body": "Apply to Designer compares the active code draft with the latest saved visual document. Confirmation replaces exactly the reviewed state; it does not automatically merge changes.",
+        "instructions": "Let pending visual changes save successfully. Run changed C# or FromBase64String code again, then start comparison.\nReview pages, layout, document fields, element changes and both complete documents. Check the workspace base revision and reviewed template revision.\nConfirm explicit replacement only for the reviewed result. Cancel keeps the drafts. Successful application updates the template and workspace together.\nHTTP 409 or a changed execution result invalidates the comparison. Preserve local sources before reloading and compare again; another session’s edits are not merged automatically."
+      }
+    ]
+  }
+}

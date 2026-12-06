@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 export const publicGuidePaths = [
   'docs/architecture/designer-assets.md', 'docs/architecture/existing-pdf-boundaries.md',
+  'docs/examples/first-pdf/README.md',
   'docs/csharp-cookbook.md', 'docs/native-designer-project-formats.md',
   'docs/charts.md', 'docs/code-designer-workspace.md',
   'docs/guides/PVAD.Styled-Table-Pagination.md',
@@ -11,11 +12,17 @@ export const publicGuidePaths = [
   'docs/guides/PVAD.Pdf-Trust-Migration-Examples.md', 'docs/guides/PVAD.Unified-Migration-Provider-Coverage.md',
 ];
 
+export const publicExamplePaths = [
+  'docs/examples/first-pdf/FirstPdf.csproj',
+  'docs/examples/first-pdf/Program.cs',
+  'docs/examples/first-pdf/FirstPdfExample.cs',
+];
+
 export function publicGuidesPlugin() {
   return {
     name: 'pvad-public-guide-downloads',
     generateBundle() {
-      const paths = [...publicGuidePaths];
+      const paths = [...publicGuidePaths, ...publicExamplePaths];
       for (const directory of ['docs/schema', 'docs/fixtures/native-projects']) {
         const root = new URL(`../../${directory}/`, import.meta.url);
         for (const entry of readdirSync(root, { withFileTypes: true }))

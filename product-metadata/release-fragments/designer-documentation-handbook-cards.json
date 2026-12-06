@@ -1,0 +1,15 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-documentation-handbook-cards",
+  "impact": "patch",
+  "components": [
+    "designer",
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Open detailed handbook guides from responsive topic cards with localized labels, keyboard focus and clear new-tab links.",
+  "breaking": false,
+  "documentation": [
+    "/checklists/Documentation-Handbook-Cards.md"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "migration-approval-and-workflows",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/migrations",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Bring in existing code or report definitions with a suitable migration provider and review the result.",
+    "parts": [
+      {
+        "title": "Choose source and provider",
+        "body": "Distinguish PDF code, spreadsheet code and reports. Match the provider to the original library or report format; not every construct can be migrated without loss."
+      },
+      {
+        "title": "Request migration approval",
+        "body": "Account policy requires separate manufacturer-admin approval for each migration capability and provider. An organization role alone is insufficient.",
+        "instructions": "Open the matching PDF code, viewer, designer/report or Spreadsheet code migration area. Check the provider and current workspace.\nIf requesting is available, submit a short reason for that exact combination. A pending request is not an approval.\nReview status and decision notes: approved means accepted, declined rejected and cancelled withdrawn. You can withdraw your own pending request.\nApproval still requires applicable roles, term and actual signed capability/provider rights. It does not automatically cover other providers; compare migration findings with the source."
+      },
+      {
+        "title": "Resolve findings",
+        "body": "Read diagnostics and source-linked findings. Compare results with the source and test representative data. Unsupported constructs require manual changes."
+      }
+    ]
+  }
+}

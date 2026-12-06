@@ -1,38 +1,188 @@
 {
-  "toolbar": {
-    "heading": "القوالب",
-    "count": "{{filtered}} من {{total}}",
-    "searchPlaceholder": "ابحث في القوالب…",
+  "page": {
+    "title": "القوالب",
+    "searchLabel": "البحث في القوالب",
+    "searchPlaceholder": "ابحث في كل القوالب – الاسم أو الحقل أو الكلمة المفتاحية",
     "clearSearch": "مسح البحث",
-    "formatFilterLabel": "التصفية حسب التنسيق",
-    "format": {
-      "all": "جميع التنسيقات",
-      "portrait": "عمودي",
-      "landscape": "أفقي",
-      "square": "مربع",
-      "widescreen": "شاشة عريضة"
-    },
+    "import": "استيراد",
+    "blank": "مستند فارغ",
+    "dismiss": "إغلاق"
+  },
+  "views": {
+    "label": "طرق عرض القوالب",
+    "overview": "نظرة عامة",
+    "mine": "قوالبي",
+    "catalog": "الكتالوج",
+    "favorites": "المفضلة"
+  },
+  "recent": {
+    "title": "عُدّلت مؤخرًا",
+    "subtitle": "قوالبك المحفوظة",
+    "manageAll": "إدارة الكل"
+  },
+  "catalog": {
+    "title": "الكتالوج",
+    "count_one": "قالب واحد ({{count}})",
+    "count_other": "{{count}} قالبًا",
+    "filteredCount": "{{shown}} من {{total}} قالبًا",
     "sortLabel": "ترتيب القوالب",
     "sort": {
-      "default": "الترتيب الافتراضي",
+      "popular": "موصى بها",
       "alpha": "أ – ي",
-      "category": "حسب الفئة"
+      "group": "حسب الفئة"
     }
   },
-  "categoryFilter": {
-    "ariaLabel": "فئات القوالب"
+  "filters": {
+    "title": "عوامل التصفية",
+    "group": "الفئة",
+    "all": "الكل",
+    "format": "التنسيق",
+    "properties": "الخصائص",
+    "withFormFields": "مع حقول نموذج",
+    "rightToLeft": "من اليمين إلى اليسار (العربية)",
+    "multiPage": "عدة صفحات",
+    "reset": "إعادة ضبط عوامل التصفية",
+    "open": "عوامل التصفية",
+    "openWithCount": "عوامل التصفية ({{count}})",
+    "apply_one": "عرض قالب واحد ({{count}})",
+    "apply_other": "عرض {{count}} قالبًا",
+    "close": "إغلاق عوامل التصفية"
   },
-  "emptyResults": {
-    "title": "لم يتم العثور على قوالب",
-    "copy": "جرّب مصطلح بحث أو فئة مختلفة.",
-    "showAll": "عرض كل القوالب"
+  "formats": {
+    "portrait": "عمودي",
+    "landscape": "أفقي",
+    "square": "مربع",
+    "widescreen": "شاشة عريضة",
+    "widescreenSize": "16:9",
+    "sized": "{{size}} {{orientation}}"
+  },
+  "groups": {
+    "invoices": "الفواتير",
+    "receipts": "الإيصالات",
+    "proposals": "العروض",
+    "contracts": "العقود",
+    "letters": "الرسائل",
+    "reports": "التقارير والمحاضر",
+    "forms": "النماذج",
+    "certificates": "الشهادات",
+    "cards": "البطاقات والشارات",
+    "shipping": "الملصقات وإشعارات التسليم",
+    "resumes": "السير الذاتية",
+    "publishing": "العروض التقديمية والكتب",
+    "newsletters": "النشرات والمطويات"
   },
   "card": {
-    "useTemplateHover": "استخدام القالب",
-    "useTemplate": "استخدام هذا القالب"
+    "preview": "معاينة",
+    "previewOf": "معاينة {{name}}",
+    "use": "استخدام",
+    "favoriteAdd": "إضافة {{name}} إلى المفضلة",
+    "favoriteRemove": "إزالة {{name}} من المفضلة",
+    "pages_one": "صفحة واحدة ({{count}})",
+    "pages_other": "{{count}} صفحات",
+    "fields_one": "حقل واحد ({{count}})",
+    "fields_other": "{{count}} حقول",
+    "rtl": "RTL"
   },
   "detail": {
     "close": "إغلاق",
-    "useTemplate": "استخدام هذا القالب"
+    "pages": "الصفحات",
+    "pageLabel": "الصفحة {{page}} من {{count}}",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "facts": {
+      "format": "التنسيق",
+      "pages": "الصفحات",
+      "languages": "اللغات",
+      "elements": "العناصر"
+    },
+    "formFields_one": "حقل نموذج واحد ({{count}})",
+    "formFields_other": "{{count}} حقول نموذج",
+    "noFormFields": "لا توجد حقول نموذج",
+    "moreFields_one": "و{{count}} آخر",
+    "moreFields_other": "و{{count}} أخرى",
+    "required": "إلزامي",
+    "fieldTypes": {
+      "field": "حقل نصي",
+      "checkbox": "مربع اختيار",
+      "signature": "توقيع",
+      "radio": "خيار",
+      "dropdown": "قائمة منسدلة",
+      "listbox": "قائمة"
+    },
+    "use": "استخدام القالب",
+    "favorite": "مفضلة",
+    "favorited": "في المفضلة",
+    "openCode": "فتح كرمز",
+    "similar": "قوالب مشابهة"
+  },
+  "favorites": {
+    "emptyTitle": "لا توجد مفضلة بعد",
+    "emptyCopy": "ميّز القوالب بالنجمة لتجدها هنا. تُحفظ المفضلة في هذا المتصفح."
+  },
+  "empty": {
+    "title": "لا يطابق أي قالب عوامل التصفية هذه",
+    "titleQuery": "لا يوجد قالب لـ «{{query}}»",
+    "suggestions": "قوالب مشابهة بدون عوامل تصفية:",
+    "reset": "إعادة ضبط عوامل التصفية"
+  },
+  "saved": {
+    "filterLabel": "عرض القوالب",
+    "active": "نشطة",
+    "archived": "مؤرشفة",
+    "loading": "جارٍ تحميل قوالبك…",
+    "retry": "إعادة المحاولة",
+    "copyName": "{{name}} (نسخة)",
+    "revision": "مراجعة {{revision}}",
+    "emptyArchived": "لا توجد قوالب مؤرشفة.",
+    "status": {
+      "draft": "مسودة",
+      "published": "منشور",
+      "archived": "مؤرشف"
+    },
+    "columns": {
+      "preview": "معاينة",
+      "name": "الاسم",
+      "status": "الحالة",
+      "revision": "المراجعة",
+      "updated": "آخر تغيير",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "open": "فتح",
+      "openNamed": "فتح {{name}}",
+      "duplicate": "تكرار",
+      "duplicateNamed": "تكرار {{name}}",
+      "rename": "إعادة تسمية",
+      "publish": "نشر",
+      "archive": "أرشفة",
+      "restore": "استعادة",
+      "more": "مزيد من الإجراءات لـ {{name}}"
+    },
+    "rename": {
+      "title": "إعادة تسمية القالب",
+      "label": "الاسم",
+      "save": "حفظ",
+      "cancel": "إلغاء"
+    },
+    "empty": {
+      "title": "تظهر قوالبك هنا",
+      "copy": "يُحفظ كل مستند تلقائيًا. ابدأ بقالب من الكتالوج أو بمستند فارغ.",
+      "browse": "تصفح الكتالوج"
+    },
+    "notice": {
+      "duplicate": "تم إنشاء «{{name}}».",
+      "rename": "تمت إعادة التسمية إلى «{{name}}».",
+      "publish": "تم نشر «{{name}}».",
+      "archive": "تمت أرشفة «{{name}}».",
+      "restore": "تمت استعادة «{{name}}»."
+    },
+    "errors": {
+      "offline": "خدمة القوالب غير متاحة.",
+      "loadFailed": "تعذّر تحميل قوالبك.",
+      "conflict": "تم تغيير «{{name}}» في مكان آخر. أُعيد تحميل القائمة؛ يُرجى المحاولة مرة أخرى.",
+      "forbidden": "لا يُسمح لحسابك بتنفيذ هذا الإجراء على «{{name}}».",
+      "notFound": "«{{name}}» لم يعد موجودًا.",
+      "failed": "فشل الإجراء على «{{name}}»."
+    }
   }
 }

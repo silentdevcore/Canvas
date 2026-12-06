@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "topicId",
+    "locale",
+    "stage",
+    "source",
+    "handbook"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "topicId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it",
+        "ar"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "staged-not-published",
+        "handbook-source"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "pointer",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "handbook": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "topicId": "formats-account-rights",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/import-export",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Import creates editable content; export produces output. A project file supports later editing.",
+    "parts": [
+      {
+        "title": "Account, role and availability",
+        "body": "Account capabilities, your assigned role, deployed features and any required native product license are checked separately. A format list or guide does not enable an action.",
+        "instructions": "Individual accounts may generally create, edit and print documents, create/version/publish templates, edit/run their own code and use API/service-account functions. The applicable role permission is still required.\nCompany rights apply in the organization context; personal licenses belong to the individual user. Check the active company workspace and assigned role.\nA broader role cannot override an account denial. A company account does not receive blanket migration approval; capability and provider are checked separately.\nAllowed does not mean implemented: HTML/XML import is allowed by account policy but is not yet implemented as an import function. Use the actions actually offered."
+      },
+      {
+        "title": "Check import and export rights",
+        "body": "These rules describe free-phase account policy, not a complete list of implemented renderers or a guarantee of identical format fidelity.",
+        "instructions": "Individual imports allowed: DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX and Markdown. PDF, SVG and image import, image analysis and OCR are denied for individual accounts.\nIndividual exports allowed: PDF, DOCX, ODT and XLSX. PPTX, HTML, XML, Markdown, CSV, TSV, SVG and PNG/JPEG/TIFF exports are denied.\nJSON export and certain PDF trust, signature, redaction, compliance and e-invoice read/inspection actions remain undecided for individuals. An undecided action is not a grant.\nXLS import and export remain deferred for both account types. An existing technical component or old format list does not change that policy."
+      },
+      {
+        "title": "Separate project and output",
+        "body": "Save project downloads an editable project file; the save status refers to storage in your account. PDF export produces a separate output file. JSON export downloads technical design data locally. Account capabilities and permissions determine which import and export actions you can use."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": 1,
+  "source": "pvad-designer/src/docs/elementCatalog.ts",
+  "sourceSha256": "ad0a386d081c0db1318b008b7e2a9ee9ed5b67f67ad6fe089b400ac20ded0363",
+  "commonProperties": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Unique element id within the page."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "The element type (one of the catalog keys)."
+    },
+    {
+      "name": "x",
+      "type": "number",
+      "description": "Left position in page units (points by default)."
+    },
+    {
+      "name": "y",
+      "type": "number",
+      "description": "Top position in page units (points by default)."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "description": "Width in page units."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "description": "Height in page units."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Optional human label for the element."
+    },
+    {
+      "name": "hidden",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hide from render output."
+    },
+    {
+      "name": "locked",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevent selection/edit in the designer."
+    },
+    {
+      "name": "style",
+      "type": "object",
+      "description": "CSS-like style map (see STYLE_KEYS)."
+    },
+    {
+      "name": "binding",
+      "type": "string",
+      "description": "Data path whose value replaces the content at render time."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "description": "Template expression ($iif, $sum, $concat, …) evaluated at render time."
+    },
+    {
+      "name": "visibleExpression",
+      "type": "string",
+      "description": "Boolean expression; the element renders only when it is truthy."
+    }
+  ],
+  "styleProperties": [
+    {
+      "name": "fontSize",
+      "type": "number",
+      "description": "Font size in points."
+    },
+    {
+      "name": "fontFamily",
+      "type": "string",
+      "description": "Font family name."
+    },
+    {
+      "name": "fontWeight",
+      "type": "string",
+      "allowedValues": [
+        "normal",
+        "bold"
+      ],
+      "description": "Font weight."
+    },
+    {
+      "name": "fontStyle",
+      "type": "string",
+      "allowedValues": [
+        "normal",
+        "italic"
+      ],
+      "description": "Font style."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "description": "Text/foreground color (#hex, rgb(), hsl(), or CSS name)."
+    },
+    {
+      "name": "textAlign",
+      "type": "string",
+      "allowedValues": [
+        "left",
+        "center",
+        "right",
+        "justify"
+      ],
+      "description": "Horizontal text alignment."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "description": "Fill behind the element (#hex, rgb(), hsl(), or CSS name)."
+    },
+    {
+      "name": "borderColor",
+      "type": "string",
+      "description": "Border color."
+    },
+    {
+      "name": "borderWidth",
+      "type": "number",
+      "description": "Border thickness in points."
+    },
+    {
+      "name": "borderRadius",
+      "type": "number",
+      "description": "Corner radius in points."
+    },
+    {
+      "name": "padding",
+      "type": "number",
+      "description": "Inner padding in points."
+    },
+    {
+      "name": "lineHeight",
+      "type": "number",
+      "description": "Line height multiplier."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "description": "Opacity 0–1 (where the format supports it)."
+    },
+    {
+      "name": "rotation",
+      "type": "number",
+      "description": "Rotation in degrees."
+    }
+  ],
+  "elements": [
+    {
+      "type": "text",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "The text to render; may contain {{tokens}}."
+        },
+        {
+          "name": "headingLevel",
+          "type": "number",
+          "allowedValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "description": "Mark as a heading for Table-of-Contents generation."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "richtext",
+      "properties": [
+        {
+          "name": "htmlContent",
+          "type": "string",
+          "description": "Inline HTML (a restricted subset) rendered as flowing rich text."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "date",
+      "properties": [
+        {
+          "name": "dateMode",
+          "type": "enum",
+          "allowedValues": [
+            "static",
+            "render",
+            "binding"
+          ],
+          "default": "static",
+          "description": "Where the date value comes from."
+        },
+        {
+          "name": "dateFormat",
+          "type": "string",
+          "default": "yyyy-MM-dd",
+          "description": "Portable .NET-style date pattern or supported standard format."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "en-US",
+          "description": "English, German, French, Spanish, Italian or Arabic locale."
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "default": "UTC",
+          "description": "IANA timezone id (e.g. \"Europe/Berlin\")."
+        },
+        {
+          "name": "fallbackText",
+          "type": "string",
+          "description": "Shown when no value resolves."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "pagenumber",
+      "properties": [
+        {
+          "name": "numberingFormat",
+          "type": "enum",
+          "allowedValues": [
+            "current",
+            "total",
+            "pageOfTotal",
+            "roman",
+            "alphabetic"
+          ],
+          "default": "current",
+          "description": "What to display."
+        },
+        {
+          "name": "startNumber",
+          "type": "number",
+          "default": "1",
+          "description": "Number assigned to the first page."
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "description": "Text before the number."
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "description": "Text after the number."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "number",
+      "properties": [
+        {
+          "name": "numberValue",
+          "type": "number",
+          "description": "The value to format."
+        },
+        {
+          "name": "numberStyle",
+          "type": "enum",
+          "allowedValues": [
+            "decimal",
+            "currency",
+            "percent",
+            "scientific",
+            "ordinal"
+          ],
+          "default": "decimal",
+          "description": "Formatting style."
+        },
+        {
+          "name": "numberDecimals",
+          "type": "number",
+          "description": "Fraction digits."
+        },
+        {
+          "name": "numberCurrency",
+          "type": "string",
+          "description": "ISO currency code (e.g. \"EUR\") for currency style."
+        },
+        {
+          "name": "numberLocale",
+          "type": "string",
+          "description": "BCP-47 locale for grouping/decimal separators."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "toc",
+      "properties": [
+        {
+          "name": "tocTitle",
+          "type": "string",
+          "description": "Heading shown above the entries."
+        },
+        {
+          "name": "tocShowPageNumbers",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show page numbers."
+        },
+        {
+          "name": "tocShowLeaderDots",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show dotted leaders."
+        },
+        {
+          "name": "tocMinLevel",
+          "type": "number",
+          "description": "Lowest heading level to include."
+        },
+        {
+          "name": "tocMaxLevel",
+          "type": "number",
+          "description": "Highest heading level to include."
+        },
+        {
+          "name": "tocPlacement",
+          "type": "enum",
+          "allowedValues": [
+            "beginning",
+            "end"
+          ],
+          "description": "Where the generated pages are inserted."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "footnote",
+      "properties": [
+        {
+          "name": "footnoteText",
+          "type": "string",
+          "description": "The footnote body."
+        },
+        {
+          "name": "footnoteRef",
+          "type": "string",
+          "description": "Reference marker."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "endnote",
+      "properties": [
+        {
+          "name": "footnoteText",
+          "type": "string",
+          "description": "The endnote body (shares the footnote fields)."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "field",
+      "properties": [
+        {
+          "name": "fieldLabel",
+          "type": "string",
+          "description": "Visible label."
+        },
+        {
+          "name": "fieldName",
+          "type": "string",
+          "description": "Form field identifier."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Mark as required."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "textarea",
+      "properties": [
+        {
+          "name": "fieldName",
+          "type": "string",
+          "description": "Form field identifier."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "checkbox",
+      "properties": [
+        {
+          "name": "fieldName",
+          "type": "string",
+          "description": "Form field identifier."
+        },
+        {
+          "name": "checkState",
+          "type": "enum",
+          "allowedValues": [
+            "checked",
+            "cross",
+            "dot",
+            "empty"
+          ],
+          "default": "empty",
+          "description": "Initial state / glyph."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "radio",
+      "properties": [
+        {
+          "name": "options",
+          "type": "string[]",
+          "description": "Option values."
+        },
+        {
+          "name": "selectedValue",
+          "type": "string",
+          "description": "Currently selected option."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "dropdown",
+      "properties": [
+        {
+          "name": "options",
+          "type": "string[]",
+          "description": "Option values."
+        },
+        {
+          "name": "selectedValue",
+          "type": "string",
+          "description": "Currently selected option."
+        },
+        {
+          "name": "fieldName",
+          "type": "string",
+          "description": "Form field identifier."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "optionlist",
+      "properties": [
+        {
+          "name": "options",
+          "type": "string[]",
+          "description": "List items."
+        },
+        {
+          "name": "ordered",
+          "type": "boolean",
+          "description": "Numbered vs. bulleted."
+        },
+        {
+          "name": "listStyle",
+          "type": "string",
+          "allowedValues": [
+            "decimal",
+            "lower-alpha",
+            "upper-alpha",
+            "lower-roman",
+            "upper-roman",
+            "disc",
+            "circle",
+            "square",
+            "dash",
+            "asterisk",
+            "none"
+          ],
+          "description": "Marker style for static lists."
+        },
+        {
+          "name": "fieldName",
+          "type": "string",
+          "description": "Supplying a field name or label makes this an interactive PDF list box."
+        },
+        {
+          "name": "selectedValue",
+          "type": "string",
+          "description": "Initially selected list-box option. An explicit value enables form mode."
+        },
+        {
+          "name": "multiSelect",
+          "type": "boolean",
+          "description": "Allow multiple list-box selections. Supplying either true or false enables form mode."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "button",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Button caption."
+        },
+        {
+          "name": "buttonAction",
+          "type": "string",
+          "description": "A URL, or \"page:N\" for internal navigation."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "signature",
+      "properties": [
+        {
+          "name": "signatureLabel",
+          "type": "string",
+          "description": "Caption under the line."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "image",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Image URL or data URI."
+        },
+        {
+          "name": "fitMode",
+          "type": "enum",
+          "allowedValues": [
+            "contain",
+            "cover",
+            "fill",
+            "none"
+          ],
+          "default": "contain",
+          "description": "How the image fits its box."
+        },
+        {
+          "name": "preserveAspectRatio",
+          "type": "boolean",
+          "description": "Keep aspect ratio."
+        },
+        {
+          "name": "cropX",
+          "type": "number",
+          "description": "Crop bounds (with cropY/cropWidth/cropHeight)."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "qrcode",
+      "properties": [
+        {
+          "name": "qrValue",
+          "type": "string",
+          "description": "Encoded value."
+        },
+        {
+          "name": "qrSize",
+          "type": "number",
+          "description": "Module size hint."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "barcode",
+      "properties": [
+        {
+          "name": "barcodeValue",
+          "type": "string",
+          "description": "Encoded value."
+        },
+        {
+          "name": "barcodeType",
+          "type": "string",
+          "allowedValues": [
+            "Code128",
+            "EAN13",
+            "UPCA",
+            "Code39"
+          ],
+          "description": "Symbology."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "chart",
+      "properties": [
+        {
+          "name": "chart.type",
+          "type": "enum",
+          "allowedValues": [
+            "bar",
+            "line",
+            "area",
+            "pie",
+            "doughnut",
+            "stackedBar",
+            "combo"
+          ],
+          "default": "bar",
+          "description": "Chart kind."
+        },
+        {
+          "name": "chart.categories",
+          "type": "array",
+          "description": "Ordered category labels shared by the series."
+        },
+        {
+          "name": "chart.series",
+          "type": "array",
+          "description": "Series definitions with stable IDs, values, colors, axis assignment, and optional stacking."
+        },
+        {
+          "name": "chart.binding",
+          "type": "object",
+          "description": "Optional data path and category, series, and value field mapping."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": false,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "shape",
+      "properties": [
+        {
+          "name": "style.fill",
+          "type": "string",
+          "description": "Fill color (via style)."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "rect",
+      "properties": [],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "circle",
+      "properties": [],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "line",
+      "properties": [
+        {
+          "name": "style.strokeWidth",
+          "type": "number",
+          "description": "Line thickness (via style)."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "arrow",
+      "properties": [
+        {
+          "name": "arrowMode",
+          "type": "enum",
+          "allowedValues": [
+            "straight",
+            "elbow",
+            "curved"
+          ],
+          "description": "Path style."
+        },
+        {
+          "name": "startMarker",
+          "type": "enum",
+          "allowedValues": [
+            "none",
+            "filled",
+            "open",
+            "dot",
+            "diamond",
+            "square",
+            "circle",
+            "arrow"
+          ],
+          "description": "Start marker."
+        },
+        {
+          "name": "endMarker",
+          "type": "enum",
+          "allowedValues": [
+            "none",
+            "filled",
+            "open",
+            "dot",
+            "diamond",
+            "square",
+            "circle",
+            "arrow"
+          ],
+          "default": "filled",
+          "description": "End marker."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "draw",
+      "properties": [
+        {
+          "name": "drawTool",
+          "type": "enum",
+          "allowedValues": [
+            "pen",
+            "highlighter",
+            "eraser"
+          ],
+          "description": "Brush."
+        },
+        {
+          "name": "pathData",
+          "type": "string",
+          "description": "SVG path \"d\" string."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "table",
+      "properties": [
+        {
+          "name": "cellData",
+          "type": "string[][]",
+          "description": "Rows of cell text; cells may contain {{tokens}}."
+        },
+        {
+          "name": "columnWidths",
+          "type": "number[]",
+          "description": "Per-column widths."
+        },
+        {
+          "name": "columnAlignments",
+          "type": "string[]",
+          "allowedValues": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Per-column alignment."
+        },
+        {
+          "name": "headerRow",
+          "type": "boolean",
+          "description": "Treat the first row as a header."
+        },
+        {
+          "name": "footerRow",
+          "type": "boolean",
+          "description": "Treat the last row as a footer."
+        },
+        {
+          "name": "zebraEnabled",
+          "type": "boolean",
+          "description": "Alternate row backgrounds."
+        },
+        {
+          "name": "cellStyles",
+          "type": "object[]",
+          "description": "Sparse per-cell styling (row/col addressed)."
+        },
+        {
+          "name": "repeat",
+          "type": "object",
+          "description": "Bind to a dataset to repeat the row template per data row."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": true
+      }
+    },
+    {
+      "type": "subsection",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Optional label."
+        }
+      ],
+      "formatSupport": {
+        "pdf": false,
+        "word": false,
+        "html": false,
+        "excel": false
+      }
+    },
+    {
+      "type": "area",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Optional label."
+        }
+      ],
+      "formatSupport": {
+        "pdf": false,
+        "word": false,
+        "html": false,
+        "excel": false
+      }
+    },
+    {
+      "type": "highlight",
+      "properties": [
+        {
+          "name": "markMode",
+          "type": "enum",
+          "allowedValues": [
+            "rectangle",
+            "text"
+          ],
+          "description": "Highlight a region or a text run."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "checkmark",
+      "properties": [
+        {
+          "name": "checkState",
+          "type": "enum",
+          "allowedValues": [
+            "checked",
+            "cross",
+            "dot",
+            "empty"
+          ],
+          "default": "checked",
+          "description": "Glyph."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "watermark",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Watermark text (text mode)."
+        },
+        {
+          "name": "watermarkMode",
+          "type": "enum",
+          "allowedValues": [
+            "text",
+            "image"
+          ],
+          "default": "text",
+          "description": "Text or image watermark."
+        },
+        {
+          "name": "pageScope",
+          "type": "enum",
+          "allowedValues": [
+            "current",
+            "all",
+            "first",
+            "last",
+            "range",
+            "odd",
+            "even"
+          ],
+          "default": "all",
+          "description": "Which pages it appears on."
+        },
+        {
+          "name": "pageRange",
+          "type": "string",
+          "description": "Page range when pageScope = \"range\" (e.g. \"1-3,5\")."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "note",
+      "properties": [
+        {
+          "name": "noteTitle",
+          "type": "string",
+          "description": "Note heading."
+        },
+        {
+          "name": "noteBody",
+          "type": "string",
+          "description": "Note text."
+        },
+        {
+          "name": "noteAuthor",
+          "type": "string",
+          "description": "Author label."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "link",
+      "properties": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Link text."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Destination URL."
+        },
+        {
+          "name": "linkTarget",
+          "type": "enum",
+          "allowedValues": [
+            "_blank",
+            "_self"
+          ],
+          "description": "Open target (HTML)."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "bookmark",
+      "properties": [
+        {
+          "name": "bookmarkName",
+          "type": "string",
+          "description": "Outline/anchor name."
+        },
+        {
+          "name": "bookmarkTarget",
+          "type": "string",
+          "description": "Target reference."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "comment",
+      "properties": [
+        {
+          "name": "commentAuthor",
+          "type": "string",
+          "description": "Comment author."
+        },
+        {
+          "name": "commentText",
+          "type": "string",
+          "description": "Comment body."
+        },
+        {
+          "name": "commentDate",
+          "type": "string",
+          "description": "ISO timestamp."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "contentcontrol",
+      "properties": [
+        {
+          "name": "contentControlType",
+          "type": "enum",
+          "allowedValues": [
+            "richText",
+            "plainText",
+            "datePicker",
+            "comboBox",
+            "picture"
+          ],
+          "description": "Control kind."
+        },
+        {
+          "name": "contentControlTag",
+          "type": "string",
+          "description": "Programmatic tag."
+        },
+        {
+          "name": "contentControlTitle",
+          "type": "string",
+          "description": "Title shown in Word."
+        }
+      ],
+      "formatSupport": {
+        "pdf": true,
+        "word": true,
+        "html": true,
+        "excel": false
+      }
+    },
+    {
+      "type": "pageboundary",
+      "properties": [],
+      "formatSupport": {
+        "pdf": false,
+        "word": false,
+        "html": false,
+        "excel": false
+      }
+    }
+  ]
+}
