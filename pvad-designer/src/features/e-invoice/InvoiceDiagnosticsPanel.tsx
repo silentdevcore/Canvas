@@ -13,6 +13,15 @@ import { FiAlertCircle, FiAlertTriangle } from 'react-icons/fi';
 import type { EInvoiceValidationReport } from './eInvoiceDesignerApi';
 import type { InvoiceFinding } from './invoiceValidation';
 
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+/** A finding's sentence, with the party role translated rather than inserted as a raw key. */
+export function findingMessage(t: Translate, finding: InvoiceFinding): string {
+  const params: Record<string, unknown> = { ...finding.params };
+  if (params.role === 'seller' || params.role === 'buyer') params.role = t(`roles.${params.role}`);
+  return t(finding.messageKey, params);
+}
+
 export interface InvoiceDiagnosticsPanelProps {
   findings: readonly InvoiceFinding[];
   report: EInvoiceValidationReport | null;
@@ -57,7 +66,7 @@ const InvoiceDiagnosticsPanel: React.FC<InvoiceDiagnosticsPanelProps> = ({
               </span>
               <span className="einv-diagnostic-body">
                 <span className="einv-diagnostic-message">
-                  {t(finding.messageKey, finding.params)}
+                  {findingMessage(t, finding)}
                 </span>
                 <span className="einv-diagnostic-meta">
                   <span className="einv-visually-hidden">

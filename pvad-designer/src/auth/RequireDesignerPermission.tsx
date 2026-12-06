@@ -8,8 +8,11 @@ import { designerPermissionDenial, type DesignerPermission } from './designerPer
 
 const RequireDesignerPermission: React.FC<React.PropsWithChildren<{
   permission: DesignerPermission | readonly string[];
+  /** Optional area-specific explanation shown instead of the generic restriction page. */
+  renderLocked?: (denial: 'role' | 'account' | 'approval', permissions: readonly string[]) => React.ReactNode;
 }>> = ({
   permission,
+  renderLocked,
   children,
 }) => {
   const { user } = useDesignerAuth();
@@ -18,6 +21,7 @@ const RequireDesignerPermission: React.FC<React.PropsWithChildren<{
   const acceptedPermissions = typeof permission === 'string' ? [permission] : permission;
   const denial = designerPermissionDenial(user, acceptedPermissions);
   if (denial === null) return <>{children}</>;
+  if (renderLocked) return <>{renderLocked(denial, acceptedPermissions)}</>;
   const migrationArea = denial === 'approval' ? migrationAreaForPermissions(acceptedPermissions, search) : undefined;
   if (migrationArea) return <MigrationLockedPanel area={migrationArea} />;
   const prefix = denial === 'role' ? 'required' : denial;

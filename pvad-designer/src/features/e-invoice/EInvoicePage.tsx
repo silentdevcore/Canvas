@@ -1,23 +1,32 @@
 import { displayDiagnosticCode } from '@/utils/presentation';
 /**
- * The Electronic Invoice workspace.
+ * "Create invoice" - the E-invoice editor.
  *
  * It edits one canonical invoice, projects it onto the Designer canvas through a maintained
  * layout, and hands exactly that object to the backend for the XML and the PDF. Nothing on this
  * page recomputes a total, and nothing turns a clean structural result into a conformance claim.
+ *
+ * Layout: sections with their progress on the left, the form in the middle, and a summary that
+ * stays in view on the right (totals, state, the actions, the preview). Findings are computed on
+ * every change as before, but a finding is only shown once its field was edited and left, or
+ * once the user pressed "Check" - an empty form does not open with a wall of errors. Blocking
+ * uses every finding, shown or not.
  *
  * Persistence is the Designer's existing pipeline: the invoice lives on the template, so
  * `useDesignerTemplateAutosave` gives it the two-second debounce, the revision-conflict handling,
  * the offline state and the unsaved-changes warning without a second code path.
  */
 
-import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+  FiAlertCircle,
+  FiCheck,
   FiCheckCircle,
   FiDownload,
   FiExternalLink,
+  FiEye,
   FiFileText,
   FiLayout,
   FiPlay,
@@ -27,20 +36,26 @@ import { designerPermissions, hasDesignerPermission } from '@/auth/designerPermi
 import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { useDesignerTemplateAutosave } from '@/hooks/useDesignerTemplateAutosave';
 import { useEditorStore } from '@/store';
-import InvoiceDiagnosticsPanel, { fieldInputId } from './InvoiceDiagnosticsPanel';
+import {
+  fieldFromInputId,
+  firstBlocking,
+  sectionStatuses,
+  visibleFindings,
+  type InvoiceSectionId,
+} from './createSections';
+import { EInvoiceViewHeader, EINVOICE_STANDARDS } from './einvoiceShared';
+import InvoiceDiagnosticsPanel, { fieldInputId, findingMessage } from './InvoiceDiagnosticsPanel';
 import InvoiceLinesTable from './InvoiceLinesTable';
 import InvoiceTotalsPanel from './InvoiceTotalsPanel';
 import InvoiceValidationStates from './InvoiceValidationStates';
-import {
-  EINVOICE_PROFILES,
-  EINVOICE_VERSIONS,
-  type EInvoiceStandard,
-} from './invoiceModel';
+import { toFixed } from './exactDecimal';
+import { EINVOICE_PROFILES, EINVOICE_VERSIONS } from './invoiceModel';
+import type { InvoiceFinding } from './invoiceValidation';
 import { templatesForStandard } from './invoiceTemplates';
 import { useEInvoiceActions } from './useEInvoiceActions';
 import { useEInvoiceDocument } from './useEInvoiceDocument';
 
-const STANDARDS: readonly EInvoiceStandard[] = ['FacturX', 'ZUGFeRD', 'XRechnung'];
+const PdfFirstPage = React.lazy(() => import('@/features/convert/PdfFirstPage'));
 
 /** A labelled text input. Every field has a real label; none relies on a placeholder. */
 interface FieldProps {
@@ -49,30 +64,44 @@ interface FieldProps {
   value: string;
   onChange: (value: string) => void;
   type?: 'text' | 'date' | 'number';
-  invalid?: boolean;
+  required?: boolean;
+  /** The shown finding for this field, if any. */
+  finding?: InvoiceFinding;
   min?: number;
   max?: number;
-  describedBy?: string;
 }
 
 const Field: React.FC<FieldProps> = ({
-  id, label, value, onChange, type = 'text', invalid, min, max, describedBy,
-}) => (
-  <div className="einv-field">
-    <label htmlFor={id}>{label}</label>
-    <input
-      id={id}
-      className="einv-input"
-      type={type}
-      value={value}
-      min={min}
-      max={max}
-      aria-invalid={invalid || undefined}
-      aria-describedby={describedBy}
-      onChange={event => onChange(event.target.value)}
-    />
-  </div>
-);
+  id, label, value, onChange, type = 'text', required, finding, min, max,
+}) => {
+  const { t } = useTranslation('eInvoice');
+  const invalid = finding?.severity === 'error';
+  return (
+    <div className={`einv-field${invalid ? ' is-invalid' : ''}`}>
+      <label htmlFor={id}>
+        {label}
+        {required && <span className="einv-required" aria-hidden="true">*</span>}
+      </label>
+      <input
+        id={id}
+        className="einv-input"
+        type={type}
+        value={value}
+        min={min}
+        max={max}
+        aria-required={required || undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={finding ? `${id}-message` : undefined}
+        onChange={event => onChange(event.target.value)}
+      />
+      {finding && (
+        <span id={`${id}-message`} className={`einv-field-message is-${finding.severity}`}>
+          {findingMessage(t, finding)}
+        </span>
+      )}
+    </div>
+  );
+};
 
 const EInvoicePage: React.FC = () => {
   const { t } = useTranslation('eInvoice');
@@ -82,6 +111,9 @@ const EInvoicePage: React.FC = () => {
   const currentTemplate = useEditorStore(state => state.currentTemplate);
   const setCurrentTemplate = useEditorStore(state => state.setCurrentTemplate);
   const [pendingFocus, setPendingFocus] = useState<string | null>(null);
+  const [touched, setTouched] = useState<ReadonlySet<string>>(() => new Set());
+  const [revealAll, setRevealAll] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const liveRegionId = useId();
 
   const feature = features.find(candidate => candidate.id === 'designer.e-invoice');
@@ -103,10 +135,21 @@ const EInvoicePage: React.FC = () => {
     () => findings.some(finding => finding.severity === 'error'),
     [findings],
   );
+  const shown = useMemo(
+    () => visibleFindings(findings, touched, revealAll),
+    [findings, touched, revealAll],
+  );
+  const sections = useMemo(
+    () => sectionStatuses(findings, controller.hasTemplate),
+    [findings, controller.hasTemplate],
+  );
+  const openCount = findings.filter(finding => finding.severity === 'error').length;
+  const hiddenOpen = openCount - shown.filter(finding => finding.severity === 'error').length;
 
-  const fieldError = useCallback(
-    (field: string) => findings.some(f => f.severity === 'error' && f.field === field),
-    [findings],
+  const findingFor = useCallback(
+    (field: string) => shown.find(f => f.field === field && f.severity === 'error')
+      ?? shown.find(f => f.field === field),
+    [shown],
   );
 
   // Focusing happens after the render that shows the field, so a finding for a line that was
@@ -142,6 +185,24 @@ const EInvoicePage: React.FC = () => {
     actions.reset();
   }, [actions.reset, invoiceRevision]);
 
+  const markTouched = useCallback((event: React.FocusEvent<HTMLElement>) => {
+    const field = fieldFromInputId((event.target as HTMLElement).id ?? '');
+    if (!field) return;
+    setTouched(current => (current.has(field) ? current : new Set(current).add(field)));
+  }, []);
+
+  const showMissing = useCallback(() => {
+    setRevealAll(true);
+    const first = firstBlocking(findings);
+    if (first) setPendingFocus(first.field);
+  }, [findings]);
+
+  const goToSection = useCallback((id: InvoiceSectionId) => {
+    const element = window.document.getElementById(`einv-section-${id}`);
+    if (element && 'scrollIntoView' in element) element.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    element?.focus({ preventScroll: true });
+  }, []);
+
   if (!featureEnabled) {
     return (
       <div className="einv-page" data-testid="einvoice-unavailable">
@@ -166,6 +227,7 @@ const EInvoicePage: React.FC = () => {
   if (!invoiceDocument) {
     return (
       <div className="einv-page" data-testid="einvoice-empty">
+        <EInvoiceViewHeader title={t('create.title')} />
         <div className="einv-state-card">
           <h1>{t('empty.title')}</h1>
           <p>{t('empty.description')}</p>
@@ -186,14 +248,99 @@ const EInvoicePage: React.FC = () => {
   const { invoice, settings } = invoiceDocument;
   const profiles = EINVOICE_PROFILES[settings.standard];
   const layouts = templatesForStandard(settings.standard);
+  const completeCount = sections.filter(section => section.id !== 'layout' && section.complete).length;
+  const requiredSections = sections.length - 1;
+
+  const validate = () => {
+    setRevealAll(true);
+    if (blocking) {
+      showMissing();
+      return;
+    }
+    void actions.validate(invoice, settings);
+  };
+
+  const preview = () => {
+    setShowPreview(true);
+    if (!actions.artifacts.pdf) {
+      setRevealAll(true);
+      if (!blocking) void actions.createPdf(invoice, settings);
+    }
+  };
+
+  const party = (role: 'seller' | 'buyer') => {
+    const value = invoice[role];
+    const update = (change: Partial<typeof emptyAddress>) => controller.updateInvoice(current => ({
+      ...current,
+      [role]: { ...current[role], address: { ...emptyAddress, ...current[role].address, ...change } },
+    }));
+    return (
+      <section
+        className="einv-panel"
+        key={role}
+        id={`einv-section-${role}`}
+        tabIndex={-1}
+        aria-labelledby={`einv-${role}-heading`}
+      >
+        <h2 id={`einv-${role}-heading`}>{t(`sections.${role}`)}</h2>
+        <div className="einv-grid">
+          <Field
+            id={`einv-${role}-name`}
+            label={t('fields.name')}
+            required
+            value={value.name}
+            finding={findingFor(`${role}.name`)}
+            onChange={name => controller.updateInvoice(current => ({ ...current, [role]: { ...current[role], name } }))}
+          />
+          <Field
+            id={`einv-${role}-taxIdentifier`}
+            label={t('fields.taxIdentifier')}
+            value={value.taxIdentifier ?? ''}
+            onChange={taxIdentifier => controller.updateInvoice(current => ({
+              ...current,
+              [role]: { ...current[role], taxIdentifier },
+            }))}
+          />
+          <Field
+            id={`einv-${role}-address-street`}
+            label={t('fields.street')}
+            required
+            value={value.address?.street ?? ''}
+            finding={findingFor(`${role}.address.street`)}
+            onChange={street => update({ street })}
+          />
+          <Field
+            id={`einv-${role}-address-postalCode`}
+            label={t('fields.postalCode')}
+            required
+            value={value.address?.postalCode ?? ''}
+            finding={findingFor(`${role}.address.postalCode`)}
+            onChange={postalCode => update({ postalCode })}
+          />
+          <Field
+            id={`einv-${role}-address-city`}
+            label={t('fields.city')}
+            required
+            value={value.address?.city ?? ''}
+            finding={findingFor(`${role}.address.city`)}
+            onChange={city => update({ city })}
+          />
+          <Field
+            id={`einv-${role}-address-countryCode`}
+            label={t('fields.countryCode')}
+            required
+            value={value.address?.countryCode ?? ''}
+            finding={findingFor(`${role}.address.countryCode`)}
+            onChange={countryCode => update({ countryCode: countryCode.toUpperCase() })}
+          />
+        </div>
+      </section>
+    );
+  };
 
   return (
-    <div className="einv-page" data-testid="einvoice-page">
-      <header className="einv-header">
-        <div>
-          <h1>{t('page.title')}</h1>
-          <p className="einv-subtitle">{t('page.subtitle')}</p>
-        </div>
+    <div className="einv-page einv-create" data-testid="einvoice-page">
+      <EInvoiceViewHeader title={t('create.title')} lead={t('page.subtitle')}>
         <div className="einv-save" data-testid="einvoice-save-state" data-state={autosave.state}>
           <span className="einv-save-label">{t('save.label')}</span>
           <span className={`einv-save-value is-${autosave.state}`} role="status">
@@ -215,7 +362,7 @@ const EInvoicePage: React.FC = () => {
             </button>
           )}
         </div>
-      </header>
+      </EInvoiceViewHeader>
 
       {/* One live region for every asynchronous result, so a validation or generation outcome is
           announced rather than only appearing. */}
@@ -223,31 +370,70 @@ const EInvoicePage: React.FC = () => {
         {actions.announcement ? t(actions.announcement.key) : ''}
       </p>
 
-      <div className="einv-workspace">
-        <div className="einv-column">
-          <section className="einv-panel" aria-labelledby="einv-standards-heading">
-            <h2 id="einv-standards-heading">{t('sections.standards')}</h2>
-            <div className="einv-grid">
-              <div className="einv-field">
-                <label htmlFor="einv-standard">{t('standard')}</label>
-                <select
-                  id="einv-standard"
-                  className="einv-select"
-                  value={settings.standard}
-                  onChange={event => controller.selectStandard(event.target.value as EInvoiceStandard)}
+      <div className="einv-create-grid">
+        <nav className="einv-steps" aria-label={t('create.sectionsNav')} data-testid="einvoice-sections">
+          <p className="einv-steps-progress">{t('create.progress', { done: completeCount, total: requiredSections })}</p>
+          <ol>
+            {sections.map((section, index) => (
+              <li key={section.id}>
+                <button
+                  type="button"
+                  className={`einv-step${section.complete ? ' is-done' : ''}`}
+                  data-section={section.id}
+                  data-complete={section.complete}
+                  onClick={() => goToSection(section.id)}
                 >
-                  {STANDARDS.map(standard => (
-                    <option key={standard} value={standard}>{standard}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="einv-field">
-                <label htmlFor="einv-version">{t('version')}</label>
-                {/* The maintained version is not a choice: PVADE supports exactly one per standard. */}
-                <output id="einv-version" className="einv-derived" data-testid="einvoice-version">
-                  {EINVOICE_VERSIONS[settings.standard]}
-                </output>
-              </div>
+                  <span className="einv-step-mark" aria-hidden="true">
+                    {section.complete ? <FiCheck /> : index + 1}
+                  </span>
+                  <span className="einv-step-label">{t(`create.sections.${section.id}`)}</span>
+                  {section.open > 0 && (
+                    <span className={`einv-step-open${revealAll ? ' is-shown' : ''}`}>
+                      {t('create.open', { count: section.open })}
+                    </span>
+                  )}
+                  {section.id === 'layout' && !section.complete && (
+                    <span className="einv-step-open">{t('create.optional')}</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div
+          className="einv-column"
+          onBlurCapture={markTouched}
+        >
+          <section
+            className="einv-panel"
+            id="einv-section-standard"
+            tabIndex={-1}
+            aria-labelledby="einv-standards-heading"
+          >
+            <h2 id="einv-standards-heading">{t('sections.standards')}</h2>
+            <div className="einv-standard-cards" role="radiogroup" aria-labelledby="einv-standards-heading">
+              {EINVOICE_STANDARDS.map(standard => (
+                <label
+                  key={standard}
+                  htmlFor={`einv-standard-${standard}`}
+                  className={`einv-standard-card${settings.standard === standard ? ' is-selected' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name="einv-standard"
+                    id={`einv-standard-${standard}`}
+                    value={standard}
+                    checked={settings.standard === standard}
+                    onChange={() => controller.selectStandard(standard)}
+                  />
+                  <span className="einv-standard-where">{t(`standards.${standard}.where`)}</span>
+                  <b>{`${t(`standards.${standard}.name`)} ${EINVOICE_VERSIONS[standard]}`}</b>
+                  <span className="einv-standard-text">{t(`standards.${standard}.text`)}</span>
+                </label>
+              ))}
+            </div>
+            <div className="einv-grid">
               <div className="einv-field">
                 <label htmlFor="einv-profile">{t('profile')}</label>
                 <select
@@ -260,26 +446,41 @@ const EInvoicePage: React.FC = () => {
                     <option key={profile} value={profile}>{profile}</option>
                   ))}
                 </select>
+                <span className="einv-field-note">{t('create.profileHint')}</span>
+              </div>
+              <div className="einv-field">
+                <label htmlFor="einv-version">{t('version')}</label>
+                {/* The maintained version is not a choice: PVADE supports exactly one per standard. */}
+                <output id="einv-version" className="einv-derived" data-testid="einvoice-version">
+                  {EINVOICE_VERSIONS[settings.standard]}
+                </output>
               </div>
             </div>
           </section>
 
-          <section className="einv-panel" aria-labelledby="einv-document-heading">
+          <section
+            className="einv-panel"
+            id="einv-section-document"
+            tabIndex={-1}
+            aria-labelledby="einv-document-heading"
+          >
             <h2 id="einv-document-heading">{t('sections.document')}</h2>
             <div className="einv-grid">
               <Field
                 id="einv-invoiceNumber"
                 label={t('fields.invoiceNumber')}
+                required
                 value={invoice.invoiceNumber}
-                invalid={fieldError('invoiceNumber')}
+                finding={findingFor('invoiceNumber')}
                 onChange={value => controller.updateInvoice(current => ({ ...current, invoiceNumber: value }))}
               />
               <Field
                 id="einv-issueDate"
                 type="date"
                 label={t('fields.issueDate')}
+                required
                 value={invoice.issueDate}
-                invalid={fieldError('issueDate')}
+                finding={findingFor('issueDate')}
                 onChange={value => controller.updateInvoice(current => ({ ...current, issueDate: value }))}
               />
               <Field
@@ -287,14 +488,15 @@ const EInvoicePage: React.FC = () => {
                 type="date"
                 label={t('fields.dueDate')}
                 value={invoice.dueDate ?? ''}
-                invalid={fieldError('dueDate')}
+                finding={findingFor('dueDate')}
                 onChange={value => controller.updateInvoice(current => ({ ...current, dueDate: value || undefined }))}
               />
               <Field
                 id="einv-currency"
                 label={t('fields.currency')}
+                required
                 value={invoice.currency}
-                invalid={fieldError('currency')}
+                finding={findingFor('currency')}
                 onChange={value => controller.updateInvoice(current => ({ ...current, currency: value.toUpperCase() }))}
               />
               <Field
@@ -304,7 +506,7 @@ const EInvoicePage: React.FC = () => {
                 max={4}
                 label={t('fields.currencyDecimalPlaces')}
                 value={String(invoice.currencyDecimalPlaces)}
-                invalid={fieldError('currencyDecimalPlaces')}
+                finding={findingFor('currencyDecimalPlaces')}
                 onChange={value => controller.updateInvoice(current => ({
                   ...current,
                   currencyDecimalPlaces: Number(value),
@@ -313,8 +515,9 @@ const EInvoicePage: React.FC = () => {
               <Field
                 id="einv-buyerReference"
                 label={t('fields.buyerReference')}
+                required={settings.standard === 'XRechnung'}
                 value={invoice.buyerReference ?? ''}
-                invalid={fieldError('buyerReference')}
+                finding={findingFor('buyerReference')}
                 onChange={value => controller.updateInvoice(current => ({ ...current, buyerReference: value }))}
               />
               <Field
@@ -326,99 +529,21 @@ const EInvoicePage: React.FC = () => {
             </div>
           </section>
 
-          {(['seller', 'buyer'] as const).map(role => {
-            const party = invoice[role];
-            return (
-              <section className="einv-panel" key={role} aria-labelledby={`einv-${role}-heading`}>
-                <h2 id={`einv-${role}-heading`}>{t(`sections.${role}`)}</h2>
-                <div className="einv-grid">
-                  <Field
-                    id={`einv-${role}-name`}
-                    label={t('fields.name')}
-                    value={party.name}
-                    invalid={fieldError(`${role}.name`)}
-                    onChange={value => controller.updateInvoice(current => ({
-                      ...current,
-                      [role]: { ...current[role], name: value },
-                    }))}
-                  />
-                  <Field
-                    id={`einv-${role}-taxIdentifier`}
-                    label={t('fields.taxIdentifier')}
-                    value={party.taxIdentifier ?? ''}
-                    onChange={value => controller.updateInvoice(current => ({
-                      ...current,
-                      [role]: { ...current[role], taxIdentifier: value },
-                    }))}
-                  />
-                  <Field
-                    id={`einv-${role}-address-street`}
-                    label={t('fields.street')}
-                    value={party.address?.street ?? ''}
-                    invalid={fieldError(`${role}.address.street`)}
-                    onChange={value => controller.updateInvoice(current => ({
-                      ...current,
-                      [role]: {
-                        ...current[role],
-                        address: { ...emptyAddress, ...current[role].address, street: value },
-                      },
-                    }))}
-                  />
-                  <Field
-                    id={`einv-${role}-address-postalCode`}
-                    label={t('fields.postalCode')}
-                    value={party.address?.postalCode ?? ''}
-                    invalid={fieldError(`${role}.address.postalCode`)}
-                    onChange={value => controller.updateInvoice(current => ({
-                      ...current,
-                      [role]: {
-                        ...current[role],
-                        address: { ...emptyAddress, ...current[role].address, postalCode: value },
-                      },
-                    }))}
-                  />
-                  <Field
-                    id={`einv-${role}-address-city`}
-                    label={t('fields.city')}
-                    value={party.address?.city ?? ''}
-                    invalid={fieldError(`${role}.address.city`)}
-                    onChange={value => controller.updateInvoice(current => ({
-                      ...current,
-                      [role]: {
-                        ...current[role],
-                        address: { ...emptyAddress, ...current[role].address, city: value },
-                      },
-                    }))}
-                  />
-                  <Field
-                    id={`einv-${role}-address-countryCode`}
-                    label={t('fields.countryCode')}
-                    value={party.address?.countryCode ?? ''}
-                    invalid={fieldError(`${role}.address.countryCode`)}
-                    onChange={value => controller.updateInvoice(current => ({
-                      ...current,
-                      [role]: {
-                        ...current[role],
-                        address: {
-                          ...emptyAddress,
-                          ...current[role].address,
-                          countryCode: value.toUpperCase(),
-                        },
-                      },
-                    }))}
-                  />
-                </div>
-              </section>
-            );
-          })}
+          {party('seller')}
+          {party('buyer')}
 
-          <section className="einv-panel" aria-labelledby="einv-lines-heading">
+          <section
+            className="einv-panel"
+            id="einv-section-lines"
+            tabIndex={-1}
+            aria-labelledby="einv-lines-heading"
+          >
             <h2 id="einv-lines-heading">{t('sections.lines')}</h2>
             {totals && (
               <InvoiceLinesTable
                 lines={invoice.lines}
                 totals={totals}
-                findings={findings}
+                findings={shown}
                 onAdd={controller.addLine}
                 onRemove={controller.removeLine}
                 onMove={controller.moveLine}
@@ -426,15 +551,13 @@ const EInvoicePage: React.FC = () => {
               />
             )}
           </section>
-        </div>
 
-        <aside className="einv-column is-side">
-          <section className="einv-panel" aria-labelledby="einv-totals-heading">
-            <h2 id="einv-totals-heading">{t('sections.totals')}</h2>
-            {totals && <InvoiceTotalsPanel totals={totals} currency={invoice.currency} />}
-          </section>
-
-          <section className="einv-panel" aria-labelledby="einv-layout-heading">
+          <section
+            className="einv-panel"
+            id="einv-section-layout"
+            tabIndex={-1}
+            aria-labelledby="einv-layout-heading"
+          >
             <h2 id="einv-layout-heading">{t('sections.templates')}</h2>
             <p className="einv-hint">{t('templates.description')}</p>
             <ul className="einv-template-list">
@@ -461,18 +584,38 @@ const EInvoicePage: React.FC = () => {
             {!controller.hasTemplate && <p className="einv-hint">{t('templates.none')}</p>}
           </section>
 
+          <p className="einv-boundary-note">{t('boundaries.description')}</p>
+        </div>
+
+        <aside className="einv-summary" aria-label={t('create.summary')}>
+          <section className="einv-panel" aria-labelledby="einv-totals-heading">
+            <h2 id="einv-totals-heading">{t('sections.totals')}</h2>
+            {totals && <InvoiceTotalsPanel totals={totals} currency={invoice.currency} />}
+          </section>
+
           <section className="einv-panel" aria-labelledby="einv-validation-heading">
             <h2 id="einv-validation-heading">{t('sections.diagnostics')}</h2>
+            {openCount > 0 && hiddenOpen > 0 && (
+              <div className="einv-open-note" data-testid="einvoice-open">
+                <FiAlertCircle aria-hidden="true" />
+                <span>{t('create.openRequired', { count: openCount })}</span>
+                <button type="button" className="einv-link-btn" onClick={showMissing}>
+                  {t('create.showMissing')}
+                </button>
+              </div>
+            )}
             <InvoiceValidationStates
               findings={findings}
               conformance={controller.conformance}
               report={actions.report}
             />
-            <InvoiceDiagnosticsPanel
-              findings={findings}
-              report={actions.report}
-              onFocusField={setPendingFocus}
-            />
+            {(shown.length > 0 || findings.length === 0 || actions.report) && (
+              <InvoiceDiagnosticsPanel
+                findings={shown}
+                report={actions.report}
+                onFocusField={setPendingFocus}
+              />
+            )}
           </section>
 
           <section className="einv-panel" aria-labelledby="einv-actions-heading">
@@ -482,8 +625,8 @@ const EInvoicePage: React.FC = () => {
                 type="button"
                 className="einv-btn einv-btn-secondary"
                 data-testid="einvoice-validate"
-                disabled={!canValidate || blocking || actions.busy !== null}
-                onClick={() => void actions.validate(invoice, settings)}
+                disabled={!canValidate || actions.busy !== null}
+                onClick={validate}
               >
                 <FiCheckCircle aria-hidden="true" />
                 {t('actions.validate')}
@@ -509,6 +652,7 @@ const EInvoicePage: React.FC = () => {
                 {t('actions.createPdf')}
               </button>
             </div>
+            {blocking && <p className="einv-hint">{t('create.blockedHint')}</p>}
 
             {actions.error && (
               <p className="einv-error" role="alert" data-testid="einvoice-error">
@@ -575,11 +719,43 @@ const EInvoicePage: React.FC = () => {
             </div>
           </section>
 
-          <section className="einv-panel is-muted" aria-labelledby="einv-boundaries-heading">
-            <h2 id="einv-boundaries-heading">{t('boundaries.title')}</h2>
-            <p className="einv-hint">{t('boundaries.description')}</p>
+          <section className="einv-panel" aria-labelledby="einv-preview-heading" data-testid="einvoice-preview">
+            <h2 id="einv-preview-heading">{t('create.preview.title')}</h2>
+            {showPreview && actions.artifacts.pdf ? (
+              <div className="einv-preview-page">
+                <Suspense fallback={<p className="einv-hint">{t('create.preview.loading')}</p>}>
+                  <PdfFirstPage blob={actions.artifacts.pdf.blob} width={260} />
+                </Suspense>
+              </div>
+            ) : (
+              <>
+                <p className="einv-hint">
+                  {controller.hasTemplate ? t('create.preview.hint') : t('create.preview.noLayout')}
+                </p>
+                <button
+                  type="button"
+                  className="einv-btn einv-btn-secondary"
+                  data-testid="einvoice-preview-show"
+                  disabled={!canCreate || actions.busy !== null || (!actions.artifacts.pdf && blocking)}
+                  onClick={preview}
+                >
+                  <FiEye aria-hidden="true" />
+                  {actions.artifacts.pdf ? t('create.preview.show') : t('create.preview.create')}
+                </button>
+              </>
+            )}
           </section>
         </aside>
+      </div>
+
+      <div className="einv-mobilebar" aria-hidden="true">
+        <span>
+          <small>{t('totals.grandTotal')}</small>
+          <b>{totals ? `${toFixed(totals.grandTotal, totals.decimalPlaces)} ${invoice.currency}` : '-'}</b>
+        </span>
+        <span className={openCount > 0 ? 'is-open' : 'is-done'}>
+          {openCount > 0 ? t('create.open', { count: openCount }) : t('create.ready')}
+        </span>
       </div>
     </div>
   );

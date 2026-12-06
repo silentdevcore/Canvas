@@ -3033,3 +3033,95 @@ test('Spreadsheets: from data, workbook name, ribbon tabs, sort, rules, sheet di
   await guard.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.getByRole('button', { name: /Rename workbook: Budget 2027/ })).toBeVisible();
 });
+
+test('E-invoice: overview, create with sections, check and attach', async ({ page }) => {
+  await fixture(page, true);
+  const mobile = Boolean(test.info().project.use.isMobile);
+  const shots = process.env.PVAD_EINV_SHOTS;
+  const name = (shot: string) => `${shots}/einv-${shot}-${mobile ? 'mobile' : 'desktop'}.png`;
+  await page.route('**/api/pvad/v1/pdf/e-invoices/validations?*', route => route.fulfill({ json: [
+    { id: 'r1', operation: 'validate', documentSha256: 'a1b2c3d4e5f6a7b8', standard: 'XRechnung', standardVersion: '3.0.2',
+      profile: 'XRECHNUNG', isStructurallyValid: true, isConformanceValidated: false, conformanceStatus: 'notEvaluated',
+      createdAt: '2026-12-05T09:12:00Z', retainUntil: '2036-12-05T00:00:00Z' },
+  ] }));
+  await page.route('**/api/pvad/v1/pdf/e-invoices/inspect', route => route.fulfill({ json: [{
+    fileName: 'xrechnung.xml', relationship: 'Alternative', sizeBytes: 2100, sizeMatches: true, checksumMatches: true,
+    isXml: true, standard: 'XRechnung', profile: 'XRECHNUNG', syntax: 'CII', isStructurallyValid: true,
+    conformanceStatus: 'notEvaluated', semanticData: { invoiceNumber: '2027-0458', seller: {}, buyer: {}, lines: [] },
+    diagnostics: [{ code: 'BR-DE-15', severity: 'warning', message: 'The buyer reference (Leitweg-ID) is missing.' }],
+    pdfConsistency: { status: 'consistent', findings: [] },
+  }] }));
+  await page.route('**/api/pvad/v1/pdf/e-invoices/attach/preflight', route => route.fulfill({ json: {
+    attachment: { targetProfile: 'PDF/A-3b', capability: 'supported', strategy: 'IncrementalUpdate', pageCount: 2,
+      signatureCount: 1, requiresArchiveConversion: false, requiresApproval: true, invalidatesSignatures: true,
+      originalPreserved: true, conflictingAttachmentNames: [], estimatedOutputSizeBytes: 86000, findings: [] },
+    invoice: { isStructurallyValid: true, isConformanceValidated: false, syntax: 'CII', diagnostics: [], conformanceStatus: 'notEvaluated' },
+    consistency: { status: 'consistent', findings: [] }, mode: 'attach', attachmentFileName: 'factur-x.xml', isEditable: true,
+  } }));
+
+  // Overview: three tasks and the server's history, honest about conformance.
+  await page.goto(`${designer}/pdf/e-invoice`);
+  await expect(page.getByRole('heading', { level: 1, name: 'E-invoice' })).toBeVisible();
+  for (const task of ['Create an invoice', 'Check an e-invoice', 'Attach XML to a PDF']) {
+    await expect(page.getByRole('heading', { level: 2, name: task })).toBeVisible();
+  }
+  await expect(page.getByTestId('einvoice-history')).toContainText('Recognised – conformance not evaluated');
+  if (shots) await page.screenshot({ path: name('hub'), fullPage: true });
+
+  // Create: an empty form opens without errors; "Validate" shows them at the field.
+  await page.getByRole('link', { name: 'New invoice' }).click();
+  await expect(page).toHaveURL(/\/pdf\/e-invoice\/create$/);
+  await page.getByRole('button', { name: 'Start an invoice' }).click();
+  const invoiceNumber = page.getByLabel('Invoice number');
+  await expect(invoiceNumber).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByTestId('einvoice-sections')).toContainText('1 of 5 sections complete');
+  await expect(page.getByTestId('einvoice-open')).toContainText('required entries are still missing');
+  if (shots) await page.screenshot({ path: name('create') });
+  await page.getByTestId('einvoice-validate').click();
+  await expect(invoiceNumber).toHaveAttribute('aria-invalid', 'true');
+  await expect(invoiceNumber).toBeFocused();
+  await expect(page.locator('#einv-invoiceNumber-message')).toHaveText('An invoice number is required.');
+  await invoiceNumber.fill('RE-2027-0142');
+  await expect(page.getByTestId('einvoice-sections')).toContainText('2 of 5 sections complete');
+  await page.getByText('XRechnung', { exact: false }).first().click();
+  await expect(page.getByTestId('einvoice-version')).toHaveText('3.0.2');
+  if (shots) await page.screenshot({ path: name('create-errors'), fullPage: !mobile });
+
+  // Check: a PDF shows found, findings, comparison and conformance as separate levels.
+  await page.goto(`${designer}/pdf/e-invoice/check`);
+  await page.getByTestId('einvoice-check-file').locator('input[type=file]').setInputFiles({
+    name: 'supplier-north.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\n%%EOF') });
+  const result = page.getByTestId('einvoice-check-result');
+  await expect(result).toContainText('Embedded invoice found and recognised');
+  await expect(result).toContainText('The buyer reference (Leitweg-ID) is missing.');
+  await expect(result).toContainText('No statement without an official artifact set.');
+  if (shots) await page.screenshot({ path: name('check'), fullPage: true });
+
+  // Attach: the preflight names the consequence and attaching waits for consent.
+  await page.goto(`${designer}/pdf/e-invoice/attach`);
+  await page.getByTestId('einvoice-attach-pdf').locator('input[type=file]').setInputFiles({
+    name: 'offer-0142.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\n%%EOF') });
+  await page.getByTestId('einvoice-attach-xml').locator('input[type=file]').setInputFiles({
+    name: 'zugferd.xml', mimeType: 'application/xml',
+    buffer: Buffer.from('<rsm:CrossIndustryInvoice><ram:ID>urn:cen.eu:en16931:2017#conformant#urn:zugferd.de:2p0:en16931</ram:ID>') });
+  await expect(page.getByLabel('Standard')).toHaveValue('ZUGFeRD');
+  await page.getByTestId('einvoice-attach-preflight').click();
+  await expect(page.getByTestId('einvoice-attach-consequences')).toContainText('1 signature will no longer be valid');
+  await expect(page.getByTestId('einvoice-attach-run')).toBeDisabled();
+  await page.getByLabel('Approve removing existing signatures').check();
+  await expect(page.getByTestId('einvoice-attach-run')).toBeEnabled();
+  if (shots) await page.screenshot({ path: name('attach'), fullPage: true });
+});
+
+test('E-invoice: a private account sees what the area does and where to get it', async ({ page }) => {
+  await fixture(page, false);
+  await page.goto(`${designer}/pdf/e-invoice`);
+  const locked = page.getByTestId('einvoice-locked');
+  await expect(locked.getByRole('heading', { level: 1 })).toHaveText('E-invoices are not included in this account');
+  await expect(locked.getByRole('link', { name: 'View account rights' })).toHaveAttribute('href', /subscription/);
+  await expect(locked.getByRole('link', { name: 'View embedded invoices in the PDF viewer' })).toBeVisible();
+  await expect(locked.locator('details code')).toBeHidden();
+  if (process.env.PVAD_EINV_SHOTS) {
+    await page.screenshot({ path: `${process.env.PVAD_EINV_SHOTS}/einv-locked-${test.info().project.use.isMobile ? 'mobile' : 'desktop'}.png` });
+  }
+});

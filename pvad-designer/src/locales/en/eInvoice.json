@@ -118,7 +118,29 @@
     "approveReplacement": "Approve replacing the existing invoice attachment",
     "approveInconsistent": "Attach even though the values were not found in the visible page",
     "pagesUnchanged": "All visible pages unchanged",
-    "blocked": "The attachment was blocked. The original file is unchanged."
+    "blocked": "The attachment was blocked. The original file is unchanged.",
+    "lead": "Choose the invoice PDF and its XML. The preflight shows what happens to the PDF before anything is written.",
+    "pdf": "Invoice PDF",
+    "pdfHint": "The visible invoice.",
+    "xml": "Invoice XML",
+    "xmlHint": "ZUGFeRD, Factur-X or XRechnung.",
+    "preflight": "Check what will change",
+    "checking": "Running the preflight...",
+    "attaching": "Attaching...",
+    "failed": "The preflight could not be completed.",
+    "consequences": "What will change",
+    "incrementalTitle": "The original pages stay unchanged",
+    "conversionTitle": "The PDF will be converted to PDF/A-3",
+    "signatureTitle_one": "{{count}} signature will no longer be valid",
+    "signatureTitle_other": "{{count}} signatures will no longer be valid",
+    "signatureText": "Adding the invoice changes the signed file. The signature then no longer confirms the document.",
+    "replaceTitle": "An existing invoice attachment will be replaced",
+    "facts": "{{pages}} page(s) · about {{size}} · attached as {{name}}",
+    "confirm": "Please confirm",
+    "run": "Attach XML",
+    "confirmFirst": "Confirm the consequences first.",
+    "done": "Invoice attached",
+    "pagesRewritten": "The file was rewritten"
   },
   "consistency": {
     "label": "PDF and XML comparison",
@@ -246,5 +268,141 @@
     "xmlReady": "Invoice XML is ready.",
     "pdfReady": "Hybrid PDF is ready.",
     "none": "Nothing generated yet."
+  },
+  "hub": {
+    "back": "E-invoice",
+    "title": "E-invoice",
+    "lead": "Create invoices as ZUGFeRD, Factur-X or XRechnung, check incoming e-invoices, and attach invoice XML to existing PDFs.",
+    "continue": "Continue the open invoice",
+    "noNumber": "No invoice number yet",
+    "roleLocked": "Not included in your role. Ask an administrator.",
+    "tasks": {
+      "create": {
+        "title": "Create an invoice",
+        "text": "Enter parties, lines and taxes once. PVADE generates the XML and the visible PDF/A-3.",
+        "action": "New invoice"
+      },
+      "check": {
+        "title": "Check an e-invoice",
+        "text": "Drop a PDF or an XML: PVADE finds the embedded invoice and checks its structure and findings.",
+        "action": "Check a file"
+      },
+      "attach": {
+        "title": "Attach XML to a PDF",
+        "text": "Combine an existing invoice PDF with its XML, with a preflight that shows what will change.",
+        "action": "Choose PDF and XML"
+      }
+    },
+    "history": {
+      "title": "Recent checks",
+      "export": "Export validation history",
+      "exportFailed": "The validation history could not be exported.",
+      "loading": "Loading recent checks...",
+      "unavailable": "The validation history is not available on this server.",
+      "failed": "Recent checks could not be loaded.",
+      "result": "Result",
+      "operations": {
+        "validate": "Checked",
+        "attach": "Attached",
+        "revalidate": "Checked again",
+        "create": "Created"
+      },
+      "conformance": {
+        "valid": "Conformant (official artifacts)",
+        "invalid": "Not conformant (official artifacts)",
+        "unavailable": "Official artifacts could not be verified",
+        "notEvaluated": "Recognised – conformance not evaluated"
+      }
+    }
+  },
+  "locked": {
+    "what": "With e-invoices you create ZUGFeRD, Factur-X and XRechnung files, check incoming invoices, and attach invoice XML to PDFs.",
+    "role": {
+      "title": "E-invoices are not part of your role",
+      "why": "Your organization role does not include this area. An administrator can grant it."
+    },
+    "account": {
+      "title": "E-invoices are not included in this account",
+      "why": "The area belongs to company accounts. You can see what your account includes in your account rights.",
+      "action": "View account rights"
+    },
+    "viewer": "View embedded invoices in the PDF viewer",
+    "technical": "Technical detail"
+  },
+  "standards": {
+    "ZUGFeRD": {
+      "name": "ZUGFeRD",
+      "where": "Germany / EU",
+      "text": "PDF with embedded XML – readable for people and software."
+    },
+    "FacturX": {
+      "name": "Factur-X",
+      "where": "France / EU",
+      "text": "Technically the same as ZUGFeRD, under the French name."
+    },
+    "XRechnung": {
+      "name": "XRechnung",
+      "where": "Public sector",
+      "text": "Pure XML, required by the German federal government and many states."
+    }
+  },
+  "create": {
+    "title": "Create an invoice",
+    "sectionsNav": "Invoice sections",
+    "progress": "{{done}} of {{total}} sections complete",
+    "sections": {
+      "standard": "Standard",
+      "document": "Invoice details",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "lines": "Lines",
+      "layout": "Layout"
+    },
+    "open_one": "{{count}} open",
+    "open_other": "{{count}} open",
+    "optional": "optional",
+    "profileHint": "EN 16931 suits most invoices. Choose another profile only if your recipient asks for it.",
+    "summary": "Invoice summary",
+    "openRequired_one": "{{count}} required entry is still missing.",
+    "openRequired_other": "{{count}} required entries are still missing.",
+    "showMissing": "Show",
+    "blockedHint": "XML and PDF can be created once every required entry is filled in.",
+    "ready": "Ready",
+    "preview": {
+      "title": "Preview",
+      "hint": "Shows the first page of the hybrid PDF, created from the current values.",
+      "noLayout": "Without an inserted layout, the PDF uses the standard layout.",
+      "show": "Show preview",
+      "create": "Create preview",
+      "loading": "Loading preview..."
+    }
+  },
+  "files": {
+    "choose": "Choose file",
+    "replace": "Replace",
+    "remove": "Remove {{name}}",
+    "detected": "Recognised in the file: {{standard}}"
+  },
+  "check": {
+    "title": "Check an e-invoice",
+    "lead": "PVADE reports three things separately: whether an invoice was found and recognised, which findings it has, and whether official conformance was evaluated.",
+    "drop": "PDF or XML",
+    "dropHint": "Drop the file here or choose it.",
+    "validate": "Check",
+    "validateLocked": "Checking a bare XML is not part of your role.",
+    "busy": "Checking...",
+    "failed": "The file could not be checked.",
+    "found": "Embedded invoice found and recognised",
+    "checksumMismatch": "The embedded file does not match its recorded checksum.",
+    "noConformanceClaim": "No statement without an official artifact set.",
+    "rules": {
+      "ok": "No findings",
+      "warn": "Findings: warnings only",
+      "error": "Findings: errors"
+    },
+    "none": {
+      "title": "No embedded e-invoice found",
+      "text": "This PDF contains no invoice XML. You can attach one under “Attach XML to a PDF”."
+    }
   }
 }

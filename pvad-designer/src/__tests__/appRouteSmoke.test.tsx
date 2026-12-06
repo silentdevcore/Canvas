@@ -322,7 +322,7 @@ describe('app route smoke tests', () => {
       },
     });
 
-    root = await renderRoute(container, '/pdf/e-invoice');
+    root = await renderRoute(container, '/pdf/e-invoice/create');
 
     await waitUntil(() => {
       expect(container.querySelector('[data-testid="einvoice-empty"]')).toBeTruthy();

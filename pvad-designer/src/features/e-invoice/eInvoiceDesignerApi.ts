@@ -247,3 +247,10 @@ function attachmentForm(
 function header(response: Response, name: string): string | undefined {
   return readPvadDocumentHeader(response.headers, name) ?? undefined;
 }
+
+/** The tenant's retained validation evidence as one machine-readable JSON document. */
+export async function exportValidationEvidence(signal?: AbortSignal): Promise<Blob> {
+  const response = await fetch(`${BASE}/validations/export`, { signal });
+  if (!response.ok) return fail(response, 'Exporting validation history failed');
+  return response.blob();
+}

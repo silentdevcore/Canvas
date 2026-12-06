@@ -274,14 +274,18 @@ describe('standard, version and profile', () => {
     ).map(option => option.value);
     expect(profileOptions()).toContain('EN 16931');
 
-    await select('#einv-standard', 'XRechnung');
+    await click(query('#einv-standard-XRechnung'));
     expect(testId('einvoice-version').textContent).toBe('3.0.2');
     expect(profileOptions()).toEqual(['XRECHNUNG']);
     expect(query<HTMLSelectElement>('#einv-profile')!.value).toBe('XRECHNUNG');
 
-    await select('#einv-standard', 'ZUGFeRD');
+    await click(query('#einv-standard-ZUGFeRD'));
     expect(testId('einvoice-version').textContent).toBe('2.5.2');
     expect(profileOptions()).toContain('EXTENDED');
+
+    await select('#einv-profile', 'BASIC');
+    expect(query<HTMLSelectElement>('#einv-profile')!.value).toBe('BASIC');
+    expect(query<HTMLInputElement>('#einv-standard-ZUGFeRD')!.checked).toBe(true);
   });
 
   it('never offers the version as an editable field', async () => {
@@ -379,6 +383,8 @@ describe('diagnostics and validation states', () => {
   it('reports findings with their backend code and focuses the offending field', async () => {
     await render();
     await click(testId('einvoice-empty').querySelector('button'));
+    // Findings are shown once the user asks for a check, not on an empty form.
+    await click(testId('einvoice-validate'));
 
     const diagnostics = testId('einvoice-diagnostics');
     expect(diagnostics.querySelector('[data-code="PVADEINV100"]')).toBeTruthy();
@@ -395,6 +401,7 @@ describe('diagnostics and validation states', () => {
   it('links a line finding to that line input', async () => {
     await render();
     await click(testId('einvoice-empty').querySelector('button'));
+    await click(testId('einvoice-validate'));
 
     const lineFinding = testId('einvoice-diagnostics')
       .querySelector('[data-field="lines[0].description"]');
@@ -408,10 +415,49 @@ describe('diagnostics and validation states', () => {
     await render();
     await click(testId('einvoice-empty').querySelector('button'));
 
+    // An empty form does not open with errors ...
+    expect(query('#einv-invoiceNumber')!.getAttribute('aria-invalid')).toBeNull();
+    expect(query('[data-testid="einvoice-diagnostics"]')).toBeNull();
+    expect(testId('einvoice-open').textContent).toMatch(/required entries are still missing/);
+
+    // ... but "Check" shows every finding at its field.
+    await click(testId('einvoice-validate'));
     expect(query('#einv-invoiceNumber')!.getAttribute('aria-invalid')).toBe('true');
+    expect(query('#einv-invoiceNumber-message')!.textContent).toBe('An invoice number is required.');
+    expect(document.activeElement?.id).toBe('einv-invoiceNumber');
 
     await type('#einv-invoiceNumber', 'DES-1');
     expect(query('#einv-invoiceNumber')!.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('shows a finding once its field was edited and left', async () => {
+    await render();
+    await click(testId('einvoice-empty').querySelector('button'));
+
+    const sellerName = query<HTMLInputElement>('#einv-seller-name')!;
+    expect(sellerName.getAttribute('aria-invalid')).toBeNull();
+    await act(async () => {
+      sellerName.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      sellerName.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+    expect(sellerName.getAttribute('aria-invalid')).toBe('true');
+    // The role is translated into the sentence, not inserted as a raw key.
+    expect(query('#einv-seller-name-message')!.textContent).toBe('The seller name is required.');
+    // Other empty fields stay quiet until they are touched too.
+    expect(query('#einv-buyer-name')!.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('shows the progress of every section', async () => {
+    await render();
+    await fillValidInvoice();
+
+    const steps = testId('einvoice-sections');
+    expect(steps.textContent).toContain('5 of 5 sections complete');
+    expect(steps.querySelector('[data-section="layout"]')!.getAttribute('data-complete')).toBe('false');
+
+    await type('#einv-buyer-name', '');
+    expect(steps.textContent).toContain('4 of 5 sections complete');
+    expect(steps.querySelector('[data-section="buyer"]')!.textContent).toContain('1 open');
   });
 
   it('keeps the three validation states separate and claims nothing before validating', async () => {
@@ -835,12 +881,12 @@ describe('localization and accessibility', () => {
   });
 
   it.each([
-    ['en', 'Electronic invoice'],
-    ['de', 'Elektronische Rechnung'],
-    ['fr', 'Facture électronique'],
-    ['es', 'Factura electrónica'],
-    ['it', 'Fattura elettronica'],
-    ['ar', 'فاتورة إلكترونية'],
+    ['en', 'Create an invoice'],
+    ['de', 'Rechnung erstellen'],
+    ['fr', 'Créer une facture'],
+    ['es', 'Crear una factura'],
+    ['it', 'Crea una fattura'],
+    ['ar', 'إنشاء فاتورة'],
   ])('renders the workspace in %s', async (language, heading) => {
     await act(async () => { await i18n.changeLanguage(language); });
 
@@ -849,7 +895,7 @@ describe('localization and accessibility', () => {
 
     expect(container.querySelector('h1')?.textContent).toBe(heading);
     // No untranslated key leaks into the rendered page.
-    expect(container.textContent).not.toMatch(/\b(page|sections|fields|actions)\.[a-zA-Z]/);
+    expect(container.textContent).not.toMatch(/\b(page|sections|fields|actions|create|standards|hub)\.[a-zA-Z]/);
   });
 
   it('mirrors for Arabic and keeps the table semantics', async () => {

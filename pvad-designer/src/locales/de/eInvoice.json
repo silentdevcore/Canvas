@@ -118,7 +118,29 @@
     "approveReplacement": "Ersetzen der vorhandenen Rechnungsanlage freigeben",
     "approveInconsistent": "Trotz nicht gefundener Werte in der sichtbaren Seite anhängen",
     "pagesUnchanged": "Alle sichtbaren Seiten unverändert",
-    "blocked": "Das Anhängen wurde blockiert. Die Originaldatei ist unverändert."
+    "blocked": "Das Anhängen wurde blockiert. Die Originaldatei ist unverändert.",
+    "lead": "Wählen Sie das Rechnungs-PDF und das zugehörige XML. Die Vorabprüfung zeigt, was mit dem PDF passiert, bevor etwas geschrieben wird.",
+    "pdf": "Rechnungs-PDF",
+    "pdfHint": "Die sichtbare Rechnung.",
+    "xml": "Rechnungs-XML",
+    "xmlHint": "ZUGFeRD, Factur-X oder XRechnung.",
+    "preflight": "Prüfen, was sich ändert",
+    "checking": "Vorabprüfung läuft …",
+    "attaching": "Wird angehängt …",
+    "failed": "Die Vorabprüfung konnte nicht abgeschlossen werden.",
+    "consequences": "Was sich ändert",
+    "incrementalTitle": "Die Originalseiten bleiben unverändert",
+    "conversionTitle": "Das PDF wird in PDF/A-3 umgewandelt",
+    "signatureTitle_one": "{{count}} Signatur wird ungültig",
+    "signatureTitle_other": "{{count}} Signaturen werden ungültig",
+    "signatureText": "Das Anhängen verändert die signierte Datei. Die Signatur bestätigt das Dokument danach nicht mehr.",
+    "replaceTitle": "Ein vorhandener Rechnungsanhang wird ersetzt",
+    "facts": "{{pages}} Seite(n) · etwa {{size}} · angehängt als {{name}}",
+    "confirm": "Bitte bestätigen",
+    "run": "XML anhängen",
+    "confirmFirst": "Bestätigen Sie zuerst die Folgen.",
+    "done": "Rechnung angehängt",
+    "pagesRewritten": "Die Datei wurde neu geschrieben"
   },
   "consistency": {
     "label": "Vergleich PDF und XML",
@@ -246,5 +268,141 @@
     "xmlReady": "Rechnungs-XML ist bereit.",
     "pdfReady": "Hybrid-PDF ist bereit.",
     "none": "Noch nichts erzeugt."
+  },
+  "hub": {
+    "back": "E-Rechnung",
+    "title": "E-Rechnung",
+    "lead": "Rechnungen als ZUGFeRD, Factur-X oder XRechnung erstellen, eingehende E-Rechnungen prüfen und Rechnungs-XML an vorhandene PDFs anhängen.",
+    "continue": "Offene Rechnung weiter bearbeiten",
+    "noNumber": "Noch ohne Rechnungsnummer",
+    "roleLocked": "Nicht in Ihrer Rolle enthalten. Fragen Sie eine Administratorin oder einen Administrator.",
+    "tasks": {
+      "create": {
+        "title": "Rechnung erstellen",
+        "text": "Parteien, Positionen und Steuern einmal erfassen. PVADE erzeugt das XML und das sichtbare PDF/A-3.",
+        "action": "Neue Rechnung"
+      },
+      "check": {
+        "title": "E-Rechnung prüfen",
+        "text": "PDF oder XML ablegen: PVADE findet die eingebettete Rechnung und prüft Struktur und Befunde.",
+        "action": "Datei prüfen"
+      },
+      "attach": {
+        "title": "XML an PDF anhängen",
+        "text": "Vorhandenes Rechnungs-PDF mit seinem XML zusammenführen – mit Vorabprüfung, was sich dabei ändert.",
+        "action": "PDF und XML wählen"
+      }
+    },
+    "history": {
+      "title": "Zuletzt geprüft",
+      "export": "Prüfverlauf exportieren",
+      "exportFailed": "Der Prüfverlauf konnte nicht exportiert werden.",
+      "loading": "Letzte Prüfungen werden geladen …",
+      "unavailable": "Der Prüfverlauf ist auf diesem Server nicht verfügbar.",
+      "failed": "Die letzten Prüfungen konnten nicht geladen werden.",
+      "result": "Ergebnis",
+      "operations": {
+        "validate": "Geprüft",
+        "attach": "Angehängt",
+        "revalidate": "Erneut geprüft",
+        "create": "Erstellt"
+      },
+      "conformance": {
+        "valid": "Konform (offizielle Prüfartefakte)",
+        "invalid": "Nicht konform (offizielle Prüfartefakte)",
+        "unavailable": "Offizielle Prüfartefakte nicht überprüfbar",
+        "notEvaluated": "Erkannt – Konformität nicht geprüft"
+      }
+    }
+  },
+  "locked": {
+    "what": "Mit E-Rechnung erstellen Sie ZUGFeRD-, Factur-X- und XRechnung-Dateien, prüfen eingehende Rechnungen und hängen Rechnungs-XML an PDFs an.",
+    "role": {
+      "title": "E-Rechnung ist nicht Teil Ihrer Rolle",
+      "why": "Ihre Rolle in der Organisation enthält diesen Bereich nicht. Eine Administratorin oder ein Administrator kann ihn freigeben."
+    },
+    "account": {
+      "title": "E-Rechnung ist in diesem Konto nicht enthalten",
+      "why": "Der Bereich gehört zu Firmenkonten. Was Ihr Konto enthält, sehen Sie in den Konto-Rechten.",
+      "action": "Konto-Rechte ansehen"
+    },
+    "viewer": "Eingebettete Rechnungen im PDF-Viewer ansehen",
+    "technical": "Technische Angabe"
+  },
+  "standards": {
+    "ZUGFeRD": {
+      "name": "ZUGFeRD",
+      "where": "Deutschland / EU",
+      "text": "PDF mit eingebettetem XML – lesbar für Menschen und Software."
+    },
+    "FacturX": {
+      "name": "Factur-X",
+      "where": "Frankreich / EU",
+      "text": "Technisch gleich wie ZUGFeRD, unter dem französischen Namen."
+    },
+    "XRechnung": {
+      "name": "XRechnung",
+      "where": "Öffentliche Auftraggeber",
+      "text": "Reines XML, Pflicht beim Bund und in vielen Ländern."
+    }
+  },
+  "create": {
+    "title": "Rechnung erstellen",
+    "sectionsNav": "Abschnitte der Rechnung",
+    "progress": "{{done}} von {{total}} Abschnitten vollständig",
+    "sections": {
+      "standard": "Standard",
+      "document": "Rechnungsdaten",
+      "seller": "Verkäufer",
+      "buyer": "Käufer",
+      "lines": "Positionen",
+      "layout": "Layout"
+    },
+    "open_one": "{{count}} offen",
+    "open_other": "{{count}} offen",
+    "optional": "optional",
+    "profileHint": "EN 16931 passt für die meisten Rechnungen. Wählen Sie ein anderes Profil nur, wenn Ihr Empfänger es verlangt.",
+    "summary": "Zusammenfassung der Rechnung",
+    "openRequired_one": "{{count}} Pflichtangabe fehlt noch.",
+    "openRequired_other": "{{count}} Pflichtangaben fehlen noch.",
+    "showMissing": "Zeigen",
+    "blockedHint": "XML und PDF lassen sich erstellen, sobald alle Pflichtangaben ausgefüllt sind.",
+    "ready": "Bereit",
+    "preview": {
+      "title": "Vorschau",
+      "hint": "Zeigt die erste Seite des Hybrid-PDFs, erstellt aus den aktuellen Angaben.",
+      "noLayout": "Ohne eingefügtes Layout verwendet das PDF das Standard-Layout.",
+      "show": "Vorschau anzeigen",
+      "create": "Vorschau erstellen",
+      "loading": "Vorschau wird geladen …"
+    }
+  },
+  "files": {
+    "choose": "Datei wählen",
+    "replace": "Ersetzen",
+    "remove": "{{name}} entfernen",
+    "detected": "In der Datei erkannt: {{standard}}"
+  },
+  "check": {
+    "title": "E-Rechnung prüfen",
+    "lead": "PVADE meldet drei Dinge getrennt: ob eine Rechnung gefunden und erkannt wurde, welche Befunde sie hat und ob die offizielle Konformität geprüft wurde.",
+    "drop": "PDF oder XML",
+    "dropHint": "Datei hier ablegen oder auswählen.",
+    "validate": "Prüfen",
+    "validateLocked": "Das Prüfen einer einzelnen XML-Datei ist nicht Teil Ihrer Rolle.",
+    "busy": "Wird geprüft …",
+    "failed": "Die Datei konnte nicht geprüft werden.",
+    "found": "Eingebettete Rechnung gefunden und erkannt",
+    "checksumMismatch": "Die eingebettete Datei passt nicht zu ihrer hinterlegten Prüfsumme.",
+    "noConformanceClaim": "Keine Aussage ohne offiziellen Prüfsatz.",
+    "rules": {
+      "ok": "Keine Befunde",
+      "warn": "Befunde: nur Hinweise",
+      "error": "Befunde: Fehler"
+    },
+    "none": {
+      "title": "Keine eingebettete E-Rechnung gefunden",
+      "text": "Dieses PDF enthält kein Rechnungs-XML. Sie können eines unter „XML an PDF anhängen“ hinzufügen."
+    }
   }
 }
