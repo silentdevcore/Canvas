@@ -2,7 +2,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import LiveCodeEditor from '@/components/CodeEditor/LiveCodeEditor';
+import { leftCodeDrafts } from '@/components/CodeEditor/leftCodeDrafts';
 import type { ParsedDesign } from '@/components/CodeEditor/CodePreviewPane';
+import { notify } from '@/notifications/toast';
 import {
   applyCodeDraft,
   compareCodeDraft,
@@ -60,6 +62,10 @@ jest.mock('@/components/CodeEditor/CodePreviewPane', () => ({
   default: ({ parsed, pdfBlobUrl }: { parsed: { name?: string } | null; pdfBlobUrl?: string | null }) => (
     <output data-testid="preview">{pdfBlobUrl ? 'pdf-ready' : parsed?.name ?? 'empty'}</output>
   ),
+}));
+
+jest.mock('@/notifications/toast', () => ({
+  notify: { success: jest.fn(), info: jest.fn(), warning: jest.fn(), error: jest.fn() },
 }));
 
 jest.mock('@/services/ExportService', () => ({
@@ -164,6 +170,7 @@ describe('Code workspace', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     jest.clearAllMocks();
+    leftCodeDrafts.endSession();
     unflushedTyping = null;
     editorVersions.clear();
     getMock.mockResolvedValue(workspace());
@@ -879,6 +886,421 @@ describe('Code workspace', () => {
       await save('template-1');
       expect(container.querySelector('[data-testid="draft"]')?.textContent).toBe('{"server":true}');
       expect(container.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toContain('status.saved');
+    });
+  });
+
+  describe('leaving by other ways (sidebar, browser Back, closing the tab)', () => {
+    const unmount = async () => { act(() => roots.pop()!.unmount()); await flush(); await flush(); };
+    const warnMock = notify.warning as jest.Mock;
+    const errorMock = notify.error as jest.Mock;
+    const beforeUnload = () => {
+      const event = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    // One-time answers left unused by a test must not leak into the next one.
+    beforeEach(() => { saveMock.mockReset(); saveMock.mockResolvedValue(workspace(2)); });
+
+    test('a reported edit still waiting for autosave is stored when the workspace is left', async () => {
+      const { container } = await renderWorkspace();
+      act(() => button(container, 'edit draft').click());
+      await unmount();
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      expect(saveMock).toHaveBeenCalledWith('template-1', 1, 'json', JSON.stringify(changedDesign));
+      expect(errorMock).not.toHaveBeenCalled();
+    });
+
+    test('keystrokes not yet reported by the editor are stored too', async () => {
+      await renderWorkspace();
+      unflushedTyping = '{ "name": "Typed just before leaving" }';
+      await unmount();
+      expect(saveMock).toHaveBeenCalledWith('template-1', 1, 'json', '{ "name": "Typed just before leaving" }');
+    });
+
+    test('a running autosave finishes first and the newer text is stored on its revision', async () => {
+      let finish!: (value: ReturnType<typeof workspace>) => void;
+      saveMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }) as never);
+      const { container } = await renderWorkspace();
+      act(() => button(container, 'edit draft').click());
+      act(() => jest.advanceTimersByTime(2000));
+      await flush();
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      unflushedTyping = '{ "name": "Typed during the save" }';
+      await unmount();
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      await act(async () => { finish(workspace(2)); });
+      await flush();
+      await act(async () => { jest.advanceTimersByTime(60); });
+      await flush();
+      expect(saveMock).toHaveBeenCalledTimes(2);
+      expect(saveMock).toHaveBeenLastCalledWith('template-1', 2, 'json', '{ "name": "Typed during the save" }');
+    });
+
+    test('a failed background save is reported instead of being lost silently', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Server busy'), { status: 503 }));
+      const { container } = await renderWorkspace();
+      act(() => button(container, 'edit draft').click());
+      await unmount();
+      expect(errorMock).toHaveBeenCalledWith('leave.backgroundSaveFailed');
+    });
+
+    test('unchanged or already stored code leaves without another save or message', async () => {
+      const { container } = await renderWorkspace();
+      act(() => button(container, 'edit draft').click());
+      await act(async () => { await flushRef.current!(); });
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      await unmount();
+      expect(saveMock).toHaveBeenCalledTimes(1);
+      expect(warnMock).not.toHaveBeenCalled();
+      expect(errorMock).not.toHaveBeenCalled();
+    });
+
+    test('without a saved template nothing is sent and the code is kept for this tab', async () => {
+      const container = document.createElement('div');
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      roots.push(root);
+      await act(async () => root.render(<LiveCodeEditor onBack={jest.fn()} templateRevision={4} initialDesign={initialDesign}
+        onApply={jest.fn()} onSaveTemplate={jest.fn().mockResolvedValue(undefined)} flushRef={flushRef} />));
+      await flush();
+      act(() => button(container, 'edit draft').click());
+      await unmount();
+      expect((notify.info as jest.Mock)).toHaveBeenCalledWith('leave.keptUnsaved');
+      expect(saveMock).not.toHaveBeenCalled();
+    });
+
+    test('closing the tab asks first only while code is unsaved', async () => {
+      const { container } = await renderWorkspace();
+      expect(beforeUnload()).toBe(false);
+      act(() => button(container, 'edit draft').click());
+      expect(beforeUnload()).toBe(true);
+      act(() => jest.advanceTimersByTime(2000));
+      await flush();
+      expect(beforeUnload()).toBe(false);
+      unflushedTyping = '{ "name": "Not reported yet" }';
+      expect(beforeUnload()).toBe(true);
+    });
+  });
+
+  describe('code left unsaved stays recoverable (R-10) and a new visit waits for its save (R-11)', () => {
+    const draftText = () => document.body.querySelector('[data-testid="draft"]')?.textContent;
+    const mount = async (templateId: string | null = 'template-1', scope = 'user-1:org-1') => {
+      const container = document.createElement('div');
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      roots.push(root);
+      await act(async () => root.render(<LiveCodeEditor onBack={jest.fn()} templateId={templateId ?? undefined} templateRevision={4}
+        initialDesign={initialDesign} onApply={jest.fn()} onSaveTemplate={jest.fn().mockResolvedValue(undefined)}
+        flushRef={flushRef} draftScope={scope} />));
+      await flush();
+      return { container, root };
+    };
+    const leave = async () => { act(() => roots.pop()!.unmount()); await flush(); await flush(); };
+    const settle = async () => { for (let i = 0; i < 4; i += 1) { await act(async () => { jest.advanceTimersByTime(60); }); await flush(); } };
+    const notice = () => document.body.querySelector('.lce-restore');
+    const statusOf = (label: string) => [...document.body.querySelectorAll('[role="tab"]')].find(tab => tab.textContent?.includes(label))?.textContent ?? '';
+    beforeEach(() => { saveMock.mockReset(); saveMock.mockResolvedValue(workspace(2)); });
+
+    test('a failed background save comes back when the template is opened again and is stored then', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Server busy'), { status: 503 }));
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      expect(notify.error).toHaveBeenCalledWith('leave.backgroundSaveFailed');
+
+      await mount();
+      await settle();
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
+      expect(document.body.querySelector('[data-testid="preview"]')?.textContent).toBe('Changed');
+      // Nobody stored another version since: it is stored again on the same revision, without asking.
+      expect(saveMock).toHaveBeenLastCalledWith('template-1', 1, 'json', JSON.stringify(changedDesign));
+      expect(statusOf('lang.json')).toContain('status.saved');
+      expect(notice()).toBeNull();
+    });
+
+    test('keystrokes the editor had not reported yet are part of the recovered draft', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Offline'), { status: 0 }));
+      await mount();
+      unflushedTyping = '{ "name": "Typed just before leaving" }';
+      await leave();
+      unflushedTyping = null;
+      saveMock.mockImplementation(() => new Promise(() => {}) as never); // keep the retry pending to look at it
+      await mount();
+      await settle();
+      expect(draftText()).toBe('{ "name": "Typed just before leaving" }');
+      expect(notice()?.textContent).toContain('restore.retry');
+    });
+
+    test('409: the other stored version is never overwritten unasked; "Keep my code" stores mine', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Changed elsewhere'), { status: 409 }));
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      expect(notify.error).toHaveBeenCalledWith('leave.backgroundConflict');
+      getMock.mockResolvedValue({ ...workspace(7), json: { source: '{"name":"Theirs"}', checksum: 't' } });
+      saveMock.mockClear();
+
+      const { container } = await mount();
+      await settle();
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
+      expect(statusOf('lang.json')).toContain('status.conflict');
+      expect(notice()?.textContent).toContain('restore.conflict');
+      act(() => jest.advanceTimersByTime(5000));
+      await flush();
+      expect(saveMock).not.toHaveBeenCalled();
+      // Leaving by the arrow does not decide for the person either.
+      let refused: unknown = null;
+      await act(async () => { try { await flushRef.current!(); } catch (error) { refused = error; } });
+      expect((refused as Error).message).toBe('restore.decideFirst');
+      expect(saveMock).not.toHaveBeenCalled();
+
+      act(() => button(container, 'restore.keepMine').click());
+      await settle();
+      expect(saveMock).toHaveBeenCalledWith('template-1', 7, 'json', JSON.stringify(changedDesign));
+    });
+
+    test('409: "Use the saved version" shows the other version and sends nothing', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Changed elsewhere'), { status: 409 }));
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      getMock.mockResolvedValue({ ...workspace(7), json: { source: '{"name":"Theirs"}', checksum: 't' } });
+      saveMock.mockClear();
+      const { container } = await mount();
+      await settle();
+      act(() => button(container, 'restore.useSaved').click());
+      await flush();
+      expect(draftText()).toBe('{"name":"Theirs"}');
+      expect(statusOf('lang.json')).toContain('status.saved');
+      expect(notice()).toBeNull();
+      act(() => jest.advanceTimersByTime(5000));
+      await flush();
+      expect(saveMock).not.toHaveBeenCalled();
+    });
+
+    test('a failure followed by another person\'s save also asks instead of storing over it', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Server busy'), { status: 503 }));
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      getMock.mockResolvedValue({ ...workspace(3), json: { source: '{"name":"Someone else"}', checksum: 's' } });
+      saveMock.mockClear();
+      await mount();
+      await settle();
+      expect(notice()?.textContent).toContain('restore.conflict');
+      expect(saveMock).not.toHaveBeenCalled();
+    });
+
+    test('without a template the code comes back in the next new code document and can be discarded', async () => {
+      const first = await mount(null);
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      expect(saveMock).not.toHaveBeenCalled();
+
+      const { container } = await mount(null);
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
+      expect(notice()?.textContent).toContain('restore.unsaved');
+      act(() => button(container, 'restore.discard').click());
+      await flush();
+      expect(draftText()).toBe(JSON.stringify(initialDesign, null, 2));
+      expect(notice()).toBeNull();
+    });
+
+    test('opening again while the background save runs waits for it and starts from the stored code', async () => {
+      let finish!: (value: ReturnType<typeof workspace>) => void;
+      saveMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }) as never);
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      getMock.mockClear();
+      getMock.mockResolvedValue({ ...workspace(2), json: { source: JSON.stringify(changedDesign), checksum: 'c' } });
+
+      const { container } = await mount();
+      expect(getMock).not.toHaveBeenCalled(); // no stale server state is loaded meanwhile
+      expect(container.textContent).toContain('restore.waiting');
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
+      await act(async () => { finish(workspace(2)); });
+      await settle();
+      expect(getMock).toHaveBeenCalledTimes(1);
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
+      expect(statusOf('lang.json')).toContain('status.saved');
+      expect(notice()).toBeNull();
+
+      // The next autosave builds on the new revision.
+      saveMock.mockResolvedValue(workspace(3));
+      act(() => button(container, 'edit again').click());
+      act(() => jest.advanceTimersByTime(2000));
+      await flush();
+      expect(saveMock).toHaveBeenLastCalledWith('template-1', 2, 'json', JSON.stringify({ ...changedDesign, name: 'Newer edit' }));
+    });
+
+    test('typing in the new visit while the old save runs is kept', async () => {
+      let finish!: (value: ReturnType<typeof workspace>) => void;
+      saveMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }) as never);
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      getMock.mockResolvedValue({ ...workspace(2), json: { source: JSON.stringify(changedDesign), checksum: 'c' } });
+      const { container } = await mount();
+      act(() => button(container, 'edit again').click());
+      await act(async () => { finish(workspace(2)); });
+      await settle();
+      expect(draftText()).toBe(JSON.stringify({ ...changedDesign, name: 'Newer edit' }));
+      expect(statusOf('lang.json')).toContain('status.');
+      expect(statusOf('lang.json')).not.toContain('status.conflict');
+    });
+
+    // Fake API answers for the real signOutDesigner (jsdom has no Response).
+    const answer = (status: number, body: unknown) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+    const signOut = async (fetchImpl: jest.Mock) => {
+      const { signOutDesigner } = jest.requireActual('@/auth/designerAuth');
+      const previous = globalThis.fetch;
+      globalThis.fetch = fetchImpl as never;
+      try { await signOutDesigner(); return 'signed out'; } catch { return 'failed'; } finally { globalThis.fetch = previous; }
+    };
+    const unloadAsks = () => {
+      const event = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const keepFailed = async (templateId: string | null = 'template-1') => {
+      if (templateId) saveMock.mockRejectedValueOnce(Object.assign(new Error('Offline'), { status: 0 }));
+      const first = await mount(templateId);
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+    };
+
+    test('R-12: after leaving the editor, a kept draft still makes closing the tab ask', async () => {
+      await keepFailed();
+      expect(leftCodeDrafts.get('user-1:org-1|template-1')?.texts.json).toBe(JSON.stringify(changedDesign));
+      expect(unloadAsks()).toBe(true);
+    });
+
+    test('R-12: the same for kept code without a template and for an unresolved conflict', async () => {
+      await keepFailed(null);
+      expect(unloadAsks()).toBe(true);
+      leftCodeDrafts.endSession();
+      expect(unloadAsks()).toBe(false);
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Changed elsewhere'), { status: 409 }));
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      expect(leftCodeDrafts.get('user-1:org-1|template-1')?.conflict).toBe(true);
+      expect(unloadAsks()).toBe(true);
+    });
+
+    test('R-12: a background save still running is protected until it has succeeded', async () => {
+      let finish!: (value: ReturnType<typeof workspace>) => void;
+      saveMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }) as never);
+      const first = await mount();
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      expect(unloadAsks()).toBe(true);
+      await act(async () => { finish(workspace(2)); });
+      await settle();
+      expect(leftCodeDrafts.hasUnsaved()).toBe(false);
+      expect(unloadAsks()).toBe(false);
+    });
+
+    test('R-12: stored or deliberately discarded code no longer holds the tab; other kept templates still do', async () => {
+      await keepFailed('template-1');
+      await keepFailed('template-2');
+      // template-1 comes back and is stored: only template-2 is left and still protected.
+      saveMock.mockResolvedValue(workspace(2));
+      await mount('template-1');
+      await settle();
+      await leave();
+      expect(leftCodeDrafts.get('user-1:org-1|template-1')).toBeUndefined();
+      expect(unloadAsks()).toBe(true);
+      // template-2 comes back, its saved version is chosen deliberately, and the workspace is left: nothing remains.
+      getMock.mockResolvedValue({ ...workspace(9), json: { source: '{"name":"Theirs"}', checksum: 't' } });
+      const { container } = await mount('template-2');
+      await settle();
+      act(() => button(container, 'restore.useSaved').click());
+      await flush();
+      await leave();
+      expect(leftCodeDrafts.hasUnsaved()).toBe(false);
+      expect(unloadAsks()).toBe(false);
+    });
+
+    test('R-13: a failed sign-out (offline) keeps the code recoverable and protected', async () => {
+      await keepFailed();
+      expect(await signOut(jest.fn().mockRejectedValue(new Error('offline')))).toBe('failed');
+      expect(leftCodeDrafts.get('user-1:org-1|template-1')?.texts.json).toBe(JSON.stringify(changedDesign));
+      expect(unloadAsks()).toBe(true);
+      await mount();
+      await settle();
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
+    });
+
+    test('R-13: an HTTP error of the logout request keeps the code too', async () => {
+      await keepFailed();
+      const fetchImpl = jest.fn()
+        .mockResolvedValueOnce(answer(200, { token: 'csrf' }))
+        .mockResolvedValueOnce(answer(503, { title: 'Service unavailable' }));
+      expect(await signOut(fetchImpl)).toBe('failed');
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(leftCodeDrafts.get('user-1:org-1|template-1')?.texts.json).toBe(JSON.stringify(changedDesign));
+    });
+
+    test('R-13: a confirmed sign-out drops all kept code', async () => {
+      await keepFailed();
+      await keepFailed(null);
+      const fetchImpl = jest.fn()
+        .mockResolvedValueOnce(answer(200, { token: 'csrf' }))
+        .mockResolvedValueOnce(answer(204, null));
+      expect(await signOut(fetchImpl)).toBe('signed out');
+      expect(leftCodeDrafts.hasUnsaved()).toBe(false);
+      expect(unloadAsks()).toBe(false);
+      await mount();
+      await settle();
+      expect(draftText()).toBe(JSON.stringify(initialDesign));
+      expect(notice()).toBeNull();
+    });
+
+    test('R-13: after a confirmed sign-out, an open editor and a running save put nothing back', async () => {
+      let finish!: (value: ReturnType<typeof workspace>) => void;
+      saveMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }) as never);
+      const first = await mount('template-1');
+      act(() => button(first.container, 'edit draft').click());
+      await leave(); // background save of template-1 is running
+      const open = await mount('template-2');
+      await settle();
+      act(() => button(open.container, 'edit draft').click()); // template-2 still open with unsaved code
+      const fetchImpl = jest.fn()
+        .mockResolvedValueOnce(answer(200, { token: 'csrf' }))
+        .mockResolvedValueOnce(answer(204, null));
+      expect(await signOut(fetchImpl)).toBe('signed out');
+      saveMock.mockClear();
+      saveMock.mockImplementation(() => new Promise(() => {}) as never); // any save would stay pending and visible
+      await leave(); // the old session's editor closes after the sign-out
+      expect(leftCodeDrafts.get('user-1:org-1|template-2')).toBeUndefined();
+      expect(saveMock).not.toHaveBeenCalled();
+      await act(async () => { finish(workspace(2)); });
+      await settle();
+      expect(leftCodeDrafts.hasUnsaved()).toBe(false);
+      expect(saveMock).not.toHaveBeenCalled(); // nothing more is sent for the ended session
+      // Signing in again (same or another user) receives none of it.
+      await mount('template-2');
+      await settle();
+      expect(notice()).toBeNull();
+    });
+
+    test('other templates, users and organizations never receive the kept code', async () => {
+      saveMock.mockRejectedValueOnce(Object.assign(new Error('Server busy'), { status: 503 }));
+      const first = await mount('template-1', 'user-1:org-1');
+      act(() => button(first.container, 'edit draft').click());
+      await leave();
+      for (const [templateId, scope] of [['template-2', 'user-1:org-1'], ['template-1', 'user-1:org-2'], ['template-1', 'user-2:org-1']] as const) {
+        await mount(templateId, scope);
+        await settle();
+        expect(draftText()).toBe(JSON.stringify(initialDesign));
+        expect(notice()).toBeNull();
+        await leave();
+      }
+      await mount('template-1', 'user-1:org-1');
+      await settle();
+      expect(draftText()).toBe(JSON.stringify(changedDesign));
     });
   });
 });

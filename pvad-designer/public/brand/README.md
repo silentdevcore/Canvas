@@ -15,5 +15,6 @@ Navy #062D55; Orange #FF7900. See docs/pvad-brand-asset-inventory.md for usage.
 - installation PNGs: square source without pre-rounded platform mask.
 
 The current application manifest keeps its identity and file launch handlers.
-Do not replace it with a generic logo-package manifest. Do not mark these icons
-maskable without a separate safe-zone review. No customer export watermark is added.
+Do not replace it with a generic logo-package manifest. The `any` icons are not maskable. `maskable-192x192.png` / `maskable-512x512.png`
+(source `pvade-maskable.svg`) are full-bleed navy with the whole mark inside the 80 % safe
+circle; `designerLogoAssets.test.tsx` checks that on the PNG pixels. No customer export watermark is added.

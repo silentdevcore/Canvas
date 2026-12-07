@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "07a7f9d1df003718137c82b0c9ec08df15a6ac9f6eb31b6e3ba304af6985900d",
+  "inventorySourceDigest": "46d1504c5ceb1592f1a9241359988166b5d8c25960e8dadf5844ef725eb89be5",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -18232,6 +18232,18 @@
     }
   ],
   "publicStaticAssets": [
+    {
+      "path": "websites/PVAD.Documentation/public/brand/apple-touch-icon.png",
+      "action": "retain-existing-asset-no-design-replacement"
+    },
+    {
+      "path": "websites/PVAD.Documentation/public/brand/favicon.ico",
+      "action": "retain-existing-asset-no-design-replacement"
+    },
+    {
+      "path": "websites/PVAD.Documentation/public/brand/favicon.svg",
+      "action": "retain-existing-asset-no-design-replacement"
+    },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/accessible.expected.json",
       "action": "retain-existing-asset-no-design-replacement"

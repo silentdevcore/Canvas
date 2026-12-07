@@ -1585,3 +1585,483 @@ git diff --check                                     # bestanden
 ```
 
 Nicht ausgeführt: Tests gegen den echten Server, Native- und externe Konformitätsprüfungen. Kein Commit.
+
+## 22. Review Hintergrundspeicherung und erweiterte Logo-Integration — 2026-12-07
+
+**Status: R-10 (P1) und R-11 (P2) offen. Der Schutz beim Verlassen über andere
+Navigationswege ist nicht vollständig abgeschlossen.**
+
+### Umfang
+
+Aktueller Ausgangscommit: `5fe5e32e`. Geprüft wurden die uncommittete
+Hintergrundspeicherung beim Unmount des Code-Workspace, BeforeUnload-Warnung,
+zugehörige Tests, Maskable-Icon-Prüfungen, Branding-Helfer und Logo-Einbau in
+Account/Admin/Documentation sowie Dokumentationsnachweise. Die normalen
+Menü-Icons sind weiterhin vorhanden; PVADP/PVADS sind im oberen Menü wieder
+als lesbare Textkürzel vorhanden. Kein neuer bestätigter Logo-Produktfehler in
+diesem Review; eine neue Browser-/Installationsabnahme wurde nicht ausgeführt.
+
+Die nächste AI soll die folgenden Probleme korrigieren und dauerhaft absichern.
+Keine pauschale Rücknahme der Logoarbeit und keine Umbenennung technischer
+Identitäten. Frühere offene Aufgaben bleiben bestehen. Commit/Push nur auf
+separaten Nutzerauftrag.
+
+### R-10 — P1: Fehlgeschlagene Hintergrundspeicherung lässt keinen wiederherstellbaren Entwurf zurück
+
+**Datei:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`,
+`leaveRef.current`, asynchroner Speicherpfad und `useLayoutEffect`-Cleanup
+(zum Reviewzeitpunkt Zeilen 657–683).
+
+**Ablauf:**
+
+1. Persistierten Workspace öffnen und Code ändern, bevor der Autosave abgeschlossen ist.
+2. Über Sidebar, internen Link oder Browser-Zurück innerhalb der App navigieren.
+3. Der Workspace wird bereits beendet; seine Quelle wird zwar im Cleanup gelesen,
+   aber erst anschließend asynchron an den Server geschickt.
+4. Speicheranfrage scheitert, beispielsweise mit 503, Netzwerkfehler oder 409.
+5. Es erscheint nur `leave.backgroundSaveFailed`. Beim erneuten Öffnen wird die
+   alte Serverquelle geladen, nicht der zuvor bearbeitete Entwurf. Es gibt keinen
+   sichtbaren Wiederherstellungs-/Wiederholungsweg für diesen verlorenen Stand.
+
+**Zusätzlicher Quellcodebefund:** Ohne `templateId` oder ohne geladenen
+Server-Workspace führt derselbe Navigationspfad lediglich `notify.warning(...)`
+aus und kehrt zurück. Die Navigation ist bereits erfolgt; eine Warnung verhindert
+keinen Verlust. Das ist nicht der geschützte Galerie-Pfeil aus R-09, sondern der
+neu hinzugefügte allgemeine Unmount-Pfad. Für diese Variante wurde im Nachreview
+keine zusätzliche eigenständige Gegenprobe ausgeführt; ein vorhandener Test
+bestätigt ausdrücklich nur Warnung und ausbleibende Speicherung.
+
+**Ursache:** Der einzige vollständige lokale Stand verbleibt in der bereits
+beendeten Instanz bzw. ihrer Promise-Closure. Beim Fehler wird er weder in einen
+wiederherstellbaren Workspace-Zustand übernommen noch dem Nutzer zur Rettung
+angeboten. Die BeforeUnload-Warnung betrifft Schließen/Neuladen und schützt
+solche internen Navigationswechsel nicht.
+
+**Korrekturvorschlag:** Den aktuellen Entwurf vor dessen Verlust durch Navigation
+in einem wiederherstellbaren, passend nach Nutzer/Organisation/Vorlage getrennten
+Zustand halten und/oder Navigation bis zu einer bewussten Entscheidung sichern.
+Bei fehlgeschlagener Persistenz müssen Wiederöffnen, Wiederholen oder lokales
+Retten möglich sein. Die Wahl der Speicherung muss die vorhandenen Datenschutz-
+und Tenant-Regeln beachten; nicht ungeprüft Kundencode dauerhaft in ungetrenntes
+Browser-Storage schreiben. Eine Toast-Meldung allein ist kein Entwurfsschutz.
+
+**Abnahme:**
+
+- [ ] Interne Navigation bei ausstehendem Autosave, Serverfehler: vollständiger
+      aktueller Entwurf bleibt wiederherstellbar, auch nach erneutem Öffnen.
+- [ ] 409 separat: keinen fremden Serverstand unkontrolliert überschreiben;
+      beide relevanten Stände bzw. eine bewusste Konfliktentscheidung ermöglichen.
+- [ ] Fehlende Vorlagen-ID: kein endgültiger Verlust allein mit nachträglicher Warnung.
+- [ ] Tastenanschläge vor Ablauf des Editor-Debounce sind eingeschlossen.
+- [ ] Fehler bleibt verständlich sichtbar; Wiederholungs-/Rettungsweg funktioniert.
+- [ ] Erfolgreicher Speicherpfad, Galerie-Sicherung und BeforeUnload-Verhalten bleiben korrekt.
+- [ ] Dauerhaften Test auf Wiederherstellbarkeit ergänzen, nicht nur auf Aufruf von `notify.error`.
+
+### R-11 — P2: Wiederöffnen vor Speicherabschluss bleibt auf veralteter Quelle stehen
+
+**Datei:** `LiveCodeEditor.tsx`, dieselbe instanzlokale Hintergrundspeicherung
+sowie initiales `getCodeWorkspace` der neu geöffneten Instanz.
+
+**Ablauf:**
+
+1. Workspace bearbeiten, intern verlassen und die Hintergrundspeicherung verzögern.
+2. Dieselbe Vorlage wieder öffnen, während der Server noch die alte Quelle liefert.
+3. Die neue Workspace-Instanz zeigt den alten Code und die alte Workspace-Revision.
+4. Die Hintergrundspeicherung der vorherigen Instanz erfolgreich abschließen.
+5. Die neue Instanz wird weder aktualisiert noch an diese Speicherung angebunden.
+   Sie bleibt beim veralteten Stand. Spätere Änderungen können einen Revisionskonflikt auslösen.
+
+**Ursache:** Speicherzustand und Revisionsreferenz gehören zur beendeten Instanz.
+Es gibt keine gemeinsame Koordination, die das neue Laden abwartet, mit dem
+aktuellen Entwurf verbindet oder nach Abschluss konsistent aktualisiert.
+
+**Korrekturvorschlag:** Ausstehende Speicherung und Wiederöffnen pro
+Nutzer/Organisation/Vorlage koordinieren. Die neue Instanz darf weder den alten
+Serverstand als aktuell ausgeben noch bereits neu eingegebenen Code durch eine
+spätere Antwort überschreiben. Nicht einfach pauschal nachladen, wenn inzwischen
+erneut editiert wurde. Mit R-10 zusammen lösen, da beide den Lebenszyklus des
+Entwurfs außerhalb einer einzelnen Komponenteninstanz betreffen.
+
+**Abnahme:**
+
+- [ ] Verzögerte Speicherung, sofortiges Wiederöffnen: aktueller Stand wird
+      erhalten/übernommen oder Laden wartet nachvollziehbar auf die Speicherung.
+- [ ] Nach erfolgreichem Abschluss stimmen Quelle und Workspace-Revision.
+- [ ] Nachfolgender Autosave verwendet die neue Revision, ohne vermeidbaren 409.
+- [ ] Eingabe in der neu geöffneten Instanz während des alten Requests bleibt erhalten.
+- [ ] Zwei unterschiedliche Vorlagen/Organisationen beeinflussen einander nicht.
+- [ ] Dauerhaften Regressionstest für zwei zeitlich überlappende Instanzen ergänzen.
+
+### Unstimmigkeit in der Abschlusskennzeichnung
+
+`checklists/Code-Workspace-Redesign.md` markiert „Other ways out of the workspace“
+als erledigt. Die dort aufgeführten Einschränkungen nennen zwar Warnung bei
+fehlender Vorlage und den schnellen Wiederöffnungsfall, lösen sie aber nicht.
+Bis R-10/R-11 abgesichert sind, den Punkt als teilweise umgesetzt/offen kennzeichnen.
+Dokumentierte Datenverlustmöglichkeiten sind keine abgeschlossene Schutzfunktion.
+
+### Unabhängige Gegenproben und ausgeführte Prüfungen
+
+Temporäre Kopie des aktuellen React/Jest-Workspace-Testharness mit zwei zusätzlichen
+Sollverhaltensprüfungen:
+
+- Fehler der Hintergrundspeicherung, dann erneutes Rendern derselben Vorlage:
+  erwartet `Changed` einschließlich zusätzlichem Linienelement, tatsächlich `Original`.
+- Erste Instanz speichert verzögert, zweite lädt noch `Original`, erste Antwort
+  erfolgreich auflösen: zweite Instanz bleibt `Original` statt des gespeicherten `Changed`.
+
+Beide Zusatztests scheiterten reproduzierbar; 43 bestehende Tests im Harness
+bestanden. Die temporäre Testdatei wurde danach entfernt. Die Gegenproben prüfen
+Client-/Komponentenverhalten mit API-Attrappen, keine echte Backendpersistenz.
+
+Weitere selbst ausgeführte Prüfungen:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Designer Jest vollständig | 137 Suiten, 1528 Tests und ein Snapshot bestanden |
+| Designer TypeScript | bestanden |
+| Gemeinsame Dokumentationsprüfung | 137 Tests und alle gemeinsamen Checks bestanden |
+| Account-Tests | 63 bestanden |
+| Admin-Tests | 51 bestanden |
+| Gemeinsame Branding-Tests | 10 bestanden |
+| Produktionsbuild Account, Admin, Documentation | alle bestanden |
+| `git diff --check` | bestanden |
+
+Die drei Website-Builds belegen Kompilierung/Bündelung, keine vollständige visuelle
+oder zugängliche Abnahme. Keine neue Browser-, echte Backend-, Native- oder
+Betriebssystem-Installationsprüfung in diesem Nachreview. Die früheren Browser-
+und Gegenprobenbehauptungen der umsetzenden AI wurden nicht pauschal als eigene
+Ausführung übernommen.
+
+Keine Produktdateien dauerhaft geändert, kein Commit erstellt. Dieser Nachtrag
+ändert ausschließlich den Handoff; R-10/R-11 bleiben bis zur Korrektur und erneuten
+Prüfung offen.
+
+## 23. Umsetzung R-10 und R-11 — 2026-12-07
+
+**Status: R-10 und R-11 behoben und abgesichert; Nachreview offen. Nicht committet.**
+Ausgangsstand: `5fe5e32e` plus die uncommitteten Änderungen aus Abschnitt 22.
+
+### Ursache und Lösung (gemeinsam, wie in Abschnitt 22 empfohlen)
+
+Der ungespeicherte Stand lag nur in der beendeten Komponenteninstanz. Neu ist ein
+instanzübergreifender Zwischenspeicher `pvad-designer/src/components/CodeEditor/leftCodeDrafts.ts`:
+
+- **Nur im Speicher dieses Tabs**, kein `localStorage`/`sessionStorage`. Kundencode wird nicht
+  dauerhaft im Browser abgelegt; er verschwindet beim Schließen oder Neuladen des Tabs, und davor
+  fragt der Browser (`beforeunload`).
+- **Getrennt nach Nutzer, Organisation und Vorlage**: Schlüssel `<userId>:<orgId>|<templateId | unsaved>`.
+  `CreatePage` übergibt `draftScope` aus dem angemeldeten Nutzer und der aktiven Organisation.
+- **Abmelden leert ihn** (`signOutDesigner` ruft vor der Anfrage `leftCodeDrafts.clear()` auf,
+  also auch bei Netzfehler). *Nachtrag: falsch, siehe R-13 in Abschnitt 24; korrigiert in Abschnitt 25.*
+- Ein Eintrag hält die nicht gespeicherten Quellen, die Basis-Revision, eine Konfliktmarke,
+  den laufenden Speicherzustand und dessen Promise.
+
+**Verlassen** (`LiveCodeEditor.tsx`, `leaveRef.current`, Z. 712 ff.):
+- Die Texte werden im Layout-Cleanup gelesen, also einschließlich der Tastenanschläge, die der
+  Debounce noch nicht gemeldet hat.
+- Erst danach kommen sie in den Zwischenspeicher und werden im Hintergrund gespeichert.
+- Nur erfolgreich gespeicherte Quellen werden entfernt; der Eintrag verschwindet erst, wenn alles
+  gespeichert ist.
+- Bei einem Fehler bleibt er erhalten (409 mit Konfliktmarke), und die Meldung nennt den Rettungsweg.
+- Ohne Vorlage oder ohne geladenen Workspace wird nichts gesendet; der Code bleibt erhalten.
+- Besteht ein Konflikt, wird nichts gesendet.
+
+**Öffnen** (Ladeeffekt, Z. 382 ff.):
+- Läuft für dieselbe Vorlage noch eine Speicherung, wartet das Laden darauf. Angezeigt wird
+  „Saving the changes from your last visit …“, und erst danach folgt `getCodeWorkspace`.
+- Der Editor zeigt solange den letzten lokalen Stand. Eingaben in dieser Zeit bleiben erhalten.
+- Ist nach dem Laden noch ein Eintrag da (Speichern gescheitert), kommt sein Code zurück:
+  - Gleiche Server-Revision und kein Konflikt: Der Code wird automatisch erneut gespeichert, für
+    alle wiederhergestellten Quellen über `flushDrafts`.
+  - Sonst (409 oder eine fremde Speicherung seither): Status „Conflict“ mit Hinweis und den Knöpfen
+    „Keep my code“ bzw. „Use the saved version“.
+- Bis zu dieser Entscheidung speichern weder Autosave noch der ←-Pfeil (`restore.decideFirst`),
+  also nichts über die andere Fassung hinweg.
+
+**Ohne Vorlage:**
+- Der Code kommt im nächsten neuen Code-Dokument desselben Nutzers bzw. derselben Organisation
+  zurück, mit „Discard restored code“.
+- Nach „Save template“ wird er wie bisher gespeichert.
+
+### Abnahme R-10
+
+- [x] Interne Navigation bei ausstehendem Autosave und Serverfehler: Beim Wiederöffnen ist der
+      vollständige Entwurf da (Linienelement, Vorschau „Changed“) und wird auf Revision 1
+      erneut gespeichert.
+- [x] 409 separat: Nichts wird überschrieben, auch nicht nach 5 s oder über den ←-Pfeil.
+      „Keep my code“ speichert bewusst auf der aktuellen Revision 7, „Use the saved version“
+      zeigt die fremde Fassung und sendet nichts. Ebenso bei 503 und anschließender
+      fremder Speicherung (Revision 3 ≠ 1).
+- [x] Fehlende Vorlagen-ID: kein Verlust; Wiederherstellung im nächsten neuen Code-Dokument, verwerfbar.
+- [x] Nicht gemeldete Tastenanschläge vor Ablauf des Debounce gehören zum wiederhergestellten Entwurf.
+- [x] Fehlermeldung nennt den Rettungsweg; die Wiederherstellung beim erneuten Öffnen funktioniert
+      (auch im Browser mit echtem Monaco und 503).
+- [x] Erfolgreicher Speicherpfad, Galerie-Sicherung (R-09) und `beforeunload` unverändert grün.
+- [x] Dauerhafte Tests prüfen die Wiederherstellbarkeit selbst, nicht nur `notify.error`.
+
+### Abnahme R-11
+
+- [x] Verzögerte Speicherung und sofortiges Wiederöffnen: Kein Laden während der Speicherung
+      (`getCodeWorkspace` wird nicht aufgerufen), danach genau einmal. Der Editor zeigt den gespeicherten Stand.
+- [x] Danach passen Quelle und Revision zusammen (Status „Saved“).
+- [x] Der nächste Autosave verwendet die neue Revision 2, ohne 409.
+- [x] Eingaben in der neuen Instanz während des alten Requests bleiben erhalten.
+- [x] Andere Vorlagen, Nutzer und Organisationen erhalten den Entwurf nicht (drei Gegenfälle).
+- [x] Dauerhafter Regressionstest für zwei zeitlich überlappende Instanzen.
+
+### Abschlusskennzeichnung
+
+`checklists/Code-Workspace-Redesign.md` ist berichtigt: Er nennt den zu frühen Haken aus Abschnitt 22
+und die jetzige Lösung samt Grenzen.
+
+### Tests und Gegenproben
+
+- `codeWorkspace.test.tsx`: 10 neue Wiederherstellungstests (53 insgesamt), darunter „Abmelden
+  leert alles“ (Gegenprobe ohne `clear()`: rot). Der Test „ohne Vorlage“
+  erwartet jetzt die Behalten-Meldung statt der Verlustwarnung.
+- Gegenprobe 1, Zwischenspeicher abgeschaltet (`drafts.set` entfernt): 8 der 9 Tests rot. Der neunte
+  („Eingaben während des Wartens“) gilt auch ohne Speicher und sichert genau das ab.
+- Gegenprobe 2, ohne Revisionsvergleich und ohne `decideFirst`-Sperre: die beiden Konflikttests rot.
+- Browser mit echtem Monaco (`account-policy-review.spec.ts`, „browser Back and closing the tab …“):
+  Zurück nach Tastendruck speichert. Bei einem Fehler 503 ist der Entwurf beim Wiederöffnen da und
+  wird gespeichert; danach fragt das Schließen des Tabs nach. Gegenprobe ohne Zwischenspeicher: rot.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Designer TypeScript | bestanden |
+| Designer Jest vollständig | 137 Suiten, 1538 Tests bestanden |
+| Playwright mit Testdaten | 102 bestanden, 44 übersprungen |
+| Dokumentationsprüfung | 137 bestanden |
+| `git diff --check` | bestanden |
+
+### Grenzen
+
+- Der Code bleibt nur erhalten, solange der Tab offen ist. Beim Schließen oder Neuladen fragt der Browser.
+  Eine dauerhafte Ablage im Browser ist bewusst nicht gebaut, wegen der Datenschutz- und Mandantenregeln.
+- Interne Navigation wird weiterhin nicht aufgehalten (BrowserRouter ohne Blocker); sie ist jetzt wiederherstellbar.
+- Bei mehreren Tabs oder Geräten gilt der Schutz pro Tab; fremde Speicherungen werden über die
+  Revision erkannt und führen zur Entscheidung.
+- Keine Prüfung gegen echtes Backend oder Live-Server (die Live-Tests hat die Umgebung gesperrt;
+  siehe Gesprächsverlauf).
+
+Commit oder Push nur auf gesonderten Auftrag des Nutzers.
+
+## 24. Unabhängiger Nachreview zu Abschnitt 23 — 2026-12-07
+
+**Status: R-10/R-11 in den bisherigen Abläufen behoben; neue Datenverlustfälle
+R-12 (P1) und R-13 (P1) offen.**
+
+Geprüft wurden der neue tablokale Wiederherstellungsspeicher `leftCodeDrafts`,
+Warten auf frühere Speicherungen, Wiederherstellung und Konfliktentscheidung,
+BeforeUnload-Schutz und dessen Anbindung an die Abmeldung. Die bisherigen
+Wiederherstellungs-/Wiederöffnungsfälle bestehen. Die folgenden Grenzen sind
+jedoch noch nicht abgesichert. Frühere offene Aufgaben bleiben bestehen;
+Commit/Push nur auf separaten Nutzerauftrag.
+
+### R-12 — P1: Nach Verlassen des Editors schützt keine Warnung die verbliebenen Entwürfe
+
+**Dateien:** `pvad-designer/src/components/CodeEditor/LiveCodeEditor.tsx`,
+BeforeUnload-Effect (zum Reviewzeitpunkt Zeilen 695–703), und
+`pvad-designer/src/components/CodeEditor/leftCodeDrafts.ts`.
+
+**Ablauf:**
+
+1. Persistierten Code-Workspace bearbeiten und vor dem Autosave intern verlassen.
+2. Die Hintergrundspeicherung scheitert, beispielsweise mit einem Netzwerkfehler.
+3. Der vollständige Entwurf bleibt korrekt in `leftCodeDrafts` erhalten (R-10).
+4. Auf der inzwischen geöffneten Galerie oder einer anderen App-Seite den Tab
+   schließen oder die Seite neu laden.
+5. Der Editor hat seinen `beforeunload`-Handler beim Unmount entfernt. Es gibt
+   keine Warnung für den Entwurf außerhalb der aktiven Editorinstanz. Der nur im
+   Arbeitsspeicher gehaltene Code geht verloren.
+
+**Ursache:** Die Warnung lebt ausschließlich in der Editor-Komponente und fragt
+nur deren `unsavedSources()` ab. Die Lebensdauer des neuen Wiederherstellungs-
+speichers reicht darüber hinaus; dessen ungesicherte Einträge werden außerhalb
+des Editors nicht durch einen entsprechenden globalen Schutz berücksichtigt.
+Das gilt auch für aufbewahrte Entwürfe ohne Vorlagen-ID oder mit ungelöstem Konflikt.
+
+**Korrekturvorschlag:** Den Schutz vor Schließen/Neuladen an den gesamten
+ungesicherten Zustand des Tabs binden, einschließlich aufbewahrter Entwürfe und
+noch laufender Hintergrundspeicherungen. Ein geeigneter dauerhaft eingehängter
+App-/Session-Verantwortlicher oder ein sauber verwalteter Handler im
+Wiederherstellungsmodul muss diesen Zustand verfolgen. Keine dauerhafte Ablage
+von Kundencode im Browser ohne gesondert geprüfte Datenschutz-/Tenant-Regeln
+als beiläufigen Ersatz einführen.
+
+**Abnahme:**
+
+- [ ] Hintergrundspeicherung fehlgeschlagen, Editor verlassen, Galerie aktiv:
+      Schließen/Neuladen löst weiterhin die Browserwarnung aus.
+- [ ] Dasselbe für einen aufbewahrten Entwurf ohne ID und einen ungelösten Konflikt.
+- [ ] Noch laufende Hintergrundspeicherung ist bis zum bestätigten Erfolg geschützt.
+- [ ] Erfolgreich gespeicherte oder bewusst verworfene Einträge halten keine
+      unnötige Warnung zurück; auch der letzte Eintrag wird korrekt berücksichtigt.
+- [ ] Mehrere aufbewahrte Vorlagen: Das Speichern einer Vorlage hebt den Schutz
+      für die anderen nicht auf.
+- [ ] Aktive Editor-Eingaben vor Ablauf des Debounce bleiben geschützt.
+- [ ] Dauerhaften Test über den Unmount hinaus ergänzen; nach Möglichkeit echter
+      Browserfall mit Navigation weg vom Editor und anschließendem Schließen.
+
+**Unabhängiger Nachweis:** Temporäre Kopie des aktuellen Workspace-Testharness.
+Bearbeiten, Unmount und fehlgeschlagene Speicherung wurden ausgeführt. Danach
+wurde zuerst geprüft, dass `leftCodeDrafts.get('local|template-1').texts.json`
+wirklich den geänderten Entwurf enthält. Ein anschließend ausgelöstes abbrechbares
+`beforeunload`-Event wurde nicht verhindert (`defaultPrevented === false` statt
+`true`). Damit ist die fehlende Handler-Wirkung im Client bestätigt; kein neuer
+Browser-Dialoglauf in diesem Nachreview.
+
+### R-13 — P1: Fehlgeschlagene Abmeldung löscht bereits die Wiederherstellungsdaten
+
+**Datei:** `pvad-designer/src/auth/designerAuth.ts`, `signOutDesigner`
+(zum Reviewzeitpunkt `leftCodeDrafts.clear()` in Zeile 358, vor der Logout-Anfrage).
+
+**Ablauf:**
+
+1. Ein nicht gespeicherter Code-Entwurf liegt im Wiederherstellungsspeicher.
+2. Abmelden betätigen.
+3. Die Funktion leert den Speicher sofort und fordert erst danach CSRF/Logout an.
+4. CSRF-/Logout-Anfrage scheitert, beispielsweise wegen Netzwerkausfall oder 503.
+5. Der Aufrufer zeigt einen Abmeldefehler und bleibt in der angemeldeten Anwendung;
+   der vorher aufbewahrte Code ist trotzdem bereits unwiederbringlich gelöscht.
+
+**Ursache:** Die irreversible lokale Bereinigung erfolgt vor Bestätigung des
+Session-Endes. Ein erfolgloser Abmeldeversuch wird damit wie eine erfolgreiche
+Abmeldung behandelt, obwohl die Sitzung weiterbestehen kann.
+
+**Korrekturvorschlag:** Aufbewahrte Entwürfe erst bei bestätigtem Session-Ende bzw.
+explizitem Verwerfen bereinigen. Bei fehlgeschlagener Abmeldung den Entwurf und
+seinen Schutz erhalten. Erfolgreiche Abmeldung muss weiterhin verhindern, dass
+Daten aus dieser Sitzung in eine spätere Sitzung gelangen. Laufende Requests,
+aktive Editorinstanzen und deren Cleanup dürfen nach der Bereinigung keine
+alten Einträge wieder einstellen; diesen Lebenszyklus bei der Korrektur mitprüfen.
+
+**Abnahme:**
+
+- [ ] Netzwerkfehler bei CSRF oder Logout: Abmeldung schlägt fehl, aufbewahrter
+      vollständiger Code bleibt wiederherstellbar und geschützt.
+- [ ] HTTP-Fehler der Logout-Anfrage separat prüfen.
+- [ ] Erfolgreiche Abmeldung bereinigt die Daten zuverlässig.
+- [ ] Laufende Hintergrundspeicherung und späterer Editor-Cleanup stellen nach
+      erfolgreicher Abmeldung keine alten Sitzungseinträge wieder her.
+- [ ] Wiederanmeldung bzw. Nutzer-/Organisationswechsel übernimmt keine fremden
+      Entwürfe. Bestehende Scope-Trennung bleibt erhalten.
+- [ ] Vorhandenen positiven Clear-Test erhalten und negative Abmeldefälle ergänzen.
+
+**Unabhängiger Nachweis:** Temporäre Gegenprobe hält einen geänderten Entwurf
+unter `user-1:org-1|template-1`, führt die tatsächliche `signOutDesigner`-Funktion
+mit abgewiesenem Fetch (`offline`) aus und fängt den Fehler ab. Anschließend
+liefert der Speicher bereits `undefined` statt des aufbewahrten Entwurfs.
+
+### Selbst ausgeführte Prüfungen und Grenzen
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Designer Jest vollständig | 137 Suiten, 1538 Tests und ein Snapshot bestanden |
+| Designer TypeScript | bestanden |
+| Gemeinsame Dokumentationsprüfung | 137 Tests und alle gemeinsamen Checks bestanden |
+| `git diff --check` | bestanden |
+| Zusätzliche unabhängige Gegenproben | 2 fehlgeschlagen; 53 bestehende Harness-Tests bestanden |
+
+Die zwei temporären Tests wurden danach entfernt. Die korrigierende AI muss
+entsprechende dauerhafte Regressionstests ergänzen; die roten Gegenproben sind
+kein Fix-Nachweis. Keine neue Browser-, echte Backend-, Native- oder
+Betriebssystemprüfung in diesem Nachreview. Die früheren Browserbehauptungen
+aus Abschnitt 23 wurden nicht als eigene neue Ausführung übernommen.
+
+Keine Produktdateien dauerhaft geändert, kein Commit erstellt. Dieser Nachtrag
+ändert ausschließlich den Handoff; R-12/R-13 bleiben bis zur Korrektur und erneuten
+Prüfung offen.
+
+## 25. Umsetzung R-12 und R-13 — 2026-12-07
+
+**Status: R-12 und R-13 behoben und abgesichert; Nachreview offen. Nicht committet.**
+Ausgangsstand wie Abschnitt 24. Korrektur zu Abschnitt 23: Dort stand, Abmelden leere den
+Speicher „vor der Anfrage, also auch bei Netzfehler“. Genau das war der Fehler R-13.
+
+### R-12 — Schutz beim Schließen und Neuladen über den Editor hinaus
+
+`pvad-designer/src/components/CodeEditor/leftCodeDrafts.ts` hat jetzt einen eigenen
+`beforeunload`-Handler:
+
+- Er ist genau dann registriert, wenn Einträge existieren; das Register verwaltet `guard()` in
+  `keep`, `release` und `endSession`.
+- Beim Auslösen prüft er den tatsächlichen Zustand: Ein Eintrag mit noch nicht gespeicherten Quellen
+  oder einer laufenden Speicherung lässt den Browser nachfragen. Das gilt auf jeder Seite, auch
+  nachdem der Editor beendet ist.
+- Ein erfolgreich gespeicherter Eintrag entfernt sich selbst (`release`); ein wiederhergestellter
+  Eintrag gehört danach dem Editor, dessen eigener Handler bleibt.
+- Ohne Einträge ist der Handler wieder abgemeldet.
+- Der Editor-Handler für die aktive Eingabe, auch vor Ablauf des Debounce, bleibt unverändert.
+
+### R-13 — Leeren erst nach bestätigter Abmeldung
+
+`pvad-designer/src/auth/designerAuth.ts`, `signOutDesigner`:
+
+- `leftCodeDrafts.endSession()` steht jetzt **nach** erfolgreicher CSRF- und Logout-Anfrage.
+- Netzfehler oder HTTP-Fehler werfen vorher; die Einträge bleiben wiederherstellbar und geschützt.
+
+`endSession()` leert und erhöht einen Sitzungszähler:
+
+- Jeder Workspace merkt sich beim Öffnen seine Sitzung. Nach der Abmeldung legt sein Cleanup nichts
+  mehr ab (`keep` liefert dann einen losgelösten Eintrag, `isKept` ist falsch).
+- Eine noch laufende Hintergrundspeicherung sendet keine weiteren Quellen und stellt nichts wieder ein.
+- Die Trennung nach Nutzer, Organisation und Vorlage im Schlüssel bleibt unverändert.
+
+### Abnahme R-12
+
+- [x] Hintergrundspeicherung gescheitert, Editor verlassen: Ein `beforeunload` wird verhindert.
+      Vorher wurde geprüft, dass der Eintrag den vollständigen Entwurf enthält.
+- [x] Dasselbe für einen Entwurf ohne Vorlagen-ID und für einen ungelösten Konflikt (409).
+- [x] Laufende Hintergrundspeicherung ist geschützt bis zum Erfolg; danach gibt es keine Warnung mehr.
+- [x] Gespeicherte und bewusst verworfene Einträge („Use the saved version“) halten den Tab nicht
+      mehr auf; der letzte Eintrag hebt die Warnung auf.
+- [x] Zwei aufbewahrte Vorlagen: Das Speichern von `template-1` hebt den Schutz für `template-2` nicht auf.
+- [x] Aktive Editor-Eingaben vor Ablauf des Debounce: unverändert durch den bestehenden Test geschützt.
+- [x] Dauerhafte Tests über den Unmount hinaus. Echter Browserfall mit echtem Monaco: Speichern
+      scheitert (503), Zurück zur Galerie (kein Editor mehr), Tab schließen → Dialog `beforeunload`.
+
+### Abnahme R-13
+
+- [x] Netzwerkfehler (Fetch abgewiesen): Abmeldung scheitert, der Entwurf bleibt vollständig,
+      geschützt und beim Wiederöffnen wiederhergestellt.
+- [x] HTTP-Fehler der Logout-Anfrage (CSRF 200, Logout 503): der Entwurf bleibt.
+- [x] Erfolgreiche Abmeldung (CSRF 200, Logout 204): alles geleert, keine Warnung, kein Wiederherstellen.
+- [x] Nach erfolgreicher Abmeldung legt ein noch offener Editor beim Schließen nichts ab und sendet
+      nichts; eine laufende Speicherung stellt nichts wieder ein.
+- [x] Wiederanmeldung und Nutzer-/Organisationswechsel übernehmen nichts (bestehender Scope-Test
+      plus leere Wiederanmeldung).
+- [x] Der Positivtest bleibt; die Negativfälle sind ergänzt. Der frühere Test, der das Leeren auch
+      bei Netzfehler als richtig festschrieb, ist ersetzt.
+
+### Tests und Gegenproben
+
+- `codeWorkspace.test.tsx`: 8 neue Tests, insgesamt 60. Die echte `signOutDesigner` läuft mit
+  nachgebildeten Antworten.
+- Gegenprobe 1, Handler-Registrierung abgeschaltet: 5 rot, nämlich die vier R-12-Tests und
+  „failed sign-out keeps … protected“.
+- Gegenprobe 2, `endSession()` wieder vor der Anfrage: beide Abmelde-Fehlertests rot.
+- Gegenprobe 3, Sitzungsprüfung in `keep` entfernt: Zunächst blieb alles **grün**, weil eine
+  erfolgreiche Speicherung den Eintrag selbst wegräumte. Den Test habe ich verschärft (danach ist
+  keinerlei Speicherung erlaubt); jetzt ist er rot.
+- Browser: Der Test „browser Back and closing the tab … also after leaving the editor (real Monaco)“
+  besteht. In der Gegenprobe ohne Handler schließt sich der Tab ohne Dialog, der Test ist rot.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Designer TypeScript | bestanden |
+| Designer Jest vollständig | 137 Suiten, 1545 Tests bestanden |
+| Playwright mit Testdaten | 102 bestanden, 44 übersprungen |
+| Dokumentationsprüfung | 137 bestanden |
+| `git diff --check` | bestanden |
+
+### Grenzen
+
+- Aufbewahrter Code lebt weiterhin nur im Speicher des Tabs. Schließen und Neuladen fragen jetzt
+  immer, wenn etwas aussteht; eine dauerhafte Browserablage ist bewusst nicht gebaut.
+- `beforeunload` kann der Browser bei manchen Abläufen ignorieren (z. B. Absturz, Beenden über das
+  Betriebssystem, mobile Tab-Verwerfung). Das ist eine Plattformgrenze und nicht abgesichert.
+- Keine Prüfung gegen echtes Backend oder Live-Server.
+
+Commit oder Push nur auf gesonderten Auftrag des Nutzers.

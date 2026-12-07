@@ -3,6 +3,7 @@ import { mountHandbookGuides } from './handbook.js';
 import { manifest as handbookManifest, sources as handbookSources } from './handbook-content.js';
 import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
 import { renderPvadFooter } from '../../shared/footer.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
 import pvadReleaseManifest from '../../../product-metadata/pvad-releases.json';
@@ -4596,8 +4597,8 @@ document.querySelector('#app').innerHTML = `
     <header class="pvad-site-header">
       <div class="pvad-site-header__inner">
         <a class="pvad-brand" href="/" aria-label="PVADE Documentation home">
-          <span class="pvad-brand__mark">PVADE</span>
-          <span class="pvad-brand__name">PVADE <small>Documentation</small></span>
+          ${pvadeLogo({ className: 'docs-brand-logo' })}
+          <span class="pvad-brand__name docs-brand-name">Documentation</span>
         </a>
         <nav class="pvad-site-nav" aria-label="Primary navigation">
           <a href="${siteLinks.company}">Company</a>

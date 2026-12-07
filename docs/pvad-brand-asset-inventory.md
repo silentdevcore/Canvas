@@ -19,10 +19,10 @@ below for the current runtime assets and limits.
 | --- | --- | --- | --- |
 | Designer | `pvad-designer/index.html` | PVADE Designer | Superscript artwork; local browser/app icons |
 | Company | `websites/PVAD.Company/index.html` | PVADE Company | Text fallback |
-| Documentation | `websites/PVAD.Documentation/index.html` | PVADE Documentation | Text fallback |
+| Documentation | `websites/PVAD.Documentation/index.html` | PVADE Documentation | PVADE wordmark + "Documentation"; favicon |
 | Demo | `websites/PVAD.Demo/index.html` | PVADE Demo | Text fallback |
-| Account | `websites/PVAD.Account/index.html` | PVADE Account | Text fallback; noindex |
-| Admin | `websites/PVAD.Admin/index.html` | PVADE Admin | Text fallback; noindex |
+| Account | `websites/PVAD.Account/index.html` | PVADE Account | PVADE wordmark + "Account"; favicon; noindex |
+| Admin | `websites/PVAD.Admin/index.html` | PVADE Admin | PVADE wordmark + "Administration"; favicon; noindex |
 
 No application entrypoint references a web-app manifest or social-preview image.
 Document-fidelity, Legal and native-project manifests elsewhere in the repository
@@ -126,10 +126,20 @@ phone menu heading shows the p/s artwork, selected by an explicit `brand` proper
 
 The general app favicon and installation identity stay e-branded across routes.
 The existing manifest identity, scope, project launch handler and `.pvadp`/`.pvads`
-file associations are preserved. No maskable claim is added. Brand colors are
+file associations are preserved. Separate maskable icons (full-bleed navy, mark inside the 80 % safe circle, checked on the pixels by a test) are declared next to the `any` icons. Brand colors are
 Navy `#062D55` and Orange `#FF7900`; the installed app frame (`theme-color`,
 `theme_color`) uses the logo Navy; UI colors, including the UI orange, are unchanged. White/orange, black and white transparent wordmarks are also supplied.
 At 16 px the superscript remains small; product identity must not depend on it alone.
 
-No logo is inserted into customer documents or exports. Website branding outside
-Designer, OS installer/file-type packages and trademark clearance are not included.
+No logo is inserted into customer documents or exports. OS installer/file-type packages
+and trademark clearance are not included.
+
+## Account, Admin and Documentation — 2026-12-07
+
+These three sites show the PVADᵉ wordmark plus a plain name (Account, Administration,
+Documentation) in place of the former orange "PVADE" text tile; they get no product mark
+of their own. `websites/shared/brandLogo.js` renders the wordmark from
+`websites/shared/brand/` (light and dark variant). Favicon, ICO and Apple touch icon are in
+each site's `public/brand/`. All files are byte-identical copies of the Designer runtime
+files; `websites/shared/brand.test.js` checks that and the markup. Company and Demo keep the
+text tile, and `.pvad-brand__mark` in `shared/styles/layouts.css` stays for them.

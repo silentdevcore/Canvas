@@ -2,6 +2,7 @@ import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { extractCampaignContext } from '../../shared/campaignAttribution.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
 import { sanitizeReturnUrl } from '../../shared/returnUrl.js';
 import { appendSignedInSignal } from '../../shared/signedInSignal.js';
 import { accountLocale, accountLocales, setAccountLocale, tr } from './authI18n';
@@ -218,7 +219,7 @@ function authLayout(content: string, title: string, description: string): string
   return `
     <main class="account-auth-shell">
       <section class="account-brand-panel" aria-label="PVADE">
-        <a class="account-brand" href="${siteLinks.company}"><span>PVADE</span> PVADE</a>
+        <a class="account-brand" href="${siteLinks.company}">${pvadeLogo({ background: 'dark', alt: 'PVADE' })}</a>
         <div>
           <p class="pvad-kicker">${tr('customerAccount')}</p>
           <h1>${title}</h1>

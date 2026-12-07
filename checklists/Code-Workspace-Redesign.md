@@ -52,8 +52,22 @@ Status: implemented 2026-12-06, uncommitted. Design boards: CodeToday, CodeWorks
   - Toolbar test: the round trip Design → Code → "Edit in 'PDF with Code'" → ← Design keeps the draft.
 
 ## Later
-- [ ] Other ways out of the workspace (sidebar, browser Back, closing the tab) do not use the save-before-leaving step yet (← to the gallery does since handoff section 19).
-
+- [x] Other ways out of the workspace (sidebar, browser Back, closing the tab). First version 2026-12-07 was
+  marked done too early (handoff section 22: R-10 failed saves were lost, R-11 reopening showed stale code).
+  Completed with handoff section 23:
+  - Leaving inside the app keeps unsaved code per user, organization and template in this tab's memory
+    (`leftCodeDrafts.ts`, nothing in browser storage) and stores it in the background.
+  - A failed save stays kept. Opening the template again restores it: stored again automatically when the server
+    revision is unchanged, otherwise (409 or another save since) the person chooses "Keep my code" or
+    "Use the saved version"; until then nothing is stored over the other version, also not by ←.
+  - Without a template the code comes back in the next new code document and can be discarded.
+  - Opening again while the save runs waits for it ("Saving the changes from your last visit …"), then loads.
+  - Closing or reloading the tab: the browser asks first. Limit: kept code lives only as long as the tab;
+    leaving inside the app still cannot be stopped (BrowserRouter has no blocker), it is made recoverable instead.
+  - Kept code also makes closing or reloading the tab ask after the editor is gone (handoff section 25, R-12).
+  - Only a confirmed sign-out drops kept code; a failed sign-out keeps it (R-13). An editor or save from the
+    ended session puts nothing back.
+  - Tests: 17 recovery tests (incl. R-12/R-13) plus 7 leave tests in `codeWorkspace.test.tsx`, real-Monaco browser test with a failed save and closing the tab from the gallery.
 - [ ] Conflict state with "Load other version / Keep mine / Show differences" (today the status shows "Conflict" and the next comparison is blocked).
 - [ ] Abort for long runs (needs an AbortSignal in `executeCodeDraft`).
 - [ ] Problems for local JSON errors with a line number (today the syntax marker only appears in the editor).

@@ -5,7 +5,7 @@ body { min-width: 320px; background: #f4f6f9; }
 .account-auth-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, .85fr) minmax(480px, 1.15fr); }
 .account-brand-panel { display: flex; min-height: 100vh; flex-direction: column; justify-content: space-between; gap: var(--pvad-space-10); padding: clamp(40px, 7vw, 96px); color: #fff; background: #132033; }
 .account-brand { display: inline-flex; align-items: center; gap: var(--pvad-space-3); color: inherit; font-weight: 800; }
-.account-brand > span { display: inline-grid; width: 58px; height: 40px; flex-shrink: 0; place-items: center; color: #fff; background: var(--pvad-color-brand-600); border-radius: var(--pvad-radius-md); font-size: var(--pvad-text-sm); }
+.account-brand .pvade-logo { display: block; width: auto; height: 30px; flex-shrink: 0; }
 .account-brand-panel .pvad-kicker { color: #9ac9fa; }
 .account-brand-panel h1 { max-width: 620px; margin: var(--pvad-space-3) 0; font-size: var(--pvad-text-4xl); letter-spacing: 0; }
 .account-brand-panel p { max-width: 580px; color: #c5d0de; font-size: var(--pvad-text-lg); }
@@ -73,7 +73,8 @@ body { min-width: 320px; background: #f4f6f9; }
 @media (max-width: 900px) {
   .account-app-shell { grid-template-columns: 1fr; }
   .account-mobile-bar { display: flex; align-items: center; gap: var(--pvad-space-3); min-height: 60px; padding: 0 var(--pvad-space-4); background: #fff; border-bottom: 1px solid var(--pvad-color-border); position: sticky; top: 0; z-index: 15; }
-  .account-mobile-brand { color: var(--pvad-color-ink); font-weight: 800; }
+  .account-mobile-brand { display: inline-flex; align-items: center; gap: var(--pvad-space-2); color: var(--pvad-color-ink); font-weight: 800; }
+  .account-mobile-brand .pvade-logo { display: block; width: auto; height: 22px; }
   .account-menu-button { padding: var(--pvad-space-2) var(--pvad-space-3); color: var(--pvad-color-text); font-weight: 700; background: #fff; border: 1px solid var(--pvad-color-border); border-radius: var(--pvad-radius-md); cursor: pointer; }
   .account-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 30; width: min(84vw, 300px); transform: translateX(-100%); transition: transform var(--pvad-transition-normal); }
   .account-sidebar--open { transform: translateX(0); }

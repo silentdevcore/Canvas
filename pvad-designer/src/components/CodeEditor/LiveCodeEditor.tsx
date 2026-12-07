@@ -1,6 +1,6 @@
 import { validateDocumentLayers } from '@/utils/layerTree';
 import { displayDiagnosticCode, displaySystemMessage } from '@/utils/presentation';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import {
@@ -43,6 +43,8 @@ import {
   type CodeWorkspaceComparison,
   type DraftStatus,
 } from '@/services/codeWorkspaceApi';
+import { notify } from '@/notifications/toast';
+import { leftCodeDraftKey, leftCodeDrafts } from './leftCodeDrafts';
 import '../../styles/code-workspace.css';
 
 const LEGACY_STORAGE_KEY = 'pvad-code-editor-draft-v2';
@@ -84,7 +86,20 @@ interface Props {
    * reported yet) and resolves once the server has them. It rejects, keeping the drafts, when saving fails.
    */
   flushRef?: React.MutableRefObject<(() => Promise<void>) | null>;
+  /**
+   * Signed-in user and organization. Code left unsaved is kept per scope and template while the tab
+   * stays open, so it is only ever offered back to the same person in the same organization.
+   */
+  draftScope?: string;
 }
+
+/** Code from an earlier visit that is offered back, and what the person can do with it. */
+type RestoreNotice = {
+  kind: 'retry' | 'conflict' | 'unsaved';
+  sources: CodeLanguage[];
+  /** What the server holds for those sources, for "Use the saved version". */
+  server: Partial<Record<CodeLanguage, string>>;
+};
 
 function parseAndValidate(raw: string, t: TFunction): { validation: ValidationResult; parsed: ParsedDesign | null } {
   if (!raw.trim()) return { validation: { valid: false, errors: [] }, parsed: null };
@@ -258,12 +273,21 @@ function MenuButton({ label, icon, className, disabled, iconOnly, children }: {
 
 export default function LiveCodeEditor({
   onBack, templateId, templateRevision = 0, initialDesign, onApply, onBeforeCompare, headerStart, onSaveTemplate, flushRef,
+  draftScope = 'local',
 }: Props) {
   const { t } = useTranslation('codeEditor');
   const readOnlyViewport = useReadOnlyViewport();
   const [language, setLanguage] = useState<CodeLanguage>('json');
-  const [drafts, setDrafts] = useState<Record<CodeLanguage, string>>({ ...EMPTY_DRAFTS, json: JSON.stringify(initialDesign, null, 2) });
-  const [statuses, setStatuses] = useState<Record<CodeLanguage, DraftStatus>>(EMPTY_STATUS);
+  // Code left unsaved by an earlier visit of this workspace in this tab (see leftCodeDrafts).
+  const [startEntry] = useState(() => leftCodeDrafts.get(leftCodeDraftKey(draftScope, templateId)));
+  // The signed-in session this visit belongs to; after a sign-out its code is not kept any more.
+  const [session] = useState(() => leftCodeDrafts.session());
+  const [drafts, setDrafts] = useState<Record<CodeLanguage, string>>(() => ({ ...EMPTY_DRAFTS, json: JSON.stringify(initialDesign, null, 2), ...startEntry?.texts }));
+  const [statuses, setStatuses] = useState<Record<CodeLanguage, DraftStatus>>(() => (templateId || !startEntry ? EMPTY_STATUS
+    : { ...EMPTY_STATUS, ...Object.fromEntries(Object.keys(startEntry.texts).map(source => [source, 'Modified'])) }));
+  const [restoreNotice, setRestoreNotice] = useState<RestoreNotice | null>(() => (!templateId && startEntry
+    ? { kind: 'unsaved', sources: Object.keys(startEntry.texts) as CodeLanguage[], server: {} } : null));
+  const [waitingForLeftSave, setWaitingForLeftSave] = useState(false);
   const [workspaceRevision, setWorkspaceRevision] = useState(0);
   const [baseTemplateRevision, setBaseTemplateRevision] = useState(templateRevision);
   const [persisted, setPersisted] = useState(false);
@@ -312,7 +336,13 @@ export default function LiveCodeEditor({
   busyRef.current = busy;
   // Before a template exists nothing is on the server; edits are measured against what the workspace
   // started with, and carried into the workspace once "Save template" has given it an id.
-  const startSources = useRef<Record<CodeLanguage, string>>({ ...EMPTY_DRAFTS, json: JSON.stringify(initialDesign, null, 2) });
+  // With a template, code restored from an earlier visit is the starting point and is compared with the
+  // server once it has loaded; without one, it stays an unsaved edit against the design.
+  const startSources = useRef<Record<CodeLanguage, string>>({ ...EMPTY_DRAFTS, json: JSON.stringify(initialDesign, null, 2), ...(templateId ? startEntry?.texts : {}) });
+  const statusesRef = useRef(statuses);
+  statusesRef.current = statuses;
+  const restoreConflict = useRef(false);
+  restoreConflict.current = restoreNotice?.kind === 'conflict';
   const hadServerWorkspace = useRef(false);
   /** The current text of a source; the active one is read from the editor, so unreported keystrokes count. */
   const textOf = (source: CodeLanguage) => (source === languageRef.current
@@ -350,16 +380,40 @@ export default function LiveCodeEditor({
     try { setLegacyDraft(localStorage.getItem(LEGACY_STORAGE_KEY)); } catch { /* storage unavailable */ }
     if (!templateId) { setBusy(null); return; }
     const controller = new AbortController();
+    const key = leftCodeDraftKey(draftScope, templateId);
+    const pending = leftCodeDrafts.get(key);
     setBusy('loading');
-    getCodeWorkspace(templateId, controller.signal).then(workspace => {
-      // Code written before the template was saved stays and is then stored like any other change.
+    // Changes from an earlier visit that are still being saved are waited for, so this visit starts from them.
+    if (pending?.saving) setWaitingForLeftSave(true);
+    (pending?.saving ? pending.settled : Promise.resolve()).then(() => {
+      if (controller.signal.aborted) return null;
+      setWaitingForLeftSave(false);
+      return getCodeWorkspace(templateId, controller.signal);
+    }).then(workspace => {
+      if (!workspace) return;
+      // Code written before the template was saved (or while this visit waited) stays and is then stored.
       const carried = hadServerWorkspace.current ? [] : LANGUAGES.filter(item => textOf(item) !== startSources.current[item]);
       const local = Object.fromEntries(carried.map(item => [item, textOf(item)])) as Partial<Record<CodeLanguage, string>>;
+      // Still kept after waiting: the earlier visit could not store it. It comes back instead of the server text.
+      const left = hadServerWorkspace.current ? undefined : leftCodeDrafts.get(key);
+      let restored: CodeLanguage[] = [];
+      let safe = false;
+      if (left) {
+        leftCodeDrafts.release(key, left);
+        restored = (Object.keys(left.texts) as CodeLanguage[])
+          .filter(item => !carried.includes(item) && left.texts[item] !== sourceOf(workspace, item));
+        for (const item of restored) local[item] = left.texts[item];
+        // Saved again automatically only when nobody stored another version since; otherwise the person decides.
+        safe = !left.conflict && left.baseRevision === workspace.revision;
+      }
       hadServerWorkspace.current = true;
       setDrafts({ json: workspace.json.source, csharpModel: workspace.cSharpModel.source, csharpPdf: workspace.cSharpPdf.source, csharpBase64: workspace.cSharpBase64.source, ...local });
       serverSources.current = Object.fromEntries(LANGUAGES.map(item => [item, sourceOf(workspace, item)]));
       setStatuses({ json: 'Saved', csharpModel: workspace.cSharpModel.source ? 'Saved' : 'Outdated', csharpPdf: workspace.cSharpPdf.source ? 'Saved' : 'Outdated', csharpBase64: workspace.cSharpBase64.source ? 'Saved' : 'Outdated',
-        ...Object.fromEntries(carried.map(item => [item, 'Modified'])) });
+        ...Object.fromEntries(carried.map(item => [item, 'Modified'])),
+        ...Object.fromEntries(restored.map(item => [item, safe ? 'Modified' : 'Conflict'])) });
+      setRestoreNotice(restored.length ? { kind: safe ? 'retry' : 'conflict', sources: restored,
+        server: Object.fromEntries(restored.map(item => [item, sourceOf(workspace, item)])) } : null);
       setWorkspaceRevision(workspace.revision);
       setBaseTemplateRevision(workspace.baseTemplateRevision);
       setPersisted(workspace.persisted);
@@ -369,7 +423,7 @@ export default function LiveCodeEditor({
       setPdfSource(null);
       setEditorKey(value => value + 1);
     }).catch(cause => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : String(cause)); })
-      .finally(() => { if (!controller.signal.aborted) setBusy(null); });
+      .finally(() => { if (!controller.signal.aborted) { setBusy(null); setWaitingForLeftSave(false); } });
     return () => controller.abort();
   }, [templateId]);
 
@@ -589,6 +643,8 @@ export default function LiveCodeEditor({
    * Waits for a running save, reset or apply first; repeats while input keeps arriving during saving.
    */
   const flushDrafts = async () => {
+    // Restored code competes with another stored version: storing it now would overwrite that unasked.
+    if (restoreConflict.current) throw new Error(t('restore.decideFirst'));
     if (!templateId) {
       // Nowhere to store it yet: never report unsaved code as saved; the person stays and saves the template.
       if (LANGUAGES.some(source => textOf(source) !== startSources.current[source])) throw new Error(t('leave.saveTemplateFirst'));
@@ -626,6 +682,133 @@ export default function LiveCodeEditor({
     flushRef.current = flushDrafts;
     return () => { flushRef.current = null; };
   });
+
+  /**
+   * Sources whose text is not stored yet. Before the server workspace has loaded, only edits against the
+   * starting text count, because nothing on the server can be compared yet.
+   */
+  const unsavedSources = () => (templateId && hadServerWorkspace.current
+    ? LANGUAGES.filter(source => textOf(source) !== (serverSources.current[source] ?? ''))
+    : LANGUAGES.filter(source => textOf(source) !== startSources.current[source]));
+  const unsavedRef = useRef(unsavedSources);
+  unsavedRef.current = unsavedSources;
+
+  // Closing or reloading the tab cannot wait for a save: the browser asks first while code is unsaved.
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (unsavedRef.current().length === 0) return;
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, []);
+
+  /**
+   * Leaving inside the app (sidebar, browser Back, header links) unmounts the workspace without asking.
+   * The texts are taken while the editor still exists and kept outside the component for this tab
+   * (`leftCodeDrafts`), then stored in the background. Whatever cannot be stored stays kept and is
+   * offered back when the same template is opened again; a visit opened meanwhile waits for the save.
+   */
+  const leaveRef = useRef<() => void>(() => {});
+  leaveRef.current = () => {
+    const unsaved = unsavedSources();
+    if (unsaved.length === 0) return;
+    const key = leftCodeDraftKey(draftScope, templateId);
+    const texts = Object.fromEntries(unsaved.map(source => [source, textOf(source)])) as Partial<Record<CodeLanguage, string>>;
+    const loaded = Boolean(templateId) && hadServerWorkspace.current;
+    const entry = leftCodeDrafts.keep(key, texts, loaded ? revisionRef.current : null, session);
+    if (!leftCodeDrafts.isKept(key, entry)) return; // the session has ended (signed out)
+    if (!loaded) {
+      notify.info(t(templateId ? 'leave.kept' : 'leave.keptUnsaved'));
+      return;
+    }
+    if (entry.conflict || restoreConflict.current || unsaved.some(source => statusesRef.current[source] === 'Conflict')) {
+      // Another version is stored: keep this one for a decision instead of overwriting it.
+      entry.conflict = true;
+      notify.warning(t('leave.keptConflict'));
+      return;
+    }
+    if (entry.saving) return; // the running save also takes these newer texts
+    const id = templateId!;
+    entry.saving = true;
+    entry.settled = (async () => {
+      // A save of this visit that is already running finishes first; its revision is the base for the next one.
+      while (saving.current) await new Promise(resolve => window.setTimeout(resolve, 50));
+      saving.current = true;
+      entry.baseRevision = revisionRef.current;
+      try {
+        for (let source = Object.keys(entry.texts)[0] as CodeLanguage | undefined; source; source = Object.keys(entry.texts)[0] as CodeLanguage | undefined) {
+          if (!leftCodeDrafts.isKept(key, entry)) return; // signed out meanwhile: nothing more is sent
+          const text = entry.texts[source]!;
+          const workspace = await saveCodeDraft(id, entry.baseRevision!, source, text);
+          entry.baseRevision = workspace.revision;
+          revisionRef.current = workspace.revision;
+          serverSources.current[source] = text;
+          if (entry.texts[source] === text) delete entry.texts[source];
+        }
+        leftCodeDrafts.release(key, entry);
+      } catch (cause: any) {
+        entry.conflict = cause?.status === 409;
+        entry.error = cause instanceof Error ? cause.message : String(cause);
+        notify.error(t(entry.conflict ? 'leave.backgroundConflict' : 'leave.backgroundSaveFailed', { message: entry.error }));
+      } finally { saving.current = false; entry.saving = false; }
+    })();
+  };
+  // A layout cleanup runs before the editor below is disposed, so its latest text can still be read.
+  useLayoutEffect(() => () => leaveRef.current(), []);
+
+  // Without a template the restored code now belongs to this visit; leaving again keeps it again.
+  useEffect(() => {
+    if (templateId || !startEntry) return;
+    leftCodeDrafts.release(leftCodeDraftKey(draftScope, templateId), startEntry);
+    if (startEntry.texts.json !== undefined) setPreviewDesign(parseAndValidate(startEntry.texts.json, t).parsed);
+  }, []);
+
+  // Restored code that is safe to store (same server revision as when it was left) is stored right away,
+  // for every restored source, not only the one that is open.
+  const retried = useRef(false);
+  useEffect(() => {
+    if (restoreNotice?.kind !== 'retry' || retried.current || busy || saving.current) return;
+    retried.current = true;
+    void flushDrafts().catch(() => { /* the error banner and statuses already say what happened */ });
+  }, [restoreNotice, busy]);
+  // The notice goes once everything it restored is stored.
+  useEffect(() => {
+    if (restoreNotice && restoreNotice.kind !== 'conflict' && restoreNotice.sources.every(source => statuses[source] === 'Saved'))
+      setRestoreNotice(null);
+  }, [restoreNotice, statuses]);
+
+  const showRestored = (texts: Partial<Record<CodeLanguage, string>>) => {
+    setDrafts(current => ({ ...current, ...texts }));
+    if (texts.json !== undefined) setPreviewDesign(parseAndValidate(texts.json, t).parsed);
+    setEditorKey(value => value + 1);
+  };
+  /** Conflict: the restored code wins over the other stored version, on the person's explicit decision. */
+  const keepRestored = () => {
+    if (!restoreNotice) return;
+    const sources = restoreNotice.sources;
+    restoreConflict.current = false;
+    setRestoreNotice({ ...restoreNotice, kind: 'retry' });
+    setStatuses(current => ({ ...current, ...Object.fromEntries(sources.map(source => [source, 'Modified'])) }));
+    void flushDrafts().catch(() => { /* shown in the error banner */ });
+  };
+  /** The stored version wins; the restored code is dropped. */
+  const useStoredVersion = () => {
+    if (!restoreNotice) return;
+    const texts = restoreNotice.server;
+    showRestored(texts);
+    setStatuses(current => ({ ...current, ...Object.fromEntries(restoreNotice.sources.map(source =>
+      [source, source === 'json' || texts[source] ? 'Saved' : 'Outdated'])) }));
+    setRestoreNotice(null);
+  };
+  /** Without a template: back to what the workspace started with. */
+  const discardRestored = () => {
+    if (!restoreNotice) return;
+    showRestored(Object.fromEntries(restoreNotice.sources.map(source => [source, startSources.current[source]])));
+    setStatuses(current => ({ ...current, ...Object.fromEntries(restoreNotice.sources.map(source => [source, EMPTY_STATUS[source]])) }));
+    setRestoreNotice(null);
+  };
 
   const insertStarter = (key: StarterKey) => {
     const json = JSON.stringify(STARTER_TEMPLATES[key], null, 2);
@@ -804,7 +987,16 @@ export default function LiveCodeEditor({
     </aside>}
     {pendingApply && <CodeApplyReview review={pendingApply} busy={!!busy}
       onConfirm={() => void confirmApply()} onCancel={() => setPendingApply(null)} />}
-    {busy && busy !== 'saving' && <div className="lce-progress" role="status"><i aria-hidden="true" />{t(`busy.${busy}`)}</div>}
+    {waitingForLeftSave
+      ? <div className="lce-progress" role="status"><i aria-hidden="true" />{t('restore.waiting')}</div>
+      : busy && busy !== 'saving' && <div className="lce-progress" role="status"><i aria-hidden="true" />{t(`busy.${busy}`)}</div>}
+    {restoreNotice && <aside className={`lce-banner lce-restore ${restoreNotice.kind === 'conflict' ? 'is-warning' : 'is-info'}`} role="status">
+      <FiRotateCcw aria-hidden="true" />
+      <span>{t(`restore.${restoreNotice.kind}`, { sources: restoreNotice.sources.map(source => t(languageLabelKey(source))).join(', ') })}</span>
+      {!readOnlyViewport && restoreNotice.kind === 'conflict' && <button type="button" className="lce-btn is-primary" onClick={keepRestored}>{t('restore.keepMine')}</button>}
+      {!readOnlyViewport && restoreNotice.kind !== 'unsaved' && <button type="button" className="lce-btn" onClick={useStoredVersion}>{t('restore.useSaved')}</button>}
+      {!readOnlyViewport && restoreNotice.kind === 'unsaved' && <button type="button" className="lce-btn" onClick={discardRestored}>{t('restore.discard')}</button>}
+    </aside>}
     {error && <div className="code-workspace-error lce-banner is-error" role="alert">{displaySystemMessage(error)}</div>}
 
     {pendingConversion && conversionDiff && <ReviewDialog labelId="code-convert-title" onCancel={() => setPendingConversion(null)} className="lce-convert-review">

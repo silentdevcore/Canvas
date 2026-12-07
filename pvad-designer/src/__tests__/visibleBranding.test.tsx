@@ -161,11 +161,15 @@ describe('Admin diagnostic rendering', () => {
   test('login notices project API diagnostics without changing state', () => {
     const app = document.createElement('div'); document.body.appendChild(app);
     const state = { notice: message };
-    const page = functions(admin, ['escapeHtml', 'renderLogin'], { app, state, handleLogin: jest.fn() });
+    const pvadeLogo = ({ alt = '' } = {}) => `<img class="pvade-logo" src="/brand/pvade.svg" alt="${alt}">`;
+    const page = functions(admin, ['escapeHtml', 'renderLogin'], { app, state, handleLogin: jest.fn(), pvadeLogo });
     try {
       page.renderLogin();
       expect(app.querySelector('[role="status"]')?.textContent).toBe(shown);
-      expect(app.querySelector('img')).toBeNull();
+      // Only the PVADE wordmark is an image; markup inside the notice must never become one.
+      expect(app.querySelectorAll('img:not(.pvade-logo)')).toHaveLength(0);
+      expect(app.querySelectorAll('img.pvade-logo')).toHaveLength(1);
+      expect(app.querySelector('[role="status"] img')).toBeNull();
       expect(state.notice).toBe(message);
     } finally { app.remove(); }
   });

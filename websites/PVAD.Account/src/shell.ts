@@ -1,4 +1,5 @@
 import { siteLinks } from '../../shared/siteLinks.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
 import { pvadCommit, pvadVersion } from '../../shared/buildInfo.js';
 import type { UserInfo } from './api';
 import { accountPermissions, hasAccountPermission, type AccountPermission } from './permissions';
@@ -47,7 +48,7 @@ export function renderShell(app: HTMLElement, content: string, title: string, us
     <div class="account-app-shell">
       <div class="account-sidebar-backdrop" id="account-sidebar-backdrop"></div>
       <aside class="account-sidebar" id="account-sidebar">
-        <a class="account-brand" href="/dashboard"><span>PVADE</span> Account</a>
+        <a class="account-brand" href="/dashboard">${pvadeLogo({ background: 'dark', alt: 'PVADE' })} Account</a>
         <nav class="account-navigation" id="account-navigation" aria-label="Account">${renderNavigation(user)}</nav>
         <div class="account-sidebar-footer">
           ${user.organizations.length > 1 ? `
@@ -68,7 +69,7 @@ export function renderShell(app: HTMLElement, content: string, title: string, us
       <div class="account-workspace">
         <header class="account-mobile-bar">
           <button class="account-menu-button" id="account-menu-button" type="button" aria-controls="account-navigation" aria-expanded="false">Menu</button>
-          <a class="account-mobile-brand" href="/dashboard">PVADE Account</a>
+          <a class="account-mobile-brand" href="/dashboard">${pvadeLogo({ alt: 'PVADE' })} Account</a>
         </header>
         <main class="account-content" id="account-content" tabindex="-1">${content}</main>
       </div>

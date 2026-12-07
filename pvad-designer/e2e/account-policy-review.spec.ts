@@ -3395,6 +3395,95 @@ for (const variant of ['720 px', 'no design right'] as const) {
   });
 }
 
+test('PDF with Code: browser Back and closing the tab do not lose unsaved code, also after leaving the editor (real Monaco)', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Code is read only on phones; this covers the editable widths.');
+  await fixture(page, true);
+  const id = '99999999-9999-9999-9999-999999999999';
+  const template = { id, name: 'Leave south', category: 'invoice', description: '',
+    pages: [{ id: 'page-1', elements: [{ id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: 'Invoice' }] }],
+    sharedElements: [], data: {} };
+  const design = { template, pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+  const canonical = { ...template, pageSettings: design.pageSettings };
+  const workspace = (revision: number, json: string) => ({
+    id: 'w', templateId: id, revision, baseTemplateRevision: 3, persisted: true, json: { source: json, checksum: 'x' },
+    cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: '', checksum: '' }, cSharpBase64: { source: '', checksum: '' },
+    canonicalDesign: canonical, sourceMap: [], canonicalChecksum: 'x' });
+  const saves: { revision: number; source: string }[] = [];
+  let failNext = false;
+  let stored = JSON.stringify(canonical, null, 2), revision = 1;
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+    const url = new URL(route.request().url()).pathname;
+    if (url.endsWith('code-workspace') && route.request().method() === 'PUT') {
+      const body = route.request().postDataJSON() as { revision: number; source: string };
+      if (failNext) { failNext = false; return route.fulfill({ status: 503, json: { title: 'Service unavailable' } }); }
+      saves.push(body);
+      stored = body.source; revision = body.revision + 1;
+      return route.fulfill({ json: workspace(revision, stored) });
+    }
+    if (url.endsWith('code-workspace')) return route.fulfill({ json: workspace(revision, stored) });
+    return route.fulfill({ json: { id, name: template.name, description: '', status: 'Draft', revision: 3, designDocument: design,
+      checksum: 's', schemaVersion: '1.0', designerVersion: '1.1.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] } });
+  });
+  const editorText = () => page.evaluate(() => (window as any).monaco.editor.getEditors()[0].getValue() as string);
+  const openInApp = async () => {
+    // Arrive inside the app, so that browser Back stays inside it as well.
+    await page.evaluate(path => { window.history.pushState({}, '', path); window.dispatchEvent(new PopStateEvent('popstate')); },
+      `/pdf/create?templateId=${id}&mode=code`);
+    await expect.poll(() => page.evaluate(() => Boolean((window as any).monaco?.editor.getEditors()[0])), { timeout: 15000 }).toBe(true);
+    await expect(page.getByText('Loading the code workspace …')).toHaveCount(0);
+  };
+  const upToDate = () => expect(page.getByRole('tablist', { name: 'Code sources' }).getByRole('tab', { name: /JSON design/ })).toContainText('Up to date');
+  const typeMarker = async (marker: string) => {
+    await expect(async () => {
+      await page.locator('.monaco-editor').first().click({ position: { x: 200, y: 40 } });
+      await expect(page.locator('.monaco-editor.focused')).toHaveCount(1, { timeout: 500 });
+    }).toPass({ timeout: 10000 });
+    await page.keyboard.press('End');
+    await page.keyboard.type(` "${marker}"`);
+    expect(await editorText()).toContain(marker);
+  };
+
+  // Browser Back straight after a keystroke, long before the two-second autosave.
+  await page.goto(`${designer}/pdf/template`);
+  await openInApp();
+  await upToDate();
+  await typeMarker('Back right away');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/pdf\/template/);
+  await expect.poll(() => saves.length).toBe(1);
+  expect(saves[0].source).toContain('Back right away');
+  await expect(page.locator('.pvad-toast')).toHaveCount(0);
+
+  // The background save fails: the draft is kept, comes back when the template is opened again and is stored then.
+  await openInApp();
+  await upToDate();
+  await typeMarker('Kept after failure');
+  failNext = true;
+  await page.goBack();
+  await expect(page).toHaveURL(/\/pdf\/template/);
+  await expect(page.locator('.pvad-toast')).toContainText('could not be saved');
+  expect(saves).toHaveLength(1);
+  await openInApp();
+  await expect.poll(editorText).toContain('Kept after failure');
+  await expect.poll(() => saves.length).toBe(2);
+  expect(saves[1].source).toContain('Kept after failure');
+  await upToDate();
+
+  // R-12: the save fails again and the editor is already gone (gallery open). Closing the tab still asks,
+  // because the kept draft is unsaved. (Closing from inside the editor is covered by the unit tests.)
+  await typeMarker('Kept on the gallery');
+  failNext = true;
+  await page.goBack();
+  await expect(page).toHaveURL(/\/pdf\/template/);
+  await expect(page.locator('.monaco-editor')).toHaveCount(0);
+  await expect(page.locator('.pvad-toast').last()).toContainText('could not be saved');
+  const asked = page.waitForEvent('dialog');
+  await page.close({ runBeforeUnload: true });
+  const dialog = await asked;
+  expect(dialog.type()).toBe('beforeunload');
+  await dialog.dismiss();
+});
+
 test('PDF with Code: without a saved template, back to the gallery keeps the code until the template is saved', async ({ page }) => {
   test.skip(Boolean(test.info().project.use.isMobile), 'Code is read only on phones; this covers the editable widths.');
   await fixture(page, true);

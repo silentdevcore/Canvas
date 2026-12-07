@@ -2,6 +2,7 @@ import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { pvadCommit, pvadVersion } from '../../shared/buildInfo.js';
 import { siteLinks } from '../../shared/siteLinks.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
 import { getStatusDefinition } from '../../shared/statusPages.ts';
 import pvadReleaseManifest from '../../../product-metadata/pvad-releases.json';
 import { displayDiagnosticCode, displaySystemMessage, presentRelease } from '../../shared/diagnosticPresentation.ts';
@@ -283,8 +284,7 @@ function renderLogin() {
   app.innerHTML = `
     <main class="admin-login-shell">
       <section class="admin-login-brand" aria-label="PVADE">
-        <div class="admin-brand-mark">PVADE</div>
-        <p class="pvad-kicker">PVADE</p>
+        ${pvadeLogo({ background: 'dark', alt: 'PVADE', className: 'admin-brand-logo' })}
         <h1>Administration</h1>
         <p>Secure access for authorized PVADE operators and organization administrators.</p>
         <dl class="admin-login-context">
@@ -333,8 +333,8 @@ function publicActionPage(kind) {
   return `
     <main class="admin-public-shell">
       <form class="admin-login-form admin-public-form" id="public-action-form">
-        <div class="admin-brand-mark">PVADE</div>
-        <div><p class="pvad-kicker">PVADE</p><h1>${title}</h1></div>
+        ${pvadeLogo({ alt: 'PVADE', className: 'admin-brand-logo' })}
+        <div><p class="pvad-kicker">Administration</p><h1>${title}</h1></div>
         <div class="admin-alert admin-alert--error" id="public-action-error" hidden></div>
         <div class="admin-alert admin-alert--success" id="public-action-success" hidden></div>
         ${emailChange ? `<p>Confirm the new email address for your PVADE account.</p><input name="token" type="hidden" value="${escapeHtml(token)}">` : resetRequest ? `
@@ -437,8 +437,8 @@ function renderShell(content, title) {
     <div class="admin-app-shell">
       <aside class="admin-sidebar" id="admin-sidebar">
         <div class="admin-sidebar-brand">
-          <span class="admin-brand-mark">PVADE</span>
-          <span><strong>PVADE</strong><small>Administration</small></span>
+          ${pvadeLogo({ background: 'dark', alt: 'PVADE', className: 'admin-brand-logo' })}
+          <span><strong>Administration</strong></span>
         </div>
         <nav class="admin-navigation" aria-label="Administration">${renderNavigation()}</nav>
         <div class="admin-sidebar-footer">

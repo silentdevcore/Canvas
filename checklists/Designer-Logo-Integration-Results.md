@@ -94,7 +94,11 @@ Auf Nutzerentscheidung nach dem Befund in der Design-Datei (Tafel „Logo: Befun
 - App-Rahmenfarbe `theme-color` / `theme_color`: Türkis `#087f73` → Navy `#062D55`.
 - `HubSidebar`: Marke über die Eigenschaft `brand="pdf" | "spreadsheet"` statt über den
   Vergleich `title === 'PVADP'`.
-- Unverändert bewusst: UI-Orange `#D97706`, 16-px-Favicon, kein `maskable`-Icon (später).
+- Unverändert bewusst: UI-Orange `#D97706`, 16-px-Favicon.
+- 2026-12-07: eigene `maskable`-Icons (192/512, Quelle `public/brand/pvade-maskable.svg`). Navy bis zum Rand,
+  P und e vollständig im sicheren Kreis (80 % Durchmesser; gemessen 196,8 von 204,8 px Radius bei 512 px).
+  Die bisherigen Icons bleiben `any`. Ein Test liest die PNG-Pixel und prüft den sicheren Kreis
+  (Gegenprobe mit dem alten Icon: Radius 282 px, rot).
 
 Prüfungen: TypeScript; neue Jest-Datei `designerLogoPlacement.test.tsx` (4 Tests, Gegenprobe
 mit altem Stand: 2 rot); Browser-Logo-Test um „ein Bild in der Kopfzeile, keins in den

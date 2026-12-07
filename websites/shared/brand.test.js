@@ -124,3 +124,37 @@ test('Company HTML metadata uses current branding on every page, not only the ro
   }
   inspect(new URL('../PVAD.Company/', import.meta.url));
 });
+
+test('Account, Admin and Documentation show the approved PVADE wordmark, not a text tile', async () => {
+  const { pvadeLogo } = await import('./brandLogo.js');
+  for (const background of ['light', 'dark']) {
+    const html = pvadeLogo({ background, alt: 'PVADE' });
+    const src = html.match(/src="([^"]+)"/)[1];
+    assert.ok(fs.existsSync(new URL(src)), src);
+    assert.match(html, /alt="PVADE"/);
+    assert.match(html, /width="1860" height="520"/);
+  }
+  assert.match(pvadeLogo(), /alt=""/, 'decorative unless a name is given');
+  for (const [file, uses, retired] of [
+    ['websites/PVAD.Account/src/main.ts', 1, /<span>PVADE<\/span>/],
+    ['websites/PVAD.Account/src/shell.ts', 2, /<span>PVADE<\/span>|>PVADE Account</],
+    ['websites/PVAD.Admin/src/main.js', 3, /admin-brand-mark/],
+    ['websites/PVAD.Documentation/src/main.js', 1, /pvad-brand__mark/],
+  ]) {
+    const source = fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+    assert.equal(source.match(/\$\{pvadeLogo\(/g)?.length ?? 0, uses, file);
+    assert.doesNotMatch(source, retired, file);
+  }
+  // The Company and Demo sites keep their own header until they are redesigned.
+  assert.match(fs.readFileSync(new URL('./styles/layouts.css', import.meta.url), 'utf8'), /\.pvad-brand__mark \{/);
+});
+
+test('website logo files are byte-identical copies of the approved Designer runtime files', () => {
+  const same = (a, b) => assert.ok(fs.readFileSync(new URL(a, import.meta.url)).equals(
+    fs.readFileSync(new URL(b, import.meta.url))), `${a} differs from ${b}`);
+  for (const file of ['pvade-farbe-transparent.svg', 'pvade-weiss-orange-transparent.svg'])
+    same(`./brand/${file}`, `../../pvad-designer/public/brand/${file}`);
+  for (const site of ['PVAD.Account', 'PVAD.Admin', 'PVAD.Documentation'])
+    for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'])
+      same(`../${site}/public/brand/${file}`, `../../pvad-designer/public/brand/${file}`);
+});

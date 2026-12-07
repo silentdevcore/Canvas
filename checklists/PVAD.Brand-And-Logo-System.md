@@ -44,6 +44,7 @@ PVADP/PVADS project formats.
   confusion.
 - [ ] Commission trademark and company-name clearance in intended sales markets;
   repository and web searches are not legal clearance.
+  Preparation for counsel (marks, classes, questions; no search performed): [PVAD-Trademark-Clearance-Preparation.md](PVAD-Trademark-Clearance-Preparation.md).
 - [ ] Check symbol similarity, wordmark similarity, app-store presentation,
   domains, social handles, and relevant Nice classes.
 - [ ] Record designer, font, icon, and generated-asset licenses with transferable

@@ -681,6 +681,7 @@ const CreatePage: React.FC = () => {
             headerStart={codeHeaderStart}
             onSaveTemplate={autosave.save}
             flushRef={codeFlush}
+            draftScope={`${user?.id ?? 'anonymous'}:${user?.activeOrganizationId ?? 'personal'}`}
           />
         </motion.div>
       )}

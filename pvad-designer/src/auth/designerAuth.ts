@@ -1,4 +1,5 @@
 import { readDesignerRuntimeConfig } from '@/config/runtimeConfig';
+import { leftCodeDrafts } from '@/components/CodeEditor/leftCodeDrafts';
 
 const authBase = '/api/pvad/v1/auth';
 const transactionKey = 'pvad.designer.auth-transaction';
@@ -359,4 +360,7 @@ export async function signOutDesigner(): Promise<void> {
     body: '{}',
   });
   csrfToken = null;
+  // Only now has the session ended. Code kept from left code workspaces belongs to it and goes with it;
+  // a failed sign-out (offline, HTTP error) keeps it recoverable and protected.
+  leftCodeDrafts.endSession();
 }
