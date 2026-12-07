@@ -3463,6 +3463,13 @@ test('Designer brand artwork loads without hiding navigation on PDF and spreadsh
     await expect.poll(() => logo.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     const src = await logo.locator('img').evaluate((img: HTMLImageElement) => img.currentSrc);
     expect(src).toContain((page.viewportSize()?.width ?? 0) <= 1320 ? 'pvade-icon.svg' : 'pvade-farbe-transparent.svg');
+    // One mark in the header: the area switches carry the product code as readable text, not as artwork.
+    await expect(page.locator('.ah-bar img')).toHaveCount(1);
+    await expect(page.locator('.ah-area img')).toHaveCount(0);
+    if ((page.viewportSize()?.width ?? 0) > 1180) {
+      await expect(page.locator('.ah-area small')).toHaveText(['PVADP', 'PVADS']);
+      await expect(page.locator('.ah-area small').first()).toBeVisible();
+    }
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`brand-${area}.png`) });
   }

@@ -119,15 +119,16 @@ PVADS. The other application entrypoints remain outside this integration.
 
 Runtime assets are in `pvad-designer/public/brand/`. Only selected vector wordmarks,
 square icons and installation PNGs are shipped. `BrandLogo` is the shared renderer.
-The application header uses the e wordmark (e icon at widths up to 1320 px), while
-existing PDF/spreadsheet navigation and sidebar headings use p/s artwork. Text
-area labels remain available. Artwork itself is not mirrored in RTL layouts.
+The application header uses the e wordmark (e icon at widths up to 1320 px) as its
+only mark; the PDF/spreadsheet area switches keep the product code PVADP/PVADS as
+readable text (above 1180 px), not as artwork. The
+phone menu heading shows the p/s artwork, selected by an explicit `brand` property. Artwork itself is not mirrored in RTL layouts.
 
 The general app favicon and installation identity stay e-branded across routes.
 The existing manifest identity, scope, project launch handler and `.pvadp`/`.pvads`
 file associations are preserved. No maskable claim is added. Brand colors are
-Navy `#062D55` and Orange `#FF7900`; existing UI and app-frame theme colors are
-unchanged. White/orange, black and white transparent wordmarks are also supplied.
+Navy `#062D55` and Orange `#FF7900`; the installed app frame (`theme-color`,
+`theme_color`) uses the logo Navy; UI colors, including the UI orange, are unchanged. White/orange, black and white transparent wordmarks are also supplied.
 At 16 px the superscript remains small; product identity must not depend on it alone.
 
 No logo is inserted into customer documents or exports. Website branding outside

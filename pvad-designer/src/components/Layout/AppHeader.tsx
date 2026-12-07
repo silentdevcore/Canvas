@@ -127,7 +127,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ activePage, compact = false }) =>
               <Link key={area.key} to={area.to} className={`ah-area${current ? ' is-active' : ''}`} aria-current={current ? 'page' : undefined}>
                 <Icon aria-hidden="true" />
                 <span>{area.label}</span>
-                {area.code && <small className="ah-area-brand" title={area.code} aria-hidden="true"><BrandLogo product={area.key === 'pdf' ? 'pdf' : 'spreadsheet'} decorative /></small>}
+                {area.code && <small>{area.code}</small>}
               </Link>
             );
           })}

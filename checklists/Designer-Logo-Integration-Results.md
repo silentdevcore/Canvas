@@ -13,7 +13,7 @@ kennzeichnen die bestehenden PDF-/Tabellenbereiche. Keine technischen Umbenennun
   festen Seitenverhältnissen, Hintergrundvarianten und optional dekorativer Darstellung.
 - `AppHeader`: e-Wortmarke plus „Designer“; bis 1320 Pixel automatisch e-Kurzzeichen.
   Home-Link und dessen lokalisierter zugänglicher Name bleiben erhalten. Bestehende
-  Bereichsnamen bleiben Text, bisherige Produktkürzel werden als p/s-Artwork dargestellt.
+  Bereichsnamen bleiben Text. Nachbesserung siehe unten: Kürzel PVADP/PVADS wieder als Text statt p/s-Logo.
 - `HubSidebar`: p/s-Wortmarke an der vorhandenen Bereichsüberschrift, ohne zusätzliche
   Logo-Sektion. Der vorhandene Sidebar-Kollaps bleibt bestehen.
 - HTML und Manifest verwenden stabile Designer-e-Icons. Alle Manifestfelder außer
@@ -80,3 +80,22 @@ Release-Fragment: `designer-superscript-branding.json`, Impact **patch**, Kompon
 Keine Commits, kein Push. Vorbestehende uncommittete Code-/Navigationskorrekturen
 sind erhalten; dieser Ergebnisbericht ist keine erneute Freigabe sämtlicher
 vorbestehender Branch-Änderungen.
+
+## Nachbesserung nach Design-Befund — 2026-12-06
+
+Auf Nutzerentscheidung nach dem Befund in der Design-Datei (Tafel „Logo: Befund zum Einbau“):
+
+- Kopfzeile: nur noch eine Marke (PVADᵉ). Die 58 px breiten PVADᵖ/PVADˢ-Logos in den
+  Bereichs-Schaltern sind ersetzt; dort war der hochgestellte Buchstabe etwa 4 px hoch.
+  Stattdessen wieder das Text-Kürzel PVADP/PVADS aus dem freigegebenen
+  Navigations-Redesign (über 1180 px sichtbar). Ein zwischenzeitliches vollständiges
+  Entfernen wurde verworfen, weil die Produktmarke dann am Desktop fehlte.
+  Im Telefon-Menü bleibt PVADᵖ/ˢ als Logo an der Bereichsüberschrift.
+- App-Rahmenfarbe `theme-color` / `theme_color`: Türkis `#087f73` → Navy `#062D55`.
+- `HubSidebar`: Marke über die Eigenschaft `brand="pdf" | "spreadsheet"` statt über den
+  Vergleich `title === 'PVADP'`.
+- Unverändert bewusst: UI-Orange `#D97706`, 16-px-Favicon, kein `maskable`-Icon (später).
+
+Prüfungen: TypeScript; neue Jest-Datei `designerLogoPlacement.test.tsx` (4 Tests, Gegenprobe
+mit altem Stand: 2 rot); Browser-Logo-Test um „ein Bild in der Kopfzeile, keins in den
+Bereichs-Schaltern, Kürzel PVADP/PVADS als Text über 1180 px“ erweitert; Playwright mit Testdaten 101 bestanden, 43 übersprungen.

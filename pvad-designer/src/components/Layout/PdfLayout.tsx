@@ -184,7 +184,7 @@ const PdfLayout: React.FC = () => {
           items={pdfSidebarItems}
           collapsed={collapsed}
           onToggle={toggleCollapsed}
-          title="PVADP"
+          brand="pdf"
           primary={primary}
           primaryRequest={primaryRequest}
           recent={recentSection}

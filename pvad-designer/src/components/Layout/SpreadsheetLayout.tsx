@@ -106,7 +106,7 @@ const SpreadsheetLayout: React.FC = () => {
           items={items}
           collapsed={collapsed}
           onToggle={toggleCollapsed}
-          title="PVADS"
+          brand="spreadsheet"
           primary={primary}
           primaryRequest={primaryRequest}
           recent={recent}

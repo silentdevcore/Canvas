@@ -3,12 +3,7 @@
 .brand-logo--icon { width: 36px; height: 36px; }
 .brand-logo-picture { display: block; flex: none; line-height: 0; }
 .ah-bar .pdf-logo { gap: 8px; }
-.ah-area small.ah-area-brand { display: inline-flex; align-items: center; }
-.ah-area-brand .brand-logo { width: 58px; height: auto; }
 .hub-sidebar-head .brand-logo { width: 112px; height: auto; }
 @media (max-width: 1320px) {
   .brand-logo--responsive { width: 36px; height: 36px; aspect-ratio: 1; }
-}
-@media (max-width: 1180px) {
-  .ah-area small.ah-area-brand { display: none; }
 }

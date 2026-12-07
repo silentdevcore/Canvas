@@ -1,7 +1,7 @@
-import BrandLogo from '@/components/Brand/BrandLogo';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import BrandLogo, { type BrandProduct } from '@/components/Brand/BrandLogo';
 import {
   FiChevronsLeft, FiChevronsRight, FiHelpCircle, FiLock, FiMenu, FiPlus, FiX,
 } from 'react-icons/fi';
@@ -50,8 +50,10 @@ interface HubSidebarProps {
   items: HubSidebarItem[];
   collapsed: boolean;
   onToggle: () => void;
-  /** Area name shown in the phone menu header, e.g. "PVADP". */
+  /** Area name shown in the phone menu header. */
   title?: string;
+  /** Shows this product's logo in the phone menu header instead of the plain title. */
+  brand?: BrandProduct;
   primary?: HubSidebarPrimary;
   recent?: { title: string; items: HubSidebarRecent[]; moreLabel: string; moreHref: string };
   onShowShortcuts?: () => void;
@@ -62,7 +64,7 @@ interface HubSidebarProps {
 const isPhone = () => !!window.matchMedia?.('(max-width: 900px)').matches;
 
 const HubSidebar: React.FC<HubSidebarProps> = ({
-  items, collapsed, onToggle, title, primary, recent, onShowShortcuts, primaryRequest,
+  items, collapsed, onToggle, title, brand, primary, recent, onShowShortcuts, primaryRequest,
 }) => {
   const { t } = useTranslation('common');
   const location = useLocation();
@@ -187,7 +189,7 @@ const HubSidebar: React.FC<HubSidebarProps> = ({
         aria-hidden="true"
       />
       <aside ref={sidebarRef} className={`hub-sidebar${collapsed ? ' is-collapsed' : ''}`}>
-        {title && <div className="hub-sidebar-head"><strong>{title === 'PVADP' || title === 'PVADS' ? <BrandLogo product={title === 'PVADP' ? 'pdf' : 'spreadsheet'} /> : title}</strong></div>}
+        {(title || brand) && <div className="hub-sidebar-head"><strong>{brand ? <BrandLogo product={brand} /> : title}</strong></div>}
 
         {primary && (
           <div className="hub-sidebar-primary" ref={primaryRef}>
