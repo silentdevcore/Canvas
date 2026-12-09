@@ -104,6 +104,7 @@ export function collectInventory() {
   const context = {
     sharedElementFacts: json('docs/content/element-facts.json'),
     initializeBrowserTelemetry: () => {}, renderSiteHeader: () => '<header></header>', renderSiteFooter: () => '<footer></footer>', icon: () => '', presentRelease: value => value,
+    pvadVersion: readFileSync(resolve(root, 'VERSION'), 'utf8').trim(),
     pvadReleaseManifest: json('product-metadata/pvad-releases.json'), designerFeatureManifest: json('product-metadata/designer-features.json'),
     siteLinks: Object.fromEntries(['company','documentation','designer','demo','account','operator'].map(name => [name, `https://${name}.inventory.invalid/`])),
     companyPage: path => `https://company.inventory.invalid/${path}`,

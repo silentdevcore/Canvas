@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "eaf21a0a7c803a73f0568de79b76aace877b32f23f68e8e813a01fd3b5108578",
+  "inventorySourceDigest": "0e5de71c964b8da11a81299b55e896d1295071cb02810c329cf51974ad7c2e7a",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -16750,6 +16750,14 @@
     },
     {
       "id": "release-notes",
+      "action": "preserve-history-or-current-derived-metadata"
+    },
+    {
+      "id": "release-upgrade-2-0-0",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "release-notes-2-0-0",
       "action": "preserve-history-or-current-derived-metadata"
     },
     {

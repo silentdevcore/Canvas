@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
+import { resolveSiteLinks } from '../../websites/shared/siteLinks.js';
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -381,6 +382,64 @@ export async function synchronizeVersions(repoRoot = scriptRoot, requestedVersio
   return version;
 }
 
+// Versions published before this policy keep their original release wording.
+export function validateConciseRelease(release) {
+  if (compareVersions(release.version, '2.0.0') < 0 && release.notesFormat !== 'concise-v1') return;
+  if (release.notesFormat !== 'concise-v1')
+    throw new Error(`Release ${release.version} requires reviewed concise-v1 notes.`);
+  const entries = CHANGE_CATEGORIES.flatMap(category => release.changes[category]);
+  const minimum = release.version.endsWith('.0.0') ? 3 : 1;
+  if (entries.length < minimum || entries.length > 6)
+    throw new Error(`Release ${release.version} requires ${minimum} to 6 highlights.`);
+  if (release.summary.length > 240 || entries.some(text => text.length > 180))
+    throw new Error(`Release ${release.version} exceeds the concise release text limit.`);
+  if (release.changes.breaking.length && !release.migrationPath)
+    throw new Error(`Release ${release.version} requires a migrationPath for breaking changes.`);
+  if (release.migrationPath && (!release.migrationPath.startsWith('/') ||
+      release.migrationPath.startsWith('//') || /[\\\s<>]/.test(release.migrationPath) ||
+      release.migrationPath.includes('..')))
+    throw new Error(`Release ${release.version} requires a safe root-relative migrationPath.`);
+}
+
+export function curateReleaseNotes(notes, fragments, version) {
+  if (!notes || notes.schemaVersion !== 1 || notes.version !== version || !Array.isArray(notes.highlights))
+    throw new Error('Curated notes must use schemaVersion 1, the next version and highlights.');
+  const allowed = new Set(['schemaVersion', 'version', 'title', 'summary', 'highlights', 'migrationPath']);
+  if (Object.keys(notes).some(key => !allowed.has(key))) throw new Error('Unknown curated notes field.');
+  const byId = new Map(fragments.map(fragment => [fragment.id, fragment]));
+  const coveredBreaking = new Set();
+  const changes = Object.fromEntries(CHANGE_CATEGORIES.map(category => [category, []]));
+  for (const highlight of notes.highlights) {
+    if (!highlight || Object.keys(highlight).some(key => !['category', 'text', 'fragmentIds'].includes(key)) ||
+        !CHANGE_CATEGORIES.includes(highlight.category) ||
+        !Array.isArray(highlight.fragmentIds) || !highlight.fragmentIds.length)
+      throw new Error('Every highlight requires a change category and source fragmentIds.');
+    if (new Set(highlight.fragmentIds).size !== highlight.fragmentIds.length)
+      throw new Error('Highlight fragmentIds must be unique.');
+    validatePublicText(highlight.text, 'highlight', 'curated notes', 3, 180);
+    for (const id of highlight.fragmentIds) {
+      const fragment = byId.get(id);
+      if (!fragment || fragment.impact === 'none')
+        throw new Error(`Highlight references unknown or internal fragment ${id}.`);
+      if (highlight.category === 'breaking' && fragment.breaking) coveredBreaking.add(id);
+      if (highlight.category === 'security' && fragment.securityReviewed !== true)
+        throw new Error('Security highlights require reviewed security source fragments.');
+    }
+    changes[highlight.category].push(highlight.text);
+  }
+  if (fragments.some(fragment => fragment.breaking && !coveredBreaking.has(fragment.id)))
+    throw new Error('Every breaking fragment must be covered by a breaking highlight and migration guidance.');
+  const curated = {
+    version, notesFormat: 'concise-v1', title: notes.title, summary: notes.summary, changes,
+    ...(notes.migrationPath ? { migrationPath: notes.migrationPath } : {}),
+    ...(changes.security.length ? { securityReviewed: true } : {}),
+  };
+  validatePublicText(curated.title, 'title', 'curated notes', 3, 120);
+  validatePublicText(curated.summary, 'summary', 'curated notes', 20, 240);
+  validateConciseRelease(curated);
+  return curated;
+}
+
 function validateReleaseManifest(manifest, currentVersion) {
   if (manifest.schemaVersion !== 1 || manifest.product !== 'PVAD')
     throw new Error('Release manifest must use schemaVersion 1 and product PVAD.');
@@ -412,6 +471,7 @@ function validateReleaseManifest(manifest, currentVersion) {
       release.changes[category].forEach((change, index) =>
         validatePublicText(change, `changes.${category}[${index}]`, `Release ${release.version}`, 3, 300));
     }
+    validateConciseRelease(release);
     if (release.changes.security.length > 0 && release.securityReviewed !== true)
       throw new Error(`Release ${release.version} security changes require securityReviewed true.`);
   }
@@ -447,6 +507,18 @@ export async function checkRepository(repoRoot = scriptRoot) {
   try {
     const manifest = await readJson(resolve(repoRoot, 'product-metadata/pvad-releases.json'));
     validateReleaseManifest(manifest, version);
+    if (compareVersions(version, '2.0.0') >= 0) {
+      const notes = await readJson(resolve(repoRoot, `product-metadata/release-notes/${version}.json`));
+      const current = manifest.releases.find(release => release.version === version);
+      if (notes.version !== version || notes.schemaVersion !== 1 || !Array.isArray(notes.highlights))
+        throw new Error('Current release requires its matching reviewed notes file.');
+      const changes = Object.fromEntries(CHANGE_CATEGORIES.map(category => [category,
+        notes.highlights.filter(highlight => highlight.category === category).map(highlight => highlight.text)]));
+      if (current.title !== notes.title || current.summary !== notes.summary ||
+          current.migrationPath !== notes.migrationPath ||
+          CHANGE_CATEGORIES.some(category => JSON.stringify(changes[category]) !== JSON.stringify(current.changes[category])))
+        throw new Error('Public release entry does not match its reviewed concise notes.');
+    }
     const nativeMetadataPath = resolve(repoRoot, 'src/Licensing/PVAD.Licensing/LibraryRelease.json');
     if (existsSync(nativeMetadataPath)) {
       const metadata = await readJson(nativeMetadataPath);
@@ -493,9 +565,10 @@ export async function previewReleaseFromFragments(repoRoot = scriptRoot, {
   summary,
   title,
   publishedAt,
+  notes,
 } = {}) {
   const releaseSummary = validatePublicText(
-    summary,
+    notes?.summary ?? summary,
     'summary',
     'release preparation',
     20,
@@ -516,6 +589,7 @@ export async function previewReleaseFromFragments(repoRoot = scriptRoot, {
   if (manifest.releases.some(release => release.version === next))
     throw new Error(`Release ${next} already exists.`);
 
+  const curated = notes ? curateReleaseNotes(notes, fragments, next) : null;
   const release = {
     version: next,
     publishedAt: releaseDate,
@@ -527,6 +601,7 @@ export async function previewReleaseFromFragments(repoRoot = scriptRoot, {
     featureIds: aggregate.featureIds,
     changes: aggregate.changes,
     ...(aggregate.changes.security.length > 0 ? { securityReviewed: true } : {}),
+    ...(curated ?? {}),
   };
 
   return {
@@ -548,9 +623,12 @@ export async function prepareReleaseFromFragments(repoRoot = scriptRoot, {
   if (preview.requiresMajorConfirmation && !confirmMajor)
     throw new Error("A Major release requires explicit '--confirm-major' confirmation.");
 
+  if (!options.notes) throw new Error('Release preparation requires reviewed --notes-file; raw fragment aggregation is preview-only.');
   const manifestPath = resolve(repoRoot, 'product-metadata/pvad-releases.json');
   const manifest = await readJson(manifestPath);
   manifest.releases.unshift(preview.release);
+  await mkdir(resolve(repoRoot, 'product-metadata/release-notes'), { recursive: true });
+  await writeJson(resolve(repoRoot, `product-metadata/release-notes/${preview.version}.json`), options.notes);
   await synchronizeVersions(repoRoot, preview.version, preview.release.publishedAt);
   await writeJson(manifestPath, manifest);
   for (const fragment of await readReleaseFragments(repoRoot)) await unlink(fragment.path);
@@ -604,9 +682,10 @@ function renderReleaseDefinition(release) {
     [
       `**Released:** ${release.publishedAt}`,
       `**Channel:** ${release.channel}`,
-      `**Components:** ${release.components.join(', ')}`,
+      ...(release.notesFormat === 'concise-v1' ? [] : [`**Components:** ${release.components.join(', ')}`]),
     ].join('\n'),
     ...sections,
+    ...(release.migrationPath ? [`[Upgrade guide](${new URL(release.migrationPath, resolveSiteLinks('production', {}).documentation).href})`] : []),
   ].join('\n\n');
 }
 
@@ -707,10 +786,12 @@ async function main() {
     return;
   }
   if (command === 'prepare-fragments') {
+    const notes = option(args, '--notes-file') ? await readJson(resolve(option(args, '--notes-file'))) : undefined;
     const options = {
-      summary: option(args, '--summary'),
+      summary: option(args, '--summary') ?? notes?.summary,
       title: option(args, '--title'),
       publishedAt: option(args, '--date'),
+      notes,
     };
     if (args.includes('--dry-run')) {
       const preview = await previewReleaseFromFragments(scriptRoot, options);
@@ -755,7 +836,7 @@ async function main() {
   throw new Error(
     'Usage: pvad-version.mjs current|sync|check|fragments|validate-change --base-ref <ref>|' +
     'change-impact --repo-root <path> --base-ref <sha> --head-ref <sha>|' +
-    'prepare <major|minor|patch>|prepare-fragments --summary <text> ' +
+    'prepare <major|minor|patch>|prepare-fragments --notes-file <reviewed-json> ' +
     '[--dry-run --format json|markdown] [--confirm-major]|' +
     'validate-pr|validate-next|release-impact --base <version>|notes [version]',
   );

@@ -154,6 +154,10 @@
   },
   "reportSidebar": { "designerMigration": "Migrazione del report designer" },
   "productExperience": {
+    "newRelease": "Novità",
+    "migrationGuide": "Guida all’aggiornamento",
+    "releaseSyncWarning": "Le informazioni sulla versione del Designer e del server non corrispondono. Le notifiche di versione non possono ancora essere sincronizzate.",
+    "retryReleaseSync": "Riprova",
     "whatsNew": "Novità",
     "notifications": "Notifiche",
     "experimentalFeatures": "Funzioni sperimentali",

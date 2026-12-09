@@ -1,9 +1,0 @@
-{
-  "$schema": "../release-fragment.schema.json",
-  "id": "website-wordmarks-and-app-icons",
-  "impact": "patch",
-  "components": ["account", "admin", "documentation", "designer"],
-  "category": "improved",
-  "summary": "Account, Admin and Documentation use consistent wordmarks and browser icons. Designer also supplies maskable installation icons while keeping existing project launch associations.",
-  "breaking": false
-}

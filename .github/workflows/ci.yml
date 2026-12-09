@@ -462,6 +462,16 @@ jobs:
       - name: Test Designer development and production bundles
         timeout-minutes: 3
         run: node tools/dependencies/designer-tooling-smoke.mjs
+      - name: Verify concise release notes and notification lifecycle
+        timeout-minutes: 3
+        run: node tools/versioning/pvad-release-browser.mjs
+      - name: Collect release acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/releases/acceptance/
+          if-no-files-found: warn
       - name: Verify visible product identity across applications
         timeout-minutes: 3
         run: node tools/configuration/visible-branding-browser.mjs

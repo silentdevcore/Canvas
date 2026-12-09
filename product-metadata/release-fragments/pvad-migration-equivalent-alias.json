@@ -1,8 +1,0 @@
-{
-  "id": "pvad-migration-equivalent-alias",
-  "impact": "patch",
-  "components": ["migration"],
-  "category": "fixed",
-  "summary": "E-invoice migration mappings expose the canonical PVAD equivalent property. Update consumers that depend on the former property name.",
-  "breaking": false
-}

@@ -1,8 +1,0 @@
-{
-  "id": "pvad-monitoring-identity-coverage",
-  "impact": "major",
-  "components": ["observability", "infrastructure", "documentation"],
-  "category": "breaking",
-  "summary": "Use current PVAD monitoring jobs, metric identities and alert labels. Review custom queries, routing and silence matchers before upgrading.",
-  "breaking": true
-}

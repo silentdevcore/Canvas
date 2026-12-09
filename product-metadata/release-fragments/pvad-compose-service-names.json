@@ -1,8 +1,0 @@
-{
-  "id": "pvad-compose-service-names",
-  "impact": "major",
-  "components": ["api", "infrastructure", "observability", "documentation"],
-  "category": "breaking",
-  "summary": "Use PVAD names for Compose deployments and local database defaults. Existing installations must review storage, network bindings, overlays and secret mount references before upgrading.",
-  "breaking": true
-}

@@ -1,8 +1,0 @@
-{
-  "id": "pvad-operator-example-alignment",
-  "impact": "patch",
-  "components": ["infrastructure", "documentation"],
-  "category": "fixed",
-  "summary": "Deployment documentation distinguishes proposed hostnames from runtime configuration and provides current PDF encryption validation examples.",
-  "breaking": false
-}

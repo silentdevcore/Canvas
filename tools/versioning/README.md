@@ -20,7 +20,7 @@ node tools/versioning/pvad-version.mjs prepare-fragments --dry-run \
   --summary "Customer-facing release summary." \
   --format markdown
 node tools/versioning/pvad-version.mjs prepare-fragments \
-  --summary "Customer-facing release summary."
+  --notes-file product-metadata/release-notes/<version>.json
 node tools/versioning/pvad-build-consistency.mjs write artifacts/webapi
 node tools/versioning/pvad-build-consistency.mjs verify artifacts/webapi pvad-designer/dist
 node tools/versioning/pvad-build-consistency.mjs verify-container pvad-webapi:local
@@ -73,3 +73,30 @@ the product version, source commit, and build time. CI validates these manifests
 against root `VERSION` before uploading artifacts. Container builds are checked
 against the same version through the immutable
 `org.opencontainers.image.version` OCI label.
+
+## Reviewed concise release notes
+
+Release fragments are editorial source material, not a public changelog dump.
+An author applies `pvad-release-author`, checks actual behavior and groups the
+important changes into `product-metadata/release-notes/<version>.json`. The file
+uses `schemaVersion: 1`, the exact next `version`, `title`, `summary`, and
+`highlights` containing `category`, `text`, and source `fragmentIds`.
+Use at most six points of 180 characters and a summary of 240 characters. Major
+versions require three or more points; small releases may have one. Every
+breaking fragment must appear in a breaking highlight and the file must include
+a safe root-relative `migrationPath` to the public upgrade guidance.
+
+`prepare-fragments --notes-file <path>` validates this reviewed input before
+writing versions or consuming fragments. A raw dry run without a notes file
+remains available for editorial analysis. The preparation workflow takes a
+repository notes path, never generates AI prose, and opens a PR for review.
+From 2.0.0, the version-policy and release checks reject non-concise entries.
+Historical published notes retain their original text. Semantic completeness
+and customer relevance require review; structural checks do not replace it.
+
+Designer/API and Documentation use `product-metadata/pvad-releases.json`.
+Unread version state is stored by the existing authenticated API per user.
+Designer detects missing or mismatched current API release text and warns
+instead of silently replacing its bundled notes. Documentation marks the
+current product version New without adding browser storage. The complete
+agreement is in `docs/plans/pvad-concise-release-publication.md`.

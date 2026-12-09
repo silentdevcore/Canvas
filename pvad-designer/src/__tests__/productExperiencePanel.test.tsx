@@ -9,6 +9,7 @@ import ProductExperiencePanel from '@/product/ProductExperiencePanel';
 const globalWithAct = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean };
 globalWithAct.IS_REACT_ACT_ENVIRONMENT = true;
 
+const mockReadVersions = new Set(['1.1.0']);
 const openPanel = jest.fn();
 const closePanel = jest.fn();
 const markAllRead = jest.fn();
@@ -36,7 +37,7 @@ jest.mock('@/product/ProductExperienceProvider', () => ({
     markReleaseRead,
     notifications: mockNotifications,
     openPanel,
-    readVersions: new Set(['1.1.0']),
+    readVersions: mockReadVersions,
     releases: [{
       version: '1.1.0',
       publishedAt: '2026-08-03',
@@ -62,6 +63,8 @@ jest.mock('@/product/ProductExperienceProvider', () => ({
 describe('ProductExperiencePanel release history', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockReadVersions.clear();
+    mockReadVersions.add('1.1.0');
     mockNotifications.splice(0);
   });
 
@@ -131,4 +134,24 @@ describe('ProductExperiencePanel release history', () => {
     await act(async () => root.unmount());
     container.remove();
   });
+});
+
+
+test('New remains until the release is opened and disappears with persisted read state', async () => {
+  mockReadVersions.clear();
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  await act(async () => root.render(<ProductExperiencePanel panel="notifications" onSelectVersion={jest.fn()} />));
+  expect(container.querySelector('.pvad-release-new')).toHaveTextContent('productExperience.newRelease');
+  expect(markReleaseRead).not.toHaveBeenCalled();
+  await act(async () => root.render(<ProductExperiencePanel panel="notifications" onSelectVersion={jest.fn()} />));
+  expect(container.querySelector('.pvad-release-new')).toBeInTheDocument();
+  await act(async () => root.render(<ProductExperiencePanel panel="releases" onSelectVersion={jest.fn()} />));
+  expect(markReleaseRead).toHaveBeenCalledWith('1.1.0');
+  mockReadVersions.add('1.1.0');
+  await act(async () => root.render(<ProductExperiencePanel panel="notifications" onSelectVersion={jest.fn()} />));
+  expect(container.querySelector('.pvad-release-new')).not.toBeInTheDocument();
+  await act(async () => root.unmount());
+  container.remove();
 });

@@ -1,8 +1,0 @@
-{
-  "id": "pvad-rename-context-and-index-review",
-  "impact": "patch",
-  "components": ["admin", "designer", "importer", "documentation", "infrastructure"],
-  "category": "fixed",
-  "summary": "Operational and feature descriptions reflect current naming and Admin documentation capture settings; CI detects unintended retired identifiers.",
-  "breaking": false
-}

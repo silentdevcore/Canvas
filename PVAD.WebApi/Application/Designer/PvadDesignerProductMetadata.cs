@@ -105,7 +105,9 @@ public sealed record DesignerReleaseDefinition(
     string DocumentationPath,
     IReadOnlyList<string> Components,
     IReadOnlyList<string> FeatureIds,
-    DesignerReleaseChanges Changes);
+    DesignerReleaseChanges Changes,
+    string? NotesFormat = null,
+    string? MigrationPath = null);
 
 public sealed record DesignerReleaseChanges(
     IReadOnlyList<string> Added,

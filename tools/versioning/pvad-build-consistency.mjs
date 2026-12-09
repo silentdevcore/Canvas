@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -36,8 +37,10 @@ export async function writeBuildInfo(
   { repoRoot = scriptRoot, commitId, buildTime } = {},
 ) {
   const productVersion = (await readFile(resolve(repoRoot, 'VERSION'), 'utf8')).trim();
+  const releaseManifestHash = createHash('sha256').update(await readFile(resolve(repoRoot, 'product-metadata/pvad-releases.json'))).digest('hex');
   const info = {
     product: 'PVAD',
+    releaseManifestHash,
     productVersion,
     commitId: commitId ?? readPvadEnvironment('PVAD_BUILD_COMMIT') ?? 'unknown',
     buildTime: buildTime ?? readPvadEnvironment('PVAD_BUILD_TIME') ?? new Date().toISOString(),
@@ -58,6 +61,7 @@ export async function verifyBuildDirectories(
   if (!Array.isArray(directories) || directories.length === 0)
     throw new Error('At least one build directory is required.');
   const expectedVersion = (await readFile(resolve(repoRoot, 'VERSION'), 'utf8')).trim();
+  const expectedReleaseHash = createHash('sha256').update(await readFile(resolve(repoRoot, 'product-metadata/pvad-releases.json'))).digest('hex');
   for (const directory of directories) {
     const path = resolve(directory, 'pvad-build-info.json');
     let buildInfo;
@@ -67,6 +71,8 @@ export async function verifyBuildDirectories(
       throw new Error(`${directory}: cannot read pvad-build-info.json: ${error.message}`);
     }
     validateBuildInfo(buildInfo, expectedVersion, directory);
+    if (buildInfo.releaseManifestHash !== expectedReleaseHash)
+      throw new Error(`${path}: release manifest content does not match this release.`);
   }
   return expectedVersion;
 }

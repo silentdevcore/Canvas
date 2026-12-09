@@ -1,9 +1,0 @@
-{
-  "$schema": "../release-fragment.schema.json",
-  "id": "pvad-visible-branding",
-  "impact": "patch",
-  "components": ["designer", "account", "admin", "company", "documentation"],
-  "category": "fixed",
-  "summary": "Current product surfaces use PVADE branding and PVAD product identities. Historical evidence and published source records retain their original contents.",
-  "breaking": false
-}

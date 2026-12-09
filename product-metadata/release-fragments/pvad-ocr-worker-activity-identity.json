@@ -1,8 +1,0 @@
-{
-  "id": "pvad-ocr-worker-activity-identity",
-  "impact": "patch",
-  "components": ["importer", "observability"],
-  "category": "fixed",
-  "summary": "OCR worker process activities use the current PVAD identity. Review external trace subscriptions and filters before upgrading.",
-  "breaking": false
-}

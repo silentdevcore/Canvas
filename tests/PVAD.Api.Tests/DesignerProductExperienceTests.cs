@@ -15,6 +15,46 @@ namespace PVAD.Api.Tests;
 public sealed class DesignerProductExperienceTests
 {
     [Fact]
+    public async Task Current_release_is_embedded_with_upgrade_guidance_and_read_state_is_user_scoped()
+    {
+        var metadata = new PvadDesignerProductMetadata();
+        var expectedVersion = typeof(PvadDesignerProductMetadata).Assembly.GetName().Version!;
+        var current = Assert.Single(metadata.Releases.Releases.Where(release =>
+            release.Version == $"{expectedVersion.Major}.{expectedVersion.Minor}.{expectedVersion.Build}"));
+        if (expectedVersion.Major >= 2)
+        {
+            Assert.Equal("concise-v1", current.NotesFormat);
+            if (current.Changes.Breaking.Count > 0)
+            {
+                Assert.NotNull(current.MigrationPath);
+                Assert.StartsWith("/", current.MigrationPath);
+                Assert.DoesNotContain("..", current.MigrationPath);
+            }
+            var highlights = current.Changes.Added.Concat(current.Changes.Improved)
+                .Concat(current.Changes.Fixed).Concat(current.Changes.Security)
+                .Concat(current.Changes.Deprecated).Concat(current.Changes.Breaking).ToArray();
+            Assert.InRange(highlights.Length, 1, 6);
+            Assert.All(highlights, text => Assert.InRange(text.Length, 3, 180));
+        }
+        await using var db = CreateContext();
+        var organization = Guid.NewGuid();
+        var user = Guid.NewGuid();
+        var controller = CreateNotificationController(db, organization, user);
+        var initial = Assert.IsType<DesignerReleaseFeedResponse>(
+            Assert.IsType<OkObjectResult>((await controller.Releases(CancellationToken.None)).Result).Value);
+        Assert.DoesNotContain(current.Version, initial.ReadVersions);
+        Assert.IsType<NoContentResult>(await controller.MarkReleaseRead(current.Version, CancellationToken.None));
+        var later = CreateNotificationController(db, organization, user);
+        var read = Assert.IsType<DesignerReleaseFeedResponse>(
+            Assert.IsType<OkObjectResult>((await later.Releases(CancellationToken.None)).Result).Value);
+        Assert.Contains(current.Version, read.ReadVersions);
+        var other = CreateNotificationController(db, organization, Guid.NewGuid());
+        var unread = Assert.IsType<DesignerReleaseFeedResponse>(
+            Assert.IsType<OkObjectResult>((await other.Releases(CancellationToken.None)).Result).Value);
+        Assert.DoesNotContain(current.Version, unread.ReadVersions);
+    }
+
+    [Fact]
     public async Task Alpha_requires_organization_policy_and_user_opt_in()
     {
         await using var dbContext = CreateContext();

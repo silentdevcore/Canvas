@@ -3,6 +3,56 @@
   "product": "PVAD",
   "releases": [
     {
+      "version": "2.0.0",
+      "publishedAt": "2026-12-09",
+      "channel": "stable",
+      "title": "PVADE 2.0: Document workspaces and licensing",
+      "summary": "A redesigned document workspace, clearer guidance and revised license management bring everyday document work together. Existing integrations require an upgrade review.",
+      "documentationPath": "/#release-notes-2-0-0",
+      "components": [
+        "account",
+        "admin",
+        "api",
+        "company",
+        "demo",
+        "designer",
+        "documentation",
+        "generator",
+        "importer",
+        "infrastructure",
+        "migration",
+        "observability",
+        "sdk",
+        "spreadsheet"
+      ],
+      "featureIds": [
+        "designer.code-workspace",
+        "designer.e-invoice",
+        "designer.notifications",
+        "designer.nutrient-viewer-migration",
+        "designer.pdf-chart-recognition",
+        "designer.release-notes"
+      ],
+      "changes": {
+        "added": [
+          "Manage offline licenses for private users and organizations, with renewable free licenses valid for three months."
+        ],
+        "improved": [
+          "Create PDF gains configurable panels, a hierarchical layer tree, nested groups, guides and more precise editing.",
+          "Find concise technical references in Designer and detailed workflows, examples and explanations in the handbook.",
+          "Navigate redesigned product websites and clearer Account and Admin workspaces."
+        ],
+        "fixed": [],
+        "security": [],
+        "deprecated": [],
+        "breaking": [
+          "Existing integrations must adopt the current technical names, API and licensing contracts. Review the upgrade guide before updating."
+        ]
+      },
+      "notesFormat": "concise-v1",
+      "migrationPath": "/#release-upgrade-2-0-0"
+    },
+    {
       "version": "1.1.0",
       "publishedAt": "2026-08-03",
       "channel": "stable",

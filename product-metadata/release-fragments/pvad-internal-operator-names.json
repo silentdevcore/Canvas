@@ -1,8 +1,0 @@
-{
-  "id": "pvad-internal-operator-names",
-  "impact": "patch",
-  "components": ["infrastructure", "observability", "documentation"],
-  "category": "improved",
-  "summary": "New backup filenames, internal proxy helpers and local test identities use PVAD naming. Review operator paths and configuration before upgrading.",
-  "breaking": false
-}

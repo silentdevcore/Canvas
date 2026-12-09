@@ -1,8 +1,0 @@
-{
-  "id": "pvad-schema-domain-aliases",
-  "impact": "patch",
-  "components": ["designer", "sdk", "documentation", "infrastructure"],
-  "category": "improved",
-  "summary": "Schemas use canonical PVADE identities and bundled offline validation. Update integrations that reference former schema identities before upgrading.",
-  "breaking": false
-}

@@ -48,6 +48,24 @@ Create one accurate release fragment for the current logical change.
 9. Report the selected impact, affected components, fragment path, and any
    missing migration or documentation work.
 
+## Concise release preparation
+
+For release preparation, read `docs/plans/pvad-concise-release-publication.md`.
+Draft `product-metadata/release-notes/<version>.json` from the actual fragments:
+`schemaVersion: 1`, exact next `version`, `title`, `summary`, and `highlights`.
+Each highlight has `category`, `text`, and nonempty `fragmentIds` linking to the
+source fragments. Select customer benefits, not internal work. Use at most six
+points of at most 180 characters and a summary of at most 240 characters. Major
+releases need at least three points; small releases may have one. Cover every
+breaking fragment in a breaking highlight and include a safe root-relative
+`migrationPath` pointing to the public upgrade guidance. Review source behavior,
+important limitations and wording before using `prepare-fragments --notes-file`.
+Raw aggregation is input for editorial review, never the final public notes.
+
+Verify Designer and Documentation display the same notes, the current-version
+marker and persisted per-user unread state; test the stale-API case explicitly.
+CI never runs an AI, approves text or publishes on behalf of this skill.
+
 ## Example Prompts
 
 - "Use `$pvad-release-author` to add the release fragment for my current change."

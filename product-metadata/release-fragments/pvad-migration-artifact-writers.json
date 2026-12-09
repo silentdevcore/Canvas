@@ -1,8 +1,0 @@
-{
-  "id": "pvad-migration-artifact-writers",
-  "impact": "major",
-  "components": ["api", "designer", "migration", "documentation"],
-  "category": "breaking",
-  "summary": "Migration APIs emit PVAD code and Viewer package identities. Update exact-match artifact consumers and generated-code integrations before upgrading.",
-  "breaking": true
-}

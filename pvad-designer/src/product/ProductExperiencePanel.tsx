@@ -141,6 +141,10 @@ const ProductExperiencePanel: React.FC<ProductExperiencePanelProps> = ({
               >
                 {t('productExperience.openDocumentation')} <FiExternalLink />
               </a>
+              {release.migrationPath && <a
+                href={`${designerDocumentationUrl}${release.migrationPath}`}
+                target="_blank" rel="noreferrer"
+              >{t('productExperience.migrationGuide')} <FiExternalLink /></a>}
               <footer>
                 {t('productExperience.build')} {designerCommit} · {new Date(designerBuildTime).toLocaleString(i18n.language)}
               </footer>
@@ -195,7 +199,7 @@ const ProductExperiencePanel: React.FC<ProductExperiencePanelProps> = ({
               >
                 <span className="is-release"><FiFlag /></span>
                 <div>
-                  <small>{t('productExperience.release')}</small>
+                  <small>{t('productExperience.release')} {!readVersions.has(item.version) && <span className="pvad-release-new">{t('productExperience.newRelease')}</span>}</small>
                   <button type="button" onClick={() => {
                     openPanel('releases', item.version);
                   }}>{item.title}</button>

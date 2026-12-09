@@ -35,6 +35,8 @@ test('frontend build plugin emits canonical PVAD identity and matching compiler 
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'pvad-build-consistency-'));
   await writeFile(join(root, 'VERSION'), '2.3.4\n');
+  await mkdir(join(root, 'product-metadata'));
+  await writeFile(join(root, 'product-metadata/pvad-releases.json'), '{"releases":[]}\n');
   return root;
 }
 
@@ -157,4 +159,14 @@ test('stable release workflow verifies versioned artifacts and immutable release
   assert.match(workflow, /--title "PVADE \$VERSION"/);
   assert.match(workflow, /artifacts\/pvad-\*-"\$VERSION"\.tar\.gz/);
   assert.match(workflow, /verify-container-metadata/);
+});
+
+
+test('rejects stale release content even when all artifacts carry the same version', async () => {
+  const root = await fixture();
+  const output = join(root, 'dist');
+  const info = await writeBuildInfo(output, {repoRoot: root, commitId: 'abc', buildTime: '2026-12-09T10:00:00Z'});
+  assert.match(info.releaseManifestHash, /^[a-f0-9]{64}$/);
+  await writeFile(join(root, 'product-metadata/pvad-releases.json'), '{"releases":[{"version":"2.3.4"}]}');
+  await assert.rejects(verifyBuildDirectories([output], {repoRoot: root}), /release manifest content/);
 });

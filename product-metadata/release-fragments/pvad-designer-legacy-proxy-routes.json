@@ -1,8 +1,0 @@
-{
-  "id": "pvad-designer-legacy-proxy-routes",
-  "impact": "patch",
-  "components": ["designer", "infrastructure", "documentation"],
-  "category": "fixed",
-  "summary": "Designer hosting serves PDF module workers with the correct JavaScript content type and uses canonical application routes while unknown routes retain a not-found response.",
-  "breaking": false
-}

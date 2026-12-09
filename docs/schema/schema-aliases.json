@@ -80,6 +80,11 @@
       "canonicalId": "https://pvade.com/schemas/documentation-topics.schema.json",
       "path": "product-metadata/documentation-topics.schema.json",
       "legacyIds": []
+    },
+    {
+      "canonicalId": "https://pvade.com/schemas/release-notes.schema.json",
+      "path": "product-metadata/release-notes.schema.json",
+      "legacyIds": []
     }
   ]
 }
