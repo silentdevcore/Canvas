@@ -71,6 +71,13 @@ function functions(file: string, names: string[], globals: Record<string, unknow
 }
 
 const escapeHtml = functions(admin, ['escapeHtml']).escapeHtml;
+// Evaluate the real label helpers with the same escaping function, without bootstrapping the Account shell.
+const labelFile = 'websites/PVAD.Account/src/labels.ts';
+const labelSource = ts.createSourceFile(labelFile, readFileSync(resolve(root, labelFile), 'utf8'), ts.ScriptTarget.Latest, true);
+const labelDeclarations = labelSource.statements.filter(node => !ts.isImportDeclaration(node)).map(node => node.getText(labelSource)).join('\n');
+const accountLabels = vm.runInNewContext(`${ts.transpileModule(labelDeclarations, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText}\n;exports`, { exports: {}, escapeHtml });
 const message = 'PVADAPI018: Unavailable <img src=x onerror=alert(1)>';
 const shown = 'PVADAPI018: Unavailable <img src=x onerror=alert(1)>';
 const host = (html: string) => { const element = document.createElement('div'); element.innerHTML = html; return element; };
@@ -102,7 +109,7 @@ describe('Account diagnostic rendering', () => {
         validFrom: '2026-01-01', validUntil: '2027-01-01' }], validation: { 'license-1': message },
       native: [], nativeError: null, nativePage: 1, nativeTotal: 0, nativeDetail: null };
     const page = functions('websites/PVAD.Account/src/pages/licenses.ts', ['licenseRow', 'nativeLicensesSection', 'licensesPage'], {
-      state, escapeHtml, accountLicenseDownloadUrl: (id: string) => `/api/pvad/v1/account/licenses/${id}/download`,
+      ...accountLabels, state, escapeHtml, accountLicenseDownloadUrl: (id: string) => `/api/pvad/v1/account/licenses/${id}/download`,
     });
     const element = host(page.licensesPage());
     expect(element.querySelector('td:last-child div')?.textContent).toBe(shown);

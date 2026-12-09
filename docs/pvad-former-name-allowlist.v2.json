@@ -523,7 +523,7 @@
     {
       "path": "tools/PVAD.Mcp/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "356d6e56edc9e936120146e6c76ffb5269e3d670867ded577d17dc3039f43c6d"
+      "sha256": "13d8027a88090ea5195057909ba7cf674cbb81c2602997412b134b79a3b99bf6"
     },
     {
       "path": "tools/PVAD.Mcp/smoke.ts",

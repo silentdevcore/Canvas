@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "workspace-ci-inventory-alignment",
+  "impact": "none",
+  "components": ["designer", "company", "documentation", "infrastructure"],
+  "category": "improved",
+  "summary": "Align browser preference records, documentation review routing and isolated rendering test dependencies with the current workspaces.",
+  "breaking": false,
+  "reason": "Validation metadata and test setup only; no browser storage writes, tracking behavior or runtime UI changes."
+}

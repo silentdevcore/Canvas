@@ -259,6 +259,31 @@
         "migrations"
       ],
       "review": "native-products-provider-identities-and-policy-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/components/Brand/BrandLogo\\.tsx$",
+      "topics": [
+        "quick-start",
+        "editor-overview"
+      ],
+      "review": "product-identity-and-workspace-entrypoint-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/locales/(ar|de|en|es|fr|it)/codeEditor\\.json$",
+      "topics": [
+        "csharp-examples",
+        "json-to-csharp",
+        "editor-overview"
+      ],
+      "review": "code-workspace-instructions-and-localized-diagnostic-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/locales/(ar|de|en|es|fr|it)/eInvoice\\.json$",
+      "topics": [
+        "document-ops",
+        "rest-api"
+      ],
+      "review": "electronic-invoice-workflow-and-localized-diagnostic-review"
     }
   ]
 }

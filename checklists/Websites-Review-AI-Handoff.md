@@ -468,3 +468,28 @@ und noch offene Freigaben. Einige ältere Fragmente enthalten durch den spätere
 Kompatibilitätszusagen; vor dem tatsächlichen Vorbereiten des Release-Eintrags ist ein Abgleich erforderlich.
 `VERSION` und das veröffentlichte Manifest bleiben bis zum Merge und zur eigentlichen Release-Vorbereitung
 unverändert. Es wurde kein Tag, keine GitHub-Veröffentlichung und kein Deployment erstellt.
+
+## 13. Weitere Pflichtprüfungen nach erfolgreicher version-policy — 2026-12-09
+
+Der folgende Frontend-Job scheiterte am Dokumentations-Impact-Audit: BrandLogo sowie die Code-Editor- und
+E-Rechnungs-Sprachdateien waren noch keinem Review-Thema zugeordnet. Drei begrenzte Routing-Regeln ordnen sie
+jetzt den bestehenden Themen zu; unbekannte Produktpfade bleiben weiterhin Fehler. Die drei betroffenen
+Pflegenachweise wurden nach erfolgreichem Impact-Audit und Routing-Tests aktualisiert.
+
+Der bekannte Speicherkatalog-Befund wurde anhand der vorhandenen Leser/Schreiber behoben: Die verschobene
+Recent-Content-Konstante erhielt ihre tatsächliche Quelle, und acht bereits vorhandene Präferenzbereiche wurden
+mit Schlüsseln beziehungsweise dem tatsächlich verwendeten Schlüsselausdruck, Daten und Lebensdauer erfasst.
+Es wurden weder Speicherzugriffe noch Tracking oder optionale Speicherung hinzugefügt.
+
+Der vollständige Designer-Testlauf fand außerdem eine veraltete isolierte Render-Testumgebung: Sie stellte die
+inzwischen verwendeten Account-Label-Helfer nicht bereit. Der Test führt jetzt die tatsächlichen Helferdeklarationen
+aus, ohne die Account-Shell zu bootstrappen. Danach bestanden alle 1.545 Tests in 137 Suiten und ein Snapshot;
+die TypeScript-Prüfung bestand ebenfalls. Alle 93 Company-Tests, neun Routing-/Speicherkatalog-Tests und
+138 Dokumentationsprüfungen bestanden.
+
+Die Dependency- und MCP-Container-Prüfungen meldeten dieselbe Windows-Prozessstart-Abhängigkeit. Der bestehende
+MCP-Override wurde von cross-spawn 7.1.0 auf den kompatiblen Fix 7.1.1 aktualisiert, einschließlich Lockfile.
+Quelle: [offizieller Sicherheitshinweis](https://github.com/advisories/GHSA-w3gc-668g-rf8f).
+Nach sauberer Installation bestanden der Produktions-Audit ohne Befunde, MCP-Typecheck, 35 Tests, Build und
+Distribution-Smoke-Test. Eine erneute Containerprüfung und die übrigen Remote-Pflichtprüfungen bleiben CI-Aufgabe;
+aus diesen lokalen Ergebnissen folgt keine Produktions- oder Mergefreigabe.
