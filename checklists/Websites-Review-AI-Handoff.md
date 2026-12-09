@@ -493,3 +493,47 @@ Quelle: [offizieller Sicherheitshinweis](https://github.com/advisories/GHSA-w3gc
 Nach sauberer Installation bestanden der Produktions-Audit ohne Befunde, MCP-Typecheck, 35 Tests, Build und
 Distribution-Smoke-Test. Eine erneute Containerprüfung und die übrigen Remote-Pflichtprüfungen bleiben CI-Aufgabe;
 aus diesen lokalen Ergebnissen folgt keine Produktions- oder Mergefreigabe.
+
+## 14. Gemeinsame Auswertung der verbliebenen Remote-Fehler — 2026-12-09
+
+PR #218 war für `ea171a58` freigegeben, blieb aber wegen fehlgeschlagener Pflichtprüfungen blockiert.
+Die Protokolle wurden vor einem weiteren Push gemeinsam ausgewertet:
+
+- **dotnet:** Von 1.585 API-Tests bestand nur der hartcodierte Account-Mutationszähler nicht: erwartet 18,
+  tatsächlich 19. Die zusätzliche Mutation ist die bereits implementierte freie native Lizenzverlängerung.
+  Der Vertrag zählt jetzt bewusst 19 und verlangt ausdrücklich `AccountNativeLicensesController.RenewFree`.
+  Die Prüfungen auf Autorisierung, CSRF, Audit-Attribute und eindeutige Audit-Aktionen bleiben unverändert.
+- **frontend:** Der Tooling-Smoke-Test suchte noch `.pdf-hero` und `.pdf-tool-card`. Er prüft jetzt die aktuelle
+  Startseitenüberschrift, beide Produkt-Werkzeugbereiche und weiterhin mindestens zehn Werkzeuge sowie
+  Galeriesuche, Navigation und tatsächliche Spreadsheet-Eingabe. Entwicklung/Preview × Desktop/Mobile bestanden.
+- **dependency-security:** Zusätzlich zum bereits korrigierten MCP-Lockfile enthielt der Designer-Lockfile
+  betroffene Prozessstart- und WebSocket-Unterabhängigkeiten. Kompatibel auf cross-spawn 7.1.2 und ws 8.23.1
+  aktualisiert; keine pauschale Major-Aktualisierung und keine Änderung des Audit-Schwellwerts. Nach sauberer
+  Installation bestanden Designer-Typecheck, 1.545 Tests in 137 Suiten, ein Snapshot und der Produktionsbuild.
+  Der Audit mit `--audit-level=high` besteht; 24 moderate Meldungen bleiben sichtbar und werden nicht als behoben
+  dargestellt. Der geänderte Lockfile wurde im bestehenden Byte-Ausnahmeregister erneut exakt gepinnt.
+- **artifact-contract:** Der Upload war erfolgreich, der unmittelbar folgende Namensabruf fand das Artefakt nicht.
+  Der Download verwendet jetzt die vom Upload zurückgegebene eindeutige ID. Die abschließende Prüfung aller
+  Dateinamen und Hashes bleibt bestehen. 15 lokale Workflow-/Artefakt-Vertragstests und die synthetische
+  Fixture-Erstellung/-Prüfung bestanden. Der tatsächliche Action-Transport muss erneut in CI geprüft werden.
+
+Die workflowbezogenen Pflegenachweise wurden nach der gezielten Prüfung aktualisiert. Dokumentations-Gesamtprüfung
+(138 Tests), Versionierungs-/Release-Author-Tests (29), Namensprüfung und Whitespace-Prüfung bestanden.
+
+Separat bestehen in der nativen ImageAnalysis-Suite des vorigen Remote-Laufs weiterhin 40 Fehler unter Linux,
+27 unter Windows und drei unter macOS, jeweils bei 181 Tests. Das sind keine grünen nativen Gesamtprüfungen.
+Es wurden dafür weder OCR-Erwartungen noch Bildreferenzen gelockert oder CI-Prüfungen abgeschaltet.
+Neue lokale Resultate ersetzen keine erneute Remote-Pflichtprüfung und keine Freigabe des letzten Pushs.
+
+Der isolierte Account-Vertragstest bestand nach dem vollständigen Build mit 19 geschützten Mutationen;
+temporäre Testschlüssel und Builds wurden bereinigt, Quell-Truststore und reguläre Lizenz-Builds blieben unverändert.
+Beim Vorabprüfen der nachfolgenden Frontend-Schritte wurden außerdem die synthetischen Admin-Dashboard-Antworten,
+der neue Hilfe-Einstieg für die Markenprüfung und die konfigurationsabhängige Account-Testadresse angepasst.
+Die Account-Rechtstext-Testidentität erhält nur die für diesen Test benötigte Profilberechtigung, damit der
+nachfolgende Dashboard-Aufbau keine nicht simulierten Nebenabfragen an einen echten API-Server sendet.
+Produktcode und rechtliche Bestätigungsanforderungen wurden dafür nicht verändert.
+
+Zusätzlich bestanden: 12 Markenfälle plus 12 lokalisierte Designer-Zugriffsverweigerungen, alle vier Designer-
+Tooling-Varianten, 12 React-Komponentenfälle, alle vier Admin-Tooling-Varianten und beide geschützten Handbuch-
+Smoke-Läufe, die Diagramm-Smokes in Entwicklung/Preview auf Desktop/Mobil sowie 28 Rechtstext-Browserfälle.
+Die Account-Auth-Konfiguration wurde separat auf die weiterhin passende Testadresse geprüft.

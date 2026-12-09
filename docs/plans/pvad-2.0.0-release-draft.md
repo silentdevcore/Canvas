@@ -84,7 +84,9 @@ Themen hervor und ersetzt nicht die abschließende Prüfung aller zu veröffentl
   114 Node-Tests, Account-Typecheck und beide Builds bestanden.
 - Zuvor wurden Company, Dokumentation und Demo geprüft. Das ist keine erneute Gesamtprüfung des endgültigen
   Release-Commits und keine Firefox-/WebKit-Abnahme.
-- Der bekannte Browser-Speicherkatalog-Test bleibt separat offen.
+- Der zuvor offene Browser-Speicherkatalog-Befund ist korrigiert; alle 93 Company-Tests bestehen.
+  In der nativen ImageAnalysis-Suite bleiben im letzten Remote-Lauf 40 Fehler unter Linux, 27 unter Windows und
+  drei unter macOS bei jeweils 181 Tests offen. Daraus folgt keine vollständige native Produktfreigabe.
 - Die Pflichtprüfungen von PR #218 müssen erfolgreich abgeschlossen sein. Dessen Freigabe allein ist noch
   keine Release- oder Produktionsfreigabe.
 - Cloudanbieter, Produktionsschlüssel und Produktionsbereitstellung bleiben zurückgestellt.

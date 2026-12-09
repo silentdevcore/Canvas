@@ -60,7 +60,7 @@ test('Account legal review is keyboard operable, fails closed, and submits exact
   await page.route('**/api/pvad/v1/auth/me', (route) => route.fulfill({
     status: 200,
     contentType: 'application/json',
-    body: JSON.stringify(user),
+    body: JSON.stringify({ ...user, permissions: ['account.profile.manage'] }),
   }));
   await page.route('**/api/pvad/v1/account/profile', (route) => route.fulfill({
     status: 200,

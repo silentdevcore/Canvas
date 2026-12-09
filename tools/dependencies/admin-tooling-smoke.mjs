@@ -77,7 +77,13 @@ try {
               authenticated = true;
               return json({ user });
             }
-            if (authenticated && url.pathname === '/api/pvad/v1/admin/subscriptions' && request.method() === 'GET') return json({ items: [] });
+            if (authenticated && request.method() === 'GET') {
+              if (['/api/pvad/v1/admin/subscriptions', '/api/pvad/v1/admin/organizations', '/api/pvad/v1/admin/mail', '/api/pvad/v1/admin/audit'].includes(url.pathname)) {
+                return json({ items: [], total: 0, page: 1, pageSize: Number(url.searchParams.get('pageSize')) || 25 });
+              }
+              if (url.pathname === '/api/pvad/v1/admin/migration-approvals') return json([]);
+              if (url.pathname === '/api/pvad/v1/admin/system/health') return json({ status: 'Healthy', components: [], checkedAt: '2026-12-09T00:00:00Z' });
+            }
             if (authenticated && url.pathname === '/api/pvad/v1/admin/users' && request.method() === 'GET') {
               const search = url.searchParams.get('search') || '';
               searches.push(search);

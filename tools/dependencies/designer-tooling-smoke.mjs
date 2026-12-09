@@ -103,10 +103,12 @@ try {
           const home = await page.goto(origin, { waitUntil: 'networkidle' });
           assert.equal(home.status(), 200);
           await expect(page.locator('.pdf-home')).toBeVisible();
-          await expect(page.locator('.pdf-hero h1')).toBeVisible();
-          await expect(page.locator('.pdf-tool-card svg').first()).toBeVisible();
-          assert.ok(await page.locator('.pdf-tool-card').count() >= 10);
-          assert.notEqual(await page.locator('.pdf-hero').evaluate(element => getComputedStyle(element).display), 'none');
+          await expect(page.locator('.hs-hello h1')).toBeVisible();
+          await expect(page.locator('.hs-toolbox svg').first()).toBeVisible();
+          assert.equal(await page.locator('.hs-toolbox').count(), 2, 'PDF and Spreadsheet toolboxes are rendered');
+          assert.ok(await page.locator('.hs-tool').count() >= 10, 'Product tools remain available on the home page');
+          assert.ok(await page.locator('.hs-toolgroup').count() >= 2);
+          assert.notEqual(await page.locator('.hs-hello').evaluate(element => getComputedStyle(element).display), 'none');
           await page.screenshot({ path: fileURLToPath(new URL(`${mode}-${device}-home.png`, output)) });
 
           const gallery = await page.goto(`${origin}/pdf/template`, { waitUntil: 'networkidle' });

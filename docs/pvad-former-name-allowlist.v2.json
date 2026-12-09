@@ -241,7 +241,7 @@
     {
       "path": "pvad-designer/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "eeee98d4a65660d8293460d77a9ab872219a1e98de413fdd55011583a1b988cb"
+      "sha256": "0caa3692049c80b988d077d83a627f9531a33a710a8eed1cc937d6793350972f"
     },
     {
       "path": "pvad-designer/src/__tests__/designerAccessibility.test.ts",

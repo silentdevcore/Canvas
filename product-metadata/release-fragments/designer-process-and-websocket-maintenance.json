@@ -1,0 +1,9 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-process-and-websocket-maintenance",
+  "impact": "patch",
+  "components": ["designer", "infrastructure"],
+  "category": "fixed",
+  "summary": "Designer tooling uses updated process-launch and WebSocket dependencies for Windows command handling and bounded automatic response buffering.",
+  "breaking": false
+}

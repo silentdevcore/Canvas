@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+process.env.PVAD_ACCOUNT_URL = 'http://127.0.0.1:5198';
+
 export default defineConfig({
   testDir: './e2e', testMatch: ['account-password-reset.spec.ts', 'account-legal-review-access.spec.ts'],
   timeout: 30_000, expect: { timeout: 10_000 }, workers: 1, retries: 0,

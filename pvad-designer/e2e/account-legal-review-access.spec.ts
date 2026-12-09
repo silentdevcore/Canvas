@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const account = 'http://127.0.0.1:5198';
+const account = process.env.PVAD_ACCOUNT_URL ?? 'http://localhost:5178';
 const termsId = '22222222-2222-2222-2222-222222222222';
 const privacyId = '33333333-3333-3333-3333-333333333333';
 

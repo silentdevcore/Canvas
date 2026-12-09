@@ -57,9 +57,9 @@ try {
           if (app === 'Designer') {
             await expect(page.locator('.pdf-home')).toBeVisible();
             if (device === 'desktop') {
-              await page.getByRole('button', { name: /Open user menu/ }).click();
-              await expect(page.getByRole('button', { name: 'About PVADE' })).toBeVisible();
-              await page.getByRole('button', { name: "What's New" }).click();
+              await page.getByRole('button', { name: 'Help', exact: true }).click();
+              await expect(page.getByRole('link', { name: 'About PVADE' })).toBeVisible();
+              await page.getByRole('button', { name: 'What’s new', exact: true }).click();
               await expect(page.locator('.pvad-release-notes')).toBeVisible();
               await expect(page.locator('.pvad-product-panel')).not.toContainText('PXA');
               await page.screenshot({ path: resolve(output, 'Designer-desktop-releases.png'), fullPage: true });
