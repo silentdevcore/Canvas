@@ -1,0 +1,16 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-ci-inventory-roundtrip-coverage",
+  "impact": "none",
+  "components": [
+    "infrastructure",
+    "documentation"
+  ],
+  "category": "fixed",
+  "summary": "Document workspace preferences and automatic license queue data, and complete native project roundtrip verification.",
+  "reason": "Only processing inventories and synthetic roundtrip fixtures change; storage behavior, production approval and product contracts are unchanged.",
+  "breaking": false,
+  "documentation": [
+    "/docs/plans/create-pdf-precision-acceptance.md"
+  ]
+}

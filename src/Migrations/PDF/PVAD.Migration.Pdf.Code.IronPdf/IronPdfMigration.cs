@@ -1,4 +1,5 @@
 using PVAD.Migration.Abstractions;
+using PVAD.Licensing;
 using PVAD.Migration.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -6,7 +7,10 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace PVAD.Migration.Pdf.Code.IronPdf;
 
-public sealed class IronPdfMigration : CSharpSourceMigration
+/// <summary>Rewrites supported IronPDF C# calls to native PVAD PDF source.</summary>
+/// <remarks>Requires PDF Code Migration rights for <c>iron-pdf</c>. HTML/browser workflows
+/// and other unsupported operations require review of the returned diagnostics.</remarks>
+public sealed class IronPdfMigration : CSharpSourceMigration, IAdmittedCodeMigration
 {
     private static readonly string[] RenderMethods =
     [
@@ -14,8 +18,17 @@ public sealed class IronPdfMigration : CSharpSourceMigration
         "RenderRazorToPdf", "RenderRazorViewToPdf"
     ];
 
+    /// <inheritdoc cref="ISourceMigration.Migrate"/>
+    /// <exception cref="PvadLicenseException">Native migration rights for this provider are unavailable.</exception>
     public override MigrationResult Migrate(string sourceCode)
     {
+        using var operation = CodeMigrationAdmission.Begin(PvadLicenseProducts.PdfCodeMigration, "iron-pdf");
+        return ((IAdmittedCodeMigration)this).MigrateAdmitted(sourceCode);
+    }
+
+    MigrationResult IAdmittedCodeMigration.MigrateAdmitted(string sourceCode)
+    {
+        CodeMigrationAdmission.Demand(PvadLicenseProducts.PdfCodeMigration, "iron-pdf");
         if (string.IsNullOrWhiteSpace(sourceCode))
             throw new ArgumentException("Source code cannot be null or empty.", nameof(sourceCode));
 
@@ -143,7 +156,7 @@ public sealed class IronPdfMigration : CSharpSourceMigration
 
     // --- Rewriter ---------------------------------------------------------------
 
-    private sealed class IronPdfRewriter : CSharpSyntaxRewriter
+    private sealed class IronPdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _rendererVar;
         private readonly string _pdfVar;
@@ -165,6 +178,7 @@ public sealed class IronPdfMigration : CSharpSourceMigration
             var newMembers = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax gs)
                 {
                     newMembers.Add(member);

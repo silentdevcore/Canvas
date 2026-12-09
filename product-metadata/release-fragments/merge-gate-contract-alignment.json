@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "merge-gate-contract-alignment",
+  "impact": "none",
+  "components": ["api", "designer", "infrastructure"],
+  "category": "improved",
+  "summary": "Keep endpoint protection, current workspace smoke coverage and uploaded artifact identity checks aligned with the implementation.",
+  "breaking": false,
+  "reason": "Test contracts and CI handoff validation only; endpoint authorization and application behavior remain unchanged."
+}

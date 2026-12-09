@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-group-transforms",
+  "impact": "minor",
+  "components": ["designer", "api", "sdk"],
+  "category": "improved",
+  "summary": "Scale and rotate printable PDF groups proportionally while preserving their content in preview, PDF output, and native project files.",
+  "breaking": false,
+  "documentation": ["/docs/plans/create-pdf-precision-and-layers.md"]
+}

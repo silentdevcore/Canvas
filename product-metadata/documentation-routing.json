@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Path hints for human semantic review; not a claim that every matched file changes documentation.",
+  "rules": [
+    {
+      "pattern": "^pvad-designer/src/(components/(CreatePdf|Designer|Properties|Canvas|Pages|Layers)|features/(create-pdf|layers)|store\\.ts|hooks/use.*(Group|Guide|Layer))",
+      "topics": [
+        "editor-overview",
+        "elements"
+      ],
+      "review": "workflow-and-contract-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(components/(Layout|Templates|Gallery)|features/(home|templates)|pages/(Template|Index))",
+      "topics": [
+        "quick-start",
+        "editor-overview",
+        "document-ops"
+      ],
+      "review": "workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(features/(pdf-viewer|e-invoice)|pages/PdfViewer|services/.*Pdf)",
+      "topics": [
+        "document-ops"
+      ],
+      "review": "contract-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(features/(importer|convert)|pages/(Importer|Convert)|services/(Import|Export))",
+      "topics": [
+        "import-export"
+      ],
+      "review": "contract-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(spreadsheet/|pages/Spreadsheet|services/Spreadsheet)",
+      "topics": [
+        "spreadsheets"
+      ],
+      "review": "contract-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/.*[Mm]igration",
+      "topics": [
+        "migrations"
+      ],
+      "review": "contract-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(features/code|.*[Cc]odeWorkspace|.*[Tt]emplate.*(Api|Loader))",
+      "topics": [
+        "json-to-csharp",
+        "document-ops"
+      ],
+      "review": "contract-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(auth/|App\\.tsx|locales/[^/]+/(common|home|gallery)\\.json)",
+      "topics": [
+        "documentation-map",
+        "quick-start",
+        "import-export"
+      ],
+      "review": "access-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/locales/[^/]+/(spreadsheet|importer|convert|pdfViewer)\\.json",
+      "topics": [
+        "spreadsheets",
+        "import-export",
+        "document-ops"
+      ],
+      "review": "translation-review"
+    },
+    {
+      "pattern": "^(src/Core/|PVAD.WebApi/Infrastructure/DesignExportDto\\.cs)",
+      "topics": [
+        "json-schema",
+        "csharp-models",
+        "elements",
+        "data-binding"
+      ],
+      "review": "technical-contract-review"
+    },
+    {
+      "pattern": "^PVAD.WebApi/(Controllers/|Services/)",
+      "topics": [
+        "rest-api",
+        "document-ops",
+        "import-export",
+        "migrations"
+      ],
+      "review": "api-and-policy-review"
+    },
+    {
+      "pattern": "^src/(Generation/|Infrastructure/PVAD.Infrastructure.(Pdf|Word|Spreadsheet))",
+      "topics": [
+        "csharp-examples",
+        "word-features",
+        "spreadsheets",
+        "elements"
+      ],
+      "review": "renderer-contract-review"
+    },
+    {
+      "pattern": "^src/(Licensing/|.*Account.*Policy)",
+      "topics": [
+        "documentation-map",
+        "import-export",
+        "migrations"
+      ],
+      "review": "policy-review-no-new-owner-decisions"
+    },
+    {
+      "pattern": "^src/(Importing/|Migrations/)",
+      "topics": [
+        "import-export",
+        "migrations",
+        "document-ops"
+      ],
+      "review": "provider-and-format-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(docs/|features/docs/|locales/[^/]+/docs\\.json)",
+      "topics": [
+        "elements",
+        "documentation-map"
+      ],
+      "review": "documentation-review"
+    },
+    {
+      "pattern": "^(websites/PVAD.Documentation/|websites/PVAD.Demo/|docs/(content/|examples/|guides/|schema/)|product-metadata/documentation-)",
+      "topics": [
+        "documentation-map"
+      ],
+      "review": "documentation-review"
+    },
+    {
+      "pattern": "^tools/documentation/|^\\.agents/skills/pvad-documentation-maintainer/",
+      "topics": [
+        "documentation-map"
+      ],
+      "review": "maintenance-tooling-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/components/Editor/",
+      "topics": [
+        "editor-overview",
+        "document-ops",
+        "elements",
+        "data-binding"
+      ],
+      "review": "existing-editor-contract-and-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/components/CodeEditor/|^src/Execution/|^PVAD.WebApi/Application/Designer/",
+      "topics": [
+        "json-to-csharp",
+        "csharp-examples"
+      ],
+      "review": "code-execution-and-fidelity-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(components/(Preview|Rendering)/|template/)",
+      "topics": [
+        "elements",
+        "data-binding"
+      ],
+      "review": "preview-vs-output-contract-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/(hooks/use(AutosavePreference|CollapsibleSections|DesignerTemplateAutosave|PageZoom|SidebarCollapsed|WorkspacePanels)|data/templates|pages/(CreatePage|DocsPage)|notifications/)",
+      "topics": [
+        "editor-overview",
+        "document-ops",
+        "quick-start"
+      ],
+      "review": "existing-editor-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/pages/VisualParityPage",
+      "topics": [
+        "elements"
+      ],
+      "review": "verification-surface-review-not-new-renderer-proof"
+    },
+    {
+      "pattern": "^pvad-designer/src/(locales/[^/]+/(editor|preview)\\.json|utils/(content|document|data|layer|multiSelection|outputCompatibility|pagePresets|smartSnap|guides))",
+      "topics": [
+        "editor-overview",
+        "elements",
+        "data-binding",
+        "import-export"
+      ],
+      "review": "existing-model-and-localized-workflow-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/utils/codeFolding|^pvad-designer/src/services/designerProjectApi",
+      "topics": [
+        "json-to-csharp",
+        "import-export"
+      ],
+      "review": "code-and-project-contract-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/types\\.ts$",
+      "topics": [
+        "json-schema",
+        "csharp-models"
+      ],
+      "review": "designer-type-contract-review"
+    },
+    {
+      "pattern": "^PVAD.WebApi/(Application/Identity/|Security/|Infrastructure/Pvad(Account|Designer|Native)|Program\\.cs|appsettings\\.json|PVAD.WebApi\\.csproj|Infrastructure/DesignJsonMapper)",
+      "topics": [
+        "documentation-map",
+        "rest-api",
+        "import-export"
+      ],
+      "review": "access-policy-and-api-configuration-review"
+    },
+    {
+      "pattern": "^src/Infrastructure/PVAD.Infrastructure.Converters/",
+      "topics": [
+        "import-export",
+        "elements"
+      ],
+      "review": "output-format-and-renderer-contract-review"
+    },
+    {
+      "pattern": "^src/Infrastructure/PVAD.Infrastructure.Persistence/(Configurations/(MigrationApproval|Native)|Migrations/|PvadDbContext)",
+      "topics": [
+        "documentation-map",
+        "migrations",
+        "document-ops"
+      ],
+      "review": "persistence-impact-review-no-public-schema-from-migration-alone"
+    },
+    {
+      "pattern": "^product-metadata/designer-features\\.json$",
+      "topics": [
+        "elements",
+        "documentation-map"
+      ],
+      "review": "feature-status-against-implementation-evidence-review"
+    },
+    {
+      "pattern": "^product-metadata/(pvad-releases\\.json|release-fragments/)",
+      "topics": [
+        "documentation-map"
+      ],
+      "review": "release-history-and-generated-entrypoint-review"
+    },
+    {
+      "pattern": "^product-metadata/native-",
+      "topics": [
+        "documentation-map",
+        "migrations"
+      ],
+      "review": "native-products-provider-identities-and-policy-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/components/Brand/BrandLogo\\.tsx$",
+      "topics": [
+        "quick-start",
+        "editor-overview"
+      ],
+      "review": "product-identity-and-workspace-entrypoint-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/locales/(ar|de|en|es|fr|it)/codeEditor\\.json$",
+      "topics": [
+        "csharp-examples",
+        "json-to-csharp",
+        "editor-overview"
+      ],
+      "review": "code-workspace-instructions-and-localized-diagnostic-review"
+    },
+    {
+      "pattern": "^pvad-designer/src/locales/(ar|de|en|es|fr|it)/eInvoice\\.json$",
+      "topics": [
+        "document-ops",
+        "rest-api"
+      ],
+      "review": "electronic-invoice-workflow-and-localized-diagnostic-review"
+    }
+  ]
+}

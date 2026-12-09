@@ -5,6 +5,8 @@ import { normalizePageSettings, useEditorStore } from '@/store';
 import type { Page, PageSettings, SimpleElement, Template } from '@/types';
 import { DesignerAuthContextProvider } from '@/auth/DesignerAuthGate';
 import { designerPermissions } from '@/auth/designerPermissions';
+import groupTransformFixture from '../../../test-assets/visual-parity/group-transforms.json';
+import nestedAreaFixture from '../../../test-assets/visual-parity/nested-area-circles.json';
 import allElementsFixture from '../../../test-assets/visual-parity/all-elements.json';
 import mixedLayoutFixture from '../../../test-assets/page-layout/mixed-layout.json';
 import styledTablesFixture from '../../../test-assets/visual-parity/styled-tables.json';
@@ -48,6 +50,7 @@ export default function VisualParityPage() {
   const surface = search.get('surface') ?? 'preview';
   // Keyed by fixture filename, matching the key tools/visual-parity/run.mjs derives.
   const fixtures: Record<string, unknown> = {
+    'nested-area-circles': nestedAreaFixture, 'group-transforms': groupTransformFixture,
     'all-elements': allElementsFixture,
     'mixed-layout': mixedLayoutFixture,
     'styled-tables': styledTablesFixture,

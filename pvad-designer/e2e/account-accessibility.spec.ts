@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const accountUrl = 'http://localhost:5178';
+const accountUrl = process.env.PVAD_ACCOUNT_URL ?? 'http://localhost:5178';
 
 test('Account registration supports keyboard submission and native focus validation', async ({ page }) => {
   await page.goto(`${accountUrl}/register`);

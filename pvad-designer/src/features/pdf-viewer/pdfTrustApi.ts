@@ -325,6 +325,8 @@ export interface PdfSignRequest {
   reason?: string;
   visible?: boolean;
   pageNumber?: number;
+  /** Visible signature box in PDF points, origin at the bottom-left corner of the page. */
+  rectangle?: { x: number; y: number; width: number; height: number };
 }
 
 export async function signPdf(request: PdfSignRequest): Promise<Blob> {
@@ -337,6 +339,12 @@ export async function signPdf(request: PdfSignRequest): Promise<Blob> {
   if (request.reason) form.append('reason', request.reason);
   form.append('visible', String(Boolean(request.visible)));
   if (request.visible) form.append('pageNumber', String(request.pageNumber || 1));
+  if (request.visible && request.rectangle) {
+    form.append('x', String(Math.round(request.rectangle.x * 100) / 100));
+    form.append('y', String(Math.round(request.rectangle.y * 100) / 100));
+    form.append('width', String(Math.round(request.rectangle.width * 100) / 100));
+    form.append('height', String(Math.round(request.rectangle.height * 100) / 100));
+  }
 
   const response = await trustFetch(
     '/api/pvad/v1/pdf/signatures/sign',

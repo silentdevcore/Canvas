@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "topicId": "formats-account-rights",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/import-export",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "L’import crée du contenu modifiable ; l’export produit un fichier de sortie. Le projet sert à reprendre le travail.",
+    "parts": [
+      {
+        "title": "Compte, rôle et disponibilité",
+        "body": "Les capacités du compte, le rôle attribué, les fonctions déployées et la licence native requise sont contrôlés séparément. Une liste de formats ou une notice n’active pas une action.",
+        "instructions": "Un compte individuel peut en principe créer/modifier/imprimer des documents, créer/versionner/publier des modèles, modifier/exécuter son code et utiliser API et comptes de service. Le droit de rôle reste nécessaire.\nLes droits d’entreprise dépendent de l’organisation ; une licence personnelle appartient à l’utilisateur individuel. Vérifiez l’espace actif et le rôle attribué.\nUn rôle plus large ne contourne pas un refus du compte. Un compte d’entreprise ne reçoit pas une autorisation générale de migration : capacité et fournisseur restent distincts.\nAutorisé ne signifie pas implémenté : l’import HTML/XML est autorisé par la politique, mais pas encore implémenté. Utilisez les actions réellement proposées."
+      },
+      {
+        "title": "Vérifier les droits des formats",
+        "body": "Ces règles décrivent la politique des comptes pendant la phase gratuite, pas la liste complète des moteurs disponibles ni une fidélité identique des formats.",
+        "instructions": "Imports individuels autorisés : DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX et Markdown. PDF, SVG, images, analyse d’image et OCR sont interdits aux comptes individuels.\nExports individuels autorisés : PDF, DOCX, ODT et XLSX. Les exports PPTX, HTML, XML, Markdown, CSV, TSV, SVG et PNG/JPEG/TIFF sont interdits.\nL’export JSON et certaines lectures/inspections de confiance PDF, signatures, masquage, conformité et factures électroniques restent indécis pour les particuliers. Ce statut ne donne aucun droit.\nL’import et l’export XLS restent reportés pour les deux types de compte. Un composant technique existant ou une ancienne liste ne change pas cette politique."
+      },
+      {
+        "title": "Distinguer projet et sortie",
+        "body": "Enregistrer le projet télécharge un fichier modifiable ; l’état d’enregistrement concerne le stockage dans votre compte. L’export PDF crée un fichier de sortie distinct. L’export JSON télécharge localement les données techniques du document. Les capacités du compte et les droits déterminent les actions autorisées."
+      }
+    ]
+  }
+}

@@ -188,7 +188,7 @@ public sealed class UnifiedMigrationsController(
                 compilerDiagnostics,
                 cancellationToken);
             var diagnostics = result.Diagnostics
-                .Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message))
+                .Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message, item.Line, item.EndLine))
                 .ToArray();
             var errors = diagnostics.Count(static item => item.Severity.Equals("Error", StringComparison.OrdinalIgnoreCase));
             var warnings = diagnostics.Count(static item => item.Severity.Equals("Warning", StringComparison.OrdinalIgnoreCase));
@@ -233,7 +233,7 @@ public sealed class UnifiedMigrationsController(
         {
             throw;
         }
-        catch (Exception)
+        catch (Exception exception) when (exception is not PVAD.Licensing.PvadLicenseException)
         {
             return MigrationProblem(400, "PDF could not be imported", "The original PDF could not be parsed or converted.", "CANMIGNUTDESIGN103");
         }
@@ -284,7 +284,7 @@ public sealed class UnifiedMigrationsController(
                 result.Summary.ErrorCount,
                 result.Summary.TotalDiagnostics),
             [CreateArtifact(descriptor.Artifacts[0], result.PvadCode)],
-            result.Diagnostics.Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message)).ToArray(),
+            result.Diagnostics.Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message, item.Line, item.EndLine)).ToArray(),
             result.Summary.ErrorCount == 0 ? "compatible" : "reviewRequired",
             "regenerated",
             PdfTrust: CreatePdfTrustResponse(result.PdfTrust)));
@@ -299,7 +299,7 @@ public sealed class UnifiedMigrationsController(
             request.ResourceXml,
             request.SourceBase64));
         var diagnostics = result.Diagnostics
-            .Select(static item => new MigrationDiagnosticResponse(item.Id, item.Severity.ToString(), item.Message))
+            .Select(static item => new MigrationDiagnosticResponse(item.Id, item.Severity.ToString(), item.Message, item.Line, item.EndLine))
             .ToArray();
         var errors = diagnostics.Count(static item => string.Equals(item.Severity, "Error", StringComparison.OrdinalIgnoreCase));
         var warnings = diagnostics.Count(static item => string.Equals(item.Severity, "Warning", StringComparison.OrdinalIgnoreCase));
@@ -315,7 +315,11 @@ public sealed class UnifiedMigrationsController(
             [new MigrationArtifactResponse("design", "application/json", ".json", result.Design)],
             diagnostics,
             errors == 0 && warnings == 0 ? "exact" : "reviewRequired",
-            "regenerated"));
+            "regenerated",
+            Metadata: new ReportMigrationMetadataResponse((result.Images ?? [])
+                .Select(static image => new ReportImageResponse(image.Key, image.ElementId,
+                    JsonNamingPolicy.CamelCase.ConvertName(image.Status.ToString()), image.Reference, image.ProvidedBy))
+                .ToArray())));
     }
 
     private IActionResult ConvertViewer(MigrationProviderDescriptor descriptor, UnifiedMigrationRequest request)
@@ -366,7 +370,7 @@ public sealed class UnifiedMigrationsController(
             descriptor.ProviderKey, descriptor.ProviderFamily, descriptor.Domain, descriptor.MigrationKind, inputType, "completed",
             CapabilitySummary(result.CapabilityReport),
             [CreateArtifact(descriptor.Artifacts[0], package)],
-            result.Diagnostics.Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message)).ToArray(),
+            result.Diagnostics.Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message, item.Line, item.EndLine)).ToArray(),
             result.DocumentFidelity, result.SourcePreservation, result.SourceMap,
             new Dictionary<string, string>
             {
@@ -393,7 +397,7 @@ public sealed class UnifiedMigrationsController(
             descriptor.ProviderKey, descriptor.ProviderFamily, descriptor.Domain, descriptor.MigrationKind, inputType, "completed",
             CapabilitySummary(result.CapabilityReport),
             [CreateArtifact(descriptor.Artifacts[0], package)],
-            result.Diagnostics.Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message)).ToArray(),
+            result.Diagnostics.Select(static item => new MigrationDiagnosticResponse(item.Code, item.Severity, item.Message, item.Line, item.EndLine)).ToArray(),
             result.DocumentFidelity, result.SourcePreservation, null,
             new Dictionary<string, string>
             {
@@ -624,6 +628,12 @@ public sealed class NutrientViewerDesignMigrationRequest
     public string? CompilerDiagnostics { get; set; }
 }
 
+/// <summary>Report-only metadata: the images of the converted design and how each is available.</summary>
+public sealed record ReportMigrationMetadataResponse(IReadOnlyList<ReportImageResponse> Images);
+
+/// <param name="Status">embedded, provided, external, bound or missing.</param>
+public sealed record ReportImageResponse(string Key, string ElementId, string Status, string? Reference, string? ProvidedBy);
+
 public sealed record UnifiedMigrationResponse(
     string Provider,
     string ProviderFamily,
@@ -643,4 +653,4 @@ public sealed record UnifiedMigrationResponse(
 
 public sealed record MigrationSummaryResponse(int ConvertedCount, int WarningCount, int ErrorCount, int TotalDiagnostics);
 public sealed record MigrationArtifactResponse(string Id, string MediaType, string? FileExtension, object Content);
-public sealed record MigrationDiagnosticResponse(string Code, string Severity, string Message);
+public sealed record MigrationDiagnosticResponse(string Code, string Severity, string Message, int? Line = null, int? EndLine = null);

@@ -110,23 +110,17 @@ describe('migration provider permissions', () => {
   it('shows only the allowed PDF provider', async () => {
     root = await renderPage(container, 'pdf');
     await waitForOptions(container, ['syncfusion-pdf']);
-    expect(container.textContent).toContain('workbench.pdfFrameworks');
+    expect(container.querySelector('optgroup')?.getAttribute('label')).toBe('workbench.pdfFrameworks');
   });
 
-  it('filters the provider sidebar by provider name or file type', async () => {
+  it('offers the allowed frameworks in the source dropdown', async () => {
     root = await renderPage(container, 'pdf');
     await waitForOptions(container, ['syncfusion-pdf']);
 
-    const search = container.querySelector<HTMLInputElement>('input[type="search"]');
-    expect(search).not.toBeNull();
-    await act(async () => {
-      const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-      valueSetter?.call(search, 'does-not-exist');
-      search!.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-
-    expect(container.querySelectorAll('[data-provider-id]')).toHaveLength(0);
-    expect(container.textContent).toContain('workbench.noProviders');
+    const select = container.querySelector<HTMLSelectElement>('#mgr-framework');
+    expect(select).not.toBeNull();
+    expect(select!.value).toBe('syncfusion-pdf');
+    expect(container.querySelector('input[type="search"]')).toBeNull();
   });
 
   it('shows only the allowed Spreadsheet provider', async () => {

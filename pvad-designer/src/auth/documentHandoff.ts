@@ -1,5 +1,7 @@
 export const documentHandoffKeys = {
   migration: 'pvad_migration_designer_handoff',
+  /** Source file or code handed from the Migration overview to a workspace. */
+  migrationSource: 'pvad_migration_source_handoff',
   pdfViewer: 'pvad_pdf_viewer_handoff',
 } as const;
 

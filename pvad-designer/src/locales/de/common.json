@@ -12,34 +12,144 @@
     "logoHome": "PVADE Startseite",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "mobileMenu": "Mobiles Menü"
+    "mobileMenu": "Mobiles Menü",
+    "areas": {
+      "label": "Bereiche",
+      "home": "Start",
+      "pdf": "PDF",
+      "spreadsheet": "Tabellen"
+    },
+    "primary": "Hauptnavigation",
+    "search": {
+      "open": "Suchen oder Befehl ausführen",
+      "placeholder": "Suchen oder Befehl …",
+      "short": "Suchen",
+      "empty": "Nichts gefunden für „{{query}}“.",
+      "hint": "Vorlagen, eigene Dokumente, Werkzeuge und Hilfe",
+      "keys": {
+        "move": "↑↓ wählen",
+        "open": "↵ öffnen",
+        "close": "Esc schließen"
+      },
+      "groups": {
+        "actions": "Aktionen",
+        "documents": "Eigene Dokumente",
+        "templates": "Vorlagen",
+        "tools": "Werkzeuge",
+        "help": "Hilfe"
+      },
+      "actions": {
+        "blank": "Neues leeres PDF",
+        "template": "Neues PDF aus Vorlage",
+        "code": "Neues PDF mit Code",
+        "sheet": "Neue Tabelle"
+      },
+      "locked": "nicht verfügbar"
+    },
+    "help": {
+      "open": "Hilfe",
+      "docs": "Dokumentation",
+      "shortcuts": "Tastenkürzel",
+      "news": "Neuigkeiten",
+      "about": "Über PVADE"
+    },
+    "user": {
+      "open": "Benutzermenü für {{name}} öffnen",
+      "workspace": "Arbeitsbereich",
+      "noWorkspace": "Kein Arbeitsbereich",
+      "switchFailed": "Der Arbeitsbereich konnte nicht gewechselt werden.",
+      "account": "Konto",
+      "profile": "Profil und Konto",
+      "subscription": "Abo und Rechte",
+      "organization": "Organisation",
+      "security": "Sicherheit",
+      "external": "öffnet das Konto-Portal",
+      "settings": "Einstellungen",
+      "language": "Sprache",
+      "experimental": "Experimentelle Funktionen",
+      "signOut": "Abmelden",
+      "signOutFailed": "Abmelden fehlgeschlagen.",
+      "back": "Zurück",
+      "helpAndNews": "Hilfe und Neuigkeiten"
+    }
   },
   "sidebar": {
+    "newSheet": {"label": "Neue Tabelle", "blank": "Leere Tabelle", "blankHint": "im Raster-Editor", "data": "Aus Daten", "dataHint": "JSON-Zeilen werden eine Tabelle", "file": "Aus Datei", "fileHint": "Excel, CSV oder JSON", "json": "Workbook-JSON", "jsonHint": "für Entwickler"},
+    "recentSheet": {"title": "Zuletzt geöffnet", "local": "in diesem Browser", "more": "Datei öffnen"},
     "expand": "Seitenleiste einblenden",
     "collapse": "Seitenleiste ausblenden",
     "sectionNav": "Bereichsnavigation",
-    "comingSoon": "Demnächst verfügbar"
+    "comingSoon": "Demnächst verfügbar",
+    "locked": "nicht verfügbar",
+    "close": "Schließen",
+    "help": "Hilfe und Dokumentation",
+    "shortcuts": "Tastenkürzel",
+    "groups": {
+      "create": "Erstellen",
+      "files": "Dateien",
+      "check": "Prüfen",
+      "switch": "Umstellen"
+    },
+    "new": {
+      "label": "Neues PDF",
+      "blank": "Leeres Dokument",
+      "blankHint": "im visuellen Editor",
+      "template": "Aus Vorlage",
+      "templateHint": "aus dem Katalog wählen",
+      "code": "Mit Code",
+      "codeHint": "C# oder JavaScript",
+      "file": "Aus Datei",
+      "fileHint": "Word, Bild, PDF …"
+    },
+    "recent": {
+      "title": "Zuletzt geöffnet",
+      "more": "Alle eigenen Vorlagen"
+    },
+    "explain": {
+      "role": "Ihre Rolle in der Organisation enthält diese Funktion nicht. Fragen Sie eine Administratorin oder einen Administrator.",
+      "account": "Diese Funktion gehört nicht zu den Rechten Ihres Kontos.",
+      "accountAction": "Konto-Rechte ansehen",
+      "approval": "Dafür ist zuerst eine Freigabe nötig.",
+      "approvalAction": "Freigabe anfragen"
+    },
+    "shortcutList": {
+      "newPdf": "Neues PDF",
+      "sidebar": "Seitenleiste ein- oder ausblenden",
+      "search": "Suche auf der Seite",
+      "all": "Alle Tastenkürzel",
+      "note": "Tastenkürzel wirken außerhalb von Eingabefeldern."
+    }
   },
   "permissions": {
     "requiredTitle": "Berechtigung erforderlich",
     "requiredMessage": "Ihre Organisationsrolle erlaubt diese Designer-Funktion nicht.",
-    "sidebarRequired": "Berechtigung erforderlich"
+    "sidebarRequired": "Berechtigung erforderlich",
+    "accountTitle": "Kontoeinschränkung",
+    "accountMessage": "Diese Funktion ist in den Rechten Ihres Kontos nicht enthalten.",
+    "approvalTitle": "Admin-Freigabe erforderlich",
+    "approvalMessage": "Migration erfordert eine gesonderte Freigabe durch einen PVAD-Administrator. Ihre Rollenberechtigungen allein erlauben keinen Zugriff.",
+    "accountSidebar": "Kontoeinschränkung",
+    "approvalSidebar": "Admin-Freigabe erforderlich",
+    "xlsDeferred": "Der XLS-Import ist derzeit nicht verfügbar. Wählen Sie eines der aufgeführten Formate.",
+    "formatDenied": "Dieses Dateiformat ist für dieses Konto oder diesen Importmodus nicht verfügbar.",
+    "signInMessage": "Melden Sie sich an, bevor Sie eine Tabelle importieren.",
+    "importFailed": "Die Tabelle konnte nicht importiert werden. Prüfen Sie die Datei und versuchen Sie es erneut."
   },
   "pdfSidebar": {
-    "createPdf": "PDF erstellen",
-    "editPdf": "PDF mit Code",
-    "useTemplate": "Vorlage verwenden",
+    "createPdf": "Editor",
+    "editPdf": "Mit Code",
+    "useTemplate": "Vorlagen",
     "importPdf": "PDF importieren",
-    "convertToPdf": "In PDF konvertieren",
+    "convertToPdf": "In PDF umwandeln",
     "pdfViewer": "PDF-Viewer",
-    "eInvoice": "Elektronische Rechnung",
+    "eInvoice": "E-Rechnung",
     "migrations": "Migrationen"
   },
   "spreadsheetSidebar": {
-    "createSpreadsheet": "Tabelle erstellen",
-    "editSpreadsheet": "Tabelle bearbeiten",
-    "importSpreadsheet": "Tabelle importieren",
-    "convertToSpreadsheet": "In Tabelle konvertieren",
+    "createSpreadsheet": "Editor",
+    "editSpreadsheet": "Workbook-JSON",
+    "importSpreadsheet": "Importieren",
+    "convertToSpreadsheet": "Aus Daten erstellen",
     "migrations": "Migrationen"
   },
   "reportSidebar": { "designerMigration": "Report-Designer-Migration" },

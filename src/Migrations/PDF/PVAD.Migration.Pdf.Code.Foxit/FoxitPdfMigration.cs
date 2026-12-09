@@ -1,4 +1,5 @@
 using PVAD.Migration.Abstractions;
+using PVAD.Licensing;
 using PVAD.Migration.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -6,10 +7,22 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace PVAD.Migration.Pdf.Code.Foxit;
 
-public sealed class FoxitPdfMigration : CSharpSourceMigration
+/// <summary>Rewrites supported Foxit PDF SDK C# calls to native PVAD PDF code.</summary>
+/// <remarks>Requires PDF Code Migration rights for <c>foxit-pdf</c>. This source transformation
+/// does not execute Foxit or render a PDF; review all returned diagnostics.</remarks>
+public sealed class FoxitPdfMigration : CSharpSourceMigration, IAdmittedCodeMigration
 {
+    /// <inheritdoc cref="ISourceMigration.Migrate"/>
+    /// <exception cref="PvadLicenseException">Native migration rights for this provider are unavailable.</exception>
     public override MigrationResult Migrate(string sourceCode)
     {
+        using var operation = CodeMigrationAdmission.Begin(PvadLicenseProducts.PdfCodeMigration, "foxit-pdf");
+        return ((IAdmittedCodeMigration)this).MigrateAdmitted(sourceCode);
+    }
+
+    MigrationResult IAdmittedCodeMigration.MigrateAdmitted(string sourceCode)
+    {
+        CodeMigrationAdmission.Demand(PvadLicenseProducts.PdfCodeMigration, "foxit-pdf");
         if (string.IsNullOrWhiteSpace(sourceCode))
             throw new ArgumentException("Source code cannot be null or empty.", nameof(sourceCode));
 
@@ -157,7 +170,7 @@ public sealed class FoxitPdfMigration : CSharpSourceMigration
 
     // --- Rewriter ---------------------------------------------------------------
 
-    private sealed class FoxitRewriter : CSharpSyntaxRewriter
+    private sealed class FoxitRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _docVar;
         private readonly HashSet<string> _pageVars;
@@ -184,6 +197,7 @@ public sealed class FoxitPdfMigration : CSharpSourceMigration
             var newMembers = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax gs)
                 {
                     newMembers.Add(member);

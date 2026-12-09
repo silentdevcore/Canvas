@@ -17,8 +17,6 @@
   "backToMigrationsTitle": "Back to Migrations",
   "sourceFramework": "Source framework",
   "workbench": {
-    "providers": "Migration providers",
-    "searchProviders": "Search providers or file types",
     "reportDesigners": "Report designers",
     "viewerWorkflows": "Viewer workflows",
     "pdfFrameworks": "PDF frameworks",
@@ -34,7 +32,24 @@
     "preview": "Preview",
     "output": "Generated output",
     "diagnostics": "Diagnostics",
-    "noDiagnosticsYet": "Diagnostics appear after the first conversion."
+    "noDiagnosticsYet": "Diagnostics appear after the first conversion.",
+    "steps": {
+      "label": "Steps",
+      "source": "Source",
+      "convert": "Convert",
+      "review": "Review & use"
+    },
+    "chooseFile": "Choose file",
+    "emptyTitle": "Paste code or drop a file here",
+    "dropHere": "Drop the file to load it",
+    "lines_one": "{{count}} line",
+    "lines_other": "{{count}} lines",
+    "convertShortcut": "Ctrl/Cmd + Enter",
+    "convertAgain": "Convert again",
+    "statusStale": "Source changed – convert again",
+    "statusCurrent": "Converted · preview up to date",
+    "statusConverted": "Converted",
+    "compare": "Compare"
   },
   "status": {
     "full": "Full",
@@ -66,7 +81,16 @@
     "noRpxLoaded": "No .rpx resources loaded",
     "rpxLoadedCount": "{{count}} loaded",
     "loadRpxFiles": "Load .rpx files",
-    "resourceJsonOverrides": "Resource JSON overrides"
+    "listHeader": "Images and resources",
+    "addResource": "Add resource",
+    "listHint": "Add images or files the report references, using their name in the report. They replace the report’s own resources.",
+    "key": "Name of resource {{number}}",
+    "keyPlaceholder": "e.g. logo.ImageSource",
+    "noFile": "No file",
+    "replace": "Replace",
+    "chooseFile": "Choose file",
+    "chooseFileFor": "Choose file for resource {{number}}",
+    "removeNumber": "Remove resource {{number}}"
   },
   "converting": "Converting…",
   "convert": "Convert",
@@ -76,8 +100,6 @@
     "spreadsheetCode": "PVADS Code",
     "pdfCode": "PVAD-compatible PDF Code"
   },
-  "toggleDiff": "Toggle diff view",
-  "diff": "Diff",
   "copyToClipboard": "Copy to clipboard",
   "copy": "Copy",
   "copied": "Copied!",
@@ -88,7 +110,6 @@
   "openInDesignerTitle": "Load the converted report into the visual designer",
   "openInDesigner": "Open in Designer",
   "generating": "Generating…",
-  "generatePreview": "Generate Preview",
   "diagnostics": {
     "label": "Diagnostics",
     "converted": "✓ {{count}} converted",
@@ -122,8 +143,8 @@
     "spreadsheetHeader": "Spreadsheet Preview",
     "pdfHeader": "PDF Preview",
     "openInPdfViewer": "Open in PDF Viewer",
-    "emptyPromptGrid": "Click <strong>{{action}}</strong> to render the converted workbook as a grid",
-    "emptyPromptPdf": "Click <strong>{{action}}</strong> to render the converted PDF"
+    "emptyPrompt": "Convert the source – the result and preview appear here.",
+    "unavailable": "There is no preview for this result."
   },
   "viewerMigration": {
     "title": "Nutrient Viewer Migration",
@@ -166,12 +187,166 @@
   "errors": {
     "unsupportedSourceFile": "{{fileName}} is not supported by {{framework}}. Choose one of: {{extensions}}.",
     "sourceFileTooLarge": "{{fileName}} exceeds the {{size}} MiB input limit.",
-    "resourceJsonMustBeObject": "Resource JSON must be an object like { \"logo.ImageSource\": \"...\" }.",
     "couldNotReadFile": "Could not read {{fileName}}.",
     "couldNotReadJrxml": "Could not read one or more .jrxml resource files.",
     "couldNotReadRpx": "Could not read one or more .rpx resource files.",
     "couldNotReadPackage": "Could not read the report package file.",
     "conversionFailed": "Conversion failed — is the PVADE backend running on port 5086?",
-    "previewFailed": "Preview failed — is the PVADE backend running on port 5086?"
+    "previewFailed": "Preview failed — is the PVADE backend running on port 5086?",
+    "previewOnlyFailed": "Converted, but the preview failed: {{message}}"
+  },
+  "hub": {
+    "kicker": "Migration",
+    "title": "Migrate to PVAD",
+    "description": "Bring code from other PDF and spreadsheet libraries, reports from report designers and Nutrient Viewer projects to PVAD. PVAD approves each framework separately.",
+    "areas": "Migration areas",
+    "providers_one": "{{count}} source",
+    "providers_other": "{{count}} sources",
+    "more": "+{{count}} more",
+    "open": "Open",
+    "loadingProviders": "Loading sources…",
+    "loadingApprovals": "Loading approval status…",
+    "catalogFailed": "The list of sources could not be loaded.",
+    "howTitle": "How approval works",
+    "how": {
+      "request": {
+        "title": "Request",
+        "text": "Choose the framework you want to migrate from and request approval, optionally with a short message."
+      },
+      "review": {
+        "title": "Review by PVAD",
+        "text": "PVAD checks the request against your contract. You get a notification in the Designer."
+      },
+      "use": {
+        "title": "Migrate",
+        "text": "Once approved, the framework is available to every member of your organization with a migration role."
+      }
+    },
+    "apiOnly": "Available through the API and SDK only – there is no Designer workspace.",
+    "docs": "Open guide"
+  },
+  "areas": {
+    "pdfCode": {
+      "title": "PDF code",
+      "description": "Convert C# code from other PDF libraries into PVAD PDF code."
+    },
+    "spreadsheetCode": {
+      "title": "Spreadsheet code",
+      "description": "Convert C# code from other spreadsheet libraries to the PVAD spreadsheet API."
+    },
+    "reportDesigner": {
+      "title": "Report designer",
+      "description": "Turn report files from other report designers into editable PVAD templates."
+    },
+    "pdfViewer": {
+      "title": "PDF viewer",
+      "description": "Move Nutrient Viewer projects and Instant JSON into a PVAD template."
+    },
+    "viewerApi": {
+      "title": "Viewer integration (API/SDK)",
+      "description": "Convert Nutrient Viewer JavaScript, TypeScript and Instant JSON into PVAD Viewer code for your own web applications."
+    }
+  },
+  "approval": {
+    "state": {
+      "available": "Approved",
+      "approvedReload": "Approved",
+      "pending": "Requested",
+      "declined": "Declined",
+      "locked": "Approval needed",
+      "noRole": "No permission",
+      "partial": "{{count}} of {{total}} approved"
+    },
+    "request": "Request approval",
+    "messageLabel": "Message to PVAD (optional)",
+    "messagePlaceholder": "e.g. which library and how many files you want to migrate",
+    "send": "Send request",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "lockedHint": "No framework of this area is approved yet.",
+    "requestedByColleague": "requested by a team member on {{date}}",
+    "withdraw": "Withdraw request",
+    "note": "Note: {{note}}",
+    "approvedHint": "PVAD approved a framework. Refresh your rights to use it.",
+    "reload": "Refresh rights",
+    "noRoleHint": "Your organization role does not include Migration. Contact your organization admin.",
+    "failed": "The approval request failed: {{message}}",
+    "lockedTitle": "{{area}}: approval needed",
+    "lockedMessage": "PVAD approves Migration per framework. Choose the framework and request approval here.",
+    "backToOverview": "Back to Migration overview",
+    "framework": "Framework",
+    "requestMore": "Request another framework",
+    "requests": "Requests",
+    "allFrameworks": "All frameworks of this area are approved.",
+    "approvedFrameworks": "Approved: {{names}}",
+    "requestedOn": "requested on {{date}}",
+    "declinedOn": "declined on {{date}}",
+    "approvedOn": "approved on {{date}}"
+  },
+  "summary": {
+    "label": "Summary",
+    "converted": "Transferred",
+    "review": "To review",
+    "notTransferred": "Not transferred",
+    "duration": "Duration",
+    "milliseconds": "{{ms}} ms"
+  },
+  "drop": {
+    "label": "Drop a migration source",
+    "title": "Drop a file or code here",
+    "text": "PVAD recognizes the source from the file type, using lines or content. To paste code, click here and press Ctrl/Cmd+V.",
+    "choose": "Choose file",
+    "pasted": "Pasted code",
+    "binary": "Binary package",
+    "discard": "Discard",
+    "detected": "Recognized: {{name}}",
+    "chosen": "Chosen: {{name}}",
+    "other": "Choose another source",
+    "ambiguous": "Several sources are possible – please choose.",
+    "unknown": "Source not recognized – please choose.",
+    "source": "Source",
+    "selectSource": "Choose source…",
+    "open": "Open in workspace",
+    "needsApproval": "{{name}} is not approved for your organization yet.",
+    "request": "Request approval for {{name}}",
+    "requested": "Approval for {{name}} is requested.",
+    "tooLarge": "{{fileName}} is larger than {{size}} MiB."
+  },
+  "history": {
+    "title": "Recent migrations",
+    "note": "Stored only in this browser and deleted when you sign out.",
+    "empty": "No migrations in this browser yet.",
+    "clear": "Clear history",
+    "open": "Open",
+    "remove": "Remove {{name}} from history",
+    "result": "{{converted}} transferred · {{review}} to review · {{missing}} not transferred",
+    "noSource": "Source not stored (package or too large).",
+    "unavailable": "Framework currently not approved."
+  },
+  "findings": {
+    "hint": "Click a line reference to highlight the spot in the source.",
+    "stale": "The source changed – convert again to highlight the spots.",
+    "line": "Line {{line}}",
+    "lines": "Lines {{start}}–{{end}}",
+    "showLine": "Show line {{line}} in the source: {{message}}"
+  },
+  "images": {
+    "label": "Images in the report",
+    "embedded": "embedded in the report",
+    "provided": "embedded from {{name}}",
+    "external": "path {{reference}} – not fetched, upload the image",
+    "bound": "from data field {{reference}}",
+    "missing": "missing – upload the image",
+    "pending": "embedding {{name}}…",
+    "upload": "Upload image",
+    "uploadFor": "Upload image for {{name}}",
+    "none": "The report contains no images.",
+    "missingCount_one": "{{count}} image missing",
+    "missingCount_other": "{{count}} images missing",
+    "summary": "Images",
+    "summaryMissing_one": "{{count}} missing",
+    "summaryMissing_other": "{{count}} missing",
+    "summaryComplete_one": "{{count}} complete",
+    "summaryComplete_other": "all {{count}} complete"
   }
 }

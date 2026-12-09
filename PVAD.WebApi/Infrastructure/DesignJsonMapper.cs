@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using PVAD.Pdf;
+using PVAD.Pdf.Serialization;
 using PVAD.Infrastructure.Pdf.Charts;
 using DesignLayoutPlanner = PVAD.Core.Primitives.DesignLayoutPlanner;
 using PageLayoutResolver = PVAD.Core.Primitives.PageLayoutResolver;
@@ -82,9 +83,28 @@ public static class DesignJsonMapper
         string? targetLanguage = null,
         DateTimeOffset? renderInstant = null)
     {
+#pragma warning disable PVAD0001 // Public mapping retains ordinary PDF admission.
+        var document = new PdfDocument();
+#pragma warning restore PVAD0001
+        PopulatePdfDocument(document, design, fontLoader, targetLanguage, renderInstant);
+        return document;
+    }
+
+    // Only the built-in OCR result reaches this byte-only adapter; no public callback or handle escapes.
+    internal static byte[] RenderImportedImage(DesignExportDto design, PdfFontLoader? fontLoader) =>
+        PdfWriter.RenderOcrResult(document => PopulatePdfDocument(document, design, fontLoader, null, null));
+
+    private static void PopulatePdfDocument(
+        PdfDocument document, DesignExportDto design, PdfFontLoader? fontLoader,
+        string? targetLanguage, DateTimeOffset? renderInstant)
+    {
+        if (design.Pages.SelectMany(page => page.Elements).Concat(design.SharedElements).Any(element => element.LayoutTransform is not null)) PVAD.Core.ProjectFormats.PvadLayerTree.Validate(design);
+        var hiddenLayers = PVAD.Core.ProjectFormats.PvadLayerTree.HiddenElementIds(design);
         var instant = renderInstant ?? DateTimeOffset.UtcNow;
         // Query-param language > JSON body targetLanguage > systemLanguage
         targetLanguage ??= design.PageSettings?.TargetLanguage;
+        // Per-language data bindings replace the element's content before any substitution.
+        design = PVAD.Core.Primitives.DesignDataLanguage.ForLanguage(design, targetLanguage ?? design.PageSettings?.SystemLanguage);
 
         // Resolve localized property values and apply them as content substitutions.
         var resolvedProps = LocalizedPropertyResolver.Resolve(
@@ -96,9 +116,6 @@ public static class DesignJsonMapper
         if (evaluationProps.Count > 0)
             design = ApplyPropertySubstitutions(design, evaluationProps);
 
-#pragma warning disable PVAD0001 // Web API mapper targets the PVAD PDF engine behind the API routes.
-        var document = new PdfDocument();
-#pragma warning restore PVAD0001
         document.FontLoader = fontLoader;
         document.Info.Title   = string.IsNullOrWhiteSpace(design.PageSettings?.Metadata?.Title)
             ? design.Name
@@ -128,7 +145,7 @@ public static class DesignJsonMapper
         var effectiveLang = targetLanguage ?? design.PageSettings?.SystemLanguage;
         var scopedElements = sourcePages
             .SelectMany(p => p.Elements ?? [])
-            .Where(e => e.Hidden != true && e.PageScope is not (null or "current") &&
+            .Where(e => e.Hidden != true && !hiddenLayers.Contains(e.Id) && e.PageScope is not (null or "current") &&
                 VisibleExpressionAllows(e, evaluationProps) &&
                 (e.ElementLanguage is null || string.Equals(
                     LocalizedPropertyResolver.NormalizeTag(e.ElementLanguage),
@@ -141,7 +158,7 @@ public static class DesignJsonMapper
         {
             foreach (var bel in plannedPages[bi].Elements.Where(e =>
                 e.HeadingLevel is >= 1 and <= 3 &&
-                e.Hidden != true &&
+                e.Hidden != true && !hiddenLayers.Contains(e.Id) &&
                 VisibleExpressionAllows(e, evaluationProps)))
             {
                 var bmTitle = Regex.Replace((bel.Content ?? bel.HtmlContent ?? "").Trim(), "<[^>]+>", "").Trim();
@@ -282,7 +299,6 @@ public static class DesignJsonMapper
             }
         }
 
-        return document;
     }
 
     // ── Coordinate helpers ───────────────────────────────────────────────────
@@ -302,6 +318,8 @@ public static class DesignJsonMapper
         PdfDocument document, PdfPage page, ElementDto element, double pageHeight,
         int pageIndex, int totalPages, string? effectiveLanguage, DateTimeOffset instant, bool forceArtifact = false)
     {
+        using var transform = element.LayoutTransform is { Count: 6 } matrix
+            ? page.BeginTransform(matrix[0], -matrix[1], -matrix[2], matrix[3], matrix[2]*pageHeight+matrix[4], pageHeight*(1-matrix[3])-matrix[5]) : null;
         if (forceArtifact || element.Accessibility?.IsArtifact == true)
         {
             using var artifact = page.BeginArtifact();
@@ -1627,6 +1645,10 @@ public static class DesignJsonMapper
             if (!string.IsNullOrWhiteSpace(prop.Name))
                 result[prop.Name] = prop.Value ?? "";
         }
+        // The Designer writes document properties and translated properties as {{doc.NAME}};
+        // bare names remain for documents saved before.
+        foreach (var (key, value) in result.ToList())
+            result.TryAdd($"doc.{key}", value);
         AddRdlReportParameterDefaults(result);
         return result;
     }

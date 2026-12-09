@@ -2,6 +2,7 @@ import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { extractCampaignContext } from '../../shared/campaignAttribution.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
 import { sanitizeReturnUrl } from '../../shared/returnUrl.js';
 import { appendSignedInSignal } from '../../shared/signedInSignal.js';
 import { accountLocale, accountLocales, setAccountLocale, tr } from './authI18n';
@@ -218,7 +219,7 @@ function authLayout(content: string, title: string, description: string): string
   return `
     <main class="account-auth-shell">
       <section class="account-brand-panel" aria-label="PVADE">
-        <a class="account-brand" href="${siteLinks.company}"><span>PVADE</span> PVADE</a>
+        <a class="account-brand" href="${siteLinks.company}">${pvadeLogo({ background: 'dark', alt: 'PVADE' })}</a>
         <div>
           <p class="pvad-kicker">${tr('customerAccount')}</p>
           <h1>${title}</h1>
@@ -232,6 +233,12 @@ function authLayout(content: string, title: string, description: string): string
       </section>
       <section class="account-form-panel">
         <div class="account-form-wrap">${content}</div>
+        <nav class="account-auth-legal" aria-label="${tr('legalTerms')}, ${tr('legalPrivacy')}, ${tr('legalImprint')}">
+          <a href="${companyPage('terms')}">${tr('legalTerms')}</a>
+          <a href="${companyPage('privacy')}">${tr('legalPrivacy')}</a>
+          <a href="${companyPage('imprint')}">${tr('legalImprint')}</a>
+          <button type="button" data-pvad-storage-settings>${tr('storageSettings')}</button>
+        </nav>
       </section>
     </main>`;
 }
@@ -247,12 +254,14 @@ function loginPage(): string {
     <form class="account-form" id="login-form">
       <label>${tr('email')}<input name="identifier" type="email" autocomplete="username" required autofocus></label>
       <label>${tr('password')}<input name="password" type="password" autocomplete="current-password" required></label>
-      <label class="account-checkbox"><input name="rememberMe" type="checkbox"> ${tr('rememberMe')}</label>
+      <div class="account-form-row">
+        <label class="account-checkbox"><input name="rememberMe" type="checkbox"> ${tr('rememberMe')}</label>
+        <a class="account-form-row__link" href="/forgot-password">${tr('forgotPassword')}</a>
+      </div>
       <div class="account-form-error" id="form-error" role="alert" hidden></div>
       <button class="pvad-button pvad-button--primary" type="submit">${tr('signIn')}</button>
-      <a class="pvad-button pvad-button--secondary" href="${escapeHtml(authPath('/register', true))}">${tr('createAccount')}</a>
     </form>
-    <div class="account-form-links"><a href="/forgot-password">${tr('forgotPassword')}</a></div>
+    <div class="account-form-links account-form-links--center"><a href="${escapeHtml(authPath('/register', true))}">${tr('createAccount')}</a></div>
   `, tr('loginTitle'), tr('loginDescription'));
 }
 
@@ -459,6 +468,8 @@ function bindForm(formId: string, handler: (data: FormData) => Promise<void>): v
 function bindEvents(): void {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((link) => link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hasAttribute('data-native') || link.hasAttribute('download') || link.target ||
+        new URL(link.href).origin !== location.origin || new URL(link.href).pathname.startsWith('/api/')) return;
     event.preventDefault();
     closeAccountNavigation();
     navigate(link.getAttribute('href')!);
@@ -550,7 +561,11 @@ function bindEvents(): void {
     if (data.get('password') !== data.get('confirmation')) throw new Error(tr('passwordMismatch'));
     const token = document.querySelector<HTMLFormElement>('#reset-form')!.dataset.token ?? '';
     await confirmPasswordReset(token, formString(data, 'password'));
-    state.notice = tr('passwordUpdated'); navigate('/login', true);
+    clearAccountContext();
+    state.user = null;
+    state.legalProfile = null;
+    state.pendingReturnUrl = null;
+    state.notice = tr('passwordUpdated'); navigate(authPath('/login'), true);
   });
 }
 
@@ -673,11 +688,11 @@ function render(): void {
     navigate('/legal-review', true);
     return;
   }
-  if (state.user && path === '/legal-review' && !requiresLegalReview) {
+  if (state.user && path === '/legal-review' && state.legalProfile && !requiresLegalReview) {
     navigate('/dashboard', true);
     return;
   }
-  if (state.user && path === '/legal-review' && state.legalProfile) {
+  if (state.user && path === '/legal-review') {
     renderShell(app, legalReviewPage(state.legalProfile), 'Legal review', state.user);
     bindShellEvents(handleLogout, handleOrganizationSwitch);
     bindLegalReviewEvents(state.legalProfile, completeLegalReview);

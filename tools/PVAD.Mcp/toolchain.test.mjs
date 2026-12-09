@@ -82,7 +82,7 @@ test('declared, locked and installed MCP tooling agree', () => {
 
 test('the reviewed transitive HTTP adapter loads on the retained SDK and Node baseline', async () => {
   const adapter = readJson('./node_modules/@hono/node-server/package.json');
-  assert.equal(adapter.version, '2.1.5');
+  assert.equal(adapter.version, '2.1.11');
   assert.equal(adapter.version, lock.packages['node_modules/@hono/node-server'].version);
   assert.equal(adapter.engines.node, '>=20');
   assert.match(adapter.peerDependencies.hono, /\^4/);

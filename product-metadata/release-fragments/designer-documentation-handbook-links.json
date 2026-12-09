@@ -1,0 +1,16 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-documentation-handbook-links",
+  "impact": "patch",
+  "components": [
+    "designer",
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Use compact technical Designer documentation with direct links to detailed handbook guides in the selected language while retaining existing reference targets and code examples.",
+  "breaking": false,
+  "documentation": [
+    "/checklists/Documentation-Designer-Reference.md",
+    "/checklists/Documentation-Split-and-Maintenance.md"
+  ]
+}

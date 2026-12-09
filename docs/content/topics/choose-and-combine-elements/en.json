@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "choose-and-combine-elements",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/elements",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Choose elements by purpose and check their supported properties and output formats.",
+    "parts": [
+      {
+        "title": "Choose an element",
+        "body": "Text, tables, images, form fields and shapes have different properties. The reference uses the same element catalog as the application."
+      },
+      {
+        "title": "Edit properties",
+        "body": "Position and size control placement. Content, style and data bindings complete the element. Technical names such as type, style and binding stay the same in every language."
+      },
+      {
+        "title": "Check output",
+        "body": "The format matrix describes renderer support, not your account permissions. JSON examples and available C# snippets are in the element detail view."
+      }
+    ]
+  }
+}

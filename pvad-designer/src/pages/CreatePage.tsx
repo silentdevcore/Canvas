@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SimplePvadSurface from '@/components/Editor/SimplePvadSurface';
 import LivePreview from '@/components/Preview/LivePreview';
 import LiveCodeEditor from '@/components/CodeEditor/LiveCodeEditor';
@@ -12,28 +12,78 @@ import {
   publishDesignerTemplate,
 } from '@/services/designerTemplateApi';
 import { useDesignerTemplateAutosave } from '@/hooks/useDesignerTemplateAutosave';
+import { useAutosavePreference } from '@/hooks/useAutosavePreference';
 import { useProjectImportFlow } from '@/hooks/useProjectImportFlow';
 import ProjectImportNotice from '@/components/Project/ProjectImportNotice';
 import type { Template } from '@/store';
 import type { ParsedDesign } from '@/components/CodeEditor/CodePreviewPane';
-import ExportService from '@/services/ExportService';
+import ExportService, { DesignerAccessibilityPreflightError } from '@/services/ExportService';
+import { WorkspaceActions } from '@/components/Editor/WorkspaceActions';
+import { AutosaveStatus } from '@/components/Editor/AutosaveStatus';
+import { CodeView } from '@/components/Editor/CodeView';
+import ExportModal from '@/components/Editor/ExportModal';
+import { formatCapability } from '@/auth/designerPermissions';
+import { EditableDocumentTitle } from '@/components/Editor/EditableDocumentTitle';
+import { FiArrowLeft } from 'react-icons/fi';
+import { useDesignerAuth } from '@/auth/DesignerAuthGate';
+import { designerPermissions, hasDesignerPermission, hasAccountCapability } from '@/auth/designerPermissions';
 import { isProjectOperationCancelled, openPdfProject, preparePdfProjectAssets, savePdfProject, type PdfProjectDocument, type PreparedProjectAssets } from '@/services/designerProjectApi';
 import { getCodeWorkspace, type CodeWorkspace } from '@/services/codeWorkspaceApi';
 import { notify } from '@/notifications/toast';
 import { useTranslation } from 'react-i18next';
 import { consumeDocumentHandoff, documentHandoffKeys, readDocumentHandoff } from '@/auth/documentHandoff';
 import type { PageSettings } from '@/types';
+import { migrateDataBinding } from '@/utils/dataBinding';
 import NativeProjectConsumer from '@/native/NativeProjectConsumer';
 
 type SubView = 'editor' | 'preview' | 'code';
 
+/** Matches the design view's "Desktop required" notice (editor.css, .editor-mobile-overlay). */
+const DESIGN_UNAVAILABLE_QUERY = '(max-width: 768px)';
+function useDesignUnavailable(): boolean {
+  const [match, setMatch] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    && window.matchMedia(DESIGN_UNAVAILABLE_QUERY).matches);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const media = window.matchMedia(DESIGN_UNAVAILABLE_QUERY);
+    const update = () => setMatch(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  return match;
+}
+
 const CreatePage: React.FC = () => {
   const { t } = useTranslation('editor');
+  const { user } = useDesignerAuth();
+  const canDesign = hasDesignerPermission(user, designerPermissions.pdfCreate);
+  const canCode = hasDesignerPermission(user, designerPermissions.pdfEdit) && hasDesignerPermission(user, designerPermissions.codeRead);
+  const canExportPdf = hasDesignerPermission(user, designerPermissions.pdfExport) && hasAccountCapability(user, 'export.pdf');
+  const [exportingPdf, setExportingPdf] = useState(false);
+  const canExportWord = hasDesignerPermission(user, designerPermissions.pdfExport) && hasAccountCapability(user, formatCapability('export', 'word'));
+  const [moreFormatsOpen, setMoreFormatsOpen] = useState(false);
+  const [switchingView, setSwitchingView] = useState(false);
+  const designUnavailable = useDesignUnavailable();
+  // Leaving "PDF with Code" for the gallery unmounts it, so its drafts are stored first.
+  const codeFlush = useRef<(() => Promise<void>) | null>(null);
+  const leavingCode = useRef(false);
+  const [leavingCodeState, setLeavingCodeState] = useState(false);
+  const exportLock = useRef(false);
+  const viewLock = useRef(false);
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const initialMode = searchParams.get('mode') === 'code' ? 'code' : 'editor';
+  const [searchParams, setSearchParams] = useSearchParams();
+  const routeMode = searchParams.get('mode') === 'code' ? 'code' : 'editor';
+  const initialMode = routeMode;
   const persistedTemplateId = searchParams.get('templateId');
   const [subView, setSubView] = useState<SubView>(initialMode);
+  const codeWorkspace = routeMode === 'code';
+  const [codeOpened, setCodeOpened] = useState(initialMode === 'code');
+  useEffect(() => { if (subView === 'code' && codeWorkspace) setCodeOpened(true); }, [subView, codeWorkspace]);
+  const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
+  const [selectRequest, setSelectRequest] = useState<{ id: string; nonce: number } | null>(null);
+  // True only after "Code" was chosen inside Create PDF; route changes never show the read-only view.
+  const [codeViewChosen, setCodeViewChosen] = useState(false);
   const [loadingPersistedTemplate, setLoadingPersistedTemplate] = useState(Boolean(persistedTemplateId));
   const [loadError, setLoadError] = useState('');
   const localInitializationStarted = useRef(false);
@@ -47,8 +97,9 @@ const CreatePage: React.FC = () => {
   // component for that, so `subView` would otherwise stay frozen at whatever
   // it was on first mount. Re-sync it whenever the URL's mode actually changes.
   useEffect(() => {
-    setSubView(prev => (prev === 'preview' ? prev : (searchParams.get('mode') === 'code' ? 'code' : 'editor')));
-  }, [searchParams]);
+    setSubView(routeMode);
+    setCodeViewChosen(false);
+  }, [routeMode]);
 
   const {
     currentTemplate,
@@ -70,7 +121,8 @@ const CreatePage: React.FC = () => {
     deleteSharedElement,
     movePageTo,
   } = useEditorStore();
-  const autosave = useDesignerTemplateAutosave(!loadingPersistedTemplate && !loadError);
+  const [autosaveAutomatic, setAutosaveAutomatic] = useAutosavePreference(user?.id, user?.activeOrganizationId);
+  const autosave = useDesignerTemplateAutosave(!loadingPersistedTemplate && !loadError, autosaveAutomatic);
 
   useEffect(() => {
     if (!persistedTemplateId) {
@@ -145,6 +197,20 @@ const CreatePage: React.FC = () => {
       });
     }
   }, [currentTemplate, loadingPersistedTemplate, persistedTemplateId, setCurrentTemplate, updatePageSettings]);
+
+  // Every opened document follows the current data-binding rules once ({{doc.NAME}}, placeholders instead of
+  // text bindings that never reached the output). The result is saved like any other edit, without undo step.
+  const migratedDocuments = useRef(new Set<string>());
+  const migrationKey = currentTemplate ? `${currentTemplate.persistence?.id ?? ''}:${currentTemplate.id}` : '';
+  useEffect(() => {
+    if (!migrationKey || migratedDocuments.current.has(migrationKey)) return;
+    migratedDocuments.current.add(migrationKey);
+    const state = useEditorStore.getState();
+    const template = state.currentTemplate;
+    if (!template) return;
+    const result = migrateDataBinding(template.pages ?? [], template.sharedElements ?? [], state.pageSettings);
+    if (result.changed) useEditorStore.setState({ currentTemplate: { ...template, pages: result.pages, sharedElements: result.sharedElements } });
+  }, [migrationKey]);
 
   if (loadingPersistedTemplate) {
     return <main className="designer-document-state" aria-busy="true">Loading saved template...</main>;
@@ -278,6 +344,7 @@ const CreatePage: React.FC = () => {
           description: document.description ?? '',
           pages: document.pages,
           sharedElements: document.sharedElements ?? [],
+          sharedLayerTree: document.sharedLayerTree,
           data: {},
           projectExtensionData: document.extensionData,
           projectCodeWorkspace: result.codeWorkspace,
@@ -305,6 +372,7 @@ const CreatePage: React.FC = () => {
     description: currentTemplate.description,
     pages,
     sharedElements,
+    sharedLayerTree: currentTemplate.sharedLayerTree,
     pageSettings,
   };
 
@@ -320,6 +388,7 @@ const CreatePage: React.FC = () => {
         description: design.description ?? active.description,
         pages: design.pages,
         sharedElements: design.sharedElements ?? [],
+        sharedLayerTree: design.sharedLayerTree,
         persistence: active.persistence ? { ...active.persistence, revision } : undefined,
       },
       currentPageIndex: Math.min(useEditorStore.getState().currentPageIndex, Math.max(0, design.pages.length - 1)),
@@ -330,9 +399,147 @@ const CreatePage: React.FC = () => {
     autosave.acknowledgeSaved();
   };
 
+  const changeView = async (view: SubView) => {
+    if (viewLock.current || view === subView || (view === 'code' && !canCode) || (view === 'editor' && !canDesign)) return;
+    viewLock.current = true;
+    setSwitchingView(true);
+    try {
+      // Inside the code workspace the view switch keeps working as before.
+      if (view === 'code' && codeWorkspace) await autosave.flush();
+      setCodeViewChosen(view === 'code' && !codeWorkspace);
+      setSubView(view);
+      if (view === 'editor') setSearchParams(previous => {
+        const next = new URLSearchParams(previous);
+        next.delete('mode');
+        return next;
+      }, { replace: true });
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : t('topbar.viewChangeFailed'));
+    } finally {
+      viewLock.current = false;
+      setSwitchingView(false);
+    }
+  };
+  // Opening the editable code workspace is an explicit step from the read-only code view.
+  const openCodeWorkspace = async () => {
+    try {
+      await autosave.flush();
+      setSearchParams(previous => { const next = new URLSearchParams(previous); next.set('mode', 'code'); return next; }, { replace: false });
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : t('topbar.viewChangeFailed'));
+    }
+  };
+  const exportPdf = async () => {
+    if (!canExportPdf || exportLock.current) return;
+    const active = useEditorStore.getState();
+    if (!active.currentTemplate || active.documentMode !== 'pdf') return;
+    exportLock.current = true;
+    setExportingPdf(true);
+    try {
+      const settings = normalizePageSettings(active.pageSettings);
+      const targetLanguage = settings.targetLanguage || active.currentPreviewLanguage || settings.systemLanguage || navigator.language;
+      await ExportService.exportToPDF(active.currentTemplate, active.currentTemplate.pages,
+        active.currentTemplate.sharedElements ?? [], { ...settings, targetLanguage });
+      // Do not acknowledge edits made while this export was being generated.
+      const latest = useEditorStore.getState();
+      if (latest.currentTemplate === active.currentTemplate && latest.pageSettings === active.pageSettings &&
+          latest.documentMode === active.documentMode && latest.currentPreviewLanguage === active.currentPreviewLanguage) markExported();
+    } catch (error) {
+      notify.error(error instanceof DesignerAccessibilityPreflightError ? t('accessibility.exportBlocked')
+        : error instanceof Error ? error.message : t('topbar.pdfExportFailed'));
+    } finally {
+      exportLock.current = false;
+      setExportingPdf(false);
+    }
+  };
+  // Word downloads the .docx directly; the arrow opens every format the account may export.
+  const exportWord = async () => {
+    if (!canExportWord || exportLock.current) return;
+    const active = useEditorStore.getState();
+    if (!active.currentTemplate) return;
+    exportLock.current = true;
+    setExportingPdf(true);
+    try {
+      const settings = normalizePageSettings(active.pageSettings);
+      const targetLanguage = settings.targetLanguage || active.currentPreviewLanguage || settings.systemLanguage || navigator.language;
+      await ExportService.exportViaBackend('word', active.currentTemplate, active.currentTemplate.pages,
+        active.currentTemplate.sharedElements ?? [], { ...settings, targetLanguage });
+      markExported();
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : t('topbar.wordExportFailed'));
+    } finally {
+      exportLock.current = false;
+      setExportingPdf(false);
+    }
+  };
+  const outputMode = useEditorStore.getState().documentMode;
+  const workspaceActions = <WorkspaceActions view={subView} onView={view => void changeView(view)}
+    canDesign={canDesign} canCode={canCode} canExport={(outputMode === 'word' ? canExportWord : canExportPdf) && subView === 'editor'}
+    mode={outputMode} onMoreFormats={canExportPdf || canExportWord ? () => setMoreFormatsOpen(true) : undefined}
+    onExport={() => void (outputMode === 'word' ? exportWord() : exportPdf())} exporting={exportingPdf} switching={switchingView} />;
+
+  const renameTemplate = (name: string) => {
+    const active = useEditorStore.getState().currentTemplate;
+    if (active) useEditorStore.setState({ currentTemplate: { ...active, name } });
+  };
+  // CreatePage subscribes to the whole store, so reading here stays current (no hook after early returns).
+  const documentMode = useEditorStore.getState().documentMode;
+  // The preview shares the design view's toolbar so switching views keeps the same frame.
+  const previewToolbar = currentTemplate ? {
+    toolbarStart: <>
+      <button className="editor-icon-button" onClick={handleBack} aria-label={t('topbar.backToGallery')} title={t('topbar.backToGallery')}><FiArrowLeft /></button>
+      <div>
+        <EditableDocumentTitle name={currentTemplate.name} inputLabel={t('topbar.renameLabel')}
+          actionLabel={t('topbar.renameAction', { name: currentTemplate.name })} hint={t('topbar.renameHint')}
+          validationMessage={t('topbar.renameValidation')} onRename={renameTemplate} />
+      </div>
+    </>,
+    toolbarActions: <>
+      <AutosaveStatus state={autosave.state} message={autosave.message} automatic={autosaveAutomatic} savedAt={autosave.savedAt}
+        onAutomaticChange={enabled => { setAutosaveAutomatic(enabled); if (enabled) void autosave.save(); }}
+        onSave={() => void autosave.save()} showSwitch />
+      <div className="editor-doc-mode-toggle" title={t('topbar.outputModeTitle')}>
+        {(['pdf', 'word'] as const).map(mode => <button key={mode} type="button"
+          className={`editor-doc-mode-btn${documentMode === mode ? ' editor-doc-mode-btn--active' : ''}`}
+          onClick={() => useEditorStore.getState().setDocumentMode(mode)}>{t(`topbar.${mode}`)}</button>)}
+      </div>
+      {workspaceActions}
+    </>,
+  } : undefined;
+  // "PDF with Code" has no view switch: its own preview sits beside the code. The back arrow returns to
+  // the same document in the Design view (the gallery stays reachable from the sidebar). Where the design
+  // view cannot be used (no right, or a phone with its "Desktop required" notice) it leads to the gallery.
+  const backToDesign = canDesign && !designUnavailable;
+  const leaveCodeToGallery = async () => {
+    if (leavingCode.current) return;
+    leavingCode.current = true; setLeavingCodeState(true);
+    try {
+      await codeFlush.current?.();
+      handleBack();
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : t('topbar.viewChangeFailed'));
+    } finally {
+      leavingCode.current = false; setLeavingCodeState(false);
+    }
+  };
+  const codeHeaderStart = currentTemplate ? <>
+    <button className="editor-icon-button" disabled={leavingCodeState} aria-busy={leavingCodeState || undefined}
+      onClick={() => void (backToDesign ? changeView('editor') : leaveCodeToGallery())}
+      aria-label={t(backToDesign ? 'topbar.backToDesign' : 'topbar.backToGallery')} title={t(backToDesign ? 'topbar.backToDesign' : 'topbar.backToGallery')}>
+      <FiArrowLeft />
+    </button>
+    <div>
+      <EditableDocumentTitle name={currentTemplate.name} inputLabel={t('topbar.renameLabel')}
+        actionLabel={t('topbar.renameAction', { name: currentTemplate.name })} hint={t('topbar.renameHint')}
+        validationMessage={t('topbar.renameValidation')} onRename={renameTemplate} />
+    </div>
+  </> : undefined;
+
   return (
     <>
     <NativeProjectConsumer kind="pdf" onFile={file => handleOpenProjectFile(file, false)} />
+    {moreFormatsOpen && currentTemplate && <ExportModal template={currentTemplate} pages={pages} sharedElements={sharedElements}
+      pageSettings={pageSettings} onClose={() => setMoreFormatsOpen(false)} />}
     <ProjectImportNotice
       state={projectImport.state}
       labels={{
@@ -346,16 +553,22 @@ const CreatePage: React.FC = () => {
       onDismiss={projectImport.dismiss}
       onReviewDecision={projectImport.decideReview}
     />
-    <AnimatePresence mode="wait">
-      {subView === 'editor' && (
+    {subView === 'code' && !canCode && <section className="designer-document-state" role="alert">{t('common:permissions.requiredMessage')}</section>}
+    <>
+      {(
         <motion.div
           key="editor"
+          className="editor-workspace-host"
+          hidden={subView !== 'editor'}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.3 }}
         >
           <SimplePvadSurface
+            workspaceLayout
+            active={subView === 'editor'}
+            workspaceActions={workspaceActions}
             template={currentTemplate}
             elements={elements}
             pages={pages}
@@ -377,13 +590,20 @@ const CreatePage: React.FC = () => {
             onPageMove={movePageTo}
             autosaveState={autosave.state}
             autosaveMessage={autosave.message}
+            autosaveAutomatic={autosaveAutomatic}
+            onAutosaveAutomaticChange={enabled => {
+              setAutosaveAutomatic(enabled);
+              // Turning automatic saving back on saves what is pending right away.
+              if (enabled) void autosave.save();
+            }}
+            autosaveSavedAt={autosave.savedAt}
+            onSave={() => void autosave.save()}
             onCreateVersion={currentTemplate.persistence ? handleCreateVersion : undefined}
             onPublish={currentTemplate.persistence ? handlePublish : undefined}
             onArchive={currentTemplate.persistence ? handleArchive : undefined}
-            onTemplateRename={name => {
-              const active = useEditorStore.getState().currentTemplate;
-              if (active) useEditorStore.setState({ currentTemplate: { ...active, name } });
-            }}
+            onTemplateRename={renameTemplate}
+            onSelectionChange={setSelectedElementId}
+            selectRequest={selectRequest}
             onOpenProject={() => projectInput.current?.click()}
             onSaveProject={() => void handleSaveProject()}
             projectActionPending={projectActionPending}
@@ -412,44 +632,60 @@ const CreatePage: React.FC = () => {
       {subView === 'preview' && (
         <motion.div
           key="preview"
-          initial={{ opacity: 0, x: 100 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -100 }}
-          transition={{ duration: 0.3 }}
+          className="editor-preview-host"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
         >
           <LivePreview
             template={currentTemplate}
             pages={pages}
             sharedElements={sharedElements}
             pageSettings={pageSettings}
-            onBack={() => setSubView('editor')}
+            onBack={() => void changeView('editor')}
             onExport={() => {
               markExported();
             }}
+            workspace={previewToolbar}
           />
         </motion.div>
       )}
 
-      {subView === 'code' && (
+      {subView === 'code' && codeViewChosen && !codeWorkspace && canCode && previewToolbar && (
+        <motion.div key="code-view" className="editor-preview-host" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+          <CodeView template={currentTemplate} pages={pages} sharedElements={sharedElements} pageSettings={pageSettings}
+            workspace={previewToolbar} selectedElementId={selectedElementId} onEdit={() => void openCodeWorkspace()}
+            onSelectElement={id => setSelectRequest(previous => ({ id, nonce: (previous?.nonce ?? 0) + 1 }))} />
+        </motion.div>
+      )}
+
+      {canCode && (codeOpened || (subView === 'code' && codeWorkspace)) && (
         <motion.div
           key="code"
+          className="editor-workspace-code-host"
+          hidden={!(subView === 'code' && codeWorkspace)}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.25 }}
-          style={{ height: '100vh' }}
+          style={{ height: 'calc(100dvh - var(--hub-header, 56px))' }}
         >
           <LiveCodeEditor
-            onBack={() => setSubView('editor')}
+            onBack={() => void changeView('editor')}
             templateId={currentTemplate.persistence?.id}
             templateRevision={currentTemplate.persistence?.revision}
             initialDesign={codeDesign}
             onApply={handleCodeApply}
             onBeforeCompare={autosave.flush}
+            headerStart={codeHeaderStart}
+            onSaveTemplate={autosave.save}
+            flushRef={codeFlush}
+            draftScope={`${user?.id ?? 'anonymous'}:${user?.activeOrganizationId ?? 'personal'}`}
           />
         </motion.div>
       )}
-    </AnimatePresence>
+    </>
     </>
   );
 };

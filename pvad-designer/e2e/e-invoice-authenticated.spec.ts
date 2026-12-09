@@ -136,7 +136,7 @@ test.describe('electronic invoice workspace', () => {
   test('carries one invoice from the editor to a reopened hybrid PDF', async ({ page, request }) => {
     await registerAndEnterDesigner(page, request, `${designerUrl}/pdf/e-invoice`);
     await dismissProductPanel(page);
-    await page.goto(`${designerUrl}/pdf/e-invoice`);
+    await page.goto(`${designerUrl}/pdf/e-invoice/create`);
     await startInvoice(page);
 
     // ── Seller and buyer ──────────────────────────────────────────────────
@@ -287,7 +287,7 @@ test.describe('electronic invoice workspace', () => {
   test('states the refusal when the invoice API is unavailable', async ({ page, request }) => {
     await registerAndEnterDesigner(page, request, `${designerUrl}/pdf/e-invoice`);
     await dismissProductPanel(page);
-    await page.goto(`${designerUrl}/pdf/e-invoice`);
+    await page.goto(`${designerUrl}/pdf/e-invoice/create`);
     await startInvoice(page);
 
     await page.route('**/api/pvad/v1/pdf/e-invoices/**', route => route.fulfill({

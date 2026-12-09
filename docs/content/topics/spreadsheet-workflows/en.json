@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "spreadsheet-workflows",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/spreadsheets",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "The existing spreadsheet feature works with workbooks and individual sheets. Its visual redesign is deferred separately.",
+    "parts": [
+      {
+        "title": "Edit a workbook",
+        "body": "A workbook contains sheets with cells, formulas and formatting. Check the active sheet and selected range before making changes."
+      },
+      {
+        "title": "Calculate and exchange",
+        "body": "Formulas can be calculated in the editor and on the server. Supported functions and file formats differ; review import diagnostics and calculated results."
+      },
+      {
+        "title": "Check project and output",
+        "body": "Keep an editable PVADS project and inspect exported files in the target application. The legacy XLS decision remains deferred; this guide promises no new support."
+      }
+    ]
+  }
+}

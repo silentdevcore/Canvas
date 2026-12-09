@@ -1,5 +1,6 @@
 using PVAD.Migration.Abstractions;
 using PVAD.Migration.Roslyn;
+using PVAD.Licensing;
 using ActivePdfMigration = PVAD.Migration.Pdf.Code.ActivePdf.ActivePdfMigration;
 using ApryseMigration = PVAD.Migration.Pdf.Code.Apryse.ApryseMigration;
 using AsposePdfMigration = PVAD.Migration.Pdf.Code.Aspose.AsposePdfMigration;
@@ -58,8 +59,18 @@ public static class PdfMigrationProviders
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceCode);
         var migration = Create(key);
-        var result = migration.Migrate(sourceCode);
-        var trust = result.PdfTrust ?? CSharpPdfTrustEvidenceScanner.Scan(
+        var provider = MigrationProviderCatalog.Get(MigrationDomains.Pdf, MigrationKinds.Code, key).ProviderKey;
+        using var operation = CodeMigrationAdmission.Begin(PvadLicenseProducts.PdfCodeMigration, provider);
+        return MigrateCore(migration, provider, sourceCode);
+    }
+
+    internal static MigrationResult MigrateAdmitted(string key, string sourceCode) =>
+        MigrateCore(Create(key), key, sourceCode);
+
+    private static MigrationResult MigrateCore(ISourceMigration migration, string key, string sourceCode)
+    {
+        var result = CodeMigrationAdmission.MigrateAdmitted(migration, PvadLicenseProducts.PdfCodeMigration, key, sourceCode);
+        var trust = result.PdfTrust ?? CSharpPdfTrustEvidenceScanner.ScanAdmitted(
             sourceCode,
             PdfTrustMigrationCatalog.Get(key));
         var diagnostics = result.Diagnostics.ToList();
@@ -67,11 +78,15 @@ public static class PdfMigrationProviders
         {
             if (diagnostics.Any(item => string.Equals(item.Id, evidence.DiagnosticId, StringComparison.Ordinal)))
                 continue;
+            var line = evidence.SourceLocations.OrderBy(static location => location.Line).FirstOrDefault()?.Line
+                ?? FindOperationLine(sourceCode, evidence.SourceOperation);
             diagnostics.Add(new MigrationDiagnostic
             {
                 Id = evidence.DiagnosticId,
                 Severity = MigrationDiagnosticSeverity.Warning,
-                Message = $"{evidence.SourceOperation} requires {evidence.Disposition} PDF Trust migration. See {evidence.DocumentationPath}."
+                Message = $"{evidence.SourceOperation} requires {evidence.Disposition} PDF Trust migration. See {evidence.DocumentationPath}.",
+                Line = line,
+                EndLine = line,
             });
         }
 
@@ -81,6 +96,17 @@ public static class PdfMigrationProviders
             Diagnostics = diagnostics,
             PdfTrust = trust
         };
+    }
+
+    /// <summary>First 1-based source line that names the reported API, e.g. "PdfEncryptionOptions".</summary>
+    internal static int? FindOperationLine(string sourceCode, string operation)
+    {
+        var name = operation.Split(['.', '(', ' ', ','], StringSplitOptions.RemoveEmptyEntries).LastOrDefault(static part => part.Length > 2);
+        if (name is null) return null;
+        var lines = sourceCode.Split('\n');
+        for (var index = 0; index < lines.Length; index++)
+            if (lines[index].Contains(name, StringComparison.Ordinal)) return index + 1;
+        return null;
     }
 
     public static bool TryCreate(string key, out ISourceMigration migration)

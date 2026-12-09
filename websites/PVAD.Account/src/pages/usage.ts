@@ -3,6 +3,7 @@ import { escapeHtml } from '../shell';
 import { getAccountSubscription, getAccountSubscriptionUsage } from '../api';
 import type { ApiError, AccountSubscriptionResponse, AccountSubscriptionUsageResponse } from '../api';
 import { registerAccountStateReset } from '../accountContext';
+import { capabilityLabel } from '../labels';
 
 interface UsagePageState {
   usage: AccountSubscriptionUsageResponse | null;
@@ -33,12 +34,6 @@ function formatDate(value: string): string {
   return new Date(value).toLocaleString();
 }
 
-function formatCapability(value: string): string {
-  return value
-    .replace(/[._-]+/g, ' ')
-    .replace(/\b\w/g, (character) => character.toUpperCase());
-}
-
 async function loadUsage(): Promise<void> {
   if (state.loading) return;
   state.loading = true;
@@ -64,7 +59,7 @@ export function usagePage(): string {
 
   if (!state.usage || !state.subscription) {
     return `
-      <header class="account-page-header"><div><p class="pvad-kicker">Customer workspace</p><h1>Usage</h1></div></header>
+      <header class="account-page-header"><div><h1>Usage</h1></div></header>
       <section class="account-section">
         <div>${state.error ? `<p role="alert">${escapeHtml(displaySystemMessage(state.error))}</p>` : '<p>Loading your usage…</p>'}</div>
       </section>
@@ -81,7 +76,6 @@ export function usagePage(): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Usage</h1>
         <p>See current usage against your subscription limits for the current billing period.</p>
       </div>
@@ -108,13 +102,13 @@ export function usagePage(): string {
           return `
             <article>
               <div>
-                <h3>${escapeHtml(formatCapability(entitlement.capability))}</h3>
+                <h3>${escapeHtml(capabilityLabel(entitlement.capability))}</h3>
                 <strong>${limit === null ? 'Unlimited' : `${used.toLocaleString()} / ${limit.toLocaleString()}`}</strong>
               </div>
               ${limit === null
                 ? '<p>Unlimited for this subscription period</p>'
                 : `
-                  <progress value="${boundedValue}" max="${Math.max(limit, 1)}" aria-label="${escapeHtml(formatCapability(entitlement.capability))} usage"></progress>
+                  <progress value="${boundedValue}" max="${Math.max(limit, 1)}" aria-label="${escapeHtml(capabilityLabel(entitlement.capability))} usage"></progress>
                   <p>${remaining!.toLocaleString()} ${escapeHtml(entitlement.unit ?? 'units')} remaining</p>
                 `}
             </article>
@@ -128,7 +122,7 @@ export function usagePage(): string {
         <thead><tr><th>Product</th><th>Operation</th><th>Quantity</th><th>Events</th><th>Last activity</th></tr></thead>
         <tbody>${usage.items.map((item) => `
           <tr>
-            <td>${escapeHtml(formatCapability(item.capability))}</td>
+            <td>${escapeHtml(capabilityLabel(item.capability))}</td>
             <td>${escapeHtml(item.operation)}</td>
             <td>${item.quantity}</td>
             <td>${item.eventCount}</td>

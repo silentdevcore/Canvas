@@ -80,10 +80,29 @@ interface SpreadsheetState {
   deleteSheet: (index: number) => void;
   loadWorkbook: (w: Workbook) => void;
   loadProject: (w: Workbook) => void;
+  /** Identity and edit state a server request is based on (compare with `applyServerWorkbook`). */
+  workbookBasis: () => WorkbookBasis;
+  /**
+   * Takes over a workbook changed on the server (sort, find and replace): one undo step, same sheet.
+   * Returns false and changes nothing when the workbook was edited, replaced or undone meanwhile.
+   */
+  applyServerWorkbook: (w: Workbook, basis: WorkbookBasis) => boolean;
+  /** Renames the workbook (shown in the editor head and used for downloads). */
+  renameWorkbook: (name: string) => void;
+  /** Starts an empty workbook (one empty sheet). */
+  newWorkbook: (name?: string) => void;
+  /** Whether any sheet holds content (cells or images). */
+  hasContent: () => boolean;
   toWire: () => Workbook;
   rebuildEngine: () => void;
   undo: () => void;
   redo: () => void;
+}
+
+/** Every edit stores a new `sheets` array, so its identity marks the edit state. */
+export interface WorkbookBasis {
+  projectId: string;
+  sheets: SheetState[];
 }
 
 const clone = (sheets: SheetState[]): SheetState[] => JSON.parse(JSON.stringify(sheets));
@@ -460,6 +479,28 @@ export const useSpreadsheetStore = create<SpreadsheetState>()(
         set({ sheets: next, active: Math.max(0, Math.min(get().active, next.length - 1)) });
         sheetEngine.rebuild(next);
       },
+
+      workbookBasis: () => ({ projectId: get().projectId, sheets: get().sheets }),
+      applyServerWorkbook: (w, basis) => {
+        // Edited, undone, replaced or another workbook meanwhile: the result belongs to an older state.
+        if (get().projectId !== basis.projectId || get().sheets !== basis.sheets) return false;
+        const snapshot: Snapshot = { name: get().name, sheets: clone(get().sheets) };
+        const { sheets } = workbookFromWire(w);
+        set({ sheets, active: Math.min(get().active, sheets.length - 1), past: [...get().past, snapshot].slice(-MAX_HISTORY), future: [] });
+        sheetEngine.rebuild(sheets);
+        return true;
+      },
+      renameWorkbook: (name) => {
+        const trimmed = name.trim();
+        if (trimmed) set({ name: trimmed });
+      },
+      newWorkbook: (name = 'Workbook') => {
+        const sheets = [emptySheet()];
+        set({ projectId: crypto.randomUUID(), name, schemaVersion: '1.0', definedNames: [], extensionData: undefined,
+          sheets, active: 0, selection: { row: 0, col: 0 }, range: null, past: [], future: [] });
+        sheetEngine.rebuild(sheets);
+      },
+      hasContent: () => get().sheets.some(sheet => Object.keys(sheet.cells).length > 0 || sheet.images.length > 0),
 
       loadWorkbook: (w) => {
         const { id, name, sheets, definedNames, schemaVersion, extensionData } = workbookFromWire(w);

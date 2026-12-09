@@ -1,4 +1,4 @@
-import { demos } from './demoData.js';
+import { demos, publicDemos } from './demoData.js';
 
 function clone(value) {
   return structuredClone(value);
@@ -21,6 +21,6 @@ export function updateBookingState(updater) {
 
 export function getActiveDemo() {
   const match = window.location.hash.match(/^#demo\/([^/]+)$/);
-  const requestedDemo = match ? demos.find((demo) => demo.id === match[1]) : null;
-  return requestedDemo || demos[0];
+  const requestedDemo = match ? publicDemos.find((demo) => demo.id === match[1]) : null;
+  return requestedDemo || publicDemos[0];
 }

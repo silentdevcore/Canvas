@@ -1,7 +1,24 @@
 {
+  "data": {"serverTitle": "معاينة PDF ببيانات نموذجية", "serverLoading": "يجري إنشاء المعاينة الدقيقة بالبيانات النموذجية…", "serverFailed": "المعاينة الدقيقة من الخادم غير متاحة ({{message}}). تُعرض القيم في المتصفح."},
+  "pageOfTotal": "صفحة {{number}} / {{total}}",
+  "showPage": "عرض الصفحة {{number}}",
+  "dismissNotice": "إخفاء الملاحظة",
+  "fitWidth": "العرض",
+  "panels": {
+    "navigation": "لوحات المعاينة",
+    "pages": "الصفحات",
+    "stage": "صفحات المعاينة",
+    "document": "المستند",
+    "documentView": "لوحة المستند",
+    "collapse": "طي اللوحة",
+    "language": "لغة المعاينة",
+    "elements": "العناصر"
+  },
+  "pageCount_one": "{{count}} صفحة",
+  "pageCount_other": "{{count}} صفحات",
   "backToEditor": "← العودة إلى المحرر",
   "heading": "معاينة: {{name}}",
-  "pageCount": "{{count}} صفحة",
+  "pageCount": "{{count}} صفحات",
   "pageCount_plural": "{{count}} صفحات",
   "elementCount": "{{count}} عناصر",
   "pageLabel": "صفحة {{number}}",
@@ -36,7 +53,7 @@
     },
     "more": {
       "label": "تنسيقات أخرى…",
-      "sub": "Word, Excel, HTML, XML, SVG, CSV, Markdown"
+      "sub": "عرض التنسيقات المتاحة لهذا الحساب"
     }
   },
   "openInPdfViewer": "فتح في عارض PDF",
@@ -50,6 +67,7 @@
     "quality": "الجودة",
     "qualityDefault": "الطباعة",
     "previewModeTitle": "وضع المعاينة",
+    "wordPreviewBody": "قد يختلف مستند Word عن هذه المعاينة.",
     "previewModeBody": "سيتم وضع اللمسات الأخيرة على رموز QR والباركود وعرض الخطوط الدقيق عند التصدير إلى PDF.",
     "trustPreviewModeBody": "هذه المعاينة ليست دليلاً تشفيرياً. لا يصبح التشفير والتوقيعات وصلاحية PDF/A وPDF/UA فعلية إلا في ملف PDF الناتج ويجب التحقق منها بعد التصدير."
   }

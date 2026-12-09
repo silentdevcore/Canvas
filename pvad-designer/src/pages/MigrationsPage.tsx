@@ -1,18 +1,20 @@
 import { displayDiagnosticCode } from '@/utils/presentation';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Trans, useTranslation } from 'react-i18next';
-import { FiCheckCircle, FiCode, FiCopy, FiDownload, FiExternalLink, FiFileText, FiGitMerge, FiLayout, FiPlay, FiRefreshCw, FiSearch, FiUpload } from 'react-icons/fi';
+import { useTranslation } from 'react-i18next';
+import { FiAlertTriangle, FiCheck, FiCheckCircle, FiCode, FiCopy, FiDownload, FiExternalLink, FiFileText, FiImage, FiLayout, FiPlay, FiPlus, FiRefreshCw, FiTrash2, FiUpload } from 'react-icons/fi';
 import Editor, { DiffEditor, type OnMount } from '@monaco-editor/react';
 import { pdfTabs, sheetTabs } from '@/components/Migrations/MigrationTabs';
 import MigrationWorkspace from '@/components/Migrations/MigrationWorkspace';
 import PdfTrustMigrationReport, { type PdfTrustMigrationResult } from '@/components/Migrations/PdfTrustMigrationReport';
 import { blobToDataUrl, writePdfViewerHandoff } from '@/features/pdf-viewer/handoff';
-import { documentHandoffKeys, writeDocumentHandoff } from '@/auth/documentHandoff';
+import { consumeDocumentHandoff, documentHandoffKeys, readDocumentHandoff, writeDocumentHandoff } from '@/auth/documentHandoff';
+import { recordMigrationHistory } from '@/features/migrations/migrationHistory';
+import { base64ToBytes, type MigrationSourceHandoff } from '@/features/migrations/sourceHandoff';
 import { DEFAULT_PAGE_SETTINGS, normalizePageSettings, useEditorStore, type Template } from '@/store';
 import { designerDocumentationUrl } from '@/product/productMetadata';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
-import { migrationProviderPermission } from '@/auth/designerPermissions';
+import { hasAnyDesignerPermission, migrationFrameworkAllowed, migrationProviderPermission } from '@/auth/designerPermissions';
 import { transpileNutrientViewerTypeScript } from '@/features/pdf-viewer/nutrientTypeScript';
 import { migrationCodeArtifact } from '@/features/migrations/artifacts';
 import {
@@ -54,7 +56,17 @@ interface Diagnostic {
   code: string;
   severity: string;
   message: string;
+  /** 1-based source line range the finding refers to; absent for whole-document findings. */
+  line?: number | null;
+  endLine?: number | null;
 }
+
+type SourceEditor = Parameters<OnMount>[0];
+type MonacoApi = Parameters<OnMount>[1];
+type DecorationCollection = ReturnType<SourceEditor['createDecorationsCollection']>;
+
+const lineRangeOf = (diagnostic: Diagnostic) => diagnostic.line
+  ? { start: diagnostic.line, end: Math.max(diagnostic.line, diagnostic.endLine ?? diagnostic.line) } : null;
 
 const API_BASE = '/api/pvad/v1/migrations';
 
@@ -865,6 +877,19 @@ const EXAMPLES: Record<string, string> = {
   SpreadsheetLight: SPREADSHEETLIGHT_EXAMPLE,
 };
 
+type ResultView = 'preview' | 'output' | 'compare' | 'diagnostics';
+
+interface ResourceRow { id: string; key: string; value: string; fileName: string }
+
+/** Image of a converted report as reported by the server (metadata.images). */
+interface ReportImage {
+  key: string;
+  elementId: string;
+  status: 'embedded' | 'provided' | 'external' | 'bound' | 'missing';
+  reference?: string | null;
+  providedBy?: string | null;
+}
+
 interface ConversionSummary {
   convertedCount: number;
   warningCount: number;
@@ -898,7 +923,10 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
   // Base64 of a binary/zip report package (.trdp, packaged .rdlx); when set, sent as sourceBase64.
   const [sourceBase64, setSourceBase64] = useState<string | null>(null);
   const [sourceFileName, setSourceFileName] = useState('');
-  const [resourceJson, setResourceJson] = useState('');
+  // Image/resource overrides for report migration: resource key -> Base64 file content.
+  const [resourceRows, setResourceRows] = useState<ResourceRow[]>([]);
+  const [reportImages, setReportImages] = useState<ReportImage[]>([]);
+  const [reconvertPending, setReconvertPending] = useState(false);
   const [resourceXml, setResourceXml] = useState('');
   const [resourceFileName, setResourceFileName] = useState('');
   const [jrxmlResourceMap, setJrxmlResourceMap] = useState<Record<string, string>>({});
@@ -913,12 +941,12 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [pdfDataUrl, setPdfDataUrl] = useState<string | null>(null);
   const [converting, setConverting] = useState(false);
-  const [previewing, setPreviewing] = useState(false);
+  const [convertedSource, setConvertedSource] = useState<string | null>(null);
+  const [durationMs, setDurationMs] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [diffMode, setDiffMode] = useState(false);
-  const [providerSearch, setProviderSearch] = useState('');
-  const [resultView, setResultView] = useState<'preview' | 'output' | 'diagnostics'>('preview');
+  const [resultView, setResultView] = useState<ResultView>('preview');
   const [splitPercent, setSplitPercent] = useState(50);
   const prevPdfUrl = useRef<string | null>(null);
   const handleConvertRef = useRef<() => Promise<void>>(async () => {});
@@ -965,8 +993,9 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
       (framework.kind ?? kindFilter) as 'pdf' | 'spreadsheet' | 'report',
       framework.id,
     );
-    return user.permissions.includes(framework.requiredPermission)
-      || user.permissions.includes(legacyPermission);
+    return hasAnyDesignerPermission(user, [framework.requiredPermission, legacyPermission])
+      // The account may be approved for single frameworks only.
+      && migrationFrameworkAllowed(user, `migration.${framework.kind ?? kindFilter}.${framework.migrationKind ?? 'code'}`, framework.id);
   });
   const current = availableFrameworks.find(f => f.id === selectedId);
   const legacyFramework = DESIGNER_FRAMEWORKS.find(framework => current?.aliases?.includes(framework.id));
@@ -978,7 +1007,8 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
     setNutrientPdf(null);
     setSourceBase64(null);
     setSourceFileName('');
-    setResourceJson('');
+    setResourceRows([]);
+    setReportImages([]);
     setResourceXml('');
     setResourceFileName('');
     setJrxmlResourceMap({});
@@ -994,6 +1024,8 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
     setPdfDataUrl(null);
     setError(null);
     setReportDesign(null);
+    setConvertedSource(null);
+    setDurationMs(null);
     setResultView('preview');
   };
 
@@ -1033,12 +1065,26 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
   // Keep the selected framework valid for the active Code sub-tab (PDF vs Spreadsheet).
   useEffect(() => {
     const visible = availableFrameworks;
-    const requestedProvider = isDesigner ? searchParams.get('provider') : null;
+    const requestedProvider = searchParams.get('provider');
     const requested = requestedProvider && visible.find(framework => framework.id === requestedProvider);
     if (requested && selectedId !== requested.id) handleFrameworkChange(requested.id);
     else if (visible.length > 0 && !visible.some(f => f.id === selectedId)) handleFrameworkChange(visible[0].id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [codeKind, frameworks, searchParams]);
+
+  // A source handed over from the Migration overview (drop zone or history) is loaded once its framework is selected.
+  useEffect(() => {
+    const handoff = readDocumentHandoff<MigrationSourceHandoff>(documentHandoffKeys.migrationSource);
+    if (!handoff || !current || handoff.provider !== current.id) return;
+    consumeDocumentHandoff(documentHandoffKeys.migrationSource);
+    if (handoff.fileName && (handoff.base64 || handoff.text !== undefined)) {
+      const bytes: BlobPart = handoff.base64 ? base64ToBytes(handoff.base64) : handoff.text ?? '';
+      void readSourceFile(new File([bytes], handoff.fileName));
+    } else if (handoff.text) {
+      setSourceCode(handoff.text);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.id]);
 
   const applyConvertResult = (data: { pvadCode?: string; diagnostics?: Diagnostic[]; summary?: ConversionSummary; pdfTrust?: PdfTrustMigrationResult | null }) => {
     const diags = data.diagnostics ?? [];
@@ -1067,7 +1113,11 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
   const handleSourceFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (!file || !current) return;
+    if (file) await readSourceFile(file);
+  };
+
+  const readSourceFile = async (file: File) => {
+    if (!current) return;
 
     const inputs = (current.inputs ?? []).filter(input => input.id !== 'pdf');
     if (!acceptsMigrationFile(file.name, inputs)) {
@@ -1184,6 +1234,25 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
     if (!sourceCode.trim() && !sourceBase64) return;
     setConverting(true);
     setError(null);
+    const started = performance.now();
+    const source = sourceCode;
+    const finish = (result: { summary?: ConversionSummary | null; diagnostics?: Diagnostic[] }) => {
+      setConvertedSource(source);
+      setDurationMs(Math.round(performance.now() - started));
+      if (!current) return;
+      const diagnosticsOf = (severity: string) => (result.diagnostics ?? []).filter(item => item.severity === severity).length;
+      recordMigrationHistory(user.id, user.activeOrganizationId, {
+        capability: `migration.${current.kind ?? kindFilter}.${current.migrationKind ?? 'code'}`,
+        provider: current.id,
+        providerName: current.name,
+        fileName: sourceFileName || null,
+        lines: sourceBase64 ? 0 : source.split('\n').length,
+        converted: result.summary?.convertedCount ?? 0,
+        review: result.summary?.warningCount ?? diagnosticsOf('Warning'),
+        missing: result.summary?.errorCount ?? diagnosticsOf('Error'),
+        source: sourceBase64 ? null : source,
+      });
+    };
     try {
       // Report (DevExpress XtraReport or RDL/RDLC) → PVADE design (JSON), opened in the visual designer.
       if (isDesigner) {
@@ -1220,23 +1289,18 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
           setHasConverted(true);
           await renderDesignerPreview(design);
           setResultView('preview');
+          finish({ summary: data.summary, diagnostics: diags });
           return;
         }
         let resources: Record<string, string> = {};
         if (selectedId === 'jasperreports') resources = { ...resources, ...jrxmlResourceMap };
         if (selectedId === 'rpx') resources = { ...resources, ...rpxResourceMap };
-        if (resourceJson.trim()) {
-          const parsed = JSON.parse(resourceJson);
-          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-            throw new Error(t('errors.resourceJsonMustBeObject'));
-          }
-          resources = {
-            ...resources,
-            ...Object.fromEntries(
-              Object.entries(parsed).map(([key, value]) => [key, String(value ?? '')])
-            ),
-          };
-        }
+        resources = {
+          ...resources,
+          ...Object.fromEntries(resourceRows
+            .filter(row => row.key.trim() && row.value)
+            .map(row => [row.key.trim(), row.value])),
+        };
         const res = await fetch(`${API_BASE}/report/designer/${selectedId}/convert`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1258,8 +1322,16 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
         setDiagnostics(diags);
         setSummary(data.summary ?? null);
         setPdfTrust(null);
+        setReportImages(Array.isArray(data.metadata?.images) ? data.metadata.images : []);
         setHasConverted(true);
-        setResultView('output');
+        finish({ summary: data.summary, diagnostics: diags });
+        try {
+          await renderDesignerPreview(design);
+          setResultView('preview');
+        } catch (previewError) {
+          setResultView('output');
+          setError(previewError instanceof Error ? previewError.message : t('errors.previewFailed'));
+        }
         return;
       }
 
@@ -1279,6 +1351,27 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
         summary: data.summary,
         pdfTrust: data.pdfTrust,
       });
+      finish({ summary: data.summary, diagnostics: data.diagnostics });
+      // The preview belongs to the same step: render it right away.
+      try {
+        const preview = await fetch(`${API_BASE}/${domain}/code/${selectedId}/preview`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inputType: 'csharp', source: sourceCode }),
+        });
+        if (!preview.ok) { const e = await preview.json().catch(() => ({})); throw new Error(e.detail ?? e.error ?? `HTTP ${preview.status}`); }
+        const blob = await preview.blob();
+        if (prevPdfUrl.current) URL.revokeObjectURL(prevPdfUrl.current);
+        const url = URL.createObjectURL(blob);
+        prevPdfUrl.current = url;
+        setPdfUrl(url);
+        setPdfDataUrl(domain === 'pdf' ? await blobToDataUrl(blob) : null);
+        setResultView('preview');
+      } catch (previewError) {
+        setPdfUrl(null);
+        setPdfDataUrl(null);
+        setError(t('errors.previewOnlyFailed', { message: previewError instanceof Error ? previewError.message : '' }));
+      }
     } catch (e: any) {
       setError(e.message ?? t('errors.conversionFailed'));
     } finally {
@@ -1316,46 +1409,6 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
     setCurrentTemplate(template);
     updatePageSettings(pageSettings);
     navigate('/create?source=migration');
-  };
-
-  const handlePreview = async () => {
-    if (!sourceCode.trim()) return;
-    setPreviewing(true);
-    setError(null);
-    try {
-      // Sync the output panel first so the user sees the converted code
-      const domain = isSpreadsheetCode ? 'spreadsheet' : 'pdf';
-      const endpoint = `${API_BASE}/${domain}/code/${selectedId}`;
-      const convertRes = await fetch(`${endpoint}/convert`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ inputType: 'csharp', source: sourceCode }),
-      });
-      if (convertRes.ok) {
-        const data = await convertRes.json();
-        const artifact = migrationCodeArtifact(data.artifacts, domain);
-        if (!artifact) throw new Error(t('errors.conversionFailed'));
-        applyConvertResult({ pvadCode: artifact.content, diagnostics: data.diagnostics, summary: data.summary, pdfTrust: data.pdfTrust });
-      }
-
-      const res = await fetch(`${endpoint}/preview`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ inputType: 'csharp', source: sourceCode }),
-      });
-      if (!res.ok) { const e = await res.json(); throw new Error(e.error ?? `HTTP ${res.status}`); }
-      const blob = await res.blob();
-      if (prevPdfUrl.current) URL.revokeObjectURL(prevPdfUrl.current);
-      const url = URL.createObjectURL(blob);
-      prevPdfUrl.current = url;
-      setPdfUrl(url);
-      setPdfDataUrl(await blobToDataUrl(blob));
-      setResultView('preview');
-    } catch (e: any) {
-      setError(e.message ?? t('errors.previewFailed'));
-    } finally {
-      setPreviewing(false);
-    }
   };
 
   const handleCopy = async () => {
@@ -1404,41 +1457,138 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
     window.addEventListener('mouseup', onUp);
   }, [splitPercent]);
 
-  const warnCount = diagnostics.filter(d => d.severity === 'Warning').length;
-
   // Keep ref current so the Monaco command closure never goes stale
   handleConvertRef.current = handleConvert;
 
+  // An image uploaded for a converted report is embedded by converting again right away.
+  useEffect(() => {
+    if (!reconvertPending || converting) return;
+    setReconvertPending(false);
+    void handleConvertRef.current();
+  }, [reconvertPending, converting]);
+
+  const sourceEditorRef = useRef<SourceEditor | null>(null);
+  const monacoRef = useRef<MonacoApi | null>(null);
+  const findingDecorations = useRef<DecorationCollection | null>(null);
+  const focusDecoration = useRef<DecorationCollection | null>(null);
+  const [focusedFinding, setFocusedFinding] = useState<number | null>(null);
+
   const handleSourceMount: OnMount = useCallback((editor, monaco) => {
+    sourceEditorRef.current = editor;
+    monacoRef.current = monaco;
+    findingDecorations.current = editor.createDecorationsCollection();
+    focusDecoration.current = editor.createDecorationsCollection();
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
       void handleConvertRef.current();
     });
   }, []);
 
+  // Findings can point into the source only while it is the converted text, not an edited copy or a binary package.
+  const findingsMatchSource = hasConverted && convertedSource === sourceCode && !sourceBase64;
+
+  useEffect(() => {
+    const monaco = monacoRef.current;
+    if (!findingDecorations.current || !monaco) return;
+    if (!findingsMatchSource) {
+      findingDecorations.current.clear();
+      focusDecoration.current?.clear();
+      setFocusedFinding(null);
+      return;
+    }
+    findingDecorations.current.set(diagnostics.flatMap(diagnostic => {
+      const range = lineRangeOf(diagnostic);
+      if (!range) return [];
+      const severity = diagnostic.severity.toLowerCase();
+      return [{
+        range: new monaco.Range(range.start, 1, range.end, 1),
+        options: {
+          isWholeLine: true,
+          linesDecorationsClassName: `mgr-finding-bar mgr-finding-bar-${severity}`,
+          hoverMessage: { value: `${displayDiagnosticCode(diagnostic.code)}: ${diagnostic.message}` },
+        },
+      }];
+    }));
+  }, [diagnostics, findingsMatchSource]);
+
+  const showFindingInSource = (diagnostic: Diagnostic, index: number) => {
+    const range = lineRangeOf(diagnostic);
+    const editor = sourceEditorRef.current;
+    const monaco = monacoRef.current;
+    setFocusedFinding(index);
+    if (!range || !editor || !monaco) return;
+    const endColumn = editor.getModel()?.getLineMaxColumn(range.end) ?? 1;
+    editor.revealLinesInCenter(range.start, range.end);
+    editor.setSelection(new monaco.Range(range.start, 1, range.end, endColumn));
+    focusDecoration.current?.set([{
+      range: new monaco.Range(range.start, 1, range.end, 1),
+      options: { isWholeLine: true, className: 'mgr-finding-focus' },
+    }]);
+    editor.focus();
+  };
+
+  // Whole-document findings first, then in source order.
+  const orderedDiagnostics = diagnostics
+    .map((diagnostic, index) => ({ diagnostic, index }))
+    .sort((a, b) => (a.diagnostic.line ?? 0) - (b.diagnostic.line ?? 0) || a.index - b.index);
+
   const isSpreadsheetCode = !isDesigner && kindFilter === 'spreadsheet';
   const visibleFrameworks = availableFrameworks.filter(framework => framework.migrationKind !== 'viewer'
     && (isDesigner || (isSpreadsheetCode ? framework.kind === 'spreadsheet' : framework.kind !== 'spreadsheet')));
-  const normalizedProviderSearch = providerSearch.trim().toLocaleLowerCase();
-  const filteredFrameworks = visibleFrameworks.filter(framework => {
-    if (!normalizedProviderSearch) return true;
-    const extensions = migrationFileExtensionsLabel(framework.inputs ?? []);
-    return `${framework.name} ${framework.description} ${extensions}`.toLocaleLowerCase().includes(normalizedProviderSearch);
-  });
   const providerGroups = isDesigner
     ? [
-        { id: 'report', label: t('workbench.reportDesigners'), items: filteredFrameworks.filter(framework => framework.kind === 'report') },
-        { id: 'pdf', label: t('workbench.viewerWorkflows'), items: filteredFrameworks.filter(framework => framework.kind === 'pdf') },
+        { id: 'report', label: t('workbench.reportDesigners'), items: visibleFrameworks.filter(framework => framework.kind === 'report') },
+        { id: 'pdf', label: t('workbench.viewerWorkflows'), items: visibleFrameworks.filter(framework => framework.kind === 'pdf') },
       ]
-    : [{ id: isSpreadsheetCode ? 'spreadsheet' : 'pdf', label: t(isSpreadsheetCode ? 'workbench.spreadsheetFrameworks' : 'workbench.pdfFrameworks'), items: filteredFrameworks }];
+    : [{ id: isSpreadsheetCode ? 'spreadsheet' : 'pdf', label: t(isSpreadsheetCode ? 'workbench.spreadsheetFrameworks' : 'workbench.pdfFrameworks'), items: visibleFrameworks }];
   const workspaceTabs = isSpreadsheetCode
     ? sheetTabs('code', t)
     : isDesigner
       ? pdfTabs('designer', t)
       : pdfTabs('code', t);
+
+  const sourceReady = !!(sourceCode.trim() || sourceBase64);
+  const stale = hasConverted && convertedSource !== null && convertedSource !== sourceCode;
+  const step = !sourceReady ? 1 : !hasConverted || stale ? 2 : 3;
+  const lineCount = sourceCode ? sourceCode.split('\n').length : 0;
+  const warningCount = summary?.warningCount ?? diagnostics.filter(d => d.severity === 'Warning').length;
+  const errorCount = summary?.errorCount ?? diagnostics.filter(d => d.severity === 'Error').length;
+  const resultViews: ResultView[] = isDesigner ? ['preview', 'output', 'diagnostics'] : ['preview', 'output', 'compare', 'diagnostics'];
+  const sourceInputs = (current?.inputs ?? []).filter(input => input.id !== 'pdf');
+  const updateResourceRow = (id: string, change: Partial<ResourceRow>) =>
+    setResourceRows(rows => rows.map(row => row.id === id ? { ...row, ...change } : row));
+  const readResourceFile = async (id: string, file: File | undefined) => {
+    if (!file) return;
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      updateResourceRow(id, { value: bytesToBase64(bytes), fileName: file.name });
+    } catch {
+      setError(t('errors.couldNotReadFile', { fileName: file.name }));
+    }
+  };
+  const uploadReportImage = async (key: string, file: File | undefined) => {
+    if (!file) return;
+    try {
+      const value = bytesToBase64(new Uint8Array(await file.arrayBuffer()));
+      setResourceRows(rows => rows.some(row => row.key === key)
+        ? rows.map(row => row.key === key ? { ...row, value, fileName: file.name } : row)
+        : [...rows, { id: `resource-${Date.now()}-${rows.length}`, key, value, fileName: file.name }]);
+      if (hasConverted) setReconvertPending(true);
+    } catch {
+      setError(t('errors.couldNotReadFile', { fileName: file.name }));
+    }
+  };
+  const imageKeys = new Set(reportImages.map(image => image.key));
+  const extraResourceRows = resourceRows.filter(row => !imageKeys.has(row.key));
+  const missingImages = reportImages.filter(image => image.status === 'missing' || image.status === 'external').length;
+
+  const editorOptions = {
+    minimap: { enabled: false }, scrollBeyondLastLine: false, fontSize: 13, wordWrap: 'on' as const,
+    renderWhitespace: 'none' as const, padding: { top: 8, bottom: 8 },
+  };
+
   return (
     <MigrationWorkspace tabs={workspaceTabs}>
       <main className="mgr-main">
-        {/* Page heading */}
         <div className="mgr-heading">
           <div className="mgr-heading-left">
             {isDesigner ? <FiLayout className="mgr-heading-icon" /> : <FiCode className="mgr-heading-icon" />}
@@ -1453,7 +1603,19 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
               </p>
             </div>
           </div>
-          <button className="mgr-btn" onClick={() => navigate(isSpreadsheetCode ? '/spreadsheet' : '/pdf')} title={t('backToMigrationsTitle')}>
+          <ol className="mgr-steps" aria-label={t('workbench.steps.label')}>
+            {(['source', 'convert', 'review'] as const).map((name, index) => {
+              const number = index + 1;
+              const state = number < step ? 'done' : number === step ? 'current' : 'todo';
+              return (
+                <li key={name} className={`mgr-step-item is-${state}`} aria-current={state === 'current' ? 'step' : undefined}>
+                  <span className="mgr-step-dot">{state === 'done' ? <FiCheck aria-hidden="true" /> : number}</span>
+                  {t(`workbench.steps.${name}`)}
+                </li>
+              );
+            })}
+          </ol>
+          <button className="mgr-btn" onClick={() => navigate(isSpreadsheetCode ? '/spreadsheet/migrations' : '/pdf/migrations')} title={t('backToMigrationsTitle')}>
             {t('backToMigrations')}
           </button>
         </div>
@@ -1463,95 +1625,83 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
         )}
 
         <div className="mgr-workbench">
-          <aside className="mgr-provider-sidebar" aria-label={t('workbench.providers')}>
-            <div className="mgr-provider-sidebar-header">
-              <span>{t('workbench.providers')}</span>
-              <small>{visibleFrameworks.length}</small>
-            </div>
-            <label className="mgr-provider-search">
-              <FiSearch aria-hidden="true" />
-              <span className="sr-only">{t('workbench.searchProviders')}</span>
-              <input
-                type="search"
-                value={providerSearch}
-                onChange={event => setProviderSearch(event.target.value)}
-                placeholder={t('workbench.searchProviders')}
-              />
-            </label>
-            <div className="mgr-provider-groups">
-              {providerGroups.map(group => group.items.length > 0 && (
-                <section className="mgr-provider-group" key={group.id}>
-                  <h2>{group.label}</h2>
-                  {group.items.map(framework => (
-                    <button
-                      type="button"
-                      key={framework.id}
-                      data-provider-id={framework.id}
-                      className={`mgr-provider-item${selectedId === framework.id ? ' is-selected' : ''}`}
-                      onClick={() => handleFrameworkChange(framework.id)}
-                      aria-pressed={selectedId === framework.id}
-                    >
-                      <span className="mgr-provider-mark">{framework.name.slice(0, 2).toUpperCase()}</span>
-                      <span className="mgr-provider-copy">
-                        <strong>{framework.name}</strong>
-                        <small>{migrationFileExtensionsLabel(framework.inputs ?? [])}</small>
-                      </span>
-                      <span
-                        className={`mgr-provider-status is-${framework.status}`}
-                        title={t(`status.${framework.status}`, { defaultValue: framework.status })}
-                      >
-                        {t(`status.${framework.status}`, { defaultValue: framework.status })}
-                      </span>
-                    </button>
-                  ))}
-                </section>
-              ))}
-              {filteredFrameworks.length === 0 && (
-                <p className="mgr-provider-empty">{t('workbench.noProviders')}</p>
-              )}
-            </div>
-          </aside>
-
-          {/* Source and result workspace */}
           <div className="mgr-split" ref={splitRef}>
-          <div className="mgr-pane" style={{ width: `${splitPercent}%` }}>
+          <div
+            className={`mgr-pane mgr-source-pane${dragOver ? ' is-drop-target' : ''}`}
+            style={{ width: `${splitPercent}%` }}
+            onDragOver={event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); setDragOver(true); } }}
+            onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragOver(false); }}
+            onDrop={event => {
+              event.preventDefault();
+              setDragOver(false);
+              const file = event.dataTransfer.files?.[0];
+              if (file) void readSourceFile(file);
+            }}
+          >
             <div className="mgr-pane-header">
               <div className="mgr-pane-title">
-                <span className="mgr-step">1</span>
-                <span>
-                  <strong>{t('workbench.source')}</strong>
-                  <small>{current?.name ?? selectedId}</small>
-                </span>
+                <label htmlFor="mgr-framework"><strong>{t('workbench.source')}</strong></label>
+                <select
+                  id="mgr-framework"
+                  className="mgr-framework-select"
+                  value={selectedId}
+                  onChange={event => handleFrameworkChange(event.target.value)}
+                  disabled={visibleFrameworks.length === 0}
+                >
+                  {visibleFrameworks.length === 0 && <option value="">{t('workbench.noProviders')}</option>}
+                  {providerGroups.map(group => group.items.length > 0 && (
+                    <optgroup key={group.id} label={group.label}>
+                      {group.items.map(framework => (
+                        <option key={framework.id} value={framework.id} data-provider-id={framework.id}>
+                          {framework.name}{framework.status !== 'full' ? ` · ${t(`status.${framework.status}`, { defaultValue: framework.status })}` : ''}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
               </div>
-              {(EXAMPLES[exampleKey] || current?.hasExamples) && (
-                <button className="mgr-example-btn" onClick={loadSelectedExample} title={t('loadExampleTitle', { name: current?.name ?? selectedId })}>
-                  {t('loadExample')}
-                </button>
-              )}
+              <div className="mgr-pane-header-actions">
+                <label className="mgr-icon-btn" htmlFor="mgr-source-file" title={t('resources.supportedSourceFiles', { extensions: migrationFileExtensionsLabel(sourceInputs) })}>
+                  <FiUpload /> {t('workbench.chooseFile')}
+                </label>
+                <input
+                  id="mgr-source-file"
+                  className="mgr-hidden-input"
+                  type="file"
+                  accept={migrationFileAccept(sourceInputs)}
+                  onChange={handleSourceFileChange}
+                />
+                {(EXAMPLES[exampleKey] || current?.hasExamples) && (
+                  <button className="mgr-icon-btn mgr-example-btn" onClick={loadSelectedExample} title={t('loadExampleTitle', { name: current?.name ?? selectedId })}>
+                    <FiPlay /> {t('loadExample')}
+                  </button>
+                )}
+              </div>
             </div>
             <div className="mgr-editor-wrapper">
               <Editor
                 language={isDesigner && selectedId === 'nutrient-viewer'
                   ? nutrientInputType === 'instantJson' ? 'json' : nutrientInputType
-                  : 'csharp'}
+                  : !isDesigner || selectedId === 'devexpress-report' ? 'csharp'
+                    : selectedId === 'activereports-js' ? 'json' : 'xml'}
                 value={sourceCode}
                 onChange={v => { setSourceCode(v ?? ''); if (sourceBase64) { setSourceBase64(null); setSourceFileName(''); } }}
                 onMount={handleSourceMount}
-                options={{
-                  minimap: { enabled: false },
-                  scrollBeyondLastLine: false,
-                  fontSize: 13,
-                  lineNumbers: 'on',
-                  wordWrap: 'on',
-                  renderWhitespace: 'none',
-                  padding: { top: 8, bottom: 8 },
-                }}
+                options={{ ...editorOptions, lineNumbers: 'on' }}
                 height="100%"
               />
+              {!sourceReady && (
+                <div className="mgr-source-empty">
+                  <FiUpload size={26} aria-hidden="true" />
+                  <strong>{t('workbench.emptyTitle')}</strong>
+                  <span>{t('resources.supportedSourceFiles', { extensions: migrationFileExtensionsLabel(sourceInputs) })}</span>
+                </div>
+              )}
+              {dragOver && <div className="mgr-drop-overlay">{t('workbench.dropHere')}</div>}
             </div>
-            {isDesigner && selectedId === 'nutrient-viewer' ? (
+            {isDesigner && selectedId === 'nutrient-viewer' && (
               <div className="mgr-resource-panel">
-                <div className="mgr-resource-header">
+                <div className="mgr-resource-row">
                   <label htmlFor="mgr-nutrient-input-type">{t('viewerMigration.inputType')}</label>
                   <select
                     id="mgr-nutrient-input-type"
@@ -1572,45 +1722,15 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                     <option value="typescript">{t('viewerMigration.typescript')}</option>
                   </select>
                 </div>
-                <div className="mgr-resource-header">
-                  <label htmlFor="mgr-source-file">{t('resources.sourceFile')}</label>
-                  <span>{sourceFileName || t('resources.noSourceFile')}</span>
-                </div>
-                <div className="mgr-resource-actions">
-                  <label className="mgr-file-btn" htmlFor="mgr-source-file">
-                    <FiUpload /> {t('resources.selectSourceFile')}
-                  </label>
-                  <input
-                    id="mgr-source-file"
-                    type="file"
-                    accept={migrationFileAccept(current?.inputs?.filter(input => input.id !== 'pdf') ?? [])}
-                    onChange={handleSourceFileChange}
-                  />
-                  {sourceFileName && (
-                    <button type="button" className="mgr-link-btn" onClick={() => {
-                      setSourceCode('');
-                      setSourceBase64(null);
-                      setSourceFileName('');
-                    }}>
-                      {t('resources.clear')}
-                    </button>
-                  )}
-                </div>
-                <small className="mgr-source-formats">
-                  {t('resources.supportedSourceFiles', {
-                    extensions: migrationFileExtensionsLabel(current?.inputs?.filter(input => input.id !== 'pdf') ?? []),
-                  })}
-                </small>
-                <div className="mgr-resource-header">
-                  <label htmlFor="mgr-nutrient-pdf">{t('viewerMigration.originalPdf')}</label>
-                  <span>{nutrientPdf?.name ?? t('viewerMigration.noOriginalPdf')}</span>
-                </div>
-                <div className="mgr-resource-actions">
+                <div className="mgr-resource-row">
+                  <span>{t('viewerMigration.originalPdf')}</span>
+                  <span className="mgr-resource-value">{nutrientPdf?.name ?? t('viewerMigration.noOriginalPdf')}</span>
                   <label className="mgr-file-btn" htmlFor="mgr-nutrient-pdf">
                     <FiUpload /> {t('viewerMigration.selectOriginalPdf')}
                   </label>
                   <input
                     id="mgr-nutrient-pdf"
+                    className="mgr-hidden-input"
                     type="file"
                     accept="application/pdf,.pdf"
                     onChange={event => {
@@ -1620,167 +1740,166 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                     }}
                   />
                 </div>
-                <small className="mgr-source-formats">{t('resources.requiredOriginalPdf')}</small>
                 <small>{t('viewerMigration.designerMigrationHint')}</small>
               </div>
-            ) : isDesigner && (
+            )}
+            {isDesigner && selectedId !== 'nutrient-viewer' && (
               <div className="mgr-resource-panel">
-                <div className="mgr-resource-header">
-                  <label htmlFor="mgr-source-file">{t('resources.sourceFile')}</label>
-                  <span>{sourceFileName || t('resources.noSourceFile')}</span>
+                <div className="mgr-resource-title">
+                  <strong>{t('resources.listHeader')}</strong>
+                  {missingImages > 0 && <span className="mgr-image-missing-count">{t('images.missingCount', { count: missingImages })}</span>}
+                  <button
+                    type="button"
+                    className="mgr-link-btn"
+                    onClick={() => setResourceRows(rows => [...rows, { id: `resource-${Date.now()}-${rows.length}`, key: '', value: '', fileName: '' }])}
+                  >
+                    <FiPlus aria-hidden="true" /> {t('resources.addResource')}
+                  </button>
                 </div>
-                <div className="mgr-resource-actions">
-                  <label className="mgr-file-btn" htmlFor="mgr-source-file">
-                    <FiUpload /> {t('resources.selectSourceFile')}
-                  </label>
-                  <input
-                    id="mgr-source-file"
-                    type="file"
-                    accept={migrationFileAccept(current?.inputs ?? [])}
-                    onChange={handleSourceFileChange}
-                  />
-                  {sourceFileName && (
-                    <button
-                      type="button"
-                      className="mgr-link-btn"
-                      onClick={() => {
-                        setSourceCode('');
-                        setSourceBase64(null);
-                        setSourceFileName('');
-                      }}
-                    >
-                      {t('resources.clear')}
-                    </button>
-                  )}
-                </div>
-                <small className="mgr-source-formats">
-                  {t('resources.supportedSourceFiles', {
-                    extensions: migrationFileExtensionsLabel(current?.inputs ?? []),
-                  })}
-                </small>
-                {selectedId === 'devexpress-report' && (
-                  <>
-                    <div className="mgr-resource-header">
-                      <label htmlFor="mgr-resource-file">{t('resources.header')}</label>
-                      <span>{resourceFileName || t('resources.noResxLoaded')}</span>
-                    </div>
-                    <div className="mgr-resource-actions">
-                      <label className="mgr-file-btn" htmlFor="mgr-resource-file">
-                        <FiUpload /> {t('resources.loadResx')}
-                      </label>
-                      <input
-                        id="mgr-resource-file"
-                        type="file"
-                        accept=".resx"
-                        onChange={handleResourceFileChange}
-                      />
-                      {(resourceXml || resourceFileName) && (
-                        <button type="button" className="mgr-link-btn" onClick={() => {
-                          setResourceXml('');
-                          setResourceFileName('');
-                        }}>
-                          {t('resources.clear')}
+                {reportImages.length > 0 && (
+                  <ul className="mgr-image-items" aria-label={t('images.label')}>
+                    {reportImages.map(image => {
+                      const uploaded = resourceRows.find(row => row.key === image.key);
+                      const needsFile = image.status === 'missing' || image.status === 'external';
+                      const inputId = `mgr-image-${image.elementId}`;
+                      return (
+                        <li key={image.elementId} className={`is-${image.status}`}>
+                          <FiImage aria-hidden="true" />
+                          <strong>{image.key}</strong>
+                          {(() => {
+                            const status = image.status === 'provided'
+                              ? t('images.provided', { name: uploaded?.fileName ?? image.providedBy ?? '' })
+                              : needsFile && uploaded
+                                ? t('images.pending', { name: uploaded.fileName })
+                                : t(`images.${image.status}`, { reference: image.reference ?? '' });
+                            return <span className="mgr-image-status" title={status}>{status}</span>;
+                          })()}
+                          {(needsFile || image.status === 'provided') && (
+                            <>
+                              <label className="mgr-file-btn" htmlFor={inputId}>
+                                <FiUpload /> {needsFile && !uploaded ? t('images.upload') : t('resources.replace')}
+                              </label>
+                              <input
+                                id={inputId}
+                                className="mgr-hidden-input"
+                                type="file"
+                                accept="image/*"
+                                aria-label={t('images.uploadFor', { name: image.key })}
+                                onChange={event => { void uploadReportImage(image.key, event.target.files?.[0]); event.target.value = ''; }}
+                              />
+                            </>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                {reportImages.length === 0 && extraResourceRows.length === 0 && (
+                  <small>{hasConverted ? t('images.none') : t('resources.listHint')}</small>
+                )}
+                {extraResourceRows.length > 0 && (
+                  <ul className="mgr-resource-items" aria-label={t('resources.listHeader')}>
+                    {extraResourceRows.map((row, index) => (
+                      <li key={row.id}>
+                        <FiImage aria-hidden="true" />
+                        <input
+                          aria-label={t('resources.key', { number: index + 1 })}
+                          value={row.key}
+                          placeholder={t('resources.keyPlaceholder')}
+                          onChange={event => updateResourceRow(row.id, { key: event.target.value })}
+                        />
+                        <span className="mgr-resource-value">{row.fileName || t('resources.noFile')}</span>
+                        <label className="mgr-file-btn" htmlFor={`${row.id}-file`}>
+                          <FiUpload /> {row.fileName ? t('resources.replace') : t('resources.chooseFile')}
+                        </label>
+                        <input
+                          id={`${row.id}-file`}
+                          className="mgr-hidden-input"
+                          type="file"
+                          aria-label={t('resources.chooseFileFor', { number: index + 1 })}
+                          onChange={event => { void readResourceFile(row.id, event.target.files?.[0]); event.target.value = ''; }}
+                        />
+                        <button
+                          type="button"
+                          className="mgr-link-btn"
+                          aria-label={t('resources.removeNumber', { number: index + 1 })}
+                          onClick={() => setResourceRows(rows => rows.filter(item => item.id !== row.id))}
+                        >
+                          <FiTrash2 aria-hidden="true" />
                         </button>
-                      )}
-                    </div>
-                  </>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {selectedId === 'devexpress-report' && (
+                  <div className="mgr-resource-row">
+                    <span>{t('resources.header')}</span>
+                    <span className="mgr-resource-value">{resourceFileName || t('resources.noResxLoaded')}</span>
+                    <label className="mgr-file-btn" htmlFor="mgr-resource-file">
+                      <FiUpload /> {t('resources.loadResx')}
+                    </label>
+                    <input id="mgr-resource-file" className="mgr-hidden-input" type="file" accept=".resx" onChange={handleResourceFileChange} />
+                    {(resourceXml || resourceFileName) && (
+                      <button type="button" className="mgr-link-btn" onClick={() => { setResourceXml(''); setResourceFileName(''); }}>
+                        {t('resources.clear')}
+                      </button>
+                    )}
+                  </div>
                 )}
                 {selectedId === 'jasperreports' && (
-                  <>
-                    <div className="mgr-resource-header">
-                      <label htmlFor="mgr-jrxml-resource-files">{t('resources.jrxmlSubreports')}</label>
-                      <span>{jrxmlResourceFileNames.length ? t('resources.jrxmlLoadedCount', { count: jrxmlResourceFileNames.length }) : t('resources.noJrxmlLoaded')}</span>
-                    </div>
-                    <div className="mgr-resource-actions">
-                      <label className="mgr-file-btn" htmlFor="mgr-jrxml-resource-files">
-                        <FiUpload /> {t('resources.loadJrxmlFiles')}
-                      </label>
-                      <input
-                        id="mgr-jrxml-resource-files"
-                        type="file"
-                        accept=".jrxml"
-                        multiple
-                        onChange={handleJrxmlResourceFilesChange}
-                      />
-                      {jrxmlResourceFileNames.length > 0 && (
-                        <button
-                          type="button"
-                          className="mgr-link-btn"
-                          onClick={() => {
-                            setJrxmlResourceMap({});
-                            setJrxmlResourceFileNames([]);
-                          }}
-                        >
-                          {t('resources.clear')}
-                        </button>
-                      )}
-                    </div>
+                  <div className="mgr-resource-row">
+                    <span>{t('resources.jrxmlSubreports')}</span>
+                    <span className="mgr-resource-value">{jrxmlResourceFileNames.length ? jrxmlResourceFileNames.join(', ') : t('resources.noJrxmlLoaded')}</span>
+                    <label className="mgr-file-btn" htmlFor="mgr-jrxml-resource-files">
+                      <FiUpload /> {t('resources.loadJrxmlFiles')}
+                    </label>
+                    <input id="mgr-jrxml-resource-files" className="mgr-hidden-input" type="file" accept=".jrxml" multiple onChange={handleJrxmlResourceFilesChange} />
                     {jrxmlResourceFileNames.length > 0 && (
-                      <div className="mgr-resource-list">
-                        {jrxmlResourceFileNames.map(name => <span key={name}>{name}</span>)}
-                      </div>
+                      <button type="button" className="mgr-link-btn" onClick={() => { setJrxmlResourceMap({}); setJrxmlResourceFileNames([]); }}>
+                        {t('resources.clear')}
+                      </button>
                     )}
-                  </>
+                  </div>
                 )}
                 {selectedId === 'rpx' && (
-                  <>
-                    <div className="mgr-resource-header">
-                      <label htmlFor="mgr-rpx-resource-files">{t('resources.rpxSubreports')}</label>
-                      <span>{rpxResourceFileNames.length ? t('resources.rpxLoadedCount', { count: rpxResourceFileNames.length }) : t('resources.noRpxLoaded')}</span>
-                    </div>
-                    <div className="mgr-resource-actions">
-                      <label className="mgr-file-btn" htmlFor="mgr-rpx-resource-files">
-                        <FiUpload /> {t('resources.loadRpxFiles')}
-                      </label>
-                      <input
-                        id="mgr-rpx-resource-files"
-                        type="file"
-                        accept=".rpx"
-                        multiple
-                        onChange={handleRpxResourceFilesChange}
-                      />
-                      {rpxResourceFileNames.length > 0 && (
-                        <button
-                          type="button"
-                          className="mgr-link-btn"
-                          onClick={() => {
-                            setRpxResourceMap({});
-                            setRpxResourceFileNames([]);
-                          }}
-                        >
-                          {t('resources.clear')}
-                        </button>
-                      )}
-                    </div>
+                  <div className="mgr-resource-row">
+                    <span>{t('resources.rpxSubreports')}</span>
+                    <span className="mgr-resource-value">{rpxResourceFileNames.length ? rpxResourceFileNames.join(', ') : t('resources.noRpxLoaded')}</span>
+                    <label className="mgr-file-btn" htmlFor="mgr-rpx-resource-files">
+                      <FiUpload /> {t('resources.loadRpxFiles')}
+                    </label>
+                    <input id="mgr-rpx-resource-files" className="mgr-hidden-input" type="file" accept=".rpx" multiple onChange={handleRpxResourceFilesChange} />
                     {rpxResourceFileNames.length > 0 && (
-                      <div className="mgr-resource-list">
-                        {rpxResourceFileNames.map(name => <span key={name}>{name}</span>)}
-                      </div>
+                      <button type="button" className="mgr-link-btn" onClick={() => { setRpxResourceMap({}); setRpxResourceFileNames([]); }}>
+                        {t('resources.clear')}
+                      </button>
                     )}
-                  </>
+                  </div>
                 )}
-                <label htmlFor="mgr-resource-json">{t('resources.resourceJsonOverrides')}</label>
-                <textarea
-                  id="mgr-resource-json"
-                  value={resourceJson}
-                  onChange={e => setResourceJson(e.target.value)}
-                  spellCheck={false}
-                  placeholder='{ "logo.ImageSource": "iVBORw0KGgo..." }'
-                />
               </div>
             )}
             <div className="mgr-pane-footer">
               <span className="mgr-source-ready">
-                <FiCheckCircle /> {sourceCode.trim() || sourceBase64 ? t('workbench.sourceReady') : t('workbench.awaitingSource')}
+                {sourceFileName
+                  ? <><FiFileText /> {sourceFileName}{!sourceBase64 && ` · ${t('workbench.lines', { count: lineCount })}`}</>
+                  : sourceReady
+                    ? <><FiCheckCircle /> {t('workbench.lines', { count: lineCount })}</>
+                    : t('workbench.awaitingSource')}
+                {sourceFileName && (
+                  <button type="button" className="mgr-link-btn" onClick={() => { setSourceCode(''); setSourceBase64(null); setSourceFileName(''); }}>
+                    {t('resources.clear')}
+                  </button>
+                )}
               </span>
               <button
                 className="mgr-btn mgr-btn-primary"
                 onClick={handleConvert}
-                disabled={converting || (!sourceCode.trim() && !sourceBase64)}
+                disabled={converting || !sourceReady}
+                title={t('workbench.convertShortcut')}
               >
                 {converting
                   ? <><FiRefreshCw className="mgr-spin" /> {t('converting')}</>
-                  : <>{t('convert')} <span className="mgr-arrow">→</span></>}
+                  : <>{hasConverted ? t('workbench.convertAgain') : t('convert')} <span className="mgr-arrow">→</span></>}
               </button>
             </div>
           </div>
@@ -1790,22 +1909,15 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
           <div className="mgr-pane mgr-result-pane" style={{ flex: 1 }}>
             <div className="mgr-pane-header mgr-result-header">
               <div className="mgr-pane-title">
-                <span className="mgr-step">2</span>
-                <span>
-                  <strong>{t('workbench.result')}</strong>
-                  <small>{hasConverted ? t('workbench.resultReady') : t('workbench.awaitingConversion')}</small>
+                <strong>{t('workbench.result')}</strong>
+                <span className={`mgr-result-status${stale ? ' is-stale' : hasConverted ? ' is-current' : ''}`} role="status">
+                  {stale ? <FiAlertTriangle aria-hidden="true" /> : hasConverted ? <FiCheckCircle aria-hidden="true" /> : null}
+                  {!hasConverted ? t('workbench.awaitingConversion')
+                    : stale ? t('workbench.statusStale')
+                      : pdfUrl ? t('workbench.statusCurrent') : t('workbench.statusConverted')}
                 </span>
               </div>
               <div className="mgr-pane-header-actions">
-                {hasConverted && (
-                  <button
-                    className={`mgr-icon-btn${diffMode ? ' mgr-icon-btn-active' : ''}`}
-                    onClick={() => setDiffMode(d => !d)}
-                    title={t('toggleDiff')}
-                  >
-                    <FiGitMerge /> {t('diff')}
-                  </button>
-                )}
                 <button className="mgr-icon-btn" onClick={handleCopy} disabled={!pvadCode} title={t('copyToClipboard')}>
                   <FiCopy /> {copied ? t('copied') : t('copy')}
                 </button>
@@ -1819,8 +1931,22 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                 </button>
               </div>
             </div>
+            {hasConverted && (
+              <dl className="mgr-summary" aria-label={t('summary.label')}>
+                <div className="is-converted"><dt>{t('summary.converted')}</dt><dd>{summary?.convertedCount ?? 0}</dd></div>
+                <div className={warningCount > 0 ? 'is-review' : ''}><dt>{t('summary.review')}</dt><dd>{warningCount}</dd></div>
+                <div className={errorCount > 0 ? 'is-missing' : ''}><dt>{t('summary.notTransferred')}</dt><dd>{errorCount}</dd></div>
+                {reportImages.length > 0 && (
+                  <div className={missingImages > 0 ? 'is-missing' : 'is-converted'}>
+                    <dt>{t('images.summary')}</dt>
+                    <dd>{missingImages > 0 ? t('images.summaryMissing', { count: missingImages }) : t('images.summaryComplete', { count: reportImages.length })}</dd>
+                  </div>
+                )}
+                {durationMs !== null && <div><dt>{t('summary.duration')}</dt><dd>{t('summary.milliseconds', { ms: durationMs })}</dd></div>}
+              </dl>
+            )}
             <div className="mgr-result-tabs" role="tablist" aria-label={t('workbench.resultViews')}>
-              {(['preview', 'output', 'diagnostics'] as const).map(view => (
+              {resultViews.map(view => (
                 <button
                   type="button"
                   role="tab"
@@ -1834,39 +1960,20 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                 </button>
               ))}
             </div>
-            {resultView === 'output' && <div className="mgr-editor-wrapper">
-              {diffMode && pvadCode ? (
+            {(resultView === 'output' || resultView === 'compare') && <div className="mgr-editor-wrapper">
+              {resultView === 'compare' ? (
                 <DiffEditor
                   language="csharp"
-                  original={sourceCode}
+                  original={convertedSource ?? sourceCode}
                   modified={pvadCode}
-                  options={{
-                    readOnly: true,
-                    minimap: { enabled: false },
-                    scrollBeyondLastLine: false,
-                    fontSize: 13,
-                    wordWrap: 'on',
-                    renderWhitespace: 'none',
-                    padding: { top: 8, bottom: 8 },
-                    renderSideBySide: true,
-                    originalEditable: false,
-                  }}
+                  options={{ ...editorOptions, readOnly: true, renderSideBySide: true, originalEditable: false }}
                   height="100%"
                 />
               ) : (
                 <Editor
                   language={isDesigner ? 'json' : 'csharp'}
                   value={pvadCode}
-                  options={{
-                    readOnly: true,
-                    minimap: { enabled: false },
-                    scrollBeyondLastLine: false,
-                    fontSize: 13,
-                    lineNumbers: 'on',
-                    wordWrap: 'on',
-                    renderWhitespace: 'none',
-                    padding: { top: 8, bottom: 8 },
-                  }}
+                  options={{ ...editorOptions, readOnly: true, lineNumbers: 'on' }}
                   height="100%"
                 />
               )}
@@ -1887,14 +1994,7 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                   : (
                     <div className="mgr-pdf-empty">
                       <FiFileText size={32} />
-                      <p>
-                        <Trans
-                          t={t}
-                          i18nKey={isSpreadsheetCode ? 'preview.emptyPromptGrid' : 'preview.emptyPromptPdf'}
-                          values={{ action: t('generatePreview') }}
-                          components={{ strong: <strong /> }}
-                        />
-                      </p>
+                      <p>{hasConverted ? t('preview.unavailable') : t('preview.emptyPrompt')}</p>
                     </div>
                   )}
               </div>
@@ -1905,20 +2005,37 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                   <div className="mgr-pdf-empty"><FiCheckCircle size={32} /><p>{t('workbench.noDiagnosticsYet')}</p></div>
                 ) : (
                   <>
-                    <div className="mgr-diag-summary">
-                      <strong>{t('diagnostics.label')}</strong>
-                      {summary && summary.convertedCount > 0 && <span className="mgr-diag-chip mgr-diag-chip-converted">{t('diagnostics.converted', { count: summary.convertedCount })}</span>}
-                      {warnCount > 0 && <span className="mgr-diag-chip mgr-diag-chip-warn">{t('diagnostics.warning', { count: warnCount })}</span>}
-                      {diagnostics.length === 0 && <span className="mgr-diag-chip mgr-diag-chip-ok">{t('diagnostics.noIssues')}</span>}
-                    </div>
+                    {diagnostics.length === 0 && <p className="mgr-diag-none"><FiCheckCircle aria-hidden="true" /> {t('diagnostics.noIssues')}</p>}
+                    {diagnostics.some(diagnostic => diagnostic.line) && (
+                      <p className="mgr-diag-hint">{findingsMatchSource ? t('findings.hint') : t('findings.stale')}</p>
+                    )}
                     {diagnostics.length > 0 && (
                       <ul className="mgr-diag-list">
-                        {diagnostics.map((diagnostic, index) => (
-                          <li key={`${diagnostic.code}-${index}`} className={`mgr-diag-item mgr-diag-${diagnostic.severity.toLowerCase()}`}>
-                            <code className="mgr-diag-code">{displayDiagnosticCode(diagnostic.code)}</code>
-                            <span>{diagnostic.message}</span>
-                          </li>
-                        ))}
+                        {orderedDiagnostics.map(({ diagnostic, index }) => {
+                          const range = lineRangeOf(diagnostic);
+                          return (
+                            <li
+                              key={`${diagnostic.code}-${index}`}
+                              className={`mgr-diag-item mgr-diag-${diagnostic.severity.toLowerCase()}${focusedFinding === index ? ' is-focused' : ''}`}
+                            >
+                              <code className="mgr-diag-code">{displayDiagnosticCode(diagnostic.code)}</code>
+                              <span>{diagnostic.message}</span>
+                              {range && (
+                                <button
+                                  type="button"
+                                  className="mgr-diag-line"
+                                  disabled={!findingsMatchSource}
+                                  onClick={() => showFindingInSource(diagnostic, index)}
+                                  aria-label={t('findings.showLine', { line: range.start, message: diagnostic.message })}
+                                >
+                                  {range.end > range.start
+                                    ? t('findings.lines', { start: range.start, end: range.end })
+                                    : t('findings.line', { line: range.start })}
+                                </button>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                     {pdfTrust && <PdfTrustMigrationReport report={pdfTrust} documentationBaseUrl={designerDocumentationUrl} />}
@@ -1926,37 +2043,18 @@ const MigrationsPage: React.FC<{ mode: MigrationMode; codeKind?: 'pdf' | 'spread
                 )}
               </div>
             )}
-            <div className="mgr-pane-footer mgr-pane-footer-right">
-              {isDesigner ? (
-                <>
-                  <button
-                    className="mgr-btn mgr-btn-secondary"
-                    onClick={() => reportDesign && void renderDesignerPreview(reportDesign).catch(previewError => setError(previewError instanceof Error ? previewError.message : t('errors.previewFailed')))}
-                    disabled={previewing || !reportDesign}
-                  >
-                    <FiPlay /> {t('generatePreview')}
-                  </button>
-                  <button
-                    className="mgr-btn mgr-btn-primary"
-                    onClick={handleOpenInDesigner}
-                    disabled={!reportDesign}
-                    title={t('openInDesignerTitle')}
-                  >
-                    <FiLayout /> {t('openInDesigner')}
-                  </button>
-                </>
-              ) : (
+            {isDesigner && (
+              <div className="mgr-pane-footer mgr-pane-footer-right">
                 <button
-                  className="mgr-btn mgr-btn-secondary"
-                  onClick={handlePreview}
-                  disabled={previewing || !sourceCode.trim()}
+                  className="mgr-btn mgr-btn-primary"
+                  onClick={handleOpenInDesigner}
+                  disabled={!reportDesign}
+                  title={t('openInDesignerTitle')}
                 >
-                  {previewing
-                    ? <><FiRefreshCw className="mgr-spin" /> {t('generating')}</>
-                    : <><FiPlay /> {t('generatePreview')}</>}
+                  <FiLayout /> {t('openInDesigner')}
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
         </div>

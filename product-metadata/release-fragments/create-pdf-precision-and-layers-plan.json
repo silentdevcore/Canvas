@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-precision-and-layers-plan",
+  "impact": "none",
+  "components": ["designer", "documentation"],
+  "category": "improved",
+  "summary": "Document the planned layer tree, grouping, configurable panels, and precision editing improvements for Create PDF.",
+  "breaking": false,
+  "reason": "This change adds an internal implementation plan and concept reference only; it does not implement or enable product behavior.",
+  "documentation": ["/docs/plans/create-pdf-precision-and-layers.md"]
+}

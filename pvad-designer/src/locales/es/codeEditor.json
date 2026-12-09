@@ -2,20 +2,20 @@
   "back": "← Volver",
   "title": "Editor de código",
   "lang": {
-    "json": "JSON",
-    "csharpCode": "C# PDF",
-    "csharpDto": "Modelo C#",
-    "csharpBase64": "FromBase64String"
+    "json": "Diseño JSON",
+    "csharpCode": "Programa PDF en C#",
+    "csharpDto": "Modelo de datos C#",
+    "csharpBase64": "Incrustación C# (Base64)"
   },
-  "actions": { "validate": "Validar", "run": "Ejecutar", "convert": "Convertir", "restore": "Restaurar", "apply": "Aplicar al Designer", "accept": "Aplicar borrador generado", "cancel": "Cancelar", "importLegacy": "Importar borrador", "dismiss": "Cerrar" },
-  "status": { "saved": "Guardado", "modified": "Modificado", "generated": "Generado", "outdated": "Desactualizado", "invalid": "No válido", "conflict": "Conflicto" },
-  "workspace": { "legacy": "Hay disponible un borrador local del editor anterior.", "waiting": "El espacio de trabajo del servidor estará disponible después de guardar la plantilla.", "target": "Destino de conversión", "fidelity": "Fidelidad", "documentFidelity": "Fidelidad del documento", "sourcePreservation": "Conservación del código fuente", "added": "Añadido", "changed": "Modificado", "removed": "Eliminado" },
+  "actions": { "validate": "Comprobar", "run": "Ejecutar", "convert": "Convertir", "restore": "Volver al estado del diseño …", "apply": "Aplicar al diseño", "accept": "Usar el código generado", "cancel": "Cancelar", "importLegacy": "Importar borrador", "dismiss": "Cerrar", "convertTo": "Convertir a …", "convertInto": "{{target}}" },
+  "status": { "saved": "actualizado", "modified": "modificado", "generated": "generado", "outdated": "desactualizado", "invalid": "errores", "conflict": "conflicto" },
+  "workspace": { "legacy": "Todavía hay un borrador JSON antiguo del editor anterior en este navegador.", "waiting": "Comprobar, ejecutar y aplicar se hacen en el servidor y necesitan una plantilla guardada. Ya puede editar el diseño JSON.", "target": "Destino de conversión", "fidelity": "Fidelidad", "documentFidelity": "Fidelidad del documento", "sourcePreservation": "Conservación del código fuente", "added": "Añadido", "changed": "Modificado", "removed": "Eliminado", "saveFirst": "Guarde primero la plantilla; comprobar, ejecutar y aplicar la necesitan.", "saveFirstTitle": "Primero guardar, luego ejecutar.", "saveTemplate": "Guardar plantilla", "phoneReadOnly": "El código se edita en un ordenador. Aquí puede leerlo, copiarlo y descargarlo.", "outdatedHint": "{{source}} es más antiguo que el diseño JSON. Genérelo de nuevo a partir del diseño JSON para actualizarlo.", "generate": "Generar de nuevo", "splitter": "Cambiar el tamaño del editor y la vista previa" },
   "applyReview": {
-    "title": "Comparar con el Designer", "confirm": "Reemplazar el borrador revisado del Designer",
-    "staleBase": "El espacio de código se basa en la revisión {{base}}. El Designer está ahora en la revisión {{current}}.",
-    "replaceWarning": "Confirme para reemplazar el borrador revisado del Designer por este resultado. Los demás borradores de código se conservan. Los cambios posteriores del servidor bloquearán esta operación.",
-    "pageChanges": "Orden o diseño de páginas modificado", "settingsChanges": "Campos del documento modificados",
-    "currentDesigner": "Documento actual del Designer", "codeResult": "Resultado propuesto",
+    "title": "¿Aplicar al diseño?", "confirm": "Aplicar",
+    "staleBase": "El diseño cambió después de que este código se basara en él (versión {{base}} → {{current}}). Aplicar sobrescribe ese cambio.",
+    "replaceWarning": "El diseño se sustituye por el resultado de {{source}}. Las demás fuentes de código no cambian.",
+    "pageChanges": "Orden o diseño de las páginas modificado", "settingsChanges": "Campos del documento modificados",
+    "currentDesigner": "Diseño actual (JSON)", "codeResult": "Resultado del código (JSON)",
     "yes": "Sí", "no": "No", "none": "Ninguno",
     "sourceChanged": "El código cambió durante la comparación. Vuelva a comparar.",
     "saveRequired": "Guarde o resuelva los cambios del Designer antes de comparar el código."
@@ -43,5 +43,21 @@
     "conversionFailed": "Error de conversión.",
     "runFailed": "Error en la ejecución.",
     "exportFailed": "Error al exportar."
-  }
+  },
+  "sources": {"label": "Fuentes de código"},
+  "statusHint": {"saved": "El borrador está guardado en el servidor.", "modified": "Modificado; se guarda automáticamente tras una breve pausa.", "generated": "Generado a partir de otra fuente; se guarda automáticamente.", "outdated": "Más antiguo que el diseño JSON. Genérelo de nuevo para actualizarlo.", "invalid": "La última comprobación encontró errores. Vea «Problemas» debajo del código.", "conflict": "Modificado en otra ventana. Recargue o conserve su versión."},
+  "draftState": {"saved": "Borrador de código guardado", "pending": "Cambios sin guardar", "saving": "Guardando …", "conflict": "Modificado en otro lugar"},
+  "menu": {"more": "Más acciones", "edit": "Editar", "output": "Salida", "insertExample": "Insertar ejemplo …", "downloadSource": "Descargar código fuente"},
+  "busy": {"loading": "Cargando el espacio de código …", "saving": "Guardando …", "validating": "Comprobando …", "running": "Ejecutando …", "converting": "Convirtiendo …", "comparing": "Comparando con el diseño …", "applying": "Aplicando al diseño …"},
+  "convertReview": {"title": "Convertir"},
+  "fidelity": {"exact": "Resultado equivalente: el diseño queda igual elemento por elemento.", "compatible": "Resultado compatible: el diseño se ve igual, algunos detalles se escriben de otra forma.", "reviewRequired": "Revíselo: algunas partes no se pudieron convertir con exactitud.", "unsupported": "Algunas partes no se admiten en esta fuente y se omiten."},
+  "preservation": {"preserved": "El código existente de {{target}} se conserva en lo posible.", "regenerated": "El código existente de {{target}} se genera de nuevo. Se pierden sus propios comentarios y formato.", "structureLost": "El código existente de {{target}} se sustituye; su estructura no se conserva."},
+  "examples": {"title": "Insertar ejemplo", "replaces": "Un ejemplo sustituye el contenido del diseño JSON. Deshacer (⌘Z o Ctrl+Z) recupera su borrador.", "insert": "Insertar {{name}}", "blank": {"name": "Página en blanco", "text": "A4, sin elementos"}, "hello": {"name": "Hola mundo", "text": "Un título y un texto"}, "invoice": {"name": "Factura", "text": "Encabezado, líneas, totales"}, "multipage": {"name": "Varias páginas", "text": "Encabezado y pie, números de página"}},
+  "restoreReview": {"title": "¿Restablecer {{source}}?", "json": "El diseño JSON vuelve al diseño actual. Se pierden sus cambios.", "csharp": "Esta fuente se vacía y se marca como desactualizada. Puede generarla de nuevo a partir del diseño JSON.", "confirm": "Restablecer"},
+  "problems": {"title": "Problemas", "errors_one": "{{count}} error", "errors_other": "{{count}} errores", "warnings_one": "{{count}} aviso", "warnings_other": "{{count}} avisos", "none": "No se encontraron problemas", "checkedAt": "Última comprobación {{time}}", "line": "Línea {{line}}", "element": "Elemento {{id}}"},
+  "previewTabs": {"label": "Vista previa y cambios", "preview": "Vista previa", "changes": "Cambios en el diseño", "liveJson": "En directo desde el diseño JSON", "fromRun": "De la ejecución de las {{time}}", "notRun": "Aún no ejecutado para este código"},
+  "changes": {"unknown": "Ejecute el código para ver qué cambia.", "none": "Sin cambios respecto al diseño."},
+  "statusbar": {"position": "Línea {{line}}, columna {{column}}", "base": "Basado en la versión {{revision}} del diseño", "baseStale": "Basado en la versión {{base}} · el diseño está ahora en {{current}}"},
+  "leave": {"saveTemplateFirst": "Guarda primero la plantilla para que tu código se pueda guardar. Te quedas aquí y no se pierde nada.", "saveFailed": "No se pudo guardar el código; te quedas aquí para no perder nada: {{message}}", "stillChanging": "El código siguió cambiando mientras se guardaba. Inténtalo de nuevo.", "backgroundSaveFailed": "No se pudieron guardar tus últimos cambios en el código: {{message}} Se conservan mientras esta pestaña siga abierta: vuelve a abrir «Con código» para esta plantilla para recuperarlos.", "kept": "Tu código se conserva mientras esta pestaña siga abierta. Vuelve a abrir «Con código» para esta plantilla para continuar.", "keptUnsaved": "Tu código se conserva mientras esta pestaña siga abierta. Vuelve a abrir «Con código» para continuar y guarda la plantilla para almacenarlo.", "keptConflict": "Tu código no se guardó porque entretanto se guardó otra versión. Se conserva mientras esta pestaña siga abierta: vuelve a abrir «Con código» para esta plantilla y elige qué versión conservar.", "backgroundConflict": "Tus últimos cambios en el código no se guardaron porque entretanto se guardó otra versión. Se conservan mientras esta pestaña siga abierta: vuelve a abrir «Con código» para esta plantilla y elige qué versión conservar."},
+  "restore": {"waiting": "Guardando los cambios de tu última visita …", "retry": "Se recuperó código de tu última visita que no se pudo guardar ({{sources}}). Se está guardando de nuevo.", "conflict": "Se recuperó tu código de la última visita ({{sources}}), pero entretanto se guardó otra versión. ¿Cuál quieres conservar?", "unsaved": "Se recuperó código de tu última visita ({{sources}}). Guarda la plantilla para almacenarlo.", "keepMine": "Conservar mi código", "useSaved": "Usar la versión guardada", "discard": "Descartar el código recuperado", "decideFirst": "Primero elige qué versión del código recuperado conservar."}
 }

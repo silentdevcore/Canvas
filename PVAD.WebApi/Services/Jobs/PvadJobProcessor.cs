@@ -1,3 +1,4 @@
+using PVAD.WebApi.Services.Templates;
 using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,8 @@ using PVAD.Core.Contracts;
 using PVAD.FileImporter;
 using PVAD.WebApi.Services;
 using PVAD.WebApi.Observability;
+using PVAD.Licensing;
+using PVAD.WebApi.Services.Licensing;
 
 namespace PVAD.WebApi.Services.Jobs;
 
@@ -21,7 +24,8 @@ public sealed class PvadJobProcessor(
     MigrationService migrationService,
     PdfTrustInspectionJobExecutor pdfTrustInspection,
     IOptions<PvadJobOptions> options,
-    ILogger<PvadJobProcessor> logger)
+    ILogger<PvadJobProcessor> logger,
+    PVAD.Pdf.PdfFontLoader? fontLoader = null)
 {
     private readonly PvadJobOptions settings = options.Value;
 
@@ -46,6 +50,9 @@ public sealed class PvadJobProcessor(
         var outcome = "completed";
         try
         {
+            var policy = await PvadAccountPolicyService.ReadAsync(dbContext, job.OrganizationId, cancellationToken, requireActive: true)
+                ?? throw new PvadPermanentJobException("Account policy is unavailable.");
+            using var accountScope = PvadAccountCapabilityContext.Enter(policy.Kind, policy.ApprovedMigrations);
             var execution = job.Type switch
             {
                 PvadJobQueue.TemplateRenderType => await RenderTemplateAsync(job, cancellationToken),
@@ -76,7 +83,9 @@ public sealed class PvadJobProcessor(
             job.FailureReason = Truncate(exception.Message, 2000);
             job.LeaseId = null;
             job.LeaseExpiresAt = null;
-            if (exception is PvadPermanentJobException || job.Attempts >= job.MaximumAttempts)
+            if (exception is PvadPermanentJobException ||
+                exception is PvadLicenseException { Code: "PVAD_ACCOUNT_CAPABILITY_DENIED" or "PVADLIC016" } ||
+                job.Attempts >= job.MaximumAttempts)
             {
                 job.Status = PvadBackgroundJobStatus.DeadLetter;
                 job.CompletedAt = DateTimeOffset.UtcNow;
@@ -213,38 +222,41 @@ public sealed class PvadJobProcessor(
                 cancellationToken);
         if (template is null)
             throw new PvadPermanentJobException("The requested template was not found.");
+        var designJson = template.DraftJson;
         if (!string.IsNullOrWhiteSpace(payload.TemplateVersion))
         {
-            var versionExists = long.TryParse(payload.TemplateVersion, out var versionNumber)
-                ? await dbContext.DesignerTemplateVersions.AsNoTracking().AnyAsync(
-                    value => value.OrganizationId == job.OrganizationId &&
-                             value.TemplateId == template.Id &&
-                             value.VersionNumber == versionNumber,
-                    cancellationToken)
-                : await dbContext.DesignerTemplateVersions.AsNoTracking().AnyAsync(
-                    value => value.OrganizationId == job.OrganizationId &&
-                             value.TemplateId == template.Id &&
-                             value.Label == payload.TemplateVersion,
-                    cancellationToken);
-            if (!versionExists)
-                throw new PvadPermanentJobException("The requested template version was not found.");
+            var versions = dbContext.DesignerTemplateVersions.AsNoTracking()
+                .Where(value => value.OrganizationId == job.OrganizationId && value.TemplateId == template.Id);
+            var version = long.TryParse(payload.TemplateVersion, out var versionNumber)
+                ? await versions.SingleOrDefaultAsync(value => value.VersionNumber == versionNumber, cancellationToken)
+                : await versions.Where(value => value.Label == payload.TemplateVersion).OrderByDescending(value => value.VersionNumber).FirstOrDefaultAsync(cancellationToken);
+            designJson = version?.DesignJson
+                ?? throw new PvadPermanentJobException("The requested template version was not found.");
         }
 
-#pragma warning disable PVAD0001
-        var document = new PVAD.Pdf.PdfDocument();
-#pragma warning restore PVAD0001
-        var page = document.AddPage();
-        page.DrawText($"Template Rendered Successfully: {template.Name}", 100, 700, 14);
-        await using var content = new MemoryStream(document.ToBytes(), writable: false);
+        // The payload is the document's data; each requested language is rendered with its own translations and
+        // formats. Values that cannot be resolved are reported in the job diagnostics.
+        IReadOnlyList<PreparedTemplateLanguage> prepared;
+        try
+        {
+            prepared = PvadTemplateDataRendering.Prepare(
+                PvadTemplateDataRendering.ReadStoredDesign(designJson), payload.Payload, payload.Languages);
+        }
+        catch (Exception exception) when (exception is ArgumentException or JsonException or InvalidOperationException)
+        {
+            throw new PvadPermanentJobException(exception.Message);
+        }
+        var rendered = PvadTemplateDataRendering.Render(prepared, $"template-{payload.TemplateId}", fontLoader);
+        await using var content = new MemoryStream(rendered.Content, writable: false);
         var result = await storedObjects.StoreAsync(
             job.OrganizationId,
             job.CreatedByUserId,
             "job-result",
-            "application/pdf",
-            $"template-{payload.TemplateId}.pdf",
+            rendered.ContentType,
+            rendered.FileName,
             content,
             cancellationToken);
-        return new JobExecutionResult(result, null);
+        return new JobExecutionResult(result, PvadTemplateDataRendering.DiagnosticsJson(prepared));
     }
 
     private async Task<JobExecutionResult> ImportDocumentAsync(
@@ -253,6 +265,7 @@ public sealed class PvadJobProcessor(
     {
         var payload = Deserialize<DocumentImportJobPayload>(job);
         var extension = payload.Extension.Trim().TrimStart('.').ToLowerInvariant();
+        PvadAccountCapabilityContext.Require(PvadAccountLicensePolicy.ImportCapability(extension));
         var importer = importers.FirstOrDefault(value => value.SupportedExtensions.Contains(extension))
             ?? throw new PvadPermanentJobException($"No importer is registered for '.{extension}'.");
         var input = await RequireInputAsync(job, cancellationToken);
@@ -275,6 +288,7 @@ public sealed class PvadJobProcessor(
         CancellationToken cancellationToken)
     {
         var payload = Deserialize<DocumentExportJobPayload>(job);
+        PvadAccountCapabilityContext.Require(PvadAccountLicensePolicy.ExportCapability(payload.Format));
         var input = await RequireInputAsync(job, cancellationToken);
         await using var inputContent = input.Content;
         DesignExportDto design;
@@ -320,6 +334,7 @@ public sealed class PvadJobProcessor(
         CancellationToken cancellationToken)
     {
         var payload = Deserialize<CodeMigrationJobPayload>(job);
+        PvadAccountCapabilityContext.Require("migration.pdf.code");
         var input = await RequireInputAsync(job, cancellationToken);
         await using var inputContent = input.Content;
         using var reader = new StreamReader(inputContent);
@@ -356,6 +371,7 @@ public sealed class PvadJobProcessor(
         CancellationToken cancellationToken)
     {
         _ = Deserialize<PdfTrustInspectionJobPayload>(job);
+        PvadAccountCapabilityContext.Require("pdf.trust.inspect");
         var execution = await pdfTrustInspection.ExecuteAsync(job, cancellationToken);
         return new JobExecutionResult(execution.Result, execution.DiagnosticsJson);
     }

@@ -1,38 +1,188 @@
 {
-  "toolbar": {
-    "heading": "Modelli",
-    "count": "{{filtered}} di {{total}}",
-    "searchPlaceholder": "Cerca modelli…",
+  "page": {
+    "title": "Modelli",
+    "searchLabel": "Cerca modelli",
+    "searchPlaceholder": "Cerca in tutti i modelli – nome, campo, parola chiave",
     "clearSearch": "Cancella ricerca",
-    "formatFilterLabel": "Filtra per formato",
-    "format": {
-      "all": "Tutti i formati",
-      "portrait": "Verticale",
-      "landscape": "Orizzontale",
-      "square": "Quadrato",
-      "widescreen": "Schermo panoramico"
-    },
+    "import": "Importa",
+    "blank": "Documento vuoto",
+    "dismiss": "Chiudi"
+  },
+  "views": {
+    "label": "Viste dei modelli",
+    "overview": "Panoramica",
+    "mine": "I miei modelli",
+    "catalog": "Catalogo",
+    "favorites": "Preferiti"
+  },
+  "recent": {
+    "title": "Modificati di recente",
+    "subtitle": "I tuoi modelli salvati",
+    "manageAll": "Gestisci tutti"
+  },
+  "catalog": {
+    "title": "Catalogo",
+    "count_one": "{{count}} modello",
+    "count_other": "{{count}} modelli",
+    "filteredCount": "{{shown}} di {{total}} modelli",
     "sortLabel": "Ordina modelli",
     "sort": {
-      "default": "Ordine predefinito",
+      "popular": "Consigliati",
       "alpha": "A – Z",
-      "category": "Per categoria"
+      "group": "Per categoria"
     }
   },
-  "categoryFilter": {
-    "ariaLabel": "Categorie di modelli"
+  "filters": {
+    "title": "Filtri",
+    "group": "Categoria",
+    "all": "Tutti",
+    "format": "Formato",
+    "properties": "Proprietà",
+    "withFormFields": "Con campi modulo",
+    "rightToLeft": "Da destra a sinistra (arabo)",
+    "multiPage": "Più pagine",
+    "reset": "Reimposta filtri",
+    "open": "Filtri",
+    "openWithCount": "Filtri ({{count}})",
+    "apply_one": "Mostra {{count}} modello",
+    "apply_other": "Mostra {{count}} modelli",
+    "close": "Chiudi filtri"
   },
-  "emptyResults": {
-    "title": "Nessun modello trovato",
-    "copy": "Prova un termine di ricerca o una categoria diversi.",
-    "showAll": "Mostra tutti i modelli"
+  "formats": {
+    "portrait": "Verticale",
+    "landscape": "Orizzontale",
+    "square": "Quadrato",
+    "widescreen": "Panoramico",
+    "widescreenSize": "16:9",
+    "sized": "{{size}} {{orientation}}"
+  },
+  "groups": {
+    "invoices": "Fatture",
+    "receipts": "Ricevute",
+    "proposals": "Offerte",
+    "contracts": "Contratti",
+    "letters": "Lettere",
+    "reports": "Report e verbali",
+    "forms": "Moduli",
+    "certificates": "Certificati",
+    "cards": "Biglietti e badge",
+    "shipping": "Etichette e bolle di consegna",
+    "resumes": "Curriculum",
+    "publishing": "Presentazioni e libri",
+    "newsletters": "Newsletter e volantini"
   },
   "card": {
-    "useTemplateHover": "Usa modello",
-    "useTemplate": "Usa questo modello"
+    "preview": "Anteprima",
+    "previewOf": "Anteprima di {{name}}",
+    "use": "Usa",
+    "favoriteAdd": "Aggiungi {{name}} ai preferiti",
+    "favoriteRemove": "Rimuovi {{name}} dai preferiti",
+    "pages_one": "{{count}} pagina",
+    "pages_other": "{{count}} pagine",
+    "fields_one": "{{count}} campo",
+    "fields_other": "{{count}} campi",
+    "rtl": "RTL"
   },
   "detail": {
     "close": "Chiudi",
-    "useTemplate": "Usa questo modello"
+    "pages": "Pagine",
+    "pageLabel": "Pagina {{page}} di {{count}}",
+    "previousPage": "Pagina precedente",
+    "nextPage": "Pagina successiva",
+    "facts": {
+      "format": "Formato",
+      "pages": "Pagine",
+      "languages": "Lingue",
+      "elements": "Elementi"
+    },
+    "formFields_one": "{{count}} campo modulo",
+    "formFields_other": "{{count}} campi modulo",
+    "noFormFields": "Nessun campo modulo",
+    "moreFields_one": "e {{count}} altro",
+    "moreFields_other": "e altri {{count}}",
+    "required": "obbligatorio",
+    "fieldTypes": {
+      "field": "Campo di testo",
+      "checkbox": "Casella di controllo",
+      "signature": "Firma",
+      "radio": "Opzione",
+      "dropdown": "Elenco a discesa",
+      "listbox": "Elenco"
+    },
+    "use": "Usa modello",
+    "favorite": "Preferito",
+    "favorited": "Nei preferiti",
+    "openCode": "Apri come codice",
+    "similar": "Modelli simili"
+  },
+  "favorites": {
+    "emptyTitle": "Ancora nessun preferito",
+    "emptyCopy": "Contrassegna i modelli con la stella per trovarli qui. I preferiti restano salvati in questo browser."
+  },
+  "empty": {
+    "title": "Nessun modello corrisponde a questi filtri",
+    "titleQuery": "Nessun modello per «{{query}}»",
+    "suggestions": "Modelli simili senza filtri:",
+    "reset": "Reimposta filtri"
+  },
+  "saved": {
+    "filterLabel": "Mostra modelli",
+    "active": "Attivi",
+    "archived": "Archiviati",
+    "loading": "Caricamento dei tuoi modelli…",
+    "retry": "Riprova",
+    "copyName": "{{name}} (copia)",
+    "revision": "Rev. {{revision}}",
+    "emptyArchived": "Nessun modello archiviato.",
+    "status": {
+      "draft": "Bozza",
+      "published": "Pubblicato",
+      "archived": "Archiviato"
+    },
+    "columns": {
+      "preview": "Anteprima",
+      "name": "Nome",
+      "status": "Stato",
+      "revision": "Revisione",
+      "updated": "Modificato",
+      "actions": "Azioni"
+    },
+    "actions": {
+      "open": "Apri",
+      "openNamed": "Apri {{name}}",
+      "duplicate": "Duplica",
+      "duplicateNamed": "Duplica {{name}}",
+      "rename": "Rinomina",
+      "publish": "Pubblica",
+      "archive": "Archivia",
+      "restore": "Ripristina",
+      "more": "Altre azioni per {{name}}"
+    },
+    "rename": {
+      "title": "Rinomina modello",
+      "label": "Nome",
+      "save": "Salva",
+      "cancel": "Annulla"
+    },
+    "empty": {
+      "title": "I tuoi modelli appaiono qui",
+      "copy": "Ogni documento viene salvato automaticamente. Inizia da un modello del catalogo o da un documento vuoto.",
+      "browse": "Vedi catalogo"
+    },
+    "notice": {
+      "duplicate": "«{{name}}» è stato creato.",
+      "rename": "Rinominato in «{{name}}».",
+      "publish": "«{{name}}» è stato pubblicato.",
+      "archive": "«{{name}}» è stato archiviato.",
+      "restore": "«{{name}}» è stato ripristinato."
+    },
+    "errors": {
+      "offline": "Il servizio modelli non è raggiungibile.",
+      "loadFailed": "Non è stato possibile caricare i tuoi modelli.",
+      "conflict": "«{{name}}» è stato modificato altrove. L’elenco è stato ricaricato; riprova.",
+      "forbidden": "Il tuo account non può eseguire questa azione su «{{name}}».",
+      "notFound": "«{{name}}» non esiste più.",
+      "failed": "L’azione su «{{name}}» non è riuscita."
+    }
   }
 }

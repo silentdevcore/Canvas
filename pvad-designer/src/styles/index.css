@@ -6,9 +6,11 @@
 @import './home.css';
 @import './editor.css';
 @import './gallery.css';
+@import './templates.css';
 @import './docs.css';
 @import './modals.css';
 @import './migrations.css';
+@import './migrationHub.css';
 @import './importer.css';
 @import './pdf-viewer.css';
 @import './hub-layout.css';

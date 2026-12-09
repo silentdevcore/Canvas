@@ -4,6 +4,7 @@ using PVAD.Domain.Entities;
 using PVAD.Infrastructure.Persistence;
 using PVAD.WebApi.Observability;
 using PVAD.WebApi.Security;
+using PVAD.Licensing;
 
 namespace PVAD.WebApi.Services.Jobs;
 
@@ -14,7 +15,8 @@ public interface IPvadJobQueue
         object payload,
         string? templateVersion,
         CancellationToken cancellationToken,
-        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient);
+        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient,
+        IReadOnlyList<string>? languages = null);
     Task<PvadBackgroundJob> EnqueueDocumentJobAsync(
         string type,
         Guid inputObjectId,
@@ -49,8 +51,10 @@ public sealed class PvadJobQueue(
         object payload,
         string? templateVersion,
         CancellationToken cancellationToken,
-        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient)
+        PvadJobRetentionMode retentionMode = PvadJobRetentionMode.Transient,
+        IReadOnlyList<string>? languages = null)
     {
+        PvadAccountCapabilityContext.Require("export.pdf");
         var organizationId = tenantContext.OrganizationId ??
             throw new UnauthorizedAccessException("An active organization is required.");
         var userId = tenantContext.UserId ??
@@ -65,7 +69,8 @@ public sealed class PvadJobQueue(
             PayloadJson = JsonSerializer.Serialize(new TemplateRenderJobPayload(
                 templateId,
                 JsonSerializer.SerializeToElement(payload),
-                templateVersion)),
+                templateVersion,
+                languages)),
             TraceParent = traceContext.TraceParent,
             TraceState = traceContext.TraceState,
             MaximumAttempts = options.Value.MaximumAttempts,
@@ -88,6 +93,21 @@ public sealed class PvadJobQueue(
     {
         if (type is not (DocumentImportType or DocumentExportType or CodeMigrationType or PdfTrustInspectionType))
             throw new ArgumentException("The document job type is unsupported.", nameof(type));
+        switch (payload)
+        {
+            case DocumentImportJobPayload import:
+                PvadAccountCapabilityContext.Require(PvadAccountLicensePolicy.ImportCapability(import.Extension));
+                break;
+            case DocumentExportJobPayload export:
+                PvadAccountCapabilityContext.Require(PvadAccountLicensePolicy.ExportCapability(export.Format));
+                break;
+            case CodeMigrationJobPayload:
+                PvadAccountCapabilityContext.Require("migration.pdf.code");
+                break;
+            case PdfTrustInspectionJobPayload:
+                PvadAccountCapabilityContext.Require("pdf.trust.inspect");
+                break;
+        }
         var organizationId = tenantContext.OrganizationId ??
             throw new UnauthorizedAccessException("An active organization is required.");
         var userId = tenantContext.UserId ??
@@ -136,7 +156,8 @@ public sealed class PvadJobQueue(
 public sealed record TemplateRenderJobPayload(
     string TemplateId,
     JsonElement Payload,
-    string? TemplateVersion);
+    string? TemplateVersion,
+    IReadOnlyList<string>? Languages = null);
 
 public sealed record DocumentImportJobPayload(string Extension, string? Name);
 public sealed record DocumentExportJobPayload(string Format, float? Dpi, int? Quality);

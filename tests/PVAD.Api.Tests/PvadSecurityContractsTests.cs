@@ -85,9 +85,12 @@ public sealed class PvadSecurityContractsTests
 
         Assert.Equal(
             PvadPermissions.All.Concat(PvadDesignerPermissions.All)
+                .Append(PvadAccountPermissions.ProfileManage)
                 .ToHashSet(StringComparer.Ordinal)
                 .Order(StringComparer.Ordinal),
             PvadRoles.Permissions[PvadRoles.SystemAdministrator].Order(StringComparer.Ordinal));
+        Assert.Equal([PvadAccountPermissions.ProfileManage],
+            PvadRoles.Permissions[PvadRoles.SystemAdministrator].Intersect(PvadAccountPermissions.All));
         Assert.Contains(PvadPermissions.SubscriptionsRead,
             PvadRoles.Permissions[PvadRoles.OrganizationAdministrator]);
         Assert.DoesNotContain(PvadPermissions.SubscriptionsManage,

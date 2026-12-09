@@ -1,4 +1,5 @@
 using PVAD.Migration.Abstractions;
+using PVAD.Licensing;
 using PVAD.Migration.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -6,10 +7,22 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace PVAD.Migration.Pdf.Code.PdfToolsToolbox;
 
-public sealed class PdfToolsToolboxMigration : CSharpSourceMigration
+/// <summary>Rewrites supported Pdftools Toolbox C# operations to native PVAD PDF code.</summary>
+/// <remarks>Requires PDF Code Migration rights for <c>pdftools-toolbox</c>, independently
+/// of the Pdftools SDK provider. Inspect diagnostics before running the generated code.</remarks>
+public sealed class PdfToolsToolboxMigration : CSharpSourceMigration, IAdmittedCodeMigration
 {
+    /// <inheritdoc cref="ISourceMigration.Migrate"/>
+    /// <exception cref="PvadLicenseException">Native migration rights for this provider are unavailable.</exception>
     public override MigrationResult Migrate(string sourceCode)
     {
+        using var operation = CodeMigrationAdmission.Begin(PvadLicenseProducts.PdfCodeMigration, "pdftools-toolbox");
+        return ((IAdmittedCodeMigration)this).MigrateAdmitted(sourceCode);
+    }
+
+    MigrationResult IAdmittedCodeMigration.MigrateAdmitted(string sourceCode)
+    {
+        CodeMigrationAdmission.Demand(PvadLicenseProducts.PdfCodeMigration, "pdftools-toolbox");
         if (string.IsNullOrWhiteSpace(sourceCode))
             throw new ArgumentException("Source code cannot be null or empty.", nameof(sourceCode));
 
@@ -175,7 +188,7 @@ public sealed class PdfToolsToolboxMigration : CSharpSourceMigration
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class PdfToolsToolboxRewriter : CSharpSyntaxRewriter
+    private sealed class PdfToolsToolboxRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly ToolboxContext _context;
         private readonly List<MigrationDiagnostic> _diagnostics = [];
@@ -194,6 +207,7 @@ public sealed class PdfToolsToolboxMigration : CSharpSourceMigration
             var insertedSave = false;
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

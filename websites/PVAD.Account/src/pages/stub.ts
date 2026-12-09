@@ -2,7 +2,6 @@ export function stubPage(title: string, description: string): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>${title}</h1>
         <p>${description}</p>
       </div>

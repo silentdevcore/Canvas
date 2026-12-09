@@ -30,14 +30,14 @@ const createMock = createDesignerTemplate as jest.MockedFunction<typeof createDe
 const updateMock = updateDesignerTemplateDraft as jest.MockedFunction<typeof updateDesignerTemplateDraft>;
 const mountedRoots: Root[] = [];
 
-function renderAutosave(): { readonly current: AutosaveResult } {
+function renderAutosave(automatic = true): { readonly current: AutosaveResult } {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
   mountedRoots.push(root);
   let current!: AutosaveResult;
   function Harness() {
-    current = useDesignerTemplateAutosave();
+    current = useDesignerTemplateAutosave(true, automatic);
     return null;
   }
   act(() => root.render(<Harness />));
@@ -114,6 +114,55 @@ describe('Designer template autosave', () => {
     document.body.replaceChildren();
   });
 
+  test('persists history jumps and redo using the latest server revision', async () => {
+    const source = template('history', 7); resetStore(source);
+    updateMock.mockResolvedValueOnce(serverResult(source, 8))
+      .mockResolvedValueOnce(serverResult(source, 9)).mockResolvedValueOnce(serverResult(source, 10));
+    const result = renderAutosave();
+    act(() => useEditorStore.getState().addElement({ id: 'added', type: 'text', content: 'History', x: 10, y: 10, width: 100, height: 20 }));
+    act(() => jest.advanceTimersByTime(2000)); await flushPromises();
+    expect(result.current.state).toBe('saved');
+    act(() => useEditorStore.getState().undo());
+    expect(useEditorStore.getState().currentTemplate!.persistence!.revision).toBe(8);
+    act(() => jest.advanceTimersByTime(2000)); await flushPromises();
+    expect(updateMock.mock.calls[1][1]).toBe(8);
+    expect((updateMock.mock.calls[1][2].template as unknown as Template).pages[0].elements).toHaveLength(0);
+    expect(result.current.state).toBe('saved');
+    act(() => useEditorStore.getState().redo());
+    expect(useEditorStore.getState().currentTemplate!.persistence!.revision).toBe(9);
+    act(() => jest.advanceTimersByTime(2000)); await flushPromises();
+    expect(updateMock.mock.calls[2][1]).toBe(9);
+    expect((updateMock.mock.calls[2][2].template as unknown as Template).pages[0].elements[0].id).toBe('added');
+    expect(result.current.state).toBe('saved');
+  });
+
+  test('with automatic saving off, edits stay unsaved until save() and the page warns on leave', async () => {
+    const source = template('manual', 4); resetStore(source);
+    updateMock.mockResolvedValueOnce(serverResult(source, 5));
+    const result = renderAutosave(false);
+    act(() => useEditorStore.setState({ currentTemplate: { ...source, name: 'Manual edit' } }));
+    act(() => jest.advanceTimersByTime(10_000)); await flushPromises();
+    expect(updateMock).not.toHaveBeenCalled();
+    expect(result.current.state).toBe('changed');
+    const leave = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(leave);
+    expect(leave.defaultPrevented).toBe(true);
+    expect(result.current.savedAt).toBeNull();
+    await act(async () => { await result.current.save(); });
+    expect(updateMock).toHaveBeenCalledTimes(1);
+    expect(updateMock.mock.calls[0][1]).toBe(4);
+    expect(result.current.state).toBe('saved');
+    expect(result.current.savedAt).toBeInstanceOf(Date);
+  });
+
+  test('save() is a no-op without pending changes', async () => {
+    resetStore(template('clean', 2));
+    const result = renderAutosave(false);
+    await act(async () => { await result.current.save(); });
+    expect(updateMock).not.toHaveBeenCalled();
+    expect(result.current.state).toBe('saved');
+  });
+
   test('treats each loaded persisted template as its own saved baseline', () => {
     resetStore(template('first', 3));
     renderAutosave();
@@ -123,6 +172,40 @@ describe('Designer template autosave', () => {
 
     expect(updateMock).not.toHaveBeenCalled();
     expect(createMock).not.toHaveBeenCalled();
+  });
+
+  test('restores Saved when edits return to the persisted baseline before debounce', () => {
+    const source = template('reverted', 1);
+    resetStore(source);
+    const result = renderAutosave();
+    act(() => useEditorStore.setState({ currentTemplate: { ...source, name: 'Temporary edit' } }));
+    expect(result.current.state).toBe('changed');
+    act(() => useEditorStore.setState({ currentTemplate: source }));
+    expect(result.current.state).toBe('saved');
+    expect(result.current.message).toBe('Saved');
+    act(() => jest.advanceTimersByTime(2500));
+    expect(updateMock).not.toHaveBeenCalled();
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  test('keeps a reverted draft dirty while an earlier save is in flight, then restores the server baseline', async () => {
+    const source = template('reverted-in-flight', 1);
+    resetStore(source);
+    let resolveFirst!: (value: DesignerTemplateDocument) => void;
+    updateMock.mockImplementationOnce(() => new Promise(resolve => { resolveFirst = resolve; }))
+      .mockResolvedValueOnce(serverResult(source, 3));
+    const result = renderAutosave();
+    act(() => useEditorStore.setState({ currentTemplate: { ...source, name: 'In flight' } }));
+    act(() => jest.advanceTimersByTime(2000));
+    act(() => useEditorStore.setState({ currentTemplate: source }));
+    expect(result.current.state).not.toBe('saved');
+    await act(async () => { resolveFirst(serverResult({ ...source, name: 'In flight' }, 2)); await Promise.resolve(); });
+    act(() => jest.advanceTimersByTime(2000));
+    await flushPromises();
+    expect(updateMock).toHaveBeenCalledTimes(2);
+    expect(result.current.state).toBe('saved');
   });
 
   test('coalesces edits while one save request is in flight', async () => {
@@ -318,5 +401,8 @@ describe('Designer template autosave', () => {
     expect(updateMock).toHaveBeenCalledTimes(1);
     expect(useEditorStore.getState().currentTemplate?.persistence?.revision).toBe(4);
     expect(useEditorStore.getState().currentTemplate?.name).toBe('Keep my changes');
+    act(() => useEditorStore.setState({ currentTemplate: source }));
+    expect(result.current.state).toBe('conflict');
+    await expect(result.current.flush()).rejects.toThrow('Resolve');
   });
 });

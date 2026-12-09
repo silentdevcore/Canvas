@@ -20,6 +20,6 @@ public sealed class AsposeCellsConverter : BaseSpreadsheetConverter
         new AsposeCellsMigration()
             .Migrate(sourceCode)
             .Diagnostics
-            .Select(static d => new MigrationDiagnostic(d.Id, d.Severity.ToString(), d.Message))
+            .Select(static d => new MigrationDiagnostic(d.Id, d.Severity.ToString(), d.Message, d.Line, d.EndLine))
             .ToArray();
 }

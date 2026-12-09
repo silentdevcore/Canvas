@@ -1,0 +1,14 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "code-workspace-usability",
+  "impact": "minor",
+  "components": [
+    "designer"
+  ],
+  "category": "improved",
+  "summary": "The code workspace brings source tabs, diagnostics, design comparisons and review dialogs together, with undoable examples and resets that preserve edits made while saving.",
+  "breaking": false,
+  "featureIds": [
+    "designer.code-workspace"
+  ]
+}

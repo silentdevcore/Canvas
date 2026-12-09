@@ -5,9 +5,11 @@ import TemplatePage from '@/pages/TemplatePage';
 import CreatePage from '@/pages/CreatePage';
 import DocsPage from '@/pages/DocsPage';
 import MigrationsPage from '@/pages/MigrationsPage';
+import MigrationHubPage from '@/pages/MigrationHubPage';
 import ImporterPage from '@/pages/ImporterPage';
 import ConvertToPdfPage from '@/pages/ConvertToPdfPage';
 import SpreadsheetImportPage from '@/pages/SpreadsheetImportPage';
+import SpreadsheetFromDataPage from '@/pages/SpreadsheetFromDataPage';
 import PdfLayout from '@/components/Layout/PdfLayout';
 import SpreadsheetLayout from '@/components/Layout/SpreadsheetLayout';
 import LocaleProvider from '@/components/Layout/LocaleProvider';
@@ -20,6 +22,10 @@ import NativeProjectLaunchPage from '@/native/NativeProjectLaunchPage';
 
 const PdfViewerPage = React.lazy(() => import('@/features/pdf-viewer/PdfViewerPage'));
 const EInvoicePage = React.lazy(() => import('@/features/e-invoice/EInvoicePage'));
+const EInvoiceHubPage = React.lazy(() => import('@/features/e-invoice/EInvoiceHubPage'));
+const EInvoiceCheckPage = React.lazy(() => import('@/features/e-invoice/EInvoiceCheckPage'));
+const EInvoiceAttachPage = React.lazy(() => import('@/features/e-invoice/EInvoiceAttachPage'));
+const EInvoiceLocked = React.lazy(() => import('@/features/e-invoice/EInvoiceLocked'));
 const SpreadsheetEditorPage = React.lazy(() => import('@/pages/SpreadsheetEditorPage'));
 const visualParityEnabled = typeof __PVAD_VISUAL_PARITY_ENABLED__ !== 'undefined'
   && __PVAD_VISUAL_PARITY_ENABLED__;
@@ -98,19 +104,30 @@ const App: React.FC = () => {
             </RequireDesignerPermission>
           )}
         />
-        <Route
-          path="e-invoice"
-          element={(
-            <RequireDesignerPermission permission={designerPermissions.pdfEInvoicesRead}>
+        {([
+          ['e-invoice', designerPermissions.pdfEInvoicesRead, <EInvoiceHubPage />],
+          ['e-invoice/create', designerPermissions.pdfEInvoicesRead, <EInvoicePage />],
+          ['e-invoice/check', designerPermissions.pdfEInvoicesRead, <EInvoiceCheckPage />],
+          ['e-invoice/attach', designerPermissions.pdfEInvoicesAttach, <EInvoiceAttachPage />],
+        ] as const).map(([path, permission, page]) => (
+          <Route
+            key={path}
+            path={path}
+            element={(
               <Suspense fallback={<div className="route-loading">Loading electronic invoice...</div>}>
-                <EInvoicePage />
+                <RequireDesignerPermission
+                  permission={permission}
+                  renderLocked={(denial, permissions) => <EInvoiceLocked denial={denial} permissions={permissions} />}
+                >
+                  {page}
+                </RequireDesignerPermission>
               </Suspense>
-            </RequireDesignerPermission>
-          )}
-        />
+            )}
+          />
+        ))}
         {/* Distinct `key` per route forces a fresh MigrationsPage instance so each
             sub-tab is its own view (no cross-route state bleed). */}
-        <Route path="migrations" element={<Navigate to="/pdf/migrations/code" replace />} />
+        <Route path="migrations" element={<MigrationHubPage scope="pdf" />} />
         <Route path="migrations/code" element={(
           <RequireDesignerPermission permission={[designerPermissions.migrationPdfExecute, migrationKindPermission('pdf', 'code', 'execute')]}>
             <MigrationsPage key="pdf-code" mode="code" codeKind="pdf" />
@@ -156,7 +173,12 @@ const App: React.FC = () => {
             <SpreadsheetImportPage variant="import" />
           </RequireDesignerPermission>
         )} />
-        <Route path="migrations" element={<Navigate to="/spreadsheet/migrations/code" replace />} />
+        <Route path="convert" element={(
+          <RequireDesignerPermission permission={designerPermissions.spreadsheetCreate}>
+            <SpreadsheetFromDataPage />
+          </RequireDesignerPermission>
+        )} />
+        <Route path="migrations" element={<MigrationHubPage scope="spreadsheet" />} />
         <Route path="migrations/code" element={(
           <RequireDesignerPermission permission={[designerPermissions.migrationSpreadsheetExecute, migrationKindPermission('spreadsheet', 'code', 'execute')]}>
             <MigrationsPage key="spreadsheet-code" mode="code" codeKind="spreadsheet" />

@@ -60,7 +60,7 @@ export function profilePage(): string {
 
   if (!state.data) {
     return `
-      <header class="account-page-header"><div><p class="pvad-kicker">Customer workspace</p><h1>Profile</h1></div></header>
+      <header class="account-page-header"><div><h1>Profile</h1></div></header>
       <section class="account-section">
         <div>${state.error ? `<p role="alert">${escapeHtml(displaySystemMessage(state.error))}</p>` : '<p>Loading your profile…</p>'}</div>
       </section>
@@ -71,7 +71,6 @@ export function profilePage(): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Profile</h1>
         <p>Update your display name, locale, email, and password.</p>
       </div>
@@ -126,6 +125,13 @@ export function profilePage(): string {
         <div class="account-form-error" role="alert" hidden></div>
         <button class="pvad-button pvad-button--secondary" type="submit">Change password</button>
       </form>
+    </section>
+    <section class="account-section account-danger-zone" aria-labelledby="profile-closure-title">
+      <div>
+        <h2 id="profile-closure-title">Account or organization closure</h2>
+        <p>Manage closure requests for your personal account or your organization.</p>
+      </div>
+      <a class="pvad-button account-button--danger" href="/closure">Manage closure requests</a>
     </section>
   `;
 }

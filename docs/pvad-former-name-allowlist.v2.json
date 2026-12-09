@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-11-14",
+  "reviewedAt": "2026-12-09",
   "decision": "checklists/PVAD.Legacy-Name-Retirement.md",
   "rule": "Every tracked or untracked non-ignored file containing the former short or expanded product name must be listed by exact path. Pinned reasons must keep their exact bytes.",
   "entries": [
@@ -9,14 +9,14 @@
       "reason": "external-binding"
     },
     {
-      "path": "PVAD.WebApi/AdminDocumentation/images/dashboard-mobile.png",
+      "path": "PVAD.WebApi/AdminDocumentation/images/dashboard.png",
       "reason": "third-party-bytes",
-      "sha256": "c0192935c8eb6ffbba81bbcb32d1e102ae670cff48273adb542f28b7068a8be2"
+      "sha256": "adb51548696f89b26c35e09cd0231af277079f57227bbd266e5175f9606ef1fa"
     },
     {
-      "path": "PVAD.WebApi/AdminDocumentation/images/licenses.png",
+      "path": "PVAD.WebApi/AdminDocumentation/images/organizations.png",
       "reason": "third-party-bytes",
-      "sha256": "25fac73fbf4ba9b7402640a9eae833a04c0a6c995def97bf697812eb3ee34557"
+      "sha256": "8639a1af4557457970caed2126dbcf2af0df2e26d2db794c6fa0a154be2a6cfc"
     },
     {
       "path": "PVAD.WebApi/Security/PvadProtectedDataReprotection.cs",
@@ -74,6 +74,14 @@
     {
       "path": "checklists/PVAD.Symbol-Rename-Map.json",
       "reason": "historical-record"
+    },
+    {
+      "path": "checklists/documentation-inventory/allocation.json",
+      "reason": "evidence-reference"
+    },
+    {
+      "path": "checklists/documentation-inventory/current.json",
+      "reason": "evidence-reference"
     },
     {
       "path": "deploy/websites/environment.test.mjs",
@@ -165,6 +173,11 @@
       "sha256": "cbd90680c7950a6a864a47e42e36ca78af5808187946d7f47aaf7ac78e388707"
     },
     {
+      "path": "docs/design/create-pdf-precision-concept.png",
+      "reason": "third-party-bytes",
+      "sha256": "a875ee79f5ee433c5cacf58af8629cac30dfa8efabed35910355f4b091075ac3"
+    },
+    {
       "path": "docs/fixtures/native-projects/SHA256SUMS",
       "reason": "published-evidence",
       "sha256": "fb0804934063cadbc77fd8b64a8d98e302208e4796c6726a60bf3a47ebc78f52"
@@ -228,7 +241,7 @@
     {
       "path": "pvad-designer/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "eeee98d4a65660d8293460d77a9ab872219a1e98de413fdd55011583a1b988cb"
+      "sha256": "0caa3692049c80b988d077d83a627f9531a33a710a8eed1cc937d6793350972f"
     },
     {
       "path": "pvad-designer/src/__tests__/designerAccessibility.test.ts",
@@ -305,7 +318,7 @@
     {
       "path": "src/Migrations/Report/PVAD.Migration.Report.Designer.Rpx/RpxToDesignConverter.cs",
       "reason": "third-party-bytes",
-      "sha256": "4fe747a40e7c696f54d7d38fa30e55582e018cc82862f8c32c47bce94eb708d7"
+      "sha256": "e16f8cd5f6c954da4411433060d90be51ceb044fd73c0168b66729b956b8f20b"
     },
     {
       "path": "test-assets/e-invoicing/baselines/dotnet-10.0.13-pdfa-fixtures.json",
@@ -510,7 +523,7 @@
     {
       "path": "tools/PVAD.Mcp/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "e320b3c1d01a40f36999169c4594afa97cf7ddeee3979ce4b60178b77c6f6fcd"
+      "sha256": "13d8027a88090ea5195057909ba7cf674cbb81c2602997412b134b79a3b99bf6"
     },
     {
       "path": "tools/PVAD.Mcp/smoke.ts",

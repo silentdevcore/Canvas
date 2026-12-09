@@ -1,0 +1,15 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "documentation-final-acceptance",
+  "impact": "patch",
+  "components": [
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Keep public element reference tables synchronized with the Designer catalog and document existing layer trees, page guides and optional project code workspaces.",
+  "breaking": false,
+  "documentation": [
+    "/checklists/Documentation-Final-Acceptance.md",
+    "/checklists/Documentation-Split-and-Maintenance.md"
+  ]
+}

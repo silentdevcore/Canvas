@@ -1,0 +1,16 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "documentation-content-allocation",
+  "impact": "none",
+  "components": [
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Define ownership and compatibility requirements for the planned split between Designer reference and public handbook.",
+  "breaking": false,
+  "reason": "Internal editorial allocation and loss-prevention checks only; no published product content, Company page, design or behavior changes.",
+  "documentation": [
+    "/checklists/Documentation-Content-Allocation.md",
+    "/checklists/Documentation-Split-and-Maintenance.md"
+  ]
+}

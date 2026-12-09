@@ -44,6 +44,7 @@ PVADP/PVADS project formats.
   confusion.
 - [ ] Commission trademark and company-name clearance in intended sales markets;
   repository and web searches are not legal clearance.
+  Preparation for counsel (marks, classes, questions; no search performed): [PVAD-Trademark-Clearance-Preparation.md](PVAD-Trademark-Clearance-Preparation.md).
 - [ ] Check symbol similarity, wordmark similarity, app-store presentation,
   domains, social handles, and relevant Nice classes.
 - [ ] Record designer, font, icon, and generated-asset licenses with transferable
@@ -179,3 +180,12 @@ PVADP/PVADS project formats.
 - Logo creation does not replace formal trademark clearance.
 - Product-specific labels extend one brand system rather than creating separate
   logos for every application.
+
+## Designer subset — user-approved artwork, 2026-12-06
+
+The user selected PVAD with small superscript lowercase e/p/s. The Designer subset
+is tracked in [Designer-Logo-Integration.md](Designer-Logo-Integration.md), using
+local runtime assets and the shared BrandLogo component. This does not close the
+cross-product checklist above or imply trademark clearance, OS packaging, or
+integration into Company/Account/Admin/Documentation/Demo. Technical product names
+remain PVADE/PVADP/PVADS. The asset inventory records current Designer usage.

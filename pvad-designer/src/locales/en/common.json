@@ -12,34 +12,144 @@
     "logoHome": "PVADE home",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mobileMenu": "Mobile menu"
+    "mobileMenu": "Mobile menu",
+    "areas": {
+      "label": "Areas",
+      "home": "Start",
+      "pdf": "PDF",
+      "spreadsheet": "Spreadsheets"
+    },
+    "primary": "Primary navigation",
+    "search": {
+      "open": "Search or run a command",
+      "placeholder": "Search or run a command …",
+      "short": "Search",
+      "empty": "Nothing found for “{{query}}”.",
+      "hint": "Templates, your documents, tools and help",
+      "keys": {
+        "move": "↑↓ select",
+        "open": "↵ open",
+        "close": "Esc close"
+      },
+      "groups": {
+        "actions": "Actions",
+        "documents": "Your documents",
+        "templates": "Templates",
+        "tools": "Tools",
+        "help": "Help"
+      },
+      "actions": {
+        "blank": "New blank PDF",
+        "template": "New PDF from a template",
+        "code": "New PDF with code",
+        "sheet": "New spreadsheet"
+      },
+      "locked": "not available"
+    },
+    "help": {
+      "open": "Help",
+      "docs": "Documentation",
+      "shortcuts": "Keyboard shortcuts",
+      "news": "What’s new",
+      "about": "About PVADE"
+    },
+    "user": {
+      "open": "Open the user menu for {{name}}",
+      "workspace": "Workspace",
+      "noWorkspace": "No workspace",
+      "switchFailed": "The workspace could not be changed.",
+      "account": "Account",
+      "profile": "Profile and account",
+      "subscription": "Subscription and rights",
+      "organization": "Organization",
+      "security": "Security",
+      "external": "opens the account portal",
+      "settings": "Settings",
+      "language": "Language",
+      "experimental": "Experimental features",
+      "signOut": "Sign out",
+      "signOutFailed": "Sign out failed.",
+      "back": "Back",
+      "helpAndNews": "Help and what’s new"
+    }
   },
   "sidebar": {
+    "newSheet": {"label": "New spreadsheet", "blank": "Empty spreadsheet", "blankHint": "in the grid editor", "data": "From data", "dataHint": "JSON rows become a table", "file": "From a file", "fileHint": "Excel, CSV or JSON", "json": "Workbook JSON", "jsonHint": "for developers"},
+    "recentSheet": {"title": "Recently opened", "local": "in this browser", "more": "Open a file"},
     "expand": "Expand sidebar",
     "collapse": "Collapse sidebar",
     "sectionNav": "Section navigation",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "locked": "not available",
+    "close": "Close",
+    "help": "Help and documentation",
+    "shortcuts": "Keyboard shortcuts",
+    "groups": {
+      "create": "Create",
+      "files": "Files",
+      "check": "Check",
+      "switch": "Switch to PVAD"
+    },
+    "new": {
+      "label": "New PDF",
+      "blank": "Blank document",
+      "blankHint": "in the visual editor",
+      "template": "From a template",
+      "templateHint": "choose from the catalog",
+      "code": "With code",
+      "codeHint": "C# or JavaScript",
+      "file": "From a file",
+      "fileHint": "Word, image, PDF …"
+    },
+    "recent": {
+      "title": "Recently opened",
+      "more": "All my templates"
+    },
+    "explain": {
+      "role": "Your organization role does not include this function. Ask an administrator.",
+      "account": "This function is not included in your account's rights.",
+      "accountAction": "View account rights",
+      "approval": "An administrator has to approve this first.",
+      "approvalAction": "Request approval"
+    },
+    "shortcutList": {
+      "newPdf": "New PDF",
+      "sidebar": "Show or hide the sidebar",
+      "search": "Search on the page",
+      "all": "All shortcuts",
+      "note": "Shortcuts work outside input fields."
+    }
   },
   "permissions": {
     "requiredTitle": "Permission required",
     "requiredMessage": "Your organization role does not allow this Designer function.",
-    "sidebarRequired": "Permission required"
+    "sidebarRequired": "Permission required",
+    "accountTitle": "Account restriction",
+    "accountMessage": "This operation is not included in your account rights.",
+    "approvalTitle": "Admin approval required",
+    "approvalMessage": "Migration requires separate approval from a PVAD administrator. Your role permissions alone do not grant access.",
+    "accountSidebar": "Account restriction",
+    "approvalSidebar": "Admin approval required",
+    "xlsDeferred": "XLS import is not available yet. Choose one of the listed formats.",
+    "formatDenied": "This file format is not available for this account or import mode.",
+    "signInMessage": "Sign in before importing a spreadsheet.",
+    "importFailed": "The spreadsheet could not be imported. Check the file and try again."
   },
   "pdfSidebar": {
-    "createPdf": "Create PDF",
-    "editPdf": "PDF with Code",
-    "useTemplate": "Use Template",
+    "createPdf": "Editor",
+    "editPdf": "With code",
+    "useTemplate": "Templates",
     "importPdf": "Import PDF",
     "convertToPdf": "Convert to PDF",
     "pdfViewer": "PDF Viewer",
-    "eInvoice": "Electronic invoice",
+    "eInvoice": "E-invoice",
     "migrations": "Migrations"
   },
   "spreadsheetSidebar": {
-    "createSpreadsheet": "Create Spreadsheet",
-    "editSpreadsheet": "Edit Spreadsheet",
-    "importSpreadsheet": "Import Spreadsheet",
-    "convertToSpreadsheet": "Convert to Spreadsheet",
+    "createSpreadsheet": "Editor",
+    "editSpreadsheet": "Workbook JSON",
+    "importSpreadsheet": "Import",
+    "convertToSpreadsheet": "Create from data",
     "migrations": "Migrations"
   },
   "reportSidebar": { "designerMigration": "Report Designer Migration" },

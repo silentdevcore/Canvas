@@ -30,7 +30,8 @@
   deployment configuration and validation.
 
 ## Pricing And Trial
-- MVP pricing remains placeholder content.
+- MVP pricing remains placeholder content. Owner decision 2026-12-08: Team and Enterprise show
+  "Price to be announced" and a "Prices are being finalized" note; only the trial (free, 30 days) has a price.
 - Three buyer paths stay visible:
   - Trial: evaluation path into demos and docs
   - Team: product adoption path for engineering teams
@@ -39,7 +40,9 @@
 - Future pricing work should define edition boundaries, support levels, and license terms before adding forms or payments.
 
 ## Contact Path
-- MVP contact path remains a sales/contact placeholder section.
+- Contact path (owner decision 2026-12-08): each request type on `/contact` opens an e-mail to
+  `support@pvade.com` with a prepared subject. Whether that mailbox exists and is monitored is an operational
+  check before launch; this site does not prove it.
 - Preferred first implementation: mail/contact link or simple static form endpoint.
 - CRM, ticketing, and account-based routing are post-MVP decisions.
 - Contact copy should route migration-heavy questions toward enterprise evaluation.

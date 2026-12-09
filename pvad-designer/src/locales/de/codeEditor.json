@@ -2,20 +2,20 @@
   "back": "← Zurück",
   "title": "Code-Editor",
   "lang": {
-    "json": "JSON",
-    "csharpCode": "C# PDF",
-    "csharpDto": "C#-Modell",
-    "csharpBase64": "FromBase64String"
+    "json": "JSON-Design",
+    "csharpCode": "C#-PDF-Programm",
+    "csharpDto": "C#-Datenmodell",
+    "csharpBase64": "C#-Einbettung (Base64)"
   },
-  "actions": { "validate": "Prüfen", "run": "Ausführen", "convert": "Konvertieren", "restore": "Wiederherstellen", "apply": "Im Designer übernehmen", "accept": "Erzeugten Entwurf übernehmen", "cancel": "Abbrechen", "importLegacy": "Entwurf importieren", "dismiss": "Schließen" },
-  "status": { "saved": "Gespeichert", "modified": "Geändert", "generated": "Erzeugt", "outdated": "Veraltet", "invalid": "Ungültig", "conflict": "Konflikt" },
-  "workspace": { "legacy": "Ein lokaler Entwurf aus dem bisherigen Editor ist verfügbar.", "waiting": "Der Server-Workspace ist verfügbar, sobald das Template gespeichert wurde.", "target": "Konvertierungsziel", "fidelity": "Qualität", "documentFidelity": "Dokumenttreue", "sourcePreservation": "Quellcode-Erhaltung", "added": "Hinzugefügt", "changed": "Geändert", "removed": "Entfernt" },
+  "actions": { "validate": "Prüfen", "run": "Ausführen", "convert": "Konvertieren", "restore": "Auf Stand des Designs zurücksetzen …", "apply": "In Design übernehmen", "accept": "Erzeugten Code verwenden", "cancel": "Abbrechen", "importLegacy": "Entwurf importieren", "dismiss": "Schließen", "convertTo": "Umwandeln in …", "convertInto": "{{target}}" },
+  "status": { "saved": "aktuell", "modified": "geändert", "generated": "erzeugt", "outdated": "veraltet", "invalid": "Fehler", "conflict": "Konflikt" },
+  "workspace": { "legacy": "Ein älterer JSON-Entwurf aus dem bisherigen Editor liegt noch in diesem Browser.", "waiting": "Prüfen, Ausführen und Übernehmen laufen auf dem Server und brauchen eine gespeicherte Vorlage. Das JSON-Design können Sie schon jetzt bearbeiten.", "target": "Konvertierungsziel", "fidelity": "Qualität", "documentFidelity": "Dokumenttreue", "sourcePreservation": "Quellcode-Erhaltung", "added": "Hinzugefügt", "changed": "Geändert", "removed": "Entfernt", "saveFirst": "Speichern Sie zuerst die Vorlage; Prüfen, Ausführen und Übernehmen brauchen sie.", "saveFirstTitle": "Erst speichern, dann ausführen.", "saveTemplate": "Vorlage speichern", "phoneReadOnly": "Code bearbeiten Sie am Computer. Hier können Sie ihn lesen, kopieren und herunterladen.", "outdatedHint": "{{source}} ist älter als das JSON-Design. Erzeugen Sie die Quelle neu aus dem JSON-Design, um sie zu aktualisieren.", "generate": "Neu erzeugen", "splitter": "Größe von Editor und Vorschau ändern" },
   "applyReview": {
-    "title": "Mit Designer vergleichen", "confirm": "Geprüften Designer-Entwurf ersetzen",
-    "staleBase": "Der Code-Workspace basiert auf Revision {{base}}. Der Designer ist jetzt bei Revision {{current}}.",
-    "replaceWarning": "Bestätigen Sie, um den geprüften Designer-Entwurf durch dieses Code-Ergebnis zu ersetzen. Andere Sprachentwürfe bleiben unverändert. Spätere Serveränderungen verhindern die Übernahme.",
-    "pageChanges": "Seitenreihenfolge oder Layout geändert", "settingsChanges": "Geänderte Dokumentfelder",
-    "currentDesigner": "Aktuelles Designer-Dokument", "codeResult": "Vorgeschlagenes Code-Ergebnis",
+    "title": "In Design übernehmen?", "confirm": "Übernehmen",
+    "staleBase": "Das Design wurde geändert, nachdem dieser Code darauf aufgebaut hat (Stand {{base}} → {{current}}). Übernehmen überschreibt diese Änderung.",
+    "replaceWarning": "Das Design wird durch das Ergebnis von {{source}} ersetzt. Die anderen Code-Quellen bleiben unverändert.",
+    "pageChanges": "Seitenreihenfolge oder Seitenlayout geändert", "settingsChanges": "Dokumentfelder geändert",
+    "currentDesigner": "Aktuelles Design (JSON)", "codeResult": "Ergebnis des Codes (JSON)",
     "yes": "Ja", "no": "Nein", "none": "Keine",
     "sourceChanged": "Der Quelltext wurde während des Vergleichs geändert. Vergleichen Sie erneut.",
     "saveRequired": "Speichern oder klären Sie die Designer-Änderungen vor dem Code-Vergleich."
@@ -43,5 +43,21 @@
     "conversionFailed": "Konvertierung fehlgeschlagen.",
     "runFailed": "Ausführung fehlgeschlagen.",
     "exportFailed": "Export fehlgeschlagen."
-  }
+  },
+  "sources": {"label": "Code-Quellen"},
+  "statusHint": {"saved": "Der Entwurf ist auf dem Server gespeichert.", "modified": "Geändert; wird nach einer kurzen Pause automatisch gespeichert.", "generated": "Aus einer anderen Quelle erzeugt; wird automatisch gespeichert.", "outdated": "Älter als das JSON-Design. Neu erzeugen, um es zu aktualisieren.", "invalid": "Die letzte Prüfung hat Fehler gefunden. Siehe „Probleme“ unter dem Code.", "conflict": "In einem anderen Fenster geändert. Neu laden oder Ihre Version behalten."},
+  "draftState": {"saved": "Code-Entwurf gespeichert", "pending": "Ungespeicherte Änderungen", "saving": "Wird gespeichert …", "conflict": "Woanders geändert"},
+  "menu": {"more": "Weitere Aktionen", "edit": "Bearbeiten", "output": "Ausgabe", "insertExample": "Beispiel einfügen …", "downloadSource": "Quelltext herunterladen"},
+  "busy": {"loading": "Code-Arbeitsbereich wird geladen …", "saving": "Wird gespeichert …", "validating": "Wird geprüft …", "running": "Wird ausgeführt …", "converting": "Wird umgewandelt …", "comparing": "Wird mit dem Design verglichen …", "applying": "Wird ins Design übernommen …"},
+  "convertReview": {"title": "Umwandeln"},
+  "fidelity": {"exact": "Ergebnis gleichwertig: Das Design bleibt Element für Element gleich.", "compatible": "Ergebnis verträglich: Das Design sieht gleich aus, einzelne Angaben sind anders geschrieben.", "reviewRequired": "Bitte prüfen: Einige Teile ließen sich nicht genau umwandeln.", "unsupported": "Einige Teile werden in dieser Quelle nicht unterstützt und fehlen."},
+  "preservation": {"preserved": "Der vorhandene Code in {{target}} bleibt soweit möglich erhalten.", "regenerated": "Der vorhandene Code in {{target}} wird neu erzeugt. Eigene Kommentare und Formatierungen darin gehen verloren.", "structureLost": "Der vorhandene Code in {{target}} wird ersetzt; seine Gliederung bleibt nicht erhalten."},
+  "examples": {"title": "Beispiel einfügen", "replaces": "Ein Beispiel ersetzt den Inhalt des JSON-Designs. Mit Rückgängig (⌘Z bzw. Strg+Z) kommt Ihr Entwurf zurück.", "insert": "{{name}} einfügen", "blank": {"name": "Leere Seite", "text": "A4, keine Elemente"}, "hello": {"name": "Hallo Welt", "text": "Eine Überschrift und ein Text"}, "invoice": {"name": "Rechnung", "text": "Kopf, Positionen, Summen"}, "multipage": {"name": "Mehrere Seiten", "text": "Kopf- und Fußzeile, Seitenzahlen"}},
+  "restoreReview": {"title": "{{source}} zurücksetzen?", "json": "Das JSON-Design wird auf das aktuelle Design zurückgesetzt. Ihre Änderungen darin gehen verloren.", "csharp": "Diese Quelle wird geleert und als veraltet markiert. Sie können sie aus dem JSON-Design neu erzeugen.", "confirm": "Zurücksetzen"},
+  "problems": {"title": "Probleme", "errors_one": "{{count}} Fehler", "errors_other": "{{count}} Fehler", "warnings_one": "{{count}} Hinweis", "warnings_other": "{{count}} Hinweise", "none": "Keine Probleme gefunden", "checkedAt": "Zuletzt geprüft {{time}}", "line": "Zeile {{line}}", "element": "Element {{id}}"},
+  "previewTabs": {"label": "Vorschau und Änderungen", "preview": "Vorschau", "changes": "Änderungen zum Design", "liveJson": "Direkt aus dem JSON-Design", "fromRun": "Aus der Ausführung um {{time}}", "notRun": "Für diesen Code noch nicht ausgeführt"},
+  "changes": {"unknown": "Führen Sie den Code aus, um zu sehen, was er ändert.", "none": "Keine Änderungen gegenüber dem Design."},
+  "statusbar": {"position": "Zeile {{line}}, Spalte {{column}}", "base": "Grundlage: Design-Stand {{revision}}", "baseStale": "Grundlage: Design-Stand {{base}} · das Design ist jetzt bei {{current}}"},
+  "leave": {"saveTemplateFirst": "Speichere zuerst die Vorlage, damit dein Code gesichert werden kann. Du bleibst hier, nichts geht verloren.", "saveFailed": "Der Code konnte nicht gespeichert werden. Du bleibst hier, damit nichts verloren geht: {{message}}", "stillChanging": "Der Code hat sich beim Speichern weiter geändert. Bitte erneut versuchen.", "backgroundSaveFailed": "Deine letzten Code-Änderungen konnten nicht gespeichert werden: {{message}} Sie bleiben erhalten, solange dieser Tab offen ist: Öffne „Mit Code“ für diese Vorlage erneut, um sie wiederherzustellen.", "kept": "Dein Code bleibt erhalten, solange dieser Tab offen ist. Öffne „Mit Code“ für diese Vorlage erneut, um weiterzumachen.", "keptUnsaved": "Dein Code bleibt erhalten, solange dieser Tab offen ist. Öffne „Mit Code“ erneut, um weiterzumachen, und speichere die Vorlage, um ihn zu sichern.", "keptConflict": "Dein Code wurde nicht gespeichert, weil inzwischen eine andere Fassung gespeichert wurde. Er bleibt erhalten, solange dieser Tab offen ist: Öffne „Mit Code“ für diese Vorlage erneut und wähle, welche Fassung gilt.", "backgroundConflict": "Deine letzten Code-Änderungen wurden nicht gespeichert, weil inzwischen eine andere Fassung gespeichert wurde. Sie bleiben erhalten, solange dieser Tab offen ist: Öffne „Mit Code“ für diese Vorlage erneut und wähle, welche Fassung gilt."},
+  "restore": {"waiting": "Die Änderungen deines letzten Besuchs werden gespeichert …", "retry": "Code deines letzten Besuchs wiederhergestellt, der nicht gespeichert werden konnte ({{sources}}). Er wird erneut gespeichert.", "conflict": "Dein Code vom letzten Besuch ist wiederhergestellt ({{sources}}), inzwischen wurde aber eine andere Fassung gespeichert. Welche soll gelten?", "unsaved": "Code deines letzten Besuchs wiederhergestellt ({{sources}}). Speichere die Vorlage, um ihn zu sichern.", "keepMine": "Meinen Code behalten", "useSaved": "Gespeicherte Fassung nehmen", "discard": "Wiederhergestellten Code verwerfen", "decideFirst": "Wähle zuerst, welche Fassung des wiederhergestellten Codes gelten soll."}
 }

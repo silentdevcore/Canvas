@@ -24,3 +24,12 @@ test('release-linked chart and code workspace guides are included in the public 
     assert.ok(emitted.some(asset => asset.fileName === path));
   }
 });
+
+test('complete PDF example is explicitly published with the exact tested implementation', () => {
+  const emitted = [];
+  publicGuidesPlugin().generateBundle.call({ emitFile: value => emitted.push(value) });
+  for (const name of ['README.md','FirstPdf.csproj','Program.cs','FirstPdfExample.cs']) {
+    assert.ok(emitted.some(asset => asset.fileName === `docs/examples/first-pdf/${name}`));
+  }
+  assert.ok(!emitted.some(asset => /license\.json|private|trust\.json|maintenance/i.test(asset.fileName)));
+});

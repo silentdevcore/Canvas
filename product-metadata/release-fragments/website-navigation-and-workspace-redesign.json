@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "website-navigation-and-workspace-redesign",
+  "impact": "minor",
+  "components": ["account", "admin", "company", "demo", "documentation"],
+  "category": "improved",
+  "summary": "Explore products and examples through consistent website navigation, browse documentation by chapter with ranked search, and manage accounts through permission-aware dashboards with retryable data loading.",
+  "documentation": ["/#start", "/#editor-path", "/#api-reference"],
+  "breaking": false
+}

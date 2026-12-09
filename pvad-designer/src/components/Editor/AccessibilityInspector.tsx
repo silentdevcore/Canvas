@@ -14,9 +14,11 @@ interface Props {
   allElements: SimpleElement[];
   issues: DesignerAccessibilityIssue[];
   onChange: (updates: Partial<SimpleElement>) => void;
+  /** The language field is shown in the inspector's Languages tab instead. */
+  hideLanguage?: boolean;
 }
 
-const AccessibilityInspector: React.FC<Props> = ({ element, allElements, issues, onChange }) => {
+const AccessibilityInspector: React.FC<Props> = ({ element, allElements, issues, onChange, hideLanguage = false }) => {
   const { t } = useTranslation('editor');
   const value = element.accessibility;
   const elementIssues = useMemo(() => accessibilityIssuesForElement(element.id, issues), [element.id, issues]);
@@ -70,11 +72,11 @@ const AccessibilityInspector: React.FC<Props> = ({ element, allElements, issues,
               <input type="number" min={0} step={1} value={value?.readingOrder ?? ''}
                 onChange={event => update({ readingOrder: event.target.value === '' ? undefined : Number(event.target.value) })} />
             </label>
-            <label>
+            {!hideLanguage && <label>
               <span>{t('accessibility.language')}</span>
               <input type="text" value={value?.language ?? ''} placeholder={t('accessibility.languagePlaceholder')}
                 onChange={event => update({ language: event.target.value || undefined })} />
-            </label>
+            </label>}
             <label>
               <span>{t('accessibility.parent')}</span>
               <select value={value?.parentElementId ?? ''} onChange={event => update({ parentElementId: event.target.value || undefined })}>

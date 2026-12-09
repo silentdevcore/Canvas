@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "data-binding-workflows",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/data-binding",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "Collega un progetto ai dati per riutilizzare contenuti e generare documenti dinamici.",
+    "parts": [
+      {
+        "title": "Associare i campi",
+        "body": "Usa percorsi dati per campi e collegamenti. Verifica i valori con piccoli dati di prova e considera i campi mancanti."
+      },
+      {
+        "title": "Espressioni e ripetizioni",
+        "body": "Le espressioni calcolano contenuti; le ripetizioni percorrono elenchi. Mantieni chiari calcoli e formati e prova elenchi vuoti e valori assenti."
+      },
+      {
+        "title": "Generare con i dati",
+        "body": "Segui il percorso documentato con progetto e dati. Controlla il documento prodotto oltre al JSON. Gli esempi spiegano campi, formati e lingue."
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "spreadsheet-workflows",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/spreadsheets",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "La función existente trabaja con libros y hojas. Su rediseño visual se ha pospuesto por separado.",
+    "parts": [
+      {
+        "title": "Editar el libro",
+        "body": "Un libro contiene hojas con celdas, fórmulas y formato. Revisa la hoja activa y la selección antes de cambiar datos."
+      },
+      {
+        "title": "Calcular e intercambiar",
+        "body": "Las fórmulas se calculan en el editor o servidor. Funciones y formatos difieren; revisa diagnósticos y resultados."
+      },
+      {
+        "title": "Revisar proyecto y salida",
+        "body": "Conserva un proyecto PVADS editable y revisa exportaciones en la aplicación de destino. La decisión sobre XLS sigue pendiente; no se promete compatibilidad nueva."
+      }
+    ]
+  }
+}

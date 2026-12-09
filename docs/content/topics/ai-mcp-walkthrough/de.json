@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "ai-mcp-walkthrough",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/ai-codegen",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "KI kann beim Entwerfen von JSON oder C# helfen. Prüfe das Ergebnis wie jeden anderen Dokumententwurf.",
+    "parts": [
+      {
+        "title": "Ziel festlegen",
+        "body": "Unterscheide Design-JSON und ausführbaren C#-Code. Verwende das passende Schema, den Elementkatalog und Beispiele für die gewünschte Ausgabe."
+      },
+      {
+        "title": "Ergebnis validieren",
+        "body": "Prüfe Struktur, erlaubte Eigenschaften und Datenbindungen. KI-generierter Code oder Inhalt kann fehlerhaft sein und muss vor Verwendung geprüft werden."
+      },
+      {
+        "title": "Kontrolliert ausführen",
+        "body": "Führe Code nur über den dafür vorgesehenen Weg und mit passenden Rechten aus. Verwende Testdaten, prüfe die Ausgabe und übernimm keine unbekannten Zugangsdaten oder externen Aufrufe."
+      }
+    ]
+  }
+}

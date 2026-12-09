@@ -12,23 +12,133 @@
     "logoHome": "Pagina iniziale di PVADE",
     "openMenu": "Apri menu",
     "closeMenu": "Chiudi menu",
-    "mobileMenu": "Menu mobile"
+    "mobileMenu": "Menu mobile",
+    "areas": {
+      "label": "Aree",
+      "home": "Inizio",
+      "pdf": "PDF",
+      "spreadsheet": "Fogli di calcolo"
+    },
+    "primary": "Navigazione principale",
+    "search": {
+      "open": "Cerca o esegui un comando",
+      "placeholder": "Cerca o comando …",
+      "short": "Cerca",
+      "empty": "Nessun risultato per «{{query}}».",
+      "hint": "Modelli, i suoi documenti, strumenti e guida",
+      "keys": {
+        "move": "↑↓ scegli",
+        "open": "↵ apri",
+        "close": "Esc chiudi"
+      },
+      "groups": {
+        "actions": "Azioni",
+        "documents": "I suoi documenti",
+        "templates": "Modelli",
+        "tools": "Strumenti",
+        "help": "Guida"
+      },
+      "actions": {
+        "blank": "Nuovo PDF vuoto",
+        "template": "Nuovo PDF da un modello",
+        "code": "Nuovo PDF con codice",
+        "sheet": "Nuovo foglio di calcolo"
+      },
+      "locked": "non disponibile"
+    },
+    "help": {
+      "open": "Guida",
+      "docs": "Documentazione",
+      "shortcuts": "Scorciatoie da tastiera",
+      "news": "Novità",
+      "about": "Informazioni su PVADE"
+    },
+    "user": {
+      "open": "Apri il menu utente di {{name}}",
+      "workspace": "Area di lavoro",
+      "noWorkspace": "Nessuna area di lavoro",
+      "switchFailed": "Impossibile cambiare area di lavoro.",
+      "account": "Account",
+      "profile": "Profilo e account",
+      "subscription": "Abbonamento e diritti",
+      "organization": "Organizzazione",
+      "security": "Sicurezza",
+      "external": "apre il portale dell’account",
+      "settings": "Impostazioni",
+      "language": "Lingua",
+      "experimental": "Funzioni sperimentali",
+      "signOut": "Esci",
+      "signOutFailed": "Disconnessione non riuscita.",
+      "back": "Indietro",
+      "helpAndNews": "Guida e novità"
+    }
   },
   "sidebar": {
+    "newSheet": {"label": "Nuovo foglio di calcolo", "blank": "Foglio vuoto", "blankHint": "nell’editor a griglia", "data": "Da dati", "dataHint": "righe JSON diventano una tabella", "file": "Da un file", "fileHint": "Excel, CSV o JSON", "json": "Workbook JSON", "jsonHint": "per sviluppatori"},
+    "recentSheet": {"title": "Aperti di recente", "local": "in questo browser", "more": "Apri un file"},
     "expand": "Espandi barra laterale",
     "collapse": "Comprimi barra laterale",
     "sectionNav": "Navigazione sezione",
-    "comingSoon": "Prossimamente"
+    "comingSoon": "Prossimamente",
+    "locked": "non disponibile",
+    "close": "Chiudi",
+    "help": "Guida e documentazione",
+    "shortcuts": "Scorciatoie da tastiera",
+    "groups": {
+      "create": "Crea",
+      "files": "File",
+      "check": "Verifica",
+      "switch": "Migra"
+    },
+    "new": {
+      "label": "Nuovo PDF",
+      "blank": "Documento vuoto",
+      "blankHint": "nell’editor visuale",
+      "template": "Da un modello",
+      "templateHint": "scegli dal catalogo",
+      "code": "Con codice",
+      "codeHint": "C# o JavaScript",
+      "file": "Da un file",
+      "fileHint": "Word, immagine, PDF …"
+    },
+    "recent": {
+      "title": "Aperti di recente",
+      "more": "Tutti i miei modelli"
+    },
+    "explain": {
+      "role": "Il tuo ruolo nell’organizzazione non include questa funzione. Chiedi a un amministratore.",
+      "account": "Questa funzione non fa parte dei diritti del tuo account.",
+      "accountAction": "Vedi diritti dell’account",
+      "approval": "Prima serve un’approvazione.",
+      "approvalAction": "Richiedi approvazione"
+    },
+    "shortcutList": {
+      "newPdf": "Nuovo PDF",
+      "sidebar": "Mostra o nascondi la barra laterale",
+      "search": "Cerca nella pagina",
+      "all": "Tutte le scorciatoie",
+      "note": "Le scorciatoie funzionano fuori dai campi di input."
+    }
   },
   "permissions": {
     "requiredTitle": "Autorizzazione richiesta",
     "requiredMessage": "Il ruolo nell'organizzazione non consente questa funzione del Designer.",
-    "sidebarRequired": "Autorizzazione richiesta"
+    "sidebarRequired": "Autorizzazione richiesta",
+    "accountTitle": "Restrizione dell’account",
+    "accountMessage": "Questa operazione non è inclusa nei diritti del tuo account.",
+    "approvalTitle": "Approvazione amministratore richiesta",
+    "approvalMessage": "La migrazione richiede un’approvazione separata da un amministratore PVAD. I permessi del tuo ruolo non sono sufficienti.",
+    "accountSidebar": "Restrizione dell’account",
+    "approvalSidebar": "Approvazione amministratore richiesta",
+    "xlsDeferred": "L’importazione XLS non è ancora disponibile. Scegli uno dei formati elencati.",
+    "formatDenied": "Questo formato di file non è disponibile per questo account o per questa modalità di importazione.",
+    "signInMessage": "Accedi prima di importare un foglio di calcolo.",
+    "importFailed": "Impossibile importare il foglio di calcolo. Controlla il file e riprova."
   },
   "pdfSidebar": {
-    "createPdf": "Crea PDF",
-    "editPdf": "PDF con codice",
-    "useTemplate": "Usa modello",
+    "createPdf": "Editor",
+    "editPdf": "Con codice",
+    "useTemplate": "Modelli",
     "importPdf": "Importa PDF",
     "convertToPdf": "Converti in PDF",
     "pdfViewer": "Visualizzatore PDF",
@@ -36,10 +146,10 @@
     "migrations": "Migrazioni"
   },
   "spreadsheetSidebar": {
-    "createSpreadsheet": "Crea foglio di calcolo",
-    "editSpreadsheet": "Modifica foglio di calcolo",
-    "importSpreadsheet": "Importa foglio di calcolo",
-    "convertToSpreadsheet": "Converti in foglio di calcolo",
+    "createSpreadsheet": "Editor",
+    "editSpreadsheet": "Workbook JSON",
+    "importSpreadsheet": "Importa",
+    "convertToSpreadsheet": "Crea da dati",
     "migrations": "Migrazioni"
   },
   "reportSidebar": { "designerMigration": "Migrazione del report designer" },

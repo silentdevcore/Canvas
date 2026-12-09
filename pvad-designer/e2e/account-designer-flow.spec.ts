@@ -219,37 +219,43 @@ test('customer can register, verify, enter Designer, persist and version a templ
     expect(Math.abs(measurements.inspectorHeight - measurements.stageHeight)).toBeLessThanOrEqual(1);
     expect(measurements.scrollWidth).toBeGreaterThanOrEqual(measurements.clientWidth);
     expect(measurements.scrollHeight).toBeGreaterThanOrEqual(measurements.clientHeight);
-    expect(measurements.scrollbarVisible).toBe(true);
+    // The PDF workspace shows its horizontal scrollbar only while the page overflows.
+    expect(measurements.scrollbarVisible).toBe(measurements.scrollWidth - measurements.clientWidth > 1);
   }
 
-  await page.getByTitle('Add page').click();
+  // The PDF workspace keeps its page list in the Pages panel.
+  const leftPanels = page.getByRole('group', { name: 'Left panels', exact: true });
+  await leftPanels.getByRole('button', { name: 'Pages', exact: true }).click();
+  await page.locator('.editor-pages-panel').getByRole('button', { name: 'Add page', exact: true }).click();
+  await expect(page.locator('.editor-pages-panel .editor-sidebar-page')).toHaveCount(2);
   await waitUntilSaved(page);
   await page.goto(`${designerUrl}/pdf/template`);
-  await expect(page.getByRole('heading', { name: 'Saved templates' })).toBeVisible();
-  await page.getByRole('button', { name: /Designer E2E Report/ }).first().click();
+  await expect(page.getByRole('heading', { name: 'Recently edited' })).toBeVisible();
+  await page.getByRole('button', { name: /^Open Designer E2E Report/ }).first().click();
   await expect(page).toHaveURL(/\/pdf\/create\?templateId=/);
   const templateUrl = page.url();
   await expect(page.getByRole('button', { name: 'Rename Designer E2E Report' })).toBeVisible();
   await waitUntilSaved(page);
 
-  await page.getByRole('button', { name: 'Preview' }).click();
-  await expect(page.getByRole('heading', { name: /Preview: Designer E2E Report/ })).toBeVisible();
+  const workspaceViews = page.getByRole('group', { name: 'Workspace views', exact: true });
+  await workspaceViews.getByRole('button', { name: 'Preview', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Preview: Designer E2E Report/ })).toBeAttached();
 
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   const pdfDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: /Export PDF/ }).click();
   const exportedPdf = await pdfDownload;
   expect(exportedPdf.suggestedFilename()).toBe('Designer-E2E-Report.pdf');
   expect((await readFile((await exportedPdf.path())!)).subarray(0, 5).toString()).toBe('%PDF-');
 
-  await expect(page.getByRole('button', { name: 'Export' })).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible({ timeout: 5_000 });
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   const jsonDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: /Export JSON/ }).click();
   await expect((await jsonDownload).suggestedFilename()).toBe('Designer-E2E-Report.json');
 
-  await expect(page.getByRole('button', { name: 'Export' })).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible({ timeout: 5_000 });
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   // Verify the real PDF target and print request without invoking an OS printer.
   // Native print-dialog completion is a separate manual acceptance check.
   let printRequests = 0;
@@ -288,8 +294,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await pdfPrintPage.close();
   await page.evaluate(() => { window.open = (window as any).__pvadOriginalOpen; });
 
-  await expect(page.getByRole('button', { name: 'Export' })).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible({ timeout: 5_000 });
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   await page.getByRole('button', { name: /More formats/ }).click();
   const docxDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export as Word (.docx)' }).click();
@@ -299,10 +305,12 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await page.getByRole('button', { name: 'Export as PNG' }).click();
   await expect((await pngDownload).suggestedFilename()).toBe('Designer-E2E-Report-png-pages.zip');
   await page.getByRole('button', { name: 'Close' }).click();
-  await page.getByRole('button', { name: 'Back to editor' }).click();
+  // The preview shares the workspace toolbar; the view switch returns to the design.
+  await page.getByRole('group', { name: 'Workspace views', exact: true }).getByRole('button', { name: 'Design', exact: true }).click();
 
   const projectDownload = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save PVADP project' }).click();
+  await page.getByRole('button', { name: 'Design actions', exact: true }).click();
+  await page.locator('.editor-brand-menu').getByRole('button', { name: 'Save PVADP project', exact: true }).click();
   const savedProject = await projectDownload;
   expect(savedProject.suggestedFilename()).toBe('Designer-E2E-Report.pvadp');
   const savedProjectPath = await savedProject.path();
@@ -337,35 +345,33 @@ test('customer can register, verify, enter Designer, persist and version a templ
   const codeUrl = new URL(templateUrl);
   codeUrl.searchParams.set('mode', 'code');
   await page.goto(codeUrl.toString());
-  await expect(page.getByText('Code Editor')).toBeVisible();
-  await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /C# Model/ })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /C# PDF/ })).toBeVisible();
-  await expect(page.getByRole('tab', { name: /FromBase64String/ })).toBeVisible();
+  const sources = page.getByRole('tablist', { name: 'Code sources' });
+  await expect(sources.getByRole('tab', { name: /JSON design/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# data model/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# PDF program/ })).toBeVisible();
+  await expect(sources.getByRole('tab', { name: /C# embedding \(Base64\)/ })).toBeVisible();
 
-  const target = page.getByLabel('Conversion target');
   for (const conversion of [
-    { target: 'csharpModel', tab: /C# Model Generated/ },
-    { target: 'csharpPdf', tab: /C# PDF Generated/ },
-    { target: 'csharpBase64', tab: /FromBase64String Generated/ },
-    { target: 'json', tab: /JSON Generated/ },
+    { target: 'C# data model', tab: /C# data model\s*Generated/ },
+    { target: 'C# PDF program', tab: /C# PDF program\s*Generated/ },
+    { target: 'C# embedding (Base64)', tab: /C# embedding \(Base64\)\s*Generated/ },
+    { target: 'JSON design', tab: /JSON design\s*Generated/ },
   ]) {
-    await target.selectOption(conversion.target);
-    await page.getByRole('button', { name: 'Convert' }).click();
-    const review = page.getByRole('dialog', { name: 'Conversion review' });
-    await expect(review).toContainText('Document fidelity: exact');
-    await expect(review).toContainText(/Source preservation: (regenerated|structureLost)/);
-    await review.getByRole('button', { name: 'Apply generated draft' }).click();
-    await expect(page.getByRole('tab', { name: conversion.tab })).toBeVisible();
+    await page.getByRole('button', { name: 'Convert to …' }).click();
+    await page.getByRole('menuitem', { name: conversion.target, exact: true }).click();
+    const review = page.getByRole('dialog', { name: 'Convert' });
+    await expect(review).toContainText('Equivalent result');
+    await review.getByRole('button', { name: 'Use generated code' }).click();
+    await expect(sources.getByRole('tab', { name: conversion.tab })).toBeVisible();
   }
-  await page.getByRole('button', { name: 'Run' }).click();
+  await page.locator('.lce-bar').getByRole('button', { name: /^Run/ }).click();
   await expect(page.locator('.code-workspace-error')).toHaveCount(0);
   await expect(page.locator('.diagnostic-error')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Apply to Designer' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Apply to Designer' }).click();
-  const applyReview = page.getByRole('dialog', { name: 'Compare with Designer' });
+  await expect(page.getByRole('button', { name: 'Apply to design' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Apply to design' }).click();
+  const applyReview = page.getByRole('dialog', { name: 'Apply to design?' });
   await expect(applyReview).toBeVisible();
-  await expect(applyReview).toContainText('Current Designer document');
+  await expect(applyReview).toContainText('Current design (JSON)');
   await page.screenshot({ path: testInfo.outputPath('code-apply-review-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(applyReview).toBeVisible();
@@ -373,14 +379,14 @@ test('customer can register, verify, enter Designer, persist and version a templ
   expect(comparisonBounds!.width).toBeLessThanOrEqual(390);
   await page.screenshot({ path: testInfo.outputPath('code-apply-review-mobile.png') });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await applyReview.getByRole('button', { name: 'Replace reviewed Designer draft' }).click();
-  await expect(page.getByRole('tab', { name: /JSON Saved/ })).toBeVisible({ timeout: 20_000 });
+  await applyReview.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByRole('tab', { name: /JSON design\s*Up to date/ })).toBeVisible({ timeout: 20_000 });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(codeUrl.toString());
-  await expect(page.getByText('Code Editor')).toBeVisible();
-  await page.getByRole('tab', { name: /FromBase64String/ }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole('tab', { name: /FromBase64String/ })).toBeVisible();
+  await expect(page.getByText('Code is edited on a computer.')).toBeVisible();
+  await page.getByRole('tab', { name: /C# embedding/ }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('tab', { name: /C# embedding/ })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
     .toBe(true);
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -417,20 +423,26 @@ test('customer can register, verify, enter Designer, persist and version a templ
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${designerUrl}/pdf/template`);
-  await expect(page.getByRole('heading', { name: 'Saved templates' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Recently edited' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
     .toBe(true);
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(designerUrl);
   await dismissProductPanel(page);
-  await page.getByRole('button', { name: /Sign DOCX/ }).click();
-  await expect(page.getByRole('status')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Convert to Spreadsheet/ })).toBeDisabled();
+  // The start page no longer offers "Sign DOCX"; converting to a spreadsheet is marked "soon".
+  await expect(page.getByText(/Sign DOCX/)).toHaveCount(0);
+  await expect(page.locator('.hs-tool.is-soon')).toContainText(/Convert to spreadsheet/);
 
-  const languageSwitcher = page.locator('select.pdf-language-switcher').first();
+  // The language is chosen in the account menu.
+  const chooseLanguage = async (locale: string) => {
+    await page.locator('.designer-user-trigger:visible').first().click();
+    await page.locator('[data-menu="language"]:visible').first().click();
+    await page.locator(`button[lang="${locale}"]:visible`).first().click();
+    await page.keyboard.press('Escape');
+  };
   for (const locale of ['de', 'fr', 'es', 'it', 'ar', 'en']) {
-    await languageSwitcher.selectOption(locale);
+    await chooseLanguage(locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
     if (locale === 'ar') {
@@ -438,11 +450,11 @@ test('customer can register, verify, enter Designer, persist and version a templ
         .toContain('Noto Sans Arabic');
     }
   }
-  await languageSwitcher.selectOption('ar');
+  await chooseLanguage('ar');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.locator('select.pdf-language-switcher').first().selectOption('en');
+  await chooseLanguage('en');
 
   await page.goto(`${designerUrl}/pdf/import`);
   const sidebarToggle = page.getByRole('button', { name: 'Collapse sidebar' });
@@ -471,6 +483,8 @@ test('customer can register, verify, enter Designer, persist and version a templ
     localStorage.setItem('canvas-spreadsheet', raw);
   }, legacyWorkbook);
   await page.goto(`${designerUrl}/spreadsheet/create`);
+  // Old local drafts are offered in the editor's File menu.
+  await page.getByRole('button', { name: /^File/ }).click();
   await expect(page.getByRole('button', { name: 'Find old local drafts' })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('canvas-spreadsheet'))).toBe(legacyWorkbook);
   expect(await page.evaluate(() => localStorage.getItem('pvad-spreadsheet'))).toBeNull();
@@ -537,10 +551,14 @@ test('customer can register, verify, enter Designer, persist and version a templ
   ]) {
     console.log(`Checking real ${migration.provider} conversion and Viewer handoff.`);
     await page.goto(`${designerUrl}${migration.route}`);
-    await page.locator(`[data-provider-id="${migration.provider}"]`).click();
+    await page.locator('#mgr-framework').selectOption(migration.provider);
     await page.getByRole('button', { name: 'Load example', exact: true }).click();
-    const [convertedResponse] = await Promise.all([
+    // Convert renders the preview in the same step.
+    const [convertedResponse, renderedResponse] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith(`/migrations${migration.endpoint}/convert`), { timeout: 30_000 }),
+      page.waitForResponse(response => migration.provider === 'devexpress-report'
+        ? response.url().endsWith('/api/templates/render-design')
+        : response.url().endsWith(`/migrations${migration.endpoint}/preview`), { timeout: 30_000 }),
       page.getByRole('button', { name: /^Convert/ }).click(),
     ]);
     expect(convertedResponse.ok()).toBe(true);
@@ -557,12 +575,6 @@ test('customer can register, verify, enter Designer, persist and version a templ
       expect(artifactText).toContain('PVAD');
     }
 
-    const [renderedResponse] = await Promise.all([
-      page.waitForResponse(response => migration.provider === 'devexpress-report'
-        ? response.url().endsWith('/api/templates/render-design')
-        : response.url().endsWith(`/migrations${migration.endpoint}/preview`), { timeout: 30_000 }),
-      page.getByRole('button', { name: 'Generate Preview', exact: true }).click(),
-    ]);
     expect(renderedResponse.ok()).toBe(true);
     expect(renderedResponse.headers()['content-type']).toContain('application/pdf');
     await page.getByRole('tab', { name: 'Preview', exact: true }).click();
@@ -586,7 +598,7 @@ test('customer can register, verify, enter Designer, persist and version a templ
 
     if (migration.provider === 'devexpress-report') {
       await page.goto(`${designerUrl}${migration.route}`);
-      await page.locator(`[data-provider-id="${migration.provider}"]`).click();
+      await page.locator('#mgr-framework').selectOption(migration.provider);
       await page.getByRole('button', { name: 'Load example', exact: true }).click();
       await page.getByRole('button', { name: /^Convert/ }).click();
       await expect(page.getByRole('button', { name: 'Open in Designer', exact: true })).toBeEnabled();
@@ -598,10 +610,11 @@ test('customer can register, verify, enter Designer, persist and version a templ
   }
 
   await page.goto(`${designerUrl}/spreadsheet/migrations/code`);
-  await page.locator('[data-provider-id="closedxml"]').click();
+  await page.locator('#mgr-framework').selectOption('closedxml');
   await page.getByRole('button', { name: 'Load example', exact: true }).click();
-  const [spreadsheetConversion] = await Promise.all([
+  const [spreadsheetConversion, spreadsheetPreview] = await Promise.all([
     page.waitForResponse(response => response.url().endsWith('/migrations/spreadsheet/code/closedxml/convert'), { timeout: 30_000 }),
+    page.waitForResponse(response => response.url().endsWith('/migrations/spreadsheet/code/closedxml/preview'), { timeout: 30_000 }),
     page.getByRole('button', { name: /^Convert/ }).click(),
   ]);
   expect(spreadsheetConversion.ok()).toBe(true);
@@ -609,10 +622,6 @@ test('customer can register, verify, enter Designer, persist and version a templ
   await page.getByRole('button', { name: 'Download .cs', exact: true }).click();
   const spreadsheetCode = await spreadsheetDownload;
   expect(await readFile((await spreadsheetCode.path())!, 'utf8')).toContain('PVAD');
-  const [spreadsheetPreview] = await Promise.all([
-    page.waitForResponse(response => response.url().endsWith('/migrations/spreadsheet/code/closedxml/preview'), { timeout: 30_000 }),
-    page.getByRole('button', { name: 'Generate Preview', exact: true }).click(),
-  ]);
   expect(spreadsheetPreview.ok()).toBe(true);
   expect(spreadsheetPreview.headers()['content-type']).toContain('text/html');
   await expect(page.frameLocator('.mgr-pdf-frame').getByText('Coffee', { exact: true })).toBeVisible();

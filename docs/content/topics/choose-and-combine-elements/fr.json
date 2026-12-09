@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "choose-and-combine-elements",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/elements",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "Choisissez les éléments selon leur usage et vérifiez leurs propriétés et formats de sortie.",
+    "parts": [
+      {
+        "title": "Choisir un élément",
+        "body": "Textes, tableaux, images, champs de formulaire et formes ont des propriétés distinctes. La référence utilise le même catalogue que l’application."
+      },
+      {
+        "title": "Modifier les propriétés",
+        "body": "Position et dimensions règlent le placement. Contenu, style et liaisons de données complètent l’élément. Les noms techniques type, style et binding restent inchangés."
+      },
+      {
+        "title": "Vérifier la sortie",
+        "body": "La matrice décrit les capacités des moteurs de rendu, pas les droits du compte. Les exemples JSON et les extraits C# disponibles figurent dans la vue détaillée de l’élément."
+      }
+    ]
+  }
+}

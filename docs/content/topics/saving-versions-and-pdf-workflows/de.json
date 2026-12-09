@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "saving-versions-and-pdf-workflows",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/document-ops",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Bearbeite Inhalte oder wende eine Dokumentoperation an. Wähle den Vorgang passend zum Dokumentformat und deinen Rechten.",
+    "parts": [
+      {
+        "title": "Entwurf speichern und Konflikte lösen",
+        "body": "Autosave speichert den visuellen Entwurf bei aktivierter Automatik nach etwa zwei Sekunden Bearbeitungspause im Konto. Der Speicherstatus gilt nicht für eine heruntergeladene Projektdatei.",
+        "instructions": "Prüfe den Speicherstatus nach Änderungen. Bei ausgeschalteter Automatik verwende die manuelle Speicheraktion; warte auf die bestätigte Speicherung.\nBei Offline-, Fehler- oder Konfliktstatus ist der aktuelle Stand nicht zuverlässig auf dem Server gespeichert. Bewahre ihn vor dem Schließen über die angebotene lokale Sicherung auf.\nEin Konflikt (HTTP 409) bedeutet, dass ein neuerer Serverstand existiert. Serverstand neu laden ersetzt deinen lokalen Entwurf; sichere ihn vorher oder verwende Als neu speichern für ein getrenntes Dokument.\nAutosave erstellt keine bewusste Veröffentlichung. Speichere bei Bedarf zusätzlich ein natives PVADP-Projekt; PDF-Export und lokale Sicherung sind getrennte Aktionen."
+      },
+      {
+        "title": "Version erstellen und veröffentlichen",
+        "body": "Eine gespeicherte Version hält einen Entwurfsstand fest. Veröffentlichen ist eine gesonderte Aktion mit eigener Berechtigung und verweist auf eine veröffentlichte Version.",
+        "instructions": "Warte auf den Status Gespeichert. Öffne das Aktionsmenü im visuellen Editor; Versions- und Veröffentlichungsaktionen sind nur bei gespeicherten Dokumenten verfügbar.\nWähle Version erstellen für einen festen Stand. Wenn derselbe Inhalt bereits als aktuelle Version existiert, kann die Anwendung diese Version wiederverwenden.\nVeröffentliche erst den geprüften Stand. Die Aktion veröffentlicht die aktuelle gespeicherte Fassung und erstellt beziehungsweise verwendet dafür eine Version; sie macht keine lokale Projektdatei öffentlich.\nBei einem Versionskonflikt lade nicht ungeprüft neu und wiederhole nicht blind. Sichere lokale Änderungen, prüfe den neueren Stand und führe die gewünschte Aktion erneut bewusst aus."
+      },
+      {
+        "title": "PDF-Prüfung und E-Rechnungen",
+        "body": "Signieren, Schwärzen, Konformitätskonvertierung sowie Erstellen und Prüfen von E-Rechnungen sind für Privatkonten gesperrt. Andere Prüf-/Leserechte sind gesondert zu prüfen; auch Firmen benötigen passende Rollen und bereitgestellte Funktionen.",
+        "instructions": "Öffne den PDF-Viewer und seinen Vertrauensbereich für angebotene Prüfungen. Signaturintegrität, Zertifikatsvertrauen und Widerruf sind getrennte Ergebnisse; ein Hersteller-Lizenzschlüssel ist kein persönliches PDF-Signaturzertifikat.\nBei Schwärzung sind Markieren, Vorprüfung, Anwenden und Ergebnisprüfung unterschiedliche Schritte. Eine sichtbare Markierung entfernt noch keinen Inhalt. Beachte blockierende Befunde und kontrolliere das verifizierte Ergebnis.\nPrüfe bei PDF/A das konkrete Profil und die Grenzen von Prüfung oder Konvertierung. Ein PDF/UA-Metadatenhinweis beweist keine Barrierefreiheit; dafür sind unabhängige Validierung und manuelle Prüfungen erforderlich.\nÖffne E-Rechnungen im PDF-Bereich. Wähle Standard und Version, erfasse die Rechnung und prüfe Befunde. Strukturprüfung, fachliche Validierung und offizielle Konformität sind getrennte Ergebnisse; kontrolliere XML und PDF."
+      }
+    ]
+  }
+}

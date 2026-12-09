@@ -3,6 +3,7 @@ import type { SimpleElement, Template, PageSettings, Page } from '@/types';
 import { validateDesignerAccessibility, type DesignerAccessibilityIssue } from '@/accessibility/designerAccessibility';
 import { validatePdfTrustSettings, type PdfTrustValidationIssue } from '@/utils/pdfTrustValidation';
 import { normalizeChartMetadataElement } from '@/chart/model';
+import { useEditorStore } from '@/store';
 
 export type ExportFormat = 'pdf' | 'json' | 'html' | 'xml' | 'word' | 'excel' | 'png' | 'jpeg' | 'svg' | 'csv' | 'md' | 'tiff' | 'odt';
 
@@ -17,7 +18,6 @@ export interface FormatInfo {
   multiPagePackaging?: 'native' | 'zip';
 }
 
-let _formatsCache: FormatInfo[] | null = null;
 
 export class DesignerAccessibilityPreflightError extends Error {
   constructor(public readonly issues: DesignerAccessibilityIssue[]) {
@@ -90,9 +90,12 @@ export class ExportService {
       pages: pages.map(page => ({
         ...(page.extensionData ?? {}),
         id: page.id,
+        ...(page.guides ? { guides: page.guides } : {}),
+        ...(page.layerTree ? { layerTree: page.layerTree } : {}),
         elements: page.elements.map(element => element.type === 'chart' ? normalizeChartMetadataElement(element) : element),
         layout: page.layout ?? null,
       })),
+      ...(template.sharedLayerTree ? { sharedLayerTree: template.sharedLayerTree } : {}),
       sharedElements: sharedElements.map(element => element.type === 'chart' ? normalizeChartMetadataElement(element) : element),
       pageSettings: {
         ...(settings.extensionData ?? {}),
@@ -119,6 +122,8 @@ export class ExportService {
         activeLanguages: settings.activeLanguages ?? [],
         localizedProperties: settings.localizedProperties ?? [],
         targetLanguage: settings.targetLanguage ?? null,
+        // With "values" the server uses the active sample as data (preview and export match the page).
+        ...(settings.dataSource ? { dataSource: { ...settings.dataSource, applySample: useEditorStore.getState().dataView === 'values' } } : {}),
       },
     };
   }
@@ -726,12 +731,12 @@ export class ExportService {
   }
 
   static async listSupportedFormats(): Promise<FormatInfo[]> {
-    if (_formatsCache) return _formatsCache;
     try {
       const res = await fetch(`${this.API_BASE_URL}/export/formats`);
       if (!res.ok) return [];
-      _formatsCache = await res.json();
-      return _formatsCache!;
+      // Account-specific formats can change on sign-in, organization switch or
+      // approval changes. Never reuse another account's cached list.
+      return await res.json();
     } catch {
       return [];
     }
@@ -832,9 +837,10 @@ export class ExportService {
     pages: Page[],
     sharedElements: SimpleElement[] = [],
     pageSettings?: PageSettings,
-    onProgress?: (progress: string) => void
+    onProgress?: (progress: string) => void,
+    signal?: AbortSignal,
   ): Promise<Blob> {
-    return (await this.renderDesignPdfArtifact(template, pages, sharedElements, pageSettings, onProgress)).blob;
+    return (await this.renderDesignPdfArtifact(template, pages, sharedElements, pageSettings, onProgress, signal)).blob;
   }
 
   private static async renderDesignPdfArtifact(
@@ -843,6 +849,7 @@ export class ExportService {
     sharedElements: SimpleElement[] = [],
     pageSettings?: PageSettings,
     onProgress?: (progress: string) => void,
+    signal?: AbortSignal,
   ): Promise<{ blob: Blob; fileName?: string }> {
     const accessibilityIssues = validateDesignerAccessibility(template, pages, sharedElements, pageSettings);
     if (accessibilityIssues.some(issue => issue.severity === 'error'))
@@ -852,8 +859,10 @@ export class ExportService {
 
     const payload = await this.buildHydratedDesignPayload(template, pages, sharedElements, pageSettings);
 
+    signal?.throwIfAborted();
     const response = await fetch(`${this.API_BASE_URL}/templates/render-design`, {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
@@ -861,7 +870,7 @@ export class ExportService {
     if (!response.ok) {
       const err = await response.json().catch(() => ({ error: response.statusText }));
       const msg = [err.error, err.details, err.inner].filter(Boolean).join(' — ');
-      throw new Error(msg || `HTTP ${response.status}`);
+      throw Object.assign(new Error(msg || `HTTP ${response.status}`), { status: response.status });
     }
 
     onProgress?.('Downloading…');
@@ -1043,7 +1052,8 @@ export class ExportService {
     return response.json();
   }
 
-  static async downloadImageOcrPdf(
+  /** Runs OCR on an image and returns the searchable PDF. */
+  static async imageOcrPdfBlob(
     file: File,
     pageWidthPt?: number,
     pageHeightPt?: number,
@@ -1054,7 +1064,7 @@ export class ExportService {
       lowConfidenceThreshold?: number;
       layoutMode?: string;
     } = {},
-  ): Promise<void> {
+  ): Promise<Blob> {
     const form = new FormData();
     form.append('file', file);
     form.append('languages', options.languages || 'deu+eng');
@@ -1074,8 +1084,22 @@ export class ExportService {
       const err = await response.json().catch(() => ({ error: response.statusText }));
       throw new Error(err.error || `HTTP ${response.status}`);
     }
+    return response.blob();
+  }
 
-    const blob = await response.blob();
+  static async downloadImageOcrPdf(
+    file: File,
+    pageWidthPt?: number,
+    pageHeightPt?: number,
+    options: {
+      languages?: string;
+      includeBackgroundImage?: boolean;
+      enablePreprocessing?: boolean;
+      lowConfidenceThreshold?: number;
+      layoutMode?: string;
+    } = {},
+  ): Promise<void> {
+    const blob = await this.imageOcrPdfBlob(file, pageWidthPt, pageHeightPt, options);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

@@ -1,7 +1,7 @@
 {
   "$schema": "./browser-storage.schema.json",
   "schemaVersion": 1,
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-12-09",
   "optionalStorageEnabled": false,
   "entries": [
     {
@@ -139,7 +139,8 @@
       "id": "designer.migration-handoff",
       "mechanism": "sessionStorage",
       "keys": [
-        "pvad_migration_designer_handoff"
+        "pvad_migration_designer_handoff",
+        "pvad_migration_source_handoff"
       ],
       "applications": [
         "designer"
@@ -156,6 +157,26 @@
         "pvad-designer/src/auth/designerTenantState.ts",
         "pvad-designer/src/pages/MigrationsPage.tsx",
         "pvad-designer/src/pages/CreatePage.tsx"
+      ]
+    },
+    {
+      "id": "designer.migration-history",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad-designer-migration-history-v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Lists the user's recent migrations on the Migration overview so they can be reopened.",
+      "data": "User- and organization-scoped key; up to 10 entries with framework, file name, result counts, time and the migrated source text (at most 200 KB each).",
+      "lifetime": "Until removed by the user, sign-out or organization change, or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/features/migrations/migrationHistory.ts"
       ]
     },
     {
@@ -287,7 +308,8 @@
       "optional": false,
       "serverManaged": false,
       "sourceFiles": [
-        "pvad-designer/src/components/Editor/SimplePvadSurface.tsx"
+        "pvad-designer/src/components/Editor/SimplePvadSurface.tsx",
+        "pvad-designer/src/components/Editor/ContentLibraryPanel.tsx"
       ]
     },
     {
@@ -370,6 +392,207 @@
       "sourceFiles": [
         "pvad-designer/src/hooks/useSidebarCollapsed.ts",
         "pvad-designer/src/components/Layout/SpreadsheetLayout.tsx"
+      ]
+    },
+    {
+      "id": "designer.workspace-panels",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.workspace-panels.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVAD Designer",
+      "category": "requested-preference",
+      "purpose": "Restores user-selected workspace panels, active left panel, guide visibility and smart snapping independently of document content.",
+      "data": "User and organization identifiers in the scoped key; panel visibility, active-panel identifier and snapping preference. Focus mode and history are not stored.",
+      "lifetime": "Until replaced or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/hooks/useWorkspacePanels.ts"
+      ]
+    },
+    {
+      "id": "designer.layer-tree",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.layer-tree.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVAD Designer",
+      "category": "requested-preference",
+      "purpose": "Restores the expanded or collapsed layer-tree branches for the selected user, organization and document.",
+      "data": "User, organization and document identifiers in the scoped key; collapsed branch identifiers, without document text, images or files.",
+      "lifetime": "Until replaced or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/components/Editor/LayerTreePanel.tsx",
+        "pvad-designer/src/components/Editor/SimplePvadSurface.tsx"
+      ]
+    },
+    {
+      "id": "designer.content-panel",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.content-panel.v1"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Keeps the requested content-library layout, expanded categories and insertion placement.",
+      "data": "View mode, category identifiers and placement mode; no document contents.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/components/Editor/ContentLibraryPanel.tsx"
+      ]
+    },
+    {
+      "id": "designer.code-view",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.code-view.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Keeps the requested read-only code workspace layout for each account and organization.",
+      "data": "Account and organization identifiers in the key; outline, tab, variant and zoom settings.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/components/Editor/CodeView.tsx"
+      ]
+    },
+    {
+      "id": "designer.code-folds",
+      "mechanism": "sessionStorage",
+      "keys": [
+        "pvad.code-folds.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Remembers collapsed code blocks for the selected design during this tab session.",
+      "data": "Design identifier in the key and folded block identifiers; no source code.",
+      "lifetime": "Until tab closure",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/components/Editor/CodeView.tsx"
+      ]
+    },
+    {
+      "id": "designer.preview-workspace",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.${name}.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Remembers requested preview panel visibility and dismissal of preview notices.",
+      "data": "Account and organization identifiers; preview-panels and preview-notice settings resolved from the name template.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/components/Preview/LivePreview.tsx"
+      ]
+    },
+    {
+      "id": "designer.pdf-auto-inspection",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.pdfViewer.autoInspect.v1"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Keeps the requested automatic PDF inspection setting in this browser.",
+      "data": "Enabled or disabled preference only.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/features/pdf-viewer/PdfViewer.tsx"
+      ]
+    },
+    {
+      "id": "designer.template-favorites",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.templates.favorites.v1"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Remembers the template catalog favorites requested in this browser.",
+      "data": "Template identifiers only; no document contents.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/features/templates/useTemplateFavorites.ts"
+      ]
+    },
+    {
+      "id": "designer.autosave-preference",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.autosave.v1:"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Keeps the automatic-save setting selected for each account and organization.",
+      "data": "Account and organization identifiers in the key; enabled or disabled preference.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/hooks/useAutosavePreference.ts"
+      ]
+    },
+    {
+      "id": "designer.inspector-sections",
+      "mechanism": "localStorage",
+      "keys": [
+        "pvad.inspector-sections.v1"
+      ],
+      "applications": [
+        "designer"
+      ],
+      "owner": "PVADE Designer",
+      "category": "requested-preference",
+      "purpose": "Remembers which property inspector sections the user expanded or collapsed.",
+      "data": "Section identifiers and Boolean collapsed states only.",
+      "lifetime": "Until changed or site-data deletion",
+      "optional": false,
+      "serverManaged": false,
+      "sourceFiles": [
+        "pvad-designer/src/hooks/useCollapsibleSections.ts"
       ]
     }
   ]

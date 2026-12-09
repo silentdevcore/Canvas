@@ -12,34 +12,144 @@
     "logoHome": "الصفحة الرئيسية لـ PVADE",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
-    "mobileMenu": "قائمة الجوال"
+    "mobileMenu": "قائمة الجوال",
+    "areas": {
+      "label": "الأقسام",
+      "home": "البداية",
+      "pdf": "PDF",
+      "spreadsheet": "جداول البيانات"
+    },
+    "primary": "التنقل الرئيسي",
+    "search": {
+      "open": "البحث أو تنفيذ أمر",
+      "placeholder": "ابحث أو اكتب أمرًا …",
+      "short": "بحث",
+      "empty": "لا توجد نتائج لـ «{{query}}».",
+      "hint": "القوالب ومستنداتك والأدوات والمساعدة",
+      "keys": {
+        "move": "↑↓ اختيار",
+        "open": "↵ فتح",
+        "close": "Esc إغلاق"
+      },
+      "groups": {
+        "actions": "إجراءات",
+        "documents": "مستنداتك",
+        "templates": "القوالب",
+        "tools": "الأدوات",
+        "help": "المساعدة"
+      },
+      "actions": {
+        "blank": "PDF فارغ جديد",
+        "template": "PDF جديد من قالب",
+        "code": "PDF جديد بالشيفرة",
+        "sheet": "جدول بيانات جديد"
+      },
+      "locked": "غير متاح"
+    },
+    "help": {
+      "open": "المساعدة",
+      "docs": "الوثائق",
+      "shortcuts": "اختصارات لوحة المفاتيح",
+      "news": "الجديد",
+      "about": "حول PVADE"
+    },
+    "user": {
+      "open": "فتح قائمة المستخدم لـ {{name}}",
+      "workspace": "مساحة العمل",
+      "noWorkspace": "لا توجد مساحة عمل",
+      "switchFailed": "تعذر تغيير مساحة العمل.",
+      "account": "الحساب",
+      "profile": "الملف الشخصي والحساب",
+      "subscription": "الاشتراك والحقوق",
+      "organization": "المؤسسة",
+      "security": "الأمان",
+      "external": "يفتح بوابة الحساب",
+      "settings": "الإعدادات",
+      "language": "اللغة",
+      "experimental": "ميزات تجريبية",
+      "signOut": "تسجيل الخروج",
+      "signOutFailed": "فشل تسجيل الخروج.",
+      "back": "رجوع",
+      "helpAndNews": "المساعدة والجديد"
+    }
   },
   "sidebar": {
+    "newSheet": {"label": "جدول بيانات جديد", "blank": "جدول فارغ", "blankHint": "في محرر الشبكة", "data": "من البيانات", "dataHint": "صفوف JSON تصبح جدولاً", "file": "من ملف", "fileHint": "Excel أو CSV أو JSON", "json": "Workbook JSON", "jsonHint": "للمطورين"},
+    "recentSheet": {"title": "المفتوحة مؤخرًا", "local": "في هذا المتصفح", "more": "فتح ملف"},
     "expand": "توسيع الشريط الجانبي",
     "collapse": "طي الشريط الجانبي",
     "sectionNav": "التنقل بين الأقسام",
-    "comingSoon": "قريبًا"
+    "comingSoon": "قريبًا",
+    "locked": "غير متاح",
+    "close": "إغلاق",
+    "help": "المساعدة والتوثيق",
+    "shortcuts": "اختصارات لوحة المفاتيح",
+    "groups": {
+      "create": "الإنشاء",
+      "files": "الملفات",
+      "check": "الفحص",
+      "switch": "الانتقال"
+    },
+    "new": {
+      "label": "PDF جديد",
+      "blank": "مستند فارغ",
+      "blankHint": "في المحرر المرئي",
+      "template": "من قالب",
+      "templateHint": "اختر من الكتالوج",
+      "code": "بالرمز البرمجي",
+      "codeHint": "C# أو JavaScript",
+      "file": "من ملف",
+      "fileHint": "Word أو صورة أو PDF …"
+    },
+    "recent": {
+      "title": "فُتحت مؤخرًا",
+      "more": "كل قوالبي"
+    },
+    "explain": {
+      "role": "لا يشمل دورك في المؤسسة هذه الوظيفة. اسأل أحد المسؤولين.",
+      "account": "هذه الوظيفة ليست ضمن صلاحيات حسابك.",
+      "accountAction": "عرض صلاحيات الحساب",
+      "approval": "يلزم الحصول على موافقة أولًا.",
+      "approvalAction": "طلب الموافقة"
+    },
+    "shortcutList": {
+      "newPdf": "PDF جديد",
+      "sidebar": "إظهار الشريط الجانبي أو إخفاؤه",
+      "search": "البحث في الصفحة",
+      "all": "كل الاختصارات",
+      "note": "تعمل الاختصارات خارج حقول الإدخال."
+    }
   },
   "permissions": {
     "requiredTitle": "الإذن مطلوب",
     "requiredMessage": "دورك في المؤسسة لا يسمح باستخدام هذه الوظيفة في المصمم.",
-    "sidebarRequired": "الإذن مطلوب"
+    "sidebarRequired": "الإذن مطلوب",
+    "accountTitle": "قيد على الحساب",
+    "accountMessage": "هذه العملية غير مشمولة بصلاحيات حسابك.",
+    "approvalTitle": "موافقة المسؤول مطلوبة",
+    "approvalMessage": "يتطلب الترحيل موافقة منفصلة من مسؤول PVAD. صلاحيات دورك وحدها لا تتيح الوصول.",
+    "accountSidebar": "قيد على الحساب",
+    "approvalSidebar": "موافقة المسؤول مطلوبة",
+    "xlsDeferred": "استيراد XLS غير متاح حاليًا. اختر أحد التنسيقات المدرجة.",
+    "formatDenied": "تنسيق الملف هذا غير متاح لهذا الحساب أو لوضع الاستيراد هذا.",
+    "signInMessage": "سجّل الدخول قبل استيراد جدول بيانات.",
+    "importFailed": "تعذّر استيراد جدول البيانات. تحقّق من الملف وحاول مجددًا."
   },
   "pdfSidebar": {
-    "createPdf": "إنشاء PDF",
-    "editPdf": "PDF باستخدام الكود",
-    "useTemplate": "استخدام قالب",
+    "createPdf": "المحرر",
+    "editPdf": "بالرمز البرمجي",
+    "useTemplate": "القوالب",
     "importPdf": "استيراد PDF",
     "convertToPdf": "التحويل إلى PDF",
     "pdfViewer": "عارض PDF",
-    "eInvoice": "فاتورة إلكترونية",
+    "eInvoice": "الفاتورة الإلكترونية",
     "migrations": "عمليات الترحيل"
   },
   "spreadsheetSidebar": {
-    "createSpreadsheet": "إنشاء جدول بيانات",
-    "editSpreadsheet": "تحرير جدول بيانات",
-    "importSpreadsheet": "استيراد جدول بيانات",
-    "convertToSpreadsheet": "التحويل إلى جدول بيانات",
+    "createSpreadsheet": "المحرر",
+    "editSpreadsheet": "Workbook JSON",
+    "importSpreadsheet": "استيراد",
+    "convertToSpreadsheet": "إنشاء من البيانات",
     "migrations": "عمليات الترحيل"
   },
   "reportSidebar": { "designerMigration": "ترحيل مصمم التقارير" },

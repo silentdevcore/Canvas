@@ -138,6 +138,17 @@ test('deployment artifact handoff is renamed together without bypassing existing
   assert.match(read('release'), /ghcr.io\/\$\{\{ env.PVAD_CONTAINER_PUBLISHER \}\}\/pvad-webapi:/);
 });
 
+test('synthetic artifact verification downloads the exact ID returned by its upload', () => {
+  const steps = load(read('ci')).jobs['artifact-contract'].steps;
+  const upload = steps.find(step => step.uses?.startsWith('actions/upload-artifact@'));
+  const download = steps.find(step => step.uses?.startsWith('actions/download-artifact@'));
+  assert.equal(upload.id, 'artifact-contract-upload');
+  assert.equal(upload.with['if-no-files-found'], 'error');
+  assert.equal(download.with['artifact-ids'], '${{ steps.artifact-contract-upload.outputs.artifact-id }}');
+  assert.equal(download.with.name, undefined);
+  assert.ok(steps.some(step => step.run?.includes('artifact-handoff-contract.mjs verify artifacts/artifact-contract/output')));
+});
+
 test('canonical workflow locks retain serialization and protected environment bindings', () => {
   const mapping = readFileSync(resolve(root, 'docs/pvad-rename-release-approvals.md'), 'utf8');
   const locks = {

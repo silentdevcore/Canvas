@@ -18,8 +18,10 @@ export function createDocumentContentResolver(properties: LocalizedProperty[], l
     values.set(property.key.toLowerCase(), value);
   }
   for (const property of customProperties) if (property.name.trim()) values.set(property.name.toLowerCase(), property.value ?? '');
+  // Document values are written as {{doc.NAME}}; bare names remain for older documents.
+  for (const [key, value] of [...values]) values.set(`doc.${key}`, value);
   return value => value?.replace(/\{\{([^{}]+)\}\}/g,
-    (token, key: string) => values.get(key.toLowerCase()) ?? token);
+    (token, key: string) => values.get(key.trim().toLowerCase()) ?? token);
 }
 
 // Match the backend's localized string fields; stable IDs and form names are not display content.
@@ -37,9 +39,17 @@ export function resolveDocumentElement(element: SimpleElement, resolve: Document
 }
 
 export function effectiveDocumentElement(element: SimpleElement, language: string): SimpleElement {
+  const data = element.dataOverrides?.[language] ?? element.dataOverrides?.[baseDocumentLanguage(language)];
+  const withData = data ? {
+    ...element,
+    ...(data.content !== undefined ? { content: data.content } : {}),
+    ...(data.htmlContent !== undefined ? { htmlContent: data.htmlContent } : {}),
+    ...(data.fallbackText !== undefined ? { fallbackText: data.fallbackText } : {}),
+    ...(data.cellData !== undefined ? { cellData: data.cellData } : {}),
+  } : element;
   const override = element.langOverrides?.[language] ?? element.langOverrides?.[baseDocumentLanguage(language)];
-  if (!override) return element;
-  return { ...element, x: override.x ?? element.x, y: override.y ?? element.y,
+  if (!override) return withData;
+  return { ...withData, x: override.x ?? element.x, y: override.y ?? element.y,
     width: override.width ?? element.width, height: override.height ?? element.height,
     style: override.rotation == null ? element.style : { ...element.style, rotation: override.rotation } };
 }

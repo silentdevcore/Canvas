@@ -23,10 +23,7 @@ public sealed class AprysePdfConverter : BasePdfConverter
         return new ApryseMigration()
             .Migrate(sourceCode)
             .Diagnostics
-            .Select(static diagnostic => new MigrationDiagnostic(
-                diagnostic.Id,
-                diagnostic.Severity.ToString(),
-                diagnostic.Message))
+            .Select(static diagnostic => new MigrationDiagnostic(diagnostic.Id, diagnostic.Severity.ToString(), diagnostic.Message, diagnostic.Line, diagnostic.EndLine))
             .ToArray();
     }
 }

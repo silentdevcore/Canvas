@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "code-workspace-gallery-save",
+  "impact": "patch",
+  "components": ["designer"],
+  "category": "fixed",
+  "summary": "Returning from the code workspace to the gallery saves pending code first. New templates retain their code during the first save, and failed saves keep the workspace open.",
+  "featureIds": ["designer.code-workspace"],
+  "breaking": false
+}

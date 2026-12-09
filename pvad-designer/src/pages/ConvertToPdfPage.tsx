@@ -1,492 +1,473 @@
-import React, { useRef, useState } from 'react';
+import React, { Suspense, useEffect, useId, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  FiFile,
-  FiFileText,
-  FiHash,
-  FiImage,
-  FiLayout,
-  FiPenTool,
-  FiUpload,
-  FiChevronRight,
-  FiZap,
-  FiEye,
-  FiDownload,
+  FiAlertTriangle, FiArrowRight, FiCheck, FiDownload, FiEye, FiFileText, FiImage, FiInfo, FiLayout, FiPlus, FiTrash2, FiUpload, FiX,
 } from 'react-icons/fi';
 import { useTemplateLoader } from '@/hooks/useTemplateLoader';
-import ExportService from '@/services/ExportService';
+import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
+import { formatCapability, hasAccountCapability } from '@/auth/designerPermissions';
+import FormatGallery from '@/features/convert/FormatGallery';
+import ImagesToPdf, { type IncomingImages } from '@/features/convert/ImagesToPdf';
+import { isImageFile } from '@/features/convert/imagePdf';
+import { blobToDataUrl, writePdfViewerHandoff } from '@/features/pdf-viewer/handoff';
+import {
+  classifyError, CONVERTIBLE_ACCEPT, ConvertError, detectKind, downloadBlob, extensionOf, importDocument, isConvertible,
+  pdfFileName, renderDocumentPdf,
+  type ConvertFailure, type ConvertGoal, type ConvertKind, type ImportedDocument,
+} from '@/features/convert/convertFiles';
+import { takeIncomingFiles } from '@/features/home/incomingFiles';
 
-interface PageSizeOption {
+const PdfFirstPage = React.lazy(() => import('@/features/convert/PdfFirstPage'));
+
+type Status = 'waiting' | 'working' | 'done' | 'note' | 'error' | 'skipped' | 'cancelled';
+
+interface QueueItem {
   id: string;
-  widthPt?: number;
-  heightPt?: number;
+  file: File;
+  kind: ConvertKind;
+  status: Status;
+  failure?: ConvertFailure;
+  message?: string;
+  blob?: Blob;
+  design?: ImportedDocument;
+  notes?: string[];
 }
 
-const PAGE_SIZES: PageSizeOption[] = [
-  { id: 'original' },
-  { id: 'a4',     widthPt: 595, heightPt: 842 },
-  { id: 'a5',     widthPt: 420, heightPt: 595 },
-  { id: 'a3',     widthPt: 842, heightPt: 1191 },
-  { id: 'letter', widthPt: 612, heightPt: 792 },
-];
+type Step = 'choose' | 'options' | 'run';
 
-interface FormatCard {
-  id: string;
-  extDisplay: string;
-  accept: string;
-  Icon: React.ElementType;
-  supportsPageSize?: boolean;
-  supportsAssetBase?: boolean;
-}
+let itemSequence = 0;
 
-const FORMATS: FormatCard[] = [
-  {
-    id: 'pdf',
-    extDisplay: '.pdf',
-    accept: '.pdf,application/pdf',
-    Icon: FiFileText,
-  },
-  {
-    id: 'docx',
-    extDisplay: '.docx',
-    accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    Icon: FiFile,
-  },
-  {
-    id: 'pptx',
-    extDisplay: '.pptx',
-    accept: '.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    Icon: FiLayout,
-  },
-  {
-    id: 'doc',
-    extDisplay: '.doc',
-    accept: '.doc,application/msword',
-    Icon: FiFile,
-  },
-  {
-    id: 'odt',
-    extDisplay: '.odt',
-    accept: '.odt,application/vnd.oasis.opendocument.text',
-    Icon: FiFile,
-  },
-  {
-    id: 'markdown',
-    extDisplay: '.md',
-    accept: '.md,.markdown,text/markdown',
-    Icon: FiHash,
-    supportsAssetBase: true,
-  },
-  {
-    id: 'svg',
-    extDisplay: '.svg',
-    accept: '.svg,image/svg+xml',
-    Icon: FiPenTool,
-  },
-  {
-    id: 'image',
-    extDisplay: '.png .jpg .gif .webp .bmp .tiff',
-    accept: '.png,.jpg,.jpeg,.gif,.webp,.bmp,.tiff,.tif,image/png,image/jpeg,image/gif,image/webp,image/bmp,image/tiff',
-    Icon: FiImage,
-  },
-  {
-    id: 'image-analysis',
-    extDisplay: '.png .jpg .jpeg',
-    accept: '.png,.jpg,.jpeg,image/png,image/jpeg',
-    Icon: FiZap,
-    supportsPageSize: true,
-  },
-];
-
-// OCR languages whose Tesseract data files (tessdata_fast) ship with the app. The codes are
-// combinable — selecting several joins them with '+', e.g. 'deu+eng+fra'.
-const OCR_LANGUAGE_CODES = [
-  'eng', 'deu', 'fra', 'spa', 'ita', 'por', 'nld', 'pol', 'swe', 'dan',
-  'nor', 'fin', 'ces', 'rus', 'ukr', 'ell', 'chi_sim', 'jpn', 'kor', 'ara',
-];
-
-const OCR_ACCEPT = '.png,.jpg,.jpeg,.webp,.bmp,.tiff,.tif,image/png,image/jpeg,image/webp,image/bmp,image/tiff';
+const formatSize = (bytes: number, locale: string) => {
+  const mb = bytes / (1024 * 1024);
+  return mb >= 1
+    ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(mb)} MB`
+    : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.max(1, bytes / 1024))} KB`;
+};
 
 const ConvertToPdfPage: React.FC = () => {
-  const { t } = useTranslation('convert');
-  const { loadFromFile } = useTemplateLoader();
+  const { t, i18n } = useTranslation('convert');
+  const navigate = useNavigate();
+  const auth = useOptionalDesignerAuth();
+  const user = auth?.user;
+  const { loadFromFile, openImportedDesign } = useTemplateLoader();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const cancelRef = useRef(false);
+  const assetId = useId();
 
-  // ── Section A: convert a file into a PVADE design (moved from the old Import PDF page) ──
-  const importInputRef = useRef<HTMLInputElement>(null);
-  const [importAccept, setImportAccept] = useState('');
-  const [importActiveId, setImportActiveId] = useState<string | null>(null);
-  const [importConfiguring, setImportConfiguring] = useState<string | null>(null);
-  const [importSelectedPageSize, setImportSelectedPageSize] = useState<string>('a4');
-  const [includeDiagnostics, setIncludeDiagnostics] = useState(true);
-  const [includeDebugOverlay, setIncludeDebugOverlay] = useState(true);
-  const [includeFallbackLayer, setIncludeFallbackLayer] = useState(false);
-  const [markdownAssetBaseUri, setMarkdownAssetBaseUri] = useState('');
-  const [importing, setImporting] = useState(false);
-  const [importError, setImportError] = useState('');
-  const [importStatus, setImportStatus] = useState('');
+  const [tab, setTab] = useState<'documents' | 'images'>('documents');
+  const [incomingImages, setIncomingImages] = useState<IncomingImages | null>(null);
+  const [splitNotice, setSplitNotice] = useState<{ documents: number; images: number } | null>(null);
+  const [step, setStep] = useState<Step>('choose');
+  const [items, setItems] = useState<QueueItem[]>([]);
+  const [dragOver, setDragOver] = useState(false);
+  const [goal, setGoal] = useState<ConvertGoal>('pdf');
+  const [assetBaseUri, setAssetBaseUri] = useState('');
+  const [running, setRunning] = useState(false);
+  const [editorError, setEditorError] = useState<string | null>(null);
+  const [previewPages, setPreviewPages] = useState<number | null>(null);
 
-  const handleFormatCardClick = (fmt: FormatCard) => {
-    setImportError('');
-    if (fmt.supportsPageSize || fmt.supportsAssetBase) {
-      // Show inline configuration panel instead of immediately opening file picker
-      setImportConfiguring(fmt.id);
-      setImportActiveId(fmt.id);
-      setImportAccept(fmt.accept);
-    } else {
-      setImportConfiguring(null);
-      setImportActiveId(fmt.id);
-      setImportAccept(fmt.accept);
-      setTimeout(() => importInputRef.current?.click(), 0);
+  const convertible = items.filter(item => isConvertible(item.kind));
+  const hasMarkdown = convertible.some(item => item.kind === 'markdown');
+  const single = convertible.length === 1;
+  const effectiveGoal: ConvertGoal = goal;
+  const editorPossible = single;
+  const canRender = hasAccountCapability(user, 'export.pdf');
+
+  useEffect(() => {
+    if (!editorPossible && goal === 'editor') setGoal('pdf');
+  }, [editorPossible, goal]);
+
+  const addFiles = (files: FileList | File[] | null) => {
+    if (!files || files.length === 0) return;
+    const all = Array.from(files);
+    const imageFiles = all.filter(file => isImageFile(file));
+    const documentFiles = all.filter(file => !isImageFile(file));
+    if (imageFiles.length > 0) setIncomingImages(current => ({ id: (current?.id ?? 0) + 1, files: imageFiles }));
+    setSplitNotice(imageFiles.length > 0 && documentFiles.length > 0 ? { documents: documentFiles.length, images: imageFiles.length } : null);
+    if (documentFiles.length === 0) {
+      setTab('images');
+      return;
     }
-  };
-
-  const handleConfirmImportConfig = () => {
-    setImportConfiguring(null);
-    setTimeout(() => importInputRef.current?.click(), 0);
-  };
-
-  const handleImportFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    e.target.value = '';
-    setImporting(true);
-    setImportError('');
-    setImportStatus(t('sections.import.uploadingFile'));
-    try {
-      const pageOpt = PAGE_SIZES.find(p => p.id === importSelectedPageSize);
-      await loadFromFile(
+    setTab('documents');
+    const next = documentFiles.map(file => {
+      const kind = detectKind(file);
+      return {
+        id: `f${(itemSequence += 1)}`,
         file,
-        importActiveId ?? undefined,
-        pageOpt?.widthPt,
-        pageOpt?.heightPt,
-        {
-          includeImageAnalysisDiagnostics: importActiveId === 'image-analysis' && includeDiagnostics,
-          includeImageAnalysisDebugOverlay: importActiveId === 'image-analysis' && includeDebugOverlay,
-          includeImageAnalysisFallbackLayer: importActiveId === 'image-analysis' && includeFallbackLayer,
-          markdownAssetBaseUri: importActiveId === 'markdown'
-            ? markdownAssetBaseUri
-            : undefined,
-        },
-      );
-    } catch (err) {
-      setImportError(err instanceof Error ? err.message : t('sections.import.importFailed'));
-      setImporting(false);
-      setImportActiveId(null);
-      setImportStatus('');
-    }
+        kind,
+        status: isConvertible(kind) ? 'waiting' : 'skipped',
+      } as QueueItem;
+    });
+    setItems(current => (step === 'run' ? next : [...current, ...next]));
+    setStep('options');
+    setEditorError(null);
+    setPreviewPages(null);
   };
 
-  // ── Section B: image → searchable PDF via OCR (existing, unchanged behavior) ──
-  const ocrInputRef = useRef<HTMLInputElement>(null);
-  const [ocrPageSize, setOcrPageSize] = useState<string>('a4');
-  const [ocrLanguages, setOcrLanguages] = useState('deu+eng');
-  const [enableOcrPreprocessing, setEnableOcrPreprocessing] = useState(true);
-  const [ocrLowConfidenceThreshold, setOcrLowConfidenceThreshold] = useState(0.5);
-  const [ocrLayoutMode, setOcrLayoutMode] = useState<'text-background' | 'text-only'>('text-background');
-  const [converting, setConverting] = useState(false);
-  const [ocrError, setOcrError] = useState('');
-  const [ocrStatus, setOcrStatus] = useState('');
+  // Files dropped on the start page.
+  useEffect(() => {
+    const incoming = takeIncomingFiles('convert');
+    if (incoming) addFiles(incoming);
+    // Runs once on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const handleOcrFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    e.target.value = '';
-    setConverting(true);
-    setOcrError('');
-    setOcrStatus(t('sections.ocr.runningOcr'));
+  const removeItem = (id: string) => {
+    setItems(current => {
+      const rest = current.filter(item => item.id !== id);
+      if (rest.length === 0) setStep('choose');
+      return rest;
+    });
+  };
+
+  const reset = () => {
+    cancelRef.current = true;
+    setItems([]);
+    setStep('choose');
+    setRunning(false);
+    setEditorError(null);
+    setPreviewPages(null);
+  };
+
+  const allowedFor = (item: QueueItem): boolean => {
+    return hasAccountCapability(user, formatCapability('import', extensionOf(item.file)));
+  };
+
+  const update = (id: string, patch: Partial<QueueItem>) =>
+    setItems(current => current.map(item => (item.id === id ? { ...item, ...patch } : item)));
+
+  /** Opens one file in the editor (the existing import path, including image analysis). */
+  const openInEditor = async (item: QueueItem) => {
+    setEditorError(null);
     try {
-      const pageOpt = PAGE_SIZES.find(p => p.id === ocrPageSize);
-      await ExportService.downloadImageOcrPdf(
-        file,
-        pageOpt?.widthPt,
-        pageOpt?.heightPt,
-        {
-          languages: ocrLanguages,
-          includeBackgroundImage: false,
-          enablePreprocessing: enableOcrPreprocessing,
-          lowConfidenceThreshold: ocrLowConfidenceThreshold,
-          layoutMode: ocrLayoutMode,
-        },
-      );
-      setOcrStatus(t('sections.ocr.downloadStarted'));
-    } catch (err) {
-      setOcrError(err instanceof Error ? err.message : t('sections.ocr.conversionFailed'));
-      setOcrStatus('');
-    } finally {
-      setConverting(false);
+      if (item.design) {
+        openImportedDesign(item.design, item.file.name);
+        return;
+      }
+      await loadFromFile(item.file, undefined, undefined, undefined, { markdownAssetBaseUri: assetBaseUri || undefined });
+    } catch (error) {
+      const failure = classifyError(error, 'import');
+      setEditorError(t(`errors.${failure.kind}.title`));
+      update(item.id, { status: 'error', failure: failure.kind, message: failure.message });
+      setStep('run');
     }
   };
+
+  const convertOne = async (item: QueueItem) => {
+    if (!allowedFor(item)) throw new ConvertError('forbidden', t('errors.forbidden.text'));
+    let design: ImportedDocument;
+    try {
+      design = await importDocument(item.file, item.kind, { markdownAssetBaseUri: assetBaseUri || undefined });
+    } catch (error) { throw classifyError(error, 'import'); }
+    if (!canRender) throw new ConvertError('renderUnavailable', t('errors.renderUnavailable.text'));
+    let blob: Blob;
+    try {
+      blob = await renderDocumentPdf(design, item.file.name.replace(/\.[^.]+$/, ''));
+    } catch (error) { throw classifyError(error, 'render'); }
+    const notes = (design.importDiagnostics ?? []).filter(note => note.severity !== 'info').map(note => note.message);
+    return { blob, design, notes };
+  };
+
+  const start = async () => {
+    setEditorError(null);
+    if (effectiveGoal === 'editor' && single) {
+      await openInEditor(convertible[0]);
+      return;
+    }
+    cancelRef.current = false;
+    setRunning(true);
+    setStep('run');
+    setPreviewPages(null);
+    for (const item of items) {
+      if (!isConvertible(item.kind) || item.status === 'done' || item.status === 'note') continue;
+      if (cancelRef.current) {
+        update(item.id, { status: 'cancelled' });
+        continue;
+      }
+      update(item.id, { status: 'working', failure: undefined, message: undefined });
+      try {
+        const result = await convertOne(item);
+        update(item.id, { status: result.notes?.length ? 'note' : 'done', ...result });
+      } catch (error) {
+        const failure = classifyError(error, 'import');
+        update(item.id, { status: 'error', failure: failure.kind, message: failure.message });
+      }
+    }
+    setRunning(false);
+  };
+
+  const openViewer = async (item: QueueItem) => {
+    if (!item.blob) return;
+    writePdfViewerHandoff({ dataUrl: await blobToDataUrl(item.blob), name: pdfFileName(item.file) });
+    navigate('/pdf/viewer?handoff=session');
+  };
+
+  const finished = items.filter(item => item.blob);
+  const counts = {
+    done: items.filter(item => item.status === 'done' || item.status === 'note').length,
+    working: items.filter(item => item.status === 'working' || item.status === 'waiting').length,
+    failed: items.filter(item => item.status === 'error' || item.status === 'skipped' || item.status === 'cancelled').length,
+  };
+
+  const kindLabel = (kind: ConvertKind) => t(`kinds.${kind}`);
+  const stepIndex = step === 'choose' ? 0 : step === 'options' ? 1 : running ? 2 : 3;
+  const steps = [t('steps.choose'), t('steps.options'), t('steps.convert'), t('steps.result')];
+
+  const skippedHint = (item: QueueItem) => {
+    if (item.kind === 'pdf') return <><Link className="cvt-link" to="/pdf/import">{t('skipped.pdfImport')}</Link> · <Link className="cvt-link" to="/pdf/viewer">{t('skipped.pdfViewer')}</Link></>;
+    if (item.kind === 'spreadsheet') return <Link className="cvt-link" to="/spreadsheet/import">{t('skipped.spreadsheet')}</Link>;
+    return <span>{t('skipped.unknown')}</span>;
+  };
+
+  const statusCell = (item: QueueItem) => {
+    switch (item.status) {
+      case 'waiting': return <span className="cvt-status">{t('status.waiting')}</span>;
+      case 'working': return <span className="cvt-status is-working"><span className="imp-spinner" aria-hidden="true" />{t('status.working')}</span>;
+      case 'done': return <span className="cvt-status is-done"><FiCheck aria-hidden="true" />{t('status.done')}</span>;
+      case 'note': return <span className="cvt-status is-note"><FiAlertTriangle aria-hidden="true" />{t('status.note')}</span>;
+      case 'cancelled': return <span className="cvt-status">{t('status.cancelled')}</span>;
+      case 'skipped': return <span className="cvt-status is-skipped">{item.kind === 'pdf' ? t('status.pdf') : t('status.unsupported')}</span>;
+      default: return <span className="cvt-status is-error"><FiX aria-hidden="true" />{t(`errors.${item.failure ?? 'failed'}.title`)}</span>;
+    }
+  };
+
+  const fileList = (
+    <ul className="cvt-list" aria-label={t('list.label')}>
+      {items.map(item => (
+        <li key={item.id} className={`cvt-row is-${item.status}`}>
+          <span className={`cvt-badge is-${item.kind}`} aria-hidden="true">{extensionOf(item.file).toUpperCase().slice(0, 4) || '?'}</span>
+          <span className="cvt-name">
+            <strong>{item.file.name}</strong>
+            <small>{kindLabel(item.kind)} · {formatSize(item.file.size, i18n.language)}</small>
+            {item.status === 'skipped' && <small className="cvt-hint">{skippedHint(item)}</small>}
+            {item.status === 'error' && (
+              <small className="cvt-hint">
+                {t(`errors.${item.failure ?? 'failed'}.text`)}
+                {item.message && <details className="imp-technical"><summary>{t('technicalDetails')}</summary><span>{item.message}</span></details>}
+              </small>
+            )}
+            {item.notes?.length ? <small className="cvt-hint is-note">{item.notes.join(' · ')}</small> : null}
+          </span>
+          {step === 'run' ? statusCell(item) : <span className="cvt-status">{isConvertible(item.kind) ? '' : statusCell(item)}</span>}
+          <span className="cvt-actions">
+            {item.blob && (
+              <>
+                <button type="button" className="imp-btn imp-btn--sm" onClick={() => void openViewer(item)}><FiEye aria-hidden="true" />{t('actions.view')}</button>
+                <button type="button" className="imp-btn imp-btn--sm imp-btn--primary" onClick={() => downloadBlob(item.blob!, pdfFileName(item.file))} aria-label={t('actions.downloadNamed', { name: pdfFileName(item.file) })}><FiDownload aria-hidden="true" />PDF</button>
+              </>
+            )}
+            {item.status === 'error' && item.failure === 'renderUnavailable' && (
+              <button type="button" className="imp-btn imp-btn--sm" onClick={() => void openInEditor(item)}><FiLayout aria-hidden="true" />{t('actions.editor')}</button>
+            )}
+            {step !== 'run' && (
+              <button type="button" className="cvt-remove" onClick={() => removeItem(item.id)} aria-label={t('actions.remove', { name: item.file.name })}><FiTrash2 aria-hidden="true" /></button>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const singleResult = step === 'run' && !running && convertible.length === 1 && convertible[0].blob ? convertible[0] : null;
 
   return (
     <div className="importer-page">
-      <main className="importer-main">
-        <header className="importer-header">
-          <span className="importer-eyebrow">
-            <FiUpload size={14} />
-            {t('eyebrow')}
-          </span>
-          <h1>{t('heading')}</h1>
-          <p>{t('subheading')}</p>
+      <main className="imp-main">
+        <header className="imp-head">
+          <div>
+            <h1>{t('heading')}</h1>
+            <p>{t('subheading')}</p>
+          </div>
+          {step !== 'choose' && !running && (
+            <button type="button" className="imp-btn" onClick={reset}>{t('actions.startOver')}</button>
+          )}
         </header>
 
-        <section className="importer-section">
-          <header className="importer-section-header">
-            <h2>{t('sections.import.heading')}</h2>
-            <p>{t('sections.import.subheading')}</p>
-          </header>
+        <div className="cvt-tabs" role="tablist" aria-label={t('tabs.label')}>
+          <button type="button" role="tab" id="cvt-tab-documents" aria-controls="cvt-panel-documents" aria-selected={tab === 'documents'} className={tab === 'documents' ? 'is-active' : ''} onClick={() => setTab('documents')}>
+            <FiFileText aria-hidden="true" /><span><strong>{t('tabs.documents')}</strong><small>{t('tabs.documentsHint')}</small></span>
+          </button>
+          <button type="button" role="tab" id="cvt-tab-images" aria-controls="cvt-panel-images" aria-selected={tab === 'images'} className={tab === 'images' ? 'is-active' : ''} onClick={() => setTab('images')}>
+            <FiImage aria-hidden="true" /><span><strong>{t('tabs.images')}</strong><small>{t('tabs.imagesHint')}</small></span>
+          </button>
+        </div>
 
-          <div className="importer-grid">
-            {FORMATS.map(fmt => {
-              const Icon      = fmt.Icon;
-              const label     = t(`sections.import.formats.${fmt.id}.label`);
-              const isActive  = importActiveId === fmt.id && importing;
-              const isConfig  = importConfiguring === fmt.id;
-              return (
-                <div key={fmt.id} className={`importer-card-wrap${isConfig ? ' is-configuring' : ''}`}>
-                  <button
-                    className={`importer-card${isActive ? ' is-loading' : ''}${isConfig ? ' is-selected' : ''}`}
-                    onClick={() => handleFormatCardClick(fmt)}
-                    disabled={importing}
-                    aria-label={t('sections.import.importAriaLabel', { label })}
-                  >
-                    <span className="importer-card-icon">
-                      <Icon size={24} />
-                    </span>
-                    <strong className="importer-card-label">{label}</strong>
-                    <small className="importer-card-desc">{t(`sections.import.formats.${fmt.id}.description`)}</small>
-                    <span className="importer-card-ext">{fmt.extDisplay}</span>
-                    <span className="importer-card-action">
-                      {isActive ? t('sections.import.importing') : <>{t('sections.import.chooseFile')} <FiChevronRight size={14} /></>}
-                    </span>
+        {splitNotice && (
+          <div className="cvt-split" role="status">
+            <FiInfo aria-hidden="true" />
+            <span>{t('tabs.split', { documents: splitNotice.documents, images: splitNotice.images })}</span>
+            <button type="button" className="imp-btn imp-btn--sm" onClick={() => setTab(tab === 'documents' ? 'images' : 'documents')}>
+              {tab === 'documents' ? t('tabs.toImages', { count: splitNotice.images }) : t('tabs.toDocuments', { count: splitNotice.documents })}
+            </button>
+            <button type="button" className="cvt-remove" onClick={() => setSplitNotice(null)} aria-label={t('tabs.dismiss')}><FiX aria-hidden="true" /></button>
+          </div>
+        )}
+
+        {tab === 'documents' && step === 'choose' && <FormatGallery onPick={() => inputRef.current?.click()} />}
+
+        <div id="cvt-panel-documents" role="tabpanel" aria-labelledby="cvt-tab-documents" hidden={tab !== 'documents'}>
+        <ol className="imp-steps" aria-label={t('steps.label')}>
+          {steps.map((label, index) => (
+            <li key={label} className={index === stepIndex ? 'is-active' : index < stepIndex ? 'is-done' : ''} aria-current={index === stepIndex ? 'step' : undefined}>
+              <b>{index < stepIndex ? <FiCheck aria-hidden="true" /> : index + 1}</b><span>{label}</span>
+            </li>
+          ))}
+        </ol>
+
+        {step === 'choose' && (
+          <div className="imp-grid">
+            <div
+              className={dragOver ? 'imp-drop is-over' : 'imp-drop'}
+              onDragOver={event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); setDragOver(true); } }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={event => { event.preventDefault(); setDragOver(false); addFiles(event.dataTransfer.files); }}
+            >
+              <span className="imp-drop-icon"><FiUpload aria-hidden="true" /></span>
+              <strong>{t('drop.title')}</strong>
+              <span className="imp-muted">{t('drop.or')}</span>
+              <button type="button" className="imp-btn imp-btn--primary" onClick={() => inputRef.current?.click()}>{t('drop.choose')}</button>
+              <small>{t('drop.hint')}</small>
+            </div>
+            <aside className="imp-side">
+              <section className="imp-card">
+                <h2>{t('goals.title')}</h2>
+                <div className="imp-alt is-static"><span className="imp-alt-icon"><FiDownload aria-hidden="true" /></span><span><strong>{t('goals.pdf')}</strong><small>{t('goals.pdfHint')}</small></span><span /></div>
+                <div className="imp-alt is-static"><span className="imp-alt-icon"><FiLayout aria-hidden="true" /></span><span><strong>{t('goals.editor')}</strong><small>{t('goals.editorHint')}</small></span><span /></div>
+              </section>
+              <section className="imp-card">
+                <h2>{t('alreadyPdf.title')}</h2>
+                <Link className="imp-alt" to="/pdf/import">
+                  <span className="imp-alt-icon"><FiUpload aria-hidden="true" /></span>
+                  <span><strong>{t('alreadyPdf.import')}</strong><small>{t('alreadyPdf.importHint')}</small></span>
+                  <FiArrowRight aria-hidden="true" />
+                </Link>
+                <Link className="imp-alt" to="/pdf/viewer">
+                  <span className="imp-alt-icon"><FiEye aria-hidden="true" /></span>
+                  <span><strong>{t('alreadyPdf.viewer')}</strong><small>{t('alreadyPdf.viewerHint')}</small></span>
+                  <FiArrowRight aria-hidden="true" />
+                </Link>
+              </section>
+            </aside>
+          </div>
+        )}
+
+        {step === 'options' && (
+          <div className="imp-review">
+            <section className="imp-card" aria-label={t('list.label')}>
+              <div className="cvt-list-head">
+                <h2>{t('list.count', { count: items.length })}</h2>
+                <button type="button" className="imp-btn imp-btn--sm" onClick={() => inputRef.current?.click()}><FiPlus aria-hidden="true" />{t('actions.add')}</button>
+              </div>
+              {fileList}
+            </section>
+
+            <aside className="imp-card imp-options" aria-label={t('options.title')}>
+              <h2>{t('options.title')}</h2>
+              {convertible.length === 0 ? (
+                <p className="imp-muted">{t('options.nothing')}</p>
+              ) : (
+                <>
+                  <fieldset className="cvt-goal">
+                    <legend>{t('options.goal')}</legend>
+                    <label className={effectiveGoal === 'pdf' ? 'is-active' : ''}>
+                      <input type="radio" name="convert-goal" checked={effectiveGoal === 'pdf'} onChange={() => setGoal('pdf')} />
+                      <span><strong><FiDownload aria-hidden="true" />{t('goals.pdf')}</strong><small>{t('goals.pdfHint')}</small></span>
+                    </label>
+                    <label className={effectiveGoal === 'editor' ? 'is-active' : ''}>
+                      <input type="radio" name="convert-goal" checked={effectiveGoal === 'editor'} disabled={!editorPossible} onChange={() => setGoal('editor')} />
+                      <span><strong><FiLayout aria-hidden="true" />{t('goals.editor')}</strong><small>{editorPossible ? t('goals.editorHint') : t('goals.editorOneFile')}</small></span>
+                    </label>
+                  </fieldset>
+
+                  {hasMarkdown ? (
+                    <details className="cvt-advanced">
+                      <summary>{t('advanced.title')}</summary>
+                      {hasMarkdown && (
+                        <label className="imp-field" htmlFor={assetId}>
+                          <span>{t('advanced.assetBaseUri')}</span>
+                          <input id={assetId} value={assetBaseUri} placeholder="https://example.com/docs/" onChange={event => setAssetBaseUri(event.target.value)} />
+                          <small className="imp-muted">{t('advanced.assetBaseUriHint')}</small>
+                        </label>
+                      )}
+                    </details>
+                  ) : null}
+
+                  {effectiveGoal === 'pdf' && !canRender && <p className="imp-warning"><FiAlertTriangle aria-hidden="true" />{t('errors.renderUnavailable.text')}</p>}
+                  {editorError && <p className="imp-warning" role="alert"><FiAlertTriangle aria-hidden="true" />{editorError}</p>}
+                  <button type="button" className="imp-btn imp-btn--primary imp-btn--lg" onClick={() => void start()} disabled={convertible.length === 0 || (effectiveGoal === 'pdf' && !canRender)}>
+                    <FiArrowRight aria-hidden="true" />
+                    {effectiveGoal === 'editor' ? t('actions.openEditor') : t('actions.convert', { count: convertible.length })}
                   </button>
+                </>
+              )}
+            </aside>
+          </div>
+        )}
 
-                  {isConfig && (
-                    <div className="importer-config-panel">
-                      {fmt.supportsPageSize && (
-                        <>
-                          <div className="importer-config-field">
-                            <label className="importer-config-label" htmlFor={`${fmt.id}-page-size-select`}>
-                              {t('sections.import.config.pageSize')}
-                            </label>
-                            <select
-                              id={`${fmt.id}-page-size-select`}
-                              className="importer-config-select"
-                              value={importSelectedPageSize}
-                              onChange={e => setImportSelectedPageSize(e.target.value)}
-                            >
-                              {PAGE_SIZES.map(p => (
-                                <option key={p.id} value={p.id}>{t(`pageSizes.${p.id}`)}</option>
-                              ))}
-                            </select>
-                          </div>
-
-                          <label className="importer-config-check">
-                            <input
-                              type="checkbox"
-                              checked={includeDiagnostics}
-                              onChange={e => setIncludeDiagnostics(e.target.checked)}
-                            />
-                            <span>{t('sections.import.config.diagnostics')}</span>
-                          </label>
-                          <label className="importer-config-check">
-                            <input
-                              type="checkbox"
-                              checked={includeDebugOverlay}
-                              onChange={e => setIncludeDebugOverlay(e.target.checked)}
-                            />
-                            <span>{t('sections.import.config.debugOverlay')}</span>
-                          </label>
-                          <label className="importer-config-check">
-                            <input
-                              type="checkbox"
-                              checked={includeFallbackLayer}
-                              onChange={e => setIncludeFallbackLayer(e.target.checked)}
-                            />
-                            <span>{t('sections.import.config.fallbackLayer')}</span>
-                          </label>
-                        </>
-                      )}
-
-                      {fmt.supportsAssetBase && (
-                        <div className="importer-config-field">
-                          <label className="importer-config-label" htmlFor={`${fmt.id}-asset-base`}>
-                            {t('sections.import.config.assetBaseUri')}
-                          </label>
-                          <input
-                            id={`${fmt.id}-asset-base`}
-                            className="importer-config-input"
-                            type="url"
-                            inputMode="url"
-                            value={markdownAssetBaseUri}
-                            placeholder="https://cdn.example.com/docs/"
-                            onChange={event => setMarkdownAssetBaseUri(event.target.value)}
-                          />
-                          <span className="importer-config-hint">
-                            {t('sections.import.config.assetBaseUriHint')}
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="importer-config-actions">
-                        <button
-                          className="importer-config-cancel"
-                          onClick={() => setImportConfiguring(null)}
-                        >
-                          {t('sections.import.config.cancel')}
+        {step === 'run' && (
+          <div className={singleResult ? 'cvt-run has-result' : 'cvt-run'}>
+            <section className="imp-card" aria-label={t('list.label')}>
+              <div className="cvt-list-head">
+                <h2>{t('list.count', { count: items.length })}</h2>
+                <small className="imp-muted" aria-live="polite">{t('list.summary', counts)}</small>
+                <span className="imp-row cvt-list-actions">
+                  {running ? (
+                    <button type="button" className="imp-btn imp-btn--sm" onClick={() => { cancelRef.current = true; }}><FiX aria-hidden="true" />{t('actions.cancelRest')}</button>
+                  ) : (
+                    <>
+                      <button type="button" className="imp-btn imp-btn--sm" onClick={() => inputRef.current?.click()}><FiPlus aria-hidden="true" />{t('actions.more')}</button>
+                      {finished.length > 1 && (
+                        <button type="button" className="imp-btn imp-btn--sm imp-btn--primary" onClick={() => finished.forEach((item, index) => window.setTimeout(() => downloadBlob(item.blob!, pdfFileName(item.file)), index * 400))}>
+                          <FiDownload aria-hidden="true" />{t('actions.downloadAll', { count: finished.length })}
                         </button>
-                        <button
-                          className="importer-config-confirm"
-                          onClick={() => handleConfirmImportConfig()}
-                        >
-                          {t('sections.import.config.chooseFile')} <FiChevronRight size={13} />
-                        </button>
-                      </div>
-                    </div>
+                      )}
+                    </>
                   )}
+                </span>
+              </div>
+              {fileList}
+            </section>
+
+            {singleResult && singleResult.blob && (
+              <section className="imp-card cvt-result" aria-labelledby="cvt-result-title">
+                <div className="cvt-preview">
+                  <Suspense fallback={null}><PdfFirstPage blob={singleResult.blob} width={180} onPages={setPreviewPages} /></Suspense>
                 </div>
-              );
-            })}
+                <div className="cvt-result-body">
+                  <h2 id="cvt-result-title"><span className="imp-done-icon" aria-hidden="true"><FiCheck /></span>{t('result.ready', { name: pdfFileName(singleResult.file) })}</h2>
+                  <dl className="cvt-facts">
+                    {previewPages != null && <div><dt>{t('result.pages')}</dt><dd>{previewPages}</dd></div>}
+                    <div><dt>{t('result.size')}</dt><dd>{formatSize(singleResult.blob.size, i18n.language)}</dd></div>
+                  </dl>
+                  <div className="imp-row">
+                    <button type="button" className="imp-btn imp-btn--primary" onClick={() => downloadBlob(singleResult.blob!, pdfFileName(singleResult.file))}><FiDownload aria-hidden="true" />{t('actions.download')}</button>
+                    <button type="button" className="imp-btn" onClick={() => void openViewer(singleResult)}><FiEye aria-hidden="true" />{t('actions.openViewer')}</button>
+                    {singleResult.design && (
+                      <button type="button" className="imp-btn" onClick={() => void openInEditor(singleResult)}><FiLayout aria-hidden="true" />{t('actions.editor')}</button>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
+        )}
 
-          {importError && (
-            <div className="importer-error" role="alert">
-              {importError}
-            </div>
-          )}
-
-          {importStatus && (
-            <div className="importer-status" role="status" aria-live="polite">
-              <span className={importing ? 'importer-status-spinner' : 'importer-status-dot'} />
-              {importStatus}
-            </div>
-          )}
-
-          <input
-            ref={importInputRef}
-            type="file"
-            accept={importAccept}
-            style={{ display: 'none' }}
-            onChange={handleImportFileChange}
-          />
-        </section>
-
-        <section className="importer-section">
-          <header className="importer-section-header">
-            <span className="importer-eyebrow">
-              <FiEye size={14} />
-              {t('sections.ocr.eyebrow')}
-            </span>
-            <h2>{t('sections.ocr.heading')}</h2>
-            <p>{t('sections.ocr.subheading')}</p>
-          </header>
-
-          <div className="importer-config-panel importer-config-panel--standalone">
-            <div className="importer-config-field">
-              <label className="importer-config-label" htmlFor="convert-page-size-select">{t('sections.ocr.pageSize')}</label>
-              <select
-                id="convert-page-size-select"
-                className="importer-config-select"
-                value={ocrPageSize}
-                onChange={e => setOcrPageSize(e.target.value)}
-              >
-                {PAGE_SIZES.map(p => (
-                  <option key={p.id} value={p.id}>{t(`pageSizes.${p.id}`)}</option>
-                ))}
-              </select>
-            </div>
-
-            <div className="importer-config-field">
-              <label className="importer-config-label" htmlFor="convert-layout-select">{t('sections.ocr.layout')}</label>
-              <select
-                id="convert-layout-select"
-                className="importer-config-select"
-                value={ocrLayoutMode}
-                onChange={e => setOcrLayoutMode(e.target.value as 'text-background' | 'text-only')}
-              >
-                <option value="text-background">{t('sections.ocr.layoutFull')}</option>
-                <option value="text-only">{t('sections.ocr.layoutTextOnly')}</option>
-              </select>
-            </div>
-
-            <div className="importer-config-field">
-              <label className="importer-config-label" htmlFor="convert-language-select">{t('sections.ocr.ocrLanguageLabel')}</label>
-              <select
-                id="convert-language-select"
-                className="importer-config-select"
-                multiple
-                size={6}
-                value={ocrLanguages.split('+').filter(Boolean)}
-                onChange={e => {
-                  const codes = Array.from(e.target.selectedOptions, o => o.value);
-                  setOcrLanguages(codes.join('+') || 'eng');
-                }}
-              >
-                {OCR_LANGUAGE_CODES.map(code => (
-                  <option key={code} value={code}>{t(`sections.ocr.ocrLanguages.${code}`)}</option>
-                ))}
-              </select>
-              <span className="importer-config-hint">
-                {t('sections.ocr.ocrLanguageHint')}
-              </span>
-            </div>
-
-            <label className="importer-config-check">
-              <input
-                type="checkbox"
-                checked={enableOcrPreprocessing}
-                onChange={e => setEnableOcrPreprocessing(e.target.checked)}
-              />
-              <span>{t('sections.ocr.preprocessImage')}</span>
-            </label>
-
-            <div className="importer-config-field">
-              <label className="importer-config-label" htmlFor="convert-confidence-input">{t('sections.ocr.lowConfidence')}</label>
-              <input
-                id="convert-confidence-input"
-                className="importer-config-input"
-                type="number"
-                min="0"
-                max="1"
-                step="0.05"
-                value={ocrLowConfidenceThreshold}
-                onChange={e => setOcrLowConfidenceThreshold(Number(e.target.value))}
-              />
-            </div>
-
-            <div className="importer-config-actions">
-              <button
-                className="importer-config-download"
-                style={{ flex: 1 }}
-                onClick={() => ocrInputRef.current?.click()}
-                disabled={converting}
-              >
-                <FiDownload size={13} /> {converting ? t('sections.ocr.converting') : t('sections.ocr.chooseImageAndConvert')}
-              </button>
-            </div>
-          </div>
-
-          {ocrError && (
-            <div className="importer-error" role="alert">
-              {ocrError}
-            </div>
-          )}
-
-          {ocrStatus && (
-            <div className="importer-status" role="status" aria-live="polite">
-              <span className={converting ? 'importer-status-spinner' : 'importer-status-dot'} />
-              {ocrStatus}
-            </div>
-          )}
-
-          <input
-            ref={ocrInputRef}
-            type="file"
-            accept={OCR_ACCEPT}
-            style={{ display: 'none' }}
-            onChange={handleOcrFileChange}
-          />
-        </section>
+        </div>
+        <div id="cvt-panel-images" role="tabpanel" aria-labelledby="cvt-tab-images" hidden={tab !== 'images'}>
+          <ImagesToPdf incoming={incomingImages} />
+        </div>
       </main>
+
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        accept={CONVERTIBLE_ACCEPT}
+        style={{ display: 'none' }}
+        aria-label={t('drop.choose')}
+        onChange={event => { const files = event.target.files ? Array.from(event.target.files) : null; event.target.value = ''; addFiles(files); }}
+      />
     </div>
   );
 };

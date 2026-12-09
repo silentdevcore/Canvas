@@ -4,26 +4,42 @@ import { renderDemoCode, renderReceiptPreview } from './renderers.js';
 function applyFilters() {
   const gallery = document.querySelector('[data-demo-gallery]');
   const search = document.querySelector('[data-demo-search]');
-  const activeCategory = document.querySelector('.pvad-demo-filter.is-active')?.dataset.category || 'All';
+  const activeArea = document.querySelector('.dm-filter[aria-pressed="true"]')?.dataset.area || 'All';
   const query = search.value.trim().toLowerCase();
+  let visible = 0;
 
   Array.from(gallery.children).forEach((card) => {
-    const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
+    const matchesArea = activeArea === 'All' || card.dataset.area === activeArea;
     const matchesSearch = !query || card.dataset.search.includes(query);
-    card.hidden = !(matchesCategory && matchesSearch);
+    card.hidden = !(matchesArea && matchesSearch);
+    if (!card.hidden) visible += 1;
   });
+  document.querySelector('[data-demo-empty]').hidden = visible > 0;
 }
 
+// Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them.
 function bindDemoTabs() {
   const tabs = Array.from(document.querySelectorAll('[data-demo-tab]'));
   const panels = Array.from(document.querySelectorAll('[data-demo-panel]'));
+  const select = (tab) => {
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach((panel) => panel.classList.toggle('is-active', panel.dataset.demoPanel === tab.dataset.demoTab));
+  };
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((item) => item.classList.remove('is-active'));
-      panels.forEach((panel) => panel.classList.remove('is-active'));
-      tab.classList.add('is-active');
-      document.querySelector(`[data-demo-panel="${tab.dataset.demoTab}"]`)?.classList.add('is-active');
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      select(target);
+      target.focus();
     });
   });
 }
@@ -50,23 +66,32 @@ function bindBookingForm() {
     }));
 
     document.querySelector('[data-demo-panel="preview"]').innerHTML = renderReceiptPreview(bookingState);
-    document.querySelector('[data-demo-panel="code"]').innerHTML = renderDemoCode(getActiveDemo());
+    document.querySelector('[data-demo-panel="data"]').innerHTML = renderDemoCode(getActiveDemo());
   });
 }
 
-export function bindDemoInteractions() {
+// Filters and search: bound once per gallery render.
+export function bindGallery() {
   const search = document.querySelector('[data-demo-search]');
-  const filters = Array.from(document.querySelectorAll('[data-category]'));
+  const filters = Array.from(document.querySelectorAll('.dm-filter'));
 
   filters.forEach((button) => {
     button.addEventListener('click', () => {
-      filters.forEach((item) => item.classList.remove('is-active'));
-      button.classList.add('is-active');
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
       applyFilters();
     });
   });
 
   search.addEventListener('input', applyFilters);
+}
+
+// Tabs and the booking form: bound again whenever the selected demo changes.
+export function bindDetail() {
   bindDemoTabs();
   bindBookingForm();
+}
+
+export function bindDemoInteractions() {
+  bindGallery();
+  bindDetail();
 }

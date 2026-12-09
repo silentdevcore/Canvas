@@ -275,24 +275,31 @@ test('Viewer UI completes PDF Trust workflow with synthetic API fixtures', async
   await expect(page.getByTitle('Print')).toBeVisible();
 
   if ((page.viewportSize()?.width ?? 0) <= 680) {
-    await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+    // Phones start with the area sidebar closed.
+    await expect(page.locator('.hub-sidebar')).toHaveClass(/is-collapsed/);
     const viewport = page.viewportSize()!;
     for (const width of [320, viewport.width]) {
       await page.setViewportSize({ ...viewport, width });
       await expect.poll(async () => {
+        // On phones the closed menu is a tab below the header, inside the screen.
         const toggle = await page.locator('.hub-sidebar-toggle').boundingBox();
+        const nav = await page.locator('.pdf-nav').boundingBox();
         const brand = await page.locator('.pdf-nav .pdf-logo').boundingBox();
         const actions = await page.locator('.pdf-nav-actions').boundingBox();
-        return !!toggle && !!brand && !!actions
-          && toggle.x + toggle.width <= brand.x
+        return !!toggle && !!nav && !!brand && !!actions
+          && toggle.y >= nav.y + nav.height
+          && toggle.x >= 0 && toggle.x + toggle.width <= width
           && brand.x + brand.width <= actions.x;
       }).toBe(true);
     }
   }
 
-  await page.getByRole('button', { name: 'PDF Trust' }).click();
+  // The check runs when the PDF opens; the panel shows the verdict, the hash sits in the technical details.
+  await page.locator('.pdfv-rail').getByRole('button', { name: 'PDF Trust' }).click();
   await page.getByRole('button', { name: 'Inspect trust' }).click();
-  await expect(page.getByText('SHA-256 aaaaaaaaaaaaaaaa...')).toBeVisible();
+  await expect(page.locator('.pdfv-verdict')).toBeVisible();
+  await page.locator('.pdfv-technical > summary').click();
+  await expect(page.getByText(`SHA-256 ${'a'.repeat(64)}`)).toBeVisible();
   await captureDocumentationScreenshot(page, testInfo, 'viewer-trust');
 
   await page.getByRole('button', { name: 'Preflight PDF/A' }).click();
@@ -301,20 +308,26 @@ test('Viewer UI completes PDF Trust workflow with synthetic API fixtures', async
   await expect(page.getByText(/selected PDF\/A file was created/i)).toBeVisible();
   await captureDocumentationScreenshot(page, testInfo, 'viewer-compliance');
 
-  await expect(page.getByRole('button', { name: 'Sign PDF' })).toBeVisible();
-  await page.locator('input[type="file"][accept*=".p12"]').setInputFiles({
+  await page.locator('.pdfv-rail').getByRole('button', { name: 'Sign PDF' }).click();
+  const signDialog = page.getByRole('dialog', { name: 'Sign PDF' });
+  await signDialog.locator('input[type="file"][accept*=".p12"]').setInputFiles({
     name: 'synthetic.p12',
     mimeType: 'application/x-pkcs12',
     buffer: Buffer.from('synthetic-certificate'),
   });
-  await page.locator('input[type="password"]').fill('synthetic-password');
-  await page.getByRole('button', { name: 'Sign PDF' }).click();
-  await expect(page.getByText('The signed PDF was created.')).toBeVisible();
+  await signDialog.locator('input[type="password"]').fill('synthetic-password');
+  await signDialog.getByRole('button', { name: 'Next' }).click();
+  await signDialog.getByRole('button', { name: 'Next' }).click();
+  await signDialog.getByRole('button', { name: 'Sign PDF' }).click();
+  await expect(signDialog.getByText('The signed PDF was created.')).toBeVisible();
+  await signDialog.getByRole('button', { name: 'Close' }).click();
   await captureDocumentationScreenshot(page, testInfo, 'viewer-signature');
 
-  await page.getByRole('button', { name: 'Review' }).click();
-  await page.getByRole('button', { name: 'Redact', exact: true }).click();
+  await page.locator('.pdfv-rail').getByRole('button', { name: 'Review' }).click();
+  await page.getByRole('toolbar', { name: 'Annotation tools' }).getByRole('button', { name: 'Redact', exact: true }).click();
   await page.locator('.pdfv-page-stack').click({ position: { x: 120, y: 120 } });
+  // Back to the view tool: on phones the panel folds while a tool is active.
+  await page.getByRole('toolbar', { name: 'Annotation tools' }).getByRole('button', { name: 'View', exact: true }).click();
   await page.getByRole('button', { name: 'Preflight redactions' }).click();
   await expect(page.getByTestId('redaction-report')).toContainText('Preflight');
   await page.getByRole('button', { name: 'Apply redactions' }).click();
@@ -351,13 +364,12 @@ test.describe('live authenticated PDF Trust workflow', () => {
     await dismissProductPanel(page);
     await expect(page.getByTitle('Download')).toBeVisible();
 
-    if ((page.viewportSize()?.width ?? 0) <= 680) {
-      await page.getByRole('button', { name: 'Collapse sidebar' }).click();
-    }
+    // Phones start with the area sidebar closed.
 
-    await page.getByTitle('PDF Trust').click();
-    await page.getByRole('button', { name: 'Inspect trust' }).click();
-    await expect(page.getByText(/SHA-256 [a-f0-9]{16}\.\.\./i)).toBeVisible({ timeout: 30_000 });
+    await page.locator('.pdfv-rail').getByTitle('PDF Trust').click();
+    await expect(page.locator('.pdfv-verdict')).toBeVisible({ timeout: 30_000 });
+    await page.locator('.pdfv-technical > summary').click();
+    await expect(page.getByText(/SHA-256 [a-f0-9]{64}/i)).toBeVisible();
     await testInfo.attach('live-trust-inspection', {
       body: await page.screenshot({ fullPage: false }),
       contentType: 'image/png',

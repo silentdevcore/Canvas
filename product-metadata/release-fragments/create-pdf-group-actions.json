@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-group-actions",
+  "impact": "minor",
+  "components": ["designer", "api"],
+  "category": "improved",
+  "summary": "Group, nest, move, duplicate, reorder, hide, lock, and ungroup PDF elements with atomic undo and inherited group visibility in preview and PDF output.",
+  "breaking": false,
+  "documentation": ["/docs/plans/create-pdf-precision-and-layers.md"]
+}

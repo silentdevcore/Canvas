@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-multi-selection-properties",
+  "impact": "minor",
+  "components": ["designer"],
+  "category": "improved",
+  "summary": "Edit compatible properties across selected PDF elements, see mixed values, and align or distribute elements with a single undo step while respecting locks.",
+  "breaking": false,
+  "documentation": ["/docs/plans/create-pdf-precision-and-layers.md"]
+}

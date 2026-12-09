@@ -1,38 +1,188 @@
 {
-  "toolbar": {
-    "heading": "Plantillas",
-    "count": "{{filtered}} de {{total}}",
-    "searchPlaceholder": "Buscar plantillas…",
+  "page": {
+    "title": "Plantillas",
+    "searchLabel": "Buscar plantillas",
+    "searchPlaceholder": "Buscar en todas las plantillas: nombre, campo, palabra clave",
     "clearSearch": "Borrar búsqueda",
-    "formatFilterLabel": "Filtrar por formato",
-    "format": {
-      "all": "Todos los formatos",
-      "portrait": "Vertical",
-      "landscape": "Horizontal",
-      "square": "Cuadrado",
-      "widescreen": "Panorámico"
-    },
+    "import": "Importar",
+    "blank": "Documento en blanco",
+    "dismiss": "Cerrar"
+  },
+  "views": {
+    "label": "Vistas de plantillas",
+    "overview": "Resumen",
+    "mine": "Mis plantillas",
+    "catalog": "Catálogo",
+    "favorites": "Favoritos"
+  },
+  "recent": {
+    "title": "Editadas recientemente",
+    "subtitle": "Sus plantillas guardadas",
+    "manageAll": "Gestionar todas"
+  },
+  "catalog": {
+    "title": "Catálogo",
+    "count_one": "{{count}} plantilla",
+    "count_other": "{{count}} plantillas",
+    "filteredCount": "{{shown}} de {{total}} plantillas",
     "sortLabel": "Ordenar plantillas",
     "sort": {
-      "default": "Orden predeterminado",
+      "popular": "Recomendadas",
       "alpha": "A – Z",
-      "category": "Por categoría"
+      "group": "Por categoría"
     }
   },
-  "categoryFilter": {
-    "ariaLabel": "Categorías de plantillas"
+  "filters": {
+    "title": "Filtros",
+    "group": "Categoría",
+    "all": "Todas",
+    "format": "Formato",
+    "properties": "Propiedades",
+    "withFormFields": "Con campos de formulario",
+    "rightToLeft": "De derecha a izquierda (árabe)",
+    "multiPage": "Varias páginas",
+    "reset": "Restablecer filtros",
+    "open": "Filtros",
+    "openWithCount": "Filtros ({{count}})",
+    "apply_one": "Mostrar {{count}} plantilla",
+    "apply_other": "Mostrar {{count}} plantillas",
+    "close": "Cerrar filtros"
   },
-  "emptyResults": {
-    "title": "No se encontraron plantillas",
-    "copy": "Prueba con otro término de búsqueda o categoría.",
-    "showAll": "Mostrar todas las plantillas"
+  "formats": {
+    "portrait": "Vertical",
+    "landscape": "Horizontal",
+    "square": "Cuadrado",
+    "widescreen": "Panorámico",
+    "widescreenSize": "16:9",
+    "sized": "{{size}} {{orientation}}"
+  },
+  "groups": {
+    "invoices": "Facturas",
+    "receipts": "Recibos",
+    "proposals": "Ofertas",
+    "contracts": "Contratos",
+    "letters": "Cartas",
+    "reports": "Informes y actas",
+    "forms": "Formularios",
+    "certificates": "Certificados",
+    "cards": "Tarjetas y credenciales",
+    "shipping": "Etiquetas y albaranes",
+    "resumes": "Currículums",
+    "publishing": "Presentaciones y libros",
+    "newsletters": "Boletines y folletos"
   },
   "card": {
-    "useTemplateHover": "Usar plantilla",
-    "useTemplate": "Usar esta plantilla"
+    "preview": "Vista previa",
+    "previewOf": "Vista previa de {{name}}",
+    "use": "Usar",
+    "favoriteAdd": "Añadir {{name}} a favoritos",
+    "favoriteRemove": "Quitar {{name}} de favoritos",
+    "pages_one": "{{count}} página",
+    "pages_other": "{{count}} páginas",
+    "fields_one": "{{count}} campo",
+    "fields_other": "{{count}} campos",
+    "rtl": "RTL"
   },
   "detail": {
     "close": "Cerrar",
-    "useTemplate": "Usar esta plantilla"
+    "pages": "Páginas",
+    "pageLabel": "Página {{page}} de {{count}}",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "facts": {
+      "format": "Formato",
+      "pages": "Páginas",
+      "languages": "Idiomas",
+      "elements": "Elementos"
+    },
+    "formFields_one": "{{count}} campo de formulario",
+    "formFields_other": "{{count}} campos de formulario",
+    "noFormFields": "Sin campos de formulario",
+    "moreFields_one": "y {{count}} más",
+    "moreFields_other": "y {{count}} más",
+    "required": "obligatorio",
+    "fieldTypes": {
+      "field": "Campo de texto",
+      "checkbox": "Casilla",
+      "signature": "Firma",
+      "radio": "Opción",
+      "dropdown": "Lista desplegable",
+      "listbox": "Lista"
+    },
+    "use": "Usar plantilla",
+    "favorite": "Favorito",
+    "favorited": "En favoritos",
+    "openCode": "Abrir como código",
+    "similar": "Plantillas similares"
+  },
+  "favorites": {
+    "emptyTitle": "Aún no hay favoritos",
+    "emptyCopy": "Marque plantillas con la estrella para encontrarlas aquí. Los favoritos se guardan en este navegador."
+  },
+  "empty": {
+    "title": "Ninguna plantilla coincide con estos filtros",
+    "titleQuery": "No hay plantillas para «{{query}}»",
+    "suggestions": "Plantillas similares sin filtros:",
+    "reset": "Restablecer filtros"
+  },
+  "saved": {
+    "filterLabel": "Mostrar plantillas",
+    "active": "Activas",
+    "archived": "Archivadas",
+    "loading": "Cargando sus plantillas…",
+    "retry": "Reintentar",
+    "copyName": "{{name}} (copia)",
+    "revision": "Rev. {{revision}}",
+    "emptyArchived": "No hay plantillas archivadas.",
+    "status": {
+      "draft": "Borrador",
+      "published": "Publicada",
+      "archived": "Archivada"
+    },
+    "columns": {
+      "preview": "Vista previa",
+      "name": "Nombre",
+      "status": "Estado",
+      "revision": "Revisión",
+      "updated": "Modificada",
+      "actions": "Acciones"
+    },
+    "actions": {
+      "open": "Abrir",
+      "openNamed": "Abrir {{name}}",
+      "duplicate": "Duplicar",
+      "duplicateNamed": "Duplicar {{name}}",
+      "rename": "Cambiar nombre",
+      "publish": "Publicar",
+      "archive": "Archivar",
+      "restore": "Restaurar",
+      "more": "Más acciones para {{name}}"
+    },
+    "rename": {
+      "title": "Cambiar nombre de la plantilla",
+      "label": "Nombre",
+      "save": "Guardar",
+      "cancel": "Cancelar"
+    },
+    "empty": {
+      "title": "Sus plantillas aparecen aquí",
+      "copy": "Cada documento se guarda automáticamente. Empiece con una plantilla del catálogo o un documento en blanco.",
+      "browse": "Ver catálogo"
+    },
+    "notice": {
+      "duplicate": "Se creó «{{name}}».",
+      "rename": "Nombre cambiado a «{{name}}».",
+      "publish": "Se publicó «{{name}}».",
+      "archive": "Se archivó «{{name}}».",
+      "restore": "Se restauró «{{name}}»."
+    },
+    "errors": {
+      "offline": "El servicio de plantillas no está disponible.",
+      "loadFailed": "No se pudieron cargar sus plantillas.",
+      "conflict": "«{{name}}» se modificó en otro lugar. La lista se recargó; inténtelo de nuevo.",
+      "forbidden": "Su cuenta no puede realizar esta acción con «{{name}}».",
+      "notFound": "«{{name}}» ya no existe.",
+      "failed": "La acción para «{{name}}» falló."
+    }
   }
 }

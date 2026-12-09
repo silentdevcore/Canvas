@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "choose-and-combine-elements",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/elements",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Wähle Elemente nach ihrer Aufgabe und prüfe, welche Eigenschaften und Ausgabeformate sie unterstützen.",
+    "parts": [
+      {
+        "title": "Element auswählen",
+        "body": "Text, Tabellen, Bilder, Formularfelder und Formen haben unterschiedliche Eigenschaften. Die Referenz verwendet denselben Elementkatalog wie die Anwendung."
+      },
+      {
+        "title": "Eigenschaften bearbeiten",
+        "body": "Position und Größe bestimmen die Platzierung. Inhalt, Stil und Datenbindung ergänzen das Element. Technische Namen wie type, style und binding bleiben in allen Sprachen gleich."
+      },
+      {
+        "title": "Ausgabe prüfen",
+        "body": "Die Formatmatrix beschreibt die Unterstützung im jeweiligen Renderer, nicht deine Kontorechte. JSON-Beispiele und vorhandene C#-Ausschnitte findest du in der Elementansicht."
+      }
+    ]
+  }
+}

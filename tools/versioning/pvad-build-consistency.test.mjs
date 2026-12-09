@@ -136,7 +136,7 @@ test('all shipped frontends emit build information and display the shared versio
     assert.match(source, /pvadBuildInfoPlugin/);
   }
   assert.match(
-    await readFile(resolve(repoRoot, 'websites/shared/footer.js'), 'utf8'),
+    await readFile(resolve(repoRoot, 'websites/shared/siteChrome.js'), 'utf8'),
     /\$\{pvadBrand\.displayName\} \$\{pvadVersion\}/,
   );
   assert.match(

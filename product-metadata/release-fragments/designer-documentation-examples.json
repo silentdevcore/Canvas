@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-documentation-examples",
+  "impact": "minor",
+  "components": ["designer", "documentation"],
+  "category": "improved",
+  "summary": "Explore element properties and JSON or C# examples, preview supported examples as PDF and open them in Designer with permission checks and confirmation before replacing a document.",
+  "breaking": false,
+  "documentation": ["/checklists/Documentation-Redesign.md"]
+}

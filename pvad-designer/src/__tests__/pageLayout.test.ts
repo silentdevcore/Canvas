@@ -129,6 +129,7 @@ describe('per-page layout', () => {
       activeLanguages: ['en', 'de'],
     });
     opened.undo();
-    expect(useEditorStore.getState().currentTemplate).toEqual(previous);
+    // Undo restores editable content while retaining the live server context.
+    expect(useEditorStore.getState().currentTemplate).toEqual({ ...previous, persistence: imported.persistence });
   });
 });

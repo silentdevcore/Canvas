@@ -46,7 +46,10 @@ public sealed partial class AccountMutationContractTests
             .ThenBy(value => value.Method.Name, StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(18, mutations.Length);
+        // Free native-license renewal is the nineteenth authenticated Account mutation.
+        Assert.Equal(19, mutations.Length);
+        Assert.Contains(mutations, mutation => mutation.Controller == typeof(AccountNativeLicensesController) &&
+            mutation.Method.Name == nameof(AccountNativeLicensesController.RenewFree));
         foreach (var mutation in mutations)
         {
             var displayName = $"{mutation.Controller.Name}.{mutation.Method.Name}";

@@ -2,6 +2,8 @@ import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { pvadCommit, pvadVersion } from '../../shared/buildInfo.js';
 import { siteLinks } from '../../shared/siteLinks.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
+import { icon } from '../../shared/siteChrome.js';
 import { getStatusDefinition } from '../../shared/statusPages.ts';
 import pvadReleaseManifest from '../../../product-metadata/pvad-releases.json';
 import { displayDiagnosticCode, displaySystemMessage, presentRelease } from '../../shared/diagnosticPresentation.ts';
@@ -42,6 +44,7 @@ import {
   getAdminUser,
   getAdminUserSessions,
   getAdminUsers,
+  adminOverview,
   login,
   logout,
   revokeAdminUserSession,
@@ -95,24 +98,33 @@ import {
 
 initializeBrowserTelemetry({ application: 'admin' });
 
+import * as nativeLicenseApi from './api.js';
+import { createNativeLicensePage } from './nativeLicenses.js';
+import { createMigrationApprovalsPage } from './migrationApprovals.js';
+const nativeLicenses = createNativeLicensePage(nativeLicenseApi, escapeHtml, () => render());
+const migrationApprovals = createMigrationApprovalsPage(nativeLicenseApi, escapeHtml, () => render());
+
 const app = document.querySelector('#app');
 
+// Admin redesign (checklists/Admin-Redesign.md, decision R): grouped navigation with Feather icons. Decision U: the
+// Settings placeholder stays reachable at /settings but is not offered in the navigation until its API exists.
 const navigation = [
-  { path: '/dashboard', label: 'Dashboard', group: 'Overview' },
-  { path: '/users', label: 'Users', group: 'Identity' },
-  { path: '/organizations', label: 'Organizations', group: 'Identity' },
-  { path: '/roles', label: 'Roles & permissions', group: 'Identity' },
-  { path: '/subscriptions', label: 'Subscriptions', group: 'Commercial' },
-  { path: '/licenses', label: 'Licenses', group: 'Commercial' },
-  { path: '/service-accounts', label: 'Service accounts', group: 'Access' },
-  { path: '/mail', label: 'Mail delivery', group: 'Operations' },
-  { path: '/audit', label: 'Audit', group: 'Operations' },
-  { path: '/system-status', label: 'System status', group: 'Operations', systemOnly: true },
-  { path: '/settings', label: 'Settings', group: 'Operations' },
-  { path: '/legal', label: 'Legal documents', group: 'Governance', systemOnly: true },
-  { path: '/dependency-compliance', label: 'Dependency compliance', group: 'Governance', systemOnly: true },
-  { path: '/release-notes', label: 'Release notes', group: 'Reference' },
-  { path: '/documentation', label: 'Admin documentation', group: 'Reference' },
+  { path: '/dashboard', label: 'Dashboard', group: '', icon: 'home' },
+  { path: '/users', label: 'Users', group: 'Identity', icon: 'users' },
+  { path: '/organizations', label: 'Organizations', group: 'Identity', icon: 'layout' },
+  { path: '/roles', label: 'Roles & permissions', group: 'Identity', icon: 'shield' },
+  { path: '/subscriptions', label: 'Subscriptions', group: 'Commercial', icon: 'card' },
+  { path: '/licenses', label: 'Licenses', group: 'Commercial', icon: 'award' },
+  { path: '/native-licenses', label: 'Native library licenses', group: 'Commercial', icon: 'file', systemOnly: true },
+  { path: '/migration-approvals', label: 'Migration approvals', group: 'Commercial', icon: 'repeat', systemOnly: true },
+  { path: '/service-accounts', label: 'Service accounts', group: 'Access', icon: 'key' },
+  { path: '/mail', label: 'Mail delivery', group: 'Operations', icon: 'mail' },
+  { path: '/audit', label: 'Audit', group: 'Operations', icon: 'clock' },
+  { path: '/system-status', label: 'System status', group: 'Operations', icon: 'server', systemOnly: true },
+  { path: '/legal', label: 'Legal documents', group: 'Governance', icon: 'book', systemOnly: true },
+  { path: '/dependency-compliance', label: 'Dependency compliance', group: 'Governance', icon: 'check', systemOnly: true },
+  { path: '/release-notes', label: 'Release notes', group: 'Reference', icon: 'file' },
+  { path: '/documentation', label: 'Admin documentation', group: 'Reference', icon: 'help' },
 ];
 
 const releaseChangeCategories = [
@@ -275,8 +287,7 @@ function renderLogin() {
   app.innerHTML = `
     <main class="admin-login-shell">
       <section class="admin-login-brand" aria-label="PVADE">
-        <div class="admin-brand-mark">PVADE</div>
-        <p class="pvad-kicker">PVADE</p>
+        ${pvadeLogo({ background: 'dark', alt: 'PVADE', className: 'admin-brand-logo' })}
         <h1>Administration</h1>
         <p>Secure access for authorized PVADE operators and organization administrators.</p>
         <dl class="admin-login-context">
@@ -325,8 +336,8 @@ function publicActionPage(kind) {
   return `
     <main class="admin-public-shell">
       <form class="admin-login-form admin-public-form" id="public-action-form">
-        <div class="admin-brand-mark">PVADE</div>
-        <div><p class="pvad-kicker">PVADE</p><h1>${title}</h1></div>
+        ${pvadeLogo({ alt: 'PVADE', className: 'admin-brand-logo' })}
+        <div><p class="pvad-kicker">Administration</p><h1>${title}</h1></div>
         <div class="admin-alert admin-alert--error" id="public-action-error" hidden></div>
         <div class="admin-alert admin-alert--success" id="public-action-success" hidden></div>
         ${emailChange ? `<p>Confirm the new email address for your PVADE account.</p><input name="token" type="hidden" value="${escapeHtml(token)}">` : resetRequest ? `
@@ -403,17 +414,32 @@ async function handleLogin(event) {
   }
 }
 
+// Create forms (decision T): the list comes first; each create form is a collapsible panel. Its open state survives
+// re-renders (a half-filled form never closes by itself), and #create in the address opens it, e.g. from the dashboard.
+const openCreatePanels = new Set();
+function createPanelOpen(key) {
+  if (location.hash === '#create') {
+    openCreatePanels.add(key);
+    // Consumed: the next visit with #create (e.g. the same quick action again) opens the form again.
+    history.replaceState(history.state, '', `${location.pathname}${location.search}`);
+  }
+  return openCreatePanels.has(key) ? ' open' : '';
+}
+document.addEventListener('toggle', (event) => {
+  const key = event.target?.dataset?.createPanel;
+  if (!key) return;
+  if (event.target.open) openCreatePanels.add(key); else openCreatePanels.delete(key);
+}, true);
+
 function renderNavigation() {
   const visibleNavigation = navigation.filter((item) =>
     !item.systemOnly || isSystemAdministrator());
   const groups = [...new Set(visibleNavigation.map((item) => item.group))];
   return groups.map((group) => `
     <div class="admin-nav-group">
-      <span>${group}</span>
+      ${group ? `<span>${group}</span>` : ''}
       ${visibleNavigation.filter((item) => item.group === group).map((item) => `
-        <a href="${item.path}" ${location.pathname === item.path || location.pathname.startsWith(`${item.path}/`) ? 'aria-current="page"' : ''}>
-          ${item.label}
-        </a>
+        <a href="${item.path}" ${location.pathname === item.path || location.pathname.startsWith(`${item.path}/`) ? 'aria-current="page"' : ''}>${icon(item.icon, 17)}<span>${item.label}</span></a>
       `).join('')}
     </div>
   `).join('');
@@ -424,36 +450,54 @@ function renderShell(content, title) {
     (organization) => organization.id === state.user.activeOrganizationId) || state.user.organizations?.[0];
 
   document.title = `${title} | PVADE Admin`;
+  const initials = (state.user.displayName || state.user.email || '?').trim().split(/\s+/).filter(Boolean)
+    .map((part, index, parts) => (index === 0 || index === parts.length - 1 ? part[0] : '')).join('').slice(0, 2).toUpperCase();
+  const roleLine = state.user.roles?.[0] || state.user.email;
+  // F-03 (checklists/Websites-Review-AI-Handoff.md): a re-render while the phone menu is open keeps it open (state,
+  // ARIA, inert, scroll lock together); focus stays in the menu only if it was there.
+  const menuWasOpen = document.body.classList.contains('admin-nav-open') && window.matchMedia?.('(max-width: 900px)').matches;
+  const focusWasInMenu = Boolean(document.activeElement?.closest?.('#admin-sidebar'));
   app.innerHTML = `
     <a class="admin-skip-link" href="#admin-content">Skip to content</a>
     <div class="admin-app-shell">
+      <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
       <aside class="admin-sidebar" id="admin-sidebar">
         <div class="admin-sidebar-brand">
-          <span class="admin-brand-mark">PVADE</span>
-          <span><strong>PVADE</strong><small>Administration</small></span>
+          ${pvadeLogo({ background: 'dark', alt: 'PVADE', className: 'admin-brand-logo' })}
+          <span><strong>Administration</strong></span>
         </div>
+        <div class="admin-sidebar-org"><strong>${escapeHtml(activeOrganization?.name || 'System scope')}</strong><span>Active organization</span></div>
         <nav class="admin-navigation" aria-label="Administration">${renderNavigation()}</nav>
         <div class="admin-sidebar-footer">
-          <span>Signed in as</span>
-          <strong>${escapeHtml(state.user.displayName)}</strong>
-          <small>${escapeHtml(state.user.email)}</small>
+          <div class="admin-user">
+            <span class="admin-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+            <span class="admin-user__text"><strong>${escapeHtml(state.user.displayName)}</strong><small>${escapeHtml(roleLine)}</small></span>
+          </div>
+          <button class="admin-signout" id="signout-button" type="button">${icon('logout', 16)} Sign out</button>
           <small title="Commit ${escapeHtml(pvadCommit)}">PVADE ${escapeHtml(pvadVersion)}</small>
         </div>
       </aside>
       <div class="admin-workspace">
         <header class="admin-topbar">
-          <button class="admin-menu-button" id="menu-button" type="button" aria-controls="admin-sidebar" aria-expanded="false">Menu</button>
+          <span class="admin-topbar-brand">${pvadeLogo({ background: 'dark', alt: 'PVADE', className: 'admin-brand-logo' })}</span>
+          <span class="admin-console-chip">Operator console</span>
           <div class="admin-org-context">
             <span>Organization</span>
             <strong>${escapeHtml(activeOrganization?.name || 'System scope')}</strong>
           </div>
-          <button class="admin-signout" id="signout-button" type="button">Sign out</button>
+          <nav class="admin-topbar-links" aria-label="Help and account">
+            <a href="/documentation">${icon('help', 16)}<span>Admin documentation</span></a>
+            <a href="${siteLinks.account}">${icon('external', 16)}<span>Account</span></a>
+          </nav>
+          <button class="admin-menu-button" id="menu-button" type="button" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Menu">${icon('menu', 22)}</button>
         </header>
         ${state.connection.offline ? `<div class="admin-connection-banner" role="status"><div><strong>API unavailable</strong><span>Showing the last loaded data. It may be stale.</span></div><button id="admin-retry-connection" type="button">Retry</button></div>` : ''}
         <main class="admin-content" id="admin-content" tabindex="-1">${content}</main>
       </div>
     </div>
   `;
+
+  setAdminSidebarOpen(Boolean(menuWasOpen), false, focusWasInMenu);
 
   const statusHeading = app.querySelector('[data-status-key] h1');
   if (statusHeading) {
@@ -464,28 +508,154 @@ function renderShell(content, title) {
   bindShellEvents();
 }
 
+// Dashboard (checklists/Admin-Redesign.md, decision S1): the operational picture instead of the former internal
+// implementation status. Every figure comes from an existing Admin endpoint; one that cannot be read (no permission,
+// unavailable) is left out, never shown as zero.
+// F-01 (checklists/Websites-Review-AI-Handoff.md): the cache belongs to one user, organization and role set. Any
+// other context, a sign-out or an expired session clears it, and an answer that arrives after such a change (its
+// generation no longer matches) is dropped instead of restoring old figures.
+const overview = { loading: false, loadedAt: 0, data: {}, failed: [], context: '', generation: 0 };
+
+// V-02 (checklists/Websites-Review-AI-Handoff.md): missing rights (403), a missing record (404) or an expired session
+// (401, handled by the session flow) hide a figure silently; every other failure (API unreachable, server error) is a
+// technical failure that the dashboard names, with a retry. A failed read is never shown as 0.
+const overviewLabels = {
+  users: 'Users', organizations: 'Organizations', subscriptions: 'Subscriptions', activeSubscriptions: 'Subscriptions',
+  trials: 'Trials', failedMail: 'Mail delivery', undeliverableMail: 'Mail delivery', recentAudit: 'Recent activity',
+  pendingApprovals: 'Migration approvals', systemHealth: 'System status',
+};
+const isTechnicalFailure = (error) => ![401, 403, 404].includes(error?.status);
+
+function overviewContext(user = state.user) {
+  return user ? `${user.id}|${user.activeOrganizationId ?? ''}|${[...(user.roles ?? [])].sort().join(',')}` : '';
+}
+
+function resetOverview() {
+  overview.generation += 1;
+  Object.assign(overview, { loading: false, loadedAt: 0, data: {}, failed: [], context: '' });
+}
+
+async function loadOverview() {
+  if (overview.loading) return;
+  const generation = overview.generation;
+  const context = overviewContext();
+  overview.loading = true;
+  overview.context = context;
+  const system = isSystemAdministrator();
+  const reads = {
+    users: adminOverview.users, organizations: adminOverview.organizations, subscriptions: adminOverview.subscriptions,
+    activeSubscriptions: adminOverview.activeSubscriptions, trials: adminOverview.trials, failedMail: adminOverview.failedMail,
+    undeliverableMail: adminOverview.undeliverableMail, recentAudit: adminOverview.recentAudit,
+    ...(system ? { pendingApprovals: adminOverview.pendingApprovals, systemHealth: adminOverview.systemHealth } : {}),
+  };
+  const failed = [];
+  const entries = await Promise.all(Object.entries(reads).map(async ([key, read]) => {
+    try { return [key, await read()]; } catch (error) {
+      if (isTechnicalFailure(error)) failed.push(key);
+      return [key, null];
+    }
+  }));
+  if (generation !== overview.generation || context !== overviewContext()) return;
+  overview.data = Object.fromEntries(entries);
+  overview.failed = failed;
+  overview.loading = false;
+  overview.loadedAt = Date.now();
+  if (location.pathname !== '/dashboard') return;
+  const retryHadFocus = document.activeElement?.id === 'admin-overview-retry';
+  render();
+  if (retryHadFocus) {
+    // Keep the keyboard position: back on Retry if reads still fail, otherwise on the page heading.
+    const target = document.querySelector('#admin-overview-retry') || document.querySelector('.admin-page-header h1');
+    if (target && !target.matches('button')) target.setAttribute('tabindex', '-1');
+    target?.focus();
+  }
+}
+
+// Retry reads again for the current user and organization; the generation/context guard of loadOverview applies, so
+// an answer that arrives after a switch or sign-out is still dropped. Figures already shown stay until it returns.
+function retryOverview() {
+  if (overview.loading) return;
+  if (overview.context && overview.context !== overviewContext()) resetOverview();
+  void loadOverview();
+  render();
+  document.querySelector('#admin-overview-retry')?.focus();
+}
+
 function dashboardPage() {
-  const organizations = state.user.organizations?.length || 0;
+  if (overview.context && overview.context !== overviewContext()) resetOverview();
+  if (!overview.loading && Date.now() - overview.loadedAt > 60_000) void loadOverview();
+  const system = isSystemAdministrator();
+  // System-wide figures are shown only to a current System Administrator, whatever the cache holds.
+  const data = system ? overview.data : { ...overview.data, pendingApprovals: null, systemHealth: null };
+  const activeOrganization = state.user.organizations?.find((organization) => organization.id === state.user.activeOrganizationId)
+    || state.user.organizations?.[0];
+  const total = (value) => (value && typeof value.total === 'number' ? value.total : null);
+  const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  // F-04: only trials ending between now and 14 days from now count; an incomplete read shows no number.
+  const now = Date.now();
+  const soon = now + 14 * 86_400_000;
+  const trialsEnding = data.trials?.complete && Array.isArray(data.trials.items)
+    ? data.trials.items.filter((item) => {
+      const end = item.trialEndsAt ? new Date(item.trialEndsAt).getTime() : Number.NaN;
+      return Number.isFinite(end) && end >= now && end <= soon;
+    }).length : null;
+  const failed = total(data.failedMail);
+  const undeliverable = total(data.undeliverableMail);
+  // R-02: the sum is shown only when both parts were read; a missing part is unknown, never 0.
+  const mailProblems = failed === null || undeliverable === null ? null : failed + undeliverable;
+  const approvals = Array.isArray(data.pendingApprovals) ? data.pendingApprovals.length
+    : Array.isArray(data.pendingApprovals?.items) ? data.pendingApprovals.items.length : null;
+  const healthClass = ({ Healthy: 'admin-status--ready', Degraded: 'admin-status--planned', Unhealthy: 'admin-status--inactive' })[data.systemHealth?.status] || 'admin-status--neutral';
+
+  const metrics = [
+    ['Users', total(data.users), null, '/users'],
+    ['Organizations', total(data.organizations), null, '/organizations'],
+    ['Subscriptions', total(data.subscriptions), total(data.activeSubscriptions) === null ? null : `${total(data.activeSubscriptions)} active`, '/subscriptions'],
+    ['Mail delivery problems', mailProblems, 'failed or undeliverable', '/mail'],
+  ].filter(([, value]) => value !== null);
+  const attention = [
+    approvals === null ? null : ['repeat', 'Migration approvals waiting', String(approvals), '/migration-approvals', approvals > 0 ? 'warn' : ''],
+    trialsEnding === null ? null : ['clock', 'Trials ending in the next 14 days', String(trialsEnding), '/subscriptions', trialsEnding > 0 ? 'warn' : ''],
+    mailProblems === null ? null : ['mail', 'Mail deliveries failed or undeliverable', String(mailProblems), '/mail', mailProblems > 0 ? 'bad' : ''],
+    data.systemHealth?.status ? ['server', 'System status', `<span class="admin-status ${healthClass}">${escapeHtml(data.systemHealth.status)}</span>`, '/system-status', ''] : null,
+  ].filter(Boolean);
+  const auditItems = Array.isArray(data.recentAudit?.items) ? data.recentAudit.items.slice(0, 5) : null;
+  const actions = [
+    ['/users#create', 'Invite user'],
+    ...(system ? [['/subscriptions#create', 'Create subscription'], ['/licenses#create', 'Issue license']] : []),
+    ['/service-accounts#create', 'Create service account'],
+  ];
+  const waiting = overview.loading && !overview.loadedAt;
+  const failedLabels = [...new Set(overview.failed
+    .filter((key) => system || (key !== 'pendingApprovals' && key !== 'systemHealth'))
+    .map((key) => overviewLabels[key]))];
   return `
     <header class="admin-page-header">
-      <div><p class="pvad-kicker">Overview</p><h1>Dashboard</h1></div>
+      <div><h1>Dashboard</h1><p>${escapeHtml(activeOrganization?.name || 'System scope')} · signed in as ${escapeHtml(state.user.roles?.[0] || state.user.displayName)}</p></div>
       <span class="admin-status admin-status--active">Session active</span>
     </header>
-    <section class="admin-metrics" aria-label="Account overview">
-      <article><span>Organizations</span><strong>${organizations}</strong><small>Available to this session</small></article>
-      <article><span>Assigned roles</span><strong>${state.user.roles.length}</strong><small>${escapeHtml(state.user.roles.join(', '))}</small></article>
-      <article><span>Last login</span><strong>${state.user.lastLoginAt ? new Date(state.user.lastLoginAt).toLocaleDateString() : 'First'}</strong><small>Security-stamp protected</small></article>
-    </section>
-    <section class="admin-section">
-      <div class="admin-section-heading">
-        <div><h2>Administration status</h2><p>Backend foundations currently available to this interface.</p></div>
-      </div>
-      <div class="admin-status-list">
-        <div><strong>Persistent identity</strong><span class="admin-status admin-status--ready">Ready</span><p>PostgreSQL-backed users, roles, and claims.</p></div>
-        <div><strong>Organization context</strong><span class="admin-status admin-status--ready">Ready</span><p>Active memberships are carried in the authenticated session.</p></div>
-        <div><strong>User administration API</strong><span class="admin-status admin-status--ready">Ready</span><p>Tenant-scoped search, status, roles, and audit-protected mutations.</p></div>
-        <div><strong>Mail and recovery</strong><span class="admin-status admin-status--planned">Planned</span><p>Password recovery depends on the transactional mail outbox.</p></div>
-      </div>
+    ${waiting ? '<div class="admin-empty-state"><div class="admin-spinner" aria-hidden="true"></div><p>Loading the overview...</p></div>' : ''}
+    ${failedLabels.length ? `<div class="admin-alert admin-alert--warning admin-overview-failure" role="status">
+      <p>Some figures could not be loaded: ${escapeHtml(failedLabels.join(', '))}. They are hidden, not counted as zero.</p>
+      <button class="pvad-button pvad-button--secondary" id="admin-overview-retry" type="button" ${overview.loading ? 'aria-disabled="true"' : ''}>${overview.loading ? 'Retrying...' : 'Retry'}</button>
+    </div>` : ''}
+    ${metrics.length ? `<section class="admin-metrics admin-overview-metrics" aria-label="Overview">${metrics.map(([label, value, detail, href]) => `
+      <a href="${href}"><span>${label}</span><strong>${value}</strong>${detail ? `<small>${escapeHtml(detail)}</small>` : ''}</a>`).join('')}</section>` : ''}
+    <div class="admin-overview-grid">
+      ${attention.length ? `<section class="admin-section admin-attention" aria-labelledby="admin-attention-title">
+        <div class="admin-section-heading"><h2 id="admin-attention-title">Needs attention</h2></div>
+        <ul>${attention.map(([glyph, label, value, href, tone]) => `
+          <li><a href="${href}"><span class="admin-attention-icon${tone ? ` admin-attention-icon--${tone}` : ''}">${icon(glyph, 16)}</span><span>${label}</span><strong>${value}</strong>${icon('arrow', 15)}</a></li>`).join('')}</ul>
+      </section>` : ''}
+      ${auditItems ? `<section class="admin-section admin-recent-activity" aria-labelledby="admin-activity-title">
+        <div class="admin-section-heading"><h2 id="admin-activity-title">Recent activity</h2></div>
+        ${auditItems.length ? `<ul>${auditItems.map((event) => `<li><time datetime="${escapeHtml(event.createdAt)}">${escapeHtml(formatDate(event.createdAt))}</time><span><strong>${escapeHtml(event.action)}</strong>${event.actorName ? ` · ${escapeHtml(event.actorName)}` : ''}</span></li>`).join('')}</ul>` : '<p class="admin-recent-empty">No audit events yet.</p>'}
+        <a class="admin-recent-link" href="/audit">Open audit log ${icon('arrow', 14)}</a>
+      </section>` : ''}
+    </div>
+    <section class="admin-section admin-quick-actions" aria-labelledby="admin-actions-title">
+      <div class="admin-section-heading"><h2 id="admin-actions-title">Quick actions</h2></div>
+      <div>${actions.map(([href, label]) => `<a class="pvad-button pvad-button--secondary" href="${href}">${icon('plus', 16)} ${label}</a>`).join('')}</div>
     </section>
   `;
 }
@@ -1543,10 +1713,12 @@ async function loadActiveProductAccess() {
 function productAccessMarkup(access, membershipId) {
   if (!access?.subscription) return '<span class="admin-status admin-status--planned">No subscription</span>';
   const assigned = access.seats.some((seat) => seat.membershipId === membershipId && seat.assigned);
-  const products = access.products.length
-    ? access.products.map((product) => `<span>${escapeHtml(product)}</span>`).join('')
-    : '<span>No products</span>';
-  return `<div class="admin-product-access"><div class="admin-role-list">${products}</div><small>${assigned ? 'Seat assigned' : 'No seat assigned'}</small></div>`;
+  // Decision T: a summary per row; the full product list stays available as tooltip and to screen readers.
+  const names = access.products.join(', ');
+  const summary = access.products.length
+    ? `<strong title="${escapeHtml(names)}">${access.products.length} ${access.products.length === 1 ? 'product' : 'products'}<span class="visually-hidden">: ${escapeHtml(names)}</span></strong>`
+    : '<strong>No products</strong>';
+  return `<div class="admin-product-access">${summary}<small>${assigned ? 'Seat assigned' : 'No seat assigned'}</small></div>`;
 }
 
 function userStatus(user) {
@@ -1564,9 +1736,7 @@ function usersPage() {
   const rows = users.items.map((user) => `
     <tr>
       <td><input class="admin-user-select" type="checkbox" value="${user.id}" aria-label="Select ${escapeHtml(user.displayName)}" ${users.selected.includes(user.id) ? 'checked' : ''}></td>
-      <td><a class="admin-user-link" href="/users/${user.id}"><strong>${escapeHtml(user.displayName)}</strong><small>${escapeHtml(user.username)}</small></a></td>
-      <td>${escapeHtml(user.email)}</td>
-      <td>${escapeHtml(users.access?.organizationName || 'Active organization')}</td>
+      <td><a class="admin-user-link" href="/users/${user.id}"><strong>${escapeHtml(user.displayName)}</strong><small>${escapeHtml(user.email)} · ${escapeHtml(user.username)}</small></a></td>
       <td><div class="admin-role-list">${user.roles.length ? user.roles.map((role) => `<span>${escapeHtml(role)}</span>`).join('') : '<span>Unassigned</span>'}</div></td>
       <td>${productAccessMarkup(users.access, user.membershipId)}</td>
       <td><span class="admin-status ${userStatusClass(user)}">${escapeHtml(userStatus(user))}</span></td>
@@ -1579,8 +1749,8 @@ function usersPage() {
       <div><p class="pvad-kicker">Identity</p><h1>Users</h1><p>Manage user status, organization roles, and access within the active tenant.</p></div>
       <span class="admin-record-count">${users.total} ${users.total === 1 ? 'user' : 'users'}</span>
     </header>
-    <details class="admin-section admin-create-panel">
-      <summary>Invite user</summary>
+    <details class="admin-section admin-create-panel" data-create-panel="user"${createPanelOpen('user')}>
+      <summary>${icon('plus', 16)} Invite user</summary>
       <form class="admin-invitation-form" id="user-invitation-form">
         <label class="admin-field"><span>Display name</span><input name="displayName" required maxlength="200"></label>
         <label class="admin-field"><span>Email</span><input name="email" type="email" required></label>
@@ -1613,7 +1783,7 @@ function usersPage() {
       ${users.loading ? '<div class="admin-empty-state"><div class="admin-spinner"></div><p>Loading users...</p></div>' : `
         <div class="admin-table-scroll">
           <table>
-            <thead><tr><th><input id="users-select-page" type="checkbox" aria-label="Select page"></th><th>User</th><th>Email</th><th>Organization</th><th>Roles</th><th>Product access</th><th>Status</th><th>Last login</th></tr></thead>
+            <thead><tr><th><input id="users-select-page" type="checkbox" aria-label="Select page"></th><th>User</th><th>Roles</th><th>Product access</th><th>Status</th><th>Last login</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </div>
@@ -1741,8 +1911,8 @@ function organizationsPage() {
       <span class="admin-record-count">${organizations.total} ${organizations.total === 1 ? 'organization' : 'organizations'}</span>
     </header>
     ${isSystemAdministrator() ? `
-      <details class="admin-section admin-create-panel">
-        <summary>Create organization</summary>
+      <details class="admin-section admin-create-panel" data-create-panel="organization"${createPanelOpen('organization')}>
+        <summary>${icon('plus', 16)} Create organization</summary>
         <form class="admin-inline-form" id="organization-create-form">
           <label class="admin-field"><span>Name</span><input name="name" required maxlength="200"></label>
           <label class="admin-field"><span>Slug</span><input name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="customer-name"></label>
@@ -1879,7 +2049,7 @@ function subscriptionsPage() {
   return `
     <header class="admin-page-header"><div><p class="pvad-kicker">Commercial</p><h1>Subscriptions</h1><p>Manage edition, lifecycle, deployment, seats, and explicit product entitlements independently from application roles.</p></div><span class="admin-record-count">${subscriptions.total} subscriptions</span></header>
     ${subscriptions.error ? `<div class="admin-alert admin-alert--error admin-detail-alert">${escapeHtml(displaySystemMessage(subscriptions.error))}</div>` : ''}
-    ${isSystemAdministrator() ? `<section class="admin-section admin-subscription-create"><div class="admin-section-heading"><h2>Create subscription</h2><p>No prices or quotas are inferred. Select only the capabilities approved for this organization.</p></div><form id="subscription-create-form" class="admin-form-stack"><div class="admin-subscription-fields"><label class="admin-field"><span>Organization</span><select name="organizationId" required><option value="">Select organization</option>${availableOrganizations.map((organization) => `<option value="${organization.id}">${escapeHtml(organization.name)}</option>`).join('')}</select></label><label class="admin-field"><span>Edition</span><select name="edition">${['Free', 'Trial', 'Premium', 'Enterprise'].map((value) => `<option>${value}</option>`).join('')}</select></label><label class="admin-field"><span>Account type</span><select name="accountType"><option value="Company">Company</option><option value="IndividualDeveloper">Individual Developer</option></select></label><label class="admin-field"><span>Status</span><select name="status"><option>Active</option><option>Trialing</option><option>Pending</option></select></label><label class="admin-field"><span>Billing</span><select name="billingPeriod"><option>None</option><option>Monthly</option><option>Annual</option></select></label><label class="admin-field"><span>Deployment</span><select name="deploymentMode"><option>Cloud</option><option>OnPremise</option><option>Hybrid</option></select></label><label class="admin-field"><span>Seat limit</span><input name="seatLimit" type="number" min="1" placeholder="No fixed limit"></label></div><fieldset class="admin-capability-options"><legend>Enabled capabilities</legend>${subscriptionCapabilities.map(([key, label]) => `<label><input type="checkbox" name="capability" value="${key}"><span>${label}</span></label>`).join('')}</fieldset><div class="admin-form-actions"><button class="pvad-button pvad-button--primary" type="submit" ${subscriptions.saving || !availableOrganizations.length ? 'disabled' : ''}>Create subscription</button></div></form></section>` : ''}
+    ${isSystemAdministrator() ? `<details class="admin-section admin-create-panel admin-subscription-create" data-create-panel="subscription"${createPanelOpen('subscription')}><summary>${icon('plus', 16)} Create subscription</summary><div class="admin-section-heading"><h2>Create subscription</h2><p>No prices or quotas are inferred. Select only the capabilities approved for this organization.</p></div><form id="subscription-create-form" class="admin-form-stack"><div class="admin-subscription-fields"><label class="admin-field"><span>Organization</span><select name="organizationId" required><option value="">Select organization</option>${availableOrganizations.map((organization) => `<option value="${organization.id}">${escapeHtml(organization.name)}</option>`).join('')}</select></label><label class="admin-field"><span>Edition</span><select name="edition">${['Free', 'Trial', 'Premium', 'Enterprise'].map((value) => `<option>${value}</option>`).join('')}</select></label><label class="admin-field"><span>Account type</span><select name="accountType"><option value="Company">Company</option><option value="IndividualDeveloper">Individual Developer</option></select></label><label class="admin-field"><span>Status</span><select name="status"><option>Active</option><option>Trialing</option><option>Pending</option></select></label><label class="admin-field"><span>Billing</span><select name="billingPeriod"><option>None</option><option>Monthly</option><option>Annual</option></select></label><label class="admin-field"><span>Deployment</span><select name="deploymentMode"><option>Cloud</option><option>OnPremise</option><option>Hybrid</option></select></label><label class="admin-field"><span>Seat limit</span><input name="seatLimit" type="number" min="1" placeholder="No fixed limit"></label></div><fieldset class="admin-capability-options"><legend>Enabled capabilities</legend>${subscriptionCapabilities.map(([key, label]) => `<label><input type="checkbox" name="capability" value="${key}"><span>${label}</span></label>`).join('')}</fieldset><div class="admin-form-actions"><button class="pvad-button pvad-button--primary" type="submit" ${subscriptions.saving || !availableOrganizations.length ? 'disabled' : ''}>Create subscription</button></div></form></details>` : ''}
     <section class="admin-table-section" aria-busy="${subscriptions.loading}"><form class="admin-table-toolbar" id="subscription-filter-form"><select name="edition" aria-label="Filter edition"><option value="">All editions</option>${['Free', 'Trial', 'Premium', 'Enterprise'].map((value) => `<option ${subscriptions.edition === value ? 'selected' : ''}>${value}</option>`).join('')}</select><select name="status" aria-label="Filter lifecycle"><option value="">All states</option>${['Pending', 'Trialing', 'Active', 'PastDue', 'GracePeriod', 'Suspended', 'Cancelled', 'Expired'].map((value) => `<option ${subscriptions.status === value ? 'selected' : ''}>${value}</option>`).join('')}</select><button type="submit">Apply</button></form>${subscriptions.loading ? '<div class="admin-empty-state"><div class="admin-spinner"></div><p>Loading subscriptions...</p></div>' : `<div class="admin-table-scroll"><table><thead><tr><th>Organization</th><th>Edition</th><th>State</th><th>Deployment</th><th>Seats</th><th>Renewal / expiry</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${subscriptions.items.length ? '' : '<div class="admin-empty-state"><strong>No subscriptions</strong><p>Create the first organization subscription to define licensed capabilities.</p></div>'}<footer class="admin-pagination"><span>Page ${subscriptions.page} of ${totalPages}</span><div><button id="subscription-previous" type="button" ${subscriptions.page <= 1 ? 'disabled' : ''}>Previous</button><button id="subscription-next" type="button" ${subscriptions.page >= totalPages ? 'disabled' : ''}>Next</button></div></footer>`}</section>`;
 }
 
@@ -1912,7 +2082,7 @@ function licensesPage() {
   const rows = licenses.items.map((license) => `<tr><td><a class="admin-user-link" href="/licenses/${license.id}"><strong>${escapeHtml(license.licenseNumber)}</strong><small>${escapeHtml(license.keyId)}</small></a></td><td>${escapeHtml(license.organizationName)}</td><td>${escapeHtml(license.deploymentMode)}</td><td>${license.instanceLimit}</td><td>${escapeHtml(formatDate(license.validUntil))}</td><td><span class="admin-status ${license.status === 'Active' ? 'admin-status--ready' : 'admin-status--inactive'}">${escapeHtml(license.status)}</span></td><td><div class="admin-row-actions"><a data-native href="/api/pvad/v1/admin/licenses/${license.id}/download">Download</a><button class="license-validate" data-license-id="${license.id}" type="button">Validate</button>${isSystemAdministrator() && license.status === 'Active' ? `<button class="license-revoke" data-license-id="${license.id}" type="button">Revoke</button>` : ''}</div></td></tr>`).join('');
   const from = dateInputValue(new Date());
   const until = dateInputValue(new Date(Date.now() + 365 * 86400000));
-  return `<header class="admin-page-header"><div><p class="pvad-kicker">Commercial</p><h1>Offline licenses</h1><p>Issue and verify signed licenses for approved Enterprise On-Premise and Hybrid deployments.</p></div><span class="admin-record-count">${licenses.items.length} licenses</span></header>${licenses.error ? `<div class="admin-alert admin-alert--error admin-detail-alert">${escapeHtml(displaySystemMessage(licenses.error))}</div>` : ''}${licenses.notice ? `<div class="admin-alert admin-detail-alert">${escapeHtml(licenses.notice)}</div>` : ''}${isSystemAdministrator() ? `<section class="admin-section admin-subscription-create"><div class="admin-section-heading"><h2>Issue license</h2><p>Capabilities and limits are copied from the selected subscription into the signed envelope.</p></div><form id="license-issue-form" class="admin-form-stack"><div class="admin-subscription-fields"><label class="admin-field"><span>Subscription</span><select name="subscriptionId" required><option value="">Select Enterprise subscription</option>${eligible.map((item) => `<option value="${item.id}">${escapeHtml(item.organizationName)}</option>`).join('')}</select></label><label class="admin-field"><span>Product version</span><input name="productVersion" value="1.0.0" pattern="[0-9]+\\.[0-9]+(?:\\.[0-9]+)?" required></label><label class="admin-field"><span>Deployment ID</span><input name="deploymentId" maxlength="160" pattern="[A-Za-z0-9][A-Za-z0-9._:-]*" placeholder="customer-production-1" required></label><label class="admin-field"><span>Valid from</span><input name="validFrom" type="datetime-local" value="${from}" required></label><label class="admin-field"><span>Valid until</span><input name="validUntil" type="datetime-local" value="${until}" required></label><label class="admin-field"><span>Instance limit</span><input name="instanceLimit" type="number" min="1" max="1000" value="1" required></label></div><div class="admin-form-actions"><button class="pvad-button pvad-button--primary" type="submit" ${licenses.saving || !eligible.length ? 'disabled' : ''}>Issue signed license</button></div></form></section>` : ''}<section class="admin-table-section" aria-busy="${licenses.loading}">${licenses.loading ? '<div class="admin-empty-state"><div class="admin-spinner"></div><p>Loading licenses...</p></div>' : `<div class="admin-table-scroll"><table><thead><tr><th>License</th><th>Organization</th><th>Deployment</th><th>Instances</th><th>Valid until</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>${rows ? '' : '<div class="admin-empty-state"><strong>No offline licenses</strong><p>Eligible Enterprise subscriptions can receive a signed license.</p></div>'}`}</section>`;
+  return `<header class="admin-page-header"><div><p class="pvad-kicker">Commercial</p><h1>Offline licenses</h1><p>Issue and verify signed licenses for approved Enterprise On-Premise and Hybrid deployments.</p></div><span class="admin-record-count">${licenses.items.length} licenses</span></header>${licenses.error ? `<div class="admin-alert admin-alert--error admin-detail-alert">${escapeHtml(displaySystemMessage(licenses.error))}</div>` : ''}${licenses.notice ? `<div class="admin-alert admin-detail-alert">${escapeHtml(licenses.notice)}</div>` : ''}${isSystemAdministrator() ? `<details class="admin-section admin-create-panel admin-subscription-create" data-create-panel="license"${createPanelOpen('license')}><summary>${icon('plus', 16)} Issue license</summary><div class="admin-section-heading"><h2>Issue license</h2><p>Capabilities and limits are copied from the selected subscription into the signed envelope.</p></div><form id="license-issue-form" class="admin-form-stack"><div class="admin-subscription-fields"><label class="admin-field"><span>Subscription</span><select name="subscriptionId" required><option value="">Select Enterprise subscription</option>${eligible.map((item) => `<option value="${item.id}">${escapeHtml(item.organizationName)}</option>`).join('')}</select></label><label class="admin-field"><span>Product version</span><input name="productVersion" value="1.0.0" pattern="[0-9]+\\.[0-9]+(?:\\.[0-9]+)?" required></label><label class="admin-field"><span>Deployment ID</span><input name="deploymentId" maxlength="160" pattern="[A-Za-z0-9][A-Za-z0-9._:-]*" placeholder="customer-production-1" required></label><label class="admin-field"><span>Valid from</span><input name="validFrom" type="datetime-local" value="${from}" required></label><label class="admin-field"><span>Valid until</span><input name="validUntil" type="datetime-local" value="${until}" required></label><label class="admin-field"><span>Instance limit</span><input name="instanceLimit" type="number" min="1" max="1000" value="1" required></label></div><div class="admin-form-actions"><button class="pvad-button pvad-button--primary" type="submit" ${licenses.saving || !eligible.length ? 'disabled' : ''}>Issue signed license</button></div></form></details>` : ''}<section class="admin-table-section" aria-busy="${licenses.loading}">${licenses.loading ? '<div class="admin-empty-state"><div class="admin-spinner"></div><p>Loading licenses...</p></div>' : `<div class="admin-table-scroll"><table><thead><tr><th>License</th><th>Organization</th><th>Deployment</th><th>Instances</th><th>Valid until</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>${rows ? '' : '<div class="admin-empty-state"><strong>No offline licenses</strong><p>Eligible Enterprise subscriptions can receive a signed license.</p></div>'}`}</section>`;
 }
 
 function licenseDetailPage() {
@@ -1933,7 +2103,7 @@ function serviceAccountsPage() {
     return [accountRow, keyRows, keyForm];
   }).join('');
   const secret = view.secret ? `<section class="admin-section admin-secret-once"><div class="admin-section-heading"><h2>New API key</h2><p>This secret is shown once. Store it in a secret manager before leaving this page.</p></div><code>${escapeHtml(view.secret)}</code><button id="api-key-secret-dismiss" type="button">I have stored the key</button></section>` : '';
-  return `<header class="admin-page-header"><div><p class="pvad-kicker">Access</p><h1>Service accounts</h1><p>Create tenant-bound credentials for SDKs and automation. API keys never receive Admin permissions.</p></div><span class="admin-record-count">${view.items.length} accounts</span></header>${view.error ? `<div class="admin-alert admin-alert--error admin-detail-alert">${escapeHtml(displaySystemMessage(view.error))}</div>` : ''}${secret}<section class="admin-section"><div class="admin-section-heading"><h2>Create service account</h2><p>Use one account per application or deployment so access can be revoked independently.</p></div><form id="service-account-create-form" class="admin-inline-form"><label class="admin-field"><span>Name</span><input name="name" maxlength="160" placeholder="Production integration" required></label><button class="pvad-button pvad-button--primary" type="submit" ${view.saving ? 'disabled' : ''}>Create account</button></form></section><section class="admin-table-section" aria-busy="${view.loading}">${view.loading ? '<div class="admin-empty-state"><div class="admin-spinner"></div><p>Loading service accounts...</p></div>' : `<div class="admin-table-scroll"><table><thead><tr><th>Account / key</th><th>State</th><th>Keys / last used</th><th>Created / expires</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>${rows ? '' : '<div class="admin-empty-state"><strong>No service accounts</strong><p>Create an account before issuing an API key.</p></div>'}`}</section>`;
+  return `<header class="admin-page-header"><div><p class="pvad-kicker">Access</p><h1>Service accounts</h1><p>Create tenant-bound credentials for SDKs and automation. API keys never receive Admin permissions.</p></div><span class="admin-record-count">${view.items.length} accounts</span></header>${view.error ? `<div class="admin-alert admin-alert--error admin-detail-alert">${escapeHtml(displaySystemMessage(view.error))}</div>` : ''}${secret}<details class="admin-section admin-create-panel" data-create-panel="service-account"${createPanelOpen('service-account')}><summary>${icon('plus', 16)} Create service account</summary><div class="admin-section-heading"><h2>Create service account</h2><p>Use one account per application or deployment so access can be revoked independently.</p></div><form id="service-account-create-form" class="admin-inline-form"><label class="admin-field"><span>Name</span><input name="name" maxlength="160" placeholder="Production integration" required></label><button class="pvad-button pvad-button--primary" type="submit" ${view.saving ? 'disabled' : ''}>Create account</button></form></details><section class="admin-table-section" aria-busy="${view.loading}">${view.loading ? '<div class="admin-empty-state"><div class="admin-spinner"></div><p>Loading service accounts...</p></div>' : `<div class="admin-table-scroll"><table><thead><tr><th>Account / key</th><th>State</th><th>Keys / last used</th><th>Created / expires</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>${rows ? '' : '<div class="admin-empty-state"><strong>No service accounts</strong><p>Create an account before issuing an API key.</p></div>'}`}</section>`;
 }
 
 function auditPage() {
@@ -2028,24 +2198,47 @@ function notFoundPage() {
   `;
 }
 
+// Phone menu (decision R): it lies below the top bar; while open, the page behind it is inert, focus starts on the
+// first visible menu item, Escape closes it and returns focus, and widening the window closes it.
+function setAdminSidebarOpen(open, restoreFocus = false, focusMenu = true) {
+  const sidebar = document.querySelector('#admin-sidebar');
+  const menuButton = document.querySelector('#menu-button');
+  if (!open) document.body.classList.remove('admin-nav-open'); // also without a shell (sign-in, public pages)
+  if (!sidebar || !menuButton) return;
+  sidebar.classList.toggle('admin-sidebar--open', open);
+  document.querySelector('#admin-sidebar-backdrop')?.classList.toggle('admin-sidebar-backdrop--visible', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  menuButton.innerHTML = icon(open ? 'close' : 'menu', 22);
+  for (const element of document.querySelectorAll('#admin-content, .admin-skip-link, .admin-connection-banner')) element.toggleAttribute('inert', open);
+  document.body.classList.toggle('admin-nav-open', open);
+  if (open && focusMenu) [...sidebar.querySelectorAll('a[href], button')].find((element) => element.offsetParent !== null)?.focus();
+  else if (restoreFocus) menuButton.focus();
+}
+
+let adminShellListeners = null;
+
 function bindShellEvents() {
-  document.querySelector('#menu-button')?.addEventListener('click', (event) => {
-    const sidebar = document.querySelector('#admin-sidebar');
-    const expanded = sidebar.classList.toggle('admin-sidebar--open');
-    event.currentTarget.setAttribute('aria-expanded', String(expanded));
-  });
+  adminShellListeners?.abort();
+  adminShellListeners = new AbortController();
+  const { signal } = adminShellListeners;
+  document.querySelector('#menu-button')?.addEventListener('click', () => {
+    setAdminSidebarOpen(!document.querySelector('#admin-sidebar')?.classList.contains('admin-sidebar--open'));
+  }, { signal });
+  document.querySelector('#admin-sidebar-backdrop')?.addEventListener('click', () => closeAdminSidebar(true), { signal });
+  window.matchMedia?.('(max-width: 900px)').addEventListener?.('change', (event) => {
+    if (!event.matches) closeAdminSidebar();
+  }, { signal });
   document.querySelector('#signout-button')?.addEventListener('click', handleLogout);
   document.querySelector('#forbidden-signout')?.addEventListener('click', handleLogout);
   document.querySelector('#admin-retry-connection')?.addEventListener('click', () => window.location.reload());
 }
 
 function closeAdminSidebar(restoreFocus = false) {
-  const sidebar = document.querySelector('#admin-sidebar');
-  const menuButton = document.querySelector('#menu-button');
-  if (!sidebar?.classList.contains('admin-sidebar--open')) return;
-  sidebar.classList.remove('admin-sidebar--open');
-  menuButton?.setAttribute('aria-expanded', 'false');
-  if (restoreFocus) menuButton?.focus();
+  // Cleans up whenever any part still says "open" (sidebar, body lock), even if the two disagree.
+  const sidebarOpen = document.querySelector('#admin-sidebar')?.classList.contains('admin-sidebar--open');
+  if (!sidebarOpen && !document.body.classList.contains('admin-nav-open')) return;
+  setAdminSidebarOpen(false, restoreFocus && Boolean(sidebarOpen));
 }
 
 async function loadUsers() {
@@ -2401,6 +2594,7 @@ function bindOrganizationDetailEvents() {
     render();
     try {
       const response = await switchOrganization(state.organizationDetail.id);
+      resetOverview();
       state.user = response.user;
       state.users.loaded = false;
       state.organizationDetail.saving = false;
@@ -3055,12 +3249,18 @@ async function handleLogout(event) {
   try {
     await logout();
   } finally {
+    nativeLicenses.clear();
+    migrationApprovals.clear();
+    resetOverview();
+    closeAdminSidebar();
     state.user = null;
     navigate('/login', true);
   }
 }
 
 function render() {
+  // Pages without the shell never keep the phone menu's scroll lock (F-03).
+  if (!state.user) document.body.classList.remove('admin-nav-open');
   if (state.loading) {
     app.innerHTML = '<main class="admin-loading"><div class="admin-spinner" aria-hidden="true"></div><p>Checking secure session...</p></main>';
     return;
@@ -3117,6 +3317,7 @@ function render() {
 
   if (location.pathname === '/dashboard') {
     renderShell(dashboardPage(), 'Dashboard');
+    document.querySelector('#admin-overview-retry')?.addEventListener('click', retryOverview);
     return;
   }
 
@@ -3140,6 +3341,23 @@ function render() {
     renderShell(dependencyCompliancePage(), 'Dependency compliance');
     bindDependencyComplianceEvents();
     if (!state.dependencyCompliance.loaded && !state.dependencyCompliance.loading) loadDependencyCompliance();
+    return;
+  }
+
+  if (location.pathname === '/migration-approvals') {
+    if (!isSystemAdministrator()) { renderShell(forbiddenPage(), 'Access denied'); return; }
+    renderShell(migrationApprovals.html(), 'Migration approvals');
+    migrationApprovals.bind();
+    migrationApprovals.ensureLoaded();
+    return;
+  }
+
+  if (location.pathname === '/native-licenses') {
+    if (!isSystemAdministrator()) { renderShell(forbiddenPage(), 'Access denied'); return; }
+    nativeLicenses.setContext(state.user.id);
+    renderShell(nativeLicenses.html(), 'Native library licenses');
+    nativeLicenses.bind();
+    nativeLicenses.ensureLoaded();
     return;
   }
 
@@ -3293,6 +3511,10 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('popstate', render);
 window.addEventListener('pvad:session-expired', () => {
   if (!state.user) return;
+  nativeLicenses.clear();
+  migrationApprovals.clear();
+  resetOverview();
+  closeAdminSidebar();
   state.user = null;
   state.notice = 'Your secure session expired or was revoked. Sign in again.';
   navigate('/login', true);

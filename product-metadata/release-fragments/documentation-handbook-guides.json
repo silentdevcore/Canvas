@@ -1,0 +1,15 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "documentation-handbook-guides",
+  "impact": "patch",
+  "components": [
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Read detailed Designer guides in the public handbook in six languages while retaining existing documentation links.",
+  "breaking": false,
+  "documentation": [
+    "/checklists/Documentation-Handbook-Transfer.md",
+    "/checklists/Documentation-Split-and-Maintenance.md"
+  ]
+}

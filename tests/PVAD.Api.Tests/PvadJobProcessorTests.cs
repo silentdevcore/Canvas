@@ -276,7 +276,7 @@ public sealed class PvadJobProcessorTests
 
             context.ChangeTracker.Clear();
             var completed = await context.BackgroundJobs.SingleAsync(value => value.Id == jobId);
-            Assert.Equal(PvadBackgroundJobStatus.Completed, completed.Status);
+            Assert.True(completed.Status == PvadBackgroundJobStatus.Completed, completed.FailureReason);
             Assert.Equal(traceParent, completed.TraceParent);
             Assert.Equal("pvad=integration-test", completed.TraceState);
             Assert.NotNull(completed.ResultObjectId);

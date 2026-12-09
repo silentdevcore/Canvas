@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "designer-workspace",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/editor-overview",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Der Arbeitsbereich verbindet Seiten, Elemente, Ebenen und Eigenschaften. Passe die sichtbaren Panels an deine Aufgabe an.",
+    "parts": [
+      {
+        "title": "Ebenen auswählen und ordnen",
+        "body": "Öffne Ebenen im Panel neben der Seite. Der Baum zeigt das Dokument, gemeinsame Elemente, Seiten und darin Elemente oder Gruppen. Über Ansicht kannst du ausgeblendete Panels wieder einblenden oder die Standardansicht wiederherstellen.",
+        "instructions": "Klappe die gewünschte Seite oder Gruppe auf. Suche nach Namen, wenn du ein Element nicht findest; ein Suchfilter zeigt passende Zweige.\nWähle ein Element im Baum oder auf der Seite. Die Auswahl auf der Seite öffnet die zugehörigen Zweige im Baum.\nWähle weitere Elemente mit Umschalt, Strg oder Cmd im Baum aus. Gruppieren benötigt mindestens zwei Elemente mit demselben Elternknoten und Geltungsbereich.\nNutze Nach vorne oder Nach hinten zum Ändern der Überlagerung. Prüfe danach, welche Inhalte andere verdecken.\nZiehe einen Eintrag im Baum auf eine Gruppe oder nutze Verschieben nach und Einordnen. Das bleibt innerhalb derselben Seite beziehungsweise der gemeinsamen Elemente; eine Gruppe darf sich nicht selbst enthalten.\nEin Ablegen auf einem Element ändert die Reihenfolge im selben Elternzweig; es macht das Element nicht zum Elterncontainer. Area, Circle, Rectangle, Image und Textbox erhalten durch Überlappen auf der Seite keine Kinder."
+      },
+      {
+        "title": "Gruppen, Sichtbarkeit und Sperren",
+        "body": "Eine Gruppe kann weitere Gruppen und Elemente enthalten. Diese bestehende Gruppierung ist von den für später vorgemerkten Elementcontainern getrennt.",
+        "instructions": "Wähle mindestens zwei passende Elemente, gib einen Gruppennamen ein und verwende Gruppieren. Benenne Gruppen so, dass ihr Zweck erkennbar ist.\nWähle die Gruppe und verwende Verschieben nach und Einordnen, um sie in eine andere Gruppe desselben Bereichs zu verschachteln. Prüfe eine mögliche Bestätigung zur Zeichenreihenfolge.\nNutze Auge und Schloss für Sichtbarkeit und Bearbeitungsschutz. Die Zustände einer Gruppe wirken auf ihre Nachfahren; entsperre zuerst eine übergeordnete Gruppe, bevor du ihre Kinder bearbeitest.\nAusblenden entfernt Inhalte aus der PDF-Ausgabe; es löscht sie nicht. Das Ausblenden eines Panels über Ansicht verändert dagegen nur den Arbeitsbereich. Prüfe die PDF-Vorschau.\nEine ausgewählte Gruppe lässt sich verschieben sowie mit Prozentwert und Winkel transformieren. Nicht jede Auswahl unterstützt gemeinsame Transformationen; beachte die Meldung zu interaktiven oder fließenden Elementen.\nGruppierung aufheben behält die enthaltenen Elemente; Gruppe löschen entfernt auch den Inhalt. Nutze Rückgängig oder Wiederholen und prüfe das Ergebnis."
+      },
+      {
+        "title": "Lineale, Hilfslinien und Einrasten",
+        "body": "Lineale beziehen sich auf die Seite und zeigen Werte in der gewählten Dokumenteinheit. Zoom ändert die Darstellung, nicht die gespeicherten Dokumentmaße. Hilfslinien gehören zur jeweiligen Seite und erscheinen nicht als Linien im PDF.",
+        "instructions": "Blende Hilfslinien über Ansicht ein. Ziehe aus einem Lineal eine Hilfslinie auf die Seite und lasse sie an der gewünschten Position los.\nAlternativ öffnest du Hilfslinien in den Seiteneigenschaften und fügst eine horizontale oder vertikale Linie hinzu.\nGib dort eine genaue Position in der angezeigten Einheit ein. Enter oder Verlassen des Feldes übernimmt den Wert; Escape verwirft die Eingabe.\nSperre eine Hilfslinie gegen versehentliches Verschieben. Entsperre sie vor einer Positionsänderung oder dem Löschen.\nEntferne eine entsperrte Hilfslinie mit der Löschaktion oder ziehe sie außerhalb der Seite und lasse los. Escape bricht einen laufenden Ziehvorgang ab.\nNutze intelligentes Einrasten über Ansicht für Ausrichtungshilfen. Alt setzt das Einrasten während des Ziehens aus. Raster und Rastereinrasten werden gesondert in den Seiteneinstellungen konfiguriert; prüfe die endgültigen Werte in den Eigenschaften."
+      }
+    ]
+  }
+}

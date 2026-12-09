@@ -1,4 +1,5 @@
 using PVAD.Migration.Abstractions;
+using PVAD.Licensing;
 using PVAD.Migration.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -6,10 +7,22 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace PVAD.Migration.Pdf.Code.Spire;
 
-public sealed class SpirePdfMigration : CSharpSourceMigration
+/// <summary>Rewrites supported Spire.PDF C# source to native PVAD PDF code.</summary>
+/// <remarks>Requires PDF Code Migration rights for <c>spire-pdf</c>. Conversion does not
+/// execute customer code; review the generated source and unsupported-operation diagnostics.</remarks>
+public sealed class SpirePdfMigration : CSharpSourceMigration, IAdmittedCodeMigration
 {
+    /// <inheritdoc cref="ISourceMigration.Migrate"/>
+    /// <exception cref="PvadLicenseException">Native migration rights for this provider are unavailable.</exception>
     public override MigrationResult Migrate(string sourceCode)
     {
+        using var operation = CodeMigrationAdmission.Begin(PvadLicenseProducts.PdfCodeMigration, "spire-pdf");
+        return ((IAdmittedCodeMigration)this).MigrateAdmitted(sourceCode);
+    }
+
+    MigrationResult IAdmittedCodeMigration.MigrateAdmitted(string sourceCode)
+    {
+        CodeMigrationAdmission.Demand(PvadLicenseProducts.PdfCodeMigration, "spire-pdf");
         if (string.IsNullOrWhiteSpace(sourceCode))
             throw new ArgumentException("Source code cannot be null or empty.", nameof(sourceCode));
 
@@ -164,7 +177,7 @@ public sealed class SpirePdfMigration : CSharpSourceMigration
         Severity = MigrationDiagnosticSeverity.Warning
     };
 
-    private sealed class SpirePdfRewriter : CSharpSyntaxRewriter
+    private sealed class SpirePdfRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly string _documentVariable;
         private readonly string _pageVariable;
@@ -185,6 +198,7 @@ public sealed class SpirePdfMigration : CSharpSourceMigration
             var members = new List<MemberDeclarationSyntax>();
             foreach (var member in node.Members)
             {
+                using var memberLocation = LocateAt(member);
                 if (member is not GlobalStatementSyntax statement)
                 {
                     members.Add(member);

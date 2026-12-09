@@ -1,0 +1,408 @@
+{
+  "sourceSha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a",
+  "articleIds": [
+    "quick-start",
+    "editor-overview",
+    "elements",
+    "data-binding",
+    "import-export",
+    "document-ops",
+    "migrations",
+    "word-features",
+    "json-schema",
+    "csharp-models",
+    "csharp-examples",
+    "json-to-csharp",
+    "rest-api",
+    "ai-codegen",
+    "spreadsheets",
+    "documentation-map"
+  ],
+  "entries": [
+    {
+      "article": "quick-start",
+      "target": "quick-start--heading-1",
+      "title": "Option A — Start from scratch",
+      "text": "Option A — Start from scratch A blank design contains pages and typed elements. Geometry, content and style are element properties; the native project preserves editable state separately from PDF output.",
+      "revealReference": false
+    },
+    {
+      "article": "quick-start",
+      "target": "quick-start--heading-2",
+      "title": "Option B — Start from a template",
+      "text": "Option B — Start from a template A template supplies an existing design structure. Export capabilities and account permissions still apply to its output. Tip: Check the account save status and use Save project in the editor actions menu to download a portable .pvadp file. Use Open project to reopen it. JSON export downloads technical design data locally; it does not replace a native project or confirm that account storage succeeded.",
+      "revealReference": false
+    },
+    {
+      "article": "editor-overview",
+      "target": "editor-overview",
+      "title": "",
+      "text": "Editor Overview Workspace The central page area. Select an element, drag to move it and use its selection handles to resize it. Toolbar Use the Elements panel to insert content and switch to Pages or Layers beside the canvas. The editor toolbar provides undo, redo, view controls and PDF export; its actions menu includes project opening/saving and Find & Replace. Inspector Panel Appears on the right when an element is selected. Edit the properties exposed for the selected element, including geometry, content and style. Available fields depend on the element and document mode. Pages Panel Switch the panel beside the canvas to Pages. Use page controls to add, delete, duplicate or reorder pages, and select a thumbnail to navigate. Shared Elements Elements marked as \"shared\" appear on every page — ideal for headers and footers. Use the shared-element controls when editing content that should appear across pages. Find & Replace Open Find & Replace from the editor actions menu. Supports plain text, case-sensitive, whole-word, and regular expression modes. Import File Open Import in the PDF workspace for supported source files; available formats and actions depend on your permissions. Open native PVADP projects through the editor project action instead. Page Settings Select the page context in the properties panel for page size, orientation and margins. Additional document settings depend on the document mode; use the view menu to show or restore hidden panels. Keyboard Shortcuts Undo/Redo: ⌘Z / ⌘⇧Z · Copy/Paste/Duplicate: ⌘C / ⌘V / ⌘D · Select all: ⌘A · Delete: Del or ⌫ · Deselect: Esc · Move: Arrow keys; Shift+Arrows for larger steps · Zoom: ⌘+ / ⌘– / ⌘0 Layer workflow: open Layers, expand a page and select at least two elements with the same parent and scope before grouping. Drag entries within that page or shared-element scope onto groups to nest them, or use the destination selector and reparent action. Dropping on an element changes the order within its parent branch; overlapping a shape on the canvas does not create parent-child containment. Review paint-order confirmations. Ungroup preserves contents; deleting a group deletes its contents. Document └── Page 1 └── Group A ├── Text └── Group B ├── Circle └── Image Visibility and locks: group states are inherited by descendants. Unlock ancestors before editing children. Hidden content is excluded from PDF output, while hiding a workspace panel only changes the workspace. Review the actual PDF preview; a lock is an editing aid, not document encryption or access control. Precision workflow: rulers display the document unit and follow zoom. Drag guides from a ruler onto the active page, or add horizontal/vertical guides in page properties. Edit a guide position numerically; Enter or blur commits and Escape cancels. Unlock a guide before moving or deleting it; release it outside the page to remove it. Escape cancels an active drag. Guides are page-specific editing aids and are not drawn in the PDF. Enable smart snapping through View; Alt suspends snapping during a drag. Grid snapping is configured separately in page settings. Verify final geometry in properties. Group scale/rotation is available only for supported selections; interactive or flowing elements can prevent a group transform. Element containers such as Area → Circle → Image → Textbox remain a proposal, not an available canvas drag-and-drop feature.",
+      "revealReference": true
+    },
+    {
+      "article": "elements",
+      "target": "elements--heading-1",
+      "title": "Common element properties",
+      "text": "Common element properties Shared by every element type (in addition to the type-specific properties listed per element):",
+      "revealReference": false
+    },
+    {
+      "article": "elements",
+      "target": "elements--heading-2",
+      "title": "Common style keys",
+      "text": "Common style keys Accepted inside the style map; renderers ignore unknown keys.",
+      "revealReference": false
+    },
+    {
+      "article": "elements",
+      "target": "elements--heading-3",
+      "title": "Support matrix",
+      "text": "Support matrix Type ID Name center PDF center Word center HTML center Excel #element- nowrap center ✅ — center ✅ — center ✅ — center ✅ —",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-1",
+      "title": "1. Tokens — {{field}}",
+      "text": "1. Tokens — {{field}} Any text/content may contain {{path.to.field}} placeholders, replaced from the data payload. Dotted paths walk nested objects. // element.content \"Invoice {{invoice.number}} — {{customer.name}}\" // data payload { \"invoice\": { \"number\": \"1001\" }, \"customer\": { \"name\": \"ACME\" } }",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-2",
+      "title": "2. Expressions — element.expression",
+      "text": "2. Expressions — element.expression The expression field is evaluated with the PVADE expression grammar (the same engine on the server and in the live preview). Helpers and operators: $iif(cond, a, b) helper Conditional; short-circuits (b is not evaluated when cond is true). $concat(...) helper Concatenate values into a string. $coalesce(...) helper First non-null argument. $switch(c1, v1, …, default?) helper Multi-branch selection. $sum / $avg / $min / $max aggregate Aggregate over a dataset (or $group); 2nd arg is a field name OR a per-row expression, e.g. $sum(Orders, \"Qty * Price\"). $count / $first / $last aggregate Count / first / last over a dataset. && || ?? == != < <= > >= + - * / % operators Logical (short-circuiting), comparison, and arithmetic operators. \"expression\": \"$iif(total > 1000, $concat(\\\"VIP: \\\", customer), customer)\"",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-3",
+      "title": "3. Repeats & group aggregates — element.repeat",
+      "text": "3. Repeats & group aggregates — element.repeat Bind an element (typically a table or a group band) to a dataset to render it once per row, or once per group. Inside a group, $group is the current group's rows, so a footer total scopes to the group rather than the whole dataset. { \"type\": \"text\", \"expression\": \"$sum($group, \\\"Amount\\\")\", // per-group subtotal \"repeat\": { \"dataPath\": \"Sales\" }, \"style\": { \"groupField\": \"Region\" } // partitions Sales by Region }",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-4",
+      "title": "4. Formats — {{value | format}}",
+      "text": "4. Formats — {{value | format}} A placeholder can carry a format that follows the document language: date , date:dd.MM.yyyy , number , number:2 , currency:EUR , upper , lower . An element's fallbackText replaces a value that cannot be resolved. \"{{invoice.total | currency:EUR}}\" // de: 1.284,50 € en: €1,284.50",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-5",
+      "title": "5. Languages",
+      "text": "5. Languages Translated values are objects keyed by language: { \"de\": \"Beratung\", \"en\": \"Consulting\" } . Each language uses its own value; a missing translation falls back to the document's standard language and is reported. An element can bind differently for one language with dataOverrides . { \"type\": \"text\", \"content\": \"{{product.name}}\", \"dataOverrides\": { \"en\": { \"content\": \"Product: {{product.name | upper}}\" } } } Tables fill their rows from a list with \"repeat\": { \"dataPath\": \"items\", \"rowTemplateMode\": true } : the row after the header is repeated per entry, using the entry's fields ( {{qty}} ).",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-6",
+      "title": "6. Rendering a template with data",
+      "text": "6. Rendering a template with data Render a template saved in the Designer with your data. The payload must be a JSON object; languages renders one PDF per language (a ZIP when there is more than one). Without languages the template's language is used. POST /api/pvad/templates/render/async { \"templateId\": \"offer\", \"languages\": [\"de\", \"en\"], \"payload\": { \"product\": { \"name\": { \"de\": \"Beratung\", \"en\": \"Consulting\" } }, \"total\": 1284.5 } } The job status ( GET /api/pvad/v1/jobs/ {id} ) lists data problems per language in diagnostics.dataIssues — missing , untranslated , type and list — so a value never disappears silently. The synchronous POST /api/pvad/templates/render?templateId=…&languages=de returns the file directly and the number of problems in the X-Pvad-Data-Issues header.",
+      "revealReference": false
+    },
+    {
+      "article": "data-binding",
+      "target": "data-binding--heading-7",
+      "title": "7. Fields and JSON Schema",
+      "text": "7. Fields and JSON Schema The Data sidebar lists the document's fields with a type (text, number, date, yes/no, list, group). Placeholders are checked against these types as well, so a text in a number field is reported as type . Renaming a field there changes every placeholder, condition and sample that uses it. Import JSON Schema takes the fields from a JSON Schema (draft 7 or 2020-12, local $ref s are followed); Export JSON Schema writes the fields as a schema that callers of the render API can validate their payload against. A translated text is written as a value or an object per language: \"title\": { \"anyOf\": [ { \"type\": \"string\" }, { \"type\": \"object\", \"x-pvad-translatable\": true, \"additionalProperties\": { \"type\": \"string\" } } ] } Translated document properties ( Languages ) are available as {{doc.KEY}} in every output format, not only in the PDF. Only real language codes make a translated value: { \"net\": 100, \"vat\": 19 } stays an object. Tip: with Values selected in the status bar, the Designer's preview is rendered by the server with the active sample — the same path as the render API.",
+      "revealReference": false
+    },
+    {
+      "article": "import-export",
+      "target": "import-export--heading-1",
+      "title": "Export formats",
+      "text": "Export formats Use the PDF export action for the final PDF and the available export controls for other formats. JSON export is generated locally. Save project downloads an editable PVADP package through a separate authenticated project endpoint. Account capabilities and permissions determine which actions are available. Format key Output Notes pdf PDF Custom .NET renderer — no external PDF library word DOCX Full OOXML with styles, footnotes, bookmarks, comments, content controls, track changes, and digital signature support odt ODT ODF output with positioned frames; inspect layout and supported features in the target application excel XLSX Excel workbook via ClosedXML; tables map to worksheets html HTML Inline-styled HTML page csv CSV Flat comma-separated values; table elements become rows md Markdown Text-based Markdown output png PNG Page-by-page raster images jpeg JPEG Page-by-page JPEG images tiff TIFF Raster TIFF output; check the response packaging for multiple pages",
+      "revealReference": false
+    },
+    {
+      "article": "import-export",
+      "target": "import-export--heading-2",
+      "title": "Import formats",
+      "text": "Import formats Open Import in the PDF workspace and choose a supported source file. Review the imported content and diagnostics. Use Convert when you need an output file rather than an editable import. Native .pvadp files use Open project in the editor; Spreadsheet projects use .pvads in their own workspace. Extension Source format What is extracted .pdf PDF PVADE importer low-level parser/editor model: page tree, text, vector paths, images, clipping, colors, fonts, and regeneration bridge .docx Word Open XML Paragraphs → Text; tables → Table; inline images → Image; typography from RunProperties; page size from SectionProperties .doc Word 97-2003 binary Pure C# CFBF parser: reads WordDocument stream via FIB offsets; text stacked as paragraphs .odt OpenDocument Text Paragraphs and headings with style resolution; draw:frame images extracted as base64 .svg SVG Dedicated SVG importer maps vector-oriented content into editable PVADE elements where possible .pptx PowerPoint Slides become PVADE pages; text, images, and shapes are mapped into editable elements .png / .jpg / .jpeg / .gif / .webp / .bmp / .tiff Raster image Direct image import creates a single-page design; ImageAnalysis/OCR paths can reconstruct editable text, shapes, and diagnostics API import: You can also call the import endpoints directly — see REST API → Document Operations below. They accept multipart file uploads and return a DesignExportDto JSON object. Account policy versus implementation: role permissions cannot widen account rights, and a policy allowance does not implement a format. Individual imports allow DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX and Markdown; PDF/SVG/image import and image analysis/OCR are denied. HTML/XML import is policy-allowed but not implemented. Individual exports allow PDF, DOCX, ODT and XLSX; PPTX, HTML/XML, Markdown, CSV/TSV, SVG and raster image exports are denied. JSON export and selected PDF/e-invoice read/inspection operations remain undecided, not granted. XLS import/export remain deferred for both account types. Company operations still require the appropriate role, deployed feature and native rights; migrations need separate approval.",
+      "revealReference": false
+    },
+    {
+      "article": "document-ops",
+      "target": "document-ops--heading-1",
+      "title": "Find & Replace",
+      "text": "Find & Replace Open Find & Replace from the editor actions menu, or use the API. Searches all text-bearing elements across all pages and shared elements. // POST /api/pvad/document/find-replace // Request body: { \"design\": { /* DesignExportDto */ }, \"find\": \"Acme Corp\", \"replace\": \"ACME GmbH\", \"caseSensitive\": false, \"wholeWord\": false, \"useRegex\": false } // Response (200 OK): { \"design\": { /* modified DesignExportDto */ }, \"replacementCount\": 4 }",
+      "revealReference": false
+    },
+    {
+      "article": "document-ops",
+      "target": "document-ops--heading-2",
+      "title": "Clone",
+      "text": "Clone Deep-copies a design with fresh IDs. Useful for duplicating a template before making changes. // POST /api/pvad/document/clone { \"design\": { /* DesignExportDto */ }, \"newName\": \"Invoice Copy\" // optional } // Response: DesignExportDto with new id and name",
+      "revealReference": false
+    },
+    {
+      "article": "document-ops",
+      "target": "document-ops--heading-3",
+      "title": "Extract Pages",
+      "text": "Extract Pages Extracts a subset of pages (1-based) into a new standalone design. // POST /api/pvad/document/extract-pages { \"design\": { /* DesignExportDto */ }, \"pageNumbers\": [1, 3], // 1-based page numbers \"newName\": \"Pages 1 & 3\" // optional } // Response: DesignExportDto containing only the requested pages",
+      "revealReference": false
+    },
+    {
+      "article": "document-ops",
+      "target": "document-ops--heading-4",
+      "title": "Digital Signing (DOCX)",
+      "text": "Digital Signing (DOCX) Applies an X.509 / RSA-SHA256 OOXML XML-DSig signature to an existing DOCX file. You need a PFX/P12 certificate file (containing both the certificate and private key). POST https://your-pvad-host.example/api/pvad/document/sign-docx Content-Type: multipart/form-data --boundary Content-Disposition: form-data; name=\"docx\"; filename=\"contract.docx\" [binary DOCX content] --boundary Content-Disposition: form-data; name=\"certificate\"; filename=\"signing.pfx\" [binary PFX content] --boundary Content-Disposition: form-data; name=\"password\" MyPfxPassword123 --boundary-- ────────────────────────────────────────────────────── HTTP/1.1 200 OK Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document Content-Disposition: attachment; filename=\"contract_signed.docx\" [signed DOCX binary] Note: The signature embeds the certificate's public key in _xmlsignatures/sig1.xml inside the DOCX ZIP. Word and LibreOffice will show a \"Signed\" indicator. Signature validity requires the certificate chain to be trusted on the recipient's machine. Saving and conflicts: visual autosave writes the account draft after about two seconds without edits when automatic saving is enabled. Otherwise use the manual save action. Check the actual status; offline, failure and conflict are not saved states. HTTP 409 means a newer server draft exists. Reloading replaces local work, so use the offered local backup first or Save as new for a separate document. A native PVADP project download, local backup and PDF export are separate from account autosave. Versions and publication: after saving, use the visual editor actions menu to create a version or publish with the required permission. Creating a version can reuse an identical current snapshot and does not by itself publish. Publishing the current saved draft creates or reuses its version; it is not public sharing of a local project file. Review conflicts before retrying. PDF inspection entry points: the PDF Viewer trust area separates signature integrity, certificate trust and revocation. Redaction needs preflight, application and verified output; a visible mark alone does not remove content. PDF/A findings refer to a particular profile. PDF/UA metadata alone does not establish accessibility; independent validation and manual checks remain necessary. The Electronic invoice workspace separates structural recognition, business validation and official conformance; inspect both XML and PDF. Signing, applying redaction, compliance conversion and e-invoice creation/validation are denied to individual accounts, while some read/inspection decisions remain open.",
+      "revealReference": false
+    },
+    {
+      "article": "migrations",
+      "target": "migrations--heading-1",
+      "title": "PDF code migration",
+      "text": "PDF code migration Paste C# source written for a supported PDF library and convert deterministic document-generation patterns into PVAD PDF C# code. Unsupported provider APIs stay visible through diagnostics instead of being silently rewritten. Provider family What is migrated Manual areas DevExpress PDF, Syncfusion PDF, iText 7, Aspose.PDF, DsPdf Document/page creation, simple text, lines, rectangles, colors, save/export where deterministic Existing-PDF editing, forms, signatures, advanced layout, compliance IronPDF, ActivePDF PVAD PDF scaffold and save/export paths HTML/CSS/URL/Razor rendering, printer/COM/server workflows Apryse, Foxit, GemBox, Spire, PDFKit.NET, LEADTOOLS, PDFTools Provider-specific safe subsets and diagnostics Rendering/viewer/OCR/conversion, attachments, redaction, low-level editing",
+      "revealReference": false
+    },
+    {
+      "article": "migrations",
+      "target": "migrations--heading-2",
+      "title": "Spreadsheet code migration",
+      "text": "Spreadsheet code migration Paste C# source written for a supported spreadsheet library and convert it into the PVADE spreadsheet API ( PvadWorkbook legacy model). Workbook/worksheet/cell/value/formula/style/save calls are rewritten via Roslyn; charts, pivots, conditional formatting, and data validation stay visible through diagnostics. Library Converter Notes ClosedXML PVAD.Migration.Spreadsheet / historical PVAD.Migration.Spreadsheet.Code.ClosedXml Reference impl; 1-based → 0-based index shift, alignment/fill colour, named ranges EPPlus PVAD.Migration.Spreadsheet / historical PVAD.Migration.Spreadsheet.Code.Epplus Cells[..] indexer → Cell(..), Merge=true → Range(..).Merge(), alignment GemBox.Spreadsheet PVAD.Migration.Spreadsheet / historical PVAD.Migration.Spreadsheet.Code.GemBox Drops SetLicense, already 0-based, Font.Weight → Bold(), alignment Aspose.Cells PVAD.Migration.Spreadsheet / historical PVAD.Migration.Spreadsheet.Code.Aspose PutValue → Value, Worksheets[0] → AddSheet, SetColumnWidth → Column().Width()",
+      "revealReference": false
+    },
+    {
+      "article": "migrations",
+      "target": "migrations--heading-3",
+      "title": "Report-to-design migration",
+      "text": "Report-to-design migration Report converters target editable PVADE design JSON, not raw PDF source. Converted reports can open directly in the visual editor. Input Converter Output DevExpress XtraReport / REPX PVAD.Migration.Report / historical PVAD.Migration.Report.Designer.DevExpress Band-flattened editable PVADE design RDL / RDLC / Syncfusion / Bold Reports PVAD.Migration.Report / historical PVAD.Migration.Report.Designer.Rdl Page, header/footer, textbox, line, rectangle, image, tablix/table, barcode placeholders ActiveReports / GrapeCity RPX PVAD.Migration.Report / historical PVAD.Migration.Report.Designer.Rpx Section-report bands flattened into PVADE elements",
+      "revealReference": false
+    },
+    {
+      "article": "migrations",
+      "target": "migrations--heading-4",
+      "title": "Migration API",
+      "text": "Migration API GET /api/pvad/migration/frameworks POST /api/pvad/migration/convert POST /api/pvad/migration/report-to-design POST /api/pvad/migration/preview Approval workflow: account policy requires manufacturer-admin approval for the exact migration capability/provider. Open the matching migration workspace and request access when offered. pending is not approved; inspect the decision note for approved, declined or cancelled. You may withdraw your own pending request. Approval alone does not bypass role, term or signed provider checks and does not grant another provider.",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-1",
+      "title": "Named Styles",
+      "text": "Named Styles Define reusable paragraph, character, list, and table styles in Page Settings → Named Styles . Styles support inheritance via basedOn and nextStyle . // pageSettings.namedStyles [ { \"id\": \"heading1\", \"name\": \"Heading 1\", \"type\": \"paragraph\", // \"paragraph\" | \"character\" | \"list\" | \"table\" \"basedOn\": \"Normal\", \"nextStyle\": \"Normal\", \"style\": { \"fontSize\": 20, \"fontWeight\": \"bold\", \"color\": \"#1d2939\" } }, { \"id\": \"emphasis\", \"name\": \"Emphasis\", \"type\": \"character\", \"style\": { \"fontStyle\": \"italic\", \"color\": \"#1d6fff\" } } ] // Referencing a style on an element: { \"id\": \"title-1\", \"type\": \"text\", \"styleName\": \"heading1\", // paragraph style \"characterStyle\": \"emphasis\" // character style (inline) }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-2",
+      "title": "Track Changes / Revisions",
+      "text": "Track Changes / Revisions Enable in Page Settings → Track Changes . Per-element revision metadata controls how changes are wrapped in the DOCX output. // pageSettings.trackChanges: true // Per-element revision fields: { \"revisionType\": \"insert\", // \"insert\" | \"delete\" | \"format\" | null \"revisionAuthor\": \"Jane Smith\", \"revisionDate\": \"2026-05-22\", \"revisionId\": \"rev-001\" }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-3",
+      "title": "Document Protection",
+      "text": "Document Protection Enable in Page Settings → Document Protection . Writes <w:documentProtection> to settings.xml . // pageSettings.protection { \"enabled\": true, \"mode\": \"readOnly\", // \"readOnly\" | \"comments\" | \"trackedChanges\" | \"formFields\" \"passwordHash\": \"\" // SHA-512 hash of the password (optional) }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-4",
+      "title": "Custom Document Properties",
+      "text": "Custom Document Properties Add custom metadata in Page Settings → Custom Properties . Properties are written to custom.xml and visible in Word's Document Properties panel. // pageSettings.customProperties [ { \"name\": \"ProjectId\", \"value\": \"PRJ-2026-001\", \"type\": \"text\" }, { \"name\": \"ReviewCount\", \"value\": \"3\", \"type\": \"number\" }, { \"name\": \"Approved\", \"value\": \"true\", \"type\": \"boolean\" }, { \"name\": \"ApprovalDate\", \"value\": \"2026-05-22\", \"type\": \"date\" } ]",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-5",
+      "title": "Footnotes & Endnotes",
+      "text": "Footnotes & Endnotes Add from the Word / DOCX Elements toolbox group. Footnote text appears in a preview box in the editor; in the DOCX export it is placed in footnotes.xml / endnotes.xml with automatic numbering. { \"id\": \"fn-1\", \"type\": \"footnote\", \"x\": 96, \"y\": 720, \"width\": 300, \"height\": 32, \"footnoteText\": \"See ISO 32000-2:2020 for the full PDF specification.\" } { \"id\": \"en-1\", \"type\": \"endnote\", \"x\": 96, \"y\": 760, \"width\": 300, \"height\": 32, \"footnoteText\": \"Published by Adobe Systems, 2020.\" }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-6",
+      "title": "Bookmarks",
+      "text": "Bookmarks { \"id\": \"bm-1\", \"type\": \"bookmark\", \"bookmarkName\": \"section-2\", \"bookmarkTarget\": \"#section-2\" // used for hyperlink cross-references }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-7",
+      "title": "Word Comments",
+      "text": "Word Comments { \"id\": \"cm-1\", \"type\": \"comment\", \"commentText\": \"Please verify this clause with legal.\", \"commentAuthor\": \"Jane Smith\", \"commentDate\": \"2026-05-22\", \"commentId\": \"1\" }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-8",
+      "title": "Content Controls",
+      "text": "Content Controls { \"id\": \"cc-1\", \"type\": \"contentcontrol\", \"contentControlType\": \"richText\", // \"richText\" | \"plainText\" | \"date\" | \"comboBox\" | \"picture\" \"contentControlTitle\": \"Clause Body\", \"contentControlTag\": \"clause-body\", \"contentControlPlaceholder\": \"Enter clause text here…\" }",
+      "revealReference": false
+    },
+    {
+      "article": "word-features",
+      "target": "word-features--heading-9",
+      "title": "Auto-Hyphenation",
+      "text": "Auto-Hyphenation Set autoHyphenation: true on any text or richtext element (Inspector → Word / DOCX section). When any element opts in, <w:autoHyphenation> is also written to the document-level settings.",
+      "revealReference": false
+    },
+    {
+      "article": "json-schema",
+      "target": "json-schema--heading-1",
+      "title": "Full template structure",
+      "text": "Full template structure { \"id\": \"invoice-freelancer\", \"name\": \"Freelancer Invoice\", \"category\": \"invoice\", \"description\": \"Minimal hourly invoice\", \"pages\": [ { \"id\": \"page-1\", \"elements\": [ /* SimpleElement[] — see Elements Reference */ ] }, { \"id\": \"page-2\", \"elements\": [] } ], \"sharedElements\": [ /* Elements placed here appear on every page (e.g. header/footer) */ ], \"pageSettings\": { \"width\": 595, // A4 width in points (1 pt = 1/72 inch) \"height\": 842, // A4 height in points \"unit\": \"pt\", \"orientation\": \"portrait\", \"backgroundColor\": \"#ffffff\", \"backgroundImage\": null, \"margins\": { \"top\": 48, \"right\": 48, \"bottom\": 48, \"left\": 48 }, \"metadata\": { \"title\": \"My Document\", \"author\": \"Jane Smith\", \"subject\": \"\", \"keywords\": \"\" }, \"namedStyles\": [], // NamedStyleDto[] — see Word / DOCX Features \"customProperties\": [], // CustomDocumentPropertyDto[] \"trackChanges\": false, // enables revision wrapping in DOCX \"protection\": { \"enabled\": false, \"mode\": \"readOnly\", // \"readOnly\"|\"comments\"|\"trackedChanges\"|\"formFields\" \"passwordHash\": \"\" } }, \"data\": {} // sample binding data; stored as extension data }",
+      "revealReference": false
+    },
+    {
+      "article": "json-schema",
+      "target": "json-schema--heading-2",
+      "title": "Page settings reference",
+      "text": "Page settings reference Property Type Default Description width number 595 Page width in points. 595 = A4, 612 = US Letter height number 842 Page height in points. 842 = A4, 792 = US Letter unit string \"pt\" Document unit: px, pt, mm, cm or in; use the matching coordinate conventions backgroundColor string? \"#ffffff\" Page background colour (hex) backgroundImage string? null URL or base64 data URI for a background image",
+      "revealReference": false
+    },
+    {
+      "article": "csharp-models",
+      "target": "csharp-models",
+      "title": "",
+      "text": "C# Models Use the actual DTOs from PVAD.Core.Contracts , not copied local model classes. The canonical contract includes pages, elements, layout overrides, guides, layer trees and extension data. Style values use a dictionary; geometry uses floating-point numbers. using PVAD.Core.Contracts; using System.Text.Json; var options = new JsonSerializerOptions(JsonSerializerDefaults.Web); var design = JsonSerializer.Deserialize<DesignExportDto>(json, options) ?? throw new InvalidOperationException(\"Invalid design JSON\"); // PageDto, ElementDto and PageSettingsDto are supplied by PVAD.Core. // Deserialization does not replace server-side validation or grant processing rights.",
+      "revealReference": true
+    },
+    {
+      "article": "csharp-examples",
+      "target": "csharp-examples--heading-1",
+      "title": "Deserializing an exported JSON file",
+      "text": "Deserializing an exported JSON file using PVAD.Core.Contracts; using System.Text.Json; var json = await File.ReadAllTextAsync(\"invoice.json\"); var options = new JsonSerializerOptions(JsonSerializerDefaults.Web); var imported = JsonSerializer.Deserialize<DesignExportDto>(json, options) ?? throw new InvalidOperationException(\"Invalid design JSON\"); if (imported.Pages.Count == 0) throw new InvalidOperationException(\"The design has no pages\"); Console.WriteLine($\"Pages: {imported.Pages.Count}\");",
+      "revealReference": false
+    },
+    {
+      "article": "csharp-examples",
+      "target": "csharp-examples--heading-2",
+      "title": "Building a template programmatically",
+      "text": "Building a template programmatically var template = new DesignExportDto { Id = \"invoice-001\", Name = \"My Invoice\", Category = \"invoice\", PageSettings = new PageSettingsDto { Width = 595, Height = 842, Unit = \"pt\" }, Pages = new List<PageDto> { new PageDto { Id = \"page-1\", Elements = new List<ElementDto> { new ElementDto { Id = \"title-1\", Type = \"text\", X = 72, Y = 72, Width = 360, Height = 48, Content = \"INVOICE\", Style = new Dictionary<string, object> { [\"fontSize\"] = 28, [\"color\"] = \"#1d6fff\", [\"fontWeight\"] = \"bold\" } } } } } };",
+      "revealReference": false
+    },
+    {
+      "article": "csharp-examples",
+      "target": "csharp-examples--heading-3",
+      "title": "Serializing back to JSON",
+      "text": "Serializing back to JSON var exportOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }; var exportedJson = JsonSerializer.Serialize(template, exportOptions); await File.WriteAllTextAsync(\"output.json\", exportedJson);",
+      "revealReference": false
+    },
+    {
+      "article": "csharp-examples",
+      "target": "csharp-examples--heading-4",
+      "title": "Rendering to PDF via PVADE Web API",
+      "text": "Rendering to PDF via PVADE Web API The helper accepts an HttpClient already configured for the deployed API origin and its supported authentication. It does not create a login session. A stored template ID belongs in the query string; the body contains only the data payload. For an unsaved design, use the direct-design request in REST API instead. static async Task<byte[]> RenderStoredTemplateAsync( HttpClient authenticatedClient, string templateId, object data, CancellationToken cancellationToken = default) { var path = \"/api/pvad/templates/render?templateId=\" + Uri.EscapeDataString(templateId); using var content = new StringContent( JsonSerializer.Serialize(data, new JsonSerializerOptions(JsonSerializerDefaults.Web)), System.Text.Encoding.UTF8, \"application/json\"); using var response = await authenticatedClient.PostAsync(path, content, cancellationToken); response.EnsureSuccessStatusCode(); return await response.Content.ReadAsByteArrayAsync(cancellationToken); }",
+      "revealReference": false
+    },
+    {
+      "article": "csharp-examples",
+      "target": "csharp-examples--heading-5",
+      "title": "Iterating elements by type",
+      "text": "Iterating elements by type var textElements = template.Pages.SelectMany(p => p.Elements) .Concat(template.SharedElements).Where(e => e.Type == \"text\").ToList(); var requiredFields = template.Pages.SelectMany(p => p.Elements) .Concat(template.SharedElements) .Where(e => (e.Type is \"field\" or \"checkbox\") && e.Required == true) .Select(e => e.FieldName).ToList(); foreach (var element in textElements) element.Content = element.Content?.Replace(\"{{client}}\", \"Acme GmbH\");",
+      "revealReference": false
+    },
+    {
+      "article": "json-to-csharp",
+      "target": "json-to-csharp--heading-1",
+      "title": "Preserving canonical JSON contracts",
+      "text": "Preserving canonical JSON contracts The DTOs use System.Text.Json attributes for extension data and null handling. Use the same serializer for roundtrips. A different serializer needs an explicit compatibility adapter and tests; renaming properties alone does not preserve unknown fields or nested values. var options = new System.Text.Json.JsonSerializerOptions( System.Text.Json.JsonSerializerDefaults.Web); var design = System.Text.Json.JsonSerializer.Deserialize< PVAD.Core.Contracts.DesignExportDto>(json, options) ?? throw new InvalidOperationException(\"Invalid design JSON\"); var output = System.Text.Json.JsonSerializer.Serialize(design, options); Read-only view versus Code workspace: the visual Designer code view displays JSON and C# but does not edit sources. Use its explicit editing action after successful visual saving to open the saved document’s Code workspace. JSON, C# Model, C# PDF and FromBase64String have independent drafts. Switching tabs does not convert them; code autosave stores only the active language, without applying it to Designer. Convert deliberately: validate or run the source, select the target, inspect diagnostics and accept the generated target draft. documentFidelity describes document preservation; sourcePreservation independently describes preserved, regenerated or lost source structure. An exact document can still lose handwritten comments, variables or control flow. JSON previews directly; changed C# or FromBase64String requires Run again. Results are tied to the exact source that produced them. Review before applying: let visual autosave finish, compare with the current saved template, inspect both full documents and their revisions, then explicitly confirm replacement or cancel. This is not an automatic merge. A successful apply updates template and workspace together. HTTP 409 or a changed execution result invalidates the review; preserve local source before reloading and compare again. Other language drafts are not regenerated by the comparison.",
+      "revealReference": false
+    },
+    {
+      "article": "rest-api",
+      "target": "rest-api--heading-1",
+      "title": "All endpoints",
+      "text": "All endpoints POST /api/pvad/export Export a design to any format. Query: ?format=pdf (required). Body: the raw DesignExportDto, without a design/format/data wrapper. Format key: pdf | word | odt | excel | html | csv | md | png | jpeg | tiff. POST /api/pvad/export/multilanguage Export one document per active language, usually returned as a ZIP when multiple languages are selected. GET /api/pvad/export/formats List supported export formats and their capabilities. POST /api/pvad/document/find-replace Find and replace text across all elements. Body: { design, find, replace, caseSensitive, wholeWord, useRegex }. POST /api/pvad/document/clone Deep-clone a design with new IDs. Body: { design, newName? }. POST /api/pvad/document/extract-pages Extract a page subset. Body: { design, pageNumbers: number[], newName? }. POST /api/pvad/document/sign-docx Apply X.509 digital signature to a DOCX. Multipart: docx file + certificate PFX + optional password. Returns signed DOCX. POST /api/pvad/document/convert-image-to-pdf Convert a raster image to PDF, optionally with OCR/debug parameters. Multipart file upload. POST /api/pvad/document/import-pdf-engine Import PDF through the PVADE importer facade → DesignExportDto. Multipart file upload. POST /api/pvad/document/debug-pdf-engine Return PDF importer diagnostics/debug output for a PDF upload. POST /api/pvad/document/import-docx Import DOCX → DesignExportDto. Multipart file upload. POST /api/pvad/document/import-doc Import Word 97-2003 .doc → DesignExportDto. Multipart file upload. POST /api/pvad/document/import-odt Import ODT → DesignExportDto. Multipart file upload. POST /api/pvad/document/import-image Import raster image (PNG, JPG, GIF, WebP, BMP, TIFF) → DesignExportDto. Creates a single-page design with the image filling the page. POST /api/pvad/document/import-svg Import SVG → DesignExportDto. Multipart file upload. POST /api/pvad/document/import-pptx Import PowerPoint .pptx → DesignExportDto. Multipart file upload. POST /api/pvad/document/import-image-analysis Import raster image through the deterministic image-analysis pipeline → DesignExportDto plus optional diagnostics. GET /api/pvad/migration/frameworks List supported PDF code migration frameworks and their status. POST /api/pvad/migration/convert Convert vendor PDF-generation C# source to PVAD PDF C# with diagnostics. POST /api/pvad/migration/report-to-design Convert XtraReport/REPX/RDL/RPX style report sources to editable DesignExportDto. POST /api/pvad/migration/preview Render migrated PVAD PDF code to a PDF preview. POST /api/pvad/templates/render Query: ?templateId=...; body: the data object. Requires an authorized caller and an accessible stored template. POST /api/pvad/templates/render/async Body: { templateId, payload, templateVersion?, languages? }. Returns 202 and a job ID; poll the versioned job endpoint. POST /api/pvad/templates/render-design Render a raw DesignExportDto to PDF. POST /api/pvad/templates Create and persist a template. GET /api/pvad/templates/{id} Retrieve a template by ID. PUT /api/pvad/templates/{id} Update an existing template. POST /api/pvad/templates/validate Validate a template without rendering. POST /api/pvad/templates/csharp-code-to-pdf Deprecated compatibility endpoint. Requires a Designer cookie session and CSRF; prefer the saved-template Code Workspace execute action. POST /api/pvad/templates/csharp-to-json Deprecated compatibility endpoint for C# Model execution; requires a Designer cookie session and CSRF. POST /api/pvad/templates/csharp-code-to-json Deprecated compatibility endpoint for C# PDF execution; requires a Designer cookie session and CSRF. docs-method docs-method-- This overview is a selected route list, not the complete OpenAPI contract. The older /api/pvad/migration/* routes are compatibility routes; new integrations should use the versioned migration catalog and provider endpoints. The three older C# execution routes are also deprecated. Current saved-template editing and code execution use /api/pvad/v1/designer/templates and /api/pvad/v1/designer/templates/ {templateId} /code-workspace , with endpoint-specific permissions and revision checks.",
+      "revealReference": false
+    },
+    {
+      "article": "rest-api",
+      "target": "rest-api--heading-2",
+      "title": "POST /api/pvad/templates/render-design",
+      "text": "POST /api/pvad/templates/render-design POST /api/pvad/templates/render-design Content-Type: application/json Accept: application/pdf { \"id\": \"invoice-freelancer\", \"name\": \"Freelancer Invoice\", \"category\": \"invoice\", \"pages\": [ { \"id\": \"page-1\", \"elements\": [ { \"id\": \"title-1\", \"type\": \"text\", \"x\": 72, \"y\": 72, \"width\": 360, \"height\": 48, \"content\": \"INVOICE\", \"style\": { \"fontSize\": 28, \"color\": \"#1d6fff\", \"fontWeight\": \"bold\" } } ] } ], \"sharedElements\": [], \"pageSettings\": { \"width\": 595, \"height\": 842, \"unit\": \"pt\" } } ────────────────────────────────────────────────────── HTTP/1.1 200 OK Content-Type: application/pdf Content-Disposition: attachment; filename=\"invoice-freelancer.pdf\" [binary PDF content]",
+      "revealReference": false
+    },
+    {
+      "article": "rest-api",
+      "target": "rest-api--heading-3",
+      "title": "Error responses",
+      "text": "Error responses Check HTTP status before reading a response as a file. Handle 400 for invalid input, 401/403 for authentication or access, 404 for inaccessible or missing resources, 409 for revision conflicts and 415 for unsupported formats where applicable. A code-worker or render failure is not a PDF response. Error bodies vary by endpoint: inspect Content-Type and available code, title, detail or error fields; do not assume every endpoint has the same ProblemDetails shape or display internal exception details.",
+      "revealReference": false
+    },
+    {
+      "article": "rest-api",
+      "target": "rest-api--heading-4",
+      "title": "Use the configured API host",
+      "text": "Use the configured API host Run the existing Web API host rather than copying a minimal Program.cs that omits its authentication, tenant, policy, licensing and worker configuration. Use the repository’s local setup and the selected launch profile; ports and enabled services are configuration-dependent. Production hosting and signing-key provisioning are separate deployment decisions. dotnet run --project PVAD.WebApi/PVAD.WebApi.csproj --launch-profile http",
+      "revealReference": false
+    },
+    {
+      "article": "rest-api",
+      "target": "rest-api--heading-5",
+      "title": "Browser session request",
+      "text": "Browser session request This example runs within a signed-in, same-origin Designer session. The CSRF endpoint returns a request token; it does not sign in the user. Mutating browser requests carry the session cookies, application header and CSRF token. A service-account token is not a substitute for a Designer cookie on endpoints that explicitly require that scheme. Check the endpoint’s authentication and scope requirements before using a server-side client. async function renderDesignInDesigner(design) { const tokenResponse = await fetch('/api/pvad/v1/auth/csrf', { credentials: 'same-origin', headers: { 'X-PVAD-Application': 'designer' } }); if (!tokenResponse.ok) throw new Error('Session or CSRF request failed'); const { token } = await tokenResponse.json(); if (typeof token !== 'string' || !token.trim()) throw new Error('Missing CSRF token'); const response = await fetch('/api/pvad/templates/render-design', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'Accept': 'application/pdf', 'X-PVAD-Application': 'designer', 'X-PVAD-CSRF': token }, body: JSON.stringify(design) }); if (!response.ok) throw new Error('Rendering failed: HTTP ' + response.status); if (!response.headers.get('Content-Type')?.toLowerCase().startsWith('application/pdf')) throw new Error('Expected a PDF response'); return response.blob(); } Need more help? Open a template in the editor, export the JSON, and use it as the starting point for your own integration. auto 0 24px /template Browse templates / Go to home",
+      "revealReference": false
+    },
+    {
+      "article": "ai-codegen",
+      "target": "ai-codegen--heading-1",
+      "title": "Two generation targets",
+      "text": "Two generation targets Declarative design JSON ( DesignExportDto ) — describe pages + elements, POST to the render/export API. Best for templates and data-driven documents. Imperative C# code (PVADP API, with legacy PVAD.Pdf compatibility) — new PdfDocument() → page.DrawText(...) → ToBytes() . Best for programmatic generation and SDK migrations.",
+      "revealReference": false
+    },
+    {
+      "article": "ai-codegen",
+      "target": "ai-codegen--heading-2",
+      "title": "Generate → validate → render",
+      "text": "Generate → validate → render Generate a DesignExportDto (or PVAD PDF C#). Use the per-element catalog above for the exact properties. Validate the JSON against docs/schema/design-export.schema.json (required: id , name , pages ; each element needs id , type , x , y , width , height ). Render: POST /api/pvad/templates/render-design (raw design → PDF) or POST /api/pvad/export (query format=pdf ; raw design body). For C#, use the saved-template Code Workspace execute action. The older C# template endpoints are deprecated compatibility routes and require a Designer session with CSRF.",
+      "revealReference": false
+    },
+    {
+      "article": "ai-codegen",
+      "target": "ai-codegen--heading-3",
+      "title": "Machine-readable resources",
+      "text": "Machine-readable resources llms.txt / llms-full.txt (repo root) — capability map + every element with properties and examples for both surfaces. docs/schema/design-export.schema.json — JSON Schema for design validation. docs/schema/openapi.json — the full HTTP API. pvad-designer/src/docs/elementCatalog.ts — the shared element catalog; generated contracts and published snapshots require their own checks. MCP: a Model Context Protocol server ( tools/PVAD.Mcp ) exposes these as tools/resources — list_elements , get_element_schema , get_example , validate_design , render_preview — so an agent can query and verify without scraping docs.",
+      "revealReference": false
+    },
+    {
+      "article": "spreadsheets",
+      "target": "spreadsheets--heading-1",
+      "title": "Formulas",
+      "text": "Formulas Type a value, or a formula starting with = using standard A1 references — e.g. =SUM(A1:A10) , =IF(B2>0, B2*1.2, 0) . Recalculation is powered by HyperFormula (supported functions and dependency-graph recalculation); edits update dependents live. The formula bar shows the active cell's source; the grid shows the computed result.",
+      "revealReference": false
+    },
+    {
+      "article": "spreadsheets",
+      "target": "spreadsheets--heading-2",
+      "title": "Import & Export",
+      "text": "Import & Export Format Import Export Notes .xlsx center ✅ center ✅ Supported formulas, types, number formats, styles and merges; review roundtrip differences (ClosedXML). .csv center ✅ center ✅ Plain values; export writes the computed values (RFC 4180 quoting). .json center ✅ center ✅ Technical workbook JSON; distinct from a native .pvads project package. Account rights still apply. Use the Spreadsheet import/export actions for supported source and output formats. Native .pvads projects use the separate project-opening and saving actions; they are not JSON files. Format availability depends on account rights and implementation. .ods is not yet supported.",
+      "revealReference": false
+    },
+    {
+      "article": "spreadsheets",
+      "target": "spreadsheets--heading-3",
+      "title": "Backend API & model",
+      "text": "Backend API & model The following are technical API contracts, not account grants. XLS remains deferred for both account types; an existing backend path does not change that policy. CSV/TSV output and JSON export have their own account decisions. POST /api/pvad/spreadsheet/export?format=xlsx|xls|csv|tsv&recalculate= — a SpreadsheetDto workbook → .xlsx (real A1 formulas), legacy .xls (NPOI), or CSV/TSV. POST /api/pvad/spreadsheet/import — multipart .xlsx / .xls / .csv / .tsv → SpreadsheetDto (dispatched by extension; preserves formulas + cached values, types, styles, merges).",
+      "revealReference": false
+    },
+    {
+      "article": "spreadsheets",
+      "target": "spreadsheets--heading-4",
+      "title": "Backend engine (server-side)",
+      "text": "Backend engine (server-side) The backend is authoritative for headless/API callers — it no longer just stores formula strings: POST /api/pvad/spreadsheet/calculate — evaluates formulas server-side (ClosedXML) and writes each computed value back into the model. Chained dependencies resolve; unsupported functions degrade to #ERROR . POST /api/pvad/spreadsheet/render?format=pdf|html|png|jpeg — renders a sheet as a gridlined document (PDF via the PVAD PDF renderer; html/png/jpeg via the standard exporters). POST /api/pvad/spreadsheet/sort and /find-replace — sort a range by a key column; find/replace across text + formula cells. POST /api/pvad/spreadsheet/from-data and /fill — build a workbook from JSON rows (DataTable), or fill a template's {{token}} placeholders from a data object. Supported .xlsx features include page setup, sheet protection, auto-filter, row/column grouping, cell comments/hyperlinks, conditional formatting and data validation. Inspect imported diagnostics and the exported file instead of assuming every source workbook feature survives. The model ( src/Core/PVAD.Core/Contracts/SpreadsheetDto.cs ) is a workbook of sheets of sparse typed cells ( number / text / boolean / date / formula ) with number formats, styles, merges, frozen panes, and defined names — exported/imported by PVAD.Infrastructure.Spreadsheet .",
+      "revealReference": false
+    },
+    {
+      "article": "spreadsheets",
+      "target": "spreadsheets--heading-5",
+      "title": "Workbook JSON (canonical format)",
+      "text": "Workbook JSON (canonical format) Workbook JSON serializes the canonical spreadsheet data model and is separate from the native .pvads project package. It is the camelCase serialization of SpreadsheetDto used by workbook-based endpoints and the editor’s technical JSON export. Other endpoints can require operation-specific wrappers. It is versioned ( schemaVersion , currently \"1.0\" ) and carries an optional $schema URL. A published JSON Schema lives at docs/schema/pvad-workbook.schema.json for editor/tooling validation. The canonical model carries typed values, formulas and cached values, styles, merges and supported workbook settings. Check the actual roundtrip and import diagnostics; this is not a guarantee of preserving every feature of arbitrary Excel files or a replacement for a portable project package. Note: a workbook (spreadsheet) contains multiple sheets . Live editing recalculates client-side (HyperFormula, GPLv3-or-commercial); for headless/API callers /calculate recomputes server-side (ClosedXML). Charts and pivot tables are not yet supported.",
+      "revealReference": false
+    },
+    {
+      "article": "documentation-map",
+      "target": "documentation-map",
+      "title": "",
+      "text": "Documentation Map The in-app docs cover daily product usage. For architecture, extension points, tests, and roadmap details, use the repository documentation below. Topic Document Use it for Architecture ARCHITECTURE.md Project boundaries, dependency direction, importer/migration layers Project inventory PROJECT_SUMMARY.md Current project groups, endpoints, feature inventory, and test groups Extension patterns CONTRIBUTING_RENDERERS.md Adding renderers, file importers, migration providers, report converters, and document operations Testing TESTING.md Test project matrix, commands, CI expectations, and snapshot workflow PDF engine API docs/README.md PVAD PDF usage, options, layout helpers, encryption, forms, diagnostics PDF trust examples docs/guides/PVAD.Pdf-Trust-Generator-Examples.md Generation, signatures, encryption and compliance examples with their limits Native projects docs/native-designer-project-formats.md Portable PVADP and PVADS project contracts and opening workflow Code workspace docs/code-designer-workspace.md Independent drafts, conversion fidelity, comparison and reviewed application Native licensing docs/native-library-licensing.md Activation, term, offline boundaries and renewal Migration coverage docs/guides/PVAD.Unified-Migration-Provider-Coverage.md Provider coverage and limitations; approval remains separate Native license contract: the free native license lasts three calendar months with zero grace at signed expiry. Native signature and term verification can run offline; issuance and renewal require the online account service. Pending issuance is not an active license. Renewal does not widen feature or provider rights. Manufacturer signing keys are distinct from personal PDF certificates. This contract does not make the web Designer offline-capable or set a future paid-launch date.",
+      "revealReference": true
+    }
+  ]
+}

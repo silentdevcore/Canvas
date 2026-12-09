@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "designer-workspace",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/editor-overview",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "L’area di lavoro riunisce pagine, elementi, livelli e proprietà. Mostra i pannelli utili.",
+    "parts": [
+      {
+        "title": "Selezionare e ordinare i livelli",
+        "body": "Apri Livelli accanto alla pagina. L’albero mostra il documento, gli elementi condivisi, le pagine e i relativi elementi o gruppi. Vista permette di mostrare i pannelli nascosti o ripristinare la disposizione predefinita.",
+        "instructions": "Espandi la pagina o il gruppo desiderato. Cerca per nome per mostrare i rami corrispondenti.\nSeleziona un elemento nell’albero o sulla pagina. La selezione sulla pagina rivela i suoi antenati nell’albero.\nAggiungi elementi alla selezione con Maiusc, Ctrl o Cmd nell’albero. Il raggruppamento richiede almeno due elementi con lo stesso genitore e ambito.\nUsa Porta avanti o Porta indietro per cambiare la sovrapposizione. Controlla quali contenuti ne coprono altri.\nTrascina una voce dell’albero su un gruppo oppure usa Sposta in e Riassegna. Lo spostamento rimane nella stessa pagina o tra gli elementi condivisi; un gruppo non può contenere sé stesso.\nIl rilascio su un elemento cambia l’ordine nel ramo genitore, senza renderlo un contenitore genitore. Sovrapporre Area, Circle, Rectangle, Image o Textbox sulla pagina non crea relazioni figlio."
+      },
+      {
+        "title": "Gruppi, visibilità e blocco",
+        "body": "Un gruppo può contenere elementi e altri gruppi. Questo raggruppamento esistente è distinto dalle proposte di contenitori previste per una fase successiva.",
+        "instructions": "Seleziona almeno due elementi compatibili, inserisci un nome significativo e scegli Raggruppa.\nSeleziona il gruppo e usa Sposta in e Riassegna per annidarlo in un altro gruppo dello stesso ambito. Esamina eventuali conferme sull’ordine di disegno.\nUsa l’occhio e il lucchetto per visibilità e protezione dalle modifiche. Lo stato del gruppo influenza i discendenti; sblocca prima il gruppo antenato.\nNascondere contenuti li esclude dal PDF senza eliminarli. Nascondere un pannello tramite Vista modifica solo l’area di lavoro. Controlla l’anteprima PDF.\nSposta il gruppo selezionato o trasformalo con percentuale e angolo. Alcune selezioni non supportano trasformazioni comuni; leggi gli avvisi sugli elementi interattivi o a flusso.\nSepara gruppo conserva gli elementi; Elimina gruppo rimuove anche il contenuto. Usa Annulla o Ripeti e verifica il risultato."
+      },
+      {
+        "title": "Righelli, guide e aggancio",
+        "body": "I righelli si riferiscono alla pagina e usano l’unità del documento. Lo zoom cambia la visualizzazione, non le dimensioni salvate. Le guide appartengono alla singola pagina e non vengono disegnate nel PDF.",
+        "instructions": "Mostra le guide da Vista. Trascina da un righello sulla pagina e rilascia nella posizione desiderata.\nIn alternativa apri Guide nelle proprietà della pagina e aggiungi una guida orizzontale o verticale.\nInserisci una posizione esatta nell’unità mostrata. Invio o l’uscita dal campo conferma; Esc annulla la modifica.\nBlocca una guida per evitare spostamenti accidentali. Sbloccala prima di modificarne la posizione o eliminarla.\nElimina una guida sbloccata con l’azione di eliminazione oppure trascinala fuori dalla pagina e rilascia. Esc annulla un trascinamento attivo.\nAttiva l’aggancio intelligente da Vista. Alt sospende l’aggancio durante il trascinamento. Configura griglia e aggancio alla griglia separatamente nelle impostazioni della pagina; controlla i valori finali nelle proprietà."
+      }
+    ]
+  }
+}

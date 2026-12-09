@@ -1,112 +1,315 @@
 {
-  "pageSizes": {
-    "original": "Keep original",
-    "a4": "A4 (210×297 mm)",
-    "a5": "A5 (148×210 mm)",
-    "a3": "A3 (297×420 mm)",
-    "letter": "Letter (8.5×11 in)"
-  },
-  "eyebrow": "Convert & import",
   "heading": "Convert to PDF",
-  "subheading": "Turn any file into an editable PVADE design, or convert a scanned image into a searchable PDF.",
-  "sections": {
-    "import": {
-      "eyebrow": "Open an existing file",
-      "heading": "Import a file",
-      "subheading": "Choose the format, then select a file — it opens as an editable PVADE design.",
-      "formats": {
-        "pdf": {
-          "label": "PDF",
-          "description": "Text, shapes, and images extracted from any PDF file."
-        },
-        "docx": {
-          "label": "Word DOCX",
-          "description": "Paragraphs, tables, and inline images from Word Open XML."
-        },
-        "pptx": {
-          "label": "PowerPoint",
-          "description": "Each slide becomes a PVADE page with shapes, text, and images."
-        },
-        "doc": {
-          "label": "Word DOC",
-          "description": "Legacy Word 97-2003 binary format — text extracted as editable elements."
-        },
-        "odt": {
-          "label": "OpenDocument",
-          "description": "ODF text with paragraph styles, headings, and embedded images."
-        },
-        "markdown": {
-          "label": "Markdown",
-          "description": "Headings, lists, tables, and formatted text from a .md file."
-        },
-        "svg": {
-          "label": "SVG",
-          "description": "Full vector fidelity — paths, groups, text, and embedded images."
-        },
-        "image": {
-          "label": "Image",
-          "description": "Raster image placed as a full-page PVADE design."
-        },
-        "image-analysis": {
-          "label": "Image (Smart)",
-          "description": "Custom OCR engine — recognises text, shapes, and colours as individual editable elements."
-        }
-      },
-      "importAriaLabel": "Import {{label}} file",
-      "importing": "Importing…",
-      "chooseFile": "Choose file",
-      "config": {
-        "pageSize": "Page size",
-        "diagnostics": "Diagnostics",
-        "debugOverlay": "Debug overlay page",
-        "fallbackLayer": "Fallback image layer",
-        "assetBaseUri": "Asset base URL",
-        "assetBaseUriHint": "Optional public HTTP(S) folder used to resolve relative Markdown images.",
-        "cancel": "Cancel",
-        "chooseFile": "Choose file"
-      },
-      "uploadingFile": "Uploading file…",
-      "importFailed": "Import failed. Please check the file and try again."
+  "subheading": "Turn documents, presentations and images into PDFs – download directly or keep editing in the editor.",
+  "steps": {
+    "label": "Conversion steps",
+    "choose": "Choose files",
+    "options": "Goal and options",
+    "convert": "Convert",
+    "result": "Download or edit"
+  },
+  "drop": {
+    "title": "Drop files here",
+    "or": "or",
+    "choose": "Choose files",
+    "hint": "Several files at once · the type is recognized from the file"
+  },
+  "goals": {
+    "title": "Two goals",
+    "pdf": "Download PDF",
+    "pdfHint": "Converted and saved directly as a PDF.",
+    "editor": "Edit in the editor",
+    "editorHint": "Opens as an editable document.",
+    "editorOneFile": "Possible for one file at a time."
+  },
+  "alreadyPdf": {
+    "title": "Already a PDF?",
+    "import": "Make a PDF editable",
+    "importHint": "with page selection",
+    "viewer": "View and check a PDF",
+    "viewerHint": "without converting"
+  },
+  "list": {
+    "label": "Files",
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} files",
+    "summary": "{{done}} done · {{working}} open · {{failed}} not possible"
+  },
+  "options": {
+    "title": "Options",
+    "nothing": "None of these files is converted here.",
+    "goal": "Goal"
+  },
+  "image": {
+    "title": "What should become of the image?",
+    "embed": "Embed image",
+    "embedHint": "The page shows the image; text is not searchable.",
+    "ocr": "Recognize text (OCR)",
+    "ocrHint": "Image stays visible, text becomes searchable and copyable. Recommended for scans.",
+    "rebuild": "Rebuild as editable",
+    "rebuildHint": "Text, shapes and colours as separate elements – editor only, one image.",
+    "languages": "Languages in the image",
+    "removeLanguage": "Remove {{language}}",
+    "addLanguage": "Add a language…",
+    "pageSize": "Page size"
+  },
+  "pageSizes": {
+    "a4": "A4",
+    "original": "Like the image",
+    "a5": "A5",
+    "a3": "A3",
+    "letter": "Letter"
+  },
+  "advanced": {
+    "title": "Advanced",
+    "preprocess": "Improve the image before recognition",
+    "threshold": "Mark uncertain words below {{percent}} %",
+    "assetBaseUri": "Base address for Markdown images",
+    "assetBaseUriHint": "Optional public HTTP(S) folder used to resolve relative image paths.",
+    "diagnostics": "Diagnostics (administrators)",
+    "diagnosticsInclude": "Include diagnostics",
+    "debugOverlay": "Add a debug overlay page",
+    "fallbackLayer": "Add a fallback image layer"
+  },
+  "kinds": {
+    "docx": "Word",
+    "doc": "Word 97-2003",
+    "odt": "OpenDocument",
+    "pptx": "PowerPoint",
+    "markdown": "Markdown",
+    "svg": "SVG",
+    "image": "Image",
+    "pdf": "PDF",
+    "spreadsheet": "Spreadsheet",
+    "unknown": "Unknown type"
+  },
+  "status": {
+    "waiting": "waiting",
+    "working": "converting…",
+    "ocr": "recognizing text…",
+    "done": "done",
+    "note": "done with a note",
+    "cancelled": "cancelled",
+    "pdf": "already a PDF",
+    "unsupported": "not supported here"
+  },
+  "skipped": {
+    "pdfImport": "Make editable",
+    "pdfViewer": "Open in the viewer",
+    "spreadsheet": "Use the spreadsheet import",
+    "unknown": "This file type cannot be converted."
+  },
+  "errors": {
+    "ocrFormat": "Text recognition supports PNG, JPEG, WebP, BMP and TIFF.",
+    "unsupported": {
+      "title": "Not supported",
+      "text": "This file type cannot be converted here."
     },
-    "ocr": {
-      "eyebrow": "Image to PDF",
-      "heading": "Convert an image to PDF",
-      "subheading": "Embedded Tesseract OCR turns a scanned or photographed page into a searchable PDF.",
-      "pageSize": "Page size",
-      "layout": "Layout",
-      "layoutFull": "Full layout (text + background colors)",
-      "layoutTextOnly": "Text only",
-      "ocrLanguageLabel": "OCR language(s)",
-      "ocrLanguageHint": "Hold ⌘/Ctrl to select several — they’re combined (e.g. German + English).",
-      "preprocessImage": "Preprocess image",
-      "lowConfidence": "Low confidence",
-      "converting": "Converting…",
-      "chooseImageAndConvert": "Choose image and convert",
-      "runningOcr": "Running OCR and generating PDF…",
-      "downloadStarted": "PDF download started.",
-      "conversionFailed": "Conversion failed. Please check the file and try again.",
-      "ocrLanguages": {
-        "eng": "English",
-        "deu": "German",
-        "fra": "French",
-        "spa": "Spanish",
-        "ita": "Italian",
-        "por": "Portuguese",
-        "nld": "Dutch",
-        "pol": "Polish",
-        "swe": "Swedish",
-        "dan": "Danish",
-        "nor": "Norwegian",
-        "fin": "Finnish",
-        "ces": "Czech",
-        "rus": "Russian",
-        "ukr": "Ukrainian",
-        "ell": "Greek",
-        "chi_sim": "Chinese (Simplified)",
-        "jpn": "Japanese",
-        "kor": "Korean",
-        "ara": "Arabic"
-      }
+    "damaged": {
+      "title": "Cannot be read",
+      "text": "The file may be damaged or password-protected. Save it again in its program and retry."
+    },
+    "forbidden": {
+      "title": "Not in this account",
+      "text": "This conversion is not part of this account's rights."
+    },
+    "renderUnavailable": {
+      "title": "PDF creation unavailable",
+      "text": "The PDF service is not available (for example no licence on the server). You can still open the file in the editor."
+    },
+    "offline": {
+      "title": "Service not reachable",
+      "text": "Check the connection and try again."
+    },
+    "failed": {
+      "title": "Conversion failed",
+      "text": "The server could not convert this file."
+    }
+  },
+  "technicalDetails": "Technical details",
+  "actions": {
+    "view": "View",
+    "downloadNamed": "Download {{name}}",
+    "editor": "Open in the editor",
+    "remove": "Remove {{name}}",
+    "startOver": "Start over",
+    "add": "Add files",
+    "openEditor": "Open in the editor",
+    "convert_one": "Convert {{count}} file",
+    "convert_other": "Convert {{count}} files",
+    "cancelRest": "Stop after this file",
+    "more": "New files",
+    "downloadAll_one": "Download {{count}} PDF",
+    "downloadAll_other": "Download all PDFs ({{count}})",
+    "download": "Download",
+    "openViewer": "Open in the viewer"
+  },
+  "result": {
+    "ready": "{{name}} is ready",
+    "pages": "Pages",
+    "size": "Size"
+  },
+  "ocrLanguages": {
+    "eng": "English",
+    "deu": "German",
+    "fra": "French",
+    "spa": "Spanish",
+    "ita": "Italian",
+    "por": "Portuguese",
+    "nld": "Dutch",
+    "pol": "Polish",
+    "swe": "Swedish",
+    "dan": "Danish",
+    "nor": "Norwegian",
+    "fin": "Finnish",
+    "ces": "Czech",
+    "rus": "Russian",
+    "ukr": "Ukrainian",
+    "ell": "Greek",
+    "chi_sim": "Chinese (Simplified)",
+    "jpn": "Japanese",
+    "kor": "Korean",
+    "ara": "Arabic"
+  },
+  "formats": {
+    "title": "Supported formats",
+    "pick": "Choose a file",
+    "becomes": "becomes a",
+    "orEditor": "– or an editable document in the editor",
+    "docx": {
+      "name": "Word",
+      "hint": "Documents with tables and images"
+    },
+    "doc": {
+      "name": "Word 97–2003",
+      "hint": "Older Word documents"
+    },
+    "pptx": {
+      "name": "PowerPoint",
+      "hint": "Every slide becomes a page"
+    },
+    "odt": {
+      "name": "OpenDocument",
+      "hint": "LibreOffice and OpenOffice text"
+    },
+    "md": {
+      "name": "Markdown",
+      "hint": "Headings, lists, tables"
+    },
+    "svg": {
+      "name": "SVG",
+      "hint": "Vector graphics, sharp at any size"
+    },
+    "image": {
+      "name": "Images",
+      "hint": "Photos and scans, with text recognition"
+    }
+  },
+  "tabs": {
+    "label": "What do you want to convert?",
+    "documents": "Documents",
+    "documentsHint": "Word, PowerPoint, ODT, Markdown, SVG",
+    "images": "Images",
+    "imagesHint": "PNG, JPG, WebP, BMP, GIF, TIFF",
+    "split": "Your files were split: {{documents}} documents and {{images}} images. Each area has its own settings.",
+    "toImages_one": "Continue with {{count}} image",
+    "toImages_other": "Continue with {{count}} images",
+    "toDocuments_one": "Continue with {{count}} document",
+    "toDocuments_other": "Continue with {{count}} documents",
+    "dismiss": "Dismiss"
+  },
+  "images": {
+    "dropTitle": "Drop images here",
+    "choose": "Choose images",
+    "camera": "Take a photo",
+    "limits": "Photos, scans, screenshots · up to 25 MB and 40 megapixels per image",
+    "cases": {
+      "title": "Typical uses",
+      "merge": "Several scans → one PDF",
+      "mergeHint": "e.g. 5 photos of a contract as 5 pages",
+      "search": "Make searchable",
+      "searchHint": "text in the image is recognized and copyable",
+      "photo": "Send a photo as PDF",
+      "photoHint": "small, with margin, without text recognition"
+    },
+    "rebuild": {
+      "title": "Edit the image instead?",
+      "action": "Rebuild an image as editable",
+      "hint": "Text, shapes and colours as elements in the editor"
+    },
+    "order": "Order",
+    "count_one": "{{count}} image",
+    "count_other": "{{count}} images",
+    "orderHint": "drag to reorder · rotate · remove",
+    "sortName": "Sort by name",
+    "reverse": "Reverse",
+    "noPreview": "No preview",
+    "moveEarlier": "Move {{name}} earlier",
+    "moveLater": "Move {{name}} later",
+    "rotate": "Rotate {{name}}",
+    "noRotateTiff": "TIFF images cannot be rotated in the browser.",
+    "add": "Add images",
+    "readyMany_one": "{{count}} PDF is ready",
+    "readyMany_other": "{{count}} PDFs are ready",
+    "searchable": "Searchable",
+    "yes": "yes",
+    "no": "no",
+    "someFailed_one": "{{count}} image could not be converted.",
+    "someFailed_other": "{{count}} images could not be converted.",
+    "changeSettings": "Change settings",
+    "summary": "{{count}} images · {{size}}",
+    "result": "Result",
+    "single": "One PDF",
+    "singleHint_one": "{{count}} page in this order",
+    "singleHint_other": "{{count}} pages in this order",
+    "each": "One PDF per image",
+    "eachHint_one": "{{count}} file",
+    "eachHint_other": "{{count}} files",
+    "fileName": "File name",
+    "ocr": "Recognize text (OCR)",
+    "ocrHint": "makes the PDF searchable · takes a few seconds per image",
+    "page": "Page",
+    "pageSizes": {
+      "a4": "A4",
+      "image": "Like the image",
+      "letter": "Letter",
+      "a5": "A5"
+    },
+    "orientation": "Orientation",
+    "orientations": {
+      "auto": "Automatic orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape"
+    },
+    "marginQuality": "Margin and quality",
+    "margin": "Margin",
+    "margins": {
+      "none": "No margin",
+      "narrow": "Narrow",
+      "wide": "Wide"
+    },
+    "quality": "Quality",
+    "qualities": {
+      "high": "High",
+      "medium": "Medium",
+      "small": "Small file"
+    },
+    "ocrSettingsNote": "With text recognition the server sets margin and quality. Switch it off for your own margin and smaller files.",
+    "tiffQualityNote": "Page size, orientation and margin also apply to TIFF images. Quality applies to PNG, JPG, WebP, BMP and GIF; TIFF images keep the quality of the server conversion.",
+    "blocked_one": "{{count}} image exceeds the limits or cannot be recognized and will be skipped.",
+    "blocked_other": "{{count}} images exceed the limits or cannot be recognized and will be skipped.",
+    "createSingle_one": "Create a PDF with {{count}} page",
+    "createSingle_other": "Create a PDF with {{count}} pages",
+    "createEach_one": "Create {{count}} PDF",
+    "createEach_other": "Create {{count}} PDFs",
+    "limitBytes": "Larger than 25 MB",
+    "limitPixels": "More than 40 megapixels",
+    "noOcrFormat": "Text recognition does not support GIF",
+    "steps": {
+      "collect": "Collect images",
+      "options": "Pages and text",
+      "create": "Create",
+      "download": "Download"
     }
   }
 }

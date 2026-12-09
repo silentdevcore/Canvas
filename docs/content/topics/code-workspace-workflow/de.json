@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "code-workspace-workflow",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/json-to-csharp",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Die Codeansicht im visuellen Designer ist schreibgeschützt. Öffne über die ausdrückliche Bearbeitungsaktion den Code-Workspace eines im Konto gespeicherten Dokuments.",
+    "parts": [
+      {
+        "title": "Code-Workspace und getrennte Entwürfe",
+        "body": "Die Codeansicht im visuellen Designer ist schreibgeschützt. Öffne über die ausdrückliche Bearbeitungsaktion den Code-Workspace eines im Konto gespeicherten Dokuments.",
+        "instructions": "Warte auf die Speicherung des visuellen Dokuments. Öffne anschließend den bearbeitbaren Code-Workspace; die Anzeigeansicht allein bearbeitet keine Quellen.\nWähle JSON, C# Model, C# PDF oder FromBase64String. Jede Variante besitzt einen eigenen Entwurf; ein Tabwechsel konvertiert keine Quellen.\nDer Code-Autosave speichert nach einer Bearbeitungspause nur die aktive Variante. Er übernimmt den Code nicht automatisch in das visuelle Dokument.\nNutze Validieren für Befunde. JSON wird direkt in die Vorschau eingelesen; C# und FromBase64String benötigen Ausführen. Nach Quelländerungen muss eine bisherige Ausführung erneut erfolgen."
+      },
+      {
+        "title": "Konvertieren und Ergebnis prüfen",
+        "body": "Konvertieren erzeugt einen vorgeschlagenen Zielentwurf. Dokumenttreue und Erhalt der Quellstruktur sind unterschiedliche Ergebnisse.",
+        "instructions": "Prüfe beziehungsweise führe den aktiven Quellentwurf mit reproduzierbaren Eingaben aus. Wähle die gewünschte Zielvariante und Konvertieren.\nLies Befunde und vergleiche hinzugefügte, geänderte und entfernte Inhalte. Ein exaktes Dokumentergebnis bedeutet nicht, dass Kommentare, Variablen oder Schleifen erhalten bleiben.\nPrüfe documentFidelity und sourcePreservation getrennt. Bei reviewRequired sind Nacharbeiten zu prüfen; unsupported ist kein sicher übernehmbares Ergebnis.\nÜbernimm den erzeugten Zielentwurf erst nach Prüfung. Andere Sprachentwürfe und das visuelle Dokument werden durch den bloßen Tabwechsel oder die Ergebnisanzeige nicht ersetzt."
+      },
+      {
+        "title": "Geprüften Code in den Designer übernehmen",
+        "body": "In Designer übernehmen vergleicht den aktiven Codeentwurf mit dem zuletzt gespeicherten visuellen Dokument. Die Bestätigung ersetzt genau den geprüften Stand und führt keine automatische Zusammenführung durch.",
+        "instructions": "Lasse ausstehende visuelle Änderungen erfolgreich speichern. Führe geänderten C#- oder FromBase64String-Code erneut aus und starte dann den Vergleich.\nPrüfe Seiten, Layout, Dokumentfelder und Elementänderungen sowie beide vollständigen Dokumente. Beachte die Basisrevision des Code-Workspace und die geprüfte Vorlagenrevision.\nBestätige die ausdrückliche Ersetzung nur für das geprüfte Ergebnis. Abbrechen behält die Entwürfe bei. Eine erfolgreiche Übernahme aktualisiert Vorlage und Workspace gemeinsam.\nBei HTTP 409 oder verändertem Ausführungsergebnis ist der Vergleich veraltet. Bewahre lokale Quellen vor einem Neuladen auf und vergleiche neu; Änderungen einer anderen Sitzung werden nicht automatisch zusammengeführt."
+      }
+    ]
+  }
+}

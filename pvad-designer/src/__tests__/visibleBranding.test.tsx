@@ -71,6 +71,13 @@ function functions(file: string, names: string[], globals: Record<string, unknow
 }
 
 const escapeHtml = functions(admin, ['escapeHtml']).escapeHtml;
+// Evaluate the real label helpers with the same escaping function, without bootstrapping the Account shell.
+const labelFile = 'websites/PVAD.Account/src/labels.ts';
+const labelSource = ts.createSourceFile(labelFile, readFileSync(resolve(root, labelFile), 'utf8'), ts.ScriptTarget.Latest, true);
+const labelDeclarations = labelSource.statements.filter(node => !ts.isImportDeclaration(node)).map(node => node.getText(labelSource)).join('\n');
+const accountLabels = vm.runInNewContext(`${ts.transpileModule(labelDeclarations, {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText}\n;exports`, { exports: {}, escapeHtml });
 const message = 'PVADAPI018: Unavailable <img src=x onerror=alert(1)>';
 const shown = 'PVADAPI018: Unavailable <img src=x onerror=alert(1)>';
 const host = (html: string) => { const element = document.createElement('div'); element.innerHTML = html; return element; };
@@ -82,7 +89,7 @@ describe('Account diagnostic rendering', () => {
     expect(host(page.message('info', 'PVAD Customer Ltd.')).textContent).toBe('PVAD Customer Ltd.');
   });
   test.each([
-    ['licenses', 'licensesPage', ['licenseRow'], { licenses: [], validation: {} }],
+    ['licenses', 'licensesPage', ['licenseRow', 'nativeLicensesSection'], { licenses: [], validation: {}, native: [], nativeError: null, nativePage: 1, nativeTotal: 0, nativeDetail: null }],
     ['subscription', 'subscriptionPage', [], { subscription: null }],
     ['usage', 'usagePage', [], { subscription: null, usage: null }],
     ['security', 'securityPage', ['sessionRow'], { sessions: [] }],
@@ -99,15 +106,35 @@ describe('Account diagnostic rendering', () => {
     const state = { loaded: true, loading: false, error: null,
       licenses: [{ id: 'license-1', licenseNumber: 'PVAD-CUSTOMER-001', edition: 'Enterprise',
         deploymentMode: 'OnPremise', status: 'Active', instanceLimit: 1,
-        validFrom: '2026-01-01', validUntil: '2027-01-01' }], validation: { 'license-1': message } };
-    const page = functions('websites/PVAD.Account/src/pages/licenses.ts', ['licenseRow', 'licensesPage'], {
-      state, escapeHtml, accountLicenseDownloadUrl: (id: string) => `/api/pvad/v1/account/licenses/${id}/download`,
+        validFrom: '2026-01-01', validUntil: '2027-01-01' }], validation: { 'license-1': message },
+      native: [], nativeError: null, nativePage: 1, nativeTotal: 0, nativeDetail: null };
+    const page = functions('websites/PVAD.Account/src/pages/licenses.ts', ['licenseRow', 'nativeLicensesSection', 'licensesPage'], {
+      ...accountLabels, state, escapeHtml, accountLicenseDownloadUrl: (id: string) => `/api/pvad/v1/account/licenses/${id}/download`,
     });
     const element = host(page.licensesPage());
     expect(element.querySelector('td:last-child div')?.textContent).toBe(shown);
     expect(element.querySelector('td')?.textContent).toContain('PVAD-CUSTOMER-001');
     expect(element.querySelector('a')?.getAttribute('href')).toBe('/api/pvad/v1/account/licenses/license-1/download');
     expect(state.validation['license-1']).toBe(message);
+  });
+
+  test('native library diagnostics use the actual section and preserve license/download identities', () => {
+    // Match the real page's initialized derived visibility flag.
+    const state = { organizationLicenses: true, loaded: true, loading: false, error: null, licenses: [], validation: {},
+      native: [{ id: 'native-synthetic-1', model: 'subscription', validUntil: '2027-01-01' }],
+      nativeError: message, nativePage: 1, nativeTotal: 1, nativeDetail: null };
+    const before = JSON.stringify(state);
+    const page = functions('websites/PVAD.Account/src/pages/licenses.ts', ['licenseRow', 'nativeLicensesSection', 'licensesPage'], {
+      state, escapeHtml, accountNativeLicenseDownloadUrl: (id: string) => `/api/pvad/v1/account/native-licenses/${id}/download`,
+    });
+    const element = host(page.licensesPage());
+    expect(element.querySelector('[role="alert"]')?.textContent).toBe(shown);
+    expect(element.querySelector('img')).toBeNull();
+    const row = element.querySelector('.account-native-detail')?.closest('tr');
+    expect(row?.textContent).toContain('native-synthetic-1');
+    expect(row?.querySelector('a')?.getAttribute('href')).toBe('/api/pvad/v1/account/native-licenses/native-synthetic-1/download');
+    expect(element.textContent).toContain('Native library licenses');
+    expect(JSON.stringify(state)).toBe(before);
   });
 
   test.each(['PVADAPI010', 'PVADAPI015', 'PVADAPI016', 'PVADAPI018'])('login handles %s with projected text and unchanged diagnostics', async code => {
@@ -141,11 +168,15 @@ describe('Admin diagnostic rendering', () => {
   test('login notices project API diagnostics without changing state', () => {
     const app = document.createElement('div'); document.body.appendChild(app);
     const state = { notice: message };
-    const page = functions(admin, ['escapeHtml', 'renderLogin'], { app, state, handleLogin: jest.fn() });
+    const pvadeLogo = ({ alt = '' } = {}) => `<img class="pvade-logo" src="/brand/pvade.svg" alt="${alt}">`;
+    const page = functions(admin, ['escapeHtml', 'renderLogin'], { app, state, handleLogin: jest.fn(), pvadeLogo });
     try {
       page.renderLogin();
       expect(app.querySelector('[role="status"]')?.textContent).toBe(shown);
-      expect(app.querySelector('img')).toBeNull();
+      // Only the PVADE wordmark is an image; markup inside the notice must never become one.
+      expect(app.querySelectorAll('img:not(.pvade-logo)')).toHaveLength(0);
+      expect(app.querySelectorAll('img.pvade-logo')).toHaveLength(1);
+      expect(app.querySelector('[role="status"] img')).toBeNull();
       expect(state.notice).toBe(message);
     } finally { app.remove(); }
   });

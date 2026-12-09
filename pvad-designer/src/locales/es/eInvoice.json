@@ -118,7 +118,29 @@
     "approveReplacement": "Autorizar la sustitución de la factura ya adjunta",
     "approveInconsistent": "Adjuntar aunque los valores no aparezcan en la página visible",
     "pagesUnchanged": "Todas las páginas visibles sin cambios",
-    "blocked": "El adjunto se bloqueó. El archivo original está sin cambios."
+    "blocked": "El adjunto se bloqueó. El archivo original está sin cambios.",
+    "lead": "Elija el PDF de factura y su XML. La comprobación previa muestra qué le ocurre al PDF antes de escribir nada.",
+    "pdf": "PDF de factura",
+    "pdfHint": "La factura visible.",
+    "xml": "XML de factura",
+    "xmlHint": "ZUGFeRD, Factur-X o XRechnung.",
+    "preflight": "Comprobar qué cambiará",
+    "checking": "Comprobación previa en curso...",
+    "attaching": "Adjuntando...",
+    "failed": "No se pudo completar la comprobación previa.",
+    "consequences": "Qué cambiará",
+    "incrementalTitle": "Las páginas originales no cambian",
+    "conversionTitle": "El PDF se convertirá a PDF/A-3",
+    "signatureTitle_one": "{{count}} firma dejará de ser válida",
+    "signatureTitle_other": "{{count}} firmas dejarán de ser válidas",
+    "signatureText": "Adjuntar la factura modifica el archivo firmado. La firma ya no confirmará el documento.",
+    "replaceTitle": "Se reemplazará un adjunto de factura existente",
+    "facts": "{{pages}} página(s) · unos {{size}} · adjuntado como {{name}}",
+    "confirm": "Confirme, por favor",
+    "run": "Adjuntar XML",
+    "confirmFirst": "Confirme primero las consecuencias.",
+    "done": "Factura adjuntada",
+    "pagesRewritten": "El archivo se reescribió"
   },
   "consistency": {
     "label": "Comparación de PDF y XML",
@@ -246,5 +268,141 @@
     "xmlReady": "El XML de la factura está listo.",
     "pdfReady": "El PDF híbrido está listo.",
     "none": "Todavía no se ha generado nada."
+  },
+  "hub": {
+    "back": "Factura electrónica",
+    "title": "Factura electrónica",
+    "lead": "Cree facturas ZUGFeRD, Factur-X o XRechnung, compruebe las facturas electrónicas recibidas y adjunte el XML de factura a PDF existentes.",
+    "continue": "Continuar la factura abierta",
+    "noNumber": "Aún sin número de factura",
+    "roleLocked": "No incluido en su rol. Consulte a un administrador.",
+    "tasks": {
+      "create": {
+        "title": "Crear una factura",
+        "text": "Introduzca una sola vez las partes, las líneas y los impuestos. PVADE genera el XML y el PDF/A-3 visible.",
+        "action": "Nueva factura"
+      },
+      "check": {
+        "title": "Comprobar una factura electrónica",
+        "text": "Suelte un PDF o un XML: PVADE encuentra la factura incrustada y comprueba su estructura y sus hallazgos.",
+        "action": "Comprobar un archivo"
+      },
+      "attach": {
+        "title": "Adjuntar XML a un PDF",
+        "text": "Combine un PDF de factura existente con su XML, con una comprobación previa que muestra qué cambiará.",
+        "action": "Elegir PDF y XML"
+      }
+    },
+    "history": {
+      "title": "Comprobaciones recientes",
+      "export": "Exportar el historial de validación",
+      "exportFailed": "No se pudo exportar el historial de validación.",
+      "loading": "Cargando comprobaciones recientes...",
+      "unavailable": "El historial de validación no está disponible en este servidor.",
+      "failed": "No se pudieron cargar las comprobaciones recientes.",
+      "result": "Resultado",
+      "operations": {
+        "validate": "Comprobada",
+        "attach": "Adjuntada",
+        "revalidate": "Comprobada de nuevo",
+        "create": "Creada"
+      },
+      "conformance": {
+        "valid": "Conforme (artefactos oficiales)",
+        "invalid": "No conforme (artefactos oficiales)",
+        "unavailable": "Artefactos oficiales no verificables",
+        "notEvaluated": "Reconocida – conformidad no evaluada"
+      }
+    }
+  },
+  "locked": {
+    "what": "Con la factura electrónica crea archivos ZUGFeRD, Factur-X y XRechnung, comprueba facturas recibidas y adjunta el XML de factura a PDF.",
+    "role": {
+      "title": "La factura electrónica no forma parte de su rol",
+      "why": "Su rol en la organización no incluye esta área. Un administrador puede concederla."
+    },
+    "account": {
+      "title": "La factura electrónica no está incluida en esta cuenta",
+      "why": "Esta área pertenece a las cuentas de empresa. En los derechos de la cuenta puede ver qué incluye su cuenta.",
+      "action": "Ver derechos de la cuenta"
+    },
+    "viewer": "Ver facturas incrustadas en el visor de PDF",
+    "technical": "Detalle técnico"
+  },
+  "standards": {
+    "ZUGFeRD": {
+      "name": "ZUGFeRD",
+      "where": "Alemania / UE",
+      "text": "PDF con XML incrustado: legible para personas y software."
+    },
+    "FacturX": {
+      "name": "Factur-X",
+      "where": "Francia / UE",
+      "text": "Técnicamente igual que ZUGFeRD, con el nombre francés."
+    },
+    "XRechnung": {
+      "name": "XRechnung",
+      "where": "Sector público",
+      "text": "XML puro, obligatorio para el gobierno federal alemán y muchos estados."
+    }
+  },
+  "create": {
+    "title": "Crear una factura",
+    "sectionsNav": "Secciones de la factura",
+    "progress": "{{done}} de {{total}} secciones completas",
+    "sections": {
+      "standard": "Estándar",
+      "document": "Datos de la factura",
+      "seller": "Vendedor",
+      "buyer": "Comprador",
+      "lines": "Líneas",
+      "layout": "Diseño"
+    },
+    "open_one": "{{count}} pendiente",
+    "open_other": "{{count}} pendientes",
+    "optional": "opcional",
+    "profileHint": "EN 16931 sirve para la mayoría de las facturas. Elija otro perfil solo si su destinatario lo solicita.",
+    "summary": "Resumen de la factura",
+    "openRequired_one": "Falta {{count}} dato obligatorio.",
+    "openRequired_other": "Faltan {{count}} datos obligatorios.",
+    "showMissing": "Mostrar",
+    "blockedHint": "El XML y el PDF se pueden crear en cuanto estén todos los datos obligatorios.",
+    "ready": "Lista",
+    "preview": {
+      "title": "Vista previa",
+      "hint": "Muestra la primera página del PDF híbrido, creado a partir de los valores actuales.",
+      "noLayout": "Sin un diseño insertado, el PDF usa el diseño estándar.",
+      "show": "Mostrar vista previa",
+      "create": "Crear vista previa",
+      "loading": "Cargando vista previa..."
+    }
+  },
+  "files": {
+    "choose": "Elegir archivo",
+    "replace": "Reemplazar",
+    "remove": "Quitar {{name}}",
+    "detected": "Reconocido en el archivo: {{standard}}"
+  },
+  "check": {
+    "title": "Comprobar una factura electrónica",
+    "lead": "PVADE informa de tres cosas por separado: si se encontró y reconoció una factura, qué hallazgos tiene y si se evaluó la conformidad oficial.",
+    "drop": "PDF o XML",
+    "dropHint": "Suelte el archivo aquí o elíjalo.",
+    "validate": "Comprobar",
+    "validateLocked": "Comprobar un XML suelto no forma parte de su rol.",
+    "busy": "Comprobando...",
+    "failed": "No se pudo comprobar el archivo.",
+    "found": "Factura incrustada encontrada y reconocida",
+    "checksumMismatch": "El archivo incrustado no coincide con su suma de comprobación registrada.",
+    "noConformanceClaim": "Sin afirmación sin un conjunto de artefactos oficial.",
+    "rules": {
+      "ok": "Sin hallazgos",
+      "warn": "Hallazgos: solo avisos",
+      "error": "Hallazgos: errores"
+    },
+    "none": {
+      "title": "No se encontró ninguna factura electrónica incrustada",
+      "text": "Este PDF no contiene XML de factura. Puede adjuntar uno en «Adjuntar XML a un PDF»."
+    }
   }
 }

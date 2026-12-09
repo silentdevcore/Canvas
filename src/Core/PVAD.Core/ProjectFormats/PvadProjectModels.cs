@@ -21,6 +21,9 @@ public static class PvadProjectFormat
     public const string PvadsMediaType = "application/vnd.pvad.pvads+zip";
     public const string EnvelopeVersion = "1.0";
     public const string DocumentSchemaVersion = "1.0";
+    public const string PdfLayerSchemaVersion = "1.1";
+    public const string PdfTransformSchemaVersion = "1.2";
+    public const string PdfGuideSchemaVersion = "1.3";
     public const string ManifestEntry = "manifest.json";
     public const string MimeTypeEntry = "mimetype";
     public const string DocumentEntry = "document.json";
@@ -61,6 +64,9 @@ public static class PvadProjectAssetKinds
 
 public static class PvadProjectCapabilities
 {
+    public const string PdfLayoutGuides = "pdf.layout-guides";
+    public const string PdfLayerTransforms = "pdf.layer-transforms";
+    public const string PdfLayerGroups = "pdf.layer-groups";
     public const string PdfDesigner = "pdf.designer";
     public const string PdfPerPageLayouts = "pdf.per-page-layouts";
     public const string PdfCharts = "pdf.charts";
@@ -77,7 +83,7 @@ public static class PvadProjectCapabilities
 
     public static readonly IReadOnlySet<string> Supported = new HashSet<string>(StringComparer.Ordinal)
     {
-        PdfDesigner, PdfPerPageLayouts, PdfCharts, PdfAccessibility, PdfLocalization,
+        PdfLayoutGuides, PdfLayerTransforms, PdfLayerGroups, PdfDesigner, PdfPerPageLayouts, PdfCharts, PdfAccessibility, PdfLocalization,
         PdfBindings, PdfTrustSettings, SpreadsheetDesigner, SpreadsheetFormulas,
         SpreadsheetImages, SpreadsheetValidation, SpreadsheetConditionalFormatting,
         SpreadsheetPrintLayout,

@@ -1,16 +1,22 @@
 import { useEffect, useState } from 'react';
 
 /** Persists a hub sidebar's collapsed/expanded state per storage key across navigation and reloads. */
-export function useSidebarCollapsed(storageKey: string): [boolean, () => void] {
+const isPhone = () => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 900px)').matches;
+
+export function useSidebarCollapsed(storageKey: string, defaultCollapsed = false): [boolean, () => void] {
   const [collapsed, setCollapsed] = useState<boolean>(() => {
+    // On phones the sidebar is an overlay menu: it always starts closed, whatever was stored on a desktop.
+    if (isPhone()) return true;
     try {
-      return localStorage.getItem(storageKey) === '1';
+      const stored = localStorage.getItem(storageKey);
+      return stored === null ? defaultCollapsed : stored === '1';
     } catch {
-      return false;
+      return defaultCollapsed;
     }
   });
 
   useEffect(() => {
+    if (isPhone()) return;
     try {
       localStorage.setItem(storageKey, collapsed ? '1' : '0');
     } catch {

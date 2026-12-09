@@ -3,6 +3,7 @@ const adminUsersBase = '/api/pvad/v1/admin/users';
 const adminOrganizationsBase = '/api/pvad/v1/admin/organizations';
 const adminSubscriptionsBase = '/api/pvad/v1/admin/subscriptions';
 const adminLicensesBase = '/api/pvad/v1/admin/licenses';
+const nativeLicensesBase = '/api/pvad/v1/admin/native-licenses';
 const adminServiceAccountsBase = '/api/pvad/v1/admin/service-accounts';
 const adminAuditBase = '/api/pvad/v1/admin/audit';
 const adminRolesBase = '/api/pvad/v1/admin/roles';
@@ -10,11 +11,12 @@ const adminLegalBase = '/api/pvad/v1/admin/legal';
 const adminRetentionBase = '/api/pvad/v1/admin/system/retention';
 
 async function request(path, options = {}) {
+  const { localForbidden = false, ...fetchOptions } = options;
   let response;
   try {
     response = await fetch(path, {
       credentials: 'include',
-      ...options,
+      ...fetchOptions,
       headers: {
         Accept: 'application/json',
         ...options.headers,
@@ -45,7 +47,7 @@ async function request(path, options = {}) {
     error.traceId = body?.traceId;
     if (response.status === 401)
       window.dispatchEvent(new CustomEvent('pvad:session-expired', { detail: error }));
-    else if (response.status === 403)
+    else if (response.status === 403 && !localForbidden)
       window.dispatchEvent(new CustomEvent('pvad:access-denied', { detail: error }));
     throw error;
   }
@@ -140,9 +142,10 @@ export async function bulkUpdateAdminUsers(userIds, action) {
   return adminMutation(`${adminUsersBase}/bulk`, 'POST', { userIds, action });
 }
 
-async function adminMutation(path, method, body) {
+async function adminMutation(path, method, body, options = {}) {
   const { token } = await request(`${authBase}/csrf`);
   return request(path, {
+    ...options,
     method,
     headers: {
       'Content-Type': 'application/json',
@@ -151,6 +154,22 @@ async function adminMutation(path, method, body) {
     body: JSON.stringify(body),
   });
 }
+
+export const getNativeLicenseCapabilities = () => request(`${nativeLicensesBase}/capabilities`, { localForbidden: true });
+export const getNativeLicenses = ({ page = 1, organizationId = '' } = {}) => request(
+  `${nativeLicensesBase}?${new URLSearchParams({ page: String(page), pageSize: '25', ...(organizationId ? { organizationId } : {}) })}`,
+  { localForbidden: true });
+export const getNativeLicenseDetails = id => request(`${nativeLicensesBase}/${encodeURIComponent(id)}/details`, { localForbidden: true });
+export const issueNativeLicense = payload => adminMutation(nativeLicensesBase, 'POST', payload, { localForbidden: true });
+export const renewNativeLicense = (id, payload) => adminMutation(`${nativeLicensesBase}/${encodeURIComponent(id)}/renew`, 'POST', payload, { localForbidden: true });
+export const nativeLicenseDownloadUrl = id => `${nativeLicensesBase}/${encodeURIComponent(id)}/download`;
+const migrationApprovalsBase = '/api/pvad/v1/admin/migration-approvals';
+export const getMigrationApprovals = (status = 'pending') => request(
+  `${migrationApprovalsBase}?${new URLSearchParams({ status })}`, { localForbidden: true });
+export const approveMigrationApproval = (id, note) => adminMutation(
+  `${migrationApprovalsBase}/${encodeURIComponent(id)}/approve`, 'POST', { note: note || null }, { localForbidden: true });
+export const declineMigrationApproval = (id, note) => adminMutation(
+  `${migrationApprovalsBase}/${encodeURIComponent(id)}/decline`, 'POST', { note: note || null }, { localForbidden: true });
 
 export async function updateAdminUserStatus(userId, isActive) {
   return adminMutation(`${adminUsersBase}/${encodeURIComponent(userId)}/status`, 'PATCH', { isActive });
@@ -530,3 +549,32 @@ export async function requestPasswordReset(email) {
 export async function confirmPasswordReset(token, newPassword) {
   return adminMutation(`${authBase}/password-reset/confirm`, 'POST', { token, newPassword });
 }
+
+// Dashboard reads (checklists/Admin-Redesign.md, decision S1). A missing permission (403) only hides the figure it
+// belongs to instead of turning the whole page into "access denied".
+const overviewRead = (path) => request(path, { localForbidden: true });
+const firstPage = (base, extra = {}) => `${base}?${new URLSearchParams({ page: '1', pageSize: '1', ...extra })}`;
+export const adminOverview = {
+  users: () => overviewRead(firstPage(adminUsersBase)),
+  organizations: () => overviewRead(firstPage(adminOrganizationsBase)),
+  subscriptions: () => overviewRead(firstPage(adminSubscriptionsBase)),
+  activeSubscriptions: () => overviewRead(firstPage(adminSubscriptionsBase, { status: 'Active' })),
+  // F-04 (checklists/Websites-Review-AI-Handoff.md): the list is paginated (100 per page), so every page is read.
+  // `complete` is false when a page fails or the safety limit is reached; the dashboard then claims no count.
+  trials: async () => {
+    const items = [];
+    for (let pageNumber = 1; pageNumber <= 50; pageNumber += 1) {
+      const response = await overviewRead(`${adminSubscriptionsBase}?${new URLSearchParams({ page: String(pageNumber), pageSize: '100', status: 'Trialing' })}`);
+      const pageItems = Array.isArray(response?.items) ? response.items : [];
+      items.push(...pageItems);
+      const total = typeof response?.total === 'number' ? response.total : items.length;
+      if (items.length >= total || pageItems.length === 0) return { items, total, complete: items.length >= total };
+    }
+    return { items, total: null, complete: false };
+  },
+  failedMail: () => overviewRead(firstPage('/api/pvad/v1/admin/mail', { status: 'Failed' })),
+  undeliverableMail: () => overviewRead(firstPage('/api/pvad/v1/admin/mail', { status: 'DeadLetter' })),
+  recentAudit: () => overviewRead(`${adminAuditBase}?${new URLSearchParams({ page: '1', pageSize: '5' })}`),
+  pendingApprovals: () => overviewRead(`${migrationApprovalsBase}?${new URLSearchParams({ status: 'pending' })}`),
+  systemHealth: () => overviewRead('/api/pvad/v1/admin/system/health'),
+};

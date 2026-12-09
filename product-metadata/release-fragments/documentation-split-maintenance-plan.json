@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "documentation-split-maintenance-plan",
+  "impact": "none",
+  "components": ["documentation"],
+  "category": "improved",
+  "summary": "Plan the separation of technical Designer reference and explanatory public documentation, with a maintenance skill, topic tracking and shared validation.",
+  "breaking": false,
+  "reason": "Internal planning only; documentation content is not migrated and no maintenance skill, automation or application behavior is introduced.",
+  "documentation": ["/checklists/Documentation-Split-and-Maintenance.md"]
+}

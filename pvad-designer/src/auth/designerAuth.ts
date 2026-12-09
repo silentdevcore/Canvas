@@ -1,4 +1,5 @@
 import { readDesignerRuntimeConfig } from '@/config/runtimeConfig';
+import { leftCodeDrafts } from '@/components/CodeEditor/leftCodeDrafts';
 
 const authBase = '/api/pvad/v1/auth';
 const transactionKey = 'pvad.designer.auth-transaction';
@@ -15,6 +16,7 @@ export interface DesignerUser {
   displayName: string;
   roles: string[];
   permissions: string[];
+  accountCapabilities?: string[];
   organizations: DesignerOrganization[];
   activeOrganizationId: string | null;
   lastLoginAt: string | null;
@@ -57,6 +59,7 @@ const knownDesignerAuthCodes = new Set([
   'PVAD_ENTITLEMENT_MISSING', 'PVAD_ENTITLEMENT_DENIED',
   'PVAD_DESIGNER_PERMISSION_REQUIRED', 'PVAD_API_VERSION_INCOMPATIBLE',
   'PVAD_DESIGNER_SESSION_EXPIRED',
+  'PVAD_ACCOUNT_CAPABILITY_DENIED',
 ]);
 
 export function isKnownDesignerAuthCode(code?: string): boolean {
@@ -357,4 +360,7 @@ export async function signOutDesigner(): Promise<void> {
     body: '{}',
   });
   csrfToken = null;
+  // Only now has the session ended. Code kept from left code workspaces belongs to it and goes with it;
+  // a failed sign-out (offline, HTTP error) keeps it recoverable and protected.
+  leftCodeDrafts.endSession();
 }

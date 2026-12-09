@@ -1,6 +1,14 @@
 import type { Workbook } from '../spreadsheet/types';
 import { deleteDesignerAsset, designerAssetContentUrl, uploadDesignerImage } from './designerAssetApi';
 
+export class SpreadsheetImportError extends Error {
+  constructor(public readonly kind: 'account' | 'role' | 'authentication' | 'failed') {
+    super(({ account: 'This import is not included in your account rights.', role: 'Your role does not allow this import.',
+      authentication: 'Sign in before importing a spreadsheet.', failed: 'The spreadsheet could not be imported.' })[kind]);
+    this.name = 'SpreadsheetImportError';
+  }
+}
+
 export interface PreparedWorkbookAssets {
   workbook: Workbook;
   commit: () => void;
@@ -104,7 +112,12 @@ export class SpreadsheetService {
     const fd = new FormData();
     fd.append('file', file);
     const res = await fetch(`${this.API_BASE_URL}/spreadsheet/import`, { method: 'POST', body: fd });
-    if (!res.ok) throw new Error(`Import failed (${res.status})`);
+    if (!res.ok) {
+      const problem = await res.json().catch(() => null);
+      throw new SpreadsheetImportError(res.status === 401 ? 'authentication' :
+        res.status === 403 && problem?.code === 'PVAD_ACCOUNT_CAPABILITY_DENIED' ? 'account' :
+        res.status === 403 && problem?.code === 'PVAD_DESIGNER_PERMISSION_REQUIRED' ? 'role' : 'failed');
+    }
     return this.storeEmbeddedImages(await res.json() as Workbook);
   }
 
@@ -167,6 +180,65 @@ export class SpreadsheetService {
 
   private static hydrateImages(workbook: Workbook): Promise<Workbook> {
     return this.buildPortableWorkbook(workbook);
+  }
+
+  private static async post(path: string, body: unknown): Promise<Response> {
+    const res = await fetch(`${this.API_BASE_URL}/spreadsheet/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const problem = await res.json().catch(() => null) as { error?: string; code?: string } | null;
+      const error = new Error(problem?.error || `Request failed (${res.status})`) as Error & { status?: number; code?: string };
+      error.status = res.status;
+      error.code = problem?.code;
+      throw error;
+    }
+    return res;
+  }
+
+  /** Server-side export to XLS or TSV (XLSX keeps its own checked path). */
+  static async exportServer(workbook: Workbook, format: 'xls' | 'tsv'): Promise<void> {
+    const res = await this.post(`export?format=${format}`, await this.hydrateImages(workbook));
+    this.downloadBlob(await res.blob(), `${this.safeFileStem(workbook.name)}.${format}`);
+  }
+
+  /** Renders one sheet as PDF, HTML or PNG and downloads it. */
+  static async render(workbook: Workbook, sheet: number, format: 'pdf' | 'html' | 'png'): Promise<void> {
+    const res = await this.post(`render?format=${format}&sheet=${sheet}`, await this.hydrateImages(workbook));
+    const blob = await res.blob();
+    if (format === 'pdf') {
+      const head = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
+      if (String.fromCharCode(...head) !== '%PDF-') throw new Error('The server did not return a PDF.');
+    }
+    this.downloadBlob(blob, `${this.safeFileStem(workbook.name)}.${format}`);
+  }
+
+  /** Converts one sheet into a PVAD design (a table) for the PDF editor. */
+  static async toDesign(workbook: Workbook, sheet: number): Promise<Record<string, unknown>> {
+    const res = await this.post(`to-design?sheet=${sheet}`, await this.hydrateImages(workbook));
+    return res.json();
+  }
+
+  /** Sorts a range of one sheet by a key column (offset within the range). */
+  static async sort(workbook: Workbook, sheet: number, range: string, keyColumn: number, ascending: boolean): Promise<Workbook> {
+    const query = new URLSearchParams({ sheet: String(sheet), range, keyColumn: String(keyColumn), ascending: String(ascending) });
+    const res = await this.post(`sort?${query}`, workbook);
+    return res.json();
+  }
+
+  /** Replaces text in all text and formula cells; returns the workbook and the number of changes. */
+  static async findReplace(workbook: Workbook, find: string, replace: string, matchCase: boolean): Promise<{ workbook: Workbook; count: number }> {
+    const query = new URLSearchParams({ find, replace, matchCase: String(matchCase) });
+    const res = await this.post(`find-replace?${query}`, workbook);
+    return res.json();
+  }
+
+  /** Builds a workbook from JSON row objects (bold header row plus one row per object). */
+  static async fromData(rows: Array<Record<string, unknown>>, sheetName: string): Promise<Workbook> {
+    const res = await this.post(`from-data?sheetName=${encodeURIComponent(sheetName)}`, rows);
+    return res.json();
   }
 }
 

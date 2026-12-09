@@ -20,6 +20,6 @@ public sealed class SpreadsheetLightConverter : BaseSpreadsheetConverter
         new SpreadsheetLightMigration()
             .Migrate(sourceCode)
             .Diagnostics
-            .Select(static d => new MigrationDiagnostic(d.Id, d.Severity.ToString(), d.Message))
+            .Select(static d => new MigrationDiagnostic(d.Id, d.Severity.ToString(), d.Message, d.Line, d.EndLine))
             .ToArray();
 }

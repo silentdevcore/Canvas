@@ -24,6 +24,56 @@ namespace PVAD.Api.Tests;
 public sealed class AccountProfileControllerTests
 {
     [PostgreSqlFact]
+    public Task Authorized_system_operator_can_load_own_legal_profile_without_customer_role() =>
+        VerifyOperatorProfileAccessAsync(authorized: true);
+
+    [PostgreSqlFact]
+    public Task Unapproved_system_role_does_not_grant_own_profile_access() =>
+        VerifyOperatorProfileAccessAsync(authorized: false);
+
+    private static async Task VerifyOperatorProfileAccessAsync(bool authorized)
+    {
+        const string email = "operator@profile.test";
+        await using var postgres = new PostgreSqlBuilder("postgres:17-alpine").Build();
+        await postgres.StartAsync();
+        using var factory = CreateFactory(postgres.GetConnectionString(), requireCurrentPolicies: true)
+            .WithWebHostBuilder(builder => builder.ConfigureServices(services =>
+                services.Configure<PvadAdminSecurityOptions>(options =>
+                {
+                    options.RequireExplicitSystemOperators = true;
+                    options.SystemOperatorEmails = authorized ? [email] : [];
+                })));
+        await SeedRolesAsync(factory.Services);
+        var userId = Guid.NewGuid();
+        using (var scope = factory.Services.CreateScope())
+        {
+            var roles = scope.ServiceProvider.GetRequiredService<RoleManager<PvadIdentityRole>>();
+            Assert.True((await roles.CreateAsync(new PvadIdentityRole
+                { Name = PvadRoles.SystemAdministrator, IsSystemRole = true })).Succeeded);
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<PvadIdentityUser>>();
+            var user = new PvadIdentityUser { Id = userId, UserName = email, Email = email,
+                DisplayName = "Profile operator", EmailConfirmed = true };
+            Assert.True((await users.CreateAsync(user, "Pvad-Customer-Password-42!")).Succeeded);
+            Assert.True((await users.AddToRoleAsync(user, PvadRoles.SystemAdministrator)).Succeeded);
+            var db = scope.ServiceProvider.GetRequiredService<PvadDbContext>();
+            var organization = new Organization { Name = "Operator workspace", Slug = "operator-profile" };
+            db.AddRange(organization, new OrganizationMembership { OrganizationId = organization.Id, UserId = userId });
+            await db.SaveChangesAsync();
+        }
+        using var client = CreateClient(factory);
+        await LoginAsync(client, email, "Pvad-Customer-Password-42!", HttpStatusCode.OK);
+        using var response = await client.GetAsync("/api/pvad/v1/account/profile");
+        Assert.Equal(authorized ? HttpStatusCode.OK : HttpStatusCode.Forbidden, response.StatusCode);
+        if (authorized)
+        {
+            var profile = await response.Content.ReadFromJsonAsync<JsonElement>();
+            Assert.Equal(userId, profile.GetProperty("id").GetGuid());
+            Assert.True(profile.GetProperty("requiresTermsAcceptance").GetBoolean());
+            Assert.True(profile.GetProperty("requiresPrivacyAcknowledgement").GetBoolean());
+        }
+    }
+
+    [PostgreSqlFact]
     public async Task Get_profile_returns_the_callers_own_identity_and_active_organization_role()
     {
         await using var postgres = new PostgreSqlBuilder("postgres:17-alpine").Build();

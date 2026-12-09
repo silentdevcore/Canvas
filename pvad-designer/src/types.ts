@@ -9,6 +9,11 @@ import { ELEMENT_TYPES, type RegisteredElementType } from './data/elementRegistr
 export { ELEMENT_TYPES };
 export type ElementType = RegisteredElementType;
 
+/** Transport-safe layout types shared by the Designer and headless consumers. */
+export type Affine = [number, number, number, number, number, number];
+export type LayerNode = { kind: 'element'; elementId: string } |
+  { kind: 'group'; id: string; name: string; children: LayerNode[]; hidden?: boolean; locked?: boolean };
+
 export interface AccessibilityProperties {
   role: 'Document' | 'Part' | 'Sect' | 'Div' | 'P' | 'H1' | 'H2' | 'H3' | 'H4' | 'H5' | 'H6' | 'L' | 'LI' | 'Lbl' | 'LBody' | 'Table' | 'TR' | 'TH' | 'TD' | 'Span' | 'Link' | 'Figure' | 'Form';
   customRole?: string;
@@ -49,6 +54,7 @@ export interface CellStyle {
 }
 
 export interface SimpleElement {
+  layoutTransform?: Affine;
   id: string;
   type: ElementType;
   name?: string;
@@ -63,7 +69,10 @@ export interface SimpleElement {
   binding?: string;
   expression?: string;
   formatter?: string;
-  repeat?: { dataPath: string; templateId: string };
+  /** `rowTemplateMode` (tables): repeat the row after the header per entry instead of the whole table. */
+  repeat?: { dataPath: string; templateId: string; rowTemplateMode?: boolean };
+  /** Data binding that differs for one document language (content, expression, condition, fallback, table cells). */
+  dataOverrides?: Record<string, DataOverride>;
   // QR code
   qrValue?: string;
   qrSize?: number;
@@ -198,7 +207,11 @@ export interface SimpleElement {
   tocMaxLevel?: 1 | 2 | 3;
 }
 
+export interface PageGuide { id: string; axis: 'x' | 'y'; position: number; locked?: boolean }
+
 export interface Page {
+  guides?: PageGuide[];
+  layerTree?: LayerNode[];
   id: string;
   elements: SimpleElement[];
   layout?: PageLayoutSettings;
@@ -256,6 +269,7 @@ export interface ProjectCodeWorkspace {
 }
 
 export interface Template {
+  sharedLayerTree?: LayerNode[];
   id: string;
   name: string;
   category: string;
@@ -325,6 +339,36 @@ export interface CustomDocumentProperty {
 }
 
 // ── Localized Properties ─────────────────────────────────────────────────────
+
+/** Per-language replacement of an element's data binding; unset fields keep the element's own value. */
+export interface DataOverride {
+  content?: string;
+  htmlContent?: string;
+  expression?: string;
+  visibleExpression?: string;
+  fallbackText?: string;
+  cellData?: string[][];
+}
+
+export type DataFieldType = 'text' | 'number' | 'date' | 'boolean' | 'list' | 'object';
+
+/** A field of the document's data. List fields end in "[]"; their entries are "items[].qty". */
+export interface DataField {
+  path: string;
+  type: DataFieldType;
+  /** Text with one value per language: `{ "de": …, "en": … }`. */
+  translatable?: boolean;
+}
+
+export interface DataSample { name: string; data: unknown }
+
+/** The document's data: field schema and named sample data; stored with the document. */
+export interface DataSource {
+  name?: string;
+  fields: DataField[];
+  samples: DataSample[];
+  activeSample: number;
+}
 
 export interface LocalizedProperty {
   key: string;           // template variable name without {{ }}, e.g. "SUBJECT"
@@ -412,6 +456,7 @@ export interface PageSettings {
   // Multi-language localization
   systemLanguage?: string;                // source/default language for fallback resolution
   activeLanguages?: string[];           // user-selected active BCP-47 language tags
+  dataSource?: DataSource;              // field schema and sample data (data binding)
   localizedProperties?: LocalizedProperty[];
   extensionData?: Record<string, unknown>;
   targetLanguage?: string;                // selected export/preview language
