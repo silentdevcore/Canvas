@@ -451,3 +451,20 @@ veröffentlichte PDF-Trust-Nachweise unter ihren tatsächlichen Dateinamen. Ihre
 als `evidence-reference` eingeordnet; weder die historischen Nachweise noch ihre Referenzen wurden umbenannt.
 Die Namensprüfung bleibt aktiv und besteht mit dem aktualisierten Register. Diese CI-Korrektur ist keine Aussage,
 dass alle übrigen Pflichtprüfungen oder die für develop erforderliche PR-Freigabe erfüllt sind.
+
+## 12. Schema-Register und Release-Vorbereitung — 2026-12-09
+
+Die nächste `version-policy`-Ausführung bestand die Namensprüfung, scheiterte aber an drei fehlenden
+Dokumentationsschema-Einträgen. Content-, Maintenance- und Topics-Schema erhielten kanonische `$id`-Annotationen
+und Einträge in `docs/schema/schema-aliases.json`. Der begrenzte lokale Validator akzeptiert nun auch diese reine
+Metadatenannotation; unbekannte Validierungsschlüssel und ungültige Daten werden weiter abgelehnt. Inventar,
+Zuordnung und die drei betroffenen Pflegenachweise wurden nach gezielter Prüfung aktualisiert. Lokal bestanden
+185 Konfigurationstests, sechs Schema-Identitätstests, 138 Dokumentationsprüfungen und 29 Versionierungs-/Release-
+Author-Tests; Namens-, Versions- und Whitespace-Prüfungen bestanden ebenfalls.
+
+Der Nutzer hat die vorgeschlagene Release-Vorbereitung genehmigt. Der Dry Run ergibt 2.0.0 aufgrund der bestehenden
+Major-Fragmente. `docs/plans/pvad-2.0.0-release-draft.md` enthält eine redaktionelle Zusammenfassung, Umstellungshinweise
+und noch offene Freigaben. Einige ältere Fragmente enthalten durch den späteren Hard Cut überholte
+Kompatibilitätszusagen; vor dem tatsächlichen Vorbereiten des Release-Eintrags ist ein Abgleich erforderlich.
+`VERSION` und das veröffentlichte Manifest bleiben bis zum Merge und zur eigentlichen Release-Vorbereitung
+unverändert. Es wurde kein Tag, keine GitHub-Veröffentlichung und kein Deployment erstellt.

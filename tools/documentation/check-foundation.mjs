@@ -9,7 +9,7 @@ const json = path => JSON.parse(read(path));
 export const fingerprint = bytes => createHash('sha256').update(bytes).digest('hex');
 // Deliberately limited local JSON Schema interpreter; reject unknown keywords.
 export function validateShape(value, schema, at = '$') {
-  const supported = ['$schema','type','required','properties','additionalProperties','items','enum','const','minLength','pattern'];
+  const supported = ['$schema','$id','type','required','properties','additionalProperties','items','enum','const','minLength','pattern'];
   for (const key of Object.keys(schema)) if (!supported.includes(key)) throw new Error(`Unsupported schema keyword ${key}`);
   const fail = message => { throw new Error(`${at}: ${message}`); };
   if (schema.type) {

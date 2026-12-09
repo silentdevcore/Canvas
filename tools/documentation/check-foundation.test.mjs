@@ -60,6 +60,9 @@ test('dependency cycles, missing tasks and incomplete source scope are rejected'
   assert.throws(() => checkFoundation(other), /Incomplete source scope/);
 });
 test('strict schemas reject unsupported fields and schema keywords', () => {
+  const identified = { $id: 'https://pvade.com/schemas/test.schema.json', type: 'string', minLength: 2 };
+  assert.doesNotThrow(() => validateShape('ok', identified));
+  assert.throws(() => validateShape('', identified), /empty string/);
   const input = setup(); input.topics.topics[0].unexpected = true;
   assert.throws(() => checkFoundation(input), /unknown unexpected/);
   assert.throws(() => validateShape('x', { anyOf: [] }), /Unsupported schema keyword/);

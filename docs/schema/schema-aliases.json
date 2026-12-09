@@ -65,6 +65,21 @@
       "canonicalId": "https://pvade.com/schemas/pdfua/matterhorn-evidence.schema.json",
       "path": "tools/pdfua/matterhorn-evidence.schema.json",
       "legacyIds": []
+    },
+    {
+      "canonicalId": "https://pvade.com/schemas/documentation-content.schema.json",
+      "path": "product-metadata/documentation-content.schema.json",
+      "legacyIds": []
+    },
+    {
+      "canonicalId": "https://pvade.com/schemas/documentation-maintenance.schema.json",
+      "path": "product-metadata/documentation-maintenance.schema.json",
+      "legacyIds": []
+    },
+    {
+      "canonicalId": "https://pvade.com/schemas/documentation-topics.schema.json",
+      "path": "product-metadata/documentation-topics.schema.json",
+      "legacyIds": []
     }
   ]
 }

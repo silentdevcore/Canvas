@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "94002f793392ca0ceafdce17423b9bbba5c032027a83b16d4eb921d9e672e441",
+  "sourceDigest": "eaf21a0a7c803a73f0568de79b76aace877b32f23f68e8e813a01fd3b5108578",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -450,7 +450,7 @@
     },
     {
       "path": "docs/schema/schema-aliases.json",
-      "sha256": "69135965ca16edb0d1e7538b45214211fe6a39b1c6de9f14c44378d96f03b5e0"
+      "sha256": "5bbe0881086054e33979bc1a6df657ce0eb626bed91000e37486514a19f26162"
     },
     {
       "path": "product-metadata/designer-features.json",
