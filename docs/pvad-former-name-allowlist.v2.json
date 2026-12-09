@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-09",
   "decision": "checklists/PVAD.Legacy-Name-Retirement.md",
   "rule": "Every tracked or untracked non-ignored file containing the former short or expanded product name must be listed by exact path. Pinned reasons must keep their exact bytes.",
   "entries": [
@@ -9,14 +9,14 @@
       "reason": "external-binding"
     },
     {
-      "path": "PVAD.WebApi/AdminDocumentation/images/dashboard-mobile.png",
+      "path": "PVAD.WebApi/AdminDocumentation/images/dashboard.png",
       "reason": "third-party-bytes",
-      "sha256": "c0192935c8eb6ffbba81bbcb32d1e102ae670cff48273adb542f28b7068a8be2"
+      "sha256": "adb51548696f89b26c35e09cd0231af277079f57227bbd266e5175f9606ef1fa"
     },
     {
-      "path": "PVAD.WebApi/AdminDocumentation/images/licenses.png",
+      "path": "PVAD.WebApi/AdminDocumentation/images/organizations.png",
       "reason": "third-party-bytes",
-      "sha256": "25fac73fbf4ba9b7402640a9eae833a04c0a6c995def97bf697812eb3ee34557"
+      "sha256": "8639a1af4557457970caed2126dbcf2af0df2e26d2db794c6fa0a154be2a6cfc"
     },
     {
       "path": "PVAD.WebApi/Security/PvadProtectedDataReprotection.cs",
@@ -74,6 +74,14 @@
     {
       "path": "checklists/PVAD.Symbol-Rename-Map.json",
       "reason": "historical-record"
+    },
+    {
+      "path": "checklists/documentation-inventory/allocation.json",
+      "reason": "evidence-reference"
+    },
+    {
+      "path": "checklists/documentation-inventory/current.json",
+      "reason": "evidence-reference"
     },
     {
       "path": "deploy/websites/environment.test.mjs",

@@ -437,3 +437,17 @@ Stand: umgesetzt, nicht committet.
 
 Nicht erneut ausgeführt (nicht berührt): Company-, Doku-/Demo-Suiten. Nicht geprüft: Firefox/WebKit, echte Server,
 `npm run build` im Admin-Ordner. Keine Merge- oder Produktionsfreigabe.
+
+## 11. CI-Namensregister nach Website-Commit — 2026-12-09
+
+Beim angeforderten Commit/Push/Merge stoppte `version-policy` nach Commit `3cb50b1c` im unveränderten
+`former-name-guard.mjs`. Die aktualisierten Screenshots enthielten andere zufällige Treffer in den komprimierten
+Bytes als die früheren Bilder. Dashboard und Organizations wurden visuell auf die aktuelle Marke geprüft und mit
+ihren SHA-256-Werten im bestehenden Register gepinnt; die nicht mehr zutreffenden Ausnahmen für Dashboard Mobile
+und Licenses wurden entfernt. Bilddateien und Prüflogik wurden hierfür nicht verändert.
+
+Die generierten Dokumentationsinventare verzeichnen vorhandene historische Native-Projekt-Testdateien und
+veröffentlichte PDF-Trust-Nachweise unter ihren tatsächlichen Dateinamen. Ihre beiden exakten Inventarpfade wurden
+als `evidence-reference` eingeordnet; weder die historischen Nachweise noch ihre Referenzen wurden umbenannt.
+Die Namensprüfung bleibt aktiv und besteht mit dem aktualisierten Register. Diese CI-Korrektur ist keine Aussage,
+dass alle übrigen Pflichtprüfungen oder die für develop erforderliche PR-Freigabe erfüllt sind.

@@ -1,0 +1,10 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "website-redesign-naming-evidence",
+  "impact": "none",
+  "components": ["infrastructure", "documentation"],
+  "category": "improved",
+  "summary": "Refresh reviewed screenshot byte exceptions and historical evidence references in website validation inventories.",
+  "breaking": false,
+  "reason": "Internal naming validation metadata only; no runtime behavior, public naming contract or product version changes."
+}
