@@ -9,6 +9,7 @@ import {
 import type { ApiError, AccountClosureResponse, UserInfo } from '../api';
 import { registerAccountStateReset } from '../accountContext';
 import { accountPermissions, hasAccountPermission } from '../permissions';
+import { closureTargetLabel, statusBadge, statusLabel, statusTone } from '../labels';
 
 interface ClosurePageState {
   requests: AccountClosureResponse[];
@@ -46,8 +47,8 @@ function requestRow(request: AccountClosureResponse, canManageOrganization: bool
     (request.targetType.toLowerCase() !== 'organization' || canManageOrganization);
   return `
     <tr>
-      <td>${escapeHtml(request.targetType)}</td>
-      <td>${escapeHtml(request.status)}</td>
+      <td>${escapeHtml(closureTargetLabel(request.targetType))}</td>
+      <td>${statusBadge(statusLabel(request.status), statusTone(request.status))}</td>
       <td>${new Date(request.requestedAt).toLocaleDateString()}</td>
       <td>${new Date(request.scheduledPurgeAt).toLocaleDateString()}</td>
       <td>${canCancel
@@ -64,7 +65,6 @@ export function closurePage(user: UserInfo): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Account closure</h1>
         <p>Request closure of your personal account or your organization. Requests can be cancelled until the scheduled date.</p>
       </div>
@@ -76,8 +76,8 @@ export function closurePage(user: UserInfo): string {
         <tbody>${state.requests.map((request) => requestRow(request, canManageOrganization)).join('') || `<tr><td colspan="5">${state.loading ? 'Loading…' : 'No closure requests.'}</td></tr>`}</tbody>
       </table>
       <div class="account-actions" style="margin-top: var(--pvad-space-6)">
-        <button class="pvad-button pvad-button--secondary" id="request-account-closure-button" type="button">Request account closure</button>
-        ${canManageOrganization ? '<button class="pvad-button pvad-button--secondary" id="request-organization-closure-button" type="button">Request organization closure</button>' : ''}
+        <button class="pvad-button account-button--danger" id="request-account-closure-button" type="button">Request account closure</button>
+        ${canManageOrganization ? '<button class="pvad-button account-button--danger" id="request-organization-closure-button" type="button">Request organization closure</button>' : ''}
       </div>
     </section>
   `;

@@ -70,7 +70,7 @@ function keyRow(serviceAccountId: string, key: AccountApiKeyResponse, canManage:
       <td>${key.lastUsedAt ? new Date(key.lastUsedAt).toLocaleString() : 'Never'}</td>
       <td>
         ${revealed ? `<code class="account-secret-reveal">${escapeHtml(revealed)}</code><p><small>Copy this secret now. The OAuth client ID remains visible; the secret will not be shown again.</small></p>` : ''}
-        ${canManage && !key.revokedAt ? `<button class="pvad-button pvad-button--secondary account-key-revoke" type="button" data-service-account-id="${escapeHtml(serviceAccountId)}" data-key-id="${escapeHtml(key.id)}">Revoke</button>` : ''}
+        ${canManage && !key.revokedAt ? `<button class="pvad-button account-button--danger account-key-revoke" type="button" data-service-account-id="${escapeHtml(serviceAccountId)}" data-key-id="${escapeHtml(key.id)}">Revoke</button>` : ''}
       </td>
     </tr>
   `;
@@ -89,7 +89,7 @@ function accountBlock(account: AccountServiceAccountResponse, canManage: boolean
           <label>New key name<input name="name" required maxlength="160"></label>
           <button class="pvad-button pvad-button--secondary" type="submit">Create key</button>
         </form>
-        <button class="pvad-button pvad-button--secondary account-service-account-revoke" type="button" data-service-account-id="${escapeHtml(account.id)}">Revoke service account</button>
+        <button class="pvad-button account-button--danger account-service-account-revoke" type="button" data-service-account-id="${escapeHtml(account.id)}">Revoke service account</button>
       ` : ''}
     </div>
   `;
@@ -102,7 +102,6 @@ export function developerAccessPage(user: UserInfo): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Developer access</h1>
         <p>Create and revoke service accounts and API keys for your organization.</p>
       </div>

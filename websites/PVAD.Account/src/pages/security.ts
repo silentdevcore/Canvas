@@ -49,7 +49,7 @@ function sessionRow(session: AccountSessionResponse): string {
       <td>${new Date(session.lastSeenAt).toLocaleString()}</td>
       <td>${session.isActive ? 'Active' : 'Revoked'}</td>
       <td>${session.isActive && !session.isCurrent
-        ? `<button class="pvad-button pvad-button--secondary account-session-revoke" type="button" data-session-id="${escapeHtml(session.id)}">Sign out</button>`
+        ? `<button class="pvad-button account-button--danger account-session-revoke" type="button" data-session-id="${escapeHtml(session.id)}">Sign out</button>`
         : ''}</td>
     </tr>
   `;
@@ -61,7 +61,6 @@ export function securityPage(): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Security</h1>
         <p>List and revoke your active browser sessions.</p>
       </div>
@@ -73,7 +72,7 @@ export function securityPage(): string {
         <thead><tr><th>Device</th><th>Last active</th><th>Status</th><th></th></tr></thead>
         <tbody>${state.sessions.map(sessionRow).join('') || `<tr><td colspan="4">${state.loading ? 'Loading…' : 'No sessions found.'}</td></tr>`}</tbody>
       </table>
-      <button class="pvad-button pvad-button--secondary" id="revoke-all-sessions-button" type="button">Sign out all other sessions</button>
+      <button class="pvad-button account-button--danger" id="revoke-all-sessions-button" type="button">Sign out all other sessions</button>
     </section>
   `;
 }

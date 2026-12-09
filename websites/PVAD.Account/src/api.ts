@@ -442,6 +442,19 @@ export const revokeAccountServiceAccount = (serviceAccountId: string) =>
   mutation(`${accountServiceAccountsBase}/${encodeURIComponent(serviceAccountId)}/revoke`, {});
 
 export const getAccountSessions = () => request<AccountSessionResponse[]>(`${accountSecurityBase}/sessions`);
+
+// R-01 (checklists/Websites-Review-AI-Handoff.md): optional dashboard reads handle a 403 locally (the figure is left
+// out), so they do not broadcast "access denied" for the whole page. Only these reads; 401 still ends the session and
+// every other page keeps the global handling.
+const overviewRead = <T>(path: string) => request<T>(path, {}, { broadcastAccessDenied: false });
+export const accountOverview = {
+  organization: () => overviewRead<AccountOrganizationResponse>(accountOrganizationBase),
+  subscription: () => overviewRead<AccountSubscriptionResponse>(accountSubscriptionBase),
+  usage: () => overviewRead<AccountSubscriptionUsageResponse>(`${accountSubscriptionBase}/usage`),
+  members: () => overviewRead<AccountOrganizationMemberResponse[]>(`${accountOrganizationBase}/members`),
+  serviceAccounts: () => overviewRead<AccountServiceAccountResponse[]>(accountServiceAccountsBase),
+  sessions: () => overviewRead<AccountSessionResponse[]>(`${accountSecurityBase}/sessions`),
+};
 export const revokeAccountSession = (sessionId: string) =>
   mutation(`${accountSecurityBase}/sessions/${encodeURIComponent(sessionId)}/revoke`, {});
 export const revokeAllAccountSessions = () =>

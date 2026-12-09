@@ -4,6 +4,7 @@ import { getAccountSubscription, getAccountSubscriptionSeats } from '../api';
 import type { ApiError, AccountSubscriptionResponse, AccountSubscriptionSeatResponse } from '../api';
 import { registerAccountStateReset } from '../accountContext';
 import { companyPage } from '../../../shared/siteLinks.js';
+import { accountTypeLabel, billingPeriodLabel, capabilityLabel, deploymentModeLabel, statusBadge, statusLabel, statusTone, subscriptionStatusLabel, subscriptionStatusTone } from '../labels';
 
 interface SubscriptionPageState {
   subscription: AccountSubscriptionResponse | null;
@@ -32,12 +33,6 @@ registerAccountStateReset(() => {
 
 function formatDate(value: string | null): string {
   return value ? new Date(value).toLocaleDateString() : '—';
-}
-
-function formatCapability(value: string): string {
-  return value
-    .replace(/[._-]+/g, ' ')
-    .replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
 function lifecycleDate(subscription: AccountSubscriptionResponse): {
@@ -70,13 +65,13 @@ function lifecycleDate(subscription: AccountSubscriptionResponse): {
     return {
       label: subscription.billingPeriod === 'None' ? 'Current period ends' : 'Renews',
       value: formatDate(subscription.currentPeriodEndsAt),
-      detail: `${subscription.billingPeriod} billing`,
+      detail: billingPeriodLabel(subscription.billingPeriod),
     };
   }
   return {
     label: 'Started',
     value: formatDate(subscription.startsAt),
-    detail: `${subscription.billingPeriod} billing`,
+    detail: billingPeriodLabel(subscription.billingPeriod),
   };
 }
 
@@ -135,7 +130,7 @@ export function subscriptionPage(): string {
 
   if (!state.subscription) {
     return `
-      <header class="account-page-header"><div><p class="pvad-kicker">Customer workspace</p><h1>Subscription</h1></div></header>
+      <header class="account-page-header"><div><h1>Subscription</h1></div></header>
       <section class="account-section">
         <div>${state.error ? `<p role="alert">${escapeHtml(displaySystemMessage(state.error))}</p>` : '<p>Loading your subscription…</p>'}</div>
       </section>
@@ -148,17 +143,16 @@ export function subscriptionPage(): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Subscription</h1>
         <p>Review your edition, Trial or renewal dates, products, seats, and limits.</p>
       </div>
-      <span class="account-status">${escapeHtml(subscription.status)}</span>
+      ${statusBadge(subscriptionStatusLabel(subscription.status), subscriptionStatusTone(subscription.status))}
     </header>
     <section class="account-summary" aria-label="Subscription summary">
-      <article><span>Edition</span><strong>${escapeHtml(subscription.edition)}</strong><small>${escapeHtml(subscription.accountType)}</small></article>
+      <article><span>Edition</span><strong>${escapeHtml(subscription.edition)}</strong><small>${escapeHtml(accountTypeLabel(subscription.accountType))}</small></article>
       <article><span>${escapeHtml(lifecycle.label)}</span><strong>${escapeHtml(lifecycle.value)}</strong><small>${escapeHtml(lifecycle.detail)}</small></article>
       <article><span>Seats</span><strong>${subscription.assignedSeats}${subscription.seatLimit ? ` / ${subscription.seatLimit}` : ''}</strong><small>assigned of your limit</small></article>
-      <article><span>Deployment</span><strong>${escapeHtml(subscription.deploymentMode)}</strong><small>${escapeHtml(subscription.billingPeriod)} billing</small></article>
+      <article><span>Deployment</span><strong>${escapeHtml(deploymentModeLabel(subscription.deploymentMode))}</strong><small>${escapeHtml(billingPeriodLabel(subscription.billingPeriod))}</small></article>
     </section>
     <section class="account-section account-plan-action" aria-labelledby="subscription-action-title">
       <div>
@@ -174,8 +168,8 @@ export function subscriptionPage(): string {
           <thead><tr><th>Product</th><th>Enabled</th><th>Limit</th><th>Available until</th></tr></thead>
           <tbody>${subscription.entitlements.map((entitlement) => `
             <tr>
-              <td>${escapeHtml(formatCapability(entitlement.capability))}</td>
-              <td>${entitlement.enabled ? 'Yes' : 'No'}</td>
+              <td>${escapeHtml(capabilityLabel(entitlement.capability))}</td>
+              <td>${entitlement.enabled ? statusBadge('Enabled', 'ok') : statusBadge('Disabled', 'muted')}</td>
               <td>${entitlement.limit === null ? 'Unlimited' : `${entitlement.limit}${entitlement.unit ? ` ${escapeHtml(entitlement.unit)}` : ''}`}</td>
               <td>${entitlement.expiresAt ? formatDate(entitlement.expiresAt) : 'Subscription term'}</td>
             </tr>
@@ -189,7 +183,7 @@ export function subscriptionPage(): string {
           <tbody>${state.seats.map((seat) => `
             <tr>
               <td>${escapeHtml(seat.displayName)}<br><small>${escapeHtml(seat.email)}</small></td>
-              <td>${escapeHtml(seat.membershipStatus)}</td>
+              <td>${statusBadge(statusLabel(seat.membershipStatus), statusTone(seat.membershipStatus))}</td>
               <td>${seat.assigned ? 'Yes' : 'No'}</td>
             </tr>
           `).join('') || '<tr><td colspan="3">No seats yet.</td></tr>'}</tbody>

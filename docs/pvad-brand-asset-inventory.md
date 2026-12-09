@@ -18,11 +18,11 @@ below for the current runtime assets and limits.
 | Surface | Entrypoint | Current identity | Asset decision |
 | --- | --- | --- | --- |
 | Designer | `pvad-designer/index.html` | PVADE Designer | Superscript artwork; local browser/app icons |
-| Company | `websites/PVAD.Company/index.html` | PVADE Company | Text fallback |
-| Documentation | `websites/PVAD.Documentation/index.html` | PVADE Documentation | PVADE wordmark + "Documentation"; favicon |
-| Demo | `websites/PVAD.Demo/index.html` | PVADE Demo | Text fallback |
-| Account | `websites/PVAD.Account/index.html` | PVADE Account | PVADE wordmark + "Account"; favicon; noindex |
-| Admin | `websites/PVAD.Admin/index.html` | PVADE Admin | PVADE wordmark + "Administration"; favicon; noindex |
+| Company | `websites/PVAD.Company/index.html` | PVADE Company | PVADE wordmark; PVADP/PVADS marks in product menu and cards; favicon on all 19 pages |
+| Documentation | `websites/PVAD.Documentation/index.html` | PVADE Documentation | Shared header/footer with PVADE wordmark; favicon |
+| Demo | `websites/PVAD.Demo/index.html` | PVADE Demo | Shared header/footer with PVADE wordmark; favicon |
+| Account | `websites/PVAD.Account/index.html` | PVADE Account | PVADE wordmark + "Account" in the navy sidebar / phone top bar; favicon; noindex |
+| Admin | `websites/PVAD.Admin/index.html` | PVADE Admin | PVADE wordmark + "Administration" in the navy sidebar / phone top bar; favicon; noindex |
 
 No application entrypoint references a web-app manifest or social-preview image.
 Document-fidelity, Legal and native-project manifests elsewhere in the repository
@@ -141,5 +141,27 @@ Documentation) in place of the former orange "PVADE" text tile; they get no prod
 of their own. `websites/shared/brandLogo.js` renders the wordmark from
 `websites/shared/brand/` (light and dark variant). Favicon, ICO and Apple touch icon are in
 each site's `public/brand/`. All files are byte-identical copies of the Designer runtime
-files; `websites/shared/brand.test.js` checks that and the markup. Company and Demo keep the
-text tile, and `.pvad-brand__mark` in `shared/styles/layouts.css` stays for them.
+files; `websites/shared/brand.test.js` checks that and the markup. At that time Company and Demo
+kept the text tile (historical; superseded by the sections below – none of the public sites uses it now).
+
+## Company website — 2026-12-08
+
+The Company site (step 1 of `checklists/Company-Website-Redesign.md`) uses the PVADᵉ wordmark in its
+header and footer, and the PVADᵖ/PVADˢ wordmarks in the product menu and the homepage product cards,
+all through `websites/shared/brandLogo.js`. Favicon, ICO and Apple touch icon are in
+`websites/PVAD.Company/public/brand/` and linked from all 19 pages. Homepage screenshots in
+`websites/PVAD.Company/public/images/home/` were taken from the Designer with synthetic test data.
+At that time Demo still kept its text tile (historical; see the next section).
+
+## Shared header and footer for Company, Documentation and Demo — 2026-12-08 (current state)
+
+Decision M of `checklists/Docs-Demo-Redesign.md`: the three public websites share one header and footer
+(`websites/shared/siteChrome.js`, styles in `websites/shared/styles/site-chrome.css`). The wordmarks are
+the same as on the Company site. Documentation no longer shows its own "Documentation" name next to the
+wordmark (the documentation bar below the header names it), and the Demo text tile is gone; Demo got
+favicon, ICO and Apple touch icon in `websites/PVAD.Demo/public/brand/`. The old shared footer
+(`websites/shared/footer.js`) was removed. `.pvad-brand__mark` stays in `shared/styles/layouts.css` only
+for the legacy static templates in `websites/shared/templates/`.
+
+Account (2026-12-08) and Admin (2026-12-09) show the PVADᵉ wordmark in their navy sidebar and, on phones, in the
+navy top bar. Current state for all seven surfaces: the table at the top of this file.

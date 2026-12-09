@@ -1,19 +1,10 @@
 export { siteLinks } from '../../shared/siteLinks.js';
 
-export const categories = [
-  'All',
-  'PDF Generator',
-  'PDF Viewer',
-  'Designer',
-  'Report Migration',
-  'Code Migration',
-  'Spreadsheet',
-  'Import/Export',
-];
-
 export const demos = [
   {
     id: 'booking-receipt',
+    area: 'PDF documents',
+    docs: '#code-path',
     title: 'Invoice / Booking Receipt',
     category: 'PDF Generator',
     status: 'Ready',
@@ -41,6 +32,8 @@ export const demos = [
   },
   {
     id: 'master-detail-report',
+    area: 'Migration',
+    docs: '#migration',
     title: 'Master-detail report',
     category: 'Report Migration',
     status: 'Preview',
@@ -61,6 +54,8 @@ export const demos = [
   },
   {
     id: 'chart-report',
+    area: 'Designer',
+    docs: '#editor-path',
     title: 'Chart report',
     category: 'Designer',
     status: 'Preview',
@@ -85,6 +80,8 @@ export const demos = [
   },
   {
     id: 'rich-text-table-report',
+    area: 'Migration',
+    docs: '#migration',
     title: 'Rich text / table report',
     category: 'Report Migration',
     status: 'Planned',
@@ -109,6 +106,8 @@ export const demos = [
   },
   {
     id: 'pdf-viewer-annotations-forms',
+    area: 'PDF Viewer',
+    docs: '#pdf-viewer-details',
     title: 'PDF viewer annotations/forms',
     category: 'PDF Viewer',
     status: 'Preview',
@@ -129,6 +128,8 @@ export const demos = [
   },
   {
     id: 'spreadsheet-import-export',
+    area: 'Spreadsheets',
+    docs: '',
     title: 'Spreadsheet import/export',
     category: 'Spreadsheet',
     status: 'Preview',
@@ -153,6 +154,8 @@ export const demos = [
   },
   {
     id: 'provider-migration-examples',
+    area: 'Migration',
+    docs: '#migration',
     title: 'Provider migration examples',
     category: 'Code Migration',
     status: 'Preview',
@@ -173,6 +176,8 @@ export const demos = [
   },
   {
     id: 'file-importer-flow',
+    area: 'Import',
+    docs: '#editor-path',
     title: 'File importer flow',
     category: 'Import/Export',
     status: 'Planned',
@@ -193,8 +198,10 @@ export const demos = [
   },
 ];
 
-export const statusNotes = [
-  { title: 'Ready', text: 'The card can represent a runnable or immediately testable demo path.' },
-  { title: 'Preview', text: 'The demo has mapped intent and source context, but needs deeper runtime integration.' },
-  { title: 'Planned', text: 'The card documents roadmap intent and prevents empty or misleading demo pages.' },
-];
+// Decision L (checklists/Docs-Demo-Redesign.md): only ready and preview demos are public; planned ones stay in the
+// data for their example files and tests but are neither listed nor reachable by #demo/<id>.
+export const publicDemos = demos.filter((demo) => demo.status !== 'Planned');
+
+// Filters use the product names of the Company site, in this order, and only when a public demo exists for them.
+export const areas = ['PDF documents', 'Spreadsheets', 'PDF Viewer', 'Designer', 'Migration', 'Import']
+  .filter((area) => publicDemos.some((demo) => demo.area === area));

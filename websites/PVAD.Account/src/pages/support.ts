@@ -2,7 +2,6 @@ export function supportPage(): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Support</h1>
         <p>Find help, request account or organization closure, and contact PVADE support.</p>
       </div>

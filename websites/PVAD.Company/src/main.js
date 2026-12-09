@@ -1,8 +1,11 @@
 import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { appendCampaignParams } from '../../shared/campaignAttribution.js';
-import { renderPvadFooter } from '../../shared/footer.js';
 import { pvadBrand } from '../../shared/brand.js';
+import { pvadeLogo } from '../../shared/brandLogo.js';
+import {
+  bindSiteHeader, icon, platformTools, renderCrumbs, renderSiteFooter, renderSiteHeader, renderTrialCallout, syncOnWideScreens,
+} from '../../shared/siteChrome.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
 import { consumeSignedInSignal } from '../../shared/signedInSignal.js';
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
@@ -127,97 +130,90 @@ const companyRoutes = {
 const fallbackRoute = companyRoutes['/'];
 
 const products = [
+  // Approved structure (checklists/Company-Website-Redesign.md, decisions A and D): two products and four tools
+  // with their own page. Slugs and URLs stay as before. Texts are today's product texts, shortened, nothing stronger.
   {
-    slug: 'generator',
-    title: pvadBrand.products.pdf,
-    label: 'Generate',
-    text: 'Generate PDF and document output from structured data, reusable templates, and code-first layout primitives.',
-    points: ['PDF output from code', 'Template-backed generation', 'Reusable layout model'],
-    audience: 'Engineering teams that need reliable server-side document output.',
-    detail:
-      'PVADE Generator is the code-first foundation for producing PDF and document output from structured data, reusable templates, and shared layout primitives.',
-    workflows: ['Generate invoices, receipts, statements, and operational PDFs', 'Reuse shared layout primitives across applications', 'Connect generated output to preview and review flows'],
-    capabilities: ['Code-first document composition', 'Template-backed PDF generation', 'Structured data binding', 'Reusable typography, table, and layout primitives'],
-    integrations: ['PVADE Designer for template authoring', 'PVADP Viewer for review', 'PVADE Documentation for SDK guidance'],
-    demo: 'booking-receipt',
-    docs: 'code-path',
+    slug: 'generator', kind: 'product', logo: 'pdf', brand: pvadBrand.products.pdf,
+    title: 'PDF documents', kicker: `${pvadBrand.products.pdf} · Product`,
+    text: 'Invoices, reports, contracts and letters from templates and data.',
+    detail: 'Generate invoices, reports, contracts and letters from structured data and reusable templates – designed visually or written in code.',
+    image: '/images/home/designer-templates.webp', imageAlt: 'PVADE Designer showing the template catalog for PDF documents',
+    fit: ['Server-side PDF output for your applications', 'Templates shared by designers and developers', 'One layout model for many documents'],
+    workflows: ['Generate invoices, receipts, statements, and operational PDFs', 'Reuse shared layouts across applications', 'Connect generated output to preview and review'],
+    capabilities: ['Template-backed PDF generation', 'Structured data binding', 'Code-first document composition (JSON, C#)', 'Reusable typography, tables and layout', 'Accessible PDFs', 'E-invoices'],
+    works: [['designer', 'Author templates on a visual canvas.'], ['pdf-viewer', 'Review output before it goes out.'], ['docs:code-path', 'SDK guidance and code paths.']],
+    demo: 'booking-receipt', demoTitle: 'Invoice / Booking Receipt', demoText: 'A business-ready document generated from structured data and a reusable layout.',
+    docs: '#code-path',
   },
   {
-    slug: 'migration',
-    title: 'PVADE Migration',
-    label: 'Migrate',
-    text: 'Move provider-specific PDF code, report designs, and spreadsheet workflows into a clearer PVADE target model.',
-    points: ['Provider mapping', 'Conversion diagnostics', 'Designer and code paths'],
-    audience: 'Teams replacing provider-specific SDKs, reports, or document automation code.',
-    detail:
-      'PVADE Migration tracks provider parity, diagnostics, and conversion flows so legacy document code and report designs can move toward PVADE deliberately.',
-    workflows: ['Assess provider-specific code and report designs', 'Convert known patterns into PVADE migration targets', 'Track unsupported elements with diagnostics instead of silent loss'],
-    capabilities: ['Code migration planning', 'Designer migration mapping', 'Provider taxonomy', 'Compatibility diagnostics and parity tracking'],
-    integrations: ['DevExpress, Syncfusion, ActiveReports, and JasperReports migration work', 'PVADE Demo migration examples', 'PVADE Documentation migration guides'],
-    demo: 'provider-migration-examples',
-    docs: 'migration',
-  },
-  {
-    slug: 'importer',
-    title: 'PVADE Importer',
-    label: 'Import',
-    text: 'Normalize existing files so PDF, Office, image, and document inputs can enter controlled automation flows.',
-    points: ['File normalization', 'Office and PDF inputs', 'Import diagnostics'],
-    audience: 'Product teams that need to accept existing files and turn them into usable document models.',
-    detail:
-      'PVADE Importer normalizes incoming files so PDF, Office, image, and related inputs can participate in generation, migration, and designer workflows.',
-    workflows: ['Accept existing customer or internal files', 'Normalize inputs before mapping or migration', 'Preserve diagnostics when a file cannot map cleanly'],
-    capabilities: ['PDF and Office input normalization', 'Image and document import paths', 'Import diagnostics', 'Shared file-importer abstractions'],
-    integrations: ['PVADE Designer for imported layouts', 'PVADE Migration for provider conversion', 'PVADE Generator for regenerated output'],
-    demo: 'file-importer-flow',
-    docs: 'editor-path',
-  },
-  {
-    slug: 'designer',
-    title: 'PVADE Designer',
-    label: 'Design',
-    text: 'Create and inspect document templates with a visual surface connected to JSON, previews, and generated output.',
-    points: ['Visual template editing', 'Preview workflow', 'JSON and code inspection'],
-    audience: 'Teams that need visual template editing connected to generated output.',
-    detail:
-      'PVADE Designer gives document-heavy teams a visual authoring surface for templates, reports, previews, JSON inspection, and code-oriented handoff.',
-    workflows: ['Design reusable document templates visually', 'Inspect generated JSON and code-oriented output', 'Preview reports before connecting them to application workflows'],
-    capabilities: ['Template editing canvas', 'Report and element layout', 'Preview and export paths', 'JSON and code inspection'],
-    integrations: ['PVADE Generator for output', 'PVADE Migration for imported report designs', 'PVADE Demo for runnable examples'],
-    demo: 'master-detail-report',
-    docs: 'editor-path',
-  },
-  {
-    slug: 'pdf-viewer',
-    title: 'PVADP Viewer',
-    label: 'Review',
-    text: 'Review generated and imported PDFs in the browser with product-focused workflows for forms and annotations.',
-    points: ['Browser PDF review', 'Forms and annotations', 'Inspection workflows'],
-    audience: 'Applications that need browser review, forms, annotations, and PDF inspection.',
-    detail:
-      'PVADP Viewer is the browser-facing review surface for generated or imported PDFs, with forms, annotations, and workflow inspection as product goals.',
-    workflows: ['Inspect generated PDFs before release', 'Review annotations and form scenarios in the browser', 'Connect viewer behavior to demos and documentation'],
-    capabilities: ['Browser-based PDF preview', 'Annotation workflow planning', 'Form review paths', 'Viewer feature parity tracking'],
-    integrations: ['PVADE Generator output', 'PVADE Importer inputs', 'PVADE Demo viewer scenarios'],
-    demo: 'pdf-viewer-annotations-forms',
-    docs: 'pdf-viewer',
-  },
-  {
-    slug: 'spreadsheet',
-    title: pvadBrand.products.spreadsheet,
-    label: 'Model',
-    text: 'Connect workbook data, mappings, and spreadsheet-driven workflows to document generation and export.',
-    points: ['Workbook import', 'Data mapping', 'Document export flows'],
-    audience: 'Teams whose document automation depends on workbook data, mapping, or export workflows.',
-    detail:
-      'PVADS connects workbook-driven data and document automation, covering import, editing, mapping, formulas, and export-oriented workflows.',
+    slug: 'spreadsheet', kind: 'product', logo: 'spreadsheet', brand: pvadBrand.products.spreadsheet,
+    title: 'Spreadsheets', kicker: `${pvadBrand.products.spreadsheet} · Product`,
+    text: 'Workbooks that calculate on the server and export where you need them.',
+    detail: 'Connect workbook data, mappings, and spreadsheet-driven workflows to document generation and export.',
+    image: '/images/products/spreadsheet.webp', imageAlt: 'PVADE spreadsheet editor with a sample sales workbook',
+    fit: ['Workbook import', 'Data mapping', 'Document export flows'],
     workflows: ['Use workbook data as document input', 'Map spreadsheet structures into repeatable document flows', 'Prepare spreadsheet-backed exports and reports'],
     capabilities: ['Workbook import and mapping', 'Spreadsheet data modeling', 'Formula-aware workflow planning', 'Document export integration'],
-    integrations: ['PVADE Generator for document output', 'PVADE Importer for workbook inputs', 'PVADE Migration for spreadsheet provider work'],
-    demo: 'spreadsheet-import-export',
-    docs: 'spreadsheet',
+    works: [['generator', 'Document output from workbook data.'], ['importer', 'Workbook inputs from existing files.'], ['migration', 'Spreadsheet provider work.']],
+    demo: 'spreadsheet-import-export', demoTitle: 'Spreadsheet import/export', demoText: 'Bring a workbook in, work with its data and export it again.',
+    // The Documentation has no general spreadsheet section yet; its start page is the honest target.
+    docs: '',
+  },
+  {
+    slug: 'designer', kind: 'tool', icon: 'layout', title: 'Designer', kicker: `Tool · part of ${pvadBrand.products.pdf}`,
+    text: 'Create and inspect templates on a visual canvas connected to JSON and previews.',
+    detail: 'A visual authoring surface for templates, reports, previews, JSON inspection, and code-oriented handoff.',
+    image: '/images/home/designer-templates.webp', imageAlt: 'PVADE Designer template catalog',
+    fit: ['Visual template editing', 'Preview workflow', 'JSON and code inspection'],
+    workflows: ['Design reusable document templates visually', 'Inspect generated JSON and code-oriented output', 'Preview reports before connecting them to application workflows'],
+    capabilities: ['Template editing canvas', 'Report and element layout', 'Preview and export paths', 'JSON and code inspection'],
+    works: [['generator', 'Output from the templates you design.'], ['migration', 'Imported report designs.'], ['demos', 'Runnable examples.']],
+    demo: 'master-detail-report', demoTitle: 'Master-detail report', demoText: 'A report layout with master and detail data, designed visually.',
+    docs: '#editor-path',
+  },
+  {
+    slug: 'importer', kind: 'tool', icon: 'upload', title: 'Import', kicker: `Tool · part of ${pvadBrand.products.pdf}`,
+    text: 'Bring existing PDF, Office and image files into controlled document flows.',
+    detail: 'Normalizes incoming files so PDF, Office, image, and related inputs can take part in generation, migration, and designer workflows.',
+    image: null,
+    fit: ['File normalization', 'Office and PDF inputs', 'Import diagnostics'],
+    workflows: ['Accept existing customer or internal files', 'Normalize inputs before mapping or migration', 'Preserve diagnostics when a file cannot map cleanly'],
+    capabilities: ['PDF and Office input normalization', 'Image and document import paths', 'Import diagnostics', 'Shared file-importer abstractions'],
+    works: [['designer', 'Imported layouts to refine.'], ['migration', 'Provider conversion.'], ['generator', 'Regenerated output.']],
+    // No public demo yet: the importer demo is still planned and hidden on the Demo site (decision L, checklists/Docs-Demo-Redesign.md).
+    demo: null,
+    docs: '#editor-path',
+  },
+  {
+    slug: 'pdf-viewer', kind: 'tool', icon: 'eye', title: 'PDF Viewer', kicker: `Tool · part of ${pvadBrand.products.pdf}`,
+    text: 'Review generated and imported PDFs in the browser: forms, annotations, checks.',
+    detail: 'The browser review surface for generated or imported PDFs, with forms, annotations, and workflow inspection as product goals.',
+    image: '/images/products/pdf-viewer.webp', imageAlt: 'PVADE PDF Viewer with the document check panel open',
+    fit: ['Browser PDF review', 'Forms and annotations', 'Inspection workflows'],
+    workflows: ['Inspect generated PDFs before release', 'Review annotations and form scenarios in the browser', 'Connect viewer behavior to demos and documentation'],
+    capabilities: ['Browser-based PDF preview', 'Annotation workflow planning', 'Form review paths', 'Viewer feature parity tracking'],
+    works: [['generator', 'Review what the generator produces.'], ['importer', 'Open imported files the same way.'], ['demos', 'Viewer scenarios to try.']],
+    demo: 'pdf-viewer-annotations-forms', demoTitle: 'PDF viewer annotations/forms', demoText: 'Forms, annotations and generated output reviewed in a browser workflow connected to the docs.',
+    docs: '#pdf-viewer-details',
+  },
+  {
+    slug: 'migration', kind: 'tool', icon: 'repeat', title: 'Migration',
+    kicker: `Tool · for ${pvadBrand.products.pdf} and ${pvadBrand.products.spreadsheet}`,
+    text: 'Move reports and library code from other providers with diagnostics.',
+    detail: 'Tracks provider parity, diagnostics, and conversion flows so legacy document code and report designs can move to PVADE deliberately.',
+    image: null,
+    fit: ['Provider mapping', 'Conversion diagnostics', 'Designer and code paths'],
+    workflows: ['Assess provider-specific code and report designs', 'Convert known patterns into PVADE migration targets', 'Track unsupported elements with diagnostics instead of silent loss'],
+    capabilities: ['Code migration planning', 'Designer migration mapping', 'Provider taxonomy', 'Compatibility diagnostics and parity tracking'],
+    works: [['designer', 'Migrated report designs.'], ['demos', 'Migration examples.'], ['docs:migration', 'Migration guides.']],
+    demo: 'provider-migration-examples', demoTitle: 'Provider migration examples', demoText: 'Known provider patterns converted, with the gaps that remain listed.',
+    docs: '#migration',
   },
 ];
+
+const productBySlug = (slug) => products.find((product) => product.slug === slug);
+const productHref = (slug) => companyPage(`products/${slug}`);
+const docsHref = (product) => `${siteLinks.documentation}${product.docs}`;
 
 for (const product of products) {
   companyRoutes[`/products/${product.slug}.html`] = {
@@ -227,109 +223,38 @@ for (const product of products) {
   };
 }
 
-const useCases = [
-  {
-    title: 'Replace provider-specific PDF code',
-    text: 'Turn legacy SDK calls into tracked migration tasks with diagnostics, parity notes, and a stable PVADE target API.',
-  },
-  {
-    title: 'Modernize report templates',
-    text: 'Convert report layouts, bands, charts, tables, and data-bound elements into a normalized designer model.',
-  },
-  {
-    title: 'Automate business documents',
-    text: 'Generate invoices, receipts, reports, statements, and internal PDFs from data and reusable templates.',
-  },
-  {
-    title: 'Validate output before rollout',
-    text: 'Use demos, previews, and viewer workflows to inspect generated files before committing them to production flows.',
-  },
-];
-
 const providers = ['DevExpress', 'Syncfusion', 'ActiveReports', 'JasperReports', 'GemBox', 'Aspose', 'iText', 'PDF Tools'];
 
-const proofPoints = [
-  { value: '6', label: 'connected product areas' },
-  { value: '2', label: 'migration paths: code and designer' },
-  { value: '1', label: 'shared PVADE document model' },
-];
-
 const aboutPrinciples = [
-  {
-    title: 'Built for teams where documents are product behavior',
-    text: 'PVADE treats PDFs, reports, templates, imports, and spreadsheets as part of the application architecture, not as disconnected side effects.',
-  },
-  {
-    title: 'Migration work should be explicit',
-    text: 'Provider parity, unsupported features, manual follow-ups, and conversion diagnostics are visible so teams can plan real migrations.',
-  },
-  {
-    title: 'Docs, demos, and product surfaces stay connected',
-    text: 'Every workflow should be explainable, runnable, and traceable from product page to documentation to demo and implementation status.',
-  },
+  { title: 'Documents are product behavior',
+    text: 'PDFs, reports, templates, imports and spreadsheets are part of the application architecture, not disconnected side effects.' },
+  { title: 'Migration work should be explicit',
+    text: 'Provider parity, unsupported features, manual follow-ups and conversion diagnostics are visible so teams can plan real migrations.' },
+  { title: 'Docs, demos and product stay connected',
+    text: 'Every workflow should be explainable, runnable and traceable from product page to documentation and demo.' },
 ];
 
-const aboutStory = [
-  {
-    title: 'Why PVADE exists',
-    text: 'Most document stacks grow by accident: one library for PDF generation, one reporting designer, one viewer, one spreadsheet workflow, and a set of migration scripts nobody wants to touch. PVADE exists to make those flows deliberate and connected.',
-  },
-  {
-    title: 'Who it is for',
-    text: '.NET teams building business software, internal platforms, reporting systems, migration tooling, and document-heavy workflows where correctness and maintainability matter.',
-  },
-  {
-    title: 'How we build it',
-    text: 'The platform is organized around focused products, shared document models, provider-aware migration paths, and public demos that keep product claims testable.',
-  },
-];
-
-const supportPaths = [
-  {
-    title: 'Self-guided evaluation',
-    text: 'Use product pages, demos, and documentation to understand where PVADE fits before starting a deeper implementation.',
-    cta: 'Explore demos',
-    href: siteLinks.demo,
-  },
-  {
-    title: 'Migration review',
-    text: 'Bring existing provider code, report files, or spreadsheet workflows and review them against PVADE migration coverage.',
-    cta: 'Contact sales',
-    href: companyPage('contact'),
-  },
-  {
-    title: 'Implementation guidance',
-    text: 'Use the documentation path for generator, designer, viewer, importer, spreadsheet, and migration integration work.',
-    cta: 'Open docs',
-    href: siteLinks.documentation,
-  },
-];
-
+// Support topics lead to the matching Documentation section (anchors checked in src/aboutSupport.test.js).
 const supportTopics = [
-  'Provider migration assessment',
-  'Report designer conversion review',
-  'PDF generation architecture',
-  'Viewer and forms workflow planning',
-  'Importer and spreadsheet data mapping',
-  'Enterprise rollout and parity planning',
+  { title: 'Provider migration assessment', guide: 'Migration guide', href: `${siteLinks.documentation}#migration` },
+  { title: 'Report designer conversion', guide: 'Migration guide', href: `${siteLinks.documentation}#migration` },
+  { title: 'PDF generation architecture', guide: 'Code path', href: `${siteLinks.documentation}#code-path` },
+  { title: 'Viewer and forms workflows', guide: 'PDF Viewer guide', href: `${siteLinks.documentation}#pdf-viewer-details` },
+  { title: 'Template design', guide: 'Editor guide', href: `${siteLinks.documentation}#editor-path` },
+  { title: 'Enterprise rollout and parity planning', guide: 'Contact sales', href: companyPage('contact') },
 ];
 
+// Contact path (decision H, 2026-12-08): e-mail with a prepared subject. A form needs a backend first
+// (COMPANY_STRATEGY.md: CRM and ticketing are post-MVP decisions).
+const companyContactEmail = 'support@pvade.com';
+const contactMail = (subject) => `mailto:${companyContactEmail}?subject=${encodeURIComponent(subject)}`;
 const contactPaths = [
-  {
-    title: 'Sales conversation',
-    text: 'For product fit, rollout scope, procurement questions, or choosing the right adoption path.',
-    cta: 'Discuss adoption',
-  },
-  {
-    title: 'Migration assessment',
-    text: 'For teams replacing DevExpress, Syncfusion, ActiveReports, JasperReports, Aspose, iText, or similar provider stacks.',
-    cta: 'Review migration scope',
-  },
-  {
-    title: 'Technical evaluation',
-    text: 'For engineering teams validating generator, designer, viewer, importer, or spreadsheet workflows before implementation.',
-    cta: 'Plan evaluation',
-  },
+  { icon: 'users', title: 'Sales conversation', subject: 'PVADE sales conversation', cta: 'Write to sales',
+    text: 'Product fit, rollout scope, procurement questions, or choosing the right adoption path.' },
+  { icon: 'repeat', title: 'Migration assessment', subject: 'PVADE migration assessment', cta: 'Request assessment',
+    text: 'Replacing DevExpress, Syncfusion, ActiveReports, JasperReports, Aspose, iText or similar provider stacks.' },
+  { icon: 'code', title: 'Technical evaluation', subject: 'PVADE technical evaluation', cta: 'Plan evaluation',
+    text: 'Validating generator, designer, viewer, importer or spreadsheet workflows before implementation.' },
 ];
 
 const legalPages = {
@@ -490,24 +415,6 @@ const legalDocumentNavigation = [
   { kind: 'license', label: 'License Agreement', href: '/license.html' },
 ];
 
-const roadmap = [
-  {
-    title: 'Company site',
-    text: 'Product positioning, product pages, trust signals, pricing paths, and contact entry points.',
-    status: 'Active',
-  },
-  {
-    title: 'Documentation site',
-    text: 'Editor and SDK documentation with product-first navigation, migration guides, and API references.',
-    status: 'Planned',
-  },
-  {
-    title: 'Demo site',
-    text: 'Runnable examples for generator, viewer, migration, spreadsheet, importer, and designer flows.',
-    status: 'Planned',
-  },
-];
-
 const showcases = [
   {
     title: 'Invoice / Booking Receipt',
@@ -532,125 +439,36 @@ const showcases = [
   },
 ];
 
+// Prices stay placeholders until licensing is decided (COMPANY_STRATEGY.md; decision G, 2026-12-08).
 const pricingTiers = [
   {
-    title: 'Trial',
+    title: 'Trial', featured: true,
     bestFor: 'Developers and teams validating product fit.',
-    text: 'Explore the product family, run demos, review documentation, and validate whether PVADE fits your generation or migration scenario.',
-    features: ['Access demos and examples', 'Evaluate product areas', 'Review documentation and migration coverage'],
-    cta: 'Start with demos',
-    href: appendCampaignParams(`${siteLinks.account}register`),
+    price: { amount: 'Free', note: '30 days' },
+    text: 'Explore the product family, run demos and validate whether PVADE fits your generation or migration scenario.',
+    features: ['Full product access for 30 days', 'No credit card required', 'Demos, examples and documentation'],
+    cta: 'Start free trial', href: appendCampaignParams(`${siteLinks.account}register`),
   },
   {
     title: 'Team',
     bestFor: 'Product teams building document automation into applications.',
-    text: 'Adopt PVADE across generator, designer, importer, viewer, and spreadsheet workflows with a shared implementation model.',
-    features: ['Build repeatable document workflows', 'Connect design, generation, and review', 'Use product documentation as the team baseline'],
-    cta: 'Read docs',
-    href: siteLinks.documentation,
+    price: null,
+    text: 'Adopt PVADE across generator, designer, importer, viewer and spreadsheet workflows with a shared implementation model.',
+    features: ['Build repeatable document workflows', 'Connect design, generation and review', 'Product documentation as the team baseline'],
+    cta: 'Talk to sales', href: companyPage('contact'),
   },
   {
     title: 'Enterprise',
-    bestFor: 'Organizations planning provider migrations or broad rollout.',
-    text: 'Plan larger migration programs, provider parity work, support expectations, and rollout guidance with the PVADE team.',
+    bestFor: 'Organizations planning provider migrations or a broad rollout.',
+    price: null,
+    text: 'Plan larger migration programs, provider parity work, support expectations and rollout guidance with the PVADE team.',
     features: ['Migration assessment', 'Provider parity planning', 'Rollout and support path definition'],
-    cta: 'Contact sales',
-    href: companyPage('contact'),
+    cta: 'Contact sales', href: companyPage('contact'),
   },
 ];
 
-function renderCards(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-product-card">
-          <span class="pvad-product-card__label">${item.label}</span>
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-          <ul>
-            ${item.points.map((point) => `<li>${point}</li>`).join('')}
-          </ul>
-          <div class="pvad-company-card-actions">
-            <a href="${companyPage(`products/${item.slug}`)}" aria-label="Open ${item.title} product page">Product page</a>
-            <a href="${siteLinks.demo}#demo/${item.demo}" aria-label="Open ${item.title} demo">Open demo</a>
-            <a href="${siteLinks.documentation}#${item.docs}" aria-label="Read documentation for ${item.title}">Read docs</a>
-          </div>
-        </article>
-      `,
-    )
-    .join('');
-}
 
-function renderBadges(items) {
-  return items.map((item) => `<span class="pvad-status pvad-status--preview">${item}</span>`).join('');
-}
 
-function renderUseCases(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card pvad-company-use-card">
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-        </article>
-      `,
-    )
-    .join('');
-}
-
-function renderProof(items) {
-  return items
-    .map(
-      (item) => `
-        <div>
-          <strong>${item.value}</strong>
-          <span>${item.label}</span>
-        </div>
-      `,
-    )
-    .join('');
-}
-
-function renderAboutPrinciples(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card pvad-company-about-card">
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-        </article>
-      `,
-    )
-    .join('');
-}
-
-function renderTextCards(items, className = '') {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card ${className}">
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-          ${item.cta && item.href ? `<a href="${item.href}">${item.cta}</a>` : ''}
-        </article>
-      `,
-    )
-    .join('');
-}
-
-function renderContactCards(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card pvad-company-contact-card">
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-          <span>${item.cta}</span>
-        </article>
-      `,
-    )
-    .join('');
-}
 
 function renderLegalSections(items) {
   return items
@@ -665,55 +483,6 @@ function renderLegalSections(items) {
     .join('');
 }
 
-function renderRoadmap(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card pvad-company-roadmap-card">
-          <span class="pvad-status ${item.status === 'Ready to shape' ? 'pvad-status--ready' : 'pvad-status--planned'}">${item.status}</span>
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-        </article>
-      `,
-    )
-    .join('');
-}
-
-function renderShowcases(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card pvad-company-showcase-card">
-          <span class="pvad-status ${item.status === 'Ready' ? 'pvad-status--ready' : 'pvad-status--preview'}">${item.status}</span>
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
-          <div class="pvad-company-card-actions">
-            <a href="${siteLinks.demo}#demo/${item.route}">Open demo</a>
-            <a href="${siteLinks.documentation}#${item.docs}">Read docs</a>
-          </div>
-        </article>
-      `,
-    )
-    .join('');
-}
-
-function renderPricing(items) {
-  return items
-    .map(
-      (item) => `
-        <article class="pvad-card pvad-company-pricing-card">
-          <h3>${item.title}</h3>
-          <strong>${item.bestFor}</strong>
-          <p>${item.text}</p>
-          <ul>
-            ${item.features.map((feature) => `<li>${feature}</li>`).join('')}
-          </ul>
-          <a class="pvad-button ${item.title === 'Enterprise' ? 'pvad-button--primary' : 'pvad-button--secondary'}" href="${item.href}">${item.cta}</a>
-        </article>
-      `,
-    )
-    .join('');
-}
 
 function updateRouteMetadata(route) {
   document.title = route.title;
@@ -732,270 +501,469 @@ const currentRoute = routeExists ? companyRoutes[window.location.pathname] : {
 };
 updateRouteMetadata(currentRoute);
 
-function activeAttr(section) {
-  if (!section && !currentRoute.section) return ' aria-current="page"';
-  if (section === 'products' && currentRoute.section?.startsWith('product:')) return ' aria-current="page"';
-  return currentRoute.section === section ? ' aria-current="page"' : '';
+// Header area for the shared site chrome (websites/shared/siteChrome.js).
+function headerActive() {
+  const section = currentRoute.section;
+  if (section === 'product:migration') return 'migration';
+  if (section === 'products' || section?.startsWith('product:')) return 'products';
+  if (section === 'pricing') return 'pricing';
+  if (section === 'about') return 'company';
+  return null;
 }
 
 function signInUrl() {
   return `${siteLinks.account}login?returnUrl=${encodeURIComponent(window.location.href)}`;
 }
 
-function renderHeader() {
+function renderBrowserShot(src, alt, className = '') {
   return `
-    <header class="pvad-site-header">
-      <div class="pvad-site-header__inner">
-        <a class="pvad-brand" href="${siteLinks.company}" aria-label="PVADE Company home">
-          <span class="pvad-brand__mark">${pvadBrand.displayName}</span>
-          <span class="pvad-brand__name">${pvadBrand.displayName} <small>Company</small></span>
-        </a>
-        <nav class="pvad-site-nav" aria-label="Primary navigation">
-          <a href="${siteLinks.company}"${activeAttr(null)}>Company</a>
-          <a href="${companyPage('products')}"${activeAttr('products')}>Products</a>
-          <a href="${siteLinks.documentation}">Documentation</a>
-          <a href="${siteLinks.demo}">Demo</a>
-          <a href="${companyPage('pricing')}"${activeAttr('pricing')}>Pricing</a>
-          <a href="${companyPage('about')}"${activeAttr('about')}>About</a>
-          <a href="${companyPage('support')}"${activeAttr('support')}>Support</a>
-        </nav>
-        <div class="pvad-header-actions">
-          <a class="pvad-button pvad-button--secondary pvad-header-cta" href="${siteLinks.designer}">Live demo</a>
-          ${isSignedIn()
-            ? `<a class="pvad-header-account-link" href="${siteLinks.account}dashboard">My account</a>`
-            : `<a class="pvad-header-account-link" href="${signInUrl()}">Sign in</a>
-          <a class="pvad-header-account-link" href="${appendCampaignParams(`${siteLinks.account}register`)}">Register</a>`}
-          <a class="pvad-button pvad-button--primary pvad-header-cta" href="${companyPage('contact')}"${activeAttr('contact')}>Contact sales</a>
-        </div>
-      </div>
-    </header>
-  `;
+    <figure class="co-shot ${className}">
+      <div class="co-shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="${src}" alt="${alt}" width="1280" height="720" loading="lazy" decoding="async">
+    </figure>`;
 }
 
 function renderHeroSection() {
   return `
-    <section class="pvad-company-hero">
-      <div class="pvad-container pvad-company-hero__grid">
+    <section class="co-hero">
+      <div class="co-container co-hero__grid">
+        <div class="co-hero__copy">
+          <p class="co-kicker co-kicker--on-dark">Document automation for .NET teams</p>
+          <h1>Design, generate and review PDFs and spreadsheets – on one platform.</h1>
+          <p class="co-hero__lede">Build templates visually or in code, fill them with your data and check the result before it reaches your customers.</p>
+          <div class="co-actions">
+            <a class="co-button co-button--light" href="${appendCampaignParams(`${siteLinks.account}register`)}">Start free trial ${icon('arrow', 16)}</a>
+            <a class="co-button co-button--ghost" href="${siteLinks.demo}">${icon('play', 14)} Watch the demos</a>
+          </div>
+          <ul class="co-hero__notes">
+            <li>${icon('check', 14)} 30-day Premium Trial, full product</li>
+            <li>${icon('check', 14)} No credit card required</li>
+          </ul>
+        </div>
+        ${renderBrowserShot('/images/home/designer-templates.webp', 'PVADE Designer showing the template catalog for PDF documents', 'co-shot--hero')}
+      </div>
+    </section>
+  `;
+}
+
+function renderProductCard(product, logo, title, text, points, link) {
+  return `
+    <article class="co-product-card">
+      ${pvadeLogo({ product: logo, alt: product, className: 'co-product-card__logo' })}
+      <h3>${title}</h3>
+      <p>${text}</p>
+      <ul class="co-checks">${points.map((point) => `<li>${icon('check', 16)}<span>${point}</span></li>`).join('')}</ul>
+      <a class="co-more" href="${link}">Explore ${product} ${icon('arrow', 16)}</a>
+    </article>`;
+}
+
+function renderProductsSection() {
+  return `
+    <section class="co-section" id="products">
+      <div class="co-container">
+        <p class="co-kicker">Products</p>
+        <h2>Two products. One document model.</h2>
+        <p class="co-lede">PDF and spreadsheet work share the same templates, data binding and tooling – so teams learn it once.</p>
+        <div class="co-product-grid">
+          ${renderProductCard(pvadBrand.products.pdf, 'pdf', 'PDF documents', 'Invoices, reports, contracts and letters from templates and data.',
+            ['Visual designer and code (JSON, C#)', 'Data binding, tables, charts, barcodes', 'Accessible PDFs and e-invoices'], companyPage('products/generator'))}
+          ${renderProductCard(pvadBrand.products.spreadsheet, 'spreadsheet', 'Spreadsheets', 'Workbooks that calculate on the server and export where you need them.',
+            ['Formulas calculated server-side', 'Import and export of common formats', 'Templates filled from your data'], companyPage('products/spreadsheet'))}
+        </div>
+        <h3 class="co-subheading">Tools on the platform</h3>
+        <ul class="co-tools">
+          ${platformTools.map((tool) => `
+            <li class="co-tool">
+              <span class="co-tool__icon">${icon(tool.icon, 18)}</span>
+              ${tool.href ? `<a href="${tool.href}"><strong>${tool.title}</strong></a>` : `<strong>${tool.title}</strong>`}
+              <span>${tool.text}</span>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </section>
+  `;
+}
+
+function renderStepsSection() {
+  return `
+    <section class="co-section co-section--soft" id="how-it-works">
+      <div class="co-container">
+        <p class="co-kicker">How it works</p>
+        <h2>From template to finished document in three steps.</h2>
+        <ol class="co-steps">
+          <li class="co-step">
+            <div class="co-step__picture"><img src="/images/home/designer-templates.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+            <span class="co-step__number">1 · Design</span><h3>Build the template</h3>
+            <p>Start from the template catalog or a blank page, visually or in code.</p>
+          </li>
+          <li class="co-step">
+            <div class="co-step__picture"><img src="/images/home/code-workspace.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+            <span class="co-step__number">2 · Connect</span><h3>Bind your data</h3>
+            <p>Fields, tables and repeating rows follow your JSON or C# models.</p>
+          </li>
+          <li class="co-step">
+            <div class="co-step__picture co-step__picture--icon">${icon('file', 56)}</div>
+            <span class="co-step__number">3 · Deliver</span><h3>Generate and check</h3>
+            <p>Create PDFs and workbooks from your app, then review them in the viewer.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  `;
+}
+
+function renderMigrationSection() {
+  const flow = [
+    ['Report designer file', 'PVADE template + diagnostics'],
+    ['Library code (C#)', 'PVADE API calls + parity notes'],
+    ['Workbook code', 'Canvas Workbook JSON'],
+  ];
+  return `
+    <section class="co-section" id="migration">
+      <div class="co-container co-migration">
         <div>
-          <p class="pvad-kicker">PVADE for .NET teams</p>
-          <h1 class="pvad-heading">Generate, migrate, and review business documents with one connected PVADE platform.</h1>
-          <p class="pvad-lede">
-            PVADE brings document generation, provider migration, file import, template design,
-            PDF review, and spreadsheet-driven automation into a single product family for teams
-            that cannot afford fragmented document workflows.
-          </p>
-          <div class="pvad-action-row">
-            <a class="pvad-button pvad-button--primary" href="${appendCampaignParams(`${siteLinks.account}register`)}">Start free trial</a>
-            <a class="pvad-button pvad-button--secondary" href="${siteLinks.demo}">View demos</a>
-            <a class="pvad-button pvad-button--secondary" href="${siteLinks.documentation}">Read documentation</a>
-          </div>
-          <p class="pvad-company-trial-note">30-day Premium Trial, full product access, no credit card required.</p>
-          <div class="pvad-company-proof-strip" aria-label="PVADE proof points">
-            ${renderProof(proofPoints)}
+          <p class="co-kicker">Migration</p>
+          <h2>Coming from another document library?</h2>
+          <p class="co-lede">Bring existing reports and code over with converters, diagnostics and an approval step – gaps are listed, not hidden.</p>
+          <ul class="co-chips" aria-label="Libraries with migration support">${providers.map((name) => `<li>${name}</li>`).join('')}</ul>
+          <div class="co-actions">
+            <a class="co-button co-button--primary" href="${companyPage('products/migration')}">Plan a migration</a>
+            <a class="co-button co-button--outline" href="${siteLinks.documentation}#migration">Migration guides</a>
           </div>
         </div>
-        <aside class="pvad-card pvad-company-snapshot" aria-label="PVADE platform snapshot">
-          <strong>Platform snapshot</strong>
-          <dl>
-            <div><dt>Products</dt><dd>6</dd></div>
-            <div><dt>Migration</dt><dd>Code and designer</dd></div>
-            <div><dt>Primary audience</dt><dd>.NET teams</dd></div>
-            <div><dt>Core output</dt><dd>PDF and document flows</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-  `;
-}
-
-function renderProductsPage() {
-  return `
-    <section class="pvad-section" id="products">
-      <div class="pvad-container">
-        <p class="pvad-kicker">Product suite</p>
-        <h1 class="pvad-heading">Everything around the document lifecycle, grouped into focused PVADE products.</h1>
-        <p class="pvad-lede">
-          Start with the product area that matches your current problem, then connect it
-          to the rest of the platform as your automation grows.
-        </p>
-        <div class="pvad-feature-grid pvad-company-grid">
-          ${renderCards(products)}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderProductDetailPage(product) {
-  if (!product) return renderProductsPage();
-  return `
-    <section class="pvad-section" id="${product.slug}">
-      <div class="pvad-container">
-        <div class="pvad-company-product-detail">
-          <div>
-            <p class="pvad-kicker">${product.label}</p>
-            <h1 class="pvad-heading">${product.title}</h1>
-            <p class="pvad-lede">${product.detail}</p>
-            <div class="pvad-action-row">
-              <a class="pvad-button pvad-button--primary" href="${siteLinks.demo}#demo/${product.demo}">Open demo</a>
-              <a class="pvad-button pvad-button--secondary" href="${siteLinks.documentation}#${product.docs}">Read docs</a>
-            </div>
-          </div>
-          <aside class="pvad-card pvad-company-product-summary">
-            <strong>Best fit</strong>
-            <p>${product.audience}</p>
-            <ul>
-              ${product.points.map((point) => `<li>${point}</li>`).join('')}
-            </ul>
-          </aside>
-        </div>
-        <div class="pvad-company-product-content">
-          <article class="pvad-card">
-            <h2>Typical workflows</h2>
-            <ul>
-              ${product.workflows.map((item) => `<li>${item}</li>`).join('')}
-            </ul>
-          </article>
-          <article class="pvad-card">
-            <h2>Core capabilities</h2>
-            <ul>
-              ${product.capabilities.map((item) => `<li>${item}</li>`).join('')}
-            </ul>
-          </article>
-          <article class="pvad-card">
-            <h2>Works with</h2>
-            <ul>
-              ${product.integrations.map((item) => `<li>${item}</li>`).join('')}
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderUseCasesSection() {
-  return `
-    <section class="pvad-section pvad-section--soft" id="use-cases">
-      <div class="pvad-container">
-        <p class="pvad-kicker">Use cases</p>
-        <h2 class="pvad-heading">From legacy provider migration to new document workflows</h2>
-        <div class="pvad-company-use-grid">
-          ${renderUseCases(useCases)}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderTrustSection() {
-  return `
-    <section class="pvad-section" id="trust">
-      <div class="pvad-container pvad-company-two-column">
-        <div>
-          <p class="pvad-kicker">Provider coverage</p>
-          <h2 class="pvad-heading">Designed around real provider migration work</h2>
-          <p class="pvad-lede">
-            PVADE is shaped by concrete migration scenarios from known PDF, reporting,
-            spreadsheet, and document libraries. Parity gaps become documented tasks,
-            not hidden surprises.
-          </p>
-        </div>
-        <div class="pvad-card">
-          <strong>Tracked ecosystem</strong>
-          <div class="pvad-company-badges">
-            ${renderBadges(providers)}
-          </div>
-        </div>
+        <ul class="co-flow" aria-label="What a migration produces">
+          ${flow.map(([from, to]) => `<li><span class="co-flow__from">${from}</span>${icon('arrow', 20)}<span class="co-flow__to">${to}</span></li>`).join('')}
+        </ul>
       </div>
     </section>
   `;
 }
 
 function renderExamplesSection() {
+  const exampleIcons = ['file', 'repeat', 'eye'];
+  const examples = showcases.map((item, index) => ({ ...item, icon: exampleIcons[index] ?? 'file' }));
   return `
-    <section class="pvad-section pvad-section--soft" id="examples">
-      <div class="pvad-container">
-        <p class="pvad-kicker">Example reports</p>
-        <h2 class="pvad-heading">Examples that make document automation testable</h2>
-        <p class="pvad-lede">
-          Each example is meant to connect a realistic business document, a runnable demo,
-          and the documentation needed to implement or migrate the workflow.
-        </p>
-        <div class="pvad-company-showcase-grid">
-          ${renderShowcases(showcases)}
+    <section class="co-section co-section--soft" id="examples">
+      <div class="co-container">
+        <p class="co-kicker">See it working</p>
+        <h2>Runnable examples, not slideware.</h2>
+        <div class="co-examples">
+          ${examples.map((item) => `
+            <article class="co-example">
+              <div class="co-example__thumb">${icon(item.icon, 44)}</div>
+              <div class="co-example__body">
+                <h3>${item.title}</h3>
+                <p>${item.text}</p>
+                <p class="co-example__status">${item.status === 'Ready' ? 'Ready to try' : 'Preview'}</p>
+                <div class="co-example__links">
+                  <a href="${siteLinks.demo}#demo/${item.route}">Open demo ${icon('arrow', 14)}</a>
+                  <a href="${siteLinks.documentation}#${item.docs}">Read docs</a>
+                </div>
+              </div>
+            </article>`).join('')}
         </div>
       </div>
     </section>
   `;
 }
 
-function renderRoadmapSection() {
+function renderTeamsSection() {
+  // Statements confirmed for publication by the user (decision C, 2026-12-08).
+  const points = [
+    ['server', 'Cloud or your servers', 'Use the hosted service or run it on-premises.'],
+    ['users', 'Organizations and roles', 'Data is separated per organization; roles control who may do what.'],
+    ['terminal', 'SDK, API and CLI', 'Generate documents from .NET, over REST or in build pipelines.'],
+    ['shield', 'Checked output', 'Validation for accessible PDFs and e-invoices before delivery.'],
+  ];
   return `
-    <section class="pvad-section pvad-section--soft" id="roadmap">
-      <div class="pvad-container">
-        <p class="pvad-kicker">Roadmap</p>
-        <h2 class="pvad-heading">A product website connected to docs and demos</h2>
-        <div class="pvad-company-roadmap">
-          ${renderRoadmap(roadmap)}
+    <section class="co-section" id="teams">
+      <div class="co-container">
+        <p class="co-kicker">Built for teams</p>
+        <h2>Fits how you run software.</h2>
+        <ul class="co-points">
+          ${points.map(([name, title, text]) => `<li><span class="co-points__icon">${icon(name, 20)}</span><h3>${title}</h3><p>${text}</p></li>`).join('')}
+        </ul>
+      </div>
+    </section>
+  `;
+}
+
+function renderWorksWith(ref) {
+  if (ref === 'demos') return { title: 'Demos', href: siteLinks.demo, label: 'Open demos' };
+  if (ref.startsWith('docs:')) return { title: 'Documentation', href: `${siteLinks.documentation}#${ref.slice(5)}`, label: 'Read docs' };
+  const product = productBySlug(ref);
+  return { title: product.title, href: productHref(product.slug), label: product.title };
+}
+
+function renderProductsPage() {
+  const fit = [
+    ['Generate invoices, reports or letters from data', 'generator', 'Designer, Code'],
+    ['Work with workbook data and export it', 'spreadsheet', 'Import'],
+    ['Replace DevExpress, Syncfusion, ActiveReports …', 'generator', 'Migration'],
+    ['Check PDFs before they go out', 'generator', 'PDF Viewer, E-invoices'],
+    ['Turn existing files into templates', 'generator', 'Import, Designer'],
+  ];
+  const toolCards = [
+    ...products.filter((product) => product.kind === 'tool').map((tool) => ({ icon: tool.icon, title: tool.title, text: tool.text, href: productHref(tool.slug), note: 'Page · demo · docs' })),
+    { icon: 'code', title: 'Code', text: 'Work on the same template as JSON or C# next to a live preview.', href: `${siteLinks.documentation}#code-path`, note: 'Documentation' },
+    { icon: 'dollar', title: 'E-invoices', text: 'Create and check e-invoices inside the PDF product.', href: null, note: 'Part of PDF documents' },
+  ];
+  return `
+    <section class="co-page-head">
+      <div class="co-container">
+        ${renderCrumbs([['Home', siteLinks.company], ['Products']])}
+        <h1>Two products. One document model.</h1>
+        <p class="co-lede">PDF documents and spreadsheets share templates, data binding and tooling. Start with the product that matches your work; the tools below come with it.</p>
+      </div>
+    </section>
+    <section class="co-section co-section--tight" id="products">
+      <div class="co-container co-product-big-grid">
+        ${products.filter((product) => product.kind === 'product').map((product) => `
+          <article class="co-product-big">
+            <div class="co-product-big__picture"><img src="${product.image}" alt="${product.imageAlt}" width="1280" height="720" loading="lazy" decoding="async"></div>
+            <div class="co-product-big__body">
+              ${pvadeLogo({ product: product.logo, alt: product.brand, className: 'co-product-card__logo' })}
+              <h2>${product.title}</h2>
+              <p>${product.text}</p>
+              <ul class="co-checks">${(product.slug === 'generator'
+                ? ['Visual designer and code (JSON, C#)', 'Data binding, tables, charts, barcodes', 'Accessible PDFs and e-invoices']
+                : product.fit).map((point) => `<li>${icon('check', 16)}<span>${point}</span></li>`).join('')}</ul>
+              <div class="co-product-big__links">
+                <a class="co-button co-button--primary co-button--small" href="${productHref(product.slug)}">Explore ${product.brand}</a>
+                <a class="co-more" href="${siteLinks.demo}#demo/${product.demo}">Open demo ${icon('arrow', 14)}</a>
+                <a class="co-more" href="${docsHref(product)}">Read docs</a>
+              </div>
+            </div>
+          </article>`).join('')}
+      </div>
+    </section>
+    <section class="co-section co-section--soft" id="tools">
+      <div class="co-container">
+        <p class="co-kicker">Tools on the platform</p>
+        <h2>The tools you work with.</h2>
+        <ul class="co-tool-grid">
+          ${toolCards.map((tool) => `
+            <li class="co-tool-card">
+              <span class="co-tool__icon co-tool__icon--large">${icon(tool.icon, 22)}</span>
+              <h3>${tool.href ? `<a href="${tool.href}">${tool.title}</a>` : tool.title}</h3>
+              <p>${tool.text}</p>
+              <span class="co-tool-card__note">${tool.note}</span>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </section>
+    <section class="co-section" id="which-one">
+      <div class="co-container">
+        <p class="co-kicker">Which one fits?</p>
+        <h2>Start from what you need to do.</h2>
+        <div class="co-table-wrap">
+          <table class="co-fit-table">
+            <thead><tr><th scope="col">You want to …</th><th scope="col">Product</th><th scope="col">Tools you will use</th></tr></thead>
+            <tbody>${fit.map(([need, slug, tools]) => `<tr><td>${need}</td><td><a href="${productHref(slug)}">${productBySlug(slug).title}</a></td><td>${tools}</td></tr>`).join('')}</tbody>
+          </table>
         </div>
       </div>
     </section>
+    ${renderTrialCallout()}
+  `;
+}
+
+function renderProductDetailPage(product) {
+  if (!product) return renderProductsPage();
+  const mark = product.kind === 'product'
+    ? pvadeLogo({ product: product.logo, alt: product.brand, className: 'co-detail__logo' })
+    : `<span class="co-detail__tool">${icon(product.icon, 34)}</span>`;
+  const picture = product.image
+    ? renderBrowserShot(product.image, product.imageAlt, 'co-shot--detail')
+    : `<div class="co-detail__placeholder" aria-hidden="true">${icon(product.icon, 80)}</div>`;
+  return `
+    <section class="co-detail-head" id="${product.slug}">
+      <div class="co-container co-detail-head__grid">
+        <div>
+          ${renderCrumbs([['Home', siteLinks.company], ['Products', companyPage('products')], [product.title]])}
+          <div class="co-detail__mark">${mark}</div>
+          <p class="co-kicker">${product.kicker}</p>
+          <h1>${product.title}</h1>
+          <p class="co-lede">${product.detail}</p>
+          <div class="co-actions">
+            <a class="co-button co-button--primary" href="${appendCampaignParams(`${siteLinks.account}register`)}">Start free trial</a>
+            ${product.demo ? `<a class="co-button co-button--outline" href="${siteLinks.demo}#demo/${product.demo}">${icon('play', 14)} Open demo</a>` : ''}
+            <a class="co-button co-button--outline" href="${docsHref(product)}">Read docs</a>
+          </div>
+        </div>
+        ${picture}
+      </div>
+    </section>
+    <div class="co-container">
+      <div class="co-fit-bar">
+        <strong>Best fit</strong>
+        <ul>${product.fit.map((item) => `<li>${icon('check', 16)}<span>${item}</span></li>`).join('')}</ul>
+      </div>
+    </div>
+    <section class="co-section">
+      <div class="co-container co-detail-columns">
+        <div>
+          <p class="co-kicker">Typical workflows</p>
+          <h2>What teams do with it</h2>
+          <ol class="co-numbered">${product.workflows.map((item) => `<li>${item}</li>`).join('')}</ol>
+        </div>
+        <div>
+          <p class="co-kicker">Core capabilities</p>
+          <h2>What is included</h2>
+          <ul class="co-capabilities">${product.capabilities.map((item) => `<li>${icon('check', 18)}<span>${item}</span></li>`).join('')}</ul>
+        </div>
+      </div>
+    </section>
+    <section class="co-section co-section--soft">
+      <div class="co-container">
+        <p class="co-kicker">Works with</p>
+        <h2>Connected to the rest of the platform</h2>
+        <ul class="co-works">${product.works.map(([ref, text]) => {
+          const target = renderWorksWith(ref);
+          return `<li><h3>${target.title}</h3><p>${text}</p><a class="co-more" href="${target.href}">${target.label} ${icon('arrow', 14)}</a></li>`;
+        }).join('')}</ul>
+      </div>
+    </section>
+    ${product.demo ? `
+    <section class="co-section">
+      <div class="co-container">
+        <div class="co-demo">
+          <div class="co-demo__body">
+            <p class="co-kicker">See it working</p>
+            <h2>${product.demoTitle}</h2>
+            <p>${product.demoText}</p>
+            <div class="co-actions">
+              <a class="co-button co-button--primary" href="${siteLinks.demo}#demo/${product.demo}">Open demo</a>
+              <a class="co-button co-button--outline" href="${docsHref(product)}">Read the guide</a>
+            </div>
+          </div>
+          <div class="co-demo__picture" aria-hidden="true">${icon(product.kind === 'product' ? 'file' : product.icon, 72)}</div>
+        </div>
+      </div>
+    </section>
+` : ''}
+    ${renderTrialCallout()}
   `;
 }
 
 function renderPricingPage() {
+  const faq = [
+    ['How long is the trial?', '30 days with full product access.'],
+    ['Do I need a credit card?', 'No. You register with PVADE Account and start right away.'],
+    ['Can we move from DevExpress, Syncfusion, ActiveReports …?', 'Yes – migration converters and diagnostics cover known patterns, and gaps are listed. Start with a migration assessment.'],
+  ];
   return `
-    <section class="pvad-section" id="pricing">
-      <div class="pvad-container">
-        <div>
-          <p class="pvad-kicker">Pricing</p>
-          <h1 class="pvad-heading">Choose the adoption path that matches your document workload.</h1>
-          <p class="pvad-lede">
-            PVADE pricing is organized around how teams adopt document automation:
-            evaluate the platform, standardize team workflows, or plan a larger migration.
-            Final commercial terms can stay flexible while the product paths remain clear.
-          </p>
+    <section class="co-page-head">
+      <div class="co-container">
+        ${renderCrumbs([['Home', siteLinks.company], ['Pricing']])}
+        <h1>Start free. Grow into a team or enterprise rollout.</h1>
+        <p class="co-lede">Every path starts with the full product. Choose how your team adopts PVADE – evaluate it, build with it, or plan a larger migration.</p>
+      </div>
+    </section>
+    <section class="co-section co-section--tight" id="plans">
+      <div class="co-container">
+        <div class="co-plans">
+          ${pricingTiers.map((tier) => `
+            <article class="co-plan${tier.featured ? ' co-plan--featured' : ''}">
+              ${tier.featured ? '<span class="co-plan__badge">Start here</span>' : ''}
+              <h2>${tier.title}</h2>
+              <p class="co-plan__for">${tier.bestFor}</p>
+              ${tier.price
+                ? `<p class="co-plan__price">${tier.price.amount}<small>${tier.price.note}</small></p>`
+                : '<p class="co-plan__price co-plan__price--tba"><span>Price to be announced</span></p>'}
+              <p>${tier.text}</p>
+              <ul class="co-checks">${tier.features.map((feature) => `<li>${icon('check', 16)}<span>${feature}</span></li>`).join('')}</ul>
+              <a class="co-button ${tier.featured ? 'co-button--primary' : 'co-button--outline'}" href="${tier.href}">${tier.cta}</a>
+            </article>`).join('')}
         </div>
-        <div class="pvad-company-pricing-grid">
-          ${renderPricing(pricingTiers)}
-        </div>
-        <div class="pvad-card pvad-company-pricing-note">
-          <strong>Migration-heavy projects</strong>
-          <p>
-            If your team is replacing an existing provider stack, start with an Enterprise conversation.
-            The useful first step is usually a migration assessment, not a generic license quote.
-          </p>
+        <p class="co-plan-note" role="note">${icon('info', 20)}<span><strong>Prices are being finalized.</strong> Until they are published here, talk to us for a quote – the trial is available now.</span></p>
+      </div>
+    </section>
+    <section class="co-section co-section--soft" id="migration-projects">
+      <div class="co-container">
+        <div class="co-callout">
+          <div>
+            <p class="co-kicker">Migration-heavy projects</p>
+            <h2>Replacing an existing provider stack?</h2>
+            <p>Start with an Enterprise conversation. The useful first step is usually a migration assessment, not a generic license quote.</p>
+          </div>
+          <div class="co-actions">
+            <a class="co-button co-button--primary" href="${companyPage('contact')}">Plan a migration</a>
+            <a class="co-button co-button--outline" href="${siteLinks.documentation}#migration">Migration guides</a>
+          </div>
         </div>
       </div>
     </section>
+    <section class="co-section" id="questions">
+      <div class="co-container">
+        <p class="co-kicker">Questions</p>
+        <h2>Before you start</h2>
+        <div class="co-faq">
+          ${faq.map(([question, answer]) => `<details><summary>${question}${icon('chevron', 18)}</summary><p>${answer}</p></details>`).join('')}
+        </div>
+      </div>
+    </section>
+    ${renderTrialCallout()}
   `;
 }
 
+// Company details (decision I, 2026-12-08): the page points to the Imprint, which shows the legal entity from the
+// Legal API, until the owner provides entity, location and founding year for this page.
 function renderAboutPage() {
   return `
-    <section class="pvad-section pvad-section--soft" id="about">
-      <div class="pvad-container pvad-company-two-column">
-        <div>
-          <p class="pvad-kicker">About</p>
-          <h1 class="pvad-heading">PVADE is built for teams modernizing document-heavy software.</h1>
-          <p class="pvad-lede">
-            PVADE exists to make document automation less fragmented: one family for generating output,
-            migrating legacy providers, importing files, reviewing PDFs, and connecting spreadsheet-backed
-            workflows to product-ready examples.
-          </p>
-          <div class="pvad-action-row">
-            <a class="pvad-button pvad-button--primary" href="${siteLinks.documentation}#overview">Read docs</a>
-            <a class="pvad-button pvad-button--secondary" href="${siteLinks.demo}">Explore demos</a>
-          </div>
-        </div>
-        <div class="pvad-company-about-stack">
-          ${renderAboutPrinciples(aboutPrinciples)}
-        </div>
+    <section class="co-page-head">
+      <div class="co-container">
+        ${renderCrumbs([['Home', siteLinks.company], ['About']])}
+        <h1>Built for teams modernizing document-heavy software.</h1>
+        <p class="co-lede">PVADE makes document automation less fragmented: one family for generating output, migrating legacy providers, importing files, reviewing PDFs and connecting spreadsheet-backed workflows.</p>
       </div>
-      <div class="pvad-container">
-        <div class="pvad-company-story-grid">
-          ${renderTextCards(aboutStory, 'pvad-company-story-card')}
+    </section>
+    <section class="co-section" id="about">
+      <div class="co-container co-story">
+        <div>
+          <p class="co-kicker">Why PVADE exists</p>
+          <h2>Document stacks grow by accident.</h2>
+          <p>One library for PDF generation, one reporting designer, one viewer, one spreadsheet workflow – and a set of migration scripts nobody wants to touch.</p>
+          <p>PVADE exists to make those flows deliberate and connected.</p>
+        </div>
+        <blockquote class="co-quote"><p>Documents are product behavior – not side effects.</p><footer>The idea behind every PVADE product.</footer></blockquote>
+      </div>
+    </section>
+    <section class="co-section co-section--soft" id="principles">
+      <div class="co-container">
+        <p class="co-kicker">How we work</p>
+        <h2>Three principles</h2>
+        <ol class="co-principles">
+          ${aboutPrinciples.map((item) => `<li><h3>${item.title}</h3><p>${item.text}</p></li>`).join('')}
+        </ol>
+      </div>
+    </section>
+    <section class="co-section" id="audience">
+      <div class="co-container co-about-grid">
+        <article class="co-about-card">
+          <p class="co-kicker">Who it is for</p>
+          <h3>.NET teams building business software</h3>
+          <p>Internal platforms, reporting systems, migration tooling and document-heavy workflows where correctness and maintainability matter.</p>
+        </article>
+        <article class="co-about-card">
+          <p class="co-kicker">How we build it</p>
+          <h3>Focused products, one document model</h3>
+          <p>Focused products, shared document models, provider-aware migration paths and public demos that keep product claims testable.</p>
+        </article>
+        <p class="co-company-facts">${icon('info', 18)}<span>The legal entity behind PVADE is listed in the <a href="${companyPage('imprint')}">Imprint</a>.</span></p>
+      </div>
+    </section>
+    <section class="co-section co-section--closing">
+      <div class="co-container">
+        <div class="co-cta">
+          <div>
+            <h2>Talk to the team behind PVADE.</h2>
+            <p>Questions about fit, migration or rollout – or just try it.</p>
+          </div>
+          <div class="co-actions">
+            <a class="co-button co-button--light" href="${companyPage('contact')}">Contact sales</a>
+            <a class="co-button co-button--ghost" href="${appendCampaignParams(`${siteLinks.account}register`)}">Start free trial</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1003,26 +971,62 @@ function renderAboutPage() {
 }
 
 function renderSupportPage() {
+  const paths = [
+    { icon: 'book', title: 'Documentation', text: 'Guides for generator, designer, viewer, importer, spreadsheet and migration work.', cta: 'Open documentation', href: siteLinks.documentation },
+    { icon: 'play', title: 'Demos', text: 'Runnable examples to see how a workflow behaves before you build it.', cta: 'Explore demos', href: siteLinks.demo },
+    { icon: 'mail', title: 'Write to support', text: 'Questions about your setup or something that does not work as expected.', cta: companyContactEmail, href: contactMail('PVADE support request'), main: true },
+    { icon: 'repeat', title: 'Migration review', text: 'Bring provider code, report files or spreadsheet workflows and review them with the team.', cta: 'Contact sales', href: companyPage('contact') },
+  ];
   return `
-    <section class="pvad-section pvad-section--soft" id="support">
-      <div class="pvad-container">
+    <section class="co-page-head">
+      <div class="co-container">
+        ${renderCrumbs([['Home', siteLinks.company], ['Support']])}
+        <h1>How can we help?</h1>
+        <p class="co-lede">Find answers in the documentation and demos, write to support, or bring a migration question to the team.</p>
+      </div>
+    </section>
+    <section class="co-section co-section--tight" id="support">
+      <div class="co-container">
+        <ul class="co-support-paths">
+          ${paths.map((item) => `
+            <li class="co-support-path${item.main ? ' co-support-path--main' : ''}">
+              <span class="co-tool__icon co-tool__icon--large">${icon(item.icon, 22)}</span>
+              <h2>${item.title}</h2>
+              <p>${item.text}</p>
+              <a class="co-more" href="${item.href}">${item.cta} ${icon('arrow', 14)}</a>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </section>
+    <section class="co-section co-section--soft" id="topics">
+      <div class="co-container co-support-grid">
         <div>
-          <p class="pvad-kicker">Support</p>
-          <h1 class="pvad-heading">Support paths for evaluation, migration, and implementation.</h1>
-          <p class="pvad-lede">
-            Start with public docs and runnable demos, then bring migration-specific questions,
-            provider parity gaps, or rollout planning into a direct project conversation.
-          </p>
-        </div>
-        <div class="pvad-company-support-grid">
-          ${renderTextCards(supportPaths, 'pvad-company-support-card')}
-        </div>
-        <div class="pvad-card pvad-company-support-topics">
-          <strong>Common support topics</strong>
-          <ul>
-            ${supportTopics.map((topic) => `<li>${topic}</li>`).join('')}
+          <p class="co-kicker">Common topics</p>
+          <h2>Start with the right guide</h2>
+          <ul class="co-topics">
+            ${supportTopics.map((topic) => `<li><a href="${topic.href}"><span>${topic.title}<small>${topic.guide}</small></span>${icon('arrow', 16)}</a></li>`).join('')}
           </ul>
         </div>
+        <aside class="co-contact__side" aria-label="Customers and preparation">
+          <div class="co-side-box co-side-box--plain">
+            <h3>Already a customer?</h3>
+            <p>Sign in to manage your account, organization and licenses.</p>
+            <a class="co-button co-button--primary" href="${signInUrl()}">Sign in</a>
+          </div>
+          <div class="co-side-box">
+            <h3>Before you write</h3>
+            <ul>
+              <li>The product and version (shown in the footer and the app).</li>
+              <li>What you did, what you expected, what happened.</li>
+              <li>A sample file without personal or confidential data, if possible.</li>
+            </ul>
+          </div>
+          <div class="co-side-box">
+            <h3>Security and hosting</h3>
+            <p>Notes on security and self-hosting for the demos.</p>
+            <a href="${siteLinks.demo}SECURITY_AND_HOSTING.md">${icon('shield', 16)} Security notes</a>
+          </div>
+        </aside>
       </div>
     </section>
   `;
@@ -1030,84 +1034,153 @@ function renderSupportPage() {
 
 function renderContactPage() {
   return `
-    <section class="pvad-section" id="contact">
-      <div class="pvad-container pvad-company-contact">
-        <p class="pvad-kicker">Contact</p>
-        <h1 class="pvad-heading">Talk to the PVADE team about product fit, migration scope, or technical evaluation.</h1>
-        <p class="pvad-lede">
-          Use this page to route the conversation before a final form or CRM integration is selected.
-          The goal is to understand what you are building, what you are replacing, and which PVADE products
-          should be evaluated first.
-        </p>
-        <div class="pvad-company-contact-grid">
-          ${renderContactCards(contactPaths)}
+    <section class="co-page-head">
+      <div class="co-container">
+        ${renderCrumbs([['Home', siteLinks.company], ['Contact sales']])}
+        <h1>Talk to the PVADE team.</h1>
+        <p class="co-lede">Tell us what you are building and what you are replacing – we route you to the right conversation.</p>
+      </div>
+    </section>
+    <section class="co-section co-section--tight" id="contact">
+      <div class="co-container co-contact">
+        <div class="co-contact__paths">
+          ${contactPaths.map((item) => `
+            <article class="co-contact-path">
+              <span class="co-tool__icon co-tool__icon--large">${icon(item.icon, 22)}</span>
+              <div><h2>${item.title}</h2><p>${item.text}</p></div>
+              <a class="co-button co-button--outline co-button--small" href="${contactMail(item.subject)}">${item.cta} ${icon('arrow', 14)}</a>
+            </article>`).join('')}
+          <p class="co-contact__mail">${icon('mail', 16)}<span>The buttons open your e-mail program with a prepared subject. You can also write to <a href="mailto:${companyContactEmail}">${companyContactEmail}</a>.</span></p>
         </div>
-        <div class="pvad-card pvad-company-contact-note">
-          <strong>Useful context to prepare</strong>
-          <ul>
-            <li>Which provider, report designer, PDF SDK, or spreadsheet workflow you use today.</li>
-            <li>Which documents matter most: invoices, reports, forms, statements, receipts, or internal PDFs.</li>
-            <li>Whether the first goal is generation, migration, import, viewer review, or spreadsheet-backed automation.</li>
-          </ul>
-        </div>
+        <aside class="co-contact__side" aria-label="More ways forward">
+          <div class="co-side-box">
+            <h3>Useful context to prepare</h3>
+            <ul>
+              <li>Which provider, report designer, PDF SDK or spreadsheet workflow you use today.</li>
+              <li>Which documents matter most: invoices, reports, forms, statements, receipts.</li>
+              <li>Whether the first goal is generation, migration, import, viewer review or spreadsheets.</li>
+            </ul>
+          </div>
+          <div class="co-side-box">
+            <h3>Not a sales question?</h3>
+            <a href="${siteLinks.documentation}">${icon('book', 16)} Documentation</a>
+            <a href="${siteLinks.demo}">${icon('play', 16)} Try the demos</a>
+            <a href="${companyPage('support')}">${icon('users', 16)} Support</a>
+          </div>
+          <div class="co-side-box co-side-box--plain">
+            <h3>Want to try it first?</h3>
+            <p>30 days, full product, no credit card.</p>
+            <a class="co-button co-button--primary" href="${appendCampaignParams(`${siteLinks.account}register`)}">Start free trial</a>
+          </div>
+        </aside>
       </div>
     </section>
   `;
 }
 
+// Legal pages (step 5): only the frame is redesigned. Texts, versions, notices and the hooks the Legal API
+// hydration fills (data-legal-*, .pvad-company-legal-notice) stay as they were.
 function renderLegalPage(kind) {
   const page = legalPages[kind] || legalPages.terms;
+  const current = legalDocumentNavigation.find((item) => item.kind === kind);
   return `
-    <section class="pvad-section" id="${kind}">
-      <div class="pvad-container">
-        <div class="pvad-company-legal">
-          <p class="pvad-kicker">${page.kicker}</p>
-          <h1 class="pvad-heading">${page.title}</h1>
-          <p class="pvad-lede">${page.text}</p>
-        </div>
-        <div class="pvad-company-legal-layout">
-          <aside class="pvad-company-legal-sidebar" aria-label="Legal document navigation">
+    <section class="co-page-head">
+      <div class="co-container">
+        ${renderCrumbs([['Home', siteLinks.company], ['Legal'], [current?.label ?? page.title]])}
+        <h1>${page.title}</h1>
+        <p class="co-lede">${page.text}</p>
+      </div>
+    </section>
+    <section class="co-section co-section--tight" id="${kind}">
+      <div class="co-container co-legal">
+        <details class="co-legal__picker pvad-company-legal-sidebar" open>
+          <summary><span>${current?.label ?? page.title}</span>${icon('chevron', 18)}</summary>
+          <nav aria-label="Legal document navigation">
             <h2>Legal documents</h2>
-            <nav>
-              ${legalDocumentNavigation.map((item) => `
-                <a href="${item.href}"${item.kind === kind ? ' aria-current="page"' : ''}>${item.label}</a>
-              `).join('')}
-            </nav>
-          </aside>
-          <div class="pvad-company-legal-main">
-            <section class="pvad-company-legal-metadata" data-legal-metadata aria-label="Document status">
-              <p role="status">Loading verified publication details...</p>
-            </section>
-            <article class="pvad-company-legal-grid" data-legal-content>
-              ${renderLegalSections(page.sections)}
-            </article>
-            <div class="pvad-company-legal-notice" role="note">
-              <strong>${page.notice}</strong>
-            </div>
-            <section class="pvad-company-legal-history" aria-labelledby="legal-history-title">
-              <div>
-                <p class="pvad-kicker">Change transparency</p>
-                <h2 id="legal-history-title">Version history</h2>
-                <p>Published versions remain available as an immutable public record.</p>
-              </div>
-              <div data-legal-history aria-live="polite">
-                <p>Loading published versions...</p>
-              </div>
-            </section>
+            ${legalDocumentNavigation.map((item) => `
+              <a href="${item.href}"${item.kind === kind ? ' aria-current="page"' : ''}>${item.label}</a>
+            `).join('')}
+          </nav>
+        </details>
+        <div class="co-legal__main pvad-company-legal-main">
+          <section class="pvad-company-legal-metadata" data-legal-metadata aria-label="Document status">
+            <p role="status">Loading verified publication details...</p>
+          </section>
+          <article class="pvad-company-legal-grid" data-legal-content>
+            ${renderLegalSections(page.sections)}
+          </article>
+          <div class="pvad-company-legal-notice" role="note">
+            <strong>${page.notice}</strong>
           </div>
+          <section class="pvad-company-legal-history" id="version-history" aria-labelledby="legal-history-title">
+            <div>
+              <p class="co-kicker">Change transparency</p>
+              <h2 id="legal-history-title">Version history</h2>
+              <p>Published versions remain available as an immutable public record.</p>
+            </div>
+            <div data-legal-history aria-live="polite">
+              <p>Loading published versions...</p>
+            </div>
+          </section>
         </div>
+        <aside class="co-legal__aside" aria-label="On this page">
+          <nav class="co-legal__toc" data-legal-toc hidden aria-labelledby="legal-toc-title">
+            <h2 id="legal-toc-title">On this page</h2>
+            <ol data-legal-toc-list></ol>
+          </nav>
+          <div class="co-legal__tools">
+            <button type="button" class="co-legal__tool" data-legal-print>${icon('printer', 16)} Print or save as PDF</button>
+            <a class="co-legal__tool" href="#version-history">${icon('clock', 16)} Version history</a>
+          </div>
+        </aside>
       </div>
     </section>
   `;
+}
+
+// "On this page" (decision J): built from the section headings of the published text. Headings without an id get
+// one derived from their text; the wording itself is never changed. No headings, no list.
+function renderLegalToc() {
+  const toc = document.querySelector('[data-legal-toc]');
+  const list = document.querySelector('[data-legal-toc-list]');
+  const content = document.querySelector('[data-legal-content]');
+  if (!toc || !list || !content) return;
+  const used = new Set();
+  const headings = [...content.querySelectorAll('h2')].filter((heading) => heading.textContent.trim());
+  const items = headings.map((heading) => {
+    if (!heading.id) {
+      const base = `section-${heading.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part'}`;
+      let id = base;
+      for (let n = 2; used.has(id) || document.getElementById(id); n += 1) id = `${base}-${n}`;
+      heading.id = id;
+    }
+    used.add(heading.id);
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `#${heading.id}`;
+    link.textContent = heading.textContent.trim();
+    item.append(link);
+    return item;
+  });
+  list.replaceChildren(...items);
+  toc.hidden = items.length < 2;
+}
+
+function bindLegalTools() {
+  document.querySelector('[data-legal-print]')?.addEventListener('click', () => window.print());
+  // The document picker is open on wide screens and a collapsible choice on phones, like the footer groups.
+  syncOnWideScreens('.co-legal__picker');
 }
 
 function renderHomePage() {
   return `
     ${renderHeroSection()}
-    ${renderUseCasesSection()}
-    ${renderTrustSection()}
+    ${renderProductsSection()}
+    ${renderStepsSection()}
+    ${renderMigrationSection()}
     ${renderExamplesSection()}
-    ${renderRoadmapSection()}
+    ${renderTeamsSection()}
+    ${renderTrialCallout()}
   `;
 }
 
@@ -1158,12 +1231,13 @@ if (!routeExists) {
 } else {
   document.querySelector('#app').innerHTML = `
     <div class="pvad-site pvad-site--company">
-      ${renderHeader()}
-      <main class="pvad-site-main">
+      <a class="co-skip-link" href="#co-main">Skip to content</a>
+      ${renderSiteHeader({ active: headerActive(), signedIn: isSignedIn() })}
+      <main class="pvad-site-main" id="co-main" tabindex="-1">
         ${renderMainContent()}
       </main>
 
-      ${renderPvadFooter('PVADE Company')}
+      ${renderSiteFooter()}
     </div>
   `;
 }
@@ -1207,17 +1281,26 @@ function renderLegalMetadata(result, requestedVersion) {
   status.append(badge, statusText);
 
   const details = document.createElement('dl');
+  details.className = 'co-legal-facts';
   appendLegalMetadata(details, 'Version', legalDocument.version);
   appendLegalMetadata(details, 'Effective', formatLegalDate(legalDocument.effectiveAt));
   appendLegalMetadata(details, 'Language', `${legalDocument.locale.toUpperCase()} · ${legalDocument.isAuthoritative ? 'Authoritative' : 'Convenience translation'}`);
-  appendLegalMetadata(details, 'Content hash', legalDocument.contentHash, true);
+
+  // The content hash matters for verification, not for reading: it stays available under "Technical details".
+  const technical = document.createElement('details');
+  technical.className = 'co-legal-technical';
+  const technicalSummary = document.createElement('summary');
+  technicalSummary.textContent = 'Technical details';
+  const technicalList = document.createElement('dl');
+  appendLegalMetadata(technicalList, 'Content hash', legalDocument.contentHash, true);
+  technical.append(technicalSummary, technicalList);
 
   const summary = document.createElement('p');
   summary.className = 'pvad-company-legal-change-summary';
   const summaryLabel = document.createElement('strong');
   summaryLabel.textContent = 'Change summary: ';
   summary.append(summaryLabel, legalDocument.changeSummary || 'No public change summary was provided for this version.');
-  container.replaceChildren(status, details, summary);
+  container.replaceChildren(status, details, technical, summary);
 }
 
 function renderLegalHistory(kind, history, selectedVersion) {
@@ -1265,6 +1348,7 @@ async function hydratePublishedLegalDocument(kind) {
     content.dataset.legalSource = result.source;
     content.innerHTML = legalDocument.renderedHtml;
     renderLegalMetadata(result, requestedVersion);
+    renderLegalToc();
     const notice = document.querySelector('.pvad-company-legal-notice strong');
     if (notice) {
       notice.textContent = requestedVersion
@@ -1306,5 +1390,7 @@ async function hydratePublishedLegalDocument(kind) {
   }
 }
 
+bindSiteHeader();
+bindLegalTools();
 initializeStorageNotice();
 hydratePublishedLegalDocument(currentRoute.section);

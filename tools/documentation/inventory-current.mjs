@@ -103,7 +103,7 @@ export function collectInventory() {
   const names = ['editorSections','editorDocs','designerWorkflowSteps','designerPanelReference','elementLibraryGroups','contentLibraryReference','commonElementAttributes','commonStyleAttributes','elementReferenceDocs','codeSdkExamples','pdfSdkSubgroups','spreadsheetSdkSubgroups','templateSdkSubgroups','codeSdkGroups','exportSdkDocs','migrationGuides','migrationWorkflowSteps','pdfCodeMigrationProviders','reportDesignerProviders','spreadsheetCodeMigrationProviders','taxonomyRows','migrationApiRows','nutrientViewerConfigurationMappings','nutrientCodeMappings','nutrientAnnotationMappings','nutrientFormMappings','nutrientDiagnosticRows','diagnosticRows','cookbook','trackGuides','docEntryPoints','demoExamples','quickstarts','referenceLinks','checklistLinks'];
   const context = {
     sharedElementFacts: json('docs/content/element-facts.json'),
-    initializeBrowserTelemetry: () => {}, renderPvadFooter: () => '', pvadeLogo: () => '', presentRelease: value => value,
+    initializeBrowserTelemetry: () => {}, renderSiteHeader: () => '<header></header>', renderSiteFooter: () => '<footer></footer>', icon: () => '', presentRelease: value => value,
     pvadReleaseManifest: json('product-metadata/pvad-releases.json'), designerFeatureManifest: json('product-metadata/designer-features.json'),
     siteLinks: Object.fromEntries(['company','documentation','designer','demo','account','operator'].map(name => [name, `https://${name}.inventory.invalid/`])),
     companyPage: path => `https://company.inventory.invalid/${path}`,

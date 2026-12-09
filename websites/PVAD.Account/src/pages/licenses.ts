@@ -4,6 +4,7 @@ import { accountLicenseDownloadUrl, getAccountLicenses, validateAccountLicense,
 import type { UserInfo, ApiError, AccountLicenseResponse, NativeLicenseResponse, NativeLicenseDetails } from '../api';
 import { registerAccountStateReset } from '../accountContext';
 import { displayDiagnosticCode, displaySystemMessage } from '../../../shared/diagnosticPresentation';
+import { deploymentModeLabel, statusBadge, statusLabel, statusTone } from '../labels';
 
 interface LicensesPageState {
   licenses: AccountLicenseResponse[];
@@ -102,8 +103,8 @@ function licenseRow(license: AccountLicenseResponse): string {
   const validity = state.validation[license.id];
   return `
     <tr>
-      <td>${escapeHtml(license.licenseNumber)}<br><small>${escapeHtml(license.edition)} · ${escapeHtml(license.deploymentMode)}</small></td>
-      <td>${escapeHtml(license.status)}</td>
+      <td>${escapeHtml(license.licenseNumber)}<br><small>${escapeHtml(license.edition)} · ${escapeHtml(deploymentModeLabel(license.deploymentMode))}</small></td>
+      <td>${statusBadge(statusLabel(license.status), statusTone(license.status))}</td>
       <td>${new Date(license.validFrom).toLocaleDateString()} – ${new Date(license.validUntil).toLocaleDateString()}</td>
       <td>${license.instanceLimit}</td>
       <td>
@@ -122,7 +123,6 @@ export function licensesPage(user?: UserInfo): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Licenses</h1>
         <p>Personal and organization licenses</p>
       </div>

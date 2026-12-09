@@ -3,8 +3,7 @@ import { mountHandbookGuides } from './handbook.js';
 import { manifest as handbookManifest, sources as handbookSources } from './handbook-content.js';
 import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
-import { pvadeLogo } from '../../shared/brandLogo.js';
-import { renderPvadFooter } from '../../shared/footer.js';
+import { bindSiteHeader, icon, renderSiteFooter, renderSiteHeader, syncOnWideScreens } from '../../shared/siteChrome.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
 import pvadReleaseManifest from '../../../product-metadata/pvad-releases.json';
 import designerFeatureManifest from '../../../product-metadata/designer-features.json';
@@ -4354,6 +4353,7 @@ function renderPageToc() {
   const tocGroups = [
     {
       title: 'Start',
+      chapter: 'start',
       links: [
         ['Overview', '#overview'],
         ['Quickstarts', '#quickstarts'],
@@ -4361,6 +4361,7 @@ function renderPageToc() {
     },
     {
       title: 'Editor',
+      chapter: 'editor',
       links: [
         ['Editor path', '#editor-path'],
         ...editorSections.map((item) => [itemTitle(item), `#${slug(itemTitle(item))}-details`]),
@@ -4369,6 +4370,7 @@ function renderPageToc() {
     },
     {
       title: 'Code SDK',
+      chapter: 'code',
       links: [
         ['Code path', '#code-path'],
         ...codeSdkGroups.map((group) => [group.title, `#${slug(group.title)}`]),
@@ -4377,6 +4379,7 @@ function renderPageToc() {
     },
     {
       title: 'Migration',
+      chapter: 'migration',
       links: [
         ['Migration overview', '#migration'],
         ['Common workflow', '#migration-workflow'],
@@ -4385,6 +4388,7 @@ function renderPageToc() {
     },
     {
       title: 'Reference',
+      chapter: 'reference',
       links: [
         ['Cookbook', '#cookbook'],
         ['Demo examples', '#demo-examples'],
@@ -4397,7 +4401,7 @@ function renderPageToc() {
   return `
     <strong>On this page</strong>
     ${tocGroups.map((group) => `
-      <details class="pvad-doc-toc__group" open>
+      <details class="pvad-doc-toc__group" data-chapter-toc="${group.chapter}" open>
         <summary>${group.title}</summary>
         <div>
           ${group.links.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
@@ -4405,6 +4409,42 @@ function renderPageToc() {
       </details>
     `).join('')}
   `;
+}
+
+// Chapter view (decision K1, checklists/Docs-Demo-Redesign.md): every section stays on this one page with its
+// existing id; only the chapter that contains the requested target is shown. `href` is the chapter's first target.
+const docChapters = [
+  { id: 'start', label: 'Start', href: '#start' },
+  { id: 'editor', label: 'Editor guide', href: '#editor-path' },
+  { id: 'elements', label: 'Element reference', href: '#element-reference' },
+  { id: 'code', label: 'Code & SDKs', href: '#code-path' },
+  { id: 'migration', label: 'Migration', href: '#migration' },
+  { id: 'reference', label: 'API & reference', href: '#api-reference' },
+  { id: 'releases', label: 'Release notes', href: '#release-notes' },
+];
+
+function renderDocSearch(variant) {
+  return `
+    <div class="dd-search dd-search--${variant}" data-doc-search>
+      ${icon('search', variant === 'hero' ? 20 : 16)}
+      <input type="search" role="combobox" aria-expanded="false" aria-controls="dd-results-${variant}" aria-autocomplete="list"
+        aria-label="Search the documentation" placeholder="${variant === 'hero' ? 'Search elements, guides, APIs …' : 'Search the docs'}" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul class="dd-results" id="dd-results-${variant}" role="listbox" aria-label="Search results" hidden></ul>
+    </div>`;
+}
+
+function renderDocsBar() {
+  return `
+    <div class="dd-bar">
+      <div class="dd-bar__inner">
+        <a class="dd-bar__label" href="#start">${icon('book', 18)} Documentation</a>
+        <nav class="dd-tabs" aria-label="Documentation chapters">
+          ${docChapters.map((chapter) => `<a href="${chapter.href}" data-chapter-tab="${chapter.id}">${chapter.label}</a>`).join('')}
+        </nav>
+        ${renderDocSearch('bar')}
+      </div>
+    </div>`;
 }
 
 function renderMigrationProviderTable(headers, rows) {
@@ -4594,64 +4634,56 @@ function descriptionFor(item) {
 
 document.querySelector('#app').innerHTML = `
   <div class="pvad-site pvad-site--documentation">
-    <header class="pvad-site-header">
-      <div class="pvad-site-header__inner">
-        <a class="pvad-brand" href="/" aria-label="PVADE Documentation home">
-          ${pvadeLogo({ className: 'docs-brand-logo' })}
-          <span class="pvad-brand__name docs-brand-name">Documentation</span>
-        </a>
-        <nav class="pvad-site-nav" aria-label="Primary navigation">
-          <a href="${siteLinks.company}">Company</a>
-          <a href="${companyPage('products')}">Products</a>
-          <a href="${siteLinks.documentation}" aria-current="page">Documentation</a>
-          <a href="${siteLinks.demo}">Demo</a>
-          <a href="${companyPage('pricing')}">Pricing</a>
-          <a href="${companyPage('about')}">About</a>
-          <a href="${companyPage('support')}">Support</a>
-        </nav>
-        <div class="pvad-header-actions">
-          <a class="pvad-button pvad-button--secondary pvad-header-cta" href="${siteLinks.designer}">Live demo</a>
-          <a class="pvad-button pvad-button--primary pvad-header-cta" href="${companyPage('contact')}">Contact sales</a>
-        </div>
-      </div>
-    </header>
+    <a class="co-skip-link" href="#co-main">Skip to content</a>
+    ${renderSiteHeader({ active: 'documentation' })}
+    ${renderDocsBar()}
 
-    <main class="pvad-site-main">
-      <div class="pvad-page-header">
-        <div class="pvad-docs-container">
-          <p class="pvad-kicker">PVADE Documentation</p>
-          <h1 class="pvad-heading">Build with PVADE from the editor, from code, or from a migration path.</h1>
-          <p class="pvad-lede">
-            Use this documentation as the technical map for PVADE:
-            visual authoring, .NET integration, provider migration, demos, and generated references.
-          </p>
-        </div>
-      </div>
-
+    <main class="pvad-site-main" id="co-main" tabindex="-1">
       <div class="pvad-docs-layout">
         <aside class="pvad-docs-sidebar">
-          <input class="pvad-search" type="search" placeholder="Search documentation" aria-label="Search documentation">
-          <nav class="pvad-card pvad-doc-nav" aria-label="Documentation sections">
-            <strong>Editor</strong>
-            ${renderDetailNavList(editorSections)}
-            ${renderElementNav(elementReferenceDocs)}
-            <strong>Code SDK</strong>
-            <a class="pvad-doc-nav__featured" href="#code-designer-workspace">Code Designer Workspace</a>
-            ${renderCodeSdkNav(codeSdkGroups, exportSdkDocs)}
-            <strong>Migration</strong>
-            ${renderNavList(migrationGuides)}
-            <strong>Product updates</strong>
-            ${renderReleaseNav()}
-          </nav>
-          <p class="pvad-doc-search-empty" hidden>No documentation entries found.</p>
+          <details class="dd-side" open>
+            <summary>In this chapter ${icon('chevron', 16)}</summary>
+            <nav class="pvad-card pvad-doc-nav" aria-label="Documentation sections">
+              <div class="dd-nav-group" data-chapter-nav="editor">
+                <strong>Editor</strong>
+                ${renderDetailNavList(editorSections)}
+              </div>
+              <div class="dd-nav-group" data-chapter-nav="elements">
+                ${renderElementNav(elementReferenceDocs)}
+              </div>
+              <div class="dd-nav-group" data-chapter-nav="code">
+                <strong>Code SDK</strong>
+                <a class="pvad-doc-nav__featured" href="#code-designer-workspace">Code Designer Workspace</a>
+                ${renderCodeSdkNav(codeSdkGroups, exportSdkDocs)}
+              </div>
+              <div class="dd-nav-group" data-chapter-nav="migration">
+                <strong>Migration</strong>
+                ${renderNavList(migrationGuides)}
+              </div>
+              <div class="dd-nav-group" data-chapter-nav="releases">
+                <strong>Product updates</strong>
+                ${renderReleaseNav()}
+              </div>
+            </nav>
+          </details>
         </aside>
 
         <article class="pvad-docs-content">
-          <section class="pvad-doc-hero-grid" aria-label="Documentation entry points">
+          <header class="dd-start" id="start" data-chapter="start">
+            <p class="pvad-kicker">PVADE Documentation</p>
+            <h1 class="pvad-heading">Build with PVADE from the editor, from code, or from a migration path.</h1>
+            <p class="pvad-lede">
+              Use this documentation as the technical map for PVADE:
+              visual authoring, .NET integration, provider migration, demos, and generated references.
+            </p>
+            ${renderDocSearch('hero')}
+          </header>
+
+          <section class="pvad-doc-hero-grid" aria-label="Documentation entry points" data-chapter="start">
             ${renderEntryPoints(docEntryPoints)}
           </section>
 
-          <section class="pvad-doc-section" id="overview">
+          <section class="pvad-doc-section" id="overview" data-chapter="start">
             <p class="pvad-kicker">Overview</p>
             <h2 class="pvad-heading">Four ways into the platform</h2>
             <div class="pvad-feature-grid">
@@ -4662,7 +4694,7 @@ document.querySelector('#app').innerHTML = `
             </div>
           </section>
 
-          <section class="pvad-doc-section" id="quickstarts">
+          <section class="pvad-doc-section" id="quickstarts" data-chapter="start">
             <p class="pvad-kicker">Quickstarts</p>
             <h2 class="pvad-heading">Start with the path closest to your task</h2>
             <p><a href="docs/examples/first-pdf/README.md">Complete native PDF example: prerequisites, source, execution and output checks (English)</a></p>
@@ -4671,7 +4703,15 @@ document.querySelector('#app').innerHTML = `
             </div>
           </section>
 
-          <section class="pvad-doc-section" id="release-notes">
+          <aside class="dd-release-teaser" data-chapter="start" aria-label="Release notes">
+            <div>
+              <strong>PVADE Designer release notes</strong>
+              <p>Review curated Designer changes by version and release channel.</p>
+            </div>
+            <a class="co-button co-button--outline co-button--small" href="#release-notes">Release notes ${icon('arrow', 14)}</a>
+          </aside>
+
+          <section class="pvad-doc-section" id="release-notes" data-chapter="releases">
             <p class="pvad-kicker">Product updates</p>
             <h2 class="pvad-heading">PVADE Designer release notes</h2>
             <p class="pvad-lede">Review curated Designer changes by version and release channel. API compatibility versions are managed separately from the Designer product version.</p>
@@ -4704,17 +4744,20 @@ document.querySelector('#app').innerHTML = `
             </article>
           </section>
 
-          <section class="pvad-doc-section" id="editor-path">
+          <section class="pvad-doc-section" id="editor-path" data-chapter="editor">
             <p class="pvad-kicker">Editor documentation</p>
             <h2 class="pvad-heading">Product guides for visual document workflows</h2>
             ${renderTrackGuide(trackGuides.editor)}
             <div class="pvad-doc-detail-stack">
               ${renderDetailedDocs(editorDocs)}
-              ${renderElementReference(elementReferenceDocs)}
             </div>
           </section>
 
-          <section class="pvad-doc-section" id="code-path">
+          <section class="pvad-doc-section" data-chapter="elements" aria-label="Element Reference">
+            ${renderElementReference(elementReferenceDocs)}
+          </section>
+
+          <section class="pvad-doc-section" id="code-path" data-chapter="code">
             <p class="pvad-kicker">Code documentation</p>
             <h2 class="pvad-heading">SDK examples ordered by product area</h2>
             ${renderTrackGuide(trackGuides.code)}
@@ -4742,7 +4785,7 @@ document.querySelector('#app').innerHTML = `
             </div>
           </section>
 
-          <section class="pvad-doc-section" id="migration">
+          <section class="pvad-doc-section" id="migration" data-chapter="migration">
             <p class="pvad-kicker">Migration guides</p>
             <h2 class="pvad-heading">Provider-oriented migration documentation</h2>
             ${renderTrackGuide(trackGuides.migration)}
@@ -4759,31 +4802,7 @@ document.querySelector('#app').innerHTML = `
             </div>
           </section>
 
-          <section class="pvad-doc-section" id="cookbook">
-            <p class="pvad-kicker">Cookbook</p>
-            <h2 class="pvad-heading">Task-based examples</h2>
-            <p>
-              Cookbook entries explain common implementation tasks and point to the closest demo,
-              product page, or reference material while the full article set is being expanded.
-            </p>
-            <div class="pvad-doc-cookbook-grid">
-              ${renderCookbook(cookbook)}
-            </div>
-          </section>
-
-          <section class="pvad-doc-section" id="demo-examples">
-            <p class="pvad-kicker">Demo examples</p>
-            <h2 class="pvad-heading">Runnable examples connect docs, input, output, and source</h2>
-            <p>
-              PVAD.Demo hosts lightweight example files for every demo card. These links make
-              documentation topics directly traceable to the examples used in the demo gallery.
-            </p>
-            <div class="pvad-doc-demo-grid">
-              ${renderDemoExamples(demoExamples)}
-            </div>
-          </section>
-
-          <section class="pvad-doc-section" id="api-reference">
+          <section class="pvad-doc-section" id="api-reference" data-chapter="reference">
             <p class="pvad-kicker">API reference</p>
             <h2 class="pvad-heading">Generated references stay connected</h2>
             <p>
@@ -4806,7 +4825,32 @@ document.querySelector('#app').innerHTML = `
             <pre class="pvad-code"><code>docfx build docs/docfx.json</code></pre>
           </section>
 
-          <section class="pvad-doc-section" id="history">
+          <section class="pvad-doc-section" id="cookbook" data-chapter="reference">
+            <p class="pvad-kicker">Cookbook</p>
+            <h2 class="pvad-heading">Task-based examples</h2>
+            <p>
+              Cookbook entries explain common implementation tasks and point to the closest demo,
+              product page, or reference material while the full article set is being expanded.
+            </p>
+            <div class="pvad-doc-cookbook-grid">
+              ${renderCookbook(cookbook)}
+            </div>
+          </section>
+
+          <section class="pvad-doc-section" id="demo-examples" data-chapter="reference">
+            <p class="pvad-kicker">Demo examples</p>
+            <h2 class="pvad-heading">Runnable examples connect docs, input, output, and source</h2>
+            <p>
+              PVAD.Demo hosts lightweight example files for every demo card. These links make
+              documentation topics directly traceable to the examples used in the demo gallery.
+            </p>
+            <div class="pvad-doc-demo-grid">
+              ${renderDemoExamples(demoExamples)}
+            </div>
+          </section>
+
+
+          <section class="pvad-doc-section" id="history" data-chapter="reference">
             <p class="pvad-kicker">History and planning</p>
             <h2 class="pvad-heading">Checklists stay as implementation history</h2>
             <p>
@@ -4817,6 +4861,7 @@ document.querySelector('#app').innerHTML = `
               ${renderChecklistLinks(checklistLinks)}
             </div>
           </section>
+          <nav class="dd-pager" aria-label="Chapters" data-chapter-pager></nav>
         </article>
 
         <aside class="pvad-docs-toc">
@@ -4827,7 +4872,7 @@ document.querySelector('#app').innerHTML = `
       </div>
     </main>
 
-    ${renderPvadFooter('PVADE Documentation')}
+    ${renderSiteFooter()}
   </div>
 `;
 if (window.location.pathname !== '/') {
@@ -4845,6 +4890,9 @@ if (window.location.pathname !== '/') {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }
   initializeStorageNotice();
+  bindSiteHeader();
+  // Chapters first: the scroll spy and the search work on the chapter that is shown.
+  initDocumentationChapters();
   initDocumentationScrollSpy();
   initDocumentationSearch();
   initReleaseFilters();
@@ -5146,55 +5194,143 @@ function parseCodeExample(example, code) {
   return result;
 }
 
+function initDocumentationChapters() {
+  const blocks = [...document.querySelectorAll('.pvad-docs-content [data-chapter]')];
+  const layout = document.querySelector('.pvad-docs-layout');
+  const pager = document.querySelector('[data-chapter-pager]');
+  if (!blocks.length || !layout) return;
+  const baseTitle = document.title;
+  // On phones the chapter's section list is a collapsible block above the text.
+  syncOnWideScreens('.dd-side');
+
+  const show = (chapterId) => {
+    const index = docChapters.findIndex((chapter) => chapter.id === chapterId);
+    blocks.forEach((block) => { block.hidden = block.dataset.chapter !== chapterId; });
+    const navGroups = [...document.querySelectorAll('[data-chapter-nav]')];
+    const tocGroups = [...document.querySelectorAll('[data-chapter-toc]')];
+    navGroups.forEach((group) => { group.hidden = group.dataset.chapterNav !== chapterId; });
+    tocGroups.forEach((group) => { group.hidden = group.dataset.chapterToc !== chapterId; });
+    layout.classList.toggle('dd-no-sidebar', !navGroups.some((group) => !group.hidden));
+    layout.classList.toggle('dd-no-toc', !tocGroups.some((group) => !group.hidden));
+    layout.dataset.chapter = chapterId;
+    document.querySelectorAll('[data-chapter-tab]').forEach((tab) => {
+      if (tab.dataset.chapterTab === chapterId) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+    });
+    document.querySelector(`[data-chapter-tab="${chapterId}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const previous = docChapters[index - 1];
+    const next = docChapters[index + 1];
+    if (pager) {
+      pager.innerHTML = `
+        ${previous ? `<a class="dd-pager__previous" href="${previous.href}"><small>Previous</small>${previous.label}</a>` : '<span></span>'}
+        ${next ? `<a class="dd-pager__next" href="${next.href}"><small>Next</small>${next.label}</a>` : ''}`;
+    }
+    document.title = chapterId === 'start' ? baseTitle : `${docChapters[index].label} | PVADE Documentation`;
+  };
+
+  // Any existing target (#migration, #pdf-viewer-details, #handbook-…) opens its chapter and is scrolled to;
+  // no or an unknown target opens the start chapter.
+  const route = () => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    const chapterId = target?.closest('[data-chapter]')?.dataset.chapter ?? 'start';
+    show(chapterId);
+    if (target && id !== 'start') target.scrollIntoView({ block: 'start' });
+    else window.scrollTo({ top: 0 });
+  };
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+// Search across all chapters: the section, element, SDK and release entries of the navigation and "On this page".
+// "/" focuses the search; arrow keys choose a result, Enter opens it in its chapter, Escape closes the list.
 function initDocumentationSearch() {
-  const search = document.querySelector('.pvad-search');
-  const nav = document.querySelector('.pvad-doc-nav');
-  const empty = document.querySelector('.pvad-doc-search-empty');
-  if (!search || !nav) return;
-
-  const links = [...nav.querySelectorAll('a')];
-  const headings = [...nav.querySelectorAll('strong')];
-  const sections = [...nav.querySelectorAll('details')];
-
-  const setFiltered = (element, hidden) => {
-    element.classList.toggle('is-search-hidden', hidden);
-    element.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+  const fields = [...document.querySelectorAll('[data-doc-search]')];
+  if (!fields.length) return;
+  const chapterLabel = (href) => {
+    const target = document.getElementById(decodeURIComponent(href.slice(1)));
+    const chapterId = target?.closest('[data-chapter]')?.dataset.chapter;
+    return docChapters.find((chapter) => chapter.id === chapterId)?.label ?? '';
   };
+  const entries = [];
+  const seen = new Set();
+  for (const link of document.querySelectorAll('.pvad-doc-nav a[href^="#"], .pvad-doc-toc a[href^="#"], [data-chapter-tab]')) {
+    const href = link.getAttribute('href');
+    const label = link.textContent.trim().replace(/\s+/g, ' ');
+    const key = `${href}|${label.toLowerCase()}`;
+    if (!label || seen.has(key)) continue;
+    seen.add(key);
+    entries.push({ href, label, chapter: chapterLabel(href) });
+  }
 
-  const applyFilter = () => {
-    const query = search.value.trim().toLowerCase();
-    let visibleLinks = 0;
-
-    links.forEach((link) => {
-      const matches = !query || link.textContent.toLowerCase().includes(query);
-      setFiltered(link, !matches);
-      if (matches) visibleLinks += 1;
-    });
-
-    sections.forEach((section) => {
-      const visibleChildLinks = [...section.querySelectorAll('a')].some((link) => !link.classList.contains('is-search-hidden'));
-      const summaryMatches = section.querySelector('summary')?.textContent.toLowerCase().includes(query) ?? false;
-      const isVisible = !query || visibleChildLinks || summaryMatches;
-      setFiltered(section, !isVisible);
-      if (query && isVisible) section.setAttribute('open', '');
-    });
-
-    headings.forEach((heading) => {
-      let next = heading.nextElementSibling;
-      let hasVisibleItem = false;
-      while (next && next.tagName !== 'STRONG') {
-        if (!next.classList.contains('is-search-hidden')) hasVisibleItem = true;
-        next = next.nextElementSibling;
+  fields.forEach((field, fieldIndex) => {
+    const input = field.querySelector('input');
+    const list = field.querySelector('[role="listbox"]');
+    let results = [];
+    let active = -1;
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+    const highlight = (index) => {
+      active = index;
+      [...list.querySelectorAll('[role="option"]')].forEach((option, optionIndex) => option.setAttribute('aria-selected', String(optionIndex === index)));
+      if (index >= 0) input.setAttribute('aria-activedescendant', `dd-result-${fieldIndex}-${index}`);
+      else input.removeAttribute('aria-activedescendant');
+    };
+    const open = (href) => { close(); input.value = ''; input.blur(); window.location.hash = href; };
+    const update = () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) { close(); return; }
+      // Rank: exact title, title starts with the query, a word starts with it, contains it. Array.sort is stable, so
+      // equal ranks keep the navigation order. Only then are the first ten taken.
+      const query = words.join(' ');
+      const rank = (label) => {
+        const text = label.toLowerCase();
+        if (text === query) return 0;
+        if (text.startsWith(query)) return 1;
+        if (text.split(/[^a-z0-9]+/).some((word) => word.startsWith(words[0]))) return 2;
+        return 3;
+      };
+      results = entries
+        .filter((entry) => words.every((word) => entry.label.toLowerCase().includes(word)))
+        .map((entry) => ({ ...entry, rank: rank(entry.label) }))
+        .sort((a, b) => a.rank - b.rank)
+        .slice(0, 10);
+      list.innerHTML = results.length
+        ? results.map((entry, index) => `<li role="option" id="dd-result-${fieldIndex}-${index}" aria-selected="false" data-href="${escapeHtml(entry.href)}"><span>${escapeHtml(entry.label)}</span><small>${escapeHtml(entry.chapter)}</small></li>`).join('')
+        : '<li class="dd-results__empty" role="presentation">No documentation entries found.</li>';
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      highlight(results.length ? 0 : -1);
+    };
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        if (list.hidden) update();
+        if (!results.length) return;
+        event.preventDefault();
+        highlight((active + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length);
+      } else if (event.key === 'Enter' && !list.hidden && active >= 0) {
+        event.preventDefault();
+        open(results[active].href);
+      } else if (event.key === 'Escape') {
+        if (!list.hidden) { event.stopPropagation(); close(); } else input.value = '';
       }
-      setFiltered(heading, query ? !hasVisibleItem : false);
     });
+    list.addEventListener('mousedown', (event) => event.preventDefault());
+    list.addEventListener('click', (event) => {
+      const option = event.target.closest('[role="option"]');
+      if (option) open(option.dataset.href);
+    });
+    input.addEventListener('blur', close);
+  });
 
-    if (empty) empty.hidden = !query || visibleLinks > 0;
-  };
-
-  search.addEventListener('input', applyFilter);
-  search.addEventListener('keyup', applyFilter);
-  search.addEventListener('search', applyFilter);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    const visible = fields.map((field) => field.querySelector('input')).find((input) => input.offsetParent !== null);
+    if (!visible) return;
+    event.preventDefault();
+    visible.focus();
+  });
 }
 
 function initDocumentationScrollSpy() {

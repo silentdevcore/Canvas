@@ -11,6 +11,7 @@ import {
 import type { ApiError, AccountOrganizationMemberResponse, AccountOrganizationResponse, UserInfo } from '../api';
 import { registerAccountStateReset } from '../accountContext';
 import { accountPermissions, hasAccountPermission } from '../permissions';
+import { statusBadge, statusLabel, statusTone } from '../labels';
 
 const ORGANIZATION_ROLES = ['Organization Administrator', 'Manager', 'Editor', 'Viewer'];
 
@@ -79,14 +80,14 @@ function memberRow(member: AccountOrganizationMemberResponse, canAssignRoles: bo
   return `
     <tr>
       <td>${escapeHtml(member.displayName)}<br><small>${escapeHtml(member.email)}</small></td>
-      <td>${escapeHtml(member.membershipStatus)}</td>
+      <td>${statusBadge(statusLabel(member.membershipStatus), statusTone(member.membershipStatus))}</td>
       <td>
         ${canAssignRoles ? `<form class="account-member-roles-form" data-user-id="${escapeHtml(member.userId)}">
           <div class="account-role-checkboxes">${roleCheckboxes('roles', member.roles)}</div>
           <button class="pvad-button pvad-button--secondary" type="submit">Save roles</button>
         </form>` : escapeHtml(member.roles.join(', ') || 'No role')}
       </td>
-      <td>${canRemove ? `<button class="pvad-button pvad-button--secondary account-member-remove" type="button" data-user-id="${escapeHtml(member.userId)}">Remove</button>` : ''}</td>
+      <td>${canRemove ? `<button class="pvad-button account-button--danger account-member-remove" type="button" data-user-id="${escapeHtml(member.userId)}">Remove</button>` : ''}</td>
     </tr>
   `;
 }
@@ -100,7 +101,7 @@ export function organizationPage(user: UserInfo): string {
 
   if (!state.organization) {
     return `
-      <header class="account-page-header"><div><p class="pvad-kicker">Customer workspace</p><h1>Organization</h1></div></header>
+      <header class="account-page-header"><div><h1>Organization</h1></div></header>
       <section class="account-section">
         <div>${state.error ? `<p role="alert">${escapeHtml(displaySystemMessage(state.error))}</p>` : '<p>Loading your organization…</p>'}</div>
       </section>
@@ -110,7 +111,6 @@ export function organizationPage(user: UserInfo): string {
   return `
     <header class="account-page-header">
       <div>
-        <p class="pvad-kicker">Customer workspace</p>
         <h1>Organization</h1>
         <p>Manage your organization profile and invite, remove, or reassign member roles.</p>
       </div>

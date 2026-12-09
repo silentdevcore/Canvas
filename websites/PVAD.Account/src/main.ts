@@ -233,6 +233,12 @@ function authLayout(content: string, title: string, description: string): string
       </section>
       <section class="account-form-panel">
         <div class="account-form-wrap">${content}</div>
+        <nav class="account-auth-legal" aria-label="${tr('legalTerms')}, ${tr('legalPrivacy')}, ${tr('legalImprint')}">
+          <a href="${companyPage('terms')}">${tr('legalTerms')}</a>
+          <a href="${companyPage('privacy')}">${tr('legalPrivacy')}</a>
+          <a href="${companyPage('imprint')}">${tr('legalImprint')}</a>
+          <button type="button" data-pvad-storage-settings>${tr('storageSettings')}</button>
+        </nav>
       </section>
     </main>`;
 }
@@ -248,12 +254,14 @@ function loginPage(): string {
     <form class="account-form" id="login-form">
       <label>${tr('email')}<input name="identifier" type="email" autocomplete="username" required autofocus></label>
       <label>${tr('password')}<input name="password" type="password" autocomplete="current-password" required></label>
-      <label class="account-checkbox"><input name="rememberMe" type="checkbox"> ${tr('rememberMe')}</label>
+      <div class="account-form-row">
+        <label class="account-checkbox"><input name="rememberMe" type="checkbox"> ${tr('rememberMe')}</label>
+        <a class="account-form-row__link" href="/forgot-password">${tr('forgotPassword')}</a>
+      </div>
       <div class="account-form-error" id="form-error" role="alert" hidden></div>
       <button class="pvad-button pvad-button--primary" type="submit">${tr('signIn')}</button>
-      <a class="pvad-button pvad-button--secondary" href="${escapeHtml(authPath('/register', true))}">${tr('createAccount')}</a>
     </form>
-    <div class="account-form-links"><a href="/forgot-password">${tr('forgotPassword')}</a></div>
+    <div class="account-form-links account-form-links--center"><a href="${escapeHtml(authPath('/register', true))}">${tr('createAccount')}</a></div>
   `, tr('loginTitle'), tr('loginDescription'));
 }
 

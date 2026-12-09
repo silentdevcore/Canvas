@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "46d1504c5ceb1592f1a9241359988166b5d8c25960e8dadf5844ef725eb89be5",
+  "inventorySourceDigest": "94002f793392ca0ceafdce17423b9bbba5c032027a83b16d4eb921d9e672e441",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -16717,6 +16717,22 @@
   ],
   "publicCompatibility": [
     {
+      "id": "dd-results-bar",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "co-main",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "start",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "dd-results-hero",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
       "id": "overview",
       "action": "retain-existing-public-id-and-container"
     },
@@ -17285,15 +17301,15 @@
       "action": "retain-existing-public-id-and-container"
     },
     {
+      "id": "api-reference",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
       "id": "cookbook",
       "action": "retain-existing-public-id-and-container"
     },
     {
       "id": "demo-examples",
-      "action": "retain-existing-public-id-and-container"
-    },
-    {
-      "id": "api-reference",
       "action": "retain-existing-public-id-and-container"
     },
     {
