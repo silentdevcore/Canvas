@@ -4,7 +4,7 @@
   "impact": "major",
   "components": ["designer", "spreadsheet", "migration", "company", "documentation"],
   "category": "breaking",
-  "summary": "Workbook drafts are now scoped to your account and organization. Recover old workbooks explicitly as JSON. Document transfers expire after five minutes; repeat transfers from older tabs. Browser preferences use PVAD keys; already started sign-ins can complete once through a compatibility reader.",
+  "summary": "Workbook drafts are scoped to your account and organization. Recover older workbooks explicitly as JSON. Document transfers expire after five minutes. Browser preferences use PVAD keys; repeat sign-in if an older authentication transaction cannot be completed.",
   "featureIds": [],
   "documentation": ["/docs/pvad-rename-migration-notes.md"],
   "breaking": true

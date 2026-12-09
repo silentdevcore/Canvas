@@ -3,6 +3,6 @@
   "impact": "major",
   "components": ["api", "infrastructure", "observability", "documentation"],
   "category": "breaking",
-  "summary": "Use PVAD names throughout fresh Compose deployments and local database defaults. Existing installations require explicit compatibility overlays with verified storage and network bindings. Update custom overlays and secret mount references before upgrading.",
+  "summary": "Use PVAD names for Compose deployments and local database defaults. Existing installations must review storage, network bindings, overlays and secret mount references before upgrading.",
   "breaking": true
 }

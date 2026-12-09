@@ -3,6 +3,6 @@
   "impact": "major",
   "components": ["observability", "infrastructure", "documentation"],
   "category": "breaking",
-  "summary": "Rename default monitoring jobs and alert service labels, requiring existing routing and silence matchers to be migrated. Queries retain legacy measurement support and now include current containers and heartbeat identities.",
+  "summary": "Use current PVAD monitoring jobs, metric identities and alert labels. Review custom queries, routing and silence matchers before upgrading.",
   "breaking": true
 }

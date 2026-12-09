@@ -4,7 +4,7 @@
   "impact": "patch",
   "components": ["admin", "api", "observability", "documentation"],
   "category": "fixed",
-  "summary": "Admin guidance includes current PVADE screenshots, transactional messages use the current brand in all supported languages, and operational test configuration supports PVAD names with checked legacy aliases.",
+  "summary": "Admin guidance includes current PVADE screenshots, transactional messages use the current brand in all supported languages, and operational configuration uses PVAD names.",
   "featureIds": [],
   "documentation": [],
   "breaking": false

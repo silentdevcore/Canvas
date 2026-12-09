@@ -3,6 +3,6 @@
   "impact": "patch",
   "components": ["importer", "observability"],
   "category": "fixed",
-  "summary": "Use the current PVAD identity for new OCR worker process activities while retaining subscriptions to the legacy OCR activity source.",
+  "summary": "OCR worker process activities use the current PVAD identity. Review external trace subscriptions and filters before upgrading.",
   "breaking": false
 }

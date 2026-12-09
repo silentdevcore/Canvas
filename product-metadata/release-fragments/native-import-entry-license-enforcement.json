@@ -3,7 +3,7 @@
   "impact": "major",
   "components": ["api", "importer", "infrastructure", "documentation"],
   "category": "breaking",
-  "summary": "Built-in file imports and existing-PDF load and save entry points now require a signed Importer license. Direct engine and OCR licensing coverage remains under development.",
+  "summary": "Built-in file imports and existing-PDF load and save entry points require a signed Importer license.",
   "breaking": true,
   "featureIds": [],
   "documentation": []

@@ -3,7 +3,7 @@
   "impact": "patch",
   "components": ["api", "importer", "infrastructure", "documentation"],
   "category": "improved",
-  "summary": "Updated recovery commands and internal examples to use PVAD naming while retaining compatibility with existing backups.",
+  "summary": "Recovery commands and internal examples use PVAD naming. Review the documented storage and protected-data maintenance steps before upgrading.",
   "featureIds": [],
   "documentation": [],
   "breaking": false

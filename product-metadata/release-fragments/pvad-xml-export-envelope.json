@@ -4,7 +4,7 @@
   "impact": "major",
   "components": ["infrastructure", "api", "documentation"],
   "category": "breaking",
-  "summary": "XML exports now use the PvadDocument root. Update consumers that depend on the old root name; embedded .NET integrations can explicitly use ExportLegacy to retain the historical envelope. Document content remains unchanged.",
+  "summary": "XML exports use the PvadDocument root. Update consumers that depend on the former root name before upgrading.",
   "featureIds": [],
   "documentation": [],
   "breaking": true

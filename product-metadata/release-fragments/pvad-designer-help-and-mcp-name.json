@@ -4,7 +4,7 @@
   "impact": "patch",
   "components": ["designer", "documentation", "sdk"],
   "category": "fixed",
-  "summary": "Designer help and the PDF code starter use current PVAD naming. Migration guidance separates domains and migration types without outdated provider totals. MCP discovery displays the PVADE brand while retaining compatibility identifiers.",
+  "summary": "Designer help, the PDF code starter and MCP discovery use current PVADE and PVAD identities. Migration guidance separates domains and migration types without outdated provider totals.",
   "featureIds": [],
   "documentation": [],
   "breaking": false

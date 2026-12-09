@@ -3,6 +3,6 @@
   "impact": "major",
   "components": ["account", "admin", "api", "infrastructure", "sdk", "documentation"],
   "category": "breaking",
-  "summary": "New OAuth clients and scope discovery use PVAD identities. Existing registrations and tokens remain valid; built-in client counterparts require explicit maintenance approval. Follow the transition guide before switching retained integrations.",
+  "summary": "OAuth clients and scope discovery use PVAD identities. Review client identifiers, scopes and token renewal requirements before upgrading existing integrations.",
   "breaking": true
 }

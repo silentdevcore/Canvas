@@ -4,7 +4,7 @@
   "impact": "patch",
   "components": ["api", "admin", "company", "demo", "documentation"],
   "category": "fixed",
-  "summary": "Company page metadata and illustrative demo descriptors use the current identity. Admin retention status reports PVAD configuration values, accepts legacy keys and rejects conflicts without changing retention policies or approval status.",
+  "summary": "Company page metadata, illustrative demo descriptors and Admin retention configuration use current PVAD identities. Retention policies and approval requirements remain unchanged.",
   "featureIds": [],
   "documentation": [],
   "breaking": false

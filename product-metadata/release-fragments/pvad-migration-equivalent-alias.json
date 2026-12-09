@@ -3,6 +3,6 @@
   "impact": "patch",
   "components": ["migration"],
   "category": "fixed",
-  "summary": "Expose the canonical PVAD equivalent property in e-invoice migration mappings while retaining the previous property as an obsolete compatibility alias.",
+  "summary": "E-invoice migration mappings expose the canonical PVAD equivalent property. Update consumers that depend on the former property name.",
   "breaking": false
 }

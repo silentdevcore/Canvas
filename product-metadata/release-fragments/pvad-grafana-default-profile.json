@@ -3,7 +3,7 @@
   "impact": "patch",
   "components": ["observability", "infrastructure", "documentation"],
   "category": "fixed",
-  "summary": "New local monitoring setups use PVAD dashboard folders and provisioning names while retaining compatibility configuration for existing installations.",
+  "summary": "Monitoring setups use PVAD dashboard folders and provisioning names. Review existing provisioning and mounted configuration before upgrading.",
   "featureIds": [],
   "documentation": [],
   "breaking": false

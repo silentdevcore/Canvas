@@ -4,6 +4,6 @@
   "impact": "patch",
   "components": ["designer", "account", "admin", "company", "documentation"],
   "category": "fixed",
-  "summary": "Show consistent PVADE branding and PVAD diagnostic display aliases across applications, release history and current guides while preserving established integrations and original records.",
+  "summary": "Current product surfaces use PVADE branding and PVAD product identities. Historical evidence and published source records retain their original contents.",
   "breaking": false
 }

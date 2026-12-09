@@ -3,6 +3,6 @@
   "impact": "major",
   "components": ["observability", "infrastructure", "documentation"],
   "category": "breaking",
-  "summary": "Use PVAD filenames for bundled monitoring dashboards, alert rules and mail templates. Existing dashboard identities and legacy mail-template aliases are retained; update explicit configuration file mounts together.",
+  "summary": "Use PVAD filenames for bundled monitoring dashboards, alert rules and mail templates. Review explicit configuration file mounts before upgrading.",
   "breaking": true
 }

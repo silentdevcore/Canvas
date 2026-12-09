@@ -4,7 +4,7 @@
   "impact": "patch",
   "components": ["account", "designer", "infrastructure", "documentation"],
   "category": "security",
-  "summary": "Account redirects and frontend URL configuration validate destination syntax more strictly while retaining configured product origins and compatibility aliases.",
+  "summary": "Account redirects and frontend URL configuration validate destination syntax while restricting navigation to configured product origins.",
   "featureIds": [],
   "documentation": ["/docs/pvad-frontend-host-validation.md"],
   "breaking": false,
