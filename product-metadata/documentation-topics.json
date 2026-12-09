@@ -193,7 +193,9 @@
         ".github/workflows/release.yml",
         "websites/shared/vitePvadVersion.js",
         "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
-        "docs/schema/schema-aliases.json"
+        "docs/schema/schema-aliases.json",
+        "PVAD.WebApi/Dockerfile",
+        "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile"
       ],
       "sectionIds": [
         "documentation-map--guide-1",

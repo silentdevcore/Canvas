@@ -63,3 +63,17 @@ Rollout und ein echter Nutzer-Lesestatus werden getrennt von Testdaten bewertet.
 - Bestehende Gelesen-Markierungen werden erhalten; eine bereits gelesene
   2.0.0-Meldung wird durch redaktionelle Anpassungen nicht erneut ungelesen.
 - Kein Commit, Push, Tag, Release oder Deployment in diesem Arbeitsschritt.
+
+## CI-Nachprüfung des Release-PRs
+
+PR #220 hat eine fehlende Zuordnung der zwei versionsynchronisierten Dockerfiles
+aufgedeckt. Beide Dateien ändern gegenüber develop ausschließlich den Standardwert
+von PVAD_VERSION von 1.1.0 auf 2.0.0. Sie sind jetzt ausdrücklich Quellen des
+Themas documentation-map; die Prüfung wird nicht ausgenommen. Ein Regressionstest
+stellt sicher, dass andere unbekannte Container weiterhin als ungeprüft erscheinen.
+
+Der Artefakt-Smoke meldete unmittelbar nach erfolgreichem Upload dieselbe ID als
+nicht auffindbar; die GitHub-API bestätigte das unverfallene Artefakt anschließend.
+Ein fehlgeschlagener erster Download wird einmal nach fünf Sekunden mit genau
+derselben ID wiederholt. Der zweite Download und die anschließende Namens- und
+Hashprüfung bleiben verpflichtend; Fehler werden nicht als Erfolg gewertet.
