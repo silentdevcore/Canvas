@@ -468,12 +468,17 @@ public sealed class PvadProjectArchiveTests
         Assert.StartsWith("pvad", manifest.DocumentId, StringComparison.Ordinal);
         Assert.Equal(DateTimeOffset.UnixEpoch, manifest.CreatedAtUtc);
         using var packageStream = new MemoryStream(bytes);
-        byte[] Regenerate()
+        byte[] Regenerate(bool preserveReferenceMinimumVersion = true)
         {
             packageStream.Position = 0;
+            // Reference files are published historical bytes; reproduce their explicit minimum
+            // instead of coupling their content comparison to the current release version.
+            var options = preserveReferenceMinimumVersion
+                ? new PvadProjectWriteOptions { MinimumPvadVersion = manifest.MinimumPvadVersion }
+                : null;
             return kind == PvadProjectKind.Pdf
-                ? PvadProjectArchive.WritePdf(PvadProjectArchive.ReadPdf(packageStream).Document)
-                : PvadProjectArchive.WriteSpreadsheet(PvadProjectArchive.ReadSpreadsheet(packageStream).Document);
+                ? PvadProjectArchive.WritePdf(PvadProjectArchive.ReadPdf(packageStream).Document, options)
+                : PvadProjectArchive.WriteSpreadsheet(PvadProjectArchive.ReadSpreadsheet(packageStream).Document, options);
         }
         var regenerated = Regenerate();
         using var converted = new MemoryStream(regenerated);
@@ -483,6 +488,13 @@ public sealed class PvadProjectArchiveTests
         Assert.Equal(bytes, File.ReadAllBytes(Path.Combine(root, "docs", "fixtures", "native-projects", fileName)));
         Assert.Equal(regenerated, Regenerate());
         if (formatId == PvadProjectFormat.FormatId(kind)) AssertArchiveContentsEqual(bytes, regenerated);
+
+        // Default writes still stamp the current product version, while preserving document data.
+        using var currentStream = new MemoryStream(Regenerate(preserveReferenceMinimumVersion: false));
+        var currentManifest = PvadProjectArchive.Inspect(currentStream, kind);
+        Assert.Equal(PvadProjectFormat.CurrentProductVersion, currentManifest.MinimumPvadVersion);
+        Assert.Equal(manifest.ContentHash, currentManifest.ContentHash);
+        Assert.Equal(manifest.EntryChecksums, currentManifest.EntryChecksums);
     }
 
     [Theory]
