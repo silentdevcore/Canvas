@@ -247,3 +247,15 @@ test('snapshot and stable publication cannot bypass dependency security', () => 
       assert.ok(index > gate, 'Publication must follow the security gate.');
   }
 });
+
+
+test('browser-dependent validation and publication use the explicit supported Ubuntu image', () => {
+  const ci = load(read('ci'));
+  for (const name of ['frontend', 'visual-parity']) {
+    assert.equal(ci.jobs[name]['runs-on'], 'ubuntu-24.04', name);
+    assert.ok(ci.jobs[name].steps.some(step => step.run?.includes('playwright install --with-deps chromium')));
+  }
+  const release = load(read('release')).jobs.release;
+  assert.equal(release['runs-on'], 'ubuntu-24.04');
+  assert.ok(release.steps.some(step => step.run?.includes('playwright install --with-deps chromium')));
+});

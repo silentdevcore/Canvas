@@ -85,3 +85,23 @@ Actions runs for PR #221 because existing authorization did not explicitly cover
 those potentially privileged workflow starts. They were not approved through an
 alternate route. Fresh protected-branch review and explicit workflow execution
 approval remain separate requirements before publication.
+
+## Browser runner follow-up
+
+Run 48627323229 failed before browser execution: ubuntu-latest selected Ubuntu
+26.04 and the installed browser dependency list requested unavailable font
+packages (including fonts-unifont and fonts-freefont-ttf). Product tests and six
+frontend builds had passed; Supply Chain was skipped because frontend failed.
+Frontend, visual-parity and the stable publisher now explicitly select Ubuntu
+24.04, matching the existing Linux platform matrix and Noble comparison image.
+Browser installation and every visual assertion remain enabled. This change is
+validated by workflow tests; actual runner installation still requires the fresh
+remote CI run. No claim is made that every Playwright version lacks Ubuntu 26
+support; the observed failure concerns this pinned dependency installation.
+
+Upstream supported systems: https://playwright.dev/docs/intro#system-requirements
+
+Local validation for the runner follow-up: 189 configuration/workflow tests,
+40 visual-tooling tests and 40 version/release/build tooling tests passed. These
+are local structural checks; the actual browser installation and unchanged
+browser assertions must pass in the new GitHub run before merging.
