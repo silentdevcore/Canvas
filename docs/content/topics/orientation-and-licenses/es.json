@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "orientation-and-licenses",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/documentation-map",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "Encuentra la fuente adecuada para uso, contratos de datos y extensiones técnicas.",
+    "parts": [
+      {
+        "title": "Consultar guías",
+        "body": "La documentación integrada explica los flujos del Designer. Usa temas, índice y artículos relacionados."
+      },
+      {
+        "title": "Usar fuentes técnicas",
+        "body": "Esquemas, contratos API y documentos del repositorio complementan las guías. Comprueba que corresponden a la versión del producto."
+      },
+      {
+        "title": "Renovar una licencia gratuita y usarla sin conexión",
+        "body": "Gratuito no significa sin licencia. La licencia nativa gratuita tiene una vigencia firmada de tres meses naturales sin período de gracia. No fija una fecha para pasar al pago.",
+        "instructions": "Abre las licencias de la cuenta y los detalles de la licencia nativa. Comprueba titular, productos, derechos y vencimiento. Una emisión pendiente o en revisión no es una licencia activa.\nSi la renovación gratuita se ofrece y está habilitada, renueva desde la fecha indicada. Descarga el archivo nuevo; el antiguo no se renueva solo.\nCarga el archivo nuevo con la función de licencia de la aplicación nativa. Los derechos firmados definen su alcance; renovar no añade funciones ni proveedores.\nLa aplicación nativa puede verificar firma y vigencia localmente. El nuevo procesamiento con licencia se bloquea al vencer, sin gracia; renovación y descarga requieren emisión en línea. El Designer web no pasa a funcionar sin conexión ni se entregan las claves privadas del fabricante."
+      }
+    ]
+  }
+}

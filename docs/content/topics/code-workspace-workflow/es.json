@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "code-workspace-workflow",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/json-to-csharp",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "La vista de código del Designer visual es de solo lectura. Usa su acción explícita de edición para abrir el espacio Code de un documento guardado en tu cuenta.",
+    "parts": [
+      {
+        "title": "Espacio Code y borradores independientes",
+        "body": "La vista de código del Designer visual es de solo lectura. Usa su acción explícita de edición para abrir el espacio Code de un documento guardado en tu cuenta.",
+        "instructions": "Espera a que se guarde el documento visual y abre el espacio Code editable. La vista de código por sí sola no edita fuentes.\nElige JSON, C# Model, C# PDF o FromBase64String. Cada variante tiene un borrador independiente; cambiar de pestaña no convierte fuentes.\nEl guardado automático de código guarda solo la variante activa tras una pausa. No aplica ese código al documento visual.\nUsa Validar para revisar diagnósticos. JSON actualiza directamente la vista previa; C# y FromBase64String requieren Ejecutar. Repite la ejecución tras cambiar la fuente."
+      },
+      {
+        "title": "Convertir y revisar el resultado",
+        "body": "Convertir genera una propuesta de borrador de destino. La fidelidad del documento y la conservación de la estructura fuente son resultados diferentes.",
+        "instructions": "Valida o ejecuta la fuente activa con entradas reproducibles. Selecciona la variante de destino y Convertir.\nLee los diagnósticos y compara contenido añadido, modificado y eliminado. Un documento exacto no garantiza conservar comentarios, variables o bucles.\nRevisa documentFidelity y sourcePreservation por separado. reviewRequired exige revisión; unsupported no es un resultado seguro para aplicar.\nAcepta el borrador generado solo después de revisarlo. Cambiar de pestaña o mostrar un resultado no sustituye los demás borradores ni el documento visual."
+      },
+      {
+        "title": "Aplicar código revisado al Designer",
+        "body": "Aplicar al Designer compara el borrador activo con el último documento visual guardado. Confirmar sustituye exactamente el estado revisado, sin fusionar cambios automáticamente.",
+        "instructions": "Deja que los cambios visuales pendientes se guarden correctamente. Ejecuta de nuevo el C# o FromBase64String modificado e inicia la comparación.\nRevisa páginas, diseño, campos, cambios de elementos y ambos documentos completos. Comprueba la revisión base del workspace y la revisión de plantilla revisada.\nConfirma la sustitución explícita solo para el resultado revisado. Cancelar conserva los borradores. La aplicación correcta actualiza plantilla y workspace conjuntamente.\nHTTP 409 o un resultado distinto invalida la comparación. Conserva las fuentes locales antes de recargar y compara de nuevo; no se fusionan automáticamente los cambios de otra sesión."
+      }
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "hello": {
+    "morning": "Buongiorno, {{name}}",
+    "day": "Ciao, {{name}}",
+    "evening": "Buonasera, {{name}}",
+    "sub": "Cosa desidera creare oggi?"
+  },
+  "search": {
+    "label": "Cerca modelli, i suoi documenti e strumenti",
+    "placeholder": "Cerca modelli, i suoi documenti e strumenti",
+    "empty": "Nessun risultato per «{{query}}».",
+    "documents": "Suo documento",
+    "tools": "Strumento",
+    "templates": "Modello"
+  },
+  "drop": {
+    "label": "Trascini qui i file o li selezioni",
+    "title": "Trascini qui un file",
+    "over": "Rilasci per scegliere cosa fare",
+    "text": "PVADE suggerisce la strada giusta: visualizzare, convertire, modificare come design o aprire come foglio di calcolo.",
+    "choose": "Scegli file"
+  },
+  "quick": {
+    "blank": {
+      "label": "PDF vuoto",
+      "hint": "nell’editor visuale"
+    },
+    "template": {
+      "label": "Da un modello",
+      "hint": "{{count}} modelli"
+    },
+    "code": {
+      "label": "PDF con codice",
+      "hint": "JSON o C#"
+    },
+    "sheet": {
+      "label": "Nuovo foglio di calcolo",
+      "hint": "con formule"
+    }
+  },
+  "recent": {
+    "title": "Continua",
+    "more": "Tutti i miei modelli",
+    "open": "Apri {{name}}",
+    "draft": "Bozza"
+  },
+  "first": {
+    "title": "Primi passi",
+    "account": {
+      "title": "Account configurato",
+      "personal": "Account personale – PDF e fogli di calcolo.",
+      "company": "Account: {{name}}."
+    },
+    "create": {
+      "title": "Crei il primo documento",
+      "text": "Partire da un modello è il modo più rapido.",
+      "action": "Scegli un modello"
+    },
+    "export": {
+      "title": "Esporta come PDF",
+      "text": "Nell’editor usi «Esporta» in alto a destra."
+    }
+  },
+  "tools": {
+    "title": "Strumenti",
+    "pdf": "PDF",
+    "openArea": "Apri area",
+    "soon": "presto",
+    "sheets": {
+      "title": "Fogli di calcolo",
+      "create": "Nuovo foglio di calcolo",
+      "json": "Workbook JSON",
+      "import": "Importa Excel/CSV",
+      "convert": "Converti in foglio di calcolo",
+      "migrations": "Migrazioni"
+    }
+  },
+  "categories": {
+    "title": "Modelli per tipo",
+    "all": "Tutti i {{count}} modelli",
+    "count_one": "{{count}} modello",
+    "count_other": "{{count}} modelli"
+  },
+  "account": {
+    "personal": "Account personale.",
+    "company": "Account: {{name}}.",
+    "missing": "Non incluso: {{list}}.",
+    "allIncluded": "Tutti gli strumenti sono inclusi."
+  },
+  "routes": {
+    "title": "Cosa desidera fare?",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} file",
+    "kindCount": "{{kind}} ({{files}} file)",
+    "firstOnly": "Viene usato solo il primo file.",
+    "failed": "Impossibile passare il file. Riprovi.",
+    "open": "Apri",
+    "locked": "Non disponibile",
+    "cancel": "Chiudi",
+    "kinds": {
+      "pdf": "PDF",
+      "document": "Documenti",
+      "image": "Immagini",
+      "spreadsheet": "Fogli di calcolo",
+      "report": "Report o codice",
+      "json": "JSON",
+      "unknown": "Altri file"
+    },
+    "viewer": {
+      "label": "Visualizza e verifica",
+      "hint": "Visualizzatore PDF: commenti, firme, PDF Trust"
+    },
+    "import": {
+      "label": "Modifica come design",
+      "hint": "Importazione PDF nell’editor"
+    },
+    "convert": {
+      "label": "Converti in PDF",
+      "hint": "Scarica subito o modifica nell’editor"
+    },
+    "images": {
+      "label": "Immagini in PDF",
+      "hint": "Ordina, ruota e riconosci il testo"
+    },
+    "spreadsheet": {
+      "label": "Apri come foglio di calcolo",
+      "hint": "Excel, CSV o Workbook JSON"
+    },
+    "migration": {
+      "label": "Migra a PVADE",
+      "hint": "Report designer e codice di altre librerie"
+    }
+  },
+  "showcase": {
+    "title": "Scopri PVADE",
+    "eyebrow": "Progettare, importare ed esportare in un unico posto",
+    "headline": "Crei, compili e consegni documenti aziendali più velocemente",
+    "text": "Parta da un modello o riprenda un file esistente, colleghi campi, firme e dati – ed esporti in PDF, Word, ODT, immagini o fogli di calcolo.",
+    "chooseTemplate": "Scegli un modello",
+    "readDocs": "Leggi la documentazione",
+    "stats": {
+      "templates": "modelli – fatture, contratti, certificati …",
+      "export": "formati di esportazione – PDF, DOCX, ODT, XLSX, immagini …",
+      "import": "formati di importazione per documenti, immagini e fogli di calcolo",
+      "languages": "lingue dell’interfaccia, incluso l’arabo (da destra a sinistra)"
+    },
+    "in": "Ingresso",
+    "inNote": "più report da {{designers}} report designer tramite la migrazione",
+    "core": "progettare · dati · verificare",
+    "out": "Uscita",
+    "outNote": "I formati disponibili dipendono dal suo account.",
+    "features": {
+      "editor": {
+        "title": "Editor visuale con dati",
+        "text": "Impagini liberamente, colleghi i campi ai dati trascinandoli, le liste diventano tabelle – con dati di esempio nell’anteprima.",
+        "action": "Apri l’editor",
+        "fields": "Campi dati"
+      },
+      "word": {
+        "title": "Esportazione fedele a Word",
+        "text": "DOCX con stili, note a piè di pagina, segnalibri, revisioni, protezione del documento e firma digitale.",
+        "action": "Di più sull’esportazione Word",
+        "points": {
+          "styles": "Stili",
+          "notes": "Note e segnalibri",
+          "changes": "Revisioni",
+          "protection": "Protezione del documento"
+        }
+      },
+      "trust": {
+        "title": "Verificare e firmare PDF",
+        "text": "Nel visualizzatore PDF verifichi firme, accessibilità e modifiche, commenti e firmi passo dopo passo.",
+        "action": "Apri il visualizzatore PDF",
+        "valid": "Firma valida",
+        "detail": "Certificato attendibile · invariato dalla firma"
+      },
+      "migration": {
+        "title": "Cambiare senza ricominciare",
+        "text": "Riprenda report da {{designers}} report designer e codice C# di altre librerie – con anteprima e confronto.",
+        "action": "Vai alle migrazioni"
+      },
+      "sheets": {
+        "title": "Fogli di calcolo con formule",
+        "text": "Griglia con formule, stili di cella e celle unite; importi Excel e CSV ed esporti con la formattazione.",
+        "action": "Crea foglio di calcolo"
+      },
+      "languages": {
+        "title": "PDF multilingue",
+        "text": "Font incorporati per molti sistemi di scrittura, testi per lingua e impaginazione da destra a sinistra.",
+        "action": "Scopri di più"
+      }
+    },
+    "news": {
+      "title": "Novità in PVADE",
+      "tag": "Nuovo",
+      "images": {
+        "title": "Immagini in PDF",
+        "text": "Raccolga, ruoti e ordini più immagini e le unisca in un PDF con riconoscimento del testo."
+      },
+      "viewer": {
+        "title": "Visualizzatore PDF",
+        "text": "Verifica all’apertura, annotazioni accanto alla pagina e firma guidata."
+      },
+      "templates": {
+        "title": "Pagina dei modelli",
+        "text": "I suoi modelli con stato, un catalogo con anteprime reali e filtri."
+      },
+      "sidebar": {
+        "title": "Barra laterale",
+        "text": "«Nuovo PDF», gruppi, aperti di recente e scorciatoie da tastiera."
+      }
+    },
+    "security": {
+      "title": "Pensato per documenti aziendali riservati",
+      "text": "Contratti, fatture, documenti del personale e di approvazione – con diritti chiari per account e ruolo.",
+      "rights": "Diritti per account e ruolo",
+      "approvals": "Approvazioni per le migrazioni",
+      "signatures": "Verifica delle firme",
+      "action": "Scopri di più"
+    }
+  }
+}

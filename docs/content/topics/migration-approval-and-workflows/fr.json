@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "migration-approval-and-workflows",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/migrations",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "Reprenez du code ou des définitions de rapports avec un fournisseur adapté, puis contrôlez le résultat.",
+    "parts": [
+      {
+        "title": "Choisir la source et le fournisseur",
+        "body": "Distinguez code PDF, code tableur et rapports. Choisissez selon la bibliothèque ou le format d’origine ; toutes les constructions ne sont pas migrées sans perte."
+      },
+      {
+        "title": "Demander une autorisation de migration",
+        "body": "La politique exige l’accord distinct d’un administrateur du fabricant pour chaque capacité et fournisseur de migration. Un rôle dans l’organisation ne suffit pas.",
+        "instructions": "Ouvrez le domaine adapté : code PDF, lecteur, designer/rapports ou code Tableur. Vérifiez le fournisseur et l’espace actif.\nSi la demande est disponible, saisissez une courte justification pour cette combinaison précise. pending signifie en attente, pas autorisé.\nConsultez le statut et la note : approved signifie accepté, declined refusé et cancelled retiré. Vous pouvez retirer votre propre demande en attente.\nL’accord exige toujours les rôles, la durée et les droits signés applicables. Il ne couvre pas automatiquement les autres fournisseurs ; comparez les diagnostics à la source."
+      },
+      {
+        "title": "Traiter les constats",
+        "body": "Lisez les diagnostics liés aux sources. Comparez le résultat à l’original et testez des données représentatives. Corrigez manuellement les constructions non prises en charge."
+      }
+    ]
+  }
+}

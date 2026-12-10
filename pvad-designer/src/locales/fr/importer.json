@@ -1,0 +1,117 @@
+{
+  "heading": "Importer un PDF",
+  "subheading": "Transforme un PDF en document modifiable avec textes, formes, images et graphiques.",
+  "chooseFile": "Choisir un fichier PDF",
+  "otherFile": "Autre fichier",
+  "openViewer": "Ouvrir dans le visualiseur PDF",
+  "retry": "Réessayer",
+  "technicalDetails": "Détails techniques",
+  "dropTitle": "Déposez un PDF ici",
+  "or": "ou",
+  "dropHint": "Vous choisissez les pages et options avant tout envoi.",
+  "keeps": {
+    "title": "Ce qui est repris",
+    "text": "Textes avec police, taille et couleur – modifiables",
+    "graphics": "Lignes, surfaces, graphiques vectoriels et images",
+    "charts": "Graphiques modifiables (s’ils sont reconnus)",
+    "scans": "Pages numérisées uniquement en image, sans texte modifiable",
+    "password": "Les PDF protégés par mot de passe doivent d’abord être déverrouillés"
+  },
+  "alternatives": {
+    "title": "Autre chose en tête ?",
+    "viewer": "Seulement consulter, vérifier ou annoter un PDF",
+    "viewerHint": "sans conversion",
+    "convert": "Word, image ou Markdown",
+    "convertHint": "convertir en PDF"
+  },
+  "steps": {
+    "label": "Étapes d’import",
+    "choose": "Choisir le fichier",
+    "pages": "Pages et options",
+    "import": "Importer",
+    "edit": "Modifier dans l’éditeur"
+  },
+  "pages": {
+    "title": "Pages",
+    "count_one": "{{count}} page",
+    "count_other": "{{count}} pages",
+    "all": "Toutes",
+    "none": "Aucune",
+    "range": "Plage",
+    "reading": "Lecture du PDF…",
+    "page": "Page {{page}}",
+    "scan": "Scan",
+    "selected_one": "{{count}} page sur {{total}} sélectionnée",
+    "selected_other": "{{count}} pages sur {{total}} sélectionnées",
+    "scansSelected_one": "{{count}} page numérisée (image seule)",
+    "scansSelected_other": "{{count}} pages numérisées (images seules)",
+    "checking": "recherche de texte dans les pages…"
+  },
+  "options": {
+    "title": "Options",
+    "charts": "Graphiques",
+    "chart": {
+      "off": "Désactivé",
+      "offHint": "Les graphiques restent des lignes et surfaces",
+      "safe": "Sûr (recommandé)",
+      "safeHint": "Seuls les graphiques clairement reconnus deviennent modifiables",
+      "review": "Avec vérification",
+      "reviewHint": "Aussi les résultats incertains, signalés pour vérification"
+    },
+    "name": "Nom dans l’éditeur",
+    "allScans": "Les pages choisies ne contiennent pas de texte. Elles seront importées comme images.",
+    "import_one": "Importer {{count}} page",
+    "import_other": "Importer {{count}} pages",
+    "privacy": "L’aperçu et la vérification se font dans le navigateur ; le PDF n’est envoyé qu’à l’import."
+  },
+  "running": {
+    "title_one": "Import de {{count}} page",
+    "title_other": "Import de {{count}} pages",
+    "upload": "Envoi ({{percent}} %)",
+    "process": "Lecture des pages et création des éléments",
+    "cancel": "Annuler"
+  },
+  "result": {
+    "title_one": "Import terminé – {{count}} remarque",
+    "title_other": "Import terminé – {{count}} remarques",
+    "open": "Ouvrir dans l’éditeur",
+    "pages": "Pages",
+    "texts": "Textes",
+    "graphics": "Images et graphismes",
+    "charts": "Graphiques",
+    "hints": "Remarques",
+    "page": "Page {{page}}",
+    "show": "Afficher dans l’éditeur"
+  },
+  "errors": {
+    "notPdf": "Ce fichier n’est pas un PDF.",
+    "damaged": {
+      "title": "Le PDF est illisible",
+      "text": "Le fichier est peut-être endommagé. Exportez-le à nouveau ou ouvrez-le dans le visualiseur et enregistrez-le."
+    },
+    "password": {
+      "title": "Le PDF est protégé par mot de passe",
+      "text": "Les PDF chiffrés ne peuvent pas encore être importés. Retirez le mot de passe dans le logiciel d’origine puis réessayez."
+    },
+    "forbidden": {
+      "title": "Non inclus dans ce compte",
+      "text": "L’import PDF ne fait pas partie des droits de ce compte."
+    },
+    "tooLarge": {
+      "title": "Le fichier est trop volumineux",
+      "text": "Le serveur n’accepte pas un fichier de cette taille. Réduisez le PDF ou divisez-le."
+    },
+    "offline": {
+      "title": "Le service d’import est injoignable",
+      "text": "Vérifiez la connexion et réessayez."
+    },
+    "cancelled": {
+      "title": "Import annulé",
+      "text": "Rien n’a été importé."
+    },
+    "failed": {
+      "title": "L’import a échoué",
+      "text": "Le serveur n’a pas pu importer ce PDF. Réessayez ou choisissez un autre fichier."
+    }
+  }
+}

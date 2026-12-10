@@ -1,0 +1,74 @@
+{
+  "data": {"serverTitle": "معاينة PDF ببيانات نموذجية", "serverLoading": "يجري إنشاء المعاينة الدقيقة بالبيانات النموذجية…", "serverFailed": "المعاينة الدقيقة من الخادم غير متاحة ({{message}}). تُعرض القيم في المتصفح."},
+  "pageOfTotal": "صفحة {{number}} / {{total}}",
+  "showPage": "عرض الصفحة {{number}}",
+  "dismissNotice": "إخفاء الملاحظة",
+  "fitWidth": "العرض",
+  "panels": {
+    "navigation": "لوحات المعاينة",
+    "pages": "الصفحات",
+    "stage": "صفحات المعاينة",
+    "document": "المستند",
+    "documentView": "لوحة المستند",
+    "collapse": "طي اللوحة",
+    "language": "لغة المعاينة",
+    "elements": "العناصر"
+  },
+  "pageCount_one": "{{count}} صفحة",
+  "pageCount_other": "{{count}} صفحات",
+  "backToEditor": "← العودة إلى المحرر",
+  "heading": "معاينة: {{name}}",
+  "pageCount": "{{count}} صفحات",
+  "pageCount_plural": "{{count}} صفحات",
+  "elementCount": "{{count}} عناصر",
+  "pageLabel": "صفحة {{number}}",
+  "noElementsOnPage": "لا توجد عناصر في هذه الصفحة",
+  "zoomOut": "تصغير",
+  "zoomIn": "تكبير",
+  "resetZoom": "إعادة تعيين التكبير",
+  "exportImageFailed": "فشل تصدير الصورة",
+  "exportFailed": "فشل التصدير",
+  "printBlocked": "حظر المتصفح نافذة طباعة ملف PDF.",
+  "printPreparing": "جارٍ إعداد ملف PDF للطباعة…",
+  "printTitle": "طباعة {{name}}",
+  "exporting": "جارٍ التصدير…",
+  "exported": "تم التصدير!",
+  "export": "تصدير",
+  "exportMenu": {
+    "pdf": {
+      "label": "تصدير PDF",
+      "sub": "العرض باستخدام محرك PVADP"
+    },
+    "image": {
+      "label": "تصدير صورة",
+      "sub": "PNG أو ZIP للصفحات المتعددة"
+    },
+    "json": {
+      "label": "تصدير JSON",
+      "sub": "تنزيل ملف القالب"
+    },
+    "print": {
+      "label": "طباعة",
+      "sub": "طباعة ملف PDF المُنشأ"
+    },
+    "more": {
+      "label": "تنسيقات أخرى…",
+      "sub": "عرض التنسيقات المتاحة لهذا الحساب"
+    }
+  },
+  "openInPdfViewer": "فتح في عارض PDF",
+  "watermarkAlt": "علامة مائية",
+  "footer": {
+    "template": "القالب",
+    "pages": "الصفحات",
+    "pageSize": "حجم الصفحة",
+    "pageSizeValue": "{{width}} × {{height}} بكسل",
+    "mixedPageSizes": "مختلط ({{count}} أحجام)",
+    "quality": "الجودة",
+    "qualityDefault": "الطباعة",
+    "previewModeTitle": "وضع المعاينة",
+    "wordPreviewBody": "قد يختلف مستند Word عن هذه المعاينة.",
+    "previewModeBody": "سيتم وضع اللمسات الأخيرة على رموز QR والباركود وعرض الخطوط الدقيق عند التصدير إلى PDF.",
+    "trustPreviewModeBody": "هذه المعاينة ليست دليلاً تشفيرياً. لا يصبح التشفير والتوقيعات وصلاحية PDF/A وPDF/UA فعلية إلا في ملف PDF الناتج ويجب التحقق منها بعد التصدير."
+  }
+}

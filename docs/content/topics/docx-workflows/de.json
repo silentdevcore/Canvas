@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "docx-workflows",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/word-features",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "DOCX besitzt eigene Dokumentfunktionen. Prüfe ihre Unterstützung im gewählten Export statt PDF-Verhalten vorauszusetzen.",
+    "parts": [
+      {
+        "title": "Struktur und Format",
+        "body": "Benannte Stile, Abschnitte und Dokumenteigenschaften beschreiben die Struktur. Verwende die passenden Eigenschaften statt rein visueller Ersatzlösungen."
+      },
+      {
+        "title": "Erweiterte Inhalte",
+        "body": "Fußnoten, Lesezeichen, Kommentare und Inhaltssteuerelemente haben eigene Felder. Die technische Referenz beschreibt deren Modell; nicht jede Ausgabe übernimmt dieselbe Semantik."
+      },
+      {
+        "title": "Ergebnis kontrollieren",
+        "body": "Öffne den exportierten DOCX in der Zielanwendung. Prüfe Umbruch, Felder und Schutzoptionen. Änderungen verfolgen und Dokumentschutz ersetzen keine digitale Signatur."
+      }
+    ]
+  }
+}

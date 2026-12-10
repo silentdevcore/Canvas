@@ -1,6 +1,7 @@
 #!/bin/sh
 
 set -eu
+
 umask 077
 
 script_directory=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -19,7 +20,7 @@ fi
 mkdir -p "$output_directory"
 chmod 700 "$output_directory"
 timestamp=$(date -u '+%Y%m%dT%H%M%SZ')
-backup="$output_directory/pxa-$timestamp-$$.dump"
+backup="$output_directory/pvad-$timestamp-$$.dump"
 temporary="$backup.tmp"
 checksum="$backup.sha256"
 
@@ -34,7 +35,7 @@ pg_dump \
   --no-owner \
   --no-privileges \
   --file="$temporary" \
-  "$PXA_DATABASE_URL"
+  "$PVAD_DATABASE_URL"
 pg_restore --list "$temporary" >/dev/null
 mv "$temporary" "$backup"
 write_sha256 "$backup" "$checksum"

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "orientation-and-licenses",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/documentation-map",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Find the right source for product workflows, data contracts and technical extensions.",
+    "parts": [
+      {
+        "title": "Read usage guides",
+        "body": "In-app documentation explains Designer workflows. Use topics, the table of contents and related articles to find relevant guides."
+      },
+      {
+        "title": "Use technical sources",
+        "body": "Schemas, API contracts and repository documents supplement the guides. Match sources to the product version in use."
+      },
+      {
+        "title": "Renew a free license and use it offline",
+        "body": "Free does not mean unlicensed. A free native license has a signed three-calendar-month term with zero expiry grace. This does not schedule a future switch to paid access.",
+        "instructions": "Open Account licenses and the native license details. Check owner, products, feature rights and expiry. Pending issuance or issuance awaiting review is not an active license.\nIf free renewal is offered and enabled, renew from the displayed availability time. Download the newly issued license file; the old download does not renew itself.\nLoad the new file through the native application’s license function. Signed rights determine its scope; renewal does not add features or migration providers.\nThe native application can verify signature and term locally. New licensed processing stops at signed expiry with no grace; renewal/download require online issuance. This does not make the web Designer offline-capable, and users do not receive private manufacturer signing keys."
+      }
+    ]
+  }
+}

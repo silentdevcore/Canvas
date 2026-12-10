@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "designer-workspace",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/editor-overview",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "L’espace de travail réunit pages, éléments, calques et propriétés. Affichez les panneaux utiles.",
+    "parts": [
+      {
+        "title": "Sélectionner et ordonner les calques",
+        "body": "Ouvrez Calques à côté de la page. L’arbre présente le document, les éléments communs, les pages et leurs éléments ou groupes. Affichage permet de rétablir les panneaux masqués ou la disposition par défaut.",
+        "instructions": "Développez la page ou le groupe voulu. Une recherche par nom affiche les branches correspondantes.\nSélectionnez un élément dans l’arbre ou sur la page. La sélection sur la page révèle ses ancêtres dans l’arbre.\nAjoutez des éléments à la sélection avec Maj, Ctrl ou Cmd dans l’arbre. Le regroupement exige au moins deux éléments de même parent et de même portée.\nUtilisez Avancer ou Reculer pour modifier la superposition. Vérifiez quels contenus en masquent d’autres.\nGlissez une entrée de l’arbre sur un groupe ou utilisez Déplacer vers puis Réaffecter. Le déplacement reste dans la même page ou parmi les éléments communs ; un groupe ne peut pas se contenir lui-même.\nUn dépôt sur un élément modifie l’ordre dans sa branche parente, sans en faire un conteneur parent. Superposer Area, Circle, Rectangle, Image ou Textbox sur la page ne crée pas de relation enfant."
+      },
+      {
+        "title": "Groupes, visibilité et verrouillage",
+        "body": "Un groupe peut contenir des éléments et d’autres groupes. Ce regroupement existant est distinct des propositions de conteneurs réservées à une étape ultérieure.",
+        "instructions": "Sélectionnez au moins deux éléments compatibles, saisissez un nom explicite et choisissez Grouper.\nSélectionnez le groupe et utilisez Déplacer vers puis Réaffecter pour l’imbriquer dans un autre groupe de même portée. Examinez la confirmation éventuelle de l’ordre de dessin.\nUtilisez l’œil et le cadenas pour la visibilité et la protection des modifications. L’état d’un groupe affecte ses descendants ; déverrouillez d’abord le groupe parent.\nMasquer du contenu l’exclut du PDF sans le supprimer. Masquer un panneau via Affichage ne change que l’espace de travail. Vérifiez l’aperçu PDF.\nDéplacez le groupe sélectionné ou transformez-le avec un pourcentage et un angle. Certaines sélections ne permettent pas cette transformation ; lisez les avertissements concernant les éléments interactifs ou en flux.\nDissocier conserve les éléments ; Supprimer le groupe supprime aussi son contenu. Utilisez Annuler ou Rétablir et contrôlez le résultat."
+      },
+      {
+        "title": "Règles, repères et alignement",
+        "body": "Les règles se rapportent à la page et utilisent l’unité du document. Le zoom change l’affichage, pas les dimensions enregistrées. Les repères appartiennent à chaque page et ne sont pas tracés dans le PDF.",
+        "instructions": "Affichez les repères via Affichage. Glissez depuis une règle vers la page puis relâchez à la position voulue.\nVous pouvez aussi ouvrir Repères dans les propriétés de page et ajouter un repère horizontal ou vertical.\nSaisissez une position exacte dans l’unité affichée. Entrée ou la sortie du champ valide ; Échap annule la saisie.\nVerrouillez un repère pour éviter un déplacement accidentel. Déverrouillez-le avant de le déplacer ou de le supprimer.\nSupprimez un repère déverrouillé avec son action de suppression ou en le déposant hors de la page. Échap annule un glissement en cours.\nActivez l’alignement intelligent via Affichage. Alt suspend l’alignement pendant le glissement. La grille et son alignement se règlent séparément dans les paramètres de page ; vérifiez les valeurs finales dans les propriétés."
+      }
+    ]
+  }
+}

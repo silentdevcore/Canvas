@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "designer-workspace",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/editor-overview",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "The workspace combines pages, elements, layers and properties. Choose the panels that suit your task.",
+    "parts": [
+      {
+        "title": "Select and order layers",
+        "body": "Open Layers beside the page. The tree shows the document, shared elements, pages and their elements or groups. Use View to show hidden panels or restore the default workspace.",
+        "instructions": "Expand the required page or group. Search by name to show matching branches.\nSelect an element in the tree or on the page. Canvas selection reveals its ancestors in the tree.\nAdd elements to the selection with Shift, Ctrl or Cmd in the tree. Grouping requires at least two elements with the same parent and scope.\nUse Bring forward or Send backward to change overlap. Review which content covers other content.\nDrag a tree entry onto a group, or use Move to and Reparent. This stays within the same page or shared-element scope; a group cannot contain itself.\nDropping on an element reorders within its parent branch rather than making it a parent container. Overlapping Area, Circle, Rectangle, Image or Textbox on the canvas does not create child relationships."
+      },
+      {
+        "title": "Groups, visibility and locking",
+        "body": "Groups can contain other groups and elements. This existing grouping is separate from the element-container proposals reserved for a later stage.",
+        "instructions": "Select at least two eligible elements, enter a group name and choose Group. Give the group a meaningful name.\nSelect the group and use Move to and Reparent to nest it inside another group in the same scope. Review any paint-order confirmation.\nUse the eye and lock actions for visibility and editing protection. Group states affect descendants; unlock an ancestor group before editing its children.\nHiding content excludes it from PDF output without deleting it. Hiding a panel through View changes only the workspace. Check the PDF preview.\nMove a selected group or transform it with a scale percentage and angle. Some selections cannot be transformed together; review warnings about interactive or flowing elements.\nUngroup retains the contents; Delete group removes the contents as well. Use Undo or Redo and inspect the result."
+      },
+      {
+        "title": "Rulers, guides and snapping",
+        "body": "Rulers refer to the page and show the selected document unit. Zoom changes the display, not stored document dimensions. Guides belong to each page and do not appear as lines in PDF output.",
+        "instructions": "Show guides through View. Drag from a ruler onto the page and release at the required position.\nAlternatively, open Guides in page properties and add a horizontal or vertical guide.\nEnter an exact position in the displayed unit. Enter or leaving the field commits it; Escape discards the edit.\nLock a guide to prevent accidental movement. Unlock it before changing its position or deleting it.\nDelete an unlocked guide with its delete action or drag it outside the page and release. Escape cancels an active drag.\nEnable smart snapping through View for alignment assistance. Alt suspends snapping during a drag. Configure the grid and grid snapping separately in page settings; check final geometry in properties."
+      }
+    ]
+  }
+}

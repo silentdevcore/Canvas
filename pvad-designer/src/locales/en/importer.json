@@ -1,0 +1,117 @@
+{
+  "heading": "Import a PDF",
+  "subheading": "Turns a PDF into an editable document with texts, shapes, images and charts.",
+  "chooseFile": "Choose PDF file",
+  "otherFile": "Other file",
+  "openViewer": "Open in the PDF viewer",
+  "retry": "Try again",
+  "technicalDetails": "Technical details",
+  "dropTitle": "Drop a PDF here",
+  "or": "or",
+  "dropHint": "You choose the pages and options before anything is uploaded.",
+  "keeps": {
+    "title": "What is taken over",
+    "text": "Texts with font, size and colour – editable",
+    "graphics": "Lines, areas, vector graphics and images",
+    "charts": "Charts as editable charts (when recognized)",
+    "scans": "Scanned pages only as images, without editable text",
+    "password": "Password-protected PDFs must be unlocked first"
+  },
+  "alternatives": {
+    "title": "Something else in mind?",
+    "viewer": "Only view, check or comment on a PDF",
+    "viewerHint": "without converting it",
+    "convert": "Word, image or Markdown",
+    "convertHint": "convert into a PDF"
+  },
+  "steps": {
+    "label": "Import steps",
+    "choose": "Choose file",
+    "pages": "Pages and options",
+    "import": "Import",
+    "edit": "Edit in the editor"
+  },
+  "pages": {
+    "title": "Pages",
+    "count_one": "{{count}} page",
+    "count_other": "{{count}} pages",
+    "all": "All",
+    "none": "None",
+    "range": "Range",
+    "reading": "Reading the PDF…",
+    "page": "Page {{page}}",
+    "scan": "Scan",
+    "selected_one": "{{count}} of {{total}} page selected",
+    "selected_other": "{{count}} of {{total}} pages selected",
+    "scansSelected_one": "{{count}} scanned page (image only)",
+    "scansSelected_other": "{{count}} scanned pages (images only)",
+    "checking": "checking pages for text…"
+  },
+  "options": {
+    "title": "Options",
+    "charts": "Charts",
+    "chart": {
+      "off": "Off",
+      "offHint": "Charts stay lines and areas",
+      "safe": "Safe (recommended)",
+      "safeHint": "Only clearly recognized charts become editable",
+      "review": "With review",
+      "reviewHint": "Also uncertain matches, marked for review"
+    },
+    "name": "Name in the editor",
+    "allScans": "The selected pages contain no text. They will be imported as images.",
+    "import_one": "Import {{count}} page",
+    "import_other": "Import {{count}} pages",
+    "privacy": "Preview and page check run in your browser; the PDF is only uploaded when you import."
+  },
+  "running": {
+    "title_one": "Importing {{count}} page",
+    "title_other": "Importing {{count}} pages",
+    "upload": "Uploading ({{percent}} %)",
+    "process": "Reading pages and building elements",
+    "cancel": "Cancel"
+  },
+  "result": {
+    "title_one": "Import finished – {{count}} note",
+    "title_other": "Import finished – {{count}} notes",
+    "open": "Open in the editor",
+    "pages": "Pages",
+    "texts": "Texts",
+    "graphics": "Images and graphics",
+    "charts": "Charts",
+    "hints": "Notes",
+    "page": "Page {{page}}",
+    "show": "Show in the editor"
+  },
+  "errors": {
+    "notPdf": "This file is not a PDF.",
+    "damaged": {
+      "title": "The PDF cannot be read",
+      "text": "The file may be damaged. Export it again or open it in the PDF viewer and save it anew."
+    },
+    "password": {
+      "title": "The PDF is password-protected",
+      "text": "Encrypted PDFs cannot be imported yet. Remove the password in the program that created it and try again."
+    },
+    "forbidden": {
+      "title": "Not included in this account",
+      "text": "PDF import is not part of this account's rights."
+    },
+    "tooLarge": {
+      "title": "The file is too large",
+      "text": "The server does not accept a file of this size. Make the PDF smaller or split it."
+    },
+    "offline": {
+      "title": "The import service is not reachable",
+      "text": "Check the connection and try again."
+    },
+    "cancelled": {
+      "title": "Import cancelled",
+      "text": "Nothing was imported."
+    },
+    "failed": {
+      "title": "The import failed",
+      "text": "The server could not import this PDF. Try again or choose another file."
+    }
+  }
+}

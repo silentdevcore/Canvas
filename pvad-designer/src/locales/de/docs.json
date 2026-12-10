@@ -1,0 +1,470 @@
+{
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "copyAriaLabel": "Code kopieren",
+  "propertyTable": {
+    "property": "Eigenschaft",
+    "type": "Typ",
+    "default": "Standard",
+    "description": "Beschreibung"
+  },
+  "elementCard": {
+    "renderFailedHttp": "Rendern fehlgeschlagen ({{status}})",
+    "renderFailed": "Die PDF-Vorschau konnte nicht erstellt werden. Versuche es erneut.",
+    "rendering": "Wird gerendert…",
+    "renderPreview": "Vorschau rendern",
+    "previewTitle": "{{label}}-Vorschau",
+    "designerOnlyNote": "Nur für den Designer — wird nicht in Ausgabeformate gerendert.",
+    "badges": {
+      "pdf": "PDF",
+      "word": "Word",
+      "html": "HTML",
+      "excel": "Excel",
+      "bindable": "Bindbar"
+    }
+  },
+  "sidebar": {
+    "title": "Dokumentation",
+    "backToHome": "← Zurück zur Startseite"
+  },
+  "mobileNav": {
+    "ariaLabel": "Dokumentationsnavigation öffnen",
+    "sections": "Abschnitte"
+  },
+  "sections": {
+    "quick-start": "Schnellstart",
+    "editor-overview": "Editor-Überblick",
+    "elements": "Elementreferenz",
+    "data-binding": "Datenbindung & Ausdrücke",
+    "import-export": "Import und Export",
+    "document-ops": "Dokumentvorgänge",
+    "migrations": "Migrationen",
+    "word-features": "Word-/DOCX-Funktionen",
+    "json-schema": "JSON-Schema",
+    "csharp-models": "C#-Modelle",
+    "csharp-examples": "C#-Codebeispiele",
+    "json-to-csharp": "Code-Workspace: JSON und C#",
+    "rest-api": "REST-API",
+    "ai-codegen": "KI & Codegenerierung",
+    "spreadsheets": "Tabellenkalkulationen",
+    "documentation-map": "Dokumentationsübersicht"
+  },
+  "workspace": {
+    "overview": "Überblick",
+    "title": "Was möchtest du machen?",
+    "intro": "Anleitungen, Beispiele und Referenzen für deine Arbeit mit PVADE.",
+    "firstPdf": "Dein erstes PDF erstellen",
+    "firstPdfDescription": "Lerne Schritt für Schritt, wie du ein Dokument anlegst und als PDF exportierst.",
+    "start": "Anleitung öffnen",
+    "topics": "Themen",
+    "onThisPage": "Auf dieser Seite",
+    "backToOverview": "Zur Übersicht",
+    "noHeadings": "Keine Unterabschnitte in diesem Artikel.",
+    "unknownTarget": "Dieses Dokumentationsziel wurde nicht gefunden.",
+    "skipToContent": "Zum Inhalt springen",
+    "breadcrumb": "Navigationspfad",
+    "close": "Schließen",
+    "readMore": "Thema öffnen",
+    "groups": {
+      "start": {
+        "title": "Erste Schritte",
+        "description": "PDFs erstellen und die Dokumentation kennenlernen."
+      },
+      "designer": {
+        "title": "Designer",
+        "description": "Arbeitsbereich, Elemente und Dokumentfunktionen."
+      },
+      "data": {
+        "title": "Daten und Bindungen",
+        "description": "Felder, Ausdrücke und dynamische Inhalte."
+      },
+      "formats": {
+        "title": "Import und Export",
+        "description": "Dateiformate und bestehende Spreadsheet-Funktionen."
+      },
+      "migration": {
+        "title": "Migration",
+        "description": "Code und Reports aus anderen Bibliotheken übernehmen."
+      },
+      "code": {
+        "title": "API und C#",
+        "description": "Schemas, Modelle, Endpunkte und Codebeispiele."
+      }
+    }
+  },
+  "articles": {
+    "quick-start": {
+      "summary": "Erstelle ein Dokument, gestalte seine Seiten und speichere eine bearbeitbare Projektdatei zusätzlich zum fertigen PDF.",
+      "parts": [
+        {
+          "title": "Dokument anlegen",
+          "body": "Öffne im PDF-Bereich ein leeres Dokument oder wähle eine Vorlage aus dem Vorlagenkatalog. Prüfe Seitengröße und Ausrichtung in den Seiteneigenschaften."
+        },
+        {
+          "title": "Inhalte gestalten",
+          "body": "Füge Inhalte über das linke Panel Elemente hinzu. Wechsle dort zu Seiten, um Seiten zu verwalten, oder zu Ebenen, um die Reihenfolge zu ändern. Rechts bearbeitest du die Eigenschaften der Seite oder der ausgewählten Elemente."
+        },
+        {
+          "title": "Speichern und exportieren",
+          "body": "Prüfe den angezeigten Speicherstatus. Lade über das Aktionsmenü eine PVADP-Projektdatei (.pvadp) für die spätere Bearbeitung herunter; dort kannst du Projekte auch öffnen. Prüfe die Vorschau und exportiere das fertige PDF separat. JSON ist ein technischer Export und kein Ersatz für die native Projektdatei. Verfügbare Aktionen hängen von deinen Rechten ab."
+        }
+      ]
+    },
+    "editor-overview": {
+      "summary": "Der Arbeitsbereich verbindet Seiten, Elemente, Ebenen und Eigenschaften. Passe die sichtbaren Panels an deine Aufgabe an.",
+      "parts": [
+        {
+          "title": "Ebenen auswählen und ordnen",
+          "body": "Öffne Ebenen im Panel neben der Seite. Der Baum zeigt das Dokument, gemeinsame Elemente, Seiten und darin Elemente oder Gruppen. Über Ansicht kannst du ausgeblendete Panels wieder einblenden oder die Standardansicht wiederherstellen.",
+          "instructions": "Klappe die gewünschte Seite oder Gruppe auf. Suche nach Namen, wenn du ein Element nicht findest; ein Suchfilter zeigt passende Zweige.\nWähle ein Element im Baum oder auf der Seite. Die Auswahl auf der Seite öffnet die zugehörigen Zweige im Baum.\nWähle weitere Elemente mit Umschalt, Strg oder Cmd im Baum aus. Gruppieren benötigt mindestens zwei Elemente mit demselben Elternknoten und Geltungsbereich.\nNutze Nach vorne oder Nach hinten zum Ändern der Überlagerung. Prüfe danach, welche Inhalte andere verdecken.\nZiehe einen Eintrag im Baum auf eine Gruppe oder nutze Verschieben nach und Einordnen. Das bleibt innerhalb derselben Seite beziehungsweise der gemeinsamen Elemente; eine Gruppe darf sich nicht selbst enthalten.\nEin Ablegen auf einem Element ändert die Reihenfolge im selben Elternzweig; es macht das Element nicht zum Elterncontainer. Area, Circle, Rectangle, Image und Textbox erhalten durch Überlappen auf der Seite keine Kinder."
+        },
+        {
+          "title": "Gruppen, Sichtbarkeit und Sperren",
+          "body": "Eine Gruppe kann weitere Gruppen und Elemente enthalten. Diese bestehende Gruppierung ist von den für später vorgemerkten Elementcontainern getrennt.",
+          "instructions": "Wähle mindestens zwei passende Elemente, gib einen Gruppennamen ein und verwende Gruppieren. Benenne Gruppen so, dass ihr Zweck erkennbar ist.\nWähle die Gruppe und verwende Verschieben nach und Einordnen, um sie in eine andere Gruppe desselben Bereichs zu verschachteln. Prüfe eine mögliche Bestätigung zur Zeichenreihenfolge.\nNutze Auge und Schloss für Sichtbarkeit und Bearbeitungsschutz. Die Zustände einer Gruppe wirken auf ihre Nachfahren; entsperre zuerst eine übergeordnete Gruppe, bevor du ihre Kinder bearbeitest.\nAusblenden entfernt Inhalte aus der PDF-Ausgabe; es löscht sie nicht. Das Ausblenden eines Panels über Ansicht verändert dagegen nur den Arbeitsbereich. Prüfe die PDF-Vorschau.\nEine ausgewählte Gruppe lässt sich verschieben sowie mit Prozentwert und Winkel transformieren. Nicht jede Auswahl unterstützt gemeinsame Transformationen; beachte die Meldung zu interaktiven oder fließenden Elementen.\nGruppierung aufheben behält die enthaltenen Elemente; Gruppe löschen entfernt auch den Inhalt. Nutze Rückgängig oder Wiederholen und prüfe das Ergebnis."
+        },
+        {
+          "title": "Lineale, Hilfslinien und Einrasten",
+          "body": "Lineale beziehen sich auf die Seite und zeigen Werte in der gewählten Dokumenteinheit. Zoom ändert die Darstellung, nicht die gespeicherten Dokumentmaße. Hilfslinien gehören zur jeweiligen Seite und erscheinen nicht als Linien im PDF.",
+          "instructions": "Blende Hilfslinien über Ansicht ein. Ziehe aus einem Lineal eine Hilfslinie auf die Seite und lasse sie an der gewünschten Position los.\nAlternativ öffnest du Hilfslinien in den Seiteneigenschaften und fügst eine horizontale oder vertikale Linie hinzu.\nGib dort eine genaue Position in der angezeigten Einheit ein. Enter oder Verlassen des Feldes übernimmt den Wert; Escape verwirft die Eingabe.\nSperre eine Hilfslinie gegen versehentliches Verschieben. Entsperre sie vor einer Positionsänderung oder dem Löschen.\nEntferne eine entsperrte Hilfslinie mit der Löschaktion oder ziehe sie außerhalb der Seite und lasse los. Escape bricht einen laufenden Ziehvorgang ab.\nNutze intelligentes Einrasten über Ansicht für Ausrichtungshilfen. Alt setzt das Einrasten während des Ziehens aus. Raster und Rastereinrasten werden gesondert in den Seiteneinstellungen konfiguriert; prüfe die endgültigen Werte in den Eigenschaften."
+        }
+      ]
+    },
+    "elements": {
+      "summary": "Wähle Elemente nach ihrer Aufgabe und prüfe, welche Eigenschaften und Ausgabeformate sie unterstützen.",
+      "parts": [
+        {
+          "title": "Element auswählen",
+          "body": "Text, Tabellen, Bilder, Formularfelder und Formen haben unterschiedliche Eigenschaften. Die Referenz verwendet denselben Elementkatalog wie die Anwendung."
+        },
+        {
+          "title": "Eigenschaften bearbeiten",
+          "body": "Position und Größe bestimmen die Platzierung. Inhalt, Stil und Datenbindung ergänzen das Element. Technische Namen wie type, style und binding bleiben in allen Sprachen gleich."
+        },
+        {
+          "title": "Ausgabe prüfen",
+          "body": "Die Formatmatrix beschreibt die Unterstützung im jeweiligen Renderer, nicht deine Kontorechte. JSON-Beispiele und vorhandene C#-Ausschnitte findest du in der Elementansicht."
+        }
+      ]
+    },
+    "data-binding": {
+      "summary": "Verbinde ein Design mit Daten, um Inhalte wiederzuverwenden und Dokumente dynamisch zu erstellen.",
+      "parts": [
+        {
+          "title": "Felder zuordnen",
+          "body": "Verwende Datenpfade für Felder und Bindungen. Prüfe mit kleinen Beispieldaten, ob erwartete Werte vorhanden sind und leere Felder verständlich bleiben."
+        },
+        {
+          "title": "Ausdrücke und Wiederholungen",
+          "body": "Ausdrücke berechnen Inhalte; Wiederholungen erzeugen Einträge aus Listen. Halte Formatierung und Berechnung nachvollziehbar und teste Grenzfälle mit leeren Listen oder fehlenden Werten."
+        },
+        {
+          "title": "Mit Daten rendern",
+          "body": "Verwende den dokumentierten Rendering-Weg mit Design und Daten. Prüfe das erzeugte Dokument statt nur die JSON-Struktur. Die technischen Beispiele erläutern Felder, Formate und Sprachwahl."
+        }
+      ]
+    },
+    "import-export": {
+      "summary": "Import erstellt bearbeitbare Inhalte; Export erzeugt eine Ausgabe. Eine Projektdatei dient dem erneuten Bearbeiten.",
+      "parts": [
+        {
+          "title": "Konto, Rolle und Verfügbarkeit",
+          "body": "Kontorechte, deine zugewiesene Rolle, die bereitgestellte Funktion und gegebenenfalls die native Produktlizenz werden getrennt geprüft. Eine Formatliste oder Anleitung schaltet keine Aktion frei.",
+          "instructions": "Privatkonten dürfen grundsätzlich Dokumente erstellen, bearbeiten und drucken, Vorlagen erstellen, versionieren und veröffentlichen sowie eigenen Code und API-/Servicekontenfunktionen nutzen. Die passende Rollenberechtigung bleibt erforderlich.\nFirmenrechte gelten im Organisationskontext; persönliche Lizenzen gehören dem Privatnutzer. Prüfe bei Firmen den aktiven Arbeitsbereich und die zugewiesene Rolle.\nEine höhere Rolle hebt keine Kontosperre auf. Auch ein Firmenkonto erhält keine pauschale Migrationsfreigabe; diese wird gesondert für Fähigkeit und Anbieter geprüft.\nErlaubt bedeutet nicht implementiert: HTML/XML-Import ist in der Kontopolitik erlaubt, aber noch nicht als Importfunktion umgesetzt. Nutze nur die tatsächlich angebotenen Aktionen."
+        },
+        {
+          "title": "Import- und Exportrechte prüfen",
+          "body": "Die folgenden Regeln beschreiben die kostenlose Kontopolitik. Sie sind keine vollständige Liste implementierter Renderer oder eine Garantie identischer Formattreue.",
+          "instructions": "Privat erlaubt: Import von DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX und Markdown. PDF-, SVG- und Bildimport sowie Bildanalyse/OCR sind für Privatkonten gesperrt.\nPrivat erlaubt: PDF-, DOCX-, ODT- und XLSX-Export. PPTX, HTML, XML, Markdown, CSV, TSV, SVG sowie PNG/JPEG/TIFF sind als Privat-Export gesperrt.\nJSON-Export und bestimmte Lese-/Prüfaktionen für PDF-Vertrauen, Signaturen, Schwärzung, Konformität und E-Rechnungen sind für Privatkonten noch unentschieden. Daraus entsteht keine Freigabe.\nXLS-Import und XLS-Export bleiben für beide Kontotypen zurückgestellt. Eine technische Verarbeitungskomponente oder eine alte Formatliste ändert diese Entscheidung nicht."
+        },
+        {
+          "title": "Projekt und Ausgabe trennen",
+          "body": "Projekt speichern lädt eine bearbeitbare Projektdatei herunter; der Speicherstatus betrifft die Speicherung im Konto. PDF-Export erzeugt eine separate Ausgabedatei. JSON-Export lädt technische Designdaten lokal herunter. Welche Import- und Exportaktionen du verwenden kannst, hängt von Konto und Berechtigungen ab."
+        }
+      ]
+    },
+    "document-ops": {
+      "summary": "Bearbeite Inhalte oder wende eine Dokumentoperation an. Wähle den Vorgang passend zum Dokumentformat und deinen Rechten.",
+      "parts": [
+        {
+          "title": "Entwurf speichern und Konflikte lösen",
+          "body": "Autosave speichert den visuellen Entwurf bei aktivierter Automatik nach etwa zwei Sekunden Bearbeitungspause im Konto. Der Speicherstatus gilt nicht für eine heruntergeladene Projektdatei.",
+          "instructions": "Prüfe den Speicherstatus nach Änderungen. Bei ausgeschalteter Automatik verwende die manuelle Speicheraktion; warte auf die bestätigte Speicherung.\nBei Offline-, Fehler- oder Konfliktstatus ist der aktuelle Stand nicht zuverlässig auf dem Server gespeichert. Bewahre ihn vor dem Schließen über die angebotene lokale Sicherung auf.\nEin Konflikt (HTTP 409) bedeutet, dass ein neuerer Serverstand existiert. Serverstand neu laden ersetzt deinen lokalen Entwurf; sichere ihn vorher oder verwende Als neu speichern für ein getrenntes Dokument.\nAutosave erstellt keine bewusste Veröffentlichung. Speichere bei Bedarf zusätzlich ein natives PVADP-Projekt; PDF-Export und lokale Sicherung sind getrennte Aktionen."
+        },
+        {
+          "title": "Version erstellen und veröffentlichen",
+          "body": "Eine gespeicherte Version hält einen Entwurfsstand fest. Veröffentlichen ist eine gesonderte Aktion mit eigener Berechtigung und verweist auf eine veröffentlichte Version.",
+          "instructions": "Warte auf den Status Gespeichert. Öffne das Aktionsmenü im visuellen Editor; Versions- und Veröffentlichungsaktionen sind nur bei gespeicherten Dokumenten verfügbar.\nWähle Version erstellen für einen festen Stand. Wenn derselbe Inhalt bereits als aktuelle Version existiert, kann die Anwendung diese Version wiederverwenden.\nVeröffentliche erst den geprüften Stand. Die Aktion veröffentlicht die aktuelle gespeicherte Fassung und erstellt beziehungsweise verwendet dafür eine Version; sie macht keine lokale Projektdatei öffentlich.\nBei einem Versionskonflikt lade nicht ungeprüft neu und wiederhole nicht blind. Sichere lokale Änderungen, prüfe den neueren Stand und führe die gewünschte Aktion erneut bewusst aus."
+        },
+        {
+          "title": "PDF-Prüfung und E-Rechnungen",
+          "body": "Signieren, Schwärzen, Konformitätskonvertierung sowie Erstellen und Prüfen von E-Rechnungen sind für Privatkonten gesperrt. Andere Prüf-/Leserechte sind gesondert zu prüfen; auch Firmen benötigen passende Rollen und bereitgestellte Funktionen.",
+          "instructions": "Öffne den PDF-Viewer und seinen Vertrauensbereich für angebotene Prüfungen. Signaturintegrität, Zertifikatsvertrauen und Widerruf sind getrennte Ergebnisse; ein Hersteller-Lizenzschlüssel ist kein persönliches PDF-Signaturzertifikat.\nBei Schwärzung sind Markieren, Vorprüfung, Anwenden und Ergebnisprüfung unterschiedliche Schritte. Eine sichtbare Markierung entfernt noch keinen Inhalt. Beachte blockierende Befunde und kontrolliere das verifizierte Ergebnis.\nPrüfe bei PDF/A das konkrete Profil und die Grenzen von Prüfung oder Konvertierung. Ein PDF/UA-Metadatenhinweis beweist keine Barrierefreiheit; dafür sind unabhängige Validierung und manuelle Prüfungen erforderlich.\nÖffne E-Rechnungen im PDF-Bereich. Wähle Standard und Version, erfasse die Rechnung und prüfe Befunde. Strukturprüfung, fachliche Validierung und offizielle Konformität sind getrennte Ergebnisse; kontrolliere XML und PDF."
+        }
+      ]
+    },
+    "migrations": {
+      "summary": "Übertrage bestehenden Code oder Reportdefinitionen mit einem passenden Migrationsanbieter und prüfe die Ergebnisse.",
+      "parts": [
+        {
+          "title": "Quelle und Anbieter wählen",
+          "body": "Unterscheide PDF-Code, Spreadsheet-Code und Reports. Wähle den Anbieter passend zur ursprünglichen Bibliothek oder zum Reportformat; die Migration erkennt nicht jede Konstruktion verlustfrei."
+        },
+        {
+          "title": "Migrationsfreigabe anfragen",
+          "body": "Die Kontopolitik verlangt eine gesonderte Hersteller-Admin-Freigabe pro Migrationsfähigkeit und Anbieter. Eine Organisationsrolle allein reicht nicht aus.",
+          "instructions": "Öffne den passenden Migrationsbereich für PDF-Code, Viewer, Designer/Reports oder Spreadsheet-Code. Prüfe den konkreten Anbieter und deinen aktuellen Arbeitsbereich.\nWenn die Anfragefunktion angeboten wird, sende eine kurze Begründung für genau diese Kombination. Eine offene Anfrage (pending) ist keine Freigabe.\nPrüfe den Status und Entscheidungshinweis: approved ist genehmigt, declined abgelehnt und cancelled zurückgezogen. Eine eigene noch offene Anfrage kannst du zurückziehen.\nAuch nach Genehmigung bleiben Rollenrechte, Laufzeit und tatsächlich signierte Fähigkeit-/Anbieterrechte maßgeblich. Eine Freigabe gilt nicht automatisch für andere Anbieter; vergleiche Migrationsbefunde mit der Quelle."
+        },
+        {
+          "title": "Befunde nacharbeiten",
+          "body": "Lies Hinweise und quellbezogene Befunde. Vergleiche das Ergebnis mit der Quelle und teste es mit repräsentativen Daten. Nicht unterstützte Konstruktionen müssen nachgearbeitet werden."
+        }
+      ]
+    },
+    "word-features": {
+      "summary": "DOCX besitzt eigene Dokumentfunktionen. Prüfe ihre Unterstützung im gewählten Export statt PDF-Verhalten vorauszusetzen.",
+      "parts": [
+        {
+          "title": "Struktur und Format",
+          "body": "Benannte Stile, Abschnitte und Dokumenteigenschaften beschreiben die Struktur. Verwende die passenden Eigenschaften statt rein visueller Ersatzlösungen."
+        },
+        {
+          "title": "Erweiterte Inhalte",
+          "body": "Fußnoten, Lesezeichen, Kommentare und Inhaltssteuerelemente haben eigene Felder. Die technische Referenz beschreibt deren Modell; nicht jede Ausgabe übernimmt dieselbe Semantik."
+        },
+        {
+          "title": "Ergebnis kontrollieren",
+          "body": "Öffne den exportierten DOCX in der Zielanwendung. Prüfe Umbruch, Felder und Schutzoptionen. Änderungen verfolgen und Dokumentschutz ersetzen keine digitale Signatur."
+        }
+      ]
+    },
+    "json-schema": {
+      "summary": "Design-JSON beschreibt Seiten, Elemente und Einstellungen. Das Schema hilft, die Struktur vor der Verarbeitung zu prüfen.",
+      "parts": [
+        {
+          "title": "Struktur verstehen",
+          "body": "Ein Design enthält Seiten und Elemente sowie optionale gemeinsame Inhalte und Seiteneinstellungen. Verwende die kanonischen Feldnamen; eine gültige JSON-Syntax allein belegt noch kein gültiges Design."
+        },
+        {
+          "title": "Schema verwenden",
+          "body": "Prüfe Eigenschaften und Typen gegen das veröffentlichte Design-Schema. Unbekannte oder widersprüchliche Werte können zusätzliche Validierung erfordern."
+        },
+        {
+          "title": "Dokument testen",
+          "body": "Validiere und rendere das Design mit dem vorgesehenen Produktweg. Vergleiche Vorschau und Ausgabe; Schema-Prüfung ersetzt keine inhaltliche oder visuelle Kontrolle."
+        }
+      ]
+    },
+    "csharp-models": {
+      "summary": "Die C#-Modelle bilden das Design als typisierte Daten ab. Technische Bezeichner entsprechen dem jeweiligen Vertrag.",
+      "parts": [
+        {
+          "title": "Modell auswählen",
+          "body": "Verwende die aktuellen Design-, Seiten- und Elementverträge. Nicht jedes alte Beispiel bildet jede neue optionale Eigenschaft ab."
+        },
+        {
+          "title": "JSON zuordnen",
+          "body": "Beachte die konfigurierte Serialisierung und die Zuordnung zwischen C#-Eigenschaften und JSON-Feldern. Erhalte benötigte Informationen beim Einlesen und erneuten Schreiben."
+        },
+        {
+          "title": "Verhalten prüfen",
+          "body": "Teste einen Roundtrip mit repräsentativen Elementen und Einstellungen. Prüfe danach das Rendering; erfolgreiches Deserialisieren ist noch kein Nachweis identischer Ausgabe."
+        }
+      ]
+    },
+    "csharp-examples": {
+      "summary": "Die Beispiele zeigen typische Abläufe zum Erstellen, Einlesen und Rendern von Designs mit C#.",
+      "parts": [
+        {
+          "title": "Beispiel vorbereiten",
+          "body": "Wähle ein Beispiel passend zur eingesetzten API oder Bibliothek. Prüfe aktuelle Paketversionen und erforderliche Lizenzen; die Dokumentation stellt keine Produktionsschlüssel bereit."
+        },
+        {
+          "title": "Design verarbeiten",
+          "body": "Lese ein vorhandenes Design ein oder erstelle Seiten und Elemente im Modell. Nutze eindeutige IDs und prüfe die benötigten Eigenschaften."
+        },
+        {
+          "title": "Ausgabe kontrollieren",
+          "body": "Serialisiere oder rendere über den vorgesehenen Weg. Verwende kleine synthetische Testdaten und vergleiche das Ergebnis. Passe ältere Beispielaufrufe an den aktuellen API-Vertrag an."
+        }
+      ]
+    },
+    "json-to-csharp": {
+      "summary": "Die Codeansicht im visuellen Designer ist schreibgeschützt. Öffne über die ausdrückliche Bearbeitungsaktion den Code-Workspace eines im Konto gespeicherten Dokuments.",
+      "parts": [
+        {
+          "title": "Code-Workspace und getrennte Entwürfe",
+          "body": "Die Codeansicht im visuellen Designer ist schreibgeschützt. Öffne über die ausdrückliche Bearbeitungsaktion den Code-Workspace eines im Konto gespeicherten Dokuments.",
+          "instructions": "Warte auf die Speicherung des visuellen Dokuments. Öffne anschließend den bearbeitbaren Code-Workspace; die Anzeigeansicht allein bearbeitet keine Quellen.\nWähle JSON, C# Model, C# PDF oder FromBase64String. Jede Variante besitzt einen eigenen Entwurf; ein Tabwechsel konvertiert keine Quellen.\nDer Code-Autosave speichert nach einer Bearbeitungspause nur die aktive Variante. Er übernimmt den Code nicht automatisch in das visuelle Dokument.\nNutze Validieren für Befunde. JSON wird direkt in die Vorschau eingelesen; C# und FromBase64String benötigen Ausführen. Nach Quelländerungen muss eine bisherige Ausführung erneut erfolgen."
+        },
+        {
+          "title": "Konvertieren und Ergebnis prüfen",
+          "body": "Konvertieren erzeugt einen vorgeschlagenen Zielentwurf. Dokumenttreue und Erhalt der Quellstruktur sind unterschiedliche Ergebnisse.",
+          "instructions": "Prüfe beziehungsweise führe den aktiven Quellentwurf mit reproduzierbaren Eingaben aus. Wähle die gewünschte Zielvariante und Konvertieren.\nLies Befunde und vergleiche hinzugefügte, geänderte und entfernte Inhalte. Ein exaktes Dokumentergebnis bedeutet nicht, dass Kommentare, Variablen oder Schleifen erhalten bleiben.\nPrüfe documentFidelity und sourcePreservation getrennt. Bei reviewRequired sind Nacharbeiten zu prüfen; unsupported ist kein sicher übernehmbares Ergebnis.\nÜbernimm den erzeugten Zielentwurf erst nach Prüfung. Andere Sprachentwürfe und das visuelle Dokument werden durch den bloßen Tabwechsel oder die Ergebnisanzeige nicht ersetzt."
+        },
+        {
+          "title": "Geprüften Code in den Designer übernehmen",
+          "body": "In Designer übernehmen vergleicht den aktiven Codeentwurf mit dem zuletzt gespeicherten visuellen Dokument. Die Bestätigung ersetzt genau den geprüften Stand und führt keine automatische Zusammenführung durch.",
+          "instructions": "Lasse ausstehende visuelle Änderungen erfolgreich speichern. Führe geänderten C#- oder FromBase64String-Code erneut aus und starte dann den Vergleich.\nPrüfe Seiten, Layout, Dokumentfelder und Elementänderungen sowie beide vollständigen Dokumente. Beachte die Basisrevision des Code-Workspace und die geprüfte Vorlagenrevision.\nBestätige die ausdrückliche Ersetzung nur für das geprüfte Ergebnis. Abbrechen behält die Entwürfe bei. Eine erfolgreiche Übernahme aktualisiert Vorlage und Workspace gemeinsam.\nBei HTTP 409 oder verändertem Ausführungsergebnis ist der Vergleich veraltet. Bewahre lokale Quellen vor einem Neuladen auf und vergleiche neu; Änderungen einer anderen Sitzung werden nicht automatisch zusammengeführt."
+        }
+      ]
+    },
+    "rest-api": {
+      "summary": "Die API verarbeitet Dokumente und Designs über definierte Endpunkte. Authentifizierung und Freigaben gelten auch für Beispielaufrufe.",
+      "parts": [
+        {
+          "title": "Aufruf vorbereiten",
+          "body": "Im Designer verwenden API-Aufrufe dieselbe Herkunft, die angemeldete Sitzung und bei schreibenden Aufrufen einen CSRF-Token. GET /api/pvad/v1/auth/csrf liefert den Token, meldet dich aber nicht an. Ein Servicekonto ersetzt keine Designer-Sitzung bei Endpunkten, die ausdrücklich diese Sitzung verlangen."
+        },
+        {
+          "title": "Vertrag beachten",
+          "body": "Direktes Rendering: POST /api/pvad/templates/render-design mit dem Design selbst im Body. Gespeicherte Vorlage: POST /api/pvad/templates/render?templateId=… mit den Nutzdaten im Body. Asynchron: render/async mit templateId und payload im Body. Allgemeiner Export: POST /api/pvad/export?format=pdf mit dem Design im Body."
+        },
+        {
+          "title": "Fehler behandeln",
+          "body": "Prüfe zuerst HTTP-Status und Content-Type. Fehlende Anmeldung oder Rechte, ungültige Daten, Versionskonflikte und Verarbeitungsfehler haben unterschiedliche Ursachen. Fehlerantworten sind keine PDF-Dateien und besitzen nicht überall dieselbe Struktur. Wiederhole schreibende Anfragen nicht ungeprüft."
+        }
+      ]
+    },
+    "ai-codegen": {
+      "summary": "KI kann beim Entwerfen von JSON oder C# helfen. Prüfe das Ergebnis wie jeden anderen Dokumententwurf.",
+      "parts": [
+        {
+          "title": "Ziel festlegen",
+          "body": "Unterscheide Design-JSON und ausführbaren C#-Code. Verwende das passende Schema, den Elementkatalog und Beispiele für die gewünschte Ausgabe."
+        },
+        {
+          "title": "Ergebnis validieren",
+          "body": "Prüfe Struktur, erlaubte Eigenschaften und Datenbindungen. KI-generierter Code oder Inhalt kann fehlerhaft sein und muss vor Verwendung geprüft werden."
+        },
+        {
+          "title": "Kontrolliert ausführen",
+          "body": "Führe Code nur über den dafür vorgesehenen Weg und mit passenden Rechten aus. Verwende Testdaten, prüfe die Ausgabe und übernimm keine unbekannten Zugangsdaten oder externen Aufrufe."
+        }
+      ]
+    },
+    "spreadsheets": {
+      "summary": "Die bestehende Tabellenfunktion arbeitet mit Arbeitsmappen und einzelnen Blättern. Das Spreadsheet-Redesign ist separat zurückgestellt.",
+      "parts": [
+        {
+          "title": "Arbeitsmappe bearbeiten",
+          "body": "Eine Arbeitsmappe enthält Blätter mit Zellen, Formeln und Formatierung. Prüfe aktives Blatt und Auswahlbereich vor Änderungen."
+        },
+        {
+          "title": "Berechnung und Austausch",
+          "body": "Formeln können im Editor und über den Server berechnet werden. Unterstützte Funktionen und Dateiformate unterscheiden sich; prüfe Importhinweise und berechnete Ergebnisse."
+        },
+        {
+          "title": "Projekt und Ausgabe prüfen",
+          "body": "Bewahre eine bearbeitbare PVADS-Projektdatei auf und prüfe exportierte Dateien in der Zielanwendung. Die Entscheidung zum alten XLS-Format bleibt zurückgestellt; neue Unterstützung wird hier nicht zugesagt."
+        }
+      ]
+    },
+    "documentation-map": {
+      "summary": "Finde die passende Quelle für Bedienung, Datenverträge und technische Erweiterungen.",
+      "parts": [
+        {
+          "title": "Bedienung nachlesen",
+          "body": "Die In-App-Dokumentation erklärt Arbeitsabläufe im Designer. Nutze Themenbaum, Inhaltsverzeichnis und verwandte Artikel, um passende Anleitungen zu finden."
+        },
+        {
+          "title": "Technische Quellen nutzen",
+          "body": "Schemas, API-Verträge und Repository-Dokumente ergänzen die Anleitungen. Achte darauf, dass Quelle und eingesetzte Produktversion zusammenpassen."
+        },
+        {
+          "title": "Kostenlose Lizenz verlängern und offline nutzen",
+          "body": "Kostenlos bedeutet nicht lizenzfrei. Die kostenlose native Lizenz hat eine signierte Laufzeit von drei Kalendermonaten und keine Kulanz nach dem Ablaufzeitpunkt. Eine spätere Preisumstellung ist damit nicht terminiert.",
+          "instructions": "Öffne im Account die Lizenzübersicht und die Details deiner nativen Lizenz. Prüfe Eigentümer, Produkte, Funktionsrechte und Ablaufzeitpunkt. Noch ausstehende oder prüfbedürftige Ausstellung ist keine aktive Lizenz.\nWenn die kostenlose Verlängerung angeboten und freigeschaltet ist, führe sie ab dem angezeigten Zeitpunkt aus. Lade anschließend die neu ausgestellte Lizenzdatei herunter; der alte Download verlängert sich nicht selbst.\nLade die neue Datei in der nativen Anwendung über deren Lizenzfunktion. Ihre signierten Rechte bestimmen den Umfang; Verlängerung erteilt keine zusätzlichen Funktionen oder Migrationsanbieter.\nDie native Anwendung kann die Signatur und Laufzeit lokal prüfen. Neue lizenzpflichtige Verarbeitung ist am signierten Ablaufzeitpunkt ohne Kulanz gesperrt; für Verlängerung und Download benötigst du die Online-Ausstellung. Das macht den Web-Designer nicht offlinefähig; private Hersteller-Signierschlüssel werden Nutzern nicht ausgehändigt."
+        }
+      ]
+    }
+  },
+  "article": {
+    "referenceTitle": "Erweiterte technische Referenz",
+    "referenceNote": "Die englische Fachreferenz ergänzt die Anleitung. Einige Beispiele sind gekürzte Ausschnitte oder JSON mit Kommentaren; vervollständige und validiere sie vor der Verwendung. Nicht jedes SDK- oder Formatbeispiel wurde vollständig ausgeführt.",
+    "previous": "Vorheriger Artikel",
+    "next": "Nächster Artikel",
+    "related": "Passende Themen",
+    "handbookLink": "Ausführliche Anleitung im Handbuch",
+    "handbookContext": "Die Bedienabläufe und vollständigen Beispiele stehen im Handbuch. Technische Details findest du in der Referenz unten.",
+    "handbookDescription": "Schritt-für-Schritt-Anleitung mit Beispielen",
+    "handbookOpen": "Anleitung öffnen",
+    "handbookOpenNewTab": "Anleitung öffnen: {{title}} (öffnet in einem neuen Tab)"
+  },
+  "examples": {
+    "catalog": "Elementkatalog",
+    "choose": "Wähle ein Element, um Eigenschaften und Beispiele anzusehen.",
+    "views": "Beispielansichten",
+    "open": "Im Designer öffnen",
+    "openDenied": "Zum Öffnen benötigst du Zugriff auf PDF sowie Rechte zum Erstellen und Bearbeiten.",
+    "previewDenied": "Für die PDF-Vorschau benötigst du die PDF-Exportberechtigung.",
+    "previewFailed": "Die PDF-Vorschau konnte nicht erstellt werden. Versuche es erneut.",
+    "cancelPreview": "Vorschau abbrechen",
+    "copyFailed": "Kopieren fehlgeschlagen. Markiere den Code und kopiere ihn manuell.",
+    "miniatureNote": "Vereinfachte Darstellung. Prüfe die tatsächliche Ausgabe mit der PDF-Vorschau.",
+    "propertiesNote": "Technische Eigenschaftsnamen und die Beschreibungen aus dem gemeinsamen Katalog sind auf Englisch.",
+    "snippetNote": "C#-Ausschnitt: page bzw. document sowie benötigte Pakete und Dateien müssen im aufrufenden Projekt vorhanden sein.",
+    "replaceTitle": "Aktuelles Dokument ersetzen?",
+    "replaceDescription": "„{{name}}“ ist bereits geöffnet. Sichere deine Arbeit, bevor du sie durch dieses Beispiel ersetzt. Abbrechen behält das Dokument unverändert.",
+    "cancel": "Abbrechen",
+    "replace": "Beispiel öffnen",
+    "tabs": {
+      "designer": "Designer",
+      "properties": "Eigenschaften",
+      "json": "JSON",
+      "csharp": "C#"
+    },
+    "categories": {
+      "text": "Text",
+      "form": "Formulare",
+      "visual": "Visuell",
+      "layout": "Formen und Layout",
+      "document": "Dokument"
+    }
+  },
+  "search": {
+    "title": "Dokumentation durchsuchen",
+    "open": "Dokumentation durchsuchen",
+    "input": "Suchbegriff",
+    "placeholder": "Artikel, Elemente oder Eigenschaften suchen…",
+    "clear": "Suchbegriff löschen",
+    "filter": "Bereich",
+    "count": "Ergebnisse: {{count}}",
+    "empty": "Gib einen Suchbegriff ein.",
+    "noResults": "Keine Treffer. Versuche einen kürzeren Begriff oder einen technischen Eigenschaftsnamen.",
+    "results": "Suchergebnisse",
+    "more": "Weitere Treffer",
+    "keyboard": "↑ ↓ auswählen · Enter öffnen · Esc schließen. / öffnet diese Suche; Strg/⌘ K bleibt bei den globalen Befehlen.",
+    "propertySnippet": "Eigenschaft {{property}} im Element {{element}}.",
+    "kinds": {
+      "all": "Alle",
+      "article": "Artikel",
+      "section": "Abschnitte",
+      "element": "Elemente",
+      "property": "Eigenschaften",
+      "reference": "Technische Referenz"
+    }
+  },
+  "workflowLinks": {
+    "title": "Passenden Bereich öffnen",
+    "viewer": "PDF-Viewer und Prüfungen",
+    "einvoice": "E-Rechnungen",
+    "migrations": "Migrationsübersicht",
+    "licenses": "Lizenzen im Account"
+  },
+  "compactReference": {
+    "quick-start": "Design-JSON beschreibt Seiten und Elemente. PVADP ist das bearbeitbare Projekt; PDF ist die Ausgabe.",
+    "documentation-map": "Schema, DTOs und API-Verträge sind technische Quellen. Native Lizenzprüfung und Web-Anmeldung sind getrennt.",
+    "editor-overview": "Position und Größe, Ebenenbaum, Gruppierung und gespeicherte Hilfslinien sind Teil des Dokumentmodells.",
+    "elements": "Typ, Eigenschaften und Formatunterstützung stehen im Elementkatalog. Nicht jedes Element ist ein Container.",
+    "document-ops": "Speicherstatus und Revisionsstand sind getrennte Zustände. PDF-Signaturprüfung ist keine native Lizenzprüfung.",
+    "word-features": "DOCX-Felder, Styles und Dokumenteigenschaften haben formatspezifische Verträge.",
+    "data-binding": "Binding-Pfade, Ausdrücke und Wiederholungen werden gegen Daten aufgelöst; Diagnosen gehören zum Ergebnis.",
+    "import-export": "Formatschlüssel und Kontorechte bestimmen verfügbare Ausgaben. PVADP und PVADS sind bearbeitbare Projektformate.",
+    "spreadsheets": "Workbook, Tabellenblätter, Zellwerte und Formeln bilden das Tabellenmodell.",
+    "migrations": "Provider-ID, Implementierungsstatus und Admin-Freigabe sind getrennte Angaben.",
+    "csharp-examples": "Codeausschnitte zeigen einzelne Verträge; vollständige Szenarien brauchen eigene Ausführungsbelege.",
+    "json-to-csharp": "JSON, C# Model, C# PDF und FromBase64String sind getrennte Codevarianten. Vergleich und Übernahme sind getrennte Schritte.",
+    "ai-codegen": "Schema und maschinenlesbare Ressourcen beschreiben Eingaben. Generierter Code muss validiert und geprüft werden."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "migration-approval-and-workflows",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/migrations",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Übertrage bestehenden Code oder Reportdefinitionen mit einem passenden Migrationsanbieter und prüfe die Ergebnisse.",
+    "parts": [
+      {
+        "title": "Quelle und Anbieter wählen",
+        "body": "Unterscheide PDF-Code, Spreadsheet-Code und Reports. Wähle den Anbieter passend zur ursprünglichen Bibliothek oder zum Reportformat; die Migration erkennt nicht jede Konstruktion verlustfrei."
+      },
+      {
+        "title": "Migrationsfreigabe anfragen",
+        "body": "Die Kontopolitik verlangt eine gesonderte Hersteller-Admin-Freigabe pro Migrationsfähigkeit und Anbieter. Eine Organisationsrolle allein reicht nicht aus.",
+        "instructions": "Öffne den passenden Migrationsbereich für PDF-Code, Viewer, Designer/Reports oder Spreadsheet-Code. Prüfe den konkreten Anbieter und deinen aktuellen Arbeitsbereich.\nWenn die Anfragefunktion angeboten wird, sende eine kurze Begründung für genau diese Kombination. Eine offene Anfrage (pending) ist keine Freigabe.\nPrüfe den Status und Entscheidungshinweis: approved ist genehmigt, declined abgelehnt und cancelled zurückgezogen. Eine eigene noch offene Anfrage kannst du zurückziehen.\nAuch nach Genehmigung bleiben Rollenrechte, Laufzeit und tatsächlich signierte Fähigkeit-/Anbieterrechte maßgeblich. Eine Freigabe gilt nicht automatisch für andere Anbieter; vergleiche Migrationsbefunde mit der Quelle."
+      },
+      {
+        "title": "Befunde nacharbeiten",
+        "body": "Lies Hinweise und quellbezogene Befunde. Vergleiche das Ergebnis mit der Quelle und teste es mit repräsentativen Daten. Nicht unterstützte Konstruktionen müssen nachgearbeitet werden."
+      }
+    ]
+  }
+}

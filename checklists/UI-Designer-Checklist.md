@@ -15,7 +15,7 @@
 ### Components
 - [x] App
 - [x] Sidebar (elements)
-- [x] PXA
+- [x] PVADE
 - [x] ElementRenderer
 - [x] PropertiesPanel
 

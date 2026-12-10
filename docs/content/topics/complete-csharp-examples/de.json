@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "complete-csharp-examples",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/csharp-examples",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Die Beispiele zeigen typische Abläufe zum Erstellen, Einlesen und Rendern von Designs mit C#.",
+    "parts": [
+      {
+        "title": "Beispiel vorbereiten",
+        "body": "Wähle ein Beispiel passend zur eingesetzten API oder Bibliothek. Prüfe aktuelle Paketversionen und erforderliche Lizenzen; die Dokumentation stellt keine Produktionsschlüssel bereit."
+      },
+      {
+        "title": "Design verarbeiten",
+        "body": "Lese ein vorhandenes Design ein oder erstelle Seiten und Elemente im Modell. Nutze eindeutige IDs und prüfe die benötigten Eigenschaften."
+      },
+      {
+        "title": "Ausgabe kontrollieren",
+        "body": "Serialisiere oder rendere über den vorgesehenen Weg. Verwende kleine synthetische Testdaten und vergleiche das Ergebnis. Passe ältere Beispielaufrufe an den aktuellen API-Vertrag an."
+      }
+    ]
+  }
+}

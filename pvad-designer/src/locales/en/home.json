@@ -1,0 +1,222 @@
+{
+  "hello": {
+    "morning": "Good morning, {{name}}",
+    "day": "Hello, {{name}}",
+    "evening": "Good evening, {{name}}",
+    "sub": "What would you like to create today?"
+  },
+  "search": {
+    "label": "Search templates, your documents and tools",
+    "placeholder": "Search templates, your documents and tools",
+    "empty": "Nothing found for “{{query}}”.",
+    "documents": "Your document",
+    "tools": "Tool",
+    "templates": "Template"
+  },
+  "drop": {
+    "label": "Drop files here or choose them",
+    "title": "Drop a file here",
+    "over": "Release to choose what happens",
+    "text": "PVADE suggests the right way: view, convert, edit as a design or open as a spreadsheet.",
+    "choose": "Choose files"
+  },
+  "quick": {
+    "blank": {
+      "label": "Blank PDF",
+      "hint": "in the visual editor"
+    },
+    "template": {
+      "label": "From a template",
+      "hint": "{{count}} templates"
+    },
+    "code": {
+      "label": "PDF with code",
+      "hint": "JSON or C#"
+    },
+    "sheet": {
+      "label": "New spreadsheet",
+      "hint": "with formulas"
+    }
+  },
+  "recent": {
+    "title": "Continue",
+    "more": "All my templates",
+    "open": "Open {{name}}",
+    "draft": "Draft"
+  },
+  "first": {
+    "title": "First steps",
+    "account": {
+      "title": "Account set up",
+      "personal": "Personal account – PDF and spreadsheets.",
+      "company": "Account: {{name}}."
+    },
+    "create": {
+      "title": "Create your first document",
+      "text": "Starting from a template is the quickest way.",
+      "action": "Choose a template"
+    },
+    "export": {
+      "title": "Export as PDF",
+      "text": "In the editor, use “Export” at the top right."
+    }
+  },
+  "tools": {
+    "title": "Tools",
+    "pdf": "PDF",
+    "openArea": "Open area",
+    "soon": "soon",
+    "sheets": {
+      "title": "Spreadsheets",
+      "create": "New spreadsheet",
+      "json": "Workbook JSON",
+      "import": "Import Excel/CSV",
+      "convert": "Convert to spreadsheet",
+      "migrations": "Migrations"
+    }
+  },
+  "categories": {
+    "title": "Templates by type",
+    "all": "All {{count}} templates",
+    "count_one": "{{count}} template",
+    "count_other": "{{count}} templates"
+  },
+  "account": {
+    "personal": "Personal account.",
+    "company": "Account: {{name}}.",
+    "missing": "Not included: {{list}}.",
+    "allIncluded": "All tools are included."
+  },
+  "routes": {
+    "title": "What would you like to do?",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "kindCount": "{{kind}} ({{files}} files)",
+    "firstOnly": "Only the first file is used.",
+    "failed": "The file could not be passed on. Please try again.",
+    "open": "Open",
+    "locked": "Not available",
+    "cancel": "Close",
+    "kinds": {
+      "pdf": "PDF",
+      "document": "Documents",
+      "image": "Images",
+      "spreadsheet": "Spreadsheets",
+      "report": "Reports or code",
+      "json": "JSON",
+      "unknown": "Other files"
+    },
+    "viewer": {
+      "label": "View and check",
+      "hint": "PDF Viewer: comments, signatures, PDF Trust"
+    },
+    "import": {
+      "label": "Edit as a design",
+      "hint": "PDF import into the editor"
+    },
+    "convert": {
+      "label": "Convert to PDF",
+      "hint": "Download directly or edit in the editor"
+    },
+    "images": {
+      "label": "Images to PDF",
+      "hint": "Arrange, rotate and recognize text"
+    },
+    "spreadsheet": {
+      "label": "Open as a spreadsheet",
+      "hint": "Excel, CSV or workbook JSON"
+    },
+    "migration": {
+      "label": "Migrate to PVADE",
+      "hint": "Report designers and code from other libraries"
+    }
+  },
+  "showcase": {
+    "title": "Discover PVADE",
+    "eyebrow": "Design, import and export in one place",
+    "headline": "Build, fill and deliver business documents faster",
+    "text": "Start from a template or take over an existing file, connect fields, signatures and data – and output PDF, Word, ODT, images or spreadsheets.",
+    "chooseTemplate": "Choose a template",
+    "readDocs": "Read the documentation",
+    "stats": {
+      "templates": "templates – invoices, contracts, certificates …",
+      "export": "export formats – PDF, DOCX, ODT, XLSX, images …",
+      "import": "import formats for documents, images and spreadsheets",
+      "languages": "interface languages, including Arabic (right to left)"
+    },
+    "in": "In",
+    "inNote": "plus reports from {{designers}} report designers through migration",
+    "core": "design · data · check",
+    "out": "Out",
+    "outNote": "Which formats you can use depends on your account.",
+    "features": {
+      "editor": {
+        "title": "Visual editor with data",
+        "text": "Design pages freely, bind fields to data by dragging, let lists grow into tables – with sample data in the preview.",
+        "action": "Open the editor",
+        "fields": "Data fields"
+      },
+      "word": {
+        "title": "Word-faithful export",
+        "text": "DOCX with styles, footnotes, bookmarks, tracked changes, document protection and digital signatures.",
+        "action": "More about Word export",
+        "points": {
+          "styles": "Styles",
+          "notes": "Footnotes and bookmarks",
+          "changes": "Tracked changes",
+          "protection": "Document protection"
+        }
+      },
+      "trust": {
+        "title": "Check and sign PDFs",
+        "text": "In the PDF Viewer, check signatures, accessibility and changes, add comments and sign step by step.",
+        "action": "Open the PDF Viewer",
+        "valid": "Signature valid",
+        "detail": "Trusted certificate · unchanged since signing"
+      },
+      "migration": {
+        "title": "Switch without starting over",
+        "text": "Take over reports from {{designers}} report designers and C# code from other libraries – with preview and comparison.",
+        "action": "Go to migrations"
+      },
+      "sheets": {
+        "title": "Spreadsheets with formulas",
+        "text": "A grid with formulas, cell styles and merged cells; import Excel and CSV and export with formatting.",
+        "action": "Create a spreadsheet"
+      },
+      "languages": {
+        "title": "Multilingual PDFs",
+        "text": "Embedded fonts for many scripts, texts per language and right-to-left layout.",
+        "action": "Learn more"
+      }
+    },
+    "news": {
+      "title": "New in PVADE",
+      "tag": "New",
+      "images": {
+        "title": "Images to PDF",
+        "text": "Collect, rotate and arrange several images and combine them into one PDF with text recognition."
+      },
+      "viewer": {
+        "title": "PDF Viewer",
+        "text": "Check on opening, comments beside the page and guided signing."
+      },
+      "templates": {
+        "title": "Templates page",
+        "text": "Your templates with status, a catalog with real previews and filters."
+      },
+      "sidebar": {
+        "title": "Sidebar",
+        "text": "“New PDF”, groups, recently opened and keyboard shortcuts."
+      }
+    },
+    "security": {
+      "title": "Made for confidential business documents",
+      "text": "Contracts, invoices, HR and approval documents – with clear rights per account and role.",
+      "rights": "Rights per account and role",
+      "approvals": "Approvals for migrations",
+      "signatures": "Signature validation",
+      "action": "Read more"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "saving-versions-and-pdf-workflows",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/document-ops",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "Modifica i contenuti o applica un’operazione adatta al formato e ai tuoi permessi.",
+    "parts": [
+      {
+        "title": "Salvare bozze e risolvere conflitti",
+        "body": "Se attivo, il salvataggio automatico visivo memorizza la bozza nell’account dopo circa due secondi senza modifiche. Lo stato non riguarda un file di progetto scaricato.",
+        "instructions": "Controlla lo stato dopo le modifiche. Se l’automatismo è disattivato, salva manualmente e attendi la conferma.\nUno stato offline, fallito o in conflitto non conferma il salvataggio del lavoro corrente sul server. Conservane una copia locale con l’azione proposta prima di chiudere.\nUn conflitto HTTP 409 indica una bozza server più recente. Ricaricarla sostituisce il lavoro locale: salvalo prima oppure usa Salva come nuovo.\nIl salvataggio automatico non pubblica deliberatamente il documento. Salva un progetto PVADP se necessario; esportazione PDF e copia locale sono azioni distinte."
+      },
+      {
+        "title": "Creare versioni e pubblicare",
+        "body": "Una versione conserva un’istantanea della bozza. Pubblicare è un’azione separata con un permesso specifico che fa riferimento a una versione pubblicata.",
+        "instructions": "Attendi lo stato Salvato. Apri il menu delle azioni dell’editor visivo; versioni e pubblicazione richiedono un documento salvato.\nScegli Crea versione per fissare uno stato. Se il contenuto corrisponde alla versione corrente, questa può essere riutilizzata.\nPubblica solo il risultato verificato. L’azione pubblica la bozza salvata creando o riutilizzando una versione; non rende pubblico un file di progetto locale.\nIn caso di conflitto, conserva le modifiche locali prima di ricaricare. Esamina lo stato più recente e ripeti consapevolmente l’azione desiderata."
+      },
+      {
+        "title": "Ispezione PDF e fatturazione elettronica",
+        "body": "Firma, applicazione dell’oscuramento, conversione di conformità e creazione/validazione di fatture elettroniche sono bloccate per i privati. Altre letture vanno verificate separatamente; anche le aziende necessitano di ruoli e funzioni disponibili.",
+        "instructions": "Apri l’area fiducia del visualizzatore PDF per i controlli disponibili. Integrità della firma, fiducia del certificato e revoca sono risultati distinti; una chiave di licenza del produttore non è un certificato personale per firmare PDF.\nMarcatura, verifica preliminare, applicazione e verifica dell’oscuramento sono passi separati. Un segno visibile non rimuove contenuti. Controlla blocchi e risultato verificato.\nPer PDF/A controlla profilo e limiti di validazione/conversione. I metadati PDF/UA non provano l’accessibilità; servono validazione indipendente e verifiche manuali.\nApri Fatture elettroniche nell’area PDF. Scegli standard/versione, inserisci la fattura e leggi i diagnostici. Struttura, validazione aziendale e conformità ufficiale sono risultati distinti; verifica XML e PDF."
+      }
+    ]
+  }
+}

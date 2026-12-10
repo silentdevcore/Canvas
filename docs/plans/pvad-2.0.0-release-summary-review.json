@@ -1,0 +1,159 @@
+{
+  "status": "draft-not-published",
+  "reviewedAt": "2026-12-09",
+  "sourceCommit": "784ca963ee9ee0dee76e3695e95f5ada872e84ed",
+  "basis": [
+    "docs/pvad-rename-migration-notes.md: Hard cut notice",
+    "checklists/PVAD.Legacy-Name-Retirement.md",
+    "tools/configuration/schema-identities.test.mjs",
+    "checklists/Websites-Review-AI-Handoff.md"
+  ],
+  "scope": "Reconcile superseded compatibility promises in pending release summaries; retain fragment identities, semantic impacts and previously published release entries.",
+  "changes": [
+    {
+      "id": "account-url-validation",
+      "before": "Account redirects and frontend URL configuration validate destination syntax more strictly while retaining configured product origins and compatibility aliases.",
+      "after": "Account redirects and frontend URL configuration validate destination syntax while restricting navigation to configured product origins."
+    },
+    {
+      "id": "designer-local-draft-recovery",
+      "before": "Workbook drafts are now scoped to your account and organization. Recover old workbooks explicitly as JSON. Document transfers expire after five minutes; repeat transfers from older tabs. Browser preferences use PVAD keys; already started sign-ins can complete once through a compatibility reader.",
+      "after": "Workbook drafts are scoped to your account and organization. Recover older workbooks explicitly as JSON. Document transfers expire after five minutes. Browser preferences use PVAD keys; repeat sign-in if an older authentication transaction cannot be completed."
+    },
+    {
+      "id": "native-import-entry-license-enforcement",
+      "before": "Built-in file imports and existing-PDF load and save entry points now require a signed Importer license. Direct engine and OCR licensing coverage remains under development.",
+      "after": "Built-in file imports and existing-PDF load and save entry points require a signed Importer license."
+    },
+    {
+      "id": "pvad-admin-mail-and-operations-branding",
+      "before": "Admin guidance includes current PVADE screenshots, transactional messages use the current brand in all supported languages, and operational test configuration supports PVAD names with checked legacy aliases.",
+      "after": "Admin guidance includes current PVADE screenshots, transactional messages use the current brand in all supported languages, and operational configuration uses PVAD names."
+    },
+    {
+      "id": "pvad-api-and-runtime-identities",
+      "before": "Use canonical problem-type URLs on current API routes and canonical runtime telemetry names. Legacy routes retain generated error types; custom queries and exact-match current-route integrations require migration.",
+      "after": "Use canonical problem-type URLs on current API routes and canonical runtime telemetry names. Custom queries and exact-match integrations require migration."
+    },
+    {
+      "id": "pvad-compose-service-names",
+      "before": "Use PVAD names throughout fresh Compose deployments and local database defaults. Existing installations require explicit compatibility overlays with verified storage and network bindings. Update custom overlays and secret mount references before upgrading.",
+      "after": "Use PVAD names for Compose deployments and local database defaults. Existing installations must review storage, network bindings, overlays and secret mount references before upgrading."
+    },
+    {
+      "id": "pvad-designer-help-and-mcp-name",
+      "before": "Designer help and the PDF code starter use current PVAD naming. Migration guidance separates domains and migration types without outdated provider totals. MCP discovery displays the PVADE brand while retaining compatibility identifiers.",
+      "after": "Designer help, the PDF code starter and MCP discovery use current PVADE and PVAD identities. Migration guidance separates domains and migration types without outdated provider totals."
+    },
+    {
+      "id": "pvad-designer-legacy-proxy-routes",
+      "before": "Designer hosting now serves PDF module workers with the correct JavaScript content type and redirects supported legacy links, while unknown routes retain a real not-found response.",
+      "after": "Designer hosting serves PDF module workers with the correct JavaScript content type and uses canonical application routes while unknown routes retain a not-found response."
+    },
+    {
+      "id": "pvad-grafana-default-profile",
+      "before": "New local monitoring setups use PVAD dashboard folders and provisioning names while retaining compatibility configuration for existing installations.",
+      "after": "Monitoring setups use PVAD dashboard folders and provisioning names. Review existing provisioning and mounted configuration before upgrading."
+    },
+    {
+      "id": "pvad-host-and-guide-compatibility",
+      "before": "PVADE applications use consistent API configuration and working documentation downloads, while recognizing previous storage-notice acknowledgements during the PVAD transition.",
+      "after": "PVADE applications use consistent API configuration and working documentation downloads with current product identities."
+    },
+    {
+      "id": "pvad-importer-api-and-webhook-identity",
+      "before": "Importer messages, API descriptions, diagnostic reports and operational alerts use the current identity while stable diagnostic codes remain unchanged. Webhook configuration accepts PVAD settings with checked legacy aliases.",
+      "after": "Importer messages, API descriptions, diagnostic reports and webhook configuration use current PVAD names. Review explicit configuration and diagnostic consumers before upgrading."
+    },
+    {
+      "id": "pvad-internal-operator-names",
+      "before": "Align new backup filenames, internal proxy helpers and local test identities with PVAD naming while preserving existing backups and compatibility contracts.",
+      "after": "New backup filenames, internal proxy helpers and local test identities use PVAD naming. Review operator paths and configuration before upgrading."
+    },
+    {
+      "id": "pvad-json-naming-cleanup",
+      "before": "Updated application guidance, editable examples and document-fidelity metadata to use consistent product naming while preserving compatibility with earlier documents and integrations.",
+      "after": "Application guidance, editable examples and document-fidelity metadata use consistent product naming."
+    },
+    {
+      "id": "pvad-migration-artifact-writers",
+      "before": "Current migration APIs now emit PVAD code and Viewer package identities. Update exact-match artifact consumers; legacy API routes retain previous identities. Designer code downloads accept both generations and select the correct document domain.",
+      "after": "Migration APIs emit PVAD code and Viewer package identities. Update exact-match artifact consumers and generated-code integrations before upgrading."
+    },
+    {
+      "id": "pvad-migration-equivalent-alias",
+      "before": "Expose the canonical PVAD equivalent property in e-invoice migration mappings while retaining the previous property as an obsolete compatibility alias.",
+      "after": "E-invoice migration mappings expose the canonical PVAD equivalent property. Update consumers that depend on the former property name."
+    },
+    {
+      "id": "pvad-monitoring-identity-coverage",
+      "before": "Rename default monitoring jobs and alert service labels, requiring existing routing and silence matchers to be migrated. Queries retain legacy measurement support and now include current containers and heartbeat identities.",
+      "after": "Use current PVAD monitoring jobs, metric identities and alert labels. Review custom queries, routing and silence matchers before upgrading."
+    },
+    {
+      "id": "pvad-nutrient-password-environment-alias",
+      "before": "Generated Nutrient password lookups use canonical environment keys, retain legacy inputs and reject conflicting values without embedding literal passwords in migrated source.",
+      "after": "Generated Nutrient password lookups use canonical environment keys instead of embedding literal passwords in migrated source."
+    },
+    {
+      "id": "pvad-oauth-client-identities",
+      "before": "New OAuth clients and scope discovery use PVAD identities. Existing registrations and tokens remain valid; built-in client counterparts require explicit maintenance approval. Follow the transition guide before switching retained integrations.",
+      "after": "OAuth clients and scope discovery use PVAD identities. Review client identifiers, scopes and token renewal requirements before upgrading existing integrations."
+    },
+    {
+      "id": "pvad-observability-source-file-names",
+      "before": "Use PVAD filenames for bundled monitoring dashboards, alert rules and mail templates. Existing dashboard identities and legacy mail-template aliases are retained; update explicit configuration file mounts together.",
+      "after": "Use PVAD filenames for bundled monitoring dashboards, alert rules and mail templates. Review explicit configuration file mounts before upgrading."
+    },
+    {
+      "id": "pvad-ocr-worker-activity-identity",
+      "before": "Use the current PVAD identity for new OCR worker process activities while retaining subscriptions to the legacy OCR activity source.",
+      "after": "OCR worker process activities use the current PVAD identity. Review external trace subscriptions and filters before upgrading."
+    },
+    {
+      "id": "pvad-operator-example-alignment",
+      "before": "Align PDF encryption checks with the current local validation image, refresh operator examples and distinguish proposed deployment hosts from retained runtime defaults. Existing backup and authentication compatibility remains intact.",
+      "after": "Deployment documentation distinguishes proposed hostnames from runtime configuration and provides current PDF encryption validation examples."
+    },
+    {
+      "id": "pvad-public-metadata-and-retention-status",
+      "before": "Company page metadata and illustrative demo descriptors use the current identity. Admin retention status reports PVAD configuration values, accepts legacy keys and rejects conflicts without changing retention policies or approval status.",
+      "after": "Company page metadata, illustrative demo descriptors and Admin retention configuration use current PVAD identities. Retention policies and approval requirements remain unchanged."
+    },
+    {
+      "id": "pvad-recovery-command-naming",
+      "before": "Updated recovery commands and internal examples to use PVAD naming while retaining compatibility with existing backups.",
+      "after": "Recovery commands and internal examples use PVAD naming. Review the documented storage and protected-data maintenance steps before upgrading."
+    },
+    {
+      "id": "pvad-rename-context-and-index-review",
+      "before": "Correct remaining operational and feature descriptions, support canonical Admin documentation capture settings, and validate retained compatibility names during continuous integration.",
+      "after": "Operational and feature descriptions reflect current naming and Admin documentation capture settings; CI detects unintended retired identifiers."
+    },
+    {
+      "id": "pvad-schema-domain-aliases",
+      "before": "Use canonical PVADE schema identities with explicit offline aliases for historical IDs while preserving legacy document constraints and fixtures.",
+      "after": "Schemas use canonical PVADE identities and bundled offline validation. Update integrations that reference former schema identities before upgrading."
+    },
+    {
+      "id": "pvad-technical-namespace-rename",
+      "before": "PVADE adopts PVAD libraries, APIs, schemas and MCP, plus PVADP/PVADS projects. Legacy credentials, licenses and protected data remain supported. Generated code uses PVAD markers with legacy readers; diagnostics and migration artifacts add canonical aliases. Review the migration guide.",
+      "after": "PVADE uses PVAD libraries, APIs, schemas and MCP, plus PVADP and PVADS project identities. Existing integrations and deployments require the documented technical-name and protected-data migration before upgrading."
+    },
+    {
+      "id": "pvad-visible-branding",
+      "before": "Show consistent PVADE branding and PVAD diagnostic display aliases across applications, release history and current guides while preserving established integrations and original records.",
+      "after": "Current product surfaces use PVADE branding and PVAD product identities. Historical evidence and published source records retain their original contents."
+    },
+    {
+      "id": "pvad-webhook-header-compatibility",
+      "before": "Webhook deliveries now include PVAD headers while retaining identical legacy headers for existing receivers. Payloads, signatures and idempotency values remain unchanged.",
+      "after": "Webhook deliveries use canonical PVAD headers. Update receivers that match header names exactly before upgrading."
+    },
+    {
+      "id": "pvad-xml-export-envelope",
+      "before": "XML exports now use the PvadDocument root. Update consumers that depend on the old root name; embedded .NET integrations can explicitly use ExportLegacy to retain the historical envelope. Document content remains unchanged.",
+      "after": "XML exports use the PvadDocument root. Update consumers that depend on the former root name before upgrading."
+    }
+  ]
+}

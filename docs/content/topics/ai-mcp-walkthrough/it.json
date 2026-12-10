@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "ai-mcp-walkthrough",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/ai-codegen",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "L’IA può aiutare a scrivere JSON o C#. Controlla il risultato come ogni altro progetto.",
+    "parts": [
+      {
+        "title": "Definire l’obiettivo",
+        "body": "Distingui JSON di progetto e codice C# eseguibile. Usa schema, catalogo ed esempi adatti all’output."
+      },
+      {
+        "title": "Validare il risultato",
+        "body": "Controlla struttura, proprietà e collegamenti. Codice e contenuti generati possono contenere errori e richiedono revisione."
+      },
+      {
+        "title": "Eseguire con controllo",
+        "body": "Usa il percorso previsto e permessi adeguati. Lavora con dati di prova, verifica l’output ed evita credenziali o chiamate esterne sconosciute."
+      }
+    ]
+  }
+}

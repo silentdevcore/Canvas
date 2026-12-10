@@ -1,0 +1,22 @@
+{
+  "documentType": "MasterDetailReport",
+  "title": "Customer Orders",
+  "groups": [
+    {
+      "key": "C-1001",
+      "label": "Northwind Travel Desk",
+      "rows": [
+        {
+          "id": "SO-10001",
+          "date": "2026-07-10",
+          "amount": "840.00"
+        },
+        {
+          "id": "SO-10002",
+          "date": "2026-07-12",
+          "amount": "456.00"
+        }
+      ]
+    }
+  ]
+}

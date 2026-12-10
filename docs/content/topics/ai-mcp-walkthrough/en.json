@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "ai-mcp-walkthrough",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/ai-codegen",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "AI can help draft JSON or C#. Review the result like any other document design.",
+    "parts": [
+      {
+        "title": "Choose a target",
+        "body": "Distinguish design JSON from executable C# code. Use the appropriate schema, element catalog and output examples."
+      },
+      {
+        "title": "Validate the result",
+        "body": "Check structure, supported properties and data bindings. AI-generated code and content may contain errors and need review before use."
+      },
+      {
+        "title": "Run in a controlled way",
+        "body": "Run code only through its intended flow and with suitable permissions. Use test data, inspect output and do not adopt unknown credentials or external calls."
+      }
+    ]
+  }
+}

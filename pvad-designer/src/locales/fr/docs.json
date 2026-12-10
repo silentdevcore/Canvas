@@ -1,0 +1,470 @@
+{
+  "copy": "Copier",
+  "copied": "Copié",
+  "copyAriaLabel": "Copier le code",
+  "propertyTable": {
+    "property": "Propriété",
+    "type": "Type",
+    "default": "Par défaut",
+    "description": "Description"
+  },
+  "elementCard": {
+    "renderFailedHttp": "Échec du rendu ({{status}})",
+    "renderFailed": "Impossible de créer l’aperçu PDF. Réessayez.",
+    "rendering": "Rendu en cours…",
+    "renderPreview": "Aperçu du rendu",
+    "previewTitle": "Aperçu de {{label}}",
+    "designerOnlyNote": "Guide réservé au concepteur — non rendu dans les formats de sortie.",
+    "badges": {
+      "pdf": "PDF",
+      "word": "Word",
+      "html": "HTML",
+      "excel": "Excel",
+      "bindable": "Liable"
+    }
+  },
+  "sidebar": {
+    "title": "Documentation",
+    "backToHome": "← Retour à l'accueil"
+  },
+  "mobileNav": {
+    "ariaLabel": "Ouvrir la navigation de la documentation",
+    "sections": "Sections"
+  },
+  "sections": {
+    "quick-start": "Démarrage rapide",
+    "editor-overview": "Aperçu de l'éditeur",
+    "elements": "Référence des éléments",
+    "data-binding": "Liaison de données & expressions",
+    "import-export": "Importation et exportation",
+    "document-ops": "Opérations sur le document",
+    "migrations": "Migrations",
+    "word-features": "Fonctionnalités Word / DOCX",
+    "json-schema": "Schéma JSON",
+    "csharp-models": "Modèles C#",
+    "csharp-examples": "Exemples de code C#",
+    "json-to-csharp": "Espace Code : JSON et C#",
+    "rest-api": "API REST",
+    "ai-codegen": "IA & génération de code",
+    "spreadsheets": "Feuilles de calcul",
+    "documentation-map": "Plan de la documentation"
+  },
+  "workspace": {
+    "overview": "Vue d’ensemble",
+    "title": "Que souhaitez-vous faire ?",
+    "intro": "Guides, exemples et références pour travailler avec PVADE.",
+    "firstPdf": "Créer votre premier PDF",
+    "firstPdfDescription": "Apprenez à créer un document et à l’exporter en PDF, étape par étape.",
+    "start": "Ouvrir le guide",
+    "topics": "Rubriques",
+    "onThisPage": "Sur cette page",
+    "backToOverview": "Retour à la vue d’ensemble",
+    "noHeadings": "Cet article ne contient aucune sous-section.",
+    "unknownTarget": "Cette destination de la documentation est introuvable.",
+    "skipToContent": "Aller au contenu",
+    "breadcrumb": "Fil d’Ariane",
+    "close": "Fermer",
+    "readMore": "Explorer la rubrique",
+    "groups": {
+      "start": {
+        "title": "Premiers pas",
+        "description": "Créer des PDF et découvrir la documentation."
+      },
+      "designer": {
+        "title": "Designer",
+        "description": "Espace de travail, éléments et fonctions des documents."
+      },
+      "data": {
+        "title": "Données et liaisons",
+        "description": "Champs, expressions et contenu dynamique."
+      },
+      "formats": {
+        "title": "Import et export",
+        "description": "Formats de fichiers et fonctions existantes des feuilles de calcul."
+      },
+      "migration": {
+        "title": "Migration",
+        "description": "Reprendre du code et des rapports d’autres bibliothèques."
+      },
+      "code": {
+        "title": "API et C#",
+        "description": "Schémas, modèles, points de terminaison et exemples de code."
+      }
+    }
+  },
+  "articles": {
+    "quick-start": {
+      "summary": "Créez un document et conservez un projet modifiable en plus du PDF final.",
+      "parts": [
+        {
+          "title": "Créer un document",
+          "body": "Ouvrez un document vierge dans l’espace PDF ou choisissez un modèle dans le catalogue. Vérifiez le format et l’orientation dans les propriétés de la page."
+        },
+        {
+          "title": "Composer le contenu",
+          "body": "Ajoutez du contenu depuis le panneau Éléments à gauche. Passez à Pages pour gérer les pages ou à Calques pour modifier leur ordre. À droite, modifiez les propriétés de la page ou des éléments sélectionnés."
+        },
+        {
+          "title": "Enregistrer et exporter",
+          "body": "Vérifiez l’état d’enregistrement affiché. Dans le menu des actions, téléchargez un projet PVADP (.pvadp) pour le modifier plus tard ; ce menu permet aussi d’ouvrir un projet. Vérifiez l’aperçu et exportez le PDF final séparément. JSON est un export technique et ne remplace pas le fichier de projet natif. Les actions disponibles dépendent de vos droits."
+        }
+      ]
+    },
+    "editor-overview": {
+      "summary": "L’espace de travail réunit pages, éléments, calques et propriétés. Affichez les panneaux utiles.",
+      "parts": [
+        {
+          "title": "Sélectionner et ordonner les calques",
+          "body": "Ouvrez Calques à côté de la page. L’arbre présente le document, les éléments communs, les pages et leurs éléments ou groupes. Affichage permet de rétablir les panneaux masqués ou la disposition par défaut.",
+          "instructions": "Développez la page ou le groupe voulu. Une recherche par nom affiche les branches correspondantes.\nSélectionnez un élément dans l’arbre ou sur la page. La sélection sur la page révèle ses ancêtres dans l’arbre.\nAjoutez des éléments à la sélection avec Maj, Ctrl ou Cmd dans l’arbre. Le regroupement exige au moins deux éléments de même parent et de même portée.\nUtilisez Avancer ou Reculer pour modifier la superposition. Vérifiez quels contenus en masquent d’autres.\nGlissez une entrée de l’arbre sur un groupe ou utilisez Déplacer vers puis Réaffecter. Le déplacement reste dans la même page ou parmi les éléments communs ; un groupe ne peut pas se contenir lui-même.\nUn dépôt sur un élément modifie l’ordre dans sa branche parente, sans en faire un conteneur parent. Superposer Area, Circle, Rectangle, Image ou Textbox sur la page ne crée pas de relation enfant."
+        },
+        {
+          "title": "Groupes, visibilité et verrouillage",
+          "body": "Un groupe peut contenir des éléments et d’autres groupes. Ce regroupement existant est distinct des propositions de conteneurs réservées à une étape ultérieure.",
+          "instructions": "Sélectionnez au moins deux éléments compatibles, saisissez un nom explicite et choisissez Grouper.\nSélectionnez le groupe et utilisez Déplacer vers puis Réaffecter pour l’imbriquer dans un autre groupe de même portée. Examinez la confirmation éventuelle de l’ordre de dessin.\nUtilisez l’œil et le cadenas pour la visibilité et la protection des modifications. L’état d’un groupe affecte ses descendants ; déverrouillez d’abord le groupe parent.\nMasquer du contenu l’exclut du PDF sans le supprimer. Masquer un panneau via Affichage ne change que l’espace de travail. Vérifiez l’aperçu PDF.\nDéplacez le groupe sélectionné ou transformez-le avec un pourcentage et un angle. Certaines sélections ne permettent pas cette transformation ; lisez les avertissements concernant les éléments interactifs ou en flux.\nDissocier conserve les éléments ; Supprimer le groupe supprime aussi son contenu. Utilisez Annuler ou Rétablir et contrôlez le résultat."
+        },
+        {
+          "title": "Règles, repères et alignement",
+          "body": "Les règles se rapportent à la page et utilisent l’unité du document. Le zoom change l’affichage, pas les dimensions enregistrées. Les repères appartiennent à chaque page et ne sont pas tracés dans le PDF.",
+          "instructions": "Affichez les repères via Affichage. Glissez depuis une règle vers la page puis relâchez à la position voulue.\nVous pouvez aussi ouvrir Repères dans les propriétés de page et ajouter un repère horizontal ou vertical.\nSaisissez une position exacte dans l’unité affichée. Entrée ou la sortie du champ valide ; Échap annule la saisie.\nVerrouillez un repère pour éviter un déplacement accidentel. Déverrouillez-le avant de le déplacer ou de le supprimer.\nSupprimez un repère déverrouillé avec son action de suppression ou en le déposant hors de la page. Échap annule un glissement en cours.\nActivez l’alignement intelligent via Affichage. Alt suspend l’alignement pendant le glissement. La grille et son alignement se règlent séparément dans les paramètres de page ; vérifiez les valeurs finales dans les propriétés."
+        }
+      ]
+    },
+    "elements": {
+      "summary": "Choisissez les éléments selon leur usage et vérifiez leurs propriétés et formats de sortie.",
+      "parts": [
+        {
+          "title": "Choisir un élément",
+          "body": "Textes, tableaux, images, champs de formulaire et formes ont des propriétés distinctes. La référence utilise le même catalogue que l’application."
+        },
+        {
+          "title": "Modifier les propriétés",
+          "body": "Position et dimensions règlent le placement. Contenu, style et liaisons de données complètent l’élément. Les noms techniques type, style et binding restent inchangés."
+        },
+        {
+          "title": "Vérifier la sortie",
+          "body": "La matrice décrit les capacités des moteurs de rendu, pas les droits du compte. Les exemples JSON et les extraits C# disponibles figurent dans la vue détaillée de l’élément."
+        }
+      ]
+    },
+    "data-binding": {
+      "summary": "Associez un modèle à des données pour réutiliser le contenu et produire des documents dynamiques.",
+      "parts": [
+        {
+          "title": "Associer les champs",
+          "body": "Utilisez des chemins de données pour les champs et les liaisons. Vérifiez les valeurs avec un petit jeu d’essai et prévoyez les champs manquants."
+        },
+        {
+          "title": "Expressions et répétitions",
+          "body": "Les expressions calculent le contenu ; les répétitions parcourent des listes. Gardez les calculs lisibles et testez les listes vides et les valeurs absentes."
+        },
+        {
+          "title": "Produire avec les données",
+          "body": "Suivez le parcours de rendu documenté avec modèle et données. Vérifiez le document produit, au-delà du JSON. Les exemples expliquent champs, formats et langues."
+        }
+      ]
+    },
+    "import-export": {
+      "summary": "L’import crée du contenu modifiable ; l’export produit un fichier de sortie. Le projet sert à reprendre le travail.",
+      "parts": [
+        {
+          "title": "Compte, rôle et disponibilité",
+          "body": "Les capacités du compte, le rôle attribué, les fonctions déployées et la licence native requise sont contrôlés séparément. Une liste de formats ou une notice n’active pas une action.",
+          "instructions": "Un compte individuel peut en principe créer/modifier/imprimer des documents, créer/versionner/publier des modèles, modifier/exécuter son code et utiliser API et comptes de service. Le droit de rôle reste nécessaire.\nLes droits d’entreprise dépendent de l’organisation ; une licence personnelle appartient à l’utilisateur individuel. Vérifiez l’espace actif et le rôle attribué.\nUn rôle plus large ne contourne pas un refus du compte. Un compte d’entreprise ne reçoit pas une autorisation générale de migration : capacité et fournisseur restent distincts.\nAutorisé ne signifie pas implémenté : l’import HTML/XML est autorisé par la politique, mais pas encore implémenté. Utilisez les actions réellement proposées."
+        },
+        {
+          "title": "Vérifier les droits des formats",
+          "body": "Ces règles décrivent la politique des comptes pendant la phase gratuite, pas la liste complète des moteurs disponibles ni une fidélité identique des formats.",
+          "instructions": "Imports individuels autorisés : DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX et Markdown. PDF, SVG, images, analyse d’image et OCR sont interdits aux comptes individuels.\nExports individuels autorisés : PDF, DOCX, ODT et XLSX. Les exports PPTX, HTML, XML, Markdown, CSV, TSV, SVG et PNG/JPEG/TIFF sont interdits.\nL’export JSON et certaines lectures/inspections de confiance PDF, signatures, masquage, conformité et factures électroniques restent indécis pour les particuliers. Ce statut ne donne aucun droit.\nL’import et l’export XLS restent reportés pour les deux types de compte. Un composant technique existant ou une ancienne liste ne change pas cette politique."
+        },
+        {
+          "title": "Distinguer projet et sortie",
+          "body": "Enregistrer le projet télécharge un fichier modifiable ; l’état d’enregistrement concerne le stockage dans votre compte. L’export PDF crée un fichier de sortie distinct. L’export JSON télécharge localement les données techniques du document. Les capacités du compte et les droits déterminent les actions autorisées."
+        }
+      ]
+    },
+    "document-ops": {
+      "summary": "Modifiez le contenu ou appliquez une opération adaptée au format et à vos droits.",
+      "parts": [
+        {
+          "title": "Enregistrer et résoudre les conflits",
+          "body": "Lorsque l’automatisme est actif, le brouillon visuel est enregistré dans votre compte après environ deux secondes sans modification. Cet état ne concerne pas un fichier de projet téléchargé.",
+          "instructions": "Contrôlez l’état après modification. Si l’automatisme est désactivé, utilisez l’enregistrement manuel et attendez la confirmation.\nUn état hors ligne, en échec ou en conflit ne confirme pas la sauvegarde du travail actuel sur le serveur. Conservez-le avec la sauvegarde locale proposée avant de fermer.\nUn conflit HTTP 409 signale un brouillon serveur plus récent. Le recharger remplace le travail local : sauvegardez-le d’abord ou utilisez Enregistrer comme nouveau.\nL’enregistrement automatique ne publie pas volontairement le document. Conservez au besoin un projet PVADP ; export PDF et sauvegarde locale sont des actions distinctes."
+        },
+        {
+          "title": "Créer une version et publier",
+          "body": "Une version conserve un instantané du brouillon. Publier est une action distincte, soumise à autorisation, qui référence une version publiée.",
+          "instructions": "Attendez l’état Enregistré. Ouvrez le menu des actions de l’éditeur visuel ; version et publication exigent un document enregistré.\nChoisissez Créer une version pour figer un état. Si le contenu correspond déjà à la version actuelle, celle-ci peut être réutilisée.\nPubliez seulement un état vérifié. L’action publie le brouillon enregistré en créant ou réutilisant une version ; elle ne rend pas public un fichier de projet local.\nEn cas de conflit, sauvegardez les modifications locales avant de recharger. Examinez le nouvel état puis répétez volontairement l’action voulue."
+        },
+        {
+          "title": "Inspection PDF et facturation électronique",
+          "body": "Signature, application du masquage, conversion de conformité et création/validation de factures électroniques sont interdites aux comptes individuels. Les autres droits de lecture sont distincts ; les entreprises ont aussi besoin des rôles et fonctions déployées.",
+          "instructions": "Ouvrez la zone de confiance du lecteur PDF pour les inspections proposées. Intégrité de signature, confiance du certificat et révocation sont distinctes ; une clé de licence fabricant n’est pas un certificat personnel de signature PDF.\nMarquage, contrôle préalable, application et vérification du masquage sont des étapes distinctes. Une marque visible ne supprime pas le contenu. Examinez les blocages et le résultat vérifié.\nPour PDF/A, vérifiez le profil et les limites de validation/conversion. Les métadonnées PDF/UA ne prouvent pas l’accessibilité ; validation indépendante et contrôles manuels restent nécessaires.\nOuvrez Factures électroniques dans l’espace PDF. Choisissez norme/version, saisissez la facture et examinez les diagnostics. Structure, règles métier et conformité officielle sont distinctes ; contrôlez XML et PDF."
+        }
+      ]
+    },
+    "migrations": {
+      "summary": "Reprenez du code ou des définitions de rapports avec un fournisseur adapté, puis contrôlez le résultat.",
+      "parts": [
+        {
+          "title": "Choisir la source et le fournisseur",
+          "body": "Distinguez code PDF, code tableur et rapports. Choisissez selon la bibliothèque ou le format d’origine ; toutes les constructions ne sont pas migrées sans perte."
+        },
+        {
+          "title": "Demander une autorisation de migration",
+          "body": "La politique exige l’accord distinct d’un administrateur du fabricant pour chaque capacité et fournisseur de migration. Un rôle dans l’organisation ne suffit pas.",
+          "instructions": "Ouvrez le domaine adapté : code PDF, lecteur, designer/rapports ou code Tableur. Vérifiez le fournisseur et l’espace actif.\nSi la demande est disponible, saisissez une courte justification pour cette combinaison précise. pending signifie en attente, pas autorisé.\nConsultez le statut et la note : approved signifie accepté, declined refusé et cancelled retiré. Vous pouvez retirer votre propre demande en attente.\nL’accord exige toujours les rôles, la durée et les droits signés applicables. Il ne couvre pas automatiquement les autres fournisseurs ; comparez les diagnostics à la source."
+        },
+        {
+          "title": "Traiter les constats",
+          "body": "Lisez les diagnostics liés aux sources. Comparez le résultat à l’original et testez des données représentatives. Corrigez manuellement les constructions non prises en charge."
+        }
+      ]
+    },
+    "word-features": {
+      "summary": "DOCX dispose de fonctions propres. Vérifiez leur prise en charge dans le format d’export choisi.",
+      "parts": [
+        {
+          "title": "Structure et mise en forme",
+          "body": "Styles nommés, sections et propriétés décrivent la structure. Utilisez les propriétés adaptées plutôt que des substituts purement visuels."
+        },
+        {
+          "title": "Contenu avancé",
+          "body": "Notes, signets, commentaires et contrôles de contenu possèdent leurs propres champs. La référence décrit le modèle ; les formats de sortie ne conservent pas tous la même sémantique."
+        },
+        {
+          "title": "Contrôler le résultat",
+          "body": "Ouvrez le DOCX exporté dans l’application cible. Vérifiez pagination, champs et protection. Suivi des modifications et protection ne remplacent pas une signature numérique."
+        }
+      ]
+    },
+    "json-schema": {
+      "summary": "Le JSON décrit pages, éléments et réglages. Le schéma aide à vérifier sa structure avant traitement.",
+      "parts": [
+        {
+          "title": "Comprendre la structure",
+          "body": "Un modèle contient pages, éléments et éventuellement contenus communs et réglages de page. Respectez les noms canoniques ; une syntaxe JSON valide ne suffit pas."
+        },
+        {
+          "title": "Utiliser le schéma",
+          "body": "Vérifiez propriétés et types avec le schéma publié. Des valeurs inconnues ou contradictoires peuvent nécessiter une validation supplémentaire."
+        },
+        {
+          "title": "Tester le document",
+          "body": "Validez et produisez le document par le parcours prévu. Comparez aperçu et sortie ; le schéma ne remplace ni contrôle du contenu ni contrôle visuel."
+        }
+      ]
+    },
+    "csharp-models": {
+      "summary": "Les modèles C# représentent le document sous forme de données typées. Les identifiants suivent les contrats correspondants.",
+      "parts": [
+        {
+          "title": "Choisir le modèle",
+          "body": "Utilisez les contrats actuels de modèle, page et élément. Les anciens exemples ne couvrent pas nécessairement toutes les nouvelles propriétés optionnelles."
+        },
+        {
+          "title": "Associer le JSON",
+          "body": "Respectez la sérialisation configurée et la correspondance des propriétés C# et JSON. Préservez les informations nécessaires à la lecture comme à l’écriture."
+        },
+        {
+          "title": "Vérifier le comportement",
+          "body": "Testez un aller-retour avec éléments et réglages représentatifs. Vérifiez ensuite le rendu ; désérialiser correctement ne garantit pas une sortie identique."
+        }
+      ]
+    },
+    "csharp-examples": {
+      "summary": "Les exemples illustrent la création, la lecture et le rendu de modèles en C#.",
+      "parts": [
+        {
+          "title": "Préparer l’exemple",
+          "body": "Choisissez selon votre API ou bibliothèque. Vérifiez les versions de paquets et les licences requises ; la documentation ne fournit pas de clés de production."
+        },
+        {
+          "title": "Traiter le modèle",
+          "body": "Lisez un modèle existant ou créez pages et éléments. Utilisez des identifiants uniques et vérifiez les propriétés nécessaires."
+        },
+        {
+          "title": "Contrôler la sortie",
+          "body": "Sérialisez ou produisez par le parcours prévu. Utilisez de petites données synthétiques et comparez les résultats. Adaptez les anciens appels au contrat actuel."
+        }
+      ]
+    },
+    "json-to-csharp": {
+      "summary": "La vue Code du Designer visuel est en lecture seule. Utilisez son action explicite de modification pour ouvrir l’espace Code d’un document enregistré dans votre compte.",
+      "parts": [
+        {
+          "title": "Espace Code et brouillons indépendants",
+          "body": "La vue Code du Designer visuel est en lecture seule. Utilisez son action explicite de modification pour ouvrir l’espace Code d’un document enregistré dans votre compte.",
+          "instructions": "Attendez l’enregistrement du document visuel puis ouvrez l’espace Code modifiable. La simple vue du code ne modifie pas les sources.\nChoisissez JSON, C# Model, C# PDF ou FromBase64String. Chaque variante a son brouillon ; changer d’onglet ne convertit rien.\nL’enregistrement automatique du code conserve uniquement la variante active après une pause. Il ne l’applique pas au document visuel.\nUtilisez Valider pour les diagnostics. JSON alimente directement l’aperçu ; C# et FromBase64String exigent Exécuter. Relancez après modification des sources."
+        },
+        {
+          "title": "Convertir et vérifier le résultat",
+          "body": "Convertir produit un brouillon cible proposé. Fidélité du document et conservation de la structure source sont deux résultats distincts.",
+          "instructions": "Validez ou exécutez la source active avec des entrées reproductibles. Choisissez la variante cible et Convertir.\nLisez les diagnostics et comparez ajouts, modifications et suppressions. Un document exact ne garantit pas la conservation des commentaires, variables ou boucles.\nExaminez séparément documentFidelity et sourcePreservation. reviewRequired demande une vérification ; unsupported ne permet pas une application sûre.\nAcceptez le brouillon généré seulement après examen. Changer d’onglet ou afficher un résultat ne remplace ni les autres brouillons ni le document visuel."
+        },
+        {
+          "title": "Appliquer le code vérifié au Designer",
+          "body": "Appliquer au Designer compare le brouillon actif au dernier document visuel enregistré. La confirmation remplace exactement l’état examiné, sans fusion automatique.",
+          "instructions": "Laissez réussir l’enregistrement visuel en attente. Réexécutez le code C# ou FromBase64String modifié puis lancez la comparaison.\nExaminez pages, mise en page, champs, éléments et les deux documents complets. Vérifiez la révision de base du workspace et celle du modèle examiné.\nConfirmez le remplacement explicite seulement pour le résultat examiné. Annuler conserve les brouillons. Une application réussie met à jour modèle et workspace ensemble.\nHTTP 409 ou un résultat d’exécution différent invalide la comparaison. Conservez vos sources avant de recharger et comparez à nouveau ; les changements d’une autre session ne sont pas fusionnés automatiquement."
+        }
+      ]
+    },
+    "rest-api": {
+      "summary": "L’API traite documents et modèles via des points de terminaison définis. Authentification et autorisations restent nécessaires.",
+      "parts": [
+        {
+          "title": "Préparer l’appel",
+          "body": "Dans Designer, les appels utilisent la même origine, la session connectée et un jeton CSRF pour les mutations. GET /api/pvad/v1/auth/csrf fournit le jeton sans ouvrir de session. Un compte de service ne remplace pas une session Designer sur les points d’accès qui l’exigent explicitement."
+        },
+        {
+          "title": "Respecter le contrat",
+          "body": "Rendu direct : POST /api/pvad/templates/render-design avec le document dans le corps. Modèle enregistré : POST /api/pvad/templates/render?templateId=… avec les données dans le corps. Asynchrone : render/async avec templateId et payload dans le corps. Export général : POST /api/pvad/export?format=pdf avec le document dans le corps."
+        },
+        {
+          "title": "Gérer les erreurs",
+          "body": "Vérifiez d’abord le statut HTTP et Content-Type. Authentification ou droits manquants, données invalides, conflits de révision et erreurs de traitement ont des causes différentes. Une réponse d’erreur n’est pas un PDF ; sa structure varie selon le point d’accès. Ne répétez pas une mutation sans vérifier son résultat."
+        }
+      ]
+    },
+    "ai-codegen": {
+      "summary": "L’IA peut aider à rédiger du JSON ou du C#. Vérifiez le résultat comme tout autre modèle.",
+      "parts": [
+        {
+          "title": "Définir la cible",
+          "body": "Distinguez JSON de modèle et code C# exécutable. Utilisez schéma, catalogue et exemples correspondant à la sortie souhaitée."
+        },
+        {
+          "title": "Valider le résultat",
+          "body": "Vérifiez structure, propriétés et liaisons. Le code et le contenu générés peuvent contenir des erreurs et doivent être contrôlés avant utilisation."
+        },
+        {
+          "title": "Exécuter avec contrôle",
+          "body": "Utilisez le parcours d’exécution prévu et les droits adaptés. Travaillez avec des données d’essai, contrôlez la sortie et refusez les secrets ou appels externes inconnus."
+        }
+      ]
+    },
+    "spreadsheets": {
+      "summary": "Le tableur existant utilise des classeurs et feuilles. Sa refonte visuelle reste reportée séparément.",
+      "parts": [
+        {
+          "title": "Modifier le classeur",
+          "body": "Un classeur contient des feuilles avec cellules, formules et mise en forme. Vérifiez la feuille active et la sélection avant modification."
+        },
+        {
+          "title": "Calculer et échanger",
+          "body": "Les formules peuvent être calculées dans l’éditeur ou sur le serveur. Fonctions et formats diffèrent ; contrôlez diagnostics et valeurs calculées."
+        },
+        {
+          "title": "Vérifier projet et sortie",
+          "body": "Conservez un projet PVADS modifiable et contrôlez les exports dans l’application cible. La décision sur l’ancien format XLS reste reportée ; aucune nouvelle prise en charge n’est promise."
+        }
+      ]
+    },
+    "documentation-map": {
+      "summary": "Trouvez la source adaptée à l’utilisation, aux contrats de données et aux extensions techniques.",
+      "parts": [
+        {
+          "title": "Consulter les guides",
+          "body": "La documentation intégrée explique les parcours du Designer. Utilisez thèmes, sommaire et articles associés pour trouver les instructions utiles."
+        },
+        {
+          "title": "Utiliser les sources techniques",
+          "body": "Schémas, contrats API et documents du dépôt complètent les guides. Vérifiez leur correspondance avec la version du produit utilisée."
+        },
+        {
+          "title": "Renouveler une licence et l’utiliser hors ligne",
+          "body": "Gratuit ne signifie pas sans licence. La licence native gratuite a une durée signée de trois mois calendaires sans délai de grâce. Cela ne fixe pas de date de passage payant.",
+          "instructions": "Ouvrez les licences du compte et les détails de la licence native. Vérifiez titulaire, produits, droits et échéance. Une émission en attente ou à vérifier n’est pas une licence active.\nSi le renouvellement gratuit est proposé et activé, renouvelez à partir de la date affichée. Téléchargez le nouveau fichier ; l’ancien ne se renouvelle pas seul.\nChargez le nouveau fichier via la fonction de licence de l’application native. Les droits signés déterminent son périmètre ; le renouvellement n’ajoute ni fonctions ni fournisseurs.\nL’application native peut vérifier localement signature et durée. Tout nouveau traitement sous licence est bloqué à l’échéance sans grâce ; renouvellement et téléchargement nécessitent l’émission en ligne. Le Designer web ne devient pas utilisable hors ligne et les clés privées du fabricant ne sont pas remises aux utilisateurs."
+        }
+      ]
+    }
+  },
+  "article": {
+    "referenceTitle": "Référence technique détaillée",
+    "referenceNote": "La référence technique anglaise complète le guide. Certains exemples sont des fragments abrégés ou du JSON avec commentaires ; complétez-les et validez-les avant utilisation. Tous les exemples SDK ou de formats n’ont pas été exécutés de bout en bout.",
+    "previous": "Article précédent",
+    "next": "Article suivant",
+    "related": "Rubriques associées",
+    "handbookLink": "Lire le guide complet du manuel",
+    "handbookContext": "Les procédures et les exemples complets figurent dans le manuel. Les détails techniques se trouvent dans la référence ci-dessous.",
+    "handbookDescription": "Guide pas à pas avec des exemples",
+    "handbookOpen": "Ouvrir le guide",
+    "handbookOpenNewTab": "Ouvrir le guide : {{title}} (nouvel onglet)"
+  },
+  "examples": {
+    "catalog": "Catalogue des éléments",
+    "choose": "Choisissez un élément pour consulter propriétés et exemples.",
+    "views": "Vues de l’exemple",
+    "open": "Ouvrir dans Designer",
+    "openDenied": "L’ouverture nécessite l’accès PDF et les droits de création et de modification.",
+    "previewDenied": "L’aperçu PDF nécessite le droit d’exporter en PDF.",
+    "previewFailed": "Impossible de créer l’aperçu PDF. Réessayez.",
+    "cancelPreview": "Annuler l’aperçu",
+    "copyFailed": "Échec de la copie. Sélectionnez le code et copiez-le manuellement.",
+    "miniatureNote": "Illustration simplifiée. Vérifiez la sortie réelle avec l’aperçu PDF.",
+    "propertiesNote": "Les noms techniques et les descriptions du catalogue commun sont en anglais.",
+    "snippetNote": "Extrait C# : page ou document, les paquets et les fichiers requis doivent exister dans le projet appelant.",
+    "replaceTitle": "Remplacer le document actuel ?",
+    "replaceDescription": "« {{name}} » est déjà ouvert. Enregistrez votre travail avant de le remplacer. Annuler conserve le document inchangé.",
+    "cancel": "Annuler",
+    "replace": "Ouvrir l’exemple",
+    "tabs": {
+      "designer": "Designer",
+      "properties": "Propriétés",
+      "json": "JSON",
+      "csharp": "C#"
+    },
+    "categories": {
+      "text": "Texte",
+      "form": "Formulaires",
+      "visual": "Visuel",
+      "layout": "Formes et mise en page",
+      "document": "Document"
+    }
+  },
+  "search": {
+    "title": "Rechercher dans la documentation",
+    "open": "Rechercher dans la documentation",
+    "input": "Terme recherché",
+    "placeholder": "Rechercher des articles, éléments ou propriétés…",
+    "clear": "Effacer la recherche",
+    "filter": "Périmètre",
+    "count": "Résultats : {{count}}",
+    "empty": "Saisissez un terme.",
+    "noResults": "Aucun résultat. Essayez un terme plus court ou un nom de propriété technique.",
+    "results": "Résultats de recherche",
+    "more": "Plus de résultats",
+    "keyboard": "↑ ↓ sélectionner · Entrée ouvrir · Échap fermer. / ouvre cette recherche ; Ctrl/⌘ K reste réservé aux commandes globales.",
+    "propertySnippet": "Propriété {{property}} de l’élément {{element}}.",
+    "kinds": {
+      "all": "Tout",
+      "article": "Articles",
+      "section": "Sections",
+      "element": "Éléments",
+      "property": "Propriétés",
+      "reference": "Référence technique"
+    }
+  },
+  "workflowLinks": {
+    "title": "Ouvrir l’espace adapté",
+    "viewer": "Lecteur PDF et inspections",
+    "einvoice": "Factures électroniques",
+    "migrations": "Vue des migrations",
+    "licenses": "Licences du compte"
+  },
+  "compactReference": {
+    "quick-start": "Le JSON décrit les pages et éléments. PVADP est le projet modifiable ; PDF est le résultat.",
+    "documentation-map": "Schémas, DTO et contrats API sont les sources techniques. Licence native et connexion web sont distinctes.",
+    "editor-overview": "Position, taille, arbre des calques, groupes et repères enregistrés appartiennent au modèle du document.",
+    "elements": "Types, propriétés et formats figurent dans le catalogue. Chaque élément ne peut pas contenir des enfants.",
+    "document-ops": "État de sauvegarde et révision sont distincts. La vérification des signatures PDF est distincte des licences natives.",
+    "word-features": "Champs DOCX, styles et propriétés ont des contrats propres au format.",
+    "data-binding": "Chemins de liaison, expressions et répétitions utilisent les données ; les diagnostics font partie du résultat.",
+    "import-export": "Les clés de format et droits du compte déterminent les sorties. PVADP et PVADS sont des projets modifiables.",
+    "spreadsheets": "Classeurs, feuilles, valeurs des cellules et formules constituent le modèle de tableur.",
+    "migrations": "Identifiant du fournisseur, état de réalisation et autorisation administrateur sont distincts.",
+    "csharp-examples": "Les extraits illustrent des contrats ; les scénarios complets nécessitent des preuves d’exécution.",
+    "json-to-csharp": "JSON, C# Model, C# PDF et FromBase64String sont des variantes distinctes. Comparaison et application sont séparées.",
+    "ai-codegen": "Les schémas et ressources lisibles par machine décrivent les entrées. Le code généré doit être validé et vérifié."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "topicId": "saving-versions-and-pdf-workflows",
+  "locale": "en",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/en/docs.json",
+    "pointer": "/articles/document-ops",
+    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+  },
+  "handbook": {
+    "summary": "Edit content or apply a document operation. Choose an operation that matches the format and your permissions.",
+    "parts": [
+      {
+        "title": "Save drafts and resolve conflicts",
+        "body": "When enabled, visual autosave stores the draft in your account after about two seconds without edits. Its status does not refer to a downloaded project file.",
+        "instructions": "Check the save status after editing. When automatic saving is off, use the manual save action and wait for confirmation.\nOffline, failed or conflict status means the current work is not reliably saved on the server. Preserve it with the offered local backup before closing.\nA conflict (HTTP 409) means a newer server draft exists. Reloading the server draft replaces local work; back it up first or use Save as new for a separate document.\nAutosave does not deliberately publish a document. Save a native PVADP project when needed; PDF export and local backup are separate actions."
+      },
+      {
+        "title": "Create versions and publish",
+        "body": "A saved version captures a draft snapshot. Publishing is a separate permission-controlled action that points to a published version.",
+        "instructions": "Wait for Saved. Open the visual editor actions menu; version and publication actions require a saved document.\nChoose Create version for a fixed snapshot. If the same content already matches the current version, the application may reuse it.\nPublish only reviewed work. The action publishes the current saved draft, creating or reusing a version; it does not make a local project file public.\nOn a revision conflict, do not reload without preserving work or retry blindly. Back up local edits, review the newer state and deliberately repeat the intended action."
+      },
+      {
+        "title": "PDF inspection and electronic invoicing",
+        "body": "Signing, applying redaction, compliance conversion and creating/validating e-invoices are denied for individuals. Other read/inspection rights require separate checking; company accounts also need applicable roles and deployed features.",
+        "instructions": "Open the PDF Viewer trust area for available inspections. Signature integrity, certificate trust and revocation are separate outcomes; a manufacturer license key is not a personal PDF signing certificate.\nRedaction marking, preflight, application and verification are separate steps. A visible mark does not remove content. Review blocking findings and inspect the verified result.\nFor PDF/A, check the exact profile and validation/conversion limitations. PDF/UA metadata does not prove accessibility; independent validation and manual checks are required.\nOpen Electronic invoices in the PDF workspace. Select the standard/version, enter the invoice and review diagnostics. Structural recognition, business validation and official conformance are separate outcomes; inspect XML and PDF."
+      }
+    ]
+  }
+}

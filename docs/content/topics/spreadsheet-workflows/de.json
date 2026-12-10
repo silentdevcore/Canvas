@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "spreadsheet-workflows",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/spreadsheets",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Die bestehende Tabellenfunktion arbeitet mit Arbeitsmappen und einzelnen Blättern. Das Spreadsheet-Redesign ist separat zurückgestellt.",
+    "parts": [
+      {
+        "title": "Arbeitsmappe bearbeiten",
+        "body": "Eine Arbeitsmappe enthält Blätter mit Zellen, Formeln und Formatierung. Prüfe aktives Blatt und Auswahlbereich vor Änderungen."
+      },
+      {
+        "title": "Berechnung und Austausch",
+        "body": "Formeln können im Editor und über den Server berechnet werden. Unterstützte Funktionen und Dateiformate unterscheiden sich; prüfe Importhinweise und berechnete Ergebnisse."
+      },
+      {
+        "title": "Projekt und Ausgabe prüfen",
+        "body": "Bewahre eine bearbeitbare PVADS-Projektdatei auf und prüfe exportierte Dateien in der Zielanwendung. Die Entscheidung zum alten XLS-Format bleibt zurückgestellt; neue Unterstützung wird hier nicht zugesagt."
+      }
+    ]
+  }
+}

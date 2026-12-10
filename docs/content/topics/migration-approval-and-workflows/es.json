@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "migration-approval-and-workflows",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/migrations",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "Incorpora código o informes con un proveedor adecuado y revisa los resultados.",
+    "parts": [
+      {
+        "title": "Elegir origen y proveedor",
+        "body": "Distingue código PDF, código de hojas de cálculo e informes. Elige según la biblioteca o formato original; no toda construcción se migra sin pérdidas."
+      },
+      {
+        "title": "Solicitar aprobación de migración",
+        "body": "La política exige aprobación específica de un administrador del fabricante por capacidad y proveedor de migración. Un rol de organización no basta.",
+        "instructions": "Abre el área adecuada: código PDF, visor, diseñador/informes o código de hojas de cálculo. Comprueba proveedor y espacio activo.\nSi se ofrece la solicitud, envía una justificación breve para esa combinación. pending significa pendiente, no aprobado.\nRevisa estado y nota: approved es aprobado, declined rechazado y cancelled retirado. Puedes retirar tu propia solicitud pendiente.\nLa aprobación sigue exigiendo roles, vigencia y derechos firmados aplicables. No cubre automáticamente otros proveedores; compara los diagnósticos con la fuente."
+      },
+      {
+        "title": "Resolver hallazgos",
+        "body": "Lee diagnósticos vinculados al origen. Compara con el original y prueba datos representativos. Las construcciones no compatibles requieren cambios manuales."
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "topicId": "orientation-and-licenses",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/documentation-map",
+    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+  },
+  "handbook": {
+    "summary": "Trouvez la source adaptée à l’utilisation, aux contrats de données et aux extensions techniques.",
+    "parts": [
+      {
+        "title": "Consulter les guides",
+        "body": "La documentation intégrée explique les parcours du Designer. Utilisez thèmes, sommaire et articles associés pour trouver les instructions utiles."
+      },
+      {
+        "title": "Utiliser les sources techniques",
+        "body": "Schémas, contrats API et documents du dépôt complètent les guides. Vérifiez leur correspondance avec la version du produit utilisée."
+      },
+      {
+        "title": "Renouveler une licence et l’utiliser hors ligne",
+        "body": "Gratuit ne signifie pas sans licence. La licence native gratuite a une durée signée de trois mois calendaires sans délai de grâce. Cela ne fixe pas de date de passage payant.",
+        "instructions": "Ouvrez les licences du compte et les détails de la licence native. Vérifiez titulaire, produits, droits et échéance. Une émission en attente ou à vérifier n’est pas une licence active.\nSi le renouvellement gratuit est proposé et activé, renouvelez à partir de la date affichée. Téléchargez le nouveau fichier ; l’ancien ne se renouvelle pas seul.\nChargez le nouveau fichier via la fonction de licence de l’application native. Les droits signés déterminent son périmètre ; le renouvellement n’ajoute ni fonctions ni fournisseurs.\nL’application native peut vérifier localement signature et durée. Tout nouveau traitement sous licence est bloqué à l’échéance sans grâce ; renouvellement et téléchargement nécessitent l’émission en ligne. Le Designer web ne devient pas utilisable hors ligne et les clés privées du fabricant ne sont pas remises aux utilisateurs."
+      }
+    ]
+  }
+}

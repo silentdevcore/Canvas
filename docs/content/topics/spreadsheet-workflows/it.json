@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "spreadsheet-workflows",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/spreadsheets",
+    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+  },
+  "handbook": {
+    "summary": "La funzione esistente lavora con cartelle e fogli. Il suo restyling resta rinviato separatamente.",
+    "parts": [
+      {
+        "title": "Modificare la cartella",
+        "body": "Una cartella contiene fogli con celle, formule e formattazione. Verifica foglio attivo e selezione prima delle modifiche."
+      },
+      {
+        "title": "Calcolare e scambiare",
+        "body": "Le formule vengono calcolate nell’editor o sul server. Funzioni e formati differiscono; controlla diagnostica e risultati."
+      },
+      {
+        "title": "Verificare progetto e output",
+        "body": "Conserva un progetto PVADS modificabile e controlla gli export nell’applicazione di destinazione. La decisione su XLS resta rinviata; non si promette nuovo supporto."
+      }
+    ]
+  }
+}

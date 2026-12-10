@@ -1,0 +1,1914 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Example classification and reproducible verification scope; not a blanket SDK conformance claim.",
+  "examples": [
+    {
+      "id": "editor-overview:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "editor-overview",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "document-ops:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "document-ops",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "document-ops:reference-code:2",
+      "kind": "technical-snippet",
+      "topic": "document-ops",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "document-ops:reference-code:3",
+      "kind": "technical-snippet",
+      "topic": "document-ops",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "document-ops:reference-code:4",
+      "kind": "technical-snippet",
+      "topic": "document-ops",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:2",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:3",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:4",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:5",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:6",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:7",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "word-features:reference-code:8",
+      "kind": "technical-snippet",
+      "topic": "word-features",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:2",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:3",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:4",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:5",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:6",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "data-binding:reference-code:7",
+      "kind": "technical-snippet",
+      "topic": "data-binding",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "migrations:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "migrations",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "json-schema:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "json-schema",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "csharp-models:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "csharp-models",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "csharp-examples:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "csharp-examples",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "csharp-examples:reference-code:2",
+      "kind": "technical-snippet",
+      "topic": "csharp-examples",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "csharp-examples:reference-code:3",
+      "kind": "technical-snippet",
+      "topic": "csharp-examples",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "csharp-examples:reference-code:4",
+      "kind": "technical-snippet",
+      "topic": "csharp-examples",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "csharp-examples:reference-code:5",
+      "kind": "technical-snippet",
+      "topic": "csharp-examples",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "json-to-csharp:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "json-to-csharp",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "rest-api:reference-code:1",
+      "kind": "technical-snippet",
+      "topic": "rest-api",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "rest-api:reference-code:2",
+      "kind": "technical-snippet",
+      "topic": "rest-api",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "rest-api:reference-code:3",
+      "kind": "technical-snippet",
+      "topic": "rest-api",
+      "execution": "scope-specific-not-all-snippets-executed",
+      "requirements": [
+        "Current contracts and format-specific prerequisites; see reference context."
+      ],
+      "check": "node --test tools/documentation/designer-api-examples.test.mjs",
+      "notProven": [
+        "Full scenario execution for every snippet"
+      ]
+    },
+    {
+      "id": "element:text:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:richtext:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:date:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:pagenumber:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:number:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:toc:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:footnote:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:endnote:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:field:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:textarea:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:checkbox:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:radio:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:dropdown:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:optionlist:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:button:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:signature:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:image:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:qrcode:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:barcode:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:chart:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:shape:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:rect:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:circle:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:line:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:arrow:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:draw:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:table:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:subsection:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:area:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:highlight:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:checkmark:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:watermark:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:note:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:link:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:bookmark:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:comment:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:contentcontrol:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "element:pageboundary:example",
+      "kind": "compact-element-example",
+      "topic": "elements",
+      "execution": "reference-fixture-not-a-complete-demo",
+      "requirements": [
+        "Designer access and relevant preview/export capabilities for interactive output"
+      ],
+      "check": "npm test --prefix pvad-designer -- --runInBand src/__tests__/docsExamples.test.tsx",
+      "notProven": [
+        "Complete workflow or format fidelity for every renderer"
+      ]
+    },
+    {
+      "id": "editorDocs:2:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:2:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:2:example:3",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:3:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:3:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:4:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:4:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:6:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:6:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:9:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:9:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:10:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:10:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:3",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:4",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:5",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:6",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:7",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:11:example:8",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:12:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:12:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:12:example:3",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:12:example:4",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:12:example:5",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:3",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:4",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:5",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:6",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:7",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:13:example:8",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:15:example:1",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "editorDocs:15:example:2",
+      "kind": "public-inline-example",
+      "topic": "editorDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "code-sdk:document-setup-and-save",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:text",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:image",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:table",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:chart",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:barcode-and-qr",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:form-field",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:line-and-shape",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:watermark",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:colors-fonts-and-strokes",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:analysis-and-diagnostics",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:workbook-and-cells",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:cell-styling-and-columns",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:formula-and-layout",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:import-export-and-save",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:validate-calculate-and-sort",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:rows-fill-and-design-conversion",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:page-settings-and-metadata",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:document-encryption-and-protection",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:localized-template-properties",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:rtl-and-ltr-text-direction",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "code-sdk:bound-elements-and-repeated-rows",
+      "kind": "browser-parser-preview",
+      "topic": "code-path",
+      "execution": "parser-executed-not-sdk-executed",
+      "requirements": [
+        "Browser with JavaScript; no native license or login for this parser"
+      ],
+      "check": "node --test tools/documentation/playground-examples.test.mjs",
+      "notProven": [
+        "C# compilation or native SDK execution",
+        "Java and Python examples remain planned"
+      ]
+    },
+    {
+      "id": "exportSdkDocs:1:example:1",
+      "kind": "public-inline-example",
+      "topic": "exportSdkDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "exportSdkDocs:1:example:2",
+      "kind": "public-inline-example",
+      "topic": "exportSdkDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "exportSdkDocs:1:example:3",
+      "kind": "public-inline-example",
+      "topic": "exportSdkDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "exportSdkDocs:2:example:1",
+      "kind": "public-inline-example",
+      "topic": "exportSdkDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "exportSdkDocs:2:example:2",
+      "kind": "public-inline-example",
+      "topic": "exportSdkDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "exportSdkDocs:2:example:3",
+      "kind": "public-inline-example",
+      "topic": "exportSdkDocs",
+      "execution": "excerpt-not-a-complete-program",
+      "requirements": [
+        "Prerequisites and SDK context from the containing handbook chapter"
+      ],
+      "check": "Review against current technical contracts",
+      "notProven": [
+        "Execution of every excerpt as a complete program"
+      ]
+    },
+    {
+      "id": "demo:booking-receipt",
+      "kind": "javascript-data-mapping",
+      "topic": "#quickstarts",
+      "execution": "source-function-executed",
+      "requirements": [
+        "Node.js 22+ for reproduction; no account or native license needed for these local JavaScript mappings"
+      ],
+      "sourceAssets": [
+        "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+        "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+        "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+        "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json"
+      ],
+      "check": "node tools/documentation/run-demo-examples.mjs",
+      "notProven": [
+        "Real PDF generation, workbook IO, viewer integration or provider migration by these JavaScript functions"
+      ]
+    },
+    {
+      "id": "demo:master-detail-report",
+      "kind": "javascript-data-mapping",
+      "topic": "#data-binding-details",
+      "execution": "source-function-executed",
+      "requirements": [
+        "Node.js 22+ for reproduction; no account or native license needed for these local JavaScript mappings"
+      ],
+      "sourceAssets": [
+        "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+        "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+        "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+        "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json"
+      ],
+      "check": "node tools/documentation/run-demo-examples.mjs",
+      "notProven": [
+        "Real PDF generation, workbook IO, viewer integration or provider migration by these JavaScript functions"
+      ]
+    },
+    {
+      "id": "demo:chart-report",
+      "kind": "javascript-data-mapping",
+      "topic": "#chart-element",
+      "execution": "source-function-executed",
+      "requirements": [
+        "Node.js 22+ for reproduction; no account or native license needed for these local JavaScript mappings"
+      ],
+      "sourceAssets": [
+        "websites/PVAD.Demo/public/examples/chart-report/source.js",
+        "websites/PVAD.Demo/public/examples/chart-report/input.json",
+        "websites/PVAD.Demo/public/examples/chart-report/output.json",
+        "websites/PVAD.Demo/public/examples/chart-report/source-result.json"
+      ],
+      "check": "node tools/documentation/run-demo-examples.mjs",
+      "notProven": [
+        "Real PDF generation, workbook IO, viewer integration or provider migration by these JavaScript functions"
+      ]
+    },
+    {
+      "id": "demo:pdf-viewer-annotations-forms",
+      "kind": "javascript-data-mapping",
+      "topic": "#pdf-viewer-details",
+      "execution": "source-function-executed",
+      "requirements": [
+        "Node.js 22+ for reproduction; no account or native license needed for these local JavaScript mappings"
+      ],
+      "sourceAssets": [
+        "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+        "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+        "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+        "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json"
+      ],
+      "check": "node tools/documentation/run-demo-examples.mjs",
+      "notProven": [
+        "Real PDF generation, workbook IO, viewer integration or provider migration by these JavaScript functions"
+      ]
+    },
+    {
+      "id": "demo:spreadsheet-import-export",
+      "kind": "javascript-data-mapping",
+      "topic": "#spreadsheet-details",
+      "execution": "source-function-executed",
+      "requirements": [
+        "Node.js 22+ for reproduction; no account or native license needed for these local JavaScript mappings"
+      ],
+      "sourceAssets": [
+        "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+        "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+        "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+        "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json"
+      ],
+      "check": "node tools/documentation/run-demo-examples.mjs",
+      "notProven": [
+        "Real PDF generation, workbook IO, viewer integration or provider migration by these JavaScript functions"
+      ]
+    },
+    {
+      "id": "demo:provider-migration-examples",
+      "kind": "javascript-data-mapping",
+      "topic": "#migration-workflow",
+      "execution": "source-function-executed",
+      "requirements": [
+        "Node.js 22+ for reproduction; no account or native license needed for these local JavaScript mappings"
+      ],
+      "sourceAssets": [
+        "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+        "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+        "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+        "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json"
+      ],
+      "check": "node tools/documentation/run-demo-examples.mjs",
+      "notProven": [
+        "Real PDF generation, workbook IO, viewer integration or provider migration by these JavaScript functions"
+      ]
+    },
+    {
+      "id": "complete:first-pdf",
+      "kind": "complete-native-sdk-example",
+      "topic": "quick-start",
+      "execution": "exact-implementation-executed-real-pdf",
+      "requirements": [
+        "Repository checkout",
+        ".NET 10 SDK",
+        "Native license granting pdf; production setup remains deferred"
+      ],
+      "sourceAssets": [
+        "docs/examples/first-pdf/README.md",
+        "docs/examples/first-pdf/FirstPdf.csproj",
+        "docs/examples/first-pdf/Program.cs",
+        "docs/examples/first-pdf/FirstPdfExample.cs"
+      ],
+      "check": "node tools/native-licensing/with-test-license.mjs test tests/PVAD.Generator.Tests/PVAD.Generator.Tests.csproj --filter FullyQualifiedName~DocumentationPdfExampleTests",
+      "notProven": [
+        "Visual fidelity",
+        "PDF/A or PDF/UA conformity",
+        "E-invoice conformance",
+        "Full production account workflow"
+      ],
+      "evidence": {
+        "command": "NuGetAudit=false node tools/native-licensing/with-test-license.mjs test tests/PVAD.Generator.Tests/PVAD.Generator.Tests.csproj --filter FullyQualifiedName~DocumentationPdfExampleTests",
+        "artifact": "artifacts/native-engine-tests/1796493460566-a7e91c2c/licensed-tests.trx",
+        "outcome": "1 passed; 0 failed; 0 skipped; actual PDF output and overwrite refusal checked",
+        "scope": "Published implementation invoked directly with an ephemeral native license; CLI argument handling is not an end-to-end account test."
+      }
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "heading": "التحويل إلى PDF",
+  "subheading": "حوّل المستندات والعروض التقديمية والصور إلى PDF – نزّلها مباشرة أو تابع التحرير في المحرر.",
+  "steps": {
+    "label": "خطوات التحويل",
+    "choose": "اختيار الملفات",
+    "options": "الهدف والخيارات",
+    "convert": "التحويل",
+    "result": "التنزيل أو التحرير"
+  },
+  "drop": {
+    "title": "أفلت الملفات هنا",
+    "or": "أو",
+    "choose": "اختيار الملفات",
+    "hint": "يمكن اختيار عدة ملفات · يُعرف النوع من الملف"
+  },
+  "goals": {
+    "title": "هدفان",
+    "pdf": "تنزيل PDF",
+    "pdfHint": "يُحوَّل ويُحفظ مباشرة كملف PDF.",
+    "editor": "التحرير في المحرر",
+    "editorHint": "يُفتح كمستند قابل للتحرير.",
+    "editorOneFile": "ممكن لملف واحد في كل مرة."
+  },
+  "alreadyPdf": {
+    "title": "هل هو PDF بالفعل؟",
+    "import": "جعل ملف PDF قابلًا للتحرير",
+    "importHint": "مع اختيار الصفحات",
+    "viewer": "عرض ملف PDF وفحصه",
+    "viewerHint": "دون تحويل"
+  },
+  "list": {
+    "label": "الملفات",
+    "count_one": "ملف واحد ({{count}})",
+    "count_other": "{{count}} ملفات",
+    "summary": "{{done}} جاهزة · {{working}} معلّقة · {{failed}} غير ممكنة"
+  },
+  "options": {
+    "title": "الخيارات",
+    "nothing": "لا يُحوَّل أي من هذه الملفات هنا.",
+    "goal": "الهدف"
+  },
+  "image": {
+    "title": "ماذا تريد أن تفعل بالصورة؟",
+    "embed": "تضمين الصورة",
+    "embedHint": "تعرض الصفحة الصورة؛ النص غير قابل للبحث.",
+    "ocr": "التعرف على النص (OCR)",
+    "ocrHint": "تبقى الصورة ظاهرة ويصبح النص قابلًا للبحث والنسخ. موصى به للمسح الضوئي.",
+    "rebuild": "إعادة البناء كعناصر قابلة للتحرير",
+    "rebuildHint": "النص والأشكال والألوان كعناصر منفصلة – في المحرر فقط، صورة واحدة.",
+    "languages": "لغات الصورة",
+    "removeLanguage": "إزالة {{language}}",
+    "addLanguage": "إضافة لغة…",
+    "pageSize": "حجم الصفحة"
+  },
+  "pageSizes": {
+    "a4": "A4",
+    "original": "مثل الصورة",
+    "a5": "A5",
+    "a3": "A3",
+    "letter": "Letter"
+  },
+  "advanced": {
+    "title": "متقدم",
+    "preprocess": "تحسين الصورة قبل التعرف",
+    "threshold": "تمييز الكلمات غير المؤكدة تحت {{percent}} %",
+    "assetBaseUri": "العنوان الأساسي لصور Markdown",
+    "assetBaseUriHint": "مجلد HTTP(S) عام اختياري لحل مسارات الصور النسبية.",
+    "diagnostics": "التشخيص (للمسؤولين)",
+    "diagnosticsInclude": "تضمين التشخيص",
+    "debugOverlay": "إضافة صفحة تصحيح",
+    "fallbackLayer": "إضافة طبقة صورة احتياطية"
+  },
+  "kinds": {
+    "docx": "Word",
+    "doc": "Word 97-2003",
+    "odt": "OpenDocument",
+    "pptx": "PowerPoint",
+    "markdown": "Markdown",
+    "svg": "SVG",
+    "image": "صورة",
+    "pdf": "PDF",
+    "spreadsheet": "جدول بيانات",
+    "unknown": "نوع غير معروف"
+  },
+  "status": {
+    "waiting": "في الانتظار",
+    "working": "جارٍ التحويل…",
+    "ocr": "جارٍ التعرف على النص…",
+    "done": "جاهز",
+    "note": "جاهز مع ملاحظة",
+    "cancelled": "أُلغي",
+    "pdf": "PDF بالفعل",
+    "unsupported": "غير مدعوم هنا"
+  },
+  "skipped": {
+    "pdfImport": "جعله قابلًا للتحرير",
+    "pdfViewer": "الفتح في العارض",
+    "spreadsheet": "استخدم استيراد الجداول",
+    "unknown": "لا يمكن تحويل هذا النوع من الملفات."
+  },
+  "errors": {
+    "ocrFormat": "يدعم التعرف على النص صيغ PNG وJPEG وWebP وBMP وTIFF.",
+    "unsupported": {
+      "title": "غير مدعوم",
+      "text": "لا يمكن تحويل هذا النوع من الملفات هنا."
+    },
+    "damaged": {
+      "title": "تتعذر القراءة",
+      "text": "قد يكون الملف تالفًا أو محميًا بكلمة مرور. احفظه من جديد في برنامجه ثم أعد المحاولة."
+    },
+    "forbidden": {
+      "title": "غير مشمول في هذا الحساب",
+      "text": "هذا التحويل ليس ضمن صلاحيات هذا الحساب."
+    },
+    "renderUnavailable": {
+      "title": "إنشاء PDF غير متاح",
+      "text": "خدمة PDF غير متاحة (مثلًا لا يوجد ترخيص على الخادم). لا يزال بإمكانك فتح الملف في المحرر."
+    },
+    "offline": {
+      "title": "الخدمة غير متاحة",
+      "text": "تحقق من الاتصال وأعد المحاولة."
+    },
+    "failed": {
+      "title": "فشل التحويل",
+      "text": "تعذر على الخادم تحويل هذا الملف."
+    }
+  },
+  "technicalDetails": "التفاصيل التقنية",
+  "actions": {
+    "view": "عرض",
+    "downloadNamed": "تنزيل {{name}}",
+    "editor": "الفتح في المحرر",
+    "remove": "إزالة {{name}}",
+    "startOver": "البدء من جديد",
+    "add": "إضافة ملفات",
+    "openEditor": "الفتح في المحرر",
+    "convert_one": "تحويل ملف واحد ({{count}})",
+    "convert_other": "تحويل {{count}} ملفات",
+    "cancelRest": "التوقف بعد هذا الملف",
+    "more": "ملفات جديدة",
+    "downloadAll_one": "تنزيل ملف PDF واحد ({{count}})",
+    "downloadAll_other": "تنزيل كل ملفات PDF ({{count}})",
+    "download": "تنزيل",
+    "openViewer": "الفتح في العارض"
+  },
+  "result": {
+    "ready": "{{name}} جاهز",
+    "pages": "الصفحات",
+    "size": "الحجم"
+  },
+  "ocrLanguages": {
+    "eng": "الإنجليزية",
+    "deu": "الألمانية",
+    "fra": "الفرنسية",
+    "spa": "الإسبانية",
+    "ita": "الإيطالية",
+    "por": "البرتغالية",
+    "nld": "الهولندية",
+    "pol": "البولندية",
+    "swe": "السويدية",
+    "dan": "الدنماركية",
+    "nor": "النرويجية",
+    "fin": "الفنلندية",
+    "ces": "التشيكية",
+    "rus": "الروسية",
+    "ukr": "الأوكرانية",
+    "ell": "اليونانية",
+    "chi_sim": "الصينية (المبسطة)",
+    "jpn": "اليابانية",
+    "kor": "الكورية",
+    "ara": "العربية"
+  },
+  "formats": {
+    "title": "الصيغ المدعومة",
+    "pick": "اختيار ملف",
+    "becomes": "يصبح",
+    "orEditor": "– أو مستندًا قابلًا للتحرير في المحرر",
+    "docx": {
+      "name": "Word",
+      "hint": "مستندات بجداول وصور"
+    },
+    "doc": {
+      "name": "Word 97–2003",
+      "hint": "مستندات Word أقدم"
+    },
+    "pptx": {
+      "name": "PowerPoint",
+      "hint": "كل شريحة تصبح صفحة"
+    },
+    "odt": {
+      "name": "OpenDocument",
+      "hint": "نصوص LibreOffice وOpenOffice"
+    },
+    "md": {
+      "name": "Markdown",
+      "hint": "عناوين وقوائم وجداول"
+    },
+    "svg": {
+      "name": "SVG",
+      "hint": "رسومات متجهة واضحة بأي حجم"
+    },
+    "image": {
+      "name": "الصور",
+      "hint": "صور ومسح ضوئي مع التعرف على النص"
+    }
+  },
+  "tabs": {
+    "label": "ماذا تريد أن تحوّل؟",
+    "documents": "المستندات",
+    "documentsHint": "Word وPowerPoint وODT وMarkdown وSVG",
+    "images": "الصور",
+    "imagesHint": "PNG وJPG وWebP وBMP وGIF وTIFF",
+    "split": "تم تقسيم ملفاتك: {{documents}} مستندات و{{images}} صور. لكل قسم إعداداته الخاصة.",
+    "toImages_one": "المتابعة مع صورة واحدة ({{count}})",
+    "toImages_other": "المتابعة مع {{count}} صور",
+    "toDocuments_one": "المتابعة مع مستند واحد ({{count}})",
+    "toDocuments_other": "المتابعة مع {{count}} مستندات",
+    "dismiss": "إغلاق"
+  },
+  "images": {
+    "dropTitle": "أفلت الصور هنا",
+    "choose": "اختيار الصور",
+    "camera": "التقاط صورة",
+    "limits": "صور ومسح ضوئي ولقطات شاشة · حتى 25 ميغابايت و40 ميغابكسل لكل صورة",
+    "cases": {
+      "title": "حالات شائعة",
+      "merge": "عدة مسوحات ← ملف PDF واحد",
+      "mergeHint": "مثل 5 صور لعقد كخمس صفحات",
+      "search": "جعلها قابلة للبحث",
+      "searchHint": "يُتعرف على النص في الصورة ويمكن نسخه",
+      "photo": "إرسال صورة كملف PDF",
+      "photoHint": "صغير، مع هامش، دون تعرف على النص"
+    },
+    "rebuild": {
+      "title": "هل تفضل تحرير الصورة؟",
+      "action": "إعادة بناء صورة قابلة للتحرير",
+      "hint": "النص والأشكال والألوان كعناصر في المحرر"
+    },
+    "order": "الترتيب",
+    "count_one": "صورة واحدة ({{count}})",
+    "count_other": "{{count}} صور",
+    "orderHint": "اسحب للترتيب · تدوير · إزالة",
+    "sortName": "الترتيب حسب الاسم",
+    "reverse": "عكس",
+    "noPreview": "لا توجد معاينة",
+    "moveEarlier": "نقل {{name}} للأمام",
+    "moveLater": "نقل {{name}} للخلف",
+    "rotate": "تدوير {{name}}",
+    "noRotateTiff": "لا يمكن تدوير صور TIFF في المتصفح.",
+    "add": "إضافة صور",
+    "readyMany_one": "ملف PDF واحد جاهز ({{count}})",
+    "readyMany_other": "{{count}} ملفات PDF جاهزة",
+    "searchable": "قابل للبحث",
+    "yes": "نعم",
+    "no": "لا",
+    "someFailed_one": "تعذر تحويل صورة واحدة ({{count}}).",
+    "someFailed_other": "تعذر تحويل {{count}} صور.",
+    "changeSettings": "تغيير الإعدادات",
+    "summary": "{{count}} صور · {{size}}",
+    "result": "النتيجة",
+    "single": "ملف PDF واحد",
+    "singleHint_one": "صفحة واحدة ({{count}}) بهذا الترتيب",
+    "singleHint_other": "{{count}} صفحات بهذا الترتيب",
+    "each": "ملف PDF لكل صورة",
+    "eachHint_one": "ملف واحد ({{count}})",
+    "eachHint_other": "{{count}} ملفات",
+    "fileName": "اسم الملف",
+    "ocr": "التعرف على النص (OCR)",
+    "ocrHint": "يجعل ملف PDF قابلًا للبحث · بضع ثوانٍ لكل صورة",
+    "page": "الصفحة",
+    "pageSizes": {
+      "a4": "A4",
+      "image": "مثل الصورة",
+      "letter": "Letter",
+      "a5": "A5"
+    },
+    "orientation": "الاتجاه",
+    "orientations": {
+      "auto": "اتجاه تلقائي",
+      "portrait": "عمودي",
+      "landscape": "أفقي"
+    },
+    "marginQuality": "الهامش والجودة",
+    "margin": "الهامش",
+    "margins": {
+      "none": "دون هامش",
+      "narrow": "ضيق",
+      "wide": "عريض"
+    },
+    "quality": "الجودة",
+    "qualities": {
+      "high": "عالية",
+      "medium": "متوسطة",
+      "small": "ملف صغير"
+    },
+    "ocrSettingsNote": "مع التعرف على النص يحدد الخادم الهامش والجودة. أوقفه لاختيار الهامش والحصول على ملفات أصغر.",
+    "tiffQualityNote": "ينطبق حجم الصفحة والاتجاه والهامش أيضًا على صور TIFF. تنطبق الجودة على PNG وJPG وWebP وBMP وGIF؛ وتحتفظ صور TIFF بجودة التحويل على الخادم.",
+    "blocked_one": "صورة واحدة ({{count}}) تتجاوز الحدود أو لا يمكن التعرف عليها وسيتم تخطيها.",
+    "blocked_other": "{{count}} صور تتجاوز الحدود أو لا يمكن التعرف عليها وسيتم تخطيها.",
+    "createSingle_one": "إنشاء PDF بصفحة واحدة ({{count}})",
+    "createSingle_other": "إنشاء PDF من {{count}} صفحات",
+    "createEach_one": "إنشاء ملف PDF واحد ({{count}})",
+    "createEach_other": "إنشاء {{count}} ملفات PDF",
+    "limitBytes": "أكبر من 25 ميغابايت",
+    "limitPixels": "أكثر من 40 ميغابكسل",
+    "noOcrFormat": "التعرف على النص لا يدعم GIF",
+    "steps": {
+      "collect": "جمع الصور",
+      "options": "الصفحات والنص",
+      "create": "الإنشاء",
+      "download": "التنزيل"
+    }
+  }
+}

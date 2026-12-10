@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "data-binding-workflows",
+  "locale": "de",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/de/docs.json",
+    "pointer": "/articles/data-binding",
+    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+  },
+  "handbook": {
+    "summary": "Verbinde ein Design mit Daten, um Inhalte wiederzuverwenden und Dokumente dynamisch zu erstellen.",
+    "parts": [
+      {
+        "title": "Felder zuordnen",
+        "body": "Verwende Datenpfade für Felder und Bindungen. Prüfe mit kleinen Beispieldaten, ob erwartete Werte vorhanden sind und leere Felder verständlich bleiben."
+      },
+      {
+        "title": "Ausdrücke und Wiederholungen",
+        "body": "Ausdrücke berechnen Inhalte; Wiederholungen erzeugen Einträge aus Listen. Halte Formatierung und Berechnung nachvollziehbar und teste Grenzfälle mit leeren Listen oder fehlenden Werten."
+      },
+      {
+        "title": "Mit Daten rendern",
+        "body": "Verwende den dokumentierten Rendering-Weg mit Design und Daten. Prüfe das erzeugte Dokument statt nur die JSON-Struktur. Die technischen Beispiele erläutern Felder, Formate und Sprachwahl."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "topicId": "formats-account-rights",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/import-export",
+    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+  },
+  "handbook": {
+    "summary": "La importación crea contenido editable; la exportación produce una salida. El proyecto permite continuar editando.",
+    "parts": [
+      {
+        "title": "Cuenta, rol y disponibilidad",
+        "body": "Las capacidades de la cuenta, el rol, las funciones desplegadas y la licencia nativa necesaria se comprueban por separado. Una lista de formatos o una guía no habilita acciones.",
+        "instructions": "Una cuenta individual puede crear/editar/imprimir documentos, crear/versionar/publicar plantillas, editar/ejecutar su código y usar API y cuentas de servicio. Sigue siendo necesario el permiso del rol.\nLos derechos empresariales dependen de la organización; la licencia personal pertenece al usuario individual. Comprueba el espacio activo y el rol.\nUn rol más amplio no evita una denegación de cuenta. La cuenta empresarial no obtiene una aprobación general de migración: se comprueban capacidad y proveedor.\nPermitido no significa implementado: la política permite importar HTML/XML, pero la función aún no está implementada. Usa las acciones realmente disponibles."
+      },
+      {
+        "title": "Comprobar derechos de formatos",
+        "body": "Estas reglas describen la política de cuentas de la fase gratuita, no todos los motores implementados ni una fidelidad idéntica entre formatos.",
+        "instructions": "Importaciones individuales permitidas: DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX y Markdown. PDF, SVG, imágenes, análisis de imágenes y OCR están bloqueados.\nExportaciones individuales permitidas: PDF, DOCX, ODT y XLSX. PPTX, HTML, XML, Markdown, CSV, TSV, SVG y PNG/JPEG/TIFF están bloqueados.\nLa exportación JSON y ciertas lecturas/inspecciones de confianza PDF, firmas, redacción, conformidad y facturas electrónicas siguen sin decidirse para particulares. Eso no concede permisos.\nImportar y exportar XLS sigue aplazado para ambos tipos de cuenta. Un componente técnico existente o una lista antigua no cambia esa política."
+      },
+      {
+        "title": "Separar proyecto y salida",
+        "body": "Guardar proyecto descarga un archivo editable; el estado de guardado se refiere al almacenamiento en tu cuenta. La exportación PDF genera un archivo de salida independiente. La exportación JSON descarga localmente los datos técnicos del diseño. Las capacidades de la cuenta y los permisos determinan las acciones disponibles."
+      }
+    ]
+  }
+}

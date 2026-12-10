@@ -3,7 +3,7 @@
 ## Scope
 
 This checklist tracks ideas from the **Pdftools Web Viewer** demo (`https://viewer.pdf-tools.com/v5/`)
-as a reference for PXA viewer/review workflows and PXA.PDF-adjacent capabilities.
+as a reference for PVADE viewer/review workflows and PVAD.PDF-adjacent capabilities.
 
 This is **not** a report-designer migration checklist. Pdftools Web Viewer is a browser PDF viewer and
 annotation SDK, not a format like `.rdl`, `.repx`, `.jrxml`, or `.frx`.
@@ -23,20 +23,20 @@ Observed demo/source facts:
 | Area | Belongs here? | Notes |
 | --- | --- | --- |
 | Report designer migration | No | No designer file format is involved. |
-| PXA.PDF engine parity | Partly | Some features require PDF writer/model support, for example annotations, forms, redaction, accessibility. |
-| PXA web viewer / review UX | Yes | Main value: viewing, searching, annotating, redacting, saving, printing. |
+| PVAD.PDF engine parity | Partly | Some features require PDF writer/model support, for example annotations, forms, redaction, accessibility. |
+| PVADE web viewer / review UX | Yes | Main value: viewing, searching, annotating, redacting, saving, printing. |
 | Existing PDF editing | Partly | Save/annotation/redaction workflows need imported/existing PDF support, not only generation. |
 | PDF Tools code migration | Adjacent | Separate from `Code-Migration-PdfTools.md` and `Code-Migration-PdfToolsToolbox.md`. |
 
-## Already Related In PXA
+## Already Related In PVADE
 
-- [x] PXA can generate PDFs via `PXA.Pdf`.
-- [x] PXA has basic document preview/export flows.
-- [x] PXA.PDF supports links/bookmarks/outlines and viewer preferences.
-- [x] PXA.PDF supports basic AcroForm fields: text field, multiline text field, combo box, checkbox.
-- [x] PXA has file importer and PDF importer foundations for existing documents.
-- [x] PXA has a broader provider feature-gap roadmap in
-      [PxaPdf-Provider-Feature-Gaps.md](PxaPdf-Provider-Feature-Gaps.md).
+- [x] PVADE can generate PDFs via `PVAD.Pdf`.
+- [x] PVADE has basic document preview/export flows.
+- [x] PVAD.PDF supports links/bookmarks/outlines and viewer preferences.
+- [x] PVAD.PDF supports basic AcroForm fields: text field, multiline text field, combo box, checkbox.
+- [x] PVADE has file importer and PDF importer foundations for existing documents.
+- [x] PVADE has a broader provider feature-gap roadmap in
+      [PvadPdf-Provider-Feature-Gaps.md](PvadPdf-Provider-Feature-Gaps.md).
 
 ## Current Implementation Status
 
@@ -58,8 +58,23 @@ Branch `feature/pdf-tools-web-viewer` now contains a usable PDF viewer and revie
 - [x] Backend form reader baseline: existing AcroForm fields can be extracted through WebApi into the viewer form model
 - [x] Backend form writer baseline: supported AcroForm field values can be saved through WebApi incremental updates
 - [x] Backend form flattening baseline: supported AcroForm values can be rendered as page content and widgets removed
-- [x] Secure redaction workflow: redaction marks can be applied through the backend to remove covered imported content and download a redacted PDF
-- [x] Redaction audit metadata baseline: backend redaction output preserves count, page/area, reason, author, and timestamp data in PDF document info metadata
+- [x] Redaction workflow: the Viewer now routes through the gated redaction applier. Only pages
+      carrying a mark are reserialized, every other object is carried through unchanged,
+      document-level carriers are sanitized, the result is saved as a full rewrite so no earlier
+      revision retains the removed content, and it is verified before being returned. The former
+      regenerate-the-whole-document path has been removed. Remaining Milestone 3 gaps are tracked
+      in `PVAD.PDF-Trust-Foundation.md`.
+- [x] Redaction preflight: `POST /api/pvad/v1/pdf/redactions/preflight` reports per region what
+      would be removed and what PVADE cannot account for, without mutating the document
+- [x] Redaction audit record: apply returns the source and result hashes, regions, actor, reason,
+      sanitizations, and verification outcome, hashed in canonical form. It is returned out of
+      band, in the [compatibility entry `compat-217c15ea577d`](../docs/reference/compatibility-identifiers.v1.json) and [compatibility entry `compat-77f726242739`](../docs/reference/compatibility-identifiers.v1.json) response headers, and
+      is deliberately no longer written into the redacted document's info metadata: the reason
+      and the actor would otherwise be disclosed to every recipient of a file that was redacted
+      to limit disclosure.
+- [x] Viewer redaction fails closed: `POST /api/pdf-viewer/annotations/redact` returns 409 with
+      the preflight report instead of a file when covered content cannot be confidently removed,
+      and `POST /api/pdf-viewer/annotations/redact/preflight` reports coverage beforehand
 - [x] Backend routes:
       `POST /api/pdf-viewer/annotations`,
       `GET /api/pdf-viewer/annotations/{documentId}`,
@@ -95,12 +110,12 @@ Intentional remaining gaps:
       native imported markup `QuadPoints` are preserved. Legacy/area-only markups and non-standard text-layer edge cases
       still use rectangle fallback behavior.
 - [ ] Advanced controls now cover ink/line/shape stroke width, opacity, ink eraser, line endings, shape fill, custom stamps, image annotations, pending redaction marks, form filling, English/German viewer labels, keyboard shortcuts, and Jest component smoke coverage.
-- [ ] Secure redaction removes importer-supported content under redaction rectangles during regenerated output, then draws black redaction boxes, and now writes a PDF-info audit metadata baseline. Remaining gap: validate/extend coverage for complex PDFs, unsupported image/resource patterns, externally signed audit logs, and optional Playwright browser smoke tests if Playwright is added to the project.
+- [x] Redaction now separates visual marks, read-only preflight, fail-closed apply, full-rewrite sanitization, post-save residue verification, tenant audit evidence, optional CMS/RFC 3161 audit proof, and original-versus-result comparison. Supported text, paths, images, masks, selected patterns, metadata, attachments, actions, optional content, hidden appearances, thumbnails, and earlier revisions are covered by focused tests; unsupported codecs and ambiguous structures block. The guarantee remains limited to the documented corpus rather than arbitrary hostile PDFs.
 
 ## P0 - Viewer Foundation
 
 - [x] **PDF viewer shell** - Dedicated viewer route/page for opening a PDF output or uploaded PDF with page navigation, zoom, fit modes, and responsive layout.
-      Implemented in `pxa-designer` at `/pdf-viewer`.
+      Implemented in `pvad-designer` at `/pdf-viewer`.
 - [x] **Document open sources** - Open generated PDFs, uploaded local files, and backend-served PDFs through one viewer abstraction.
       Implemented for uploaded local files, direct/backend URLs, `?src=` URL handoff, migration-preview generated PDF handoff, and normal Designer PDF export handoff.
 - [x] **Thumbnails/sidebar** - Page thumbnails with current-page state and click-to-navigate.
@@ -113,14 +128,14 @@ Intentional remaining gaps:
 - [x] **Viewer event API** - Emit events for open, page changed, zoom changed, print started/completed/failed, save/download, and search result selected.
       Implemented as browser `pdf-viewer:event` custom events plus a small in-view event trace.
 
-## PXA Viewer Adaptation Plan
+## PVADE Viewer Adaptation Plan
 
-Goal: make the PXA PDF viewing experience feel comparable to the PDF Tools Web Viewer while keeping
+Goal: make the PVADE PDF viewing experience feel comparable to the PDF Tools Web Viewer while keeping
 our own implementation, UI language, and engine boundaries.
 
 ### Phase 1 - PDF Tools-like viewer baseline
 
-- [x] Add a dedicated PDF viewer route/page in `pxa-designer`.
+- [x] Add a dedicated PDF viewer route/page in `pvad-designer`.
 - [x] Add a reusable viewer component that accepts a generated PDF blob, upload file, or backend URL.
       Implemented as `PdfViewer` plus a thin route page. Upload, direct URL, backend URL, and session handoff are supported through `handoff.ts`.
 - [x] Add top toolbar actions: open, save/download, print, search, thumbnails, zoom out/in, fit page,
@@ -152,7 +167,7 @@ our own implementation, UI language, and engine boundaries.
       Selection, text editing, move, resize, color, size, delete, lock, and unlock are implemented for sidecar annotations.
 - [x] Store annotations initially as a sidecar JSON model if writing them into PDF is not ready.
       Implemented import/export for annotation sidecar JSON.
-      Sidecar schema/types and parser/serializer are centralized in `pxa-designer/src/features/pdf-viewer/annotations.ts`.
+      Sidecar schema/types and parser/serializer are centralized in `pvad-designer/src/features/pdf-viewer/annotations.ts`.
 
 ### Phase 3 - Professional PDF workflows
 
@@ -162,7 +177,9 @@ our own implementation, UI language, and engine boundaries.
       Implemented download of filled PDFs plus an optional flatten-fields toggle. This is a client-side viewer workflow; backend/engine persistence remains a later bridge task.
 - [x] Add redaction mark mode for text/area selections.
       Pending redaction area marks can be placed, moved, resized, persisted in sidecar JSON, and rendered into flattened reviewed PDFs.
-- [x] Add secure backend redaction application when the PDF engine can remove underlying content.
+- [ ] Complete secure backend redaction for images, reusable resources, layers, clipping,
+  patterns, and other complex PDF content. Verified text/path apply and fail-closed
+  preflight are available now.
       Implemented `POST /api/pdf-viewer/annotations/redact`, which removes imported graphics/text elements covered by redaction marks during regeneration and returns a redacted PDF.
 - [ ] Add accessibility/text layer support for generated and imported PDFs.
 - [x] Add localization hooks for English/German UI strings.
@@ -182,24 +199,24 @@ our own implementation, UI language, and engine boundaries.
 ### Technical Decision Points
 
 - [ ] Decide whether the viewer rendering basis is PDF.js, browser-native PDF embedding, or a custom
-      PXA rendering layer.
+      PVAD rendering layer.
 - [ ] Decide how generated PDFs are passed from existing preview/export flows into the viewer route.
 - [x] Decide whether annotations are stored first as sidecar JSON, embedded PDF annotations, or both.
       Decision implemented: sidecar JSON remains the review-state source for the viewer, with a backend export path that
       embeds supported annotations as native PDF annotation objects.
-- [ ] Decide the boundary between `PXA.Importer` existing-PDF parsing and `PXA.Pdf` rewritten output.
+- [ ] Decide the boundary between `PVAD.Importer` existing-PDF parsing and `PVAD.Pdf` rewritten output.
 - [ ] Decide whether thumbnail rendering happens client-side, backend-side, or both.
 - [ ] Decide how tests verify viewer behavior: unit tests for state, Playwright smoke tests for UI, and
       PDF binary tests for saved annotations/forms later.
       Added focused Jest tests for `annotations.ts` sidecar parsing/serialization and `annotationApi.ts` API client behavior. Playwright smoke tests and PDF binary tests remain open.
       Added API coverage for durable sidecar reload from disk.
-      Added a Jest/jsdom PDF viewer smoke test because Playwright is not currently configured in `pxa-designer`.
+      Added a Jest/jsdom PDF viewer smoke test because Playwright is not currently configured in `pvad-designer`.
       Added focused Jest coverage for AcroForm read/fill helper behavior.
       Added API coverage for applying redaction marks and verifying covered text is no longer extractable.
 
 ## P1 - Review And Annotation Workflow
 
-- [x] **Annotation model** - Define PXA-side model for PDF annotations independent from UI widgets.
+- [x] **Annotation model** - Define [compatibility entry `compat-0e1b0f21bdf1`](../docs/reference/compatibility-identifiers.v1.json) model for PDF annotations independent from UI widgets.
       Baseline sidecar model includes id, type, page, relative position/size, text, author, timestamp, and color.
 - [x] **Text markup annotations** - Highlight, underline, squiggly, strikeout.
       Highlight, underline, and strikeout are implemented as movable/resizable sidecar area markups and can now be created
@@ -232,7 +249,8 @@ our own implementation, UI language, and engine boundaries.
       Decision for viewer baseline: write values into a downloaded PDF and optionally flatten fields. Durable backend-side form persistence remains open under Engine/Backend Support.
 - [x] **Redaction marks** - Let users mark text/page areas for redaction as visible pending annotations.
       Implemented as area-based pending redaction marks with sidecar persistence and flattened PDF output. These marks are visual and do not remove underlying PDF content.
-- [x] **Apply secure redactions** - Remove underlying text/graphics/resources, not only paint black rectangles.
+- [x] **Apply secure redactions** - Text/path/image removal, sanitizing full rewrite, verification,
+      and fail-closed image handling are available; complete complex-resource coverage remains open.
       Implemented backend redaction for importer-supported graphics elements under area marks, with viewer download action. Complex PDF/resource coverage still needs broader corpus testing.
 - [x] **Redaction audit metadata** - Preserve reason/user/timestamp metadata for review workflows.
       Implemented backend baseline writes `RedactionAudit` PDF document info metadata with redaction count, page/area,
@@ -251,12 +269,12 @@ our own implementation, UI language, and engine boundaries.
 
 ## P2 - Engine/Backend Support
 
-- [ ] **Existing PDF save/edit bridge** - Decide how `PXA.Importer` and `PXA.Pdf` cooperate for editing existing PDFs.
-- [x] **Annotation writer support** - Emit PDF annotations from PXA model.
+- [ ] **Existing PDF save/edit bridge** - Decide how `PVAD.Importer` and `PVAD.Pdf` cooperate for editing existing PDFs.
+- [x] **Annotation writer support** - Emit PDF annotations from PVADE model.
       Baseline writer support exists for sticky note, free text, highlight, underline, strikeout, square, circle, and
       redaction annotations, wired to the viewer sidecar embed endpoint. Basic normal appearance Form XObjects are
       emitted for supported types; richer viewer-specific appearance fidelity remains open.
-- [x] **Annotation reader support** - Import existing PDF annotations into PXA model.
+- [x] **Annotation reader support** - Import existing PDF annotations into PVADE model.
       Baseline reader support extracts text, free text, highlight, underline, strikeout, square, circle, and redaction
       annotations into the viewer sidecar model. Highlight/underline/strikeout `QuadPoints` are preserved as sidecar
       text-selection quads. Rich annotation metadata, appearance stream fidelity, replies, and less common annotation
@@ -324,13 +342,13 @@ V2 should focus on hardening, configurability, collaboration boundaries, and fid
 
 ### V2 - Engine And Save Strategy
 
-- [ ] **Existing PDF edit bridge decision** - Define when we rewrite through `PXA.Importer` + `PXA.Pdf`, when we patch incrementally, and when we reject unsupported edits.
+- [ ] **Existing PDF edit bridge decision** - Define when we rewrite through `PVAD.Importer` + `PVAD.Pdf`, when we patch incrementally, and when we reject unsupported edits.
       Acceptance: architecture note documents boundaries, failure modes, and test expectations.
 - [ ] **Incremental update strategy** - Decide and implement incremental save for annotation/form changes where full rewrite is not required.
       Acceptance: simple annotation/form edits can be appended incrementally and preserve unrelated original PDF structures.
 - [ ] **Backend page rasterization** - Add backend PDF-to-image/page rasterization for thumbnails, fallback preview, visual diff tests, and headless smoke checks.
       Acceptance: endpoint/service can rasterize selected pages at a requested scale with deterministic output for tests.
-- [ ] **Playwright/browser smoke tests** - Add end-to-end coverage for open, search, select text, annotate, save/load sidecar, embed, redact, and form-fill flows.
+- [x] **Playwright/browser smoke tests** - Desktop and mobile coverage now exercises authenticated Viewer opening, Trust inspection, PDF/A preflight/conversion, PAdES signing, redaction preflight/apply, comparison, and download. Broader annotation collaboration flows remain covered by their focused component tests and later collaboration milestones.
       Acceptance: CI or local command runs a small smoke suite against the dev server.
 
 ## Recommendation
@@ -350,6 +368,7 @@ redaction and form editing.
 ## References
 
 - Pdftools Web Viewer demo: https://viewer.pdf-tools.com/v5/
-- PXA.PDF provider gaps: [PxaPdf-Provider-Feature-Gaps.md](PxaPdf-Provider-Feature-Gaps.md)
+- PVAD.PDF provider gaps: [PvadPdf-Provider-Feature-Gaps.md](PvadPdf-Provider-Feature-Gaps.md)
+- Specialized PDF domains: [PVAD.PDF-Specialized-Features-Roadmap.md](PVAD.PDF-Specialized-Features-Roadmap.md)
 - PDF Tools SDK migration checklist: [Code-Migration-PdfTools.md](Code-Migration-PdfTools.md)
 - PDF Toolbox migration checklist: [Code-Migration-PdfToolsToolbox.md](Code-Migration-PdfToolsToolbox.md)
