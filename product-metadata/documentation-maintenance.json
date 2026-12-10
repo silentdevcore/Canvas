@@ -2403,8 +2403,8 @@
       "reason": null,
       "returnCondition": null,
       "context": {
-        "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
-        "mergeBase": "b84921bda15833b900a9f8e9bed9f792bfc5c417",
+        "revision": "930c3898eba9aa7b6337a384339fdda17b3e4190",
+        "mergeBase": "930c3898eba9aa7b6337a384339fdda17b3e4190",
         "includesUncommittedSources": true
       },
       "sourceFingerprints": [
@@ -2594,7 +2594,7 @@
         },
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "10240b4c8d4cc30356efdee731cc2a85ae451063bd83307b3fee0295aa03233a"
+          "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
         },
         {
           "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
@@ -2718,7 +2718,7 @@
         },
         {
           "path": ".github/workflows/release.yml",
-          "sha256": "6e0a859b15676dabeb8d51859e70b8a566d44996d18397d3fc2458e7ca34a905"
+          "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
         },
         {
           "path": "websites/shared/vitePvadVersion.js",
@@ -2734,11 +2734,47 @@
         },
         {
           "path": "PVAD.WebApi/Dockerfile",
-          "sha256": "a0141f7807d4a4cddf5241b94ad6db6d495e791fbd0b31f296703168ed427826"
+          "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
         },
         {
           "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
-          "sha256": "408b670e8921d8afe9abdec8a78a05335d2b77235bb0eaf79ff62597114aea94"
+          "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+        },
+        {
+          "path": "global.json",
+          "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+        },
+        {
+          "path": "Directory.Build.targets",
+          "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+        },
+        {
+          "path": "docs/pvad-platform-servicing-2026-12.md",
+          "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+        },
+        {
+          "path": ".config/dotnet-tools.json",
+          "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+        },
+        {
+          "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+          "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+        },
+        {
+          "path": "tools/dependencies/validate-dependency-compliance.mjs",
+          "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+        },
+        {
+          "path": "tools/dependencies/dependency-compliance.test.mjs",
+          "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+        },
+        {
+          "path": "tools/visual-parity/linux/Dockerfile",
+          "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
         },
         {
           "path": "docs/content/topics/orientation-and-licenses/de.json",
@@ -7531,6 +7567,409 @@
           ],
           "artifact": null,
           "summary": "Reviewed the final CI-only follow-up without product runtime changes or branch-protection exceptions."
+        },
+        {
+          "kind": "content",
+          "command": "node --test tools/dependencies/dependency-compliance.test.mjs && node --test tools/configuration/*.test.mjs && node tools/documentation/pvad-docs.mjs audit --base origin/develop",
+          "exitCode": 0,
+          "recordedAt": "2026-12-10",
+          "environment": "Local Node.js 22 and isolated official .NET SDK 10.0.405/runtime 10.0.16. Nine dependency tests, 188 configuration/workflow tests, 40 release tooling tests, 173 Core tests, 85 real-PostgreSQL account/license tests and 46 PAdES/trust tests passed. NuGet audit passed across 115 projects. Documentation content/tooling subset passed 129 tests; public assets and demo parser examples checked separately.",
+          "sourceFingerprints": [
+            {
+              "path": "pvad-designer/src/locales/de/docs.json",
+              "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+            },
+            {
+              "path": "pvad-designer/src/locales/en/docs.json",
+              "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+            },
+            {
+              "path": "pvad-designer/src/locales/fr/docs.json",
+              "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+            },
+            {
+              "path": "pvad-designer/src/locales/es/docs.json",
+              "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+            },
+            {
+              "path": "pvad-designer/src/locales/it/docs.json",
+              "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+            },
+            {
+              "path": "pvad-designer/src/locales/ar/docs.json",
+              "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/DocumentationReference.tsx",
+              "sha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/main.js",
+              "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+            },
+            {
+              "path": "docs/content/handbook-manifest.json",
+              "sha256": "cb98ef336aeb75f0fcddacb58de8aa791bb07e57a6fa07e77e7d749b5f261efc"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook.js",
+              "sha256": "15c57159bcf3803411542ead53f0c5379608a55ff56ad4d94c02011ec715fdea"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook-content.js",
+              "sha256": "606845f373f08f3cca026bc65fab7ed9dce6c173615471e284c4da24795c7887"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/GuideArticle.tsx",
+              "sha256": "7c3f3d83ad7d53049c23260b5d54ef1a3fd2522d83239803b4028b58aee51667"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/handbook-links.ts",
+              "sha256": "3f2b1abcef2fefa0c03ba19a36fa08b4c43cc9d3abf77c04eaf89e2c70955c2e"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/search.ts",
+              "sha256": "a23b1ed5201af278c70ee3f250c0961a92c30c204e3aabdf4baa532b064c4d7d"
+            },
+            {
+              "path": "product-metadata/documentation-examples.json",
+              "sha256": "93e75ba40dec958fe87fb13857e328459d1ba98fae3d7567286b0626d6ff2956"
+            },
+            {
+              "path": "websites/PVAD.Documentation/publicGuides.js",
+              "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+            },
+            {
+              "path": "docs/examples/first-pdf/README.md",
+              "sha256": "a9838f1d9c1c2ae6c07c52f17091ba8550302cb932e704ce7ce10dd823bca643"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+              "sha256": "2633bb0ef0d6ef947fefaea79852f4b01189af5aa145a7668eb2d52803ed3866"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdf.csproj",
+              "sha256": "29d30eed2c6d2b2c0a932b3567189d648b7e37c83b8edfcaceb764307bf9cf48"
+            },
+            {
+              "path": "docs/examples/first-pdf/Program.cs",
+              "sha256": "106d55e84c745e3b754dd5d14bec1e3910aa0593532e05aea209ca136f01f22d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+              "sha256": "29c98cf16d23d75a1d0c24c171166d83629df6f5163e273e884eb5a9791af465"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+              "sha256": "2ee42abe7bd1bbaa5fb6633e2fd4cb4a3af2967a5205e0eff155036ce2a5799c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+              "sha256": "8b38b30a4ca6c7ac18de91db00705c074b7d94eb2ba23004daedc6e7755ae874"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json",
+              "sha256": "9f1384f02e6309302590b332cf680616895cb9269d2aff673080f4177c1a8bc4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+              "sha256": "6d06e5365e50e7d21a077d23cf7b4a502207029af3f1d8fee718131c19189bf9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+              "sha256": "9a7f6c08fbf6ac731591724d4b6e738e77bf8c2b38e5d260d3e75cba5bbccad9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+              "sha256": "38843f98080279457b50c925d52c80dedcb55310d818cee34ef7f3204c4a9636"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json",
+              "sha256": "c1c3cc55ee757de79d6915ee36ec52bfb51495cf31bd86ca4e701f4c0d50587c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source.js",
+              "sha256": "b259c4f5f3caf08883d7081cd4e92134aec80105555e4cdf75137b4190612afb"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/input.json",
+              "sha256": "706d34ea31728d1d9a9963d60616b1d4db08eef264e2ab8d961c0a5ce596380a"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/output.json",
+              "sha256": "9b0e21db521298fc20d5bac4401d89ae1512ca27234b0a8aae9c741aad516cc6"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source-result.json",
+              "sha256": "1c46381877495df3928602d10bc91b4f97afcc883cb8f3d3f6a14636ebc94372"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+              "sha256": "8d330f361e1bf5b933fc40e3731461d136b636a0a882be6d9c9eb359e9c735fd"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+              "sha256": "f6cd296954748823ca3ec806152b53d3995c95541f51f6d027d1bdeb68c75d72"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+              "sha256": "906c2faa046d8049904708a9cce08d27e498a9467ad0c71881900f885564122d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json",
+              "sha256": "1c84b0c9a3b78970ab2f9d6808fd4973321105f954bf63e1e9e241dd3f77649d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+              "sha256": "66e52ccc5efa58c24593ab46d41c71a0a64b9b3ebe9f6c61314e3fbc08193f81"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+              "sha256": "2eaf36951c7b519741b0510c461fc6b7bee3ff014864fa05f4b8ace85bda7920"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+              "sha256": "b1f110512b1aa0cba3f02590119173ed99b3cac02dc79f9fd87f010cbf735f8f"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json",
+              "sha256": "4204a015a9cb0bb65f664f767f61d92d0fbd4e7be8b16a57f70d7a5991880e5c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+              "sha256": "8183e3acd1128809ab64ed43a968f2c4183b04f8b2b7149a70cd17b21d03fedc"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+              "sha256": "7c8f3707db2d16f7729b3212873ae01589589f925942c49785b5d0d856449a16"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+              "sha256": "2e107713947dbf52dc69ae5c4af7ee13b8527d3aa59acd676e475fcd300777a4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json",
+              "sha256": "e53895b910c0707b75381cd67ed23a11680796c94c9636f9680b9d17137d4654"
+            },
+            {
+              "path": "websites/PVAD.Demo/src/demoData.js",
+              "sha256": "4db44dd60dfe24f28977d56b8e6c101168c4f6c21ea2a11b7bd6099f809dbbf5"
+            },
+            {
+              "path": "product-metadata/documentation-routing.json",
+              "sha256": "b34863e1f8158eb8e8442a3399809b125e4c1ad83be51b0b6bbc2b1bea51c37f"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
+              "sha256": "f85765cd463731f5296dcb7a58f6ab548ce8366bacc935580f30e09c6f774255"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/content-routing.md",
+              "sha256": "1b9897eb36b5e0013a374ea818786ff6a0601ab7e7230809296a6a3394a6f289"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/verification-and-tracking.md",
+              "sha256": "ba9209a63a90df80d668d604969bf4f0d821c1dd1302c2c8d289c60286b512a4"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/agents/openai.yaml",
+              "sha256": "5ca46bac4f30af94c8f1145403a5fca1f3b76cd36fbe18075f8980b604c5526c"
+            },
+            {
+              "path": "tools/documentation/pvad-docs.mjs",
+              "sha256": "77e5f7ee93418b11d8648a0f9c9bf1b2e34026b95865a3e0a792496a68178982"
+            },
+            {
+              "path": "tools/documentation/maintenance-impact.mjs",
+              "sha256": "71b4dec89513946bdd0907d69931144731f3edf13cef2b81162a8f7f45412c34"
+            },
+            {
+              "path": "tools/documentation/check-publication.mjs",
+              "sha256": "4ee78f1ca498b9e8db10defbe7d49eb2e4a0599eb3075e1f5b1ae5ee9c9142a1"
+            },
+            {
+              "path": "tools/documentation/check-foundation.mjs",
+              "sha256": "568eb8ab44e878e3a67f16aec4be10ee527f228f2e844c2fc9bdd0eefcbaffc5"
+            },
+            {
+              "path": "tools/documentation/maintenance-evidence.mjs",
+              "sha256": "01f65c4c1251f84facf2287dd6f3f06dcd605dd10b054cb770af39b71201a3ad"
+            },
+            {
+              "path": "docs/content/element-facts.json",
+              "sha256": "d8794ca49fc75e883ba743ac52c2c84ada8c37cf8dc3c665950b14918011b170"
+            },
+            {
+              "path": "tools/documentation/build-element-facts.mjs",
+              "sha256": "3fc7bd9bb766e3f6c895bded3802a5eb569a15f337a601519461e253420fa700"
+            },
+            {
+              "path": "docs/schema/design-export.schema.json",
+              "sha256": "a486f598e6c0c0291f46842e9508a63e80148409898c9c627738549ff74483bc"
+            },
+            {
+              "path": "docs/native-designer-project-formats.md",
+              "sha256": "b1953f35fb41ef19897eaa6eda5393ca178497b66693fea0ebe0ea4a02f49150"
+            },
+            {
+              "path": "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
+              "sha256": "c589b967d9d3a5080686623b94b63cc60cdd779cc901f87994942bae1280dac2"
+            },
+            {
+              "path": "src/Licensing/PVAD.Licensing/PvadAccountLicensePolicy.cs",
+              "sha256": "8f3227ea50f2dbf7f054619475c34eb7503786e4920cbcf4ea910d67a3d586b6"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/docs-workspace.css",
+              "sha256": "283bad24045d43f4aa40534b4b691625f402db8d430d333ffe321ec86dd58955"
+            },
+            {
+              "path": "AGENTS.md",
+              "sha256": "643b70b2f1ebfd075b0c01e0b2c6ce7548df660d82fd3d66b3e285deb342ddfc"
+            },
+            {
+              "path": ".agents/skills/pvad-release-author/SKILL.md",
+              "sha256": "ea12bf2bdf4bc30f017f3a8711acab1599264fdbd8e39d2bb76f77139d4afca2"
+            },
+            {
+              "path": "docs/plans/pvad-concise-release-publication.md",
+              "sha256": "f76e478acd6539462c423aff1dfd664c85e6193f52721aa6e212966a7d979a95"
+            },
+            {
+              "path": "product-metadata/pvad-releases.json",
+              "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
+            },
+            {
+              "path": "product-metadata/release-notes.schema.json",
+              "sha256": "5d4af99a6820572fb84c5c2d809f36aa24707a683ca9c48d2fbb24e0c64409a5"
+            },
+            {
+              "path": "product-metadata/release-notes/2.0.0.json",
+              "sha256": "a3cebfc6b8175399f7ecc56d0c9edb7f27bda095fbd3f919443679c7bbff3866"
+            },
+            {
+              "path": "tools/versioning/pvad-version.mjs",
+              "sha256": "389c3810f47ebf77b3ab37876f44bdedcaf439f243ec25c8fcef10c128291be4"
+            },
+            {
+              "path": "tools/versioning/pvad-build-consistency.mjs",
+              "sha256": "9364f8334fd86b09af0a5cc983df377c76e11f9d62c47c087a2c1ecbd2abaa45"
+            },
+            {
+              "path": "tools/versioning/pvad-release-browser.mjs",
+              "sha256": "36463e182da51a529dcc6138c924844f67cd8116db1b1520aba783f3548b0bcc"
+            },
+            {
+              "path": ".github/workflows/prepare-release.yml",
+              "sha256": "b0e6bc6eda2587b271e5844bd2f1598c7db534f5aec0ff2744b188791fdc3b23"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperienceProvider.tsx",
+              "sha256": "ee983a46ca1dc68019c4776ce1a44d71304fb738eea50ee67c78d6779b245145"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperiencePanel.tsx",
+              "sha256": "4731f0a2c31c49baf2054f192f62f86fb8d842b045fab3c94b8724ad373138ec"
+            },
+            {
+              "path": "pvad-designer/src/product/productMetadata.ts",
+              "sha256": "9fccadfd4537bf290fa0551b6f169e115730cb4c241c7cc0e60f4914706528e3"
+            },
+            {
+              "path": "PVAD.WebApi/Application/Designer/PvadDesignerProductMetadata.cs",
+              "sha256": "b96ca580306b93629078955900d55c6d3a64dc584c0739091be7818b4447a892"
+            },
+            {
+              "path": ".github/workflows/release.yml",
+              "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
+            },
+            {
+              "path": "websites/shared/vitePvadVersion.js",
+              "sha256": "d84f991b4105650e89ae868999a96ac4b256d5f1208c11d6a57658bad3a48b1e"
+            },
+            {
+              "path": "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
+              "sha256": "27c88322cd0af3f6b0273ea416caaab28704366edaefef849a3705c1dbbb127e"
+            },
+            {
+              "path": "docs/schema/schema-aliases.json",
+              "sha256": "3341510ee03f68b7179ced34956c13fd3d850d907c74377a9a1c72fe8af45b80"
+            },
+            {
+              "path": "PVAD.WebApi/Dockerfile",
+              "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
+            },
+            {
+              "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+              "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+            },
+            {
+              "path": "global.json",
+              "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+            },
+            {
+              "path": "Directory.Build.targets",
+              "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+            },
+            {
+              "path": "README.md",
+              "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+            },
+            {
+              "path": "docs/pvad-platform-servicing-2026-12.md",
+              "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+            },
+            {
+              "path": ".config/dotnet-tools.json",
+              "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+            },
+            {
+              "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+              "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+            },
+            {
+              "path": "tools/dependencies/validate-dependency-compliance.mjs",
+              "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+            },
+            {
+              "path": "tools/dependencies/dependency-compliance.test.mjs",
+              "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+            },
+            {
+              "path": "tools/visual-parity/linux/Dockerfile",
+              "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/de.json",
+              "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/en.json",
+              "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/fr.json",
+              "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/es.json",
+              "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/it.json",
+              "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/ar.json",
+              "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+            }
+          ],
+          "artifact": null,
+          "summary": "Reviewed servicing-only impact: package/runtime floors and publication guards; existing public release highlights and document/account workflows are unchanged. Initial focused auth subset had 14 PostgreSQL skips; separate real-PostgreSQL account flows had zero skips. Existing native, legal and production acceptance limits remain open."
         }
       ],
       "limits": [
@@ -44198,8 +44637,8 @@
       "reason": null,
       "returnCondition": null,
       "context": {
-        "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
-        "mergeBase": "b84921bda15833b900a9f8e9bed9f792bfc5c417",
+        "revision": "930c3898eba9aa7b6337a384339fdda17b3e4190",
+        "mergeBase": "930c3898eba9aa7b6337a384339fdda17b3e4190",
         "includesUncommittedSources": true
       },
       "sourceFingerprints": [
@@ -44389,7 +44828,7 @@
         },
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "10240b4c8d4cc30356efdee731cc2a85ae451063bd83307b3fee0295aa03233a"
+          "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
         },
         {
           "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
@@ -44513,7 +44952,7 @@
         },
         {
           "path": ".github/workflows/release.yml",
-          "sha256": "6e0a859b15676dabeb8d51859e70b8a566d44996d18397d3fc2458e7ca34a905"
+          "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
         },
         {
           "path": "websites/shared/vitePvadVersion.js",
@@ -44529,11 +44968,47 @@
         },
         {
           "path": "PVAD.WebApi/Dockerfile",
-          "sha256": "a0141f7807d4a4cddf5241b94ad6db6d495e791fbd0b31f296703168ed427826"
+          "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
         },
         {
           "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
-          "sha256": "408b670e8921d8afe9abdec8a78a05335d2b77235bb0eaf79ff62597114aea94"
+          "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+        },
+        {
+          "path": "global.json",
+          "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+        },
+        {
+          "path": "Directory.Build.targets",
+          "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+        },
+        {
+          "path": "docs/pvad-platform-servicing-2026-12.md",
+          "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+        },
+        {
+          "path": ".config/dotnet-tools.json",
+          "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+        },
+        {
+          "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+          "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+        },
+        {
+          "path": "tools/dependencies/validate-dependency-compliance.mjs",
+          "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+        },
+        {
+          "path": "tools/dependencies/dependency-compliance.test.mjs",
+          "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+        },
+        {
+          "path": "tools/visual-parity/linux/Dockerfile",
+          "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
         },
         {
           "path": "docs/content/topics/orientation-and-licenses/de.json",
@@ -49326,6 +49801,409 @@
           ],
           "artifact": null,
           "summary": "Reviewed the final CI-only follow-up without product runtime changes or branch-protection exceptions."
+        },
+        {
+          "kind": "content",
+          "command": "node --test tools/dependencies/dependency-compliance.test.mjs && node --test tools/configuration/*.test.mjs && node tools/documentation/pvad-docs.mjs audit --base origin/develop",
+          "exitCode": 0,
+          "recordedAt": "2026-12-10",
+          "environment": "Local Node.js 22 and isolated official .NET SDK 10.0.405/runtime 10.0.16. Nine dependency tests, 188 configuration/workflow tests, 40 release tooling tests, 173 Core tests, 85 real-PostgreSQL account/license tests and 46 PAdES/trust tests passed. NuGet audit passed across 115 projects. Documentation content/tooling subset passed 129 tests; public assets and demo parser examples checked separately.",
+          "sourceFingerprints": [
+            {
+              "path": "pvad-designer/src/locales/de/docs.json",
+              "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+            },
+            {
+              "path": "pvad-designer/src/locales/en/docs.json",
+              "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+            },
+            {
+              "path": "pvad-designer/src/locales/fr/docs.json",
+              "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+            },
+            {
+              "path": "pvad-designer/src/locales/es/docs.json",
+              "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+            },
+            {
+              "path": "pvad-designer/src/locales/it/docs.json",
+              "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+            },
+            {
+              "path": "pvad-designer/src/locales/ar/docs.json",
+              "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/DocumentationReference.tsx",
+              "sha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/main.js",
+              "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+            },
+            {
+              "path": "docs/content/handbook-manifest.json",
+              "sha256": "cb98ef336aeb75f0fcddacb58de8aa791bb07e57a6fa07e77e7d749b5f261efc"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook.js",
+              "sha256": "15c57159bcf3803411542ead53f0c5379608a55ff56ad4d94c02011ec715fdea"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook-content.js",
+              "sha256": "606845f373f08f3cca026bc65fab7ed9dce6c173615471e284c4da24795c7887"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/GuideArticle.tsx",
+              "sha256": "7c3f3d83ad7d53049c23260b5d54ef1a3fd2522d83239803b4028b58aee51667"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/handbook-links.ts",
+              "sha256": "3f2b1abcef2fefa0c03ba19a36fa08b4c43cc9d3abf77c04eaf89e2c70955c2e"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/search.ts",
+              "sha256": "a23b1ed5201af278c70ee3f250c0961a92c30c204e3aabdf4baa532b064c4d7d"
+            },
+            {
+              "path": "product-metadata/documentation-examples.json",
+              "sha256": "93e75ba40dec958fe87fb13857e328459d1ba98fae3d7567286b0626d6ff2956"
+            },
+            {
+              "path": "websites/PVAD.Documentation/publicGuides.js",
+              "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+            },
+            {
+              "path": "docs/examples/first-pdf/README.md",
+              "sha256": "a9838f1d9c1c2ae6c07c52f17091ba8550302cb932e704ce7ce10dd823bca643"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+              "sha256": "2633bb0ef0d6ef947fefaea79852f4b01189af5aa145a7668eb2d52803ed3866"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdf.csproj",
+              "sha256": "29d30eed2c6d2b2c0a932b3567189d648b7e37c83b8edfcaceb764307bf9cf48"
+            },
+            {
+              "path": "docs/examples/first-pdf/Program.cs",
+              "sha256": "106d55e84c745e3b754dd5d14bec1e3910aa0593532e05aea209ca136f01f22d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+              "sha256": "29c98cf16d23d75a1d0c24c171166d83629df6f5163e273e884eb5a9791af465"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+              "sha256": "2ee42abe7bd1bbaa5fb6633e2fd4cb4a3af2967a5205e0eff155036ce2a5799c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+              "sha256": "8b38b30a4ca6c7ac18de91db00705c074b7d94eb2ba23004daedc6e7755ae874"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json",
+              "sha256": "9f1384f02e6309302590b332cf680616895cb9269d2aff673080f4177c1a8bc4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+              "sha256": "6d06e5365e50e7d21a077d23cf7b4a502207029af3f1d8fee718131c19189bf9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+              "sha256": "9a7f6c08fbf6ac731591724d4b6e738e77bf8c2b38e5d260d3e75cba5bbccad9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+              "sha256": "38843f98080279457b50c925d52c80dedcb55310d818cee34ef7f3204c4a9636"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json",
+              "sha256": "c1c3cc55ee757de79d6915ee36ec52bfb51495cf31bd86ca4e701f4c0d50587c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source.js",
+              "sha256": "b259c4f5f3caf08883d7081cd4e92134aec80105555e4cdf75137b4190612afb"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/input.json",
+              "sha256": "706d34ea31728d1d9a9963d60616b1d4db08eef264e2ab8d961c0a5ce596380a"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/output.json",
+              "sha256": "9b0e21db521298fc20d5bac4401d89ae1512ca27234b0a8aae9c741aad516cc6"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source-result.json",
+              "sha256": "1c46381877495df3928602d10bc91b4f97afcc883cb8f3d3f6a14636ebc94372"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+              "sha256": "8d330f361e1bf5b933fc40e3731461d136b636a0a882be6d9c9eb359e9c735fd"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+              "sha256": "f6cd296954748823ca3ec806152b53d3995c95541f51f6d027d1bdeb68c75d72"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+              "sha256": "906c2faa046d8049904708a9cce08d27e498a9467ad0c71881900f885564122d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json",
+              "sha256": "1c84b0c9a3b78970ab2f9d6808fd4973321105f954bf63e1e9e241dd3f77649d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+              "sha256": "66e52ccc5efa58c24593ab46d41c71a0a64b9b3ebe9f6c61314e3fbc08193f81"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+              "sha256": "2eaf36951c7b519741b0510c461fc6b7bee3ff014864fa05f4b8ace85bda7920"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+              "sha256": "b1f110512b1aa0cba3f02590119173ed99b3cac02dc79f9fd87f010cbf735f8f"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json",
+              "sha256": "4204a015a9cb0bb65f664f767f61d92d0fbd4e7be8b16a57f70d7a5991880e5c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+              "sha256": "8183e3acd1128809ab64ed43a968f2c4183b04f8b2b7149a70cd17b21d03fedc"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+              "sha256": "7c8f3707db2d16f7729b3212873ae01589589f925942c49785b5d0d856449a16"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+              "sha256": "2e107713947dbf52dc69ae5c4af7ee13b8527d3aa59acd676e475fcd300777a4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json",
+              "sha256": "e53895b910c0707b75381cd67ed23a11680796c94c9636f9680b9d17137d4654"
+            },
+            {
+              "path": "websites/PVAD.Demo/src/demoData.js",
+              "sha256": "4db44dd60dfe24f28977d56b8e6c101168c4f6c21ea2a11b7bd6099f809dbbf5"
+            },
+            {
+              "path": "product-metadata/documentation-routing.json",
+              "sha256": "b34863e1f8158eb8e8442a3399809b125e4c1ad83be51b0b6bbc2b1bea51c37f"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
+              "sha256": "f85765cd463731f5296dcb7a58f6ab548ce8366bacc935580f30e09c6f774255"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/content-routing.md",
+              "sha256": "1b9897eb36b5e0013a374ea818786ff6a0601ab7e7230809296a6a3394a6f289"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/verification-and-tracking.md",
+              "sha256": "ba9209a63a90df80d668d604969bf4f0d821c1dd1302c2c8d289c60286b512a4"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/agents/openai.yaml",
+              "sha256": "5ca46bac4f30af94c8f1145403a5fca1f3b76cd36fbe18075f8980b604c5526c"
+            },
+            {
+              "path": "tools/documentation/pvad-docs.mjs",
+              "sha256": "77e5f7ee93418b11d8648a0f9c9bf1b2e34026b95865a3e0a792496a68178982"
+            },
+            {
+              "path": "tools/documentation/maintenance-impact.mjs",
+              "sha256": "71b4dec89513946bdd0907d69931144731f3edf13cef2b81162a8f7f45412c34"
+            },
+            {
+              "path": "tools/documentation/check-publication.mjs",
+              "sha256": "4ee78f1ca498b9e8db10defbe7d49eb2e4a0599eb3075e1f5b1ae5ee9c9142a1"
+            },
+            {
+              "path": "tools/documentation/check-foundation.mjs",
+              "sha256": "568eb8ab44e878e3a67f16aec4be10ee527f228f2e844c2fc9bdd0eefcbaffc5"
+            },
+            {
+              "path": "tools/documentation/maintenance-evidence.mjs",
+              "sha256": "01f65c4c1251f84facf2287dd6f3f06dcd605dd10b054cb770af39b71201a3ad"
+            },
+            {
+              "path": "docs/content/element-facts.json",
+              "sha256": "d8794ca49fc75e883ba743ac52c2c84ada8c37cf8dc3c665950b14918011b170"
+            },
+            {
+              "path": "tools/documentation/build-element-facts.mjs",
+              "sha256": "3fc7bd9bb766e3f6c895bded3802a5eb569a15f337a601519461e253420fa700"
+            },
+            {
+              "path": "docs/schema/design-export.schema.json",
+              "sha256": "a486f598e6c0c0291f46842e9508a63e80148409898c9c627738549ff74483bc"
+            },
+            {
+              "path": "docs/native-designer-project-formats.md",
+              "sha256": "b1953f35fb41ef19897eaa6eda5393ca178497b66693fea0ebe0ea4a02f49150"
+            },
+            {
+              "path": "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
+              "sha256": "c589b967d9d3a5080686623b94b63cc60cdd779cc901f87994942bae1280dac2"
+            },
+            {
+              "path": "src/Licensing/PVAD.Licensing/PvadAccountLicensePolicy.cs",
+              "sha256": "8f3227ea50f2dbf7f054619475c34eb7503786e4920cbcf4ea910d67a3d586b6"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/docs-workspace.css",
+              "sha256": "283bad24045d43f4aa40534b4b691625f402db8d430d333ffe321ec86dd58955"
+            },
+            {
+              "path": "AGENTS.md",
+              "sha256": "643b70b2f1ebfd075b0c01e0b2c6ce7548df660d82fd3d66b3e285deb342ddfc"
+            },
+            {
+              "path": ".agents/skills/pvad-release-author/SKILL.md",
+              "sha256": "ea12bf2bdf4bc30f017f3a8711acab1599264fdbd8e39d2bb76f77139d4afca2"
+            },
+            {
+              "path": "docs/plans/pvad-concise-release-publication.md",
+              "sha256": "f76e478acd6539462c423aff1dfd664c85e6193f52721aa6e212966a7d979a95"
+            },
+            {
+              "path": "product-metadata/pvad-releases.json",
+              "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
+            },
+            {
+              "path": "product-metadata/release-notes.schema.json",
+              "sha256": "5d4af99a6820572fb84c5c2d809f36aa24707a683ca9c48d2fbb24e0c64409a5"
+            },
+            {
+              "path": "product-metadata/release-notes/2.0.0.json",
+              "sha256": "a3cebfc6b8175399f7ecc56d0c9edb7f27bda095fbd3f919443679c7bbff3866"
+            },
+            {
+              "path": "tools/versioning/pvad-version.mjs",
+              "sha256": "389c3810f47ebf77b3ab37876f44bdedcaf439f243ec25c8fcef10c128291be4"
+            },
+            {
+              "path": "tools/versioning/pvad-build-consistency.mjs",
+              "sha256": "9364f8334fd86b09af0a5cc983df377c76e11f9d62c47c087a2c1ecbd2abaa45"
+            },
+            {
+              "path": "tools/versioning/pvad-release-browser.mjs",
+              "sha256": "36463e182da51a529dcc6138c924844f67cd8116db1b1520aba783f3548b0bcc"
+            },
+            {
+              "path": ".github/workflows/prepare-release.yml",
+              "sha256": "b0e6bc6eda2587b271e5844bd2f1598c7db534f5aec0ff2744b188791fdc3b23"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperienceProvider.tsx",
+              "sha256": "ee983a46ca1dc68019c4776ce1a44d71304fb738eea50ee67c78d6779b245145"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperiencePanel.tsx",
+              "sha256": "4731f0a2c31c49baf2054f192f62f86fb8d842b045fab3c94b8724ad373138ec"
+            },
+            {
+              "path": "pvad-designer/src/product/productMetadata.ts",
+              "sha256": "9fccadfd4537bf290fa0551b6f169e115730cb4c241c7cc0e60f4914706528e3"
+            },
+            {
+              "path": "PVAD.WebApi/Application/Designer/PvadDesignerProductMetadata.cs",
+              "sha256": "b96ca580306b93629078955900d55c6d3a64dc584c0739091be7818b4447a892"
+            },
+            {
+              "path": ".github/workflows/release.yml",
+              "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
+            },
+            {
+              "path": "websites/shared/vitePvadVersion.js",
+              "sha256": "d84f991b4105650e89ae868999a96ac4b256d5f1208c11d6a57658bad3a48b1e"
+            },
+            {
+              "path": "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
+              "sha256": "27c88322cd0af3f6b0273ea416caaab28704366edaefef849a3705c1dbbb127e"
+            },
+            {
+              "path": "docs/schema/schema-aliases.json",
+              "sha256": "3341510ee03f68b7179ced34956c13fd3d850d907c74377a9a1c72fe8af45b80"
+            },
+            {
+              "path": "PVAD.WebApi/Dockerfile",
+              "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
+            },
+            {
+              "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+              "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+            },
+            {
+              "path": "global.json",
+              "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+            },
+            {
+              "path": "Directory.Build.targets",
+              "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+            },
+            {
+              "path": "README.md",
+              "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+            },
+            {
+              "path": "docs/pvad-platform-servicing-2026-12.md",
+              "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+            },
+            {
+              "path": ".config/dotnet-tools.json",
+              "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+            },
+            {
+              "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+              "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+            },
+            {
+              "path": "tools/dependencies/validate-dependency-compliance.mjs",
+              "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+            },
+            {
+              "path": "tools/dependencies/dependency-compliance.test.mjs",
+              "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+            },
+            {
+              "path": "tools/visual-parity/linux/Dockerfile",
+              "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/de.json",
+              "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/en.json",
+              "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/fr.json",
+              "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/es.json",
+              "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/it.json",
+              "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/ar.json",
+              "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+            }
+          ],
+          "artifact": null,
+          "summary": "Reviewed servicing-only impact: package/runtime floors and publication guards; existing public release highlights and document/account workflows are unchanged. Initial focused auth subset had 14 PostgreSQL skips; separate real-PostgreSQL account flows had zero skips. Existing native, legal and production acceptance limits remain open."
         }
       ],
       "limits": [
@@ -49356,8 +50234,8 @@
       "reason": null,
       "returnCondition": null,
       "context": {
-        "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
-        "mergeBase": "b84921bda15833b900a9f8e9bed9f792bfc5c417",
+        "revision": "930c3898eba9aa7b6337a384339fdda17b3e4190",
+        "mergeBase": "930c3898eba9aa7b6337a384339fdda17b3e4190",
         "includesUncommittedSources": true
       },
       "sourceFingerprints": [
@@ -49547,7 +50425,7 @@
         },
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "10240b4c8d4cc30356efdee731cc2a85ae451063bd83307b3fee0295aa03233a"
+          "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
         },
         {
           "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
@@ -49671,7 +50549,7 @@
         },
         {
           "path": ".github/workflows/release.yml",
-          "sha256": "6e0a859b15676dabeb8d51859e70b8a566d44996d18397d3fc2458e7ca34a905"
+          "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
         },
         {
           "path": "websites/shared/vitePvadVersion.js",
@@ -49687,11 +50565,47 @@
         },
         {
           "path": "PVAD.WebApi/Dockerfile",
-          "sha256": "a0141f7807d4a4cddf5241b94ad6db6d495e791fbd0b31f296703168ed427826"
+          "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
         },
         {
           "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
-          "sha256": "408b670e8921d8afe9abdec8a78a05335d2b77235bb0eaf79ff62597114aea94"
+          "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+        },
+        {
+          "path": "global.json",
+          "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+        },
+        {
+          "path": "Directory.Build.targets",
+          "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+        },
+        {
+          "path": "docs/pvad-platform-servicing-2026-12.md",
+          "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+        },
+        {
+          "path": ".config/dotnet-tools.json",
+          "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+        },
+        {
+          "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+          "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+        },
+        {
+          "path": "tools/dependencies/validate-dependency-compliance.mjs",
+          "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+        },
+        {
+          "path": "tools/dependencies/dependency-compliance.test.mjs",
+          "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+        },
+        {
+          "path": "tools/visual-parity/linux/Dockerfile",
+          "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
         },
         {
           "path": "docs/content/topics/orientation-and-licenses/de.json",
@@ -54484,6 +55398,409 @@
           ],
           "artifact": null,
           "summary": "Reviewed the final CI-only follow-up without product runtime changes or branch-protection exceptions."
+        },
+        {
+          "kind": "content",
+          "command": "node --test tools/dependencies/dependency-compliance.test.mjs && node --test tools/configuration/*.test.mjs && node tools/documentation/pvad-docs.mjs audit --base origin/develop",
+          "exitCode": 0,
+          "recordedAt": "2026-12-10",
+          "environment": "Local Node.js 22 and isolated official .NET SDK 10.0.405/runtime 10.0.16. Nine dependency tests, 188 configuration/workflow tests, 40 release tooling tests, 173 Core tests, 85 real-PostgreSQL account/license tests and 46 PAdES/trust tests passed. NuGet audit passed across 115 projects. Documentation content/tooling subset passed 129 tests; public assets and demo parser examples checked separately.",
+          "sourceFingerprints": [
+            {
+              "path": "pvad-designer/src/locales/de/docs.json",
+              "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+            },
+            {
+              "path": "pvad-designer/src/locales/en/docs.json",
+              "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+            },
+            {
+              "path": "pvad-designer/src/locales/fr/docs.json",
+              "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+            },
+            {
+              "path": "pvad-designer/src/locales/es/docs.json",
+              "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+            },
+            {
+              "path": "pvad-designer/src/locales/it/docs.json",
+              "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+            },
+            {
+              "path": "pvad-designer/src/locales/ar/docs.json",
+              "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/DocumentationReference.tsx",
+              "sha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/main.js",
+              "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+            },
+            {
+              "path": "docs/content/handbook-manifest.json",
+              "sha256": "cb98ef336aeb75f0fcddacb58de8aa791bb07e57a6fa07e77e7d749b5f261efc"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook.js",
+              "sha256": "15c57159bcf3803411542ead53f0c5379608a55ff56ad4d94c02011ec715fdea"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook-content.js",
+              "sha256": "606845f373f08f3cca026bc65fab7ed9dce6c173615471e284c4da24795c7887"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/GuideArticle.tsx",
+              "sha256": "7c3f3d83ad7d53049c23260b5d54ef1a3fd2522d83239803b4028b58aee51667"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/handbook-links.ts",
+              "sha256": "3f2b1abcef2fefa0c03ba19a36fa08b4c43cc9d3abf77c04eaf89e2c70955c2e"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/search.ts",
+              "sha256": "a23b1ed5201af278c70ee3f250c0961a92c30c204e3aabdf4baa532b064c4d7d"
+            },
+            {
+              "path": "product-metadata/documentation-examples.json",
+              "sha256": "93e75ba40dec958fe87fb13857e328459d1ba98fae3d7567286b0626d6ff2956"
+            },
+            {
+              "path": "websites/PVAD.Documentation/publicGuides.js",
+              "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+            },
+            {
+              "path": "docs/examples/first-pdf/README.md",
+              "sha256": "a9838f1d9c1c2ae6c07c52f17091ba8550302cb932e704ce7ce10dd823bca643"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+              "sha256": "2633bb0ef0d6ef947fefaea79852f4b01189af5aa145a7668eb2d52803ed3866"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdf.csproj",
+              "sha256": "29d30eed2c6d2b2c0a932b3567189d648b7e37c83b8edfcaceb764307bf9cf48"
+            },
+            {
+              "path": "docs/examples/first-pdf/Program.cs",
+              "sha256": "106d55e84c745e3b754dd5d14bec1e3910aa0593532e05aea209ca136f01f22d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+              "sha256": "29c98cf16d23d75a1d0c24c171166d83629df6f5163e273e884eb5a9791af465"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+              "sha256": "2ee42abe7bd1bbaa5fb6633e2fd4cb4a3af2967a5205e0eff155036ce2a5799c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+              "sha256": "8b38b30a4ca6c7ac18de91db00705c074b7d94eb2ba23004daedc6e7755ae874"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json",
+              "sha256": "9f1384f02e6309302590b332cf680616895cb9269d2aff673080f4177c1a8bc4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+              "sha256": "6d06e5365e50e7d21a077d23cf7b4a502207029af3f1d8fee718131c19189bf9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+              "sha256": "9a7f6c08fbf6ac731591724d4b6e738e77bf8c2b38e5d260d3e75cba5bbccad9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+              "sha256": "38843f98080279457b50c925d52c80dedcb55310d818cee34ef7f3204c4a9636"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json",
+              "sha256": "c1c3cc55ee757de79d6915ee36ec52bfb51495cf31bd86ca4e701f4c0d50587c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source.js",
+              "sha256": "b259c4f5f3caf08883d7081cd4e92134aec80105555e4cdf75137b4190612afb"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/input.json",
+              "sha256": "706d34ea31728d1d9a9963d60616b1d4db08eef264e2ab8d961c0a5ce596380a"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/output.json",
+              "sha256": "9b0e21db521298fc20d5bac4401d89ae1512ca27234b0a8aae9c741aad516cc6"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source-result.json",
+              "sha256": "1c46381877495df3928602d10bc91b4f97afcc883cb8f3d3f6a14636ebc94372"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+              "sha256": "8d330f361e1bf5b933fc40e3731461d136b636a0a882be6d9c9eb359e9c735fd"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+              "sha256": "f6cd296954748823ca3ec806152b53d3995c95541f51f6d027d1bdeb68c75d72"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+              "sha256": "906c2faa046d8049904708a9cce08d27e498a9467ad0c71881900f885564122d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json",
+              "sha256": "1c84b0c9a3b78970ab2f9d6808fd4973321105f954bf63e1e9e241dd3f77649d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+              "sha256": "66e52ccc5efa58c24593ab46d41c71a0a64b9b3ebe9f6c61314e3fbc08193f81"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+              "sha256": "2eaf36951c7b519741b0510c461fc6b7bee3ff014864fa05f4b8ace85bda7920"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+              "sha256": "b1f110512b1aa0cba3f02590119173ed99b3cac02dc79f9fd87f010cbf735f8f"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json",
+              "sha256": "4204a015a9cb0bb65f664f767f61d92d0fbd4e7be8b16a57f70d7a5991880e5c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+              "sha256": "8183e3acd1128809ab64ed43a968f2c4183b04f8b2b7149a70cd17b21d03fedc"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+              "sha256": "7c8f3707db2d16f7729b3212873ae01589589f925942c49785b5d0d856449a16"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+              "sha256": "2e107713947dbf52dc69ae5c4af7ee13b8527d3aa59acd676e475fcd300777a4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json",
+              "sha256": "e53895b910c0707b75381cd67ed23a11680796c94c9636f9680b9d17137d4654"
+            },
+            {
+              "path": "websites/PVAD.Demo/src/demoData.js",
+              "sha256": "4db44dd60dfe24f28977d56b8e6c101168c4f6c21ea2a11b7bd6099f809dbbf5"
+            },
+            {
+              "path": "product-metadata/documentation-routing.json",
+              "sha256": "b34863e1f8158eb8e8442a3399809b125e4c1ad83be51b0b6bbc2b1bea51c37f"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
+              "sha256": "f85765cd463731f5296dcb7a58f6ab548ce8366bacc935580f30e09c6f774255"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/content-routing.md",
+              "sha256": "1b9897eb36b5e0013a374ea818786ff6a0601ab7e7230809296a6a3394a6f289"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/verification-and-tracking.md",
+              "sha256": "ba9209a63a90df80d668d604969bf4f0d821c1dd1302c2c8d289c60286b512a4"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/agents/openai.yaml",
+              "sha256": "5ca46bac4f30af94c8f1145403a5fca1f3b76cd36fbe18075f8980b604c5526c"
+            },
+            {
+              "path": "tools/documentation/pvad-docs.mjs",
+              "sha256": "77e5f7ee93418b11d8648a0f9c9bf1b2e34026b95865a3e0a792496a68178982"
+            },
+            {
+              "path": "tools/documentation/maintenance-impact.mjs",
+              "sha256": "71b4dec89513946bdd0907d69931144731f3edf13cef2b81162a8f7f45412c34"
+            },
+            {
+              "path": "tools/documentation/check-publication.mjs",
+              "sha256": "4ee78f1ca498b9e8db10defbe7d49eb2e4a0599eb3075e1f5b1ae5ee9c9142a1"
+            },
+            {
+              "path": "tools/documentation/check-foundation.mjs",
+              "sha256": "568eb8ab44e878e3a67f16aec4be10ee527f228f2e844c2fc9bdd0eefcbaffc5"
+            },
+            {
+              "path": "tools/documentation/maintenance-evidence.mjs",
+              "sha256": "01f65c4c1251f84facf2287dd6f3f06dcd605dd10b054cb770af39b71201a3ad"
+            },
+            {
+              "path": "docs/content/element-facts.json",
+              "sha256": "d8794ca49fc75e883ba743ac52c2c84ada8c37cf8dc3c665950b14918011b170"
+            },
+            {
+              "path": "tools/documentation/build-element-facts.mjs",
+              "sha256": "3fc7bd9bb766e3f6c895bded3802a5eb569a15f337a601519461e253420fa700"
+            },
+            {
+              "path": "docs/schema/design-export.schema.json",
+              "sha256": "a486f598e6c0c0291f46842e9508a63e80148409898c9c627738549ff74483bc"
+            },
+            {
+              "path": "docs/native-designer-project-formats.md",
+              "sha256": "b1953f35fb41ef19897eaa6eda5393ca178497b66693fea0ebe0ea4a02f49150"
+            },
+            {
+              "path": "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
+              "sha256": "c589b967d9d3a5080686623b94b63cc60cdd779cc901f87994942bae1280dac2"
+            },
+            {
+              "path": "src/Licensing/PVAD.Licensing/PvadAccountLicensePolicy.cs",
+              "sha256": "8f3227ea50f2dbf7f054619475c34eb7503786e4920cbcf4ea910d67a3d586b6"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/docs-workspace.css",
+              "sha256": "283bad24045d43f4aa40534b4b691625f402db8d430d333ffe321ec86dd58955"
+            },
+            {
+              "path": "AGENTS.md",
+              "sha256": "643b70b2f1ebfd075b0c01e0b2c6ce7548df660d82fd3d66b3e285deb342ddfc"
+            },
+            {
+              "path": ".agents/skills/pvad-release-author/SKILL.md",
+              "sha256": "ea12bf2bdf4bc30f017f3a8711acab1599264fdbd8e39d2bb76f77139d4afca2"
+            },
+            {
+              "path": "docs/plans/pvad-concise-release-publication.md",
+              "sha256": "f76e478acd6539462c423aff1dfd664c85e6193f52721aa6e212966a7d979a95"
+            },
+            {
+              "path": "product-metadata/pvad-releases.json",
+              "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
+            },
+            {
+              "path": "product-metadata/release-notes.schema.json",
+              "sha256": "5d4af99a6820572fb84c5c2d809f36aa24707a683ca9c48d2fbb24e0c64409a5"
+            },
+            {
+              "path": "product-metadata/release-notes/2.0.0.json",
+              "sha256": "a3cebfc6b8175399f7ecc56d0c9edb7f27bda095fbd3f919443679c7bbff3866"
+            },
+            {
+              "path": "tools/versioning/pvad-version.mjs",
+              "sha256": "389c3810f47ebf77b3ab37876f44bdedcaf439f243ec25c8fcef10c128291be4"
+            },
+            {
+              "path": "tools/versioning/pvad-build-consistency.mjs",
+              "sha256": "9364f8334fd86b09af0a5cc983df377c76e11f9d62c47c087a2c1ecbd2abaa45"
+            },
+            {
+              "path": "tools/versioning/pvad-release-browser.mjs",
+              "sha256": "36463e182da51a529dcc6138c924844f67cd8116db1b1520aba783f3548b0bcc"
+            },
+            {
+              "path": ".github/workflows/prepare-release.yml",
+              "sha256": "b0e6bc6eda2587b271e5844bd2f1598c7db534f5aec0ff2744b188791fdc3b23"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperienceProvider.tsx",
+              "sha256": "ee983a46ca1dc68019c4776ce1a44d71304fb738eea50ee67c78d6779b245145"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperiencePanel.tsx",
+              "sha256": "4731f0a2c31c49baf2054f192f62f86fb8d842b045fab3c94b8724ad373138ec"
+            },
+            {
+              "path": "pvad-designer/src/product/productMetadata.ts",
+              "sha256": "9fccadfd4537bf290fa0551b6f169e115730cb4c241c7cc0e60f4914706528e3"
+            },
+            {
+              "path": "PVAD.WebApi/Application/Designer/PvadDesignerProductMetadata.cs",
+              "sha256": "b96ca580306b93629078955900d55c6d3a64dc584c0739091be7818b4447a892"
+            },
+            {
+              "path": ".github/workflows/release.yml",
+              "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
+            },
+            {
+              "path": "websites/shared/vitePvadVersion.js",
+              "sha256": "d84f991b4105650e89ae868999a96ac4b256d5f1208c11d6a57658bad3a48b1e"
+            },
+            {
+              "path": "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
+              "sha256": "27c88322cd0af3f6b0273ea416caaab28704366edaefef849a3705c1dbbb127e"
+            },
+            {
+              "path": "docs/schema/schema-aliases.json",
+              "sha256": "3341510ee03f68b7179ced34956c13fd3d850d907c74377a9a1c72fe8af45b80"
+            },
+            {
+              "path": "PVAD.WebApi/Dockerfile",
+              "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
+            },
+            {
+              "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+              "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+            },
+            {
+              "path": "global.json",
+              "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+            },
+            {
+              "path": "Directory.Build.targets",
+              "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+            },
+            {
+              "path": "README.md",
+              "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+            },
+            {
+              "path": "docs/pvad-platform-servicing-2026-12.md",
+              "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+            },
+            {
+              "path": ".config/dotnet-tools.json",
+              "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+            },
+            {
+              "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+              "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+            },
+            {
+              "path": "tools/dependencies/validate-dependency-compliance.mjs",
+              "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+            },
+            {
+              "path": "tools/dependencies/dependency-compliance.test.mjs",
+              "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+            },
+            {
+              "path": "tools/visual-parity/linux/Dockerfile",
+              "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/de.json",
+              "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/en.json",
+              "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/fr.json",
+              "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/es.json",
+              "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/it.json",
+              "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/ar.json",
+              "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+            }
+          ],
+          "artifact": null,
+          "summary": "Reviewed servicing-only impact: package/runtime floors and publication guards; existing public release highlights and document/account workflows are unchanged. Initial focused auth subset had 14 PostgreSQL skips; separate real-PostgreSQL account flows had zero skips. Existing native, legal and production acceptance limits remain open."
         }
       ],
       "limits": [
@@ -56561,8 +57878,8 @@
       "reason": null,
       "returnCondition": null,
       "context": {
-        "revision": "fbf7eac5fccf11c651fbdcc40c74a8671ea22c46",
-        "mergeBase": "b84921bda15833b900a9f8e9bed9f792bfc5c417",
+        "revision": "930c3898eba9aa7b6337a384339fdda17b3e4190",
+        "mergeBase": "930c3898eba9aa7b6337a384339fdda17b3e4190",
         "includesUncommittedSources": true
       },
       "sourceFingerprints": [
@@ -56752,7 +58069,7 @@
         },
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "10240b4c8d4cc30356efdee731cc2a85ae451063bd83307b3fee0295aa03233a"
+          "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
         },
         {
           "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
@@ -56876,7 +58193,7 @@
         },
         {
           "path": ".github/workflows/release.yml",
-          "sha256": "6e0a859b15676dabeb8d51859e70b8a566d44996d18397d3fc2458e7ca34a905"
+          "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
         },
         {
           "path": "websites/shared/vitePvadVersion.js",
@@ -56892,11 +58209,47 @@
         },
         {
           "path": "PVAD.WebApi/Dockerfile",
-          "sha256": "a0141f7807d4a4cddf5241b94ad6db6d495e791fbd0b31f296703168ed427826"
+          "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
         },
         {
           "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
-          "sha256": "408b670e8921d8afe9abdec8a78a05335d2b77235bb0eaf79ff62597114aea94"
+          "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+        },
+        {
+          "path": "global.json",
+          "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+        },
+        {
+          "path": "Directory.Build.targets",
+          "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+        },
+        {
+          "path": "docs/pvad-platform-servicing-2026-12.md",
+          "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+        },
+        {
+          "path": ".config/dotnet-tools.json",
+          "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+        },
+        {
+          "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+          "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+        },
+        {
+          "path": "tools/dependencies/validate-dependency-compliance.mjs",
+          "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+        },
+        {
+          "path": "tools/dependencies/dependency-compliance.test.mjs",
+          "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+        },
+        {
+          "path": "tools/visual-parity/linux/Dockerfile",
+          "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
         },
         {
           "path": "docs/content/topics/orientation-and-licenses/de.json",
@@ -58359,10 +59712,1246 @@
           ],
           "artifact": null,
           "summary": "Reviewed the final CI-only follow-up without product runtime changes or branch-protection exceptions."
+        },
+        {
+          "kind": "content",
+          "command": "node --test tools/dependencies/dependency-compliance.test.mjs && node --test tools/configuration/*.test.mjs && node tools/documentation/pvad-docs.mjs audit --base origin/develop",
+          "exitCode": 0,
+          "recordedAt": "2026-12-10",
+          "environment": "Local Node.js 22 and isolated official .NET SDK 10.0.405/runtime 10.0.16. Nine dependency tests, 188 configuration/workflow tests, 40 release tooling tests, 173 Core tests, 85 real-PostgreSQL account/license tests and 46 PAdES/trust tests passed. NuGet audit passed across 115 projects. Documentation content/tooling subset passed 129 tests; public assets and demo parser examples checked separately.",
+          "sourceFingerprints": [
+            {
+              "path": "pvad-designer/src/locales/de/docs.json",
+              "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+            },
+            {
+              "path": "pvad-designer/src/locales/en/docs.json",
+              "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+            },
+            {
+              "path": "pvad-designer/src/locales/fr/docs.json",
+              "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+            },
+            {
+              "path": "pvad-designer/src/locales/es/docs.json",
+              "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+            },
+            {
+              "path": "pvad-designer/src/locales/it/docs.json",
+              "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+            },
+            {
+              "path": "pvad-designer/src/locales/ar/docs.json",
+              "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/DocumentationReference.tsx",
+              "sha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/main.js",
+              "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+            },
+            {
+              "path": "docs/content/handbook-manifest.json",
+              "sha256": "cb98ef336aeb75f0fcddacb58de8aa791bb07e57a6fa07e77e7d749b5f261efc"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook.js",
+              "sha256": "15c57159bcf3803411542ead53f0c5379608a55ff56ad4d94c02011ec715fdea"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook-content.js",
+              "sha256": "606845f373f08f3cca026bc65fab7ed9dce6c173615471e284c4da24795c7887"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/GuideArticle.tsx",
+              "sha256": "7c3f3d83ad7d53049c23260b5d54ef1a3fd2522d83239803b4028b58aee51667"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/handbook-links.ts",
+              "sha256": "3f2b1abcef2fefa0c03ba19a36fa08b4c43cc9d3abf77c04eaf89e2c70955c2e"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/search.ts",
+              "sha256": "a23b1ed5201af278c70ee3f250c0961a92c30c204e3aabdf4baa532b064c4d7d"
+            },
+            {
+              "path": "product-metadata/documentation-examples.json",
+              "sha256": "93e75ba40dec958fe87fb13857e328459d1ba98fae3d7567286b0626d6ff2956"
+            },
+            {
+              "path": "websites/PVAD.Documentation/publicGuides.js",
+              "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+            },
+            {
+              "path": "docs/examples/first-pdf/README.md",
+              "sha256": "a9838f1d9c1c2ae6c07c52f17091ba8550302cb932e704ce7ce10dd823bca643"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+              "sha256": "2633bb0ef0d6ef947fefaea79852f4b01189af5aa145a7668eb2d52803ed3866"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdf.csproj",
+              "sha256": "29d30eed2c6d2b2c0a932b3567189d648b7e37c83b8edfcaceb764307bf9cf48"
+            },
+            {
+              "path": "docs/examples/first-pdf/Program.cs",
+              "sha256": "106d55e84c745e3b754dd5d14bec1e3910aa0593532e05aea209ca136f01f22d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+              "sha256": "29c98cf16d23d75a1d0c24c171166d83629df6f5163e273e884eb5a9791af465"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+              "sha256": "2ee42abe7bd1bbaa5fb6633e2fd4cb4a3af2967a5205e0eff155036ce2a5799c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+              "sha256": "8b38b30a4ca6c7ac18de91db00705c074b7d94eb2ba23004daedc6e7755ae874"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json",
+              "sha256": "9f1384f02e6309302590b332cf680616895cb9269d2aff673080f4177c1a8bc4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+              "sha256": "6d06e5365e50e7d21a077d23cf7b4a502207029af3f1d8fee718131c19189bf9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+              "sha256": "9a7f6c08fbf6ac731591724d4b6e738e77bf8c2b38e5d260d3e75cba5bbccad9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+              "sha256": "38843f98080279457b50c925d52c80dedcb55310d818cee34ef7f3204c4a9636"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json",
+              "sha256": "c1c3cc55ee757de79d6915ee36ec52bfb51495cf31bd86ca4e701f4c0d50587c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source.js",
+              "sha256": "b259c4f5f3caf08883d7081cd4e92134aec80105555e4cdf75137b4190612afb"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/input.json",
+              "sha256": "706d34ea31728d1d9a9963d60616b1d4db08eef264e2ab8d961c0a5ce596380a"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/output.json",
+              "sha256": "9b0e21db521298fc20d5bac4401d89ae1512ca27234b0a8aae9c741aad516cc6"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source-result.json",
+              "sha256": "1c46381877495df3928602d10bc91b4f97afcc883cb8f3d3f6a14636ebc94372"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+              "sha256": "8d330f361e1bf5b933fc40e3731461d136b636a0a882be6d9c9eb359e9c735fd"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+              "sha256": "f6cd296954748823ca3ec806152b53d3995c95541f51f6d027d1bdeb68c75d72"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+              "sha256": "906c2faa046d8049904708a9cce08d27e498a9467ad0c71881900f885564122d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json",
+              "sha256": "1c84b0c9a3b78970ab2f9d6808fd4973321105f954bf63e1e9e241dd3f77649d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+              "sha256": "66e52ccc5efa58c24593ab46d41c71a0a64b9b3ebe9f6c61314e3fbc08193f81"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+              "sha256": "2eaf36951c7b519741b0510c461fc6b7bee3ff014864fa05f4b8ace85bda7920"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+              "sha256": "b1f110512b1aa0cba3f02590119173ed99b3cac02dc79f9fd87f010cbf735f8f"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json",
+              "sha256": "4204a015a9cb0bb65f664f767f61d92d0fbd4e7be8b16a57f70d7a5991880e5c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+              "sha256": "8183e3acd1128809ab64ed43a968f2c4183b04f8b2b7149a70cd17b21d03fedc"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+              "sha256": "7c8f3707db2d16f7729b3212873ae01589589f925942c49785b5d0d856449a16"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+              "sha256": "2e107713947dbf52dc69ae5c4af7ee13b8527d3aa59acd676e475fcd300777a4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json",
+              "sha256": "e53895b910c0707b75381cd67ed23a11680796c94c9636f9680b9d17137d4654"
+            },
+            {
+              "path": "websites/PVAD.Demo/src/demoData.js",
+              "sha256": "4db44dd60dfe24f28977d56b8e6c101168c4f6c21ea2a11b7bd6099f809dbbf5"
+            },
+            {
+              "path": "product-metadata/documentation-routing.json",
+              "sha256": "b34863e1f8158eb8e8442a3399809b125e4c1ad83be51b0b6bbc2b1bea51c37f"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
+              "sha256": "f85765cd463731f5296dcb7a58f6ab548ce8366bacc935580f30e09c6f774255"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/content-routing.md",
+              "sha256": "1b9897eb36b5e0013a374ea818786ff6a0601ab7e7230809296a6a3394a6f289"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/verification-and-tracking.md",
+              "sha256": "ba9209a63a90df80d668d604969bf4f0d821c1dd1302c2c8d289c60286b512a4"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/agents/openai.yaml",
+              "sha256": "5ca46bac4f30af94c8f1145403a5fca1f3b76cd36fbe18075f8980b604c5526c"
+            },
+            {
+              "path": "tools/documentation/pvad-docs.mjs",
+              "sha256": "77e5f7ee93418b11d8648a0f9c9bf1b2e34026b95865a3e0a792496a68178982"
+            },
+            {
+              "path": "tools/documentation/maintenance-impact.mjs",
+              "sha256": "71b4dec89513946bdd0907d69931144731f3edf13cef2b81162a8f7f45412c34"
+            },
+            {
+              "path": "tools/documentation/check-publication.mjs",
+              "sha256": "4ee78f1ca498b9e8db10defbe7d49eb2e4a0599eb3075e1f5b1ae5ee9c9142a1"
+            },
+            {
+              "path": "tools/documentation/check-foundation.mjs",
+              "sha256": "568eb8ab44e878e3a67f16aec4be10ee527f228f2e844c2fc9bdd0eefcbaffc5"
+            },
+            {
+              "path": "tools/documentation/maintenance-evidence.mjs",
+              "sha256": "01f65c4c1251f84facf2287dd6f3f06dcd605dd10b054cb770af39b71201a3ad"
+            },
+            {
+              "path": "docs/content/element-facts.json",
+              "sha256": "d8794ca49fc75e883ba743ac52c2c84ada8c37cf8dc3c665950b14918011b170"
+            },
+            {
+              "path": "tools/documentation/build-element-facts.mjs",
+              "sha256": "3fc7bd9bb766e3f6c895bded3802a5eb569a15f337a601519461e253420fa700"
+            },
+            {
+              "path": "docs/schema/design-export.schema.json",
+              "sha256": "a486f598e6c0c0291f46842e9508a63e80148409898c9c627738549ff74483bc"
+            },
+            {
+              "path": "docs/native-designer-project-formats.md",
+              "sha256": "b1953f35fb41ef19897eaa6eda5393ca178497b66693fea0ebe0ea4a02f49150"
+            },
+            {
+              "path": "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
+              "sha256": "c589b967d9d3a5080686623b94b63cc60cdd779cc901f87994942bae1280dac2"
+            },
+            {
+              "path": "src/Licensing/PVAD.Licensing/PvadAccountLicensePolicy.cs",
+              "sha256": "8f3227ea50f2dbf7f054619475c34eb7503786e4920cbcf4ea910d67a3d586b6"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/docs-workspace.css",
+              "sha256": "283bad24045d43f4aa40534b4b691625f402db8d430d333ffe321ec86dd58955"
+            },
+            {
+              "path": "AGENTS.md",
+              "sha256": "643b70b2f1ebfd075b0c01e0b2c6ce7548df660d82fd3d66b3e285deb342ddfc"
+            },
+            {
+              "path": ".agents/skills/pvad-release-author/SKILL.md",
+              "sha256": "ea12bf2bdf4bc30f017f3a8711acab1599264fdbd8e39d2bb76f77139d4afca2"
+            },
+            {
+              "path": "docs/plans/pvad-concise-release-publication.md",
+              "sha256": "f76e478acd6539462c423aff1dfd664c85e6193f52721aa6e212966a7d979a95"
+            },
+            {
+              "path": "product-metadata/pvad-releases.json",
+              "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
+            },
+            {
+              "path": "product-metadata/release-notes.schema.json",
+              "sha256": "5d4af99a6820572fb84c5c2d809f36aa24707a683ca9c48d2fbb24e0c64409a5"
+            },
+            {
+              "path": "product-metadata/release-notes/2.0.0.json",
+              "sha256": "a3cebfc6b8175399f7ecc56d0c9edb7f27bda095fbd3f919443679c7bbff3866"
+            },
+            {
+              "path": "tools/versioning/pvad-version.mjs",
+              "sha256": "389c3810f47ebf77b3ab37876f44bdedcaf439f243ec25c8fcef10c128291be4"
+            },
+            {
+              "path": "tools/versioning/pvad-build-consistency.mjs",
+              "sha256": "9364f8334fd86b09af0a5cc983df377c76e11f9d62c47c087a2c1ecbd2abaa45"
+            },
+            {
+              "path": "tools/versioning/pvad-release-browser.mjs",
+              "sha256": "36463e182da51a529dcc6138c924844f67cd8116db1b1520aba783f3548b0bcc"
+            },
+            {
+              "path": ".github/workflows/prepare-release.yml",
+              "sha256": "b0e6bc6eda2587b271e5844bd2f1598c7db534f5aec0ff2744b188791fdc3b23"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperienceProvider.tsx",
+              "sha256": "ee983a46ca1dc68019c4776ce1a44d71304fb738eea50ee67c78d6779b245145"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperiencePanel.tsx",
+              "sha256": "4731f0a2c31c49baf2054f192f62f86fb8d842b045fab3c94b8724ad373138ec"
+            },
+            {
+              "path": "pvad-designer/src/product/productMetadata.ts",
+              "sha256": "9fccadfd4537bf290fa0551b6f169e115730cb4c241c7cc0e60f4914706528e3"
+            },
+            {
+              "path": "PVAD.WebApi/Application/Designer/PvadDesignerProductMetadata.cs",
+              "sha256": "b96ca580306b93629078955900d55c6d3a64dc584c0739091be7818b4447a892"
+            },
+            {
+              "path": ".github/workflows/release.yml",
+              "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
+            },
+            {
+              "path": "websites/shared/vitePvadVersion.js",
+              "sha256": "d84f991b4105650e89ae868999a96ac4b256d5f1208c11d6a57658bad3a48b1e"
+            },
+            {
+              "path": "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
+              "sha256": "27c88322cd0af3f6b0273ea416caaab28704366edaefef849a3705c1dbbb127e"
+            },
+            {
+              "path": "docs/schema/schema-aliases.json",
+              "sha256": "3341510ee03f68b7179ced34956c13fd3d850d907c74377a9a1c72fe8af45b80"
+            },
+            {
+              "path": "PVAD.WebApi/Dockerfile",
+              "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
+            },
+            {
+              "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+              "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+            },
+            {
+              "path": "global.json",
+              "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+            },
+            {
+              "path": "Directory.Build.targets",
+              "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+            },
+            {
+              "path": "README.md",
+              "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+            },
+            {
+              "path": "docs/pvad-platform-servicing-2026-12.md",
+              "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+            },
+            {
+              "path": ".config/dotnet-tools.json",
+              "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+            },
+            {
+              "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+              "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+            },
+            {
+              "path": "tools/dependencies/validate-dependency-compliance.mjs",
+              "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+            },
+            {
+              "path": "tools/dependencies/dependency-compliance.test.mjs",
+              "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+            },
+            {
+              "path": "tools/visual-parity/linux/Dockerfile",
+              "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/de.json",
+              "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/en.json",
+              "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/fr.json",
+              "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/es.json",
+              "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/it.json",
+              "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/ar.json",
+              "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+            }
+          ],
+          "artifact": null,
+          "summary": "Reviewed servicing-only impact: package/runtime floors and publication guards; existing public release highlights and document/account workflows are unchanged. Initial focused auth subset had 14 PostgreSQL skips; separate real-PostgreSQL account flows had zero skips. Existing native, legal and production acceptance limits remain open."
         }
       ],
       "limits": [
         "Local implementation verification only. Browser scenarios use synthetic API responses; API tests verify real embedded data and per-user persistence in an isolated in-memory database. Production publication is separate."
+      ]
+    },
+    {
+      "id": "platform-servicing-2-0-0",
+      "topicId": "documentation-map",
+      "owner": "release",
+      "priority": "normal",
+      "surfaces": [
+        "designer-reference",
+        "public-handbook"
+      ],
+      "locales": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it",
+        "ar"
+      ],
+      "finding": "A refreshed NuGet advisory feed flagged Identity 10.0.14 and transitive Bcl.Cryptography 10.0.2 after release preparation; snapshot could run despite the failed security job.",
+      "desiredOutcome": "Prepare and locally verify the .NET 10.0.16 candidate, preserve all gates and document separate remote review/workflow requirements before publication.",
+      "status": "verified",
+      "dependencies": [
+        "release-notes-publication"
+      ],
+      "reason": null,
+      "returnCondition": null,
+      "context": {
+        "revision": "930c3898eba9aa7b6337a384339fdda17b3e4190",
+        "mergeBase": "930c3898eba9aa7b6337a384339fdda17b3e4190",
+        "includesUncommittedSources": true
+      },
+      "sourceFingerprints": [
+        {
+          "path": "pvad-designer/src/locales/de/docs.json",
+          "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+        },
+        {
+          "path": "pvad-designer/src/locales/en/docs.json",
+          "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+        },
+        {
+          "path": "pvad-designer/src/locales/fr/docs.json",
+          "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+        },
+        {
+          "path": "pvad-designer/src/locales/es/docs.json",
+          "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+        },
+        {
+          "path": "pvad-designer/src/locales/it/docs.json",
+          "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+        },
+        {
+          "path": "pvad-designer/src/locales/ar/docs.json",
+          "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+        },
+        {
+          "path": "pvad-designer/src/features/docs/DocumentationReference.tsx",
+          "sha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a"
+        },
+        {
+          "path": "websites/PVAD.Documentation/src/main.js",
+          "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+        },
+        {
+          "path": "docs/content/handbook-manifest.json",
+          "sha256": "cb98ef336aeb75f0fcddacb58de8aa791bb07e57a6fa07e77e7d749b5f261efc"
+        },
+        {
+          "path": "websites/PVAD.Documentation/src/handbook.js",
+          "sha256": "15c57159bcf3803411542ead53f0c5379608a55ff56ad4d94c02011ec715fdea"
+        },
+        {
+          "path": "websites/PVAD.Documentation/src/handbook-content.js",
+          "sha256": "606845f373f08f3cca026bc65fab7ed9dce6c173615471e284c4da24795c7887"
+        },
+        {
+          "path": "pvad-designer/src/features/docs/GuideArticle.tsx",
+          "sha256": "7c3f3d83ad7d53049c23260b5d54ef1a3fd2522d83239803b4028b58aee51667"
+        },
+        {
+          "path": "pvad-designer/src/features/docs/handbook-links.ts",
+          "sha256": "3f2b1abcef2fefa0c03ba19a36fa08b4c43cc9d3abf77c04eaf89e2c70955c2e"
+        },
+        {
+          "path": "pvad-designer/src/features/docs/search.ts",
+          "sha256": "a23b1ed5201af278c70ee3f250c0961a92c30c204e3aabdf4baa532b064c4d7d"
+        },
+        {
+          "path": "product-metadata/documentation-examples.json",
+          "sha256": "93e75ba40dec958fe87fb13857e328459d1ba98fae3d7567286b0626d6ff2956"
+        },
+        {
+          "path": "websites/PVAD.Documentation/publicGuides.js",
+          "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+        },
+        {
+          "path": "docs/examples/first-pdf/README.md",
+          "sha256": "a9838f1d9c1c2ae6c07c52f17091ba8550302cb932e704ce7ce10dd823bca643"
+        },
+        {
+          "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+          "sha256": "2633bb0ef0d6ef947fefaea79852f4b01189af5aa145a7668eb2d52803ed3866"
+        },
+        {
+          "path": "docs/examples/first-pdf/FirstPdf.csproj",
+          "sha256": "29d30eed2c6d2b2c0a932b3567189d648b7e37c83b8edfcaceb764307bf9cf48"
+        },
+        {
+          "path": "docs/examples/first-pdf/Program.cs",
+          "sha256": "106d55e84c745e3b754dd5d14bec1e3910aa0593532e05aea209ca136f01f22d"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+          "sha256": "29c98cf16d23d75a1d0c24c171166d83629df6f5163e273e884eb5a9791af465"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+          "sha256": "2ee42abe7bd1bbaa5fb6633e2fd4cb4a3af2967a5205e0eff155036ce2a5799c"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+          "sha256": "8b38b30a4ca6c7ac18de91db00705c074b7d94eb2ba23004daedc6e7755ae874"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json",
+          "sha256": "9f1384f02e6309302590b332cf680616895cb9269d2aff673080f4177c1a8bc4"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+          "sha256": "6d06e5365e50e7d21a077d23cf7b4a502207029af3f1d8fee718131c19189bf9"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+          "sha256": "9a7f6c08fbf6ac731591724d4b6e738e77bf8c2b38e5d260d3e75cba5bbccad9"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+          "sha256": "38843f98080279457b50c925d52c80dedcb55310d818cee34ef7f3204c4a9636"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json",
+          "sha256": "c1c3cc55ee757de79d6915ee36ec52bfb51495cf31bd86ca4e701f4c0d50587c"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/chart-report/source.js",
+          "sha256": "b259c4f5f3caf08883d7081cd4e92134aec80105555e4cdf75137b4190612afb"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/chart-report/input.json",
+          "sha256": "706d34ea31728d1d9a9963d60616b1d4db08eef264e2ab8d961c0a5ce596380a"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/chart-report/output.json",
+          "sha256": "9b0e21db521298fc20d5bac4401d89ae1512ca27234b0a8aae9c741aad516cc6"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/chart-report/source-result.json",
+          "sha256": "1c46381877495df3928602d10bc91b4f97afcc883cb8f3d3f6a14636ebc94372"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+          "sha256": "8d330f361e1bf5b933fc40e3731461d136b636a0a882be6d9c9eb359e9c735fd"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+          "sha256": "f6cd296954748823ca3ec806152b53d3995c95541f51f6d027d1bdeb68c75d72"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+          "sha256": "906c2faa046d8049904708a9cce08d27e498a9467ad0c71881900f885564122d"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json",
+          "sha256": "1c84b0c9a3b78970ab2f9d6808fd4973321105f954bf63e1e9e241dd3f77649d"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+          "sha256": "66e52ccc5efa58c24593ab46d41c71a0a64b9b3ebe9f6c61314e3fbc08193f81"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+          "sha256": "2eaf36951c7b519741b0510c461fc6b7bee3ff014864fa05f4b8ace85bda7920"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+          "sha256": "b1f110512b1aa0cba3f02590119173ed99b3cac02dc79f9fd87f010cbf735f8f"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json",
+          "sha256": "4204a015a9cb0bb65f664f767f61d92d0fbd4e7be8b16a57f70d7a5991880e5c"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+          "sha256": "8183e3acd1128809ab64ed43a968f2c4183b04f8b2b7149a70cd17b21d03fedc"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+          "sha256": "7c8f3707db2d16f7729b3212873ae01589589f925942c49785b5d0d856449a16"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+          "sha256": "2e107713947dbf52dc69ae5c4af7ee13b8527d3aa59acd676e475fcd300777a4"
+        },
+        {
+          "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json",
+          "sha256": "e53895b910c0707b75381cd67ed23a11680796c94c9636f9680b9d17137d4654"
+        },
+        {
+          "path": "websites/PVAD.Demo/src/demoData.js",
+          "sha256": "4db44dd60dfe24f28977d56b8e6c101168c4f6c21ea2a11b7bd6099f809dbbf5"
+        },
+        {
+          "path": "product-metadata/documentation-routing.json",
+          "sha256": "b34863e1f8158eb8e8442a3399809b125e4c1ad83be51b0b6bbc2b1bea51c37f"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
+        },
+        {
+          "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
+          "sha256": "f85765cd463731f5296dcb7a58f6ab548ce8366bacc935580f30e09c6f774255"
+        },
+        {
+          "path": ".agents/skills/pvad-documentation-maintainer/references/content-routing.md",
+          "sha256": "1b9897eb36b5e0013a374ea818786ff6a0601ab7e7230809296a6a3394a6f289"
+        },
+        {
+          "path": ".agents/skills/pvad-documentation-maintainer/references/verification-and-tracking.md",
+          "sha256": "ba9209a63a90df80d668d604969bf4f0d821c1dd1302c2c8d289c60286b512a4"
+        },
+        {
+          "path": ".agents/skills/pvad-documentation-maintainer/agents/openai.yaml",
+          "sha256": "5ca46bac4f30af94c8f1145403a5fca1f3b76cd36fbe18075f8980b604c5526c"
+        },
+        {
+          "path": "tools/documentation/pvad-docs.mjs",
+          "sha256": "77e5f7ee93418b11d8648a0f9c9bf1b2e34026b95865a3e0a792496a68178982"
+        },
+        {
+          "path": "tools/documentation/maintenance-impact.mjs",
+          "sha256": "71b4dec89513946bdd0907d69931144731f3edf13cef2b81162a8f7f45412c34"
+        },
+        {
+          "path": "tools/documentation/check-publication.mjs",
+          "sha256": "4ee78f1ca498b9e8db10defbe7d49eb2e4a0599eb3075e1f5b1ae5ee9c9142a1"
+        },
+        {
+          "path": "tools/documentation/check-foundation.mjs",
+          "sha256": "568eb8ab44e878e3a67f16aec4be10ee527f228f2e844c2fc9bdd0eefcbaffc5"
+        },
+        {
+          "path": "tools/documentation/maintenance-evidence.mjs",
+          "sha256": "01f65c4c1251f84facf2287dd6f3f06dcd605dd10b054cb770af39b71201a3ad"
+        },
+        {
+          "path": "docs/content/element-facts.json",
+          "sha256": "d8794ca49fc75e883ba743ac52c2c84ada8c37cf8dc3c665950b14918011b170"
+        },
+        {
+          "path": "tools/documentation/build-element-facts.mjs",
+          "sha256": "3fc7bd9bb766e3f6c895bded3802a5eb569a15f337a601519461e253420fa700"
+        },
+        {
+          "path": "docs/schema/design-export.schema.json",
+          "sha256": "a486f598e6c0c0291f46842e9508a63e80148409898c9c627738549ff74483bc"
+        },
+        {
+          "path": "docs/native-designer-project-formats.md",
+          "sha256": "b1953f35fb41ef19897eaa6eda5393ca178497b66693fea0ebe0ea4a02f49150"
+        },
+        {
+          "path": "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
+          "sha256": "c589b967d9d3a5080686623b94b63cc60cdd779cc901f87994942bae1280dac2"
+        },
+        {
+          "path": "src/Licensing/PVAD.Licensing/PvadAccountLicensePolicy.cs",
+          "sha256": "8f3227ea50f2dbf7f054619475c34eb7503786e4920cbcf4ea910d67a3d586b6"
+        },
+        {
+          "path": "pvad-designer/src/features/docs/docs-workspace.css",
+          "sha256": "283bad24045d43f4aa40534b4b691625f402db8d430d333ffe321ec86dd58955"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "643b70b2f1ebfd075b0c01e0b2c6ce7548df660d82fd3d66b3e285deb342ddfc"
+        },
+        {
+          "path": ".agents/skills/pvad-release-author/SKILL.md",
+          "sha256": "ea12bf2bdf4bc30f017f3a8711acab1599264fdbd8e39d2bb76f77139d4afca2"
+        },
+        {
+          "path": "docs/plans/pvad-concise-release-publication.md",
+          "sha256": "f76e478acd6539462c423aff1dfd664c85e6193f52721aa6e212966a7d979a95"
+        },
+        {
+          "path": "product-metadata/pvad-releases.json",
+          "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
+        },
+        {
+          "path": "product-metadata/release-notes.schema.json",
+          "sha256": "5d4af99a6820572fb84c5c2d809f36aa24707a683ca9c48d2fbb24e0c64409a5"
+        },
+        {
+          "path": "product-metadata/release-notes/2.0.0.json",
+          "sha256": "a3cebfc6b8175399f7ecc56d0c9edb7f27bda095fbd3f919443679c7bbff3866"
+        },
+        {
+          "path": "tools/versioning/pvad-version.mjs",
+          "sha256": "389c3810f47ebf77b3ab37876f44bdedcaf439f243ec25c8fcef10c128291be4"
+        },
+        {
+          "path": "tools/versioning/pvad-build-consistency.mjs",
+          "sha256": "9364f8334fd86b09af0a5cc983df377c76e11f9d62c47c087a2c1ecbd2abaa45"
+        },
+        {
+          "path": "tools/versioning/pvad-release-browser.mjs",
+          "sha256": "36463e182da51a529dcc6138c924844f67cd8116db1b1520aba783f3548b0bcc"
+        },
+        {
+          "path": ".github/workflows/prepare-release.yml",
+          "sha256": "b0e6bc6eda2587b271e5844bd2f1598c7db534f5aec0ff2744b188791fdc3b23"
+        },
+        {
+          "path": "pvad-designer/src/product/ProductExperienceProvider.tsx",
+          "sha256": "ee983a46ca1dc68019c4776ce1a44d71304fb738eea50ee67c78d6779b245145"
+        },
+        {
+          "path": "pvad-designer/src/product/ProductExperiencePanel.tsx",
+          "sha256": "4731f0a2c31c49baf2054f192f62f86fb8d842b045fab3c94b8724ad373138ec"
+        },
+        {
+          "path": "pvad-designer/src/product/productMetadata.ts",
+          "sha256": "9fccadfd4537bf290fa0551b6f169e115730cb4c241c7cc0e60f4914706528e3"
+        },
+        {
+          "path": "PVAD.WebApi/Application/Designer/PvadDesignerProductMetadata.cs",
+          "sha256": "b96ca580306b93629078955900d55c6d3a64dc584c0739091be7818b4447a892"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
+        },
+        {
+          "path": "websites/shared/vitePvadVersion.js",
+          "sha256": "d84f991b4105650e89ae868999a96ac4b256d5f1208c11d6a57658bad3a48b1e"
+        },
+        {
+          "path": "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
+          "sha256": "27c88322cd0af3f6b0273ea416caaab28704366edaefef849a3705c1dbbb127e"
+        },
+        {
+          "path": "docs/schema/schema-aliases.json",
+          "sha256": "3341510ee03f68b7179ced34956c13fd3d850d907c74377a9a1c72fe8af45b80"
+        },
+        {
+          "path": "PVAD.WebApi/Dockerfile",
+          "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
+        },
+        {
+          "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+          "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+        },
+        {
+          "path": "global.json",
+          "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+        },
+        {
+          "path": "Directory.Build.targets",
+          "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+        },
+        {
+          "path": "README.md",
+          "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+        },
+        {
+          "path": "docs/pvad-platform-servicing-2026-12.md",
+          "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+        },
+        {
+          "path": ".config/dotnet-tools.json",
+          "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+        },
+        {
+          "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+          "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+        },
+        {
+          "path": "tools/dependencies/validate-dependency-compliance.mjs",
+          "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+        },
+        {
+          "path": "tools/dependencies/dependency-compliance.test.mjs",
+          "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+        },
+        {
+          "path": "tools/visual-parity/linux/Dockerfile",
+          "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
+        },
+        {
+          "path": "docs/content/topics/orientation-and-licenses/de.json",
+          "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+        },
+        {
+          "path": "docs/content/topics/orientation-and-licenses/en.json",
+          "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+        },
+        {
+          "path": "docs/content/topics/orientation-and-licenses/fr.json",
+          "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+        },
+        {
+          "path": "docs/content/topics/orientation-and-licenses/es.json",
+          "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+        },
+        {
+          "path": "docs/content/topics/orientation-and-licenses/it.json",
+          "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+        },
+        {
+          "path": "docs/content/topics/orientation-and-licenses/ar.json",
+          "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "content",
+          "command": "node --test tools/dependencies/dependency-compliance.test.mjs && node --test tools/configuration/*.test.mjs && node tools/documentation/pvad-docs.mjs audit --base origin/develop",
+          "exitCode": 0,
+          "recordedAt": "2026-12-10",
+          "environment": "Local Node.js 22 and isolated official .NET SDK 10.0.405/runtime 10.0.16. Nine dependency tests, 188 configuration/workflow tests, 40 release tooling tests, 173 Core tests, 85 real-PostgreSQL account/license tests and 46 PAdES/trust tests passed. NuGet audit passed across 115 projects. Documentation content/tooling subset passed 129 tests; public assets and demo parser examples checked separately.",
+          "sourceFingerprints": [
+            {
+              "path": "pvad-designer/src/locales/de/docs.json",
+              "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+            },
+            {
+              "path": "pvad-designer/src/locales/en/docs.json",
+              "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+            },
+            {
+              "path": "pvad-designer/src/locales/fr/docs.json",
+              "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+            },
+            {
+              "path": "pvad-designer/src/locales/es/docs.json",
+              "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+            },
+            {
+              "path": "pvad-designer/src/locales/it/docs.json",
+              "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+            },
+            {
+              "path": "pvad-designer/src/locales/ar/docs.json",
+              "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/DocumentationReference.tsx",
+              "sha256": "431de11f093761ad4c509e1edfa972755963d8526fe375759d53f85ee26bc63a"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/main.js",
+              "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+            },
+            {
+              "path": "docs/content/handbook-manifest.json",
+              "sha256": "cb98ef336aeb75f0fcddacb58de8aa791bb07e57a6fa07e77e7d749b5f261efc"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook.js",
+              "sha256": "15c57159bcf3803411542ead53f0c5379608a55ff56ad4d94c02011ec715fdea"
+            },
+            {
+              "path": "websites/PVAD.Documentation/src/handbook-content.js",
+              "sha256": "606845f373f08f3cca026bc65fab7ed9dce6c173615471e284c4da24795c7887"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/GuideArticle.tsx",
+              "sha256": "7c3f3d83ad7d53049c23260b5d54ef1a3fd2522d83239803b4028b58aee51667"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/handbook-links.ts",
+              "sha256": "3f2b1abcef2fefa0c03ba19a36fa08b4c43cc9d3abf77c04eaf89e2c70955c2e"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/search.ts",
+              "sha256": "a23b1ed5201af278c70ee3f250c0961a92c30c204e3aabdf4baa532b064c4d7d"
+            },
+            {
+              "path": "product-metadata/documentation-examples.json",
+              "sha256": "93e75ba40dec958fe87fb13857e328459d1ba98fae3d7567286b0626d6ff2956"
+            },
+            {
+              "path": "websites/PVAD.Documentation/publicGuides.js",
+              "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+            },
+            {
+              "path": "docs/examples/first-pdf/README.md",
+              "sha256": "a9838f1d9c1c2ae6c07c52f17091ba8550302cb932e704ce7ce10dd823bca643"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+              "sha256": "2633bb0ef0d6ef947fefaea79852f4b01189af5aa145a7668eb2d52803ed3866"
+            },
+            {
+              "path": "docs/examples/first-pdf/FirstPdf.csproj",
+              "sha256": "29d30eed2c6d2b2c0a932b3567189d648b7e37c83b8edfcaceb764307bf9cf48"
+            },
+            {
+              "path": "docs/examples/first-pdf/Program.cs",
+              "sha256": "106d55e84c745e3b754dd5d14bec1e3910aa0593532e05aea209ca136f01f22d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source.js",
+              "sha256": "29c98cf16d23d75a1d0c24c171166d83629df6f5163e273e884eb5a9791af465"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
+              "sha256": "2ee42abe7bd1bbaa5fb6633e2fd4cb4a3af2967a5205e0eff155036ce2a5799c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/output.json",
+              "sha256": "8b38b30a4ca6c7ac18de91db00705c074b7d94eb2ba23004daedc6e7755ae874"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/booking-receipt/source-result.json",
+              "sha256": "9f1384f02e6309302590b332cf680616895cb9269d2aff673080f4177c1a8bc4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source.js",
+              "sha256": "6d06e5365e50e7d21a077d23cf7b4a502207029af3f1d8fee718131c19189bf9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/input.json",
+              "sha256": "9a7f6c08fbf6ac731591724d4b6e738e77bf8c2b38e5d260d3e75cba5bbccad9"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/output.json",
+              "sha256": "38843f98080279457b50c925d52c80dedcb55310d818cee34ef7f3204c4a9636"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/master-detail-report/source-result.json",
+              "sha256": "c1c3cc55ee757de79d6915ee36ec52bfb51495cf31bd86ca4e701f4c0d50587c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source.js",
+              "sha256": "b259c4f5f3caf08883d7081cd4e92134aec80105555e4cdf75137b4190612afb"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/input.json",
+              "sha256": "706d34ea31728d1d9a9963d60616b1d4db08eef264e2ab8d961c0a5ce596380a"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/output.json",
+              "sha256": "9b0e21db521298fc20d5bac4401d89ae1512ca27234b0a8aae9c741aad516cc6"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/chart-report/source-result.json",
+              "sha256": "1c46381877495df3928602d10bc91b4f97afcc883cb8f3d3f6a14636ebc94372"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source.js",
+              "sha256": "8d330f361e1bf5b933fc40e3731461d136b636a0a882be6d9c9eb359e9c735fd"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/input.json",
+              "sha256": "f6cd296954748823ca3ec806152b53d3995c95541f51f6d027d1bdeb68c75d72"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/output.json",
+              "sha256": "906c2faa046d8049904708a9cce08d27e498a9467ad0c71881900f885564122d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/pdf-viewer-annotations-forms/source-result.json",
+              "sha256": "1c84b0c9a3b78970ab2f9d6808fd4973321105f954bf63e1e9e241dd3f77649d"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source.js",
+              "sha256": "66e52ccc5efa58c24593ab46d41c71a0a64b9b3ebe9f6c61314e3fbc08193f81"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/input.json",
+              "sha256": "2eaf36951c7b519741b0510c461fc6b7bee3ff014864fa05f4b8ace85bda7920"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/output.json",
+              "sha256": "b1f110512b1aa0cba3f02590119173ed99b3cac02dc79f9fd87f010cbf735f8f"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/spreadsheet-import-export/source-result.json",
+              "sha256": "4204a015a9cb0bb65f664f767f61d92d0fbd4e7be8b16a57f70d7a5991880e5c"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source.js",
+              "sha256": "8183e3acd1128809ab64ed43a968f2c4183b04f8b2b7149a70cd17b21d03fedc"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/input.json",
+              "sha256": "7c8f3707db2d16f7729b3212873ae01589589f925942c49785b5d0d856449a16"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/output.json",
+              "sha256": "2e107713947dbf52dc69ae5c4af7ee13b8527d3aa59acd676e475fcd300777a4"
+            },
+            {
+              "path": "websites/PVAD.Demo/public/examples/provider-migration-examples/source-result.json",
+              "sha256": "e53895b910c0707b75381cd67ed23a11680796c94c9636f9680b9d17137d4654"
+            },
+            {
+              "path": "websites/PVAD.Demo/src/demoData.js",
+              "sha256": "4db44dd60dfe24f28977d56b8e6c101168c4f6c21ea2a11b7bd6099f809dbbf5"
+            },
+            {
+              "path": "product-metadata/documentation-routing.json",
+              "sha256": "b34863e1f8158eb8e8442a3399809b125e4c1ad83be51b0b6bbc2b1bea51c37f"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "sha256": "077ad645a81b88edf82e0ee6d7070891c8ca70e9bf8c2650a055646073dad389"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/SKILL.md",
+              "sha256": "f85765cd463731f5296dcb7a58f6ab548ce8366bacc935580f30e09c6f774255"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/content-routing.md",
+              "sha256": "1b9897eb36b5e0013a374ea818786ff6a0601ab7e7230809296a6a3394a6f289"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/references/verification-and-tracking.md",
+              "sha256": "ba9209a63a90df80d668d604969bf4f0d821c1dd1302c2c8d289c60286b512a4"
+            },
+            {
+              "path": ".agents/skills/pvad-documentation-maintainer/agents/openai.yaml",
+              "sha256": "5ca46bac4f30af94c8f1145403a5fca1f3b76cd36fbe18075f8980b604c5526c"
+            },
+            {
+              "path": "tools/documentation/pvad-docs.mjs",
+              "sha256": "77e5f7ee93418b11d8648a0f9c9bf1b2e34026b95865a3e0a792496a68178982"
+            },
+            {
+              "path": "tools/documentation/maintenance-impact.mjs",
+              "sha256": "71b4dec89513946bdd0907d69931144731f3edf13cef2b81162a8f7f45412c34"
+            },
+            {
+              "path": "tools/documentation/check-publication.mjs",
+              "sha256": "4ee78f1ca498b9e8db10defbe7d49eb2e4a0599eb3075e1f5b1ae5ee9c9142a1"
+            },
+            {
+              "path": "tools/documentation/check-foundation.mjs",
+              "sha256": "568eb8ab44e878e3a67f16aec4be10ee527f228f2e844c2fc9bdd0eefcbaffc5"
+            },
+            {
+              "path": "tools/documentation/maintenance-evidence.mjs",
+              "sha256": "01f65c4c1251f84facf2287dd6f3f06dcd605dd10b054cb770af39b71201a3ad"
+            },
+            {
+              "path": "docs/content/element-facts.json",
+              "sha256": "d8794ca49fc75e883ba743ac52c2c84ada8c37cf8dc3c665950b14918011b170"
+            },
+            {
+              "path": "tools/documentation/build-element-facts.mjs",
+              "sha256": "3fc7bd9bb766e3f6c895bded3802a5eb569a15f337a601519461e253420fa700"
+            },
+            {
+              "path": "docs/schema/design-export.schema.json",
+              "sha256": "a486f598e6c0c0291f46842e9508a63e80148409898c9c627738549ff74483bc"
+            },
+            {
+              "path": "docs/native-designer-project-formats.md",
+              "sha256": "b1953f35fb41ef19897eaa6eda5393ca178497b66693fea0ebe0ea4a02f49150"
+            },
+            {
+              "path": "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
+              "sha256": "c589b967d9d3a5080686623b94b63cc60cdd779cc901f87994942bae1280dac2"
+            },
+            {
+              "path": "src/Licensing/PVAD.Licensing/PvadAccountLicensePolicy.cs",
+              "sha256": "8f3227ea50f2dbf7f054619475c34eb7503786e4920cbcf4ea910d67a3d586b6"
+            },
+            {
+              "path": "pvad-designer/src/features/docs/docs-workspace.css",
+              "sha256": "283bad24045d43f4aa40534b4b691625f402db8d430d333ffe321ec86dd58955"
+            },
+            {
+              "path": "AGENTS.md",
+              "sha256": "643b70b2f1ebfd075b0c01e0b2c6ce7548df660d82fd3d66b3e285deb342ddfc"
+            },
+            {
+              "path": ".agents/skills/pvad-release-author/SKILL.md",
+              "sha256": "ea12bf2bdf4bc30f017f3a8711acab1599264fdbd8e39d2bb76f77139d4afca2"
+            },
+            {
+              "path": "docs/plans/pvad-concise-release-publication.md",
+              "sha256": "f76e478acd6539462c423aff1dfd664c85e6193f52721aa6e212966a7d979a95"
+            },
+            {
+              "path": "product-metadata/pvad-releases.json",
+              "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
+            },
+            {
+              "path": "product-metadata/release-notes.schema.json",
+              "sha256": "5d4af99a6820572fb84c5c2d809f36aa24707a683ca9c48d2fbb24e0c64409a5"
+            },
+            {
+              "path": "product-metadata/release-notes/2.0.0.json",
+              "sha256": "a3cebfc6b8175399f7ecc56d0c9edb7f27bda095fbd3f919443679c7bbff3866"
+            },
+            {
+              "path": "tools/versioning/pvad-version.mjs",
+              "sha256": "389c3810f47ebf77b3ab37876f44bdedcaf439f243ec25c8fcef10c128291be4"
+            },
+            {
+              "path": "tools/versioning/pvad-build-consistency.mjs",
+              "sha256": "9364f8334fd86b09af0a5cc983df377c76e11f9d62c47c087a2c1ecbd2abaa45"
+            },
+            {
+              "path": "tools/versioning/pvad-release-browser.mjs",
+              "sha256": "36463e182da51a529dcc6138c924844f67cd8116db1b1520aba783f3548b0bcc"
+            },
+            {
+              "path": ".github/workflows/prepare-release.yml",
+              "sha256": "b0e6bc6eda2587b271e5844bd2f1598c7db534f5aec0ff2744b188791fdc3b23"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperienceProvider.tsx",
+              "sha256": "ee983a46ca1dc68019c4776ce1a44d71304fb738eea50ee67c78d6779b245145"
+            },
+            {
+              "path": "pvad-designer/src/product/ProductExperiencePanel.tsx",
+              "sha256": "4731f0a2c31c49baf2054f192f62f86fb8d842b045fab3c94b8724ad373138ec"
+            },
+            {
+              "path": "pvad-designer/src/product/productMetadata.ts",
+              "sha256": "9fccadfd4537bf290fa0551b6f169e115730cb4c241c7cc0e60f4914706528e3"
+            },
+            {
+              "path": "PVAD.WebApi/Application/Designer/PvadDesignerProductMetadata.cs",
+              "sha256": "b96ca580306b93629078955900d55c6d3a64dc584c0739091be7818b4447a892"
+            },
+            {
+              "path": ".github/workflows/release.yml",
+              "sha256": "763ffee1e6a8286d83caae7e50b43da452f4cf9c9a145a094c56943be8b61d2c"
+            },
+            {
+              "path": "websites/shared/vitePvadVersion.js",
+              "sha256": "d84f991b4105650e89ae868999a96ac4b256d5f1208c11d6a57658bad3a48b1e"
+            },
+            {
+              "path": "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
+              "sha256": "27c88322cd0af3f6b0273ea416caaab28704366edaefef849a3705c1dbbb127e"
+            },
+            {
+              "path": "docs/schema/schema-aliases.json",
+              "sha256": "3341510ee03f68b7179ced34956c13fd3d850d907c74377a9a1c72fe8af45b80"
+            },
+            {
+              "path": "PVAD.WebApi/Dockerfile",
+              "sha256": "8c39795ddeec00f5a16a4d7b3ebc1a34212b02ba3da029341822d532474e2f2f"
+            },
+            {
+              "path": "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+              "sha256": "f37901214d9207fc54dfb70087feed040a54da723c59cb7537d3809a497aa2b1"
+            },
+            {
+              "path": "global.json",
+              "sha256": "9f81305921c21f5a52d6e8fde0c85351658b46af6ce047eacfe8305f37561492"
+            },
+            {
+              "path": "Directory.Build.targets",
+              "sha256": "49b478a65a34302d9203fe95110287acbac023ca9bc5fd41371d38d3e8db7c6e"
+            },
+            {
+              "path": "README.md",
+              "sha256": "a47500a997fa0146084776d90f5a477c274d80219cab61f0f0e110fda5fef423"
+            },
+            {
+              "path": "docs/pvad-platform-servicing-2026-12.md",
+              "sha256": "09228d77106b6b816f634d81169a853bf0a2c33d9c9668605a3a768c2e7b878c"
+            },
+            {
+              "path": ".config/dotnet-tools.json",
+              "sha256": "05c96d1e6019b376e8a9c988d7edfff292b5086089e7bc52865e2ef709ebf107"
+            },
+            {
+              "path": "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+              "sha256": "55b7c5c31087dc9d6494c5f751049d52e650319faa255ffd9cabeb59112b1177"
+            },
+            {
+              "path": "tools/dependencies/validate-dependency-compliance.mjs",
+              "sha256": "3f848d4947e49e631844e8734b4fd249792a15bb69f628f0f1a32f040aad1a83"
+            },
+            {
+              "path": "tools/dependencies/dependency-compliance.test.mjs",
+              "sha256": "907e5e54fe0e77b0445f9853fcce848e5ad8c36420c6c075937d8983a7103d6a"
+            },
+            {
+              "path": "tools/visual-parity/linux/Dockerfile",
+              "sha256": "92fa22eabebd9ff646c40dd9c3bbe409b7dfc51ee00a8984c15b4344a435c7db"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/de.json",
+              "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/en.json",
+              "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/fr.json",
+              "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/es.json",
+              "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/it.json",
+              "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+            },
+            {
+              "path": "docs/content/topics/orientation-and-licenses/ar.json",
+              "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+            }
+          ],
+          "artifact": null,
+          "summary": "Reviewed servicing-only impact: package/runtime floors and publication guards; existing public release highlights and document/account workflows are unchanged. Initial focused auth subset had 14 PostgreSQL skips; separate real-PostgreSQL account flows had zero skips. Existing native, legal and production acceptance limits remain open."
+        }
+      ],
+      "limits": [
+        "Local servicing and test evidence only. Full protected-branch CI, explicit execution approval for gated workflows and release review remain required. NPOI, native ImageAnalysis, Cloud and production-key acceptance are unchanged."
       ]
     }
   ]

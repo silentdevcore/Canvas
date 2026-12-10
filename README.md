@@ -75,7 +75,7 @@ A document automation platform with a visual template designer, expression engin
 
 ### Prerequisites
 - Node.js 22+
-- .NET 10 SDK
+- .NET SDK 10.0.405 (or a newer 10.0.4xx servicing patch); deployed .NET/ASP.NET Core runtimes must be 10.0.16 or newer.
 
 ### Frontend
 ```bash

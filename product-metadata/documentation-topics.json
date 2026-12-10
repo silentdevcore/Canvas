@@ -195,7 +195,16 @@
         "tests/PVAD.Api.Tests/DesignerProductExperienceTests.cs",
         "docs/schema/schema-aliases.json",
         "PVAD.WebApi/Dockerfile",
-        "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile"
+        "src/Observability/PVAD.Observability.WebhookRelay/Dockerfile",
+        "global.json",
+        "Directory.Build.targets",
+        "README.md",
+        "docs/pvad-platform-servicing-2026-12.md",
+        ".config/dotnet-tools.json",
+        "src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj",
+        "tools/dependencies/validate-dependency-compliance.mjs",
+        "tools/dependencies/dependency-compliance.test.mjs",
+        "tools/visual-parity/linux/Dockerfile"
       ],
       "sectionIds": [
         "documentation-map--guide-1",

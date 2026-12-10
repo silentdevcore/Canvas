@@ -228,3 +228,22 @@ test('artifact discovery retries once with the same ID and retains mandatory has
   assert.ok(verification > steps.indexOf(downloads[1]));
   assert.equal(steps[verification]['continue-on-error'], undefined);
 });
+
+
+test('snapshot and stable publication cannot bypass dependency security', () => {
+  const ci = load(read('ci'));
+  assert.ok(ci.jobs.snapshot.needs.includes('dependency-security'));
+  assert.ok(ci.jobs.snapshot.needs.includes('supply-chain'));
+  const steps = load(read('release')).jobs.release.steps;
+  const gate = steps.findIndex(step => step.run?.includes('check-nuget-vulnerabilities.mjs'));
+  assert.ok(gate >= 0);
+  assert.equal(steps[gate]['continue-on-error'], undefined);
+  assert.match(steps[gate].run, /dotnet restore PVAD\.sln/);
+  assert.match(steps[gate].run, /npm audit --prefix pvad-designer --audit-level=high/);
+  assert.match(steps[gate].run, /npm audit --prefix websites\/PVAD\.Admin --audit-level=high/);
+  assert.doesNotMatch(steps[gate].run, /\|\|\s*true/);
+  for (const [index, step] of steps.entries()) {
+    if (step.uses?.startsWith('docker/build-push-action@') || step.run?.includes('gh release create'))
+      assert.ok(index > gate, 'Publication must follow the security gate.');
+  }
+});
