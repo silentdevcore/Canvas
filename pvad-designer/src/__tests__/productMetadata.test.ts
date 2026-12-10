@@ -1,5 +1,6 @@
 import {
   compareSemVer,
+  releaseFeedMatchesBuild,
   designerFeatures,
   designerReleases,
   designerVersion,
@@ -37,4 +38,16 @@ describe('Designer product metadata', () => {
     expect(compareSemVer('1.0.0', '1.0.0-rc.1')).toBeGreaterThan(0);
     expect(compareSemVer('1.0.0+build.2', '1.0.0+build.1')).toBe(0);
   });
+});
+
+
+test('release feed must contain the exact bundled current notes, not merely a matching version', () => {
+  expect(releaseFeedMatchesBuild(designerReleases)).toBe(true);
+  expect(releaseFeedMatchesBuild(designerReleases.filter(release => release.version !== designerVersion))).toBe(false);
+  const stale = designerReleases.map(release => release.version === designerVersion
+    ? {...release, summary: 'Outdated release text.'} : release);
+  expect(releaseFeedMatchesBuild(stale)).toBe(false);
+  const changedMigration = designerReleases.map(release => release.version === designerVersion
+    ? {...release, migrationPath: '/#different-upgrade'} : release);
+  expect(releaseFeedMatchesBuild(changedMigration)).toBe(false);
 });

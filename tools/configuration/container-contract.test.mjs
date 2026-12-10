@@ -140,7 +140,8 @@ test('both dotnet container definitions pass canonical build metadata', async ()
     'src/Observability/PVAD.Observability.WebhookRelay/Dockerfile']) {
     const source = await readFile(resolve(root, relative), 'utf8');
     assert.match(source, /ARG PVAD_COMMIT=unknown/);
-    assert.match(source, /ARG PVAD_VERSION=1\.1\.0/);
+    const version = (await readFile(resolve(root, 'VERSION'), 'utf8')).trim();
+    assert.ok(source.includes(`ARG PVAD_VERSION=${version}`), `${relative}: version must match VERSION`);
     assert.match(source, /PvadBuildMetadata=\$PVAD_COMMIT/);
     assert.doesNotMatch(source, /PXA|PxaBuildMetadata/);
   }

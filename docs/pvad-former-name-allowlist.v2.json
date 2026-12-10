@@ -232,7 +232,7 @@
     {
       "path": "product-metadata/pvad-releases.json",
       "reason": "published-evidence",
-      "sha256": "236daefcecb3a3ec51169de663ccc6336b6debb3b530fbc6bd4599a0733d9e5c"
+      "sha256": "e9ecd30fcc040b26665bb801d9fa2ed401e377048dabaeab66ea4d7f4efdcec0"
     },
     {
       "path": "pvad-designer/e2e/account-designer-flow.spec.ts",
@@ -241,7 +241,7 @@
     {
       "path": "pvad-designer/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "0caa3692049c80b988d077d83a627f9531a33a710a8eed1cc937d6793350972f"
+      "sha256": "5eebeb87808bc70634fa48aa9236f12a3e5c845f7a7ea1364e4dd60d1f0a8cb7"
     },
     {
       "path": "pvad-designer/src/__tests__/designerAccessibility.test.ts",
@@ -523,7 +523,7 @@
     {
       "path": "tools/PVAD.Mcp/package-lock.json",
       "reason": "third-party-bytes",
-      "sha256": "13d8027a88090ea5195057909ba7cf674cbb81c2602997412b134b79a3b99bf6"
+      "sha256": "7b28a46bd4f312416070fb6328a0750ec9452278a89c72fa1eb330e651ee7c2b"
     },
     {
       "path": "tools/PVAD.Mcp/smoke.ts",

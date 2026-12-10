@@ -59,7 +59,6 @@ test('Nutrient documentation describes mappings and security omissions', () => {
 test('Nutrient architecture and roadmap preserve the Trust execution boundary', () => {
   const checklist = fs.readFileSync(path.join(root, 'checklists/PVAD.Migration-Nutrient-Code-And-Viewer.md'), 'utf8');
   const boundaries = fs.readFileSync(path.join(root, 'docs/architecture/existing-pdf-boundaries.md'), 'utf8');
-  const fragment = fs.readFileSync(path.join(root, 'product-metadata/release-fragments/nutrient-existing-pdf-page-editing.json'), 'utf8');
 
   assert.match(checklist, /source locations to Trust evidence/i);
   assert.match(checklist, /supported alias, field, or method parameter/i);
@@ -70,7 +69,8 @@ test('Nutrient architecture and roadmap preserve the Trust execution boundary', 
   assert.match(boundaries, /call is reached through a supported alias, field, or method parameter/);
   assert.match(boundaries, /PFX paths, passwords, private keys/);
   assert.match(boundaries, /does not execute signing/);
-  assert.match(fragment, /symbol-aware Roslyn detection/i);
-  assert.match(fragment, /Trust review evidence/);
-  assert.match(fragment, /without executing Trust operations/);
+  // Release fragments are consumed at preparation; the durable guides retain detailed guarantees.
+  assert.match(boundaries, /Trust review evidence/);
+  assert.match(source, /The recognized call is reported with source location/);
+  assert.match(source, /Migration does not execute irreversible redaction/);
 });

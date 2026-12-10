@@ -73,3 +73,14 @@ test('successful current evidence supersedes history while partial-scope proof c
   task.sourceFingerprints.push({...source,path:'src/Core/other.cs'});write('src/Core/other.cs','current');
   assert.equal(reportMaintenance({repository,maintenance:{tasks:[task]}}).tasks[0].effectiveStatus,'review-required');
 }));
+
+
+test('versioned API and relay containers require release documentation review without exempting other containers', () => {
+  const topics = JSON.parse(readFileSync(new URL('../../product-metadata/documentation-topics.json', import.meta.url), 'utf8')).topics;
+  const routing = JSON.parse(readFileSync(new URL('../../product-metadata/documentation-routing.json', import.meta.url), 'utf8'));
+  const paths = ['PVAD.WebApi/Dockerfile', 'src/Observability/PVAD.Observability.WebhookRelay/Dockerfile', 'src/UnreviewedService/Dockerfile'];
+  const result = classifyChanges(paths.map(path => ({status: 'M', path, previousPath: null})), topics, routing);
+  assert.ok(result[0].topics.includes('documentation-map'));
+  assert.ok(result[1].topics.includes('documentation-map'));
+  assert.equal(result[2].classification, 'unmapped-product-source');
+});

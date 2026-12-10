@@ -1,6 +1,6 @@
 {
   "name": "pvad-admin",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
   "description": "PVADE administration application",
   "type": "module",

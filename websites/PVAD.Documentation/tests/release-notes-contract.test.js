@@ -43,3 +43,21 @@ test('public release source excludes internal and sensitive operational content'
     assert.doesNotMatch(publicContent, new RegExp(forbidden));
   }
 });
+
+
+test('current concise release has reviewed highlights and a rendered upgrade destination', async () => {
+  const version = (await readFile(new URL('../../../VERSION', import.meta.url), 'utf8')).trim();
+  const current = releases.releases.find(release => release.version === version);
+  assert.ok(current);
+  assert.match(source, /release.version === pvadVersion/);
+  assert.match(source, /data-current-release/);
+  if (current.notesFormat === 'concise-v1') {
+    const points = Object.values(current.changes).flat();
+    assert.ok(points.length >= 1 && points.length <= 6);
+    assert.ok(points.every(text => text.length <= 180));
+    if (current.migrationPath) {
+      const anchor = current.migrationPath.split('#')[1];
+      assert.ok(anchor && source.includes(`id="${anchor}"`), 'The public upgrade link needs an actual destination.');
+    }
+  }
+});

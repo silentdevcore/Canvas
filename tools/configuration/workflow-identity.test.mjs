@@ -213,3 +213,18 @@ test('new release image tags and metadata checks stay paired while deployment re
   assert.equal(inspect.env.CONTAINER_IDENTITY, '${{ inputs.container_identity }}');
   assert.equal(deployment.jobs['validate-environment'].environment.name, 'pxa-${{ inputs.environment }}');
 });
+
+
+test('artifact discovery retries once with the same ID and retains mandatory hash verification', () => {
+  const steps = load(read('ci')).jobs['artifact-contract'].steps;
+  const downloads = steps.filter(step => step.uses?.startsWith('actions/download-artifact@'));
+  assert.equal(downloads.length, 2);
+  assert.equal(downloads[0].id, 'artifact-contract-download');
+  assert.equal(downloads[0]['continue-on-error'], true);
+  assert.equal(downloads[1].if, "steps.artifact-contract-download.outcome == 'failure'");
+  assert.equal(downloads[1].with['artifact-ids'], downloads[0].with['artifact-ids']);
+  assert.equal(downloads[1]['continue-on-error'], undefined);
+  const verification = steps.findIndex(step => step.run?.includes('artifact-handoff-contract.mjs verify'));
+  assert.ok(verification > steps.indexOf(downloads[1]));
+  assert.equal(steps[verification]['continue-on-error'], undefined);
+});

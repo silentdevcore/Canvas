@@ -1,7 +1,8 @@
 # PVADE 2.0.0 – Release-Entwurf
 
 Stand: 2026-12-09. Entwurf zur Prüfung; nicht veröffentlicht, keine Produktionsfreigabe.
-Die Produktversion bleibt bis zur eigentlichen Release-Vorbereitung nach dem Merge bei 1.1.0.
+Die Version 2.0.0 ist auf dem isolierten Branch `release/prepare-v2.0.0` lokal vorbereitet.
+Das ändert weder den veröffentlichten Stand noch erteilt es eine Produktionsfreigabe.
 
 ## Versionsentscheidung
 
@@ -66,17 +67,17 @@ Weiterführend: [technische Umstellung](../pvad-rename-migration-notes.md),
 [native Lizenzierung](../native-library-licensing.md),
 [Bibliotheksaktivierung](../guides/PVAD.Native-Library-Activation.md).
 
-## Noch erforderliche redaktionelle Prüfung
+## Redaktionelle Kurzfassung
 
-Die automatische Vorschau enthielt bei der ersten Auswertung 397 ausstehende Fragmente, einschließlich interner
-Einträge. Das ist keine Liste von 397 freigegebenen Neuerungen. Interne Fragmente gehören nicht in öffentliche
-Release Notes. Einige ältere Texte beschreiben Übergangskompatibilität, die laut aktueller Umstellungsanleitung
-bereits zurückgenommen wurde. Diese Aussagen vor Übernahme in den Release-Eintrag mit dem tatsächlichen Code
-abgleichen und konsolidieren.
+Die 29 zuvor widersprüchlichen Fragmenttexte wurden abgeglichen; der Vergleich ist in
+`pvad-2.0.0-release-summary-review.json` dokumentiert. Die öffentliche 2.0.0-Kurzfassung
+steht in `product-metadata/release-notes/2.0.0.json` und umfasst fünf Hauptpunkte.
+Die ausführlichen Arbeitsinformationen bleiben intern beziehungsweise in der Git-Historie.
+Alle inkompatiblen Quellfragmente sind dem verlinkten Umstellungshinweis zugeordnet.
+Die endgültige Release-Prüfung muss insbesondere Migration, native Einschränkungen und
+Produktionsgrenzen berücksichtigen; kurze Texte ersetzen diese Prüfung nicht.
 
-Insbesondere Zusagen zu Alias-Unterstützung, alten Exportwegen, abgeschlossener Lizenzabdeckung, PDF-Konformität
-und Produktionsbetrieb nicht ungeprüft aus älteren Fragmenten übernehmen. Dieser Entwurf hebt die wesentlichen
-Themen hervor und ersetzt nicht die abschließende Prüfung aller zu veröffentlichenden Aussagen.
+Regeln und Umsetzung: `docs/plans/pvad-concise-release-publication.md`.
 
 ## Prüfstand und offene Freigaben
 
@@ -92,13 +93,11 @@ Themen hervor und ersetzt nicht die abschließende Prüfung aller zu veröffentl
 - Cloudanbieter, Produktionsschlüssel und Produktionsbereitstellung bleiben zurückgestellt.
 - Spreadsheet- und XLS-Entscheidungen werden durch diesen Release-Entwurf nicht freigegeben.
 
-## Abschluss nach dem Merge in develop
+## Abschluss vor einer Veröffentlichung
 
-1. Auf dem aktuellen `develop` einen isolierten Release-Vorbereitungsbranch erstellen.
-2. Release-Fragmente mit dem aktuellen Code abgleichen und veraltete beziehungsweise widersprüchliche Texte klären.
-3. Den Dry Run erneut ausführen. Wenn `major` bestätigt bleibt, die Vorbereitung ausdrücklich mit
-   `--confirm-major` ausführen; erst dabei Version und Manifest synchronisieren.
-4. Release-Eintrag, Dokumentationsverweise, Umstellungshinweise und die erzeugten Frontend-/API-Buildinformationen
-   prüfen. Noch kein Tag, keine GitHub-Veröffentlichung und kein Deployment aus diesem Entwurf erzeugen.
-5. Die stabile Integration von `develop` nach `main` mit dem passenden Release-Label und erfolgreicher
-   Prüfung separat zur Veröffentlichung freigeben.
+1. Den Release-Vorbereitungsbranch auf den tatsächlich integrierten Stand von `develop` bringen.
+2. Die geprüfte Kurzfassung, Umstellungshinweise und aktuellen Testnachweise im Release-PR prüfen.
+3. Die gemeinsamen Frontend-/API-Buildinformationen einschließlich Release-Inhalt abgleichen.
+4. Offene Plattform-, native und Produktionsfreigaben separat behandeln. Noch kein Tag,
+   keine GitHub-Veröffentlichung und kein Deployment aus diesem Entwurf erzeugen.
+5. Die stabile Integration von `develop` nach `main` separat zur Veröffentlichung freigeben.

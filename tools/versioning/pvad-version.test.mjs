@@ -11,6 +11,8 @@ import {
   changedReleaseFragmentImpactFromGit,
   checkRepository,
   compareVersions,
+  curateReleaseNotes,
+  validateConciseRelease,
   prepareRelease,
   prepareReleaseFromFragments,
   previewReleaseFromFragments,
@@ -311,6 +313,10 @@ test('prepares a complete release from pending fragments and consumes them', asy
   }));
 
   const result = await prepareReleaseFromFragments(root, {
+    notes: {schemaVersion: 1, version: '1.1.0', title: 'Document workspace improvements', summary: 'This release improves Designer navigation and API validation.', highlights: [
+      {category: 'improved', text: 'Navigate large Designer pages more easily.', fragmentIds: ['designer-page-navigation']},
+      {category: 'fixed', text: 'Document errors include consistent validation details.', fragmentIds: ['api-validation-fix']},
+    ]},
     summary: 'This release improves Designer navigation and API validation.',
     publishedAt: '2026-08-02',
   });
@@ -511,6 +517,9 @@ test('fragment preparation synchronizes native metadata without mutating publish
   const path = await addNativeMetadata(root);
   await writeFragment(root, 'native-foundation', fragment({ id: 'native-foundation', featureIds: [] }));
   await prepareReleaseFromFragments(root, {
+    notes: {schemaVersion: 1, version: '1.1.0', title: 'Offline license verification', summary: 'Introduced offline native library license verification.', highlights: [
+      {category: 'improved', text: 'Verify native licenses offline.', fragmentIds: ['native-foundation']},
+    ]},
     summary: 'Introduced offline native library license verification.', publishedAt: '2026-11-15',
   });
   assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), { version: '1.1.0', publishedAt: '2026-11-15' });
@@ -526,4 +535,42 @@ test('native metadata drift and invented release dates are rejected before synch
   await assert.rejects(checkRepository(root), /Native library release metadata/);
   await assert.rejects(synchronizeVersions(root, '1.0.1'), /exact curated release date/);
   assert.equal((await readFile(join(root, 'VERSION'), 'utf8')).trim(), '1.0.0');
+});
+
+
+test('raw aggregation cannot prepare or consume fragments without editorial notes', async () => {
+  const root = await fixture();
+  await writeFragment(root, 'designer-page-navigation', fragment());
+  await assert.rejects(prepareReleaseFromFragments(root, {
+    summary: 'A valid customer-facing summary without a reviewed highlight file.',
+  }), /requires reviewed --notes-file/);
+  assert.equal((await readFile(join(root, 'VERSION'), 'utf8')).trim(), '1.0.0');
+  assert.equal((await readReleaseFragments(root)).length, 1);
+});
+
+test('curated notes reject invented, internal, oversized and missing breaking coverage', () => {
+  const source = fragment();
+  const notes = {schemaVersion: 1, version: '1.1.0', title: 'Document workspace',
+    summary: 'Navigate document workspaces with clearer controls.',
+    highlights: [{category: 'improved', text: 'Navigate large document pages.', fragmentIds: [source.id]}]};
+  assert.equal(curateReleaseNotes(notes, [source], '1.1.0').changes.improved.length, 1);
+  assert.throws(() => curateReleaseNotes(notes, [], '1.1.0'), /unknown or internal/);
+  assert.throws(() => curateReleaseNotes(notes, [{...source, impact: 'none'}], '1.1.0'), /unknown or internal/);
+  assert.throws(() => curateReleaseNotes({...notes, highlights: Array(7).fill(notes.highlights[0])}, [source], '1.1.0'), /1 to 6/);
+  assert.throws(() => curateReleaseNotes({...notes, highlights: [{...notes.highlights[0], text: 'x'.repeat(181)}]}, [source], '1.1.0'), /highlight/);
+  const breaking = {...source, id: 'new-api', impact: 'major', category: 'breaking', breaking: true};
+  assert.throws(() => curateReleaseNotes(notes, [source, breaking], '1.1.0'), /Every breaking fragment/);
+  const majorNotes = {...notes, version: '2.0.0', migrationPath: '/#upgrade', highlights: [
+    notes.highlights[0], {...notes.highlights[0], text: 'Review updated navigation controls.'},
+    {category: 'breaking', text: 'Update integrations before upgrading.', fragmentIds: ['new-api']},
+  ]};
+  assert.equal(curateReleaseNotes(majorNotes, [source, breaking], '2.0.0').migrationPath, '/#upgrade');
+  assert.throws(() => curateReleaseNotes({...majorNotes, migrationPath: '//outside.example'}, [source, breaking], '2.0.0'), /safe root-relative/);
+  assert.throws(() => curateReleaseNotes({...majorNotes, migrationPath: undefined}, [source, breaking], '2.0.0'), /requires a migrationPath/);
+  assert.throws(() => curateReleaseNotes(majorNotes, [source, breaking], '3.0.0'), /next version/);
+});
+
+test('published historical notes retain their original format while new releases require concise notes', () => {
+  validateConciseRelease({version: '1.1.0'});
+  assert.throws(() => validateConciseRelease({version: '2.0.0'}), /requires reviewed concise-v1/);
 });

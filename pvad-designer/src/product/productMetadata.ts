@@ -33,6 +33,8 @@ export interface DesignerReleaseDefinition {
   title: string;
   summary: string;
   documentationPath: string;
+  notesFormat?: string;
+  migrationPath?: string;
   components: string[];
   featureIds: string[];
   changes: Record<ReleaseChangeCategory, string[]>;
@@ -108,4 +110,19 @@ export const isFeatureNew = (
 
 if (!designerReleases.some(release => release.version === designerVersion)) {
   throw new Error(`PVADE release metadata is missing version ${designerVersion}.`);
+}
+
+/** Reject mixed deployments instead of silently replacing bundled current notes. */
+export function releaseFeedMatchesBuild(releases: DesignerReleaseDefinition[]): boolean {
+  const expected = designerReleases.find(release => release.version === designerVersion);
+  const actual = releases.find(release => release.version === designerVersion);
+  if (!expected || !actual) return false;
+  const contract = (release: DesignerReleaseDefinition) => JSON.stringify({
+    title: release.title, summary: release.summary, documentationPath: release.documentationPath,
+    publishedAt: release.publishedAt, channel: release.channel, notesFormat: release.notesFormat ?? null,
+    migrationPath: release.migrationPath ?? null,
+    changes: ['added', 'improved', 'fixed', 'security', 'deprecated', 'breaking']
+      .map(category => release.changes[category as ReleaseChangeCategory]),
+  });
+  return contract(presentRelease(actual)) === contract(expected);
 }

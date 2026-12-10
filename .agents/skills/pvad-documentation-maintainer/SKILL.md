@@ -47,3 +47,8 @@ local examples; do not publish test licenses, signing keys or test binaries.
 Report findings separately from changes, then give checks and remaining limits.
 For a finished change, use the existing `pvad-release-author` skill for the release fragment.
 The user's authorization controls commits, pushes and publication; this skill grants none.
+
+For a release, keep the public release page and Designer notes on the shared
+release manifest. Follow `docs/plans/pvad-concise-release-publication.md`: short
+reviewed highlights, current-version marker and linked migration guidance. Do
+not copy the fragment inventory into the handbook or change Company layouts.

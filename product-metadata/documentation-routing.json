@@ -246,7 +246,7 @@
       "review": "feature-status-against-implementation-evidence-review"
     },
     {
-      "pattern": "^product-metadata/(pvad-releases\\.json|release-fragments/)",
+      "pattern": "^product-metadata/(pvad-releases\\.json|release-fragments/|release-notes(?:/|\\.schema\\.json))",
       "topics": [
         "documentation-map"
       ],
@@ -284,6 +284,13 @@
         "rest-api"
       ],
       "review": "electronic-invoice-workflow-and-localized-diagnostic-review"
+    },
+    {
+      "pattern": "^(AGENTS\\.md$|tools/versioning/|\\.agents/skills/pvad-release-author/|docs/plans/pvad-concise-release-publication\\.md$)",
+      "topics": [
+        "documentation-map"
+      ],
+      "review": "release-authoring-and-shared-publication-contract-review"
     }
   ]
 }

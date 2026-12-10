@@ -29,6 +29,7 @@ import {
 } from '@/services/designerProductApi';
 import { notify, PvadToaster } from '@/notifications/toast';
 import ProductExperiencePanel from './ProductExperiencePanel';
+import { releaseFeedMatchesBuild } from './productMetadata';
 import { presentRelease } from '../../../websites/shared/diagnosticPresentation';
 
 export type ProductPanel = 'releases' | 'notifications' | 'features';
@@ -78,6 +79,7 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [releaseStateLoaded, setReleaseStateLoaded] = useState(false);
+  const [releaseFeedMismatch, setReleaseFeedMismatch] = useState(false);
   const [panel, setPanel] = useState<ProductPanel | null>(null);
   const [selectedVersion, setSelectedVersion] = useState<string | undefined>();
   const autoOpened = useRef(false);
@@ -92,9 +94,13 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
     if (featureResult.status === 'fulfilled' && Array.isArray(featureResult.value))
       setFeatures(featureResult.value);
     if (releaseResult.status === 'fulfilled' && Array.isArray(releaseResult.value?.releases)) {
-      setReleases(releaseResult.value.releases.map(presentRelease));
-      setReadVersions(new Set(releaseResult.value.readVersions));
-      setReleaseStateLoaded(true);
+      const matchesBuild = releaseFeedMatchesBuild(releaseResult.value.releases);
+      setReleaseFeedMismatch(!matchesBuild);
+      setReleaseStateLoaded(matchesBuild);
+      if (matchesBuild) {
+        setReleases(releaseResult.value.releases.map(presentRelease));
+        setReadVersions(new Set(releaseResult.value.readVersions));
+      }
     }
     if (notificationResult.status === 'fulfilled' && Array.isArray(notificationResult.value?.items))
       setNotifications(notificationResult.value.items);
@@ -133,7 +139,7 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
   }, [loading, readVersions, releaseStateLoaded, releases]);
 
   const markReleaseRead = useCallback(async (version: string) => {
-    if (readVersions.has(version)) return;
+    if (!releaseStateLoaded || readVersions.has(version)) return;
     try {
       await markDesignerReleaseRead(version);
       setReadVersions(previous => new Set(previous).add(version));
@@ -141,7 +147,7 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
     } catch {
       // Keep the release visible as unread until the API can persist the state.
     }
-  }, [readVersions]);
+  }, [readVersions, releaseStateLoaded]);
 
   const openPanel = useCallback((nextPanel: ProductPanel, version?: string) => {
     setSelectedVersion(version);
@@ -169,6 +175,7 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
   }, [notifications]);
 
   const markAllRead = useCallback(async () => {
+    if (!releaseStateLoaded) return;
     await Promise.all([
       markAllDesignerNotificationsRead(),
       ...releases.filter(release => !readVersions.has(release.version))
@@ -177,7 +184,7 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
     setNotifications(items => items.map(item => ({ ...item, read: true })));
     setReadVersions(new Set(releases.map(release => release.version)));
     setUnreadCount(0);
-  }, [readVersions, releases]);
+  }, [readVersions, releases, releaseStateLoaded]);
 
   const setFeaturePreference = useCallback(async (featureId: string, enabled: boolean) => {
     const updated = await setDesignerFeaturePreference(featureId, enabled);
@@ -218,6 +225,10 @@ const ProductExperienceProvider: React.FC<React.PropsWithChildren> = ({ children
 
   return (
     <ProductExperienceContext.Provider value={context}>
+      {releaseFeedMismatch && <div role="status" className="pvad-release-sync-warning">
+        {t('productExperience.releaseSyncWarning')}
+        <button type="button" onClick={() => void refresh(true)}>{t('productExperience.retryReleaseSync')}</button>
+      </div>}
       {children}
       <PvadToaster />
       {panel && (

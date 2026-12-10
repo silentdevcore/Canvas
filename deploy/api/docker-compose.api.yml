@@ -24,7 +24,7 @@ services:
       context: ../..
       dockerfile: PVAD.WebApi/Dockerfile
       args:
-        PVAD_VERSION: '${PVAD_VERSION:-1.1.0}'
+        PVAD_VERSION: '${PVAD_VERSION:-2.0.0}'
         PVAD_COMMIT: '${PVAD_COMMIT:-unknown}'
         PVAD_BUILD_TIME: '${PVAD_BUILD_TIME:-unknown}'
     environment:

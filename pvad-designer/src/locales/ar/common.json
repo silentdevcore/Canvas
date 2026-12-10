@@ -154,6 +154,10 @@
   },
   "reportSidebar": { "designerMigration": "ترحيل مصمم التقارير" },
   "productExperience": {
+    "newRelease": "جديد",
+    "migrationGuide": "دليل الترقية",
+    "releaseSyncWarning": "معلومات إصدار المصمم والخادم غير متطابقة. لا يمكن مزامنة إشعارات الإصدار بعد.",
+    "retryReleaseSync": "إعادة المحاولة",
     "whatsNew": "ما الجديد",
     "notifications": "الإشعارات",
     "experimentalFeatures": "الميزات التجريبية",

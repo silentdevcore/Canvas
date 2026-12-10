@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -25,6 +26,7 @@ export function readPvadBuildInfo() {
   return {
     product: pvadBrand.technicalName,
     productVersion: readFileSync(resolve(repositoryRoot, 'VERSION'), 'utf8').trim(),
+    releaseManifestHash: createHash('sha256').update(readFileSync(resolve(repositoryRoot, 'product-metadata/pvad-releases.json'))).digest('hex'),
     commitId: readCommit(),
     buildTime: readPvadEnvironment('PVAD_BUILD_TIME') ?? new Date().toISOString(),
   };

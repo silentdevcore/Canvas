@@ -462,6 +462,16 @@ jobs:
       - name: Test Designer development and production bundles
         timeout-minutes: 3
         run: node tools/dependencies/designer-tooling-smoke.mjs
+      - name: Verify concise release notes and notification lifecycle
+        timeout-minutes: 3
+        run: node tools/versioning/pvad-release-browser.mjs
+      - name: Collect release acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/releases/acceptance/
+          if-no-files-found: warn
       - name: Verify visible product identity across applications
         timeout-minutes: 3
         run: node tools/configuration/visible-branding-browser.mjs
@@ -862,6 +872,16 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        id: artifact-contract-download
+        continue-on-error: true
+        with:
+          artifact-ids: ${{ steps.artifact-contract-upload.outputs.artifact-id }}
+          path: artifacts/artifact-contract/output
+      - name: Wait for artifact discovery after a failed first download
+        if: steps.artifact-contract-download.outcome == 'failure'
+        run: sleep 5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.artifact-contract-download.outcome == 'failure'
         with:
           artifact-ids: ${{ steps.artifact-contract-upload.outputs.artifact-id }}
           path: artifacts/artifact-contract/output

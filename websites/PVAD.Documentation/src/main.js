@@ -5,6 +5,7 @@ import './site.css';
 import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { bindSiteHeader, icon, renderSiteFooter, renderSiteHeader, syncOnWideScreens } from '../../shared/siteChrome.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
+import { pvadVersion } from '../../shared/buildInfo.js';
 import pvadReleaseManifest from '../../../product-metadata/pvad-releases.json';
 import designerFeatureManifest from '../../../product-metadata/designer-features.json';
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
@@ -3623,7 +3624,7 @@ function renderReleaseNav() {
       <a href="#designer-feature-status">Feature status</a>
       <a href="#designer-notifications">Notifications</a>
       ${pvadReleases
-        .map((release) => `<a href="#release-notes-${slug(release.version)}">PVADE Designer ${release.version}</a>`)
+        .map((release) => `<a href="#release-notes-${slug(release.version)}">PVADE Designer ${release.version}${release.version === pvadVersion ? ' <span class="pvad-status pvad-status--beta">New</span>' : ''}</a>`)
         .join('')}
     </details>
   `;
@@ -3645,6 +3646,16 @@ function renderDesignerReleaseNotes() {
       <button type="button" data-release-filter="beta">Beta</button>
       <button type="button" data-release-filter="alpha">Alpha</button>
     </div>
+    <section class="pvad-card pvad-doc-detail" id="release-upgrade-2-0-0">
+      <h3>Upgrading to PVADE 2.0</h3>
+      <p>Back up stored projects and configuration and test the upgrade in a separate environment before changing an existing installation.</p>
+      <ul>
+        <li>Update integrations to the current PVAD technical names, configuration keys and v1 API routes. Retired product-name aliases are no longer accepted.</li>
+        <li>Review organization ownership, account permissions and the revised native-license contract. Server and native licenses have separate responsibilities.</li>
+        <li>Deploy the API, Designer and Documentation from the same release. Confirm version information and unread release notifications after signing in.</li>
+      </ul>
+      <p>Production hosting and signing-key setup remain separate deployment tasks. This release summary does not establish production or external conformance approval.</p>
+    </section>
     <div class="pvad-doc-detail-stack pvad-doc-release-list">
       ${pvadReleases.map((release) => `
         <article
@@ -3654,6 +3665,7 @@ function renderDesignerReleaseNotes() {
         >
           <div class="pvad-doc-detail__header">
             <span class="pvad-status pvad-status--${escapeHtml(release.channel)}">${escapeHtml(release.channel)}</span>
+            ${release.version === pvadVersion ? '<span class="pvad-status pvad-status--beta" data-current-release>New</span>' : ''}
             <p class="pvad-kicker">${escapeHtml(release.publishedAt)}</p>
             <h3>${escapeHtml(release.title)}</h3>
             <p>${escapeHtml(release.summary)}</p>
@@ -3666,6 +3678,7 @@ function renderDesignerReleaseNotes() {
               </section>
             ` : '').join('')}
           </div>
+          ${release.migrationPath ? `<p><a href="${escapeHtml(release.migrationPath)}">Upgrade guide</a></p>` : ''}
           <div class="pvad-doc-feature-list">
             ${release.featureIds.map((featureId) => {
               const feature = designerFeatures.find((item) => item.id === featureId);
