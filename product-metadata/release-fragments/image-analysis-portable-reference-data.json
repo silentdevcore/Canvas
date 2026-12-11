@@ -1,0 +1,8 @@
+{
+  "id": "image-analysis-portable-reference-data",
+  "impact": "patch",
+  "components": ["importer"],
+  "category": "fixed",
+  "summary": "Image text recognition now uses consistent built-in reference data across operating systems.",
+  "breaking": false
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-10",
+  "referenceSourceCommit": "c5adcf1f55c6cee958daefc7e415ac3d8ec441d0",
+  "captureEnvironment": "macOS x64, SkiaSharp 3.119.2, .NET 10.0.16",
+  "syntheticDrawingRequests": 77,
+  "files": [
+    {
+      "path": "src/Importing/PVAD.FileImporter.ImageAnalysis/Templates/Data/basic-latin-v1.bin.gz",
+      "sha256": "a8dc45cc5016789042a584e29527efc83c3c08d430499ae5c5b24ec9750adb0c"
+    },
+    {
+      "path": "tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/reference-text-v1.zip",
+      "sha256": "ea9ca60d1d085de678b476773f5ed88fc5878a6d63cf99c12d61a4517e5e58e9"
+    },
+    {
+      "path": "tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/Overlays/clean-screenshot.png",
+      "sha256": "d177a7cbd1111588d068489171d6352fae48bb40530d9bc2f4fdf43b1aa0ffbb"
+    },
+    {
+      "path": "tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/Overlays/invoice-table.png",
+      "sha256": "73a49e450c25f58c66b557c5182da38f1e0bb6e6aee5498c5ab36550f62d52f7"
+    }
+  ]
+}

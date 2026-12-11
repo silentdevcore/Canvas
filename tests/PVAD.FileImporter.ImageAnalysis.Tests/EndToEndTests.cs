@@ -2,7 +2,6 @@ using PVAD.Core.Contracts;
 using PVAD.FileImporter.ImageAnalysis;
 using PVAD.FileImporter.ImageAnalysis.Analysis;
 using SkiaSharp;
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace PVAD.FileImporter.ImageAnalysis.Tests;
@@ -53,9 +52,9 @@ public class EndToEndTests
         canvas.DrawRect(30, 120, 120, 50, rectPaint);
 
         // Black text at the top (text candidate)
-        using var font  = new SKFont(SKTypeface.FromFamilyName("Courier New"), fontSize);
+        using var font  = ReferenceText.Font("Courier New", fontSize);
         using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-        canvas.DrawText(text, 30, fontSize + 10, font, paint);
+        ReferenceText.Draw(bmp, text, 30, fontSize + 10, font, paint);
 
         return bmp;
     }
@@ -79,15 +78,15 @@ public class EndToEndTests
         using var panelPaint = new SKPaint { Color = SKColors.White, IsAntialias = false };
         using var accentPaint = new SKPaint { Color = new SKColor(37, 99, 235), IsAntialias = false };
         using var linePaint = new SKPaint { Color = new SKColor(203, 213, 225), IsAntialias = false, StrokeWidth = 1 };
-        using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
-        using var smallFont = new SKFont(SKTypeface.FromFamilyName("Courier New"), 20f);
+        using var font = ReferenceText.Font("Courier New", 28f);
+        using var smallFont = ReferenceText.Font("Courier New", 20f);
         using var textPaint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
 
         canvas.DrawRect(32, 32, 456, 180, panelPaint);
         canvas.DrawRect(32, 32, 456, 8, accentPaint);
         canvas.DrawLine(32, 96, 488, 96, linePaint);
-        canvas.DrawText("Invoice", 56, 78, font, textPaint);
-        canvas.DrawText("Total 12345", 56, 142, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "Invoice", 56, 78, font, textPaint);
+        ReferenceText.Draw(bmp, "Total 12345", 56, 142, smallFont, textPaint);
 
         return bmp;
     }
@@ -99,24 +98,24 @@ public class EndToEndTests
         canvas.Clear(SKColors.White);
 
         using var gridPaint = new SKPaint { Color = SKColors.Black, IsAntialias = false, StrokeWidth = 1 };
-        using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 24f);
-        using var smallFont = new SKFont(SKTypeface.FromFamilyName("Courier New"), 18f);
+        using var font = ReferenceText.Font("Courier New", 24f);
+        using var smallFont = ReferenceText.Font("Courier New", 18f);
         using var textPaint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
 
-        canvas.DrawText("Invoice", 40, 52, font, textPaint);
+        ReferenceText.Draw(bmp, "Invoice", 40, 52, font, textPaint);
         for (int y = 88; y <= 208; y += 40)
             canvas.DrawLine(40, y, 520, y, gridPaint);
         for (int x = 40; x <= 520; x += 160)
             canvas.DrawLine(x, 88, x, 208, gridPaint);
 
-        canvas.DrawText("Item", 56, 116, smallFont, textPaint);
-        canvas.DrawText("Qty", 220, 116, smallFont, textPaint);
-        canvas.DrawText("Price", 372, 116, smallFont, textPaint);
-        canvas.DrawText("Pen", 56, 156, smallFont, textPaint);
-        canvas.DrawText("2", 220, 156, smallFont, textPaint);
-        canvas.DrawText("12.50", 372, 156, smallFont, textPaint);
-        canvas.DrawText("Total", 56, 248, font, textPaint);
-        canvas.DrawText("25.00", 372, 248, font, textPaint);
+        ReferenceText.Draw(bmp, "Item", 56, 116, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "Qty", 220, 116, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "Price", 372, 116, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "Pen", 56, 156, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "2", 220, 156, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "12.50", 372, 156, smallFont, textPaint);
+        ReferenceText.Draw(bmp, "Total", 56, 248, font, textPaint);
+        ReferenceText.Draw(bmp, "25.00", 372, 248, font, textPaint);
 
         return bmp;
     }
@@ -130,16 +129,16 @@ public class EndToEndTests
         using var paperShadow = new SKPaint { Color = new SKColor(220, 220, 210), IsAntialias = false };
         using var paperPaint = new SKPaint { Color = new SKColor(252, 252, 246), IsAntialias = false };
         using var linePaint = new SKPaint { Color = new SKColor(80, 80, 80), StrokeWidth = 1, IsAntialias = false };
-        using var titleFont = new SKFont(SKTypeface.FromFamilyName("Times New Roman"), 28f);
-        using var bodyFont = new SKFont(SKTypeface.FromFamilyName("Times New Roman"), 20f);
+        using var titleFont = ReferenceText.Font("Times New Roman", 28f);
+        using var bodyFont = ReferenceText.Font("Times New Roman", 20f);
         using var textPaint = new SKPaint { Color = new SKColor(20, 20, 20), IsAntialias = false };
 
         canvas.DrawRect(48, 42, 420, 232, paperShadow);
         canvas.DrawRect(42, 36, 420, 232, paperPaint);
-        canvas.DrawText("Invoice", 72, 88, titleFont, textPaint);
-        canvas.DrawText("Total 12345", 72, 132, bodyFont, textPaint);
+        ReferenceText.Draw(bmp, "Invoice", 72, 88, titleFont, textPaint);
+        ReferenceText.Draw(bmp, "Total 12345", 72, 132, bodyFont, textPaint);
         canvas.DrawLine(72, 154, 392, 154, linePaint);
-        canvas.DrawText("Price 25.00", 72, 192, bodyFont, textPaint);
+        ReferenceText.Draw(bmp, "Price 25.00", 72, 192, bodyFont, textPaint);
 
         return bmp;
     }
@@ -153,17 +152,17 @@ public class EndToEndTests
         using var phonePaint = new SKPaint { Color = new SKColor(248, 250, 252), IsAntialias = false };
         using var headerPaint = new SKPaint { Color = new SKColor(28, 48, 78), IsAntialias = false };
         using var accentPaint = new SKPaint { Color = new SKColor(37, 99, 235), IsAntialias = false };
-        using var font = new SKFont(SKTypeface.FromFamilyName("Arial"), 24f);
-        using var smallFont = new SKFont(SKTypeface.FromFamilyName("Arial"), 18f);
+        using var font = ReferenceText.Font("Arial", 24f);
+        using var smallFont = ReferenceText.Font("Arial", 18f);
         using var whiteText = new SKPaint { Color = SKColors.White, IsAntialias = false };
         using var darkText = new SKPaint { Color = new SKColor(18, 18, 18), IsAntialias = false };
 
         canvas.DrawRect(92, 30, 296, 252, phonePaint);
         canvas.DrawRect(92, 30, 296, 62, headerPaint);
-        canvas.DrawText("Header", 118, 70, font, whiteText);
+        ReferenceText.Draw(bmp, "Header", 118, 70, font, whiteText);
         canvas.DrawRect(118, 120, 118, 42, accentPaint);
-        canvas.DrawText("Invoice", 118, 190, font, darkText);
-        canvas.DrawText("Total 12345", 118, 228, smallFont, darkText);
+        ReferenceText.Draw(bmp, "Invoice", 118, 190, font, darkText);
+        ReferenceText.Draw(bmp, "Total 12345", 118, 228, smallFont, darkText);
 
         return bmp;
     }
@@ -176,15 +175,15 @@ public class EndToEndTests
 
         using var headerPaint = new SKPaint { Color = new SKColor(24, 24, 24), IsAntialias = false };
         using var rulePaint = new SKPaint { Color = new SKColor(210, 210, 210), StrokeWidth = 1, IsAntialias = false };
-        using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
-        using var smallFont = new SKFont(SKTypeface.FromFamilyName("Courier New"), 20f);
+        using var font = ReferenceText.Font("Courier New", 28f);
+        using var smallFont = ReferenceText.Font("Courier New", 20f);
         using var whiteText = new SKPaint { Color = SKColors.White, IsAntialias = false };
         using var darkText = new SKPaint { Color = SKColors.Black, IsAntialias = false };
 
         canvas.DrawRect(0, 0, 420, 82, headerPaint);
-        canvas.DrawText("Header", 32, 54, font, whiteText);
+        ReferenceText.Draw(bmp, "Header", 32, 54, font, whiteText);
         canvas.DrawLine(32, 112, 388, 112, rulePaint);
-        canvas.DrawText("Total 12345", 32, 152, smallFont, darkText);
+        ReferenceText.Draw(bmp, "Total 12345", 32, 152, smallFont, darkText);
 
         return bmp;
     }
@@ -326,21 +325,6 @@ public class EndToEndTests
             Math.Round(glyphExactMatchRate, 3),
             Math.Round(shapeIoU, 3),
             Math.Round(elementNoise, 3));
-    }
-
-    private static string BuildOverlaySnapshot(ImageAnalysisImportResult result)
-    {
-        Assert.NotNull(result.DebugOverlayPng);
-        using var overlay = SKBitmap.Decode(result.DebugOverlayPng);
-        byte[] hash = SHA256.HashData(result.DebugOverlayPng);
-
-        return JsonSerializer.Serialize(new
-        {
-            overlay.Width,
-            overlay.Height,
-            Bytes = result.DebugOverlayPng.Length,
-            Sha256 = Convert.ToHexString(hash)[..16],
-        }, SnapshotJsonOptions);
     }
 
     private static string NormalizeText(string text) =>
@@ -553,7 +537,7 @@ public class EndToEndTests
         Assert.True(result.Diagnostics.ColorRegionCount > 0);
         Assert.True(result.Diagnostics.TextLineCount > 0);
         Assert.True(result.Diagnostics.GlyphCount >= 5);
-        Assert.Equal("builtin-basic-latin-font-atlas-v1", result.Diagnostics.GlyphTemplateProfile);
+        Assert.Equal("builtin-basic-latin-reference-atlas-v2", result.Diagnostics.GlyphTemplateProfile);
         Assert.Equal("benchmark-gated", result.Diagnostics.RecognitionReadiness);
         Assert.Equal("synthetic-business-documents-v1", result.Diagnostics.RecognitionFidelityScope);
         Assert.True(result.Diagnostics.RuntimeMs > 0);
@@ -584,7 +568,7 @@ public class EndToEndTests
     [Theory]
     [InlineData("clean-screenshot")]
     [InlineData("invoice-table")]
-    public void DebugOverlay_SavedVisualSnapshot_MatchesDigest(string name)
+    public void DebugOverlay_MatchesReferencePixels(string name)
     {
         using var bmp = name == "clean-screenshot"
             ? MakeCleanScreenshotBitmap()
@@ -595,28 +579,20 @@ public class EndToEndTests
             $"overlay-{name}",
             options: new ImageAnalysisOptions { IncludeDebugOverlay = true });
 
-        string snapshot = BuildOverlaySnapshot(result);
-        string expected = name switch
+        string? artifacts = Environment.GetEnvironmentVariable("PVAD_IMAGE_ANALYSIS_TEST_ARTIFACTS");
+        if (!string.IsNullOrWhiteSpace(artifacts))
         {
-            "clean-screenshot" => """
-            {
-              "Width": 520,
-              "Height": 260,
-              "Bytes": 6539,
-              "Sha256": "EB4E9EA7EF8D907B"
-            }
-            """,
-            _ => """
-            {
-              "Width": 560,
-              "Height": 320,
-              "Bytes": 11171,
-              "Sha256": "DB86A4B22DB682D7"
-            }
-            """,
-        };
+            Directory.CreateDirectory(artifacts);
+            File.WriteAllBytes(Path.Combine(artifacts, name + ".png"), result.DebugOverlayPng!);
+        }
 
-        Assert.Equal(expected, snapshot);
+        Assert.NotNull(result.DebugOverlayPng);
+        using var actual = SKBitmap.Decode(result.DebugOverlayPng);
+        using var expected = SKBitmap.Decode(Path.Combine(AppContext.BaseDirectory,
+            "Fixtures", "Overlays", name + ".png"));
+        Assert.NotNull(actual);
+        Assert.NotNull(expected);
+        VisualReference.AssertMatches(expected, actual);
     }
 
     [Theory]
@@ -682,7 +658,7 @@ public class EndToEndTests
         {
           "Diagnostics": {
             "ColorRegionCount": 2,
-            "ShapeCount": 14,
+            "ShapeCount": 13,
             "TextLineCount": 2,
             "WordCount": 3,
             "GlyphCount": 17,
@@ -707,7 +683,7 @@ public class EndToEndTests
               "Y": 60,
               "W": 113,
               "H": 19,
-              "Confidence": 0.639
+              "Confidence": 0.644
             },
             {
               "Content": "Total 12345",
@@ -715,12 +691,12 @@ public class EndToEndTests
               "Y": 129,
               "W": 129,
               "H": 16.9,
-              "Confidence": 0.717
+              "Confidence": 0.716
             }
           ]
         }
         """;
-        Assert.Equal(expected, snapshot);
+        Assert.True(expected == snapshot, $"Actual snapshot:\n{snapshot}");
     }
 
     [Fact]
@@ -779,7 +755,7 @@ public class EndToEndTests
               "Y": 106,
               "W": 41,
               "H": 10.4,
-              "Confidence": 0.688
+              "Confidence": 0.687
             },
             {
               "Content": "Price",
@@ -787,7 +763,7 @@ public class EndToEndTests
               "Y": 106,
               "W": 50,
               "H": 10.4,
-              "Confidence": 0.535
+              "Confidence": 0.532
             },
             {
               "Content": "2",
@@ -795,7 +771,7 @@ public class EndToEndTests
               "Y": 145,
               "W": 8,
               "H": 13,
-              "Confidence": 0.617
+              "Confidence": 0.618
             },
             {
               "Content": "12.50",
@@ -811,7 +787,7 @@ public class EndToEndTests
               "Y": 146,
               "W": 30,
               "H": 13,
-              "Confidence": 0.62
+              "Confidence": 0.619
             },
             {
               "Content": "Total",
@@ -832,7 +808,7 @@ public class EndToEndTests
           ]
         }
         """;
-        Assert.Equal(expected, snapshot);
+        Assert.True(expected == snapshot, $"Actual snapshot:\n{snapshot}");
     }
 
     [Fact]
@@ -933,9 +909,9 @@ public class EndToEndTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
+            using var font = ReferenceText.Font("Courier New", 28f);
             using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-            canvas.DrawText("Hello", 48, 82, font, paint);
+            ReferenceText.Draw(bmp, "Hello", 48, 82, font, paint);
         }
 
         var design = ImageAnalysisFileImporter.Import(bmp, "positioned-text");
@@ -955,9 +931,9 @@ public class EndToEndTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
+            using var font = ReferenceText.Font("Courier New", 28f);
             using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-            canvas.DrawText("Hello", 48, 82, font, paint);
+            ReferenceText.Draw(bmp, "Hello", 48, 82, font, paint);
         }
 
         var design = ImageAnalysisFileImporter.Import(bmp, "baseline-text");
