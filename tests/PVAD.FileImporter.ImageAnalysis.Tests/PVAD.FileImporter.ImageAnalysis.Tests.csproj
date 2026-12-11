@@ -27,6 +27,8 @@
 
 
   <ItemGroup>
+    <None Update="Fixtures/Overlays/*.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/reference-text-v1.zip" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Fixtures/RealSamples/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

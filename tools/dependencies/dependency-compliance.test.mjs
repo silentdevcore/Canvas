@@ -34,7 +34,7 @@ test('cryptographic dependencies retain the reviewed security patches', async ()
   ];
   for (const [name, path] of packages) {
     const source = await read(path);
-    const version = name.endsWith('.Xml') ? '10.0.14' : '10.0.13';
+    const version = '10.0.16';
     assert.ok(source.includes(`Include="${name}" Version="${version}"`), `${path}: missing ${name} security pin`);
   }
 });
@@ -88,4 +88,25 @@ test('Designer and Admin audits include development tools without weakening prod
   for (const workspace of ['pvad-designer', 'websites/PVAD.Admin', 'tools/PVAD.Mcp']) {
     assert.ok(workflow.includes(`npm --prefix ${workspace} audit --omit=dev --audit-level=high`));
   }
+});
+
+
+test('builds and deployed containers require the serviced .NET runtime floor', async () => {
+  const sdk = JSON.parse(await read('global.json')).sdk;
+  assert.equal(sdk.version, '10.0.405');
+  assert.equal(sdk.rollForward, 'latestPatch');
+  assert.equal(sdk.allowPrerelease, false);
+  const targets = await read('Directory.Build.targets');
+  assert.match(targets, /<PropertyGroup Condition="'\$\(TargetFramework\)' == 'net10\.0'">[\s\S]*?<RuntimeFrameworkVersion>10\.0\.16<\/RuntimeFrameworkVersion>/);
+  for (const path of ['PVAD.WebApi/Dockerfile', 'src/Observability/PVAD.Observability.WebhookRelay/Dockerfile']) {
+    const source = await read(path);
+    assert.match(source, /FROM mcr\.microsoft\.com\/dotnet\/sdk:10\.0\.405 AS build/);
+    assert.match(source, /FROM mcr\.microsoft\.com\/dotnet\/aspnet:10\.0\.16(?: AS final)?(?:\r?\n|$)/);
+  }
+});
+
+
+test('OpenIddict persistence raises the transitive cryptography dependency to the patched floor', async () => {
+  assert.match(await read('src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj'),
+    /Include="Microsoft\.Bcl\.Cryptography" Version="10\.0\.16"/);
 });

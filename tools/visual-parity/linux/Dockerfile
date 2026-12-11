@@ -1,5 +1,5 @@
 FROM node:22-bookworm-slim AS node
-FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS dotnet
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble AS dotnet
 FROM mcr.microsoft.com/playwright:v1.64.1-noble
 
 COPY --from=dotnet /usr/share/dotnet /usr/share/dotnet

@@ -19,7 +19,7 @@ env:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -58,12 +58,20 @@ jobs:
           node tools/versioning/pvad-version.mjs validate-next --base "$PREVIOUS"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "minor=${VERSION%.*}" >> "$GITHUB_OUTPUT"
+      - name: Validate release dependency security
+        run: |
+          dotnet restore PVAD.sln
+          node tools/dependencies/check-nuget-vulnerabilities.mjs
+          npm ci --ignore-scripts --prefix pvad-designer
+          npm audit --prefix pvad-designer --audit-level=high
+          npm ci --ignore-scripts --prefix websites/PVAD.Admin
+          npm audit --prefix websites/PVAD.Admin --audit-level=high
+          node tools/dependencies/validate-dependency-compliance.mjs
       - name: Build release artifacts
         env:
           PVAD_BUILD_COMMIT: ${{ github.sha }}
           PVAD_BUILD_TIME: ${{ github.event.head_commit.timestamp }}
         run: |
-          dotnet restore PVAD.WebApi/PVAD.WebApi.csproj
           dotnet publish PVAD.WebApi/PVAD.WebApi.csproj \
             --configuration Release \
             --no-restore \

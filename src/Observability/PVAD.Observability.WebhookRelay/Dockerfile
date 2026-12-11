@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 ARG PVAD_COMMIT=unknown
 WORKDIR /src
 COPY VERSION Directory.Build.props ./
@@ -12,7 +12,7 @@ RUN dotnet publish PVAD.Observability.WebhookRelay.csproj \
     /p:UseAppHost=false \
     /p:PvadBuildMetadata=$PVAD_COMMIT
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16
 ARG PVAD_VERSION=2.0.0
 ARG PVAD_COMMIT=unknown
 ARG PVAD_BUILD_TIME=unknown

@@ -81,7 +81,7 @@ if (!webApi.includes('Include="Microsoft.OpenApi" Version="2.13.0"')) {
   fail('Microsoft.OpenApi security pin is missing');
 }
 for (const source of [spreadsheet, converters, word]) {
-  if (!source.includes('Include="System.Security.Cryptography.Xml" Version="10.0.14"')) {
+  if (!source.includes('Include="System.Security.Cryptography.Xml" Version="10.0.16"')) {
     fail('System.Security.Cryptography.Xml security pin is missing');
   }
 }
@@ -90,7 +90,7 @@ for (const project of [
   'src/Importing/PVAD.Importer/PVAD.Importer.csproj',
 ]) {
   const source = await read(project);
-  if (!source.includes('Include="System.Security.Cryptography.Pkcs" Version="10.0.13"')) {
+  if (!source.includes('Include="System.Security.Cryptography.Pkcs" Version="10.0.16"')) {
     fail(`System.Security.Cryptography.Pkcs security pin is missing: ${project}`);
   }
 }

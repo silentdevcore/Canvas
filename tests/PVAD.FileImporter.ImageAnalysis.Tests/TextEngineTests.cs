@@ -24,11 +24,9 @@ public class TextEngineTests
         using var canvas = new SKCanvas(bmp);
         canvas.Clear(backgroundColor ?? SKColors.White);
 
-        using var font = new SKFont(
-            SKTypeface.FromFamilyName(fontFamily, fontWeight, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright),
-            fontSize);
+        using var font = ReferenceText.Font(fontFamily, fontSize, fontWeight);
         using var paint = new SKPaint { Color = textColor ?? SKColors.Black, IsAntialias = antialias };
-        canvas.DrawText(text, 10, height * 0.7f, font, paint);
+        ReferenceText.Draw(bmp, text, 10, height * 0.7f, font, paint);
 
         var prep = Preprocessor.Prepare(bmp);
         return (bmp, prep);
@@ -46,9 +44,9 @@ public class TextEngineTests
         using var canvas = new SKCanvas(bmp);
         canvas.Clear(SKColors.White);
 
-        using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), fontSize);
+        using var font = ReferenceText.Font("Courier New", fontSize);
         using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-        canvas.DrawText(text, x, baselineY, font, paint);
+        ReferenceText.Draw(bmp, text, x, baselineY, font, paint);
 
         var prep = Preprocessor.Prepare(bmp);
         return (bmp, prep);
@@ -294,9 +292,9 @@ public class TextEngineTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font  = new SKFont(SKTypeface.FromFamilyName("Courier New"), 20f);
+            using var font  = ReferenceText.Font("Courier New", 20f);
             using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-            canvas.DrawText("0", 6f, 24f, font, paint);
+            ReferenceText.Draw(bmp, "0", 6f, 24f, font, paint);
         }
         using var prep = Preprocessor.Prepare(bmp);
         bmp.Dispose();
@@ -321,9 +319,9 @@ public class TextEngineTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 42f);
+            using var font = ReferenceText.Font("Courier New", 42f);
             using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-            canvas.DrawText("H", 34, 66, font, paint);
+            ReferenceText.Draw(bmp, "H", 34, 66, font, paint);
         }
         using var prep = Preprocessor.Prepare(bmp);
         var blob = Assert.Single(TextEngine.FilterCharCandidates(
@@ -598,13 +596,13 @@ public class TextEngineTests
         {
             canvas.Clear(SKColors.White);
             using var headerPaint = new SKPaint { Color = new SKColor(24, 24, 24), IsAntialias = false };
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
+            using var font = ReferenceText.Font("Courier New", 28f);
             using var whitePaint = new SKPaint { Color = SKColors.White, IsAntialias = false };
             using var blackPaint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
 
             canvas.DrawRect(0, 0, 420, 72, headerPaint);
-            canvas.DrawText("Header", 24, 48, font, whitePaint);
-            canvas.DrawText("Total", 24, 126, font, blackPaint);
+            ReferenceText.Draw(bmp, "Header", 24, 48, font, whitePaint);
+            ReferenceText.Draw(bmp, "Total", 24, 126, font, blackPaint);
         }
 
         using var prep = Preprocessor.Prepare(bmp);
@@ -680,11 +678,11 @@ public class TextEngineTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
+            using var font = ReferenceText.Font("Courier New", 28f);
             using var textPaint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
             using var bulletPaint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
             canvas.DrawRect(28, 68, 4, 4, bulletPaint);
-            canvas.DrawText("Hello", 56, 82, font, textPaint);
+            ReferenceText.Draw(bmp, "Hello", 56, 82, font, textPaint);
         }
 
         using var prep = Preprocessor.Prepare(bmp);
@@ -701,10 +699,10 @@ public class TextEngineTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
+            using var font = ReferenceText.Font("Courier New", 28f);
             using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
             canvas.DrawRect(28, 74, 18, 2, paint);
-            canvas.DrawText("Hello", 70, 82, font, paint);
+            ReferenceText.Draw(bmp, "Hello", 70, 82, font, paint);
         }
 
         using var prep = Preprocessor.Prepare(bmp);
@@ -841,10 +839,10 @@ public class TextEngineTests
         using (var canvas = new SKCanvas(bmp))
         {
             canvas.Clear(SKColors.White);
-            using var font = new SKFont(SKTypeface.FromFamilyName("Courier New"), 28f);
+            using var font = ReferenceText.Font("Courier New", 28f);
             using var paint = new SKPaint { Color = SKColors.Black, IsAntialias = false };
-            canvas.DrawText("Name", 32, 82, font, paint);
-            canvas.DrawText("Total", 440, 82, font, paint);
+            ReferenceText.Draw(bmp, "Name", 32, 82, font, paint);
+            ReferenceText.Draw(bmp, "Total", 440, 82, font, paint);
         }
 
         using var prep = Preprocessor.Prepare(bmp);
