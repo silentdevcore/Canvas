@@ -103,7 +103,7 @@ executionSemantics = await ExecutionPackageChecks.LicensedAsync(args, checks);
 #endif
 var assemblies = new List<string> { "PVAD.Licensing", "PVAD.Core", "PVAD.Domain", "PVAD.Application", "PVAD.Pdf", "PVAD.Infrastructure.Pdf", "PVAD.Infrastructure.Word", "PVAD.Infrastructure.Spreadsheet", "PVAD.Generator" };
 #if PVAD_IMPORTER_PACKAGE_PROBE
-assemblies.AddRange(["PVAD.Importer", "PVAD.FileImporter", "PVAD.FileImporter.ImageAnalysis", "PVAD.FileImporter.ImageOcr"]);
+assemblies.AddRange(["PVAD.Importer", "PVAD.FileImporter", "PVAD.FileImporter.ImageOcr"]);
 #endif
 #if PVAD_EXECUTION_PACKAGE_PROBE
 assemblies.Add("PVAD.Infrastructure.Converters");

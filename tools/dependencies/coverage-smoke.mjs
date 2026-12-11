@@ -7,7 +7,7 @@ import { nativeTestAssemblyPath, withNativeTestSession } from '../native-licensi
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const settings = join(root, 'tools/dependencies/coverage.runsettings');
-export const expectedCollectorCount = 52;
+export const expectedCollectorCount = 51;
 const filters = {
   'PVAD.Api.Tests': 'FullyQualifiedName~PVAD.Api.Tests.VersionControllerTests.',
   'PVAD.Application.Tests': 'FullyQualifiedName~GenerateDocumentUseCaseTests|FullyQualifiedName~ApplyWatermarkUseCaseTests|FullyQualifiedName~CollectDiagnosticsUseCaseTests',
@@ -15,7 +15,6 @@ const filters = {
   'PVAD.Domain.Tests': null,
   'PVAD.Export.Tests': 'FullyQualifiedName~ExportDocumentUseCaseTests',
   'PVAD.FileImporter.Image.Tests': 'FullyQualifiedName~ImageFileImporterTests',
-  'PVAD.FileImporter.ImageAnalysis.Tests': 'FullyQualifiedName~ColorAnalyzerTests',
   'PVAD.FileImporter.ImageOcr.Tests': 'FullyQualifiedName~ConvertAsync_BuildsEditableTextAndBackgroundImage',
   'PVAD.FileImporter.Tests': 'FullyQualifiedName~FileImporterFacadeTests.DocxImporter_ImportsTextDesign|FullyQualifiedName~FileImporterFacadeTests.OdtImporter_ImportsTextDesign',
   'PVAD.Generator.Tests': 'FullyQualifiedName~PdfFacadeTests',

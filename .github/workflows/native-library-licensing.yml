@@ -33,7 +33,6 @@ on:
       - 'tests/PVAD.Generator.Tests/**'
       - 'tests/PVAD.Importer.Tests/**'
       - 'tests/PVAD.FileImporter.Tests/**'
-      - 'tests/PVAD.FileImporter.ImageAnalysis.Tests/**'
       - 'tests/PVAD.FileImporter.ImageOcr.Tests/**'
       - 'src/Migrations/Common/PVAD.Migration.Abstractions/**'
       - 'src/Migrations/Common/PVAD.Migration.Roslyn/**'
@@ -144,8 +143,6 @@ jobs:
         run: node tools/native-licensing/with-test-license.mjs test tests/PVAD.Infrastructure.Converters.Tests/PVAD.Infrastructure.Converters.Tests.csproj --verbosity minimal
       - name: Verify all public Importer APIs, native admission, and independent OCR worker handoff
         run: node tools/native-licensing/importer-surface.mjs verify
-      - name: Test image analysis compatibility with signed native grants
-        run: node tools/native-licensing/with-test-license.mjs test tests/PVAD.FileImporter.ImageAnalysis.Tests/PVAD.FileImporter.ImageAnalysis.Tests.csproj --verbosity minimal
       - name: Test OCR compatibility with signed native grants
         run: node tools/native-licensing/with-test-license.mjs test tests/PVAD.FileImporter.ImageOcr.Tests/PVAD.FileImporter.ImageOcr.Tests.csproj --verbosity minimal
       - name: Test Word exporter compatibility with signed native grants

@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using PVAD.Application.UseCases;
 using PVAD.FileImporter;
-using PVAD.FileImporter.ImageAnalysis;
-using PVAD.FileImporter.ImageAnalysis.Analysis;
 using PVAD.Importer.Analysis;
 using PVAD.Importer.Debugging;
 using PVAD.Licensing;
@@ -25,20 +23,17 @@ public class DocumentOpsController : ControllerBase
     private readonly CloneTemplateUseCase       _clone;
     private readonly ExtractPagesUseCase        _extractPages;
     private readonly IEnumerable<IFileImporter> _importers;
-    private readonly ImageAnalysisFileImporter  _imageAnalysis;
 
     public DocumentOpsController(
         FindAndReplaceUseCase findReplace,
         CloneTemplateUseCase  clone,
         ExtractPagesUseCase   extractPages,
-        IEnumerable<IFileImporter> importers,
-        ImageAnalysisFileImporter imageAnalysis)
+        IEnumerable<IFileImporter> importers)
     {
         _findReplace   = findReplace;
         _clone         = clone;
         _extractPages  = extractPages;
         _importers     = importers;
-        _imageAnalysis = imageAnalysis;
     }
 
     private IFileImporter Importer(string ext) =>
@@ -553,65 +548,15 @@ public class DocumentOpsController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Imports a raster image using the custom analysis engine (Phases 1–5).
-    /// Extracts text (via NCC character recognition), geometric shapes (via Sobel edges),
-    /// and colour regions into individual editable PVAD elements.
-    /// Route: POST /api/document/import-image-analysis
-    /// </summary>
+    /// <summary>The former custom image-analysis importer has been retired.</summary>
     [HttpPost("import-image-analysis")]
-    [Consumes("multipart/form-data")]
-    [ProducesResponseType(typeof(DesignExportDto), 200)]
-    [ProducesResponseType(400)]
-    public async Task<IActionResult> ImportImageAnalysis(
-        IFormFile? file,
-        [FromForm] double? pageWidthPt  = null,
-        [FromForm] double? pageHeightPt = null,
-        [FromForm] bool includeDiagnostics = false,
-        [FromForm] bool includeDebugOverlay = false,
-        [FromForm] bool includeFallbackImageLayer = false,
-        [FromForm] double? lowConfidenceThreshold = null)
+    [ProducesResponseType(410)]
+    public IActionResult RetiredImageAnalysis() => StatusCode(StatusCodes.Status410Gone, new
     {
-        if (file is null || file.Length == 0)
-            return BadRequest(new { error = "An image file is required." });
-
-        var ext = Path.GetExtension(file.FileName).TrimStart('.').ToLowerInvariant();
-        if (!ImageAnalysisFileImporter.SupportedExtensions.Contains(ext))
-            return BadRequest(new { error = $"Supported formats: {string.Join(", ", ImageAnalysisFileImporter.SupportedExtensions)}." });
-
-        try
-        {
-            using var operation = PvadLicense.BeginOperation(PvadNativeOperation.ImageAnalysis);
-            await using var stream = file.OpenReadStream();
-            var result = await _imageAnalysis.ImportWithAnalysisAsyncCore(
-                stream,
-                Path.GetFileNameWithoutExtension(file.FileName),
-                pageWidthPt,
-                pageHeightPt,
-                new ImageAnalysisOptions
-                {
-                    IncludeDebugOverlay = includeDebugOverlay,
-                    IncludeFallbackImageLayer = includeFallbackImageLayer,
-                    LowConfidenceThreshold = lowConfidenceThreshold ?? ImageAnalysisOptions.Default.LowConfidenceThreshold,
-                });
-
-            if (!includeDiagnostics && !includeDebugOverlay)
-                return Ok(result.Design);
-
-            return Ok(new ImageAnalysisDebugResponse
-            {
-                Design = result.Design,
-                Diagnostics = result.Diagnostics,
-                DebugOverlay = result.DebugOverlayPng is null
-                    ? null
-                    : $"data:image/png;base64,{Convert.ToBase64String(result.DebugOverlayPng)}",
-            });
-        }
-        catch (Exception ex) when (ex is not PvadLicenseException)
-        {
-            return BadRequest(new { error = $"Image analysis failed: {ex.Message}" });
-        }
-    }
+        code = "PVAD_IMAGE_ANALYSIS_RETIRED",
+        error = "The custom image-analysis importer has been removed. Use import-image to insert an image, or convert-image-to-pdf for Tesseract OCR.",
+        replacements = new[] { "/api/pvad/document/import-image", "/api/pvad/document/convert-image-to-pdf" },
+    });
 
     /// <summary>
     /// Applies an X.509 digital signature (OOXML XML-DSig) to a DOCX file.
@@ -689,11 +634,4 @@ public sealed class ExtractPagesApiRequest
     public required DesignExportDto Design { get; set; }
     public required List<int> PageNumbers { get; set; }
     public string? NewName { get; set; }
-}
-
-public sealed class ImageAnalysisDebugResponse
-{
-    public required DesignExportDto Design { get; set; }
-    public required ImageAnalysisDiagnostics Diagnostics { get; set; }
-    public string? DebugOverlay { get; set; }
 }

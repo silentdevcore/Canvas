@@ -8,7 +8,7 @@ import { withNativeTestSession, nativeTestEnvironment, nativeTestAssemblyPath } 
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const inventoryFile = 'product-metadata/native-importer-public-surface.v1.json';
-const assemblies = ['PVAD.Importer', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageAnalysis', 'PVAD.FileImporter.ImageOcr'];
+const assemblies = ['PVAD.Importer', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr'];
 const categories = ['model', 'contract', 'utility', 'processing'];
 const hash = value => createHash('sha256').update(value).digest('hex');
 export const surfaceHash = type => hash(JSON.stringify([type.kind, type.baseType, type.interfaces, type.explicitBindings, type.members]));
@@ -120,7 +120,7 @@ async function main(mode) {
     const output = session.output;
     console.log('Evidence: ' + relative(root, output));
     const inputs = [...new Set(execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', 'src', 'tests', 'PVAD.WebApi', 'tools/native-licensing', 'product-metadata'],
-      { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(file => /\.(?:cs|csproj|mjs|json)$/.test(file) && lstatSync(resolve(root, file)).isFile()))].sort();
+      { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(file => /\.(?:cs|csproj|mjs|json)$/.test(file) && existsSync(resolve(root, file)) && lstatSync(resolve(root, file)).isFile()))].sort();
     const hashes = Object.fromEntries(inputs.map(file => [file, hash(readFileSync(resolve(root, file)))]));
     writeFileSync(resolve(output, 'surface-source-hashes.json'), JSON.stringify(hashes, null, 2));
     function run(args, name, json = false) {

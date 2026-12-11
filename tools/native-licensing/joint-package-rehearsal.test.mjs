@@ -101,14 +101,14 @@ test('the consumer defaults to packages and verifies exact hashes, JSON and nati
 });
 
 test('the Importer profile protects the executable but never packages it as a library', () => {
-  assert.equal(Object.keys(importerProjects).length, 14);
-  validateProjectClosure(importerProjects, ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', 'PVAD.FileImporter.ImageOcr.Worker']);
+  assert.equal(Object.keys(importerProjects).length, 13);
+  validateProjectClosure(importerProjects, ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', 'PVAD.FileImporter.ImageOcr.Worker']);
   const packages = { ...importerProjects }; delete packages['PVAD.FileImporter.ImageOcr.Worker'];
   const assets = { libraries: Object.fromEntries(Object.keys(packages).map(name => [name + '/1.1.0', { type: 'package' }])) };
-  assert.equal(validateConsumerAssets(assets, packages), 13);
-  assert.throws(() => validateProjectClosure(packages, ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', 'PVAD.FileImporter.ImageOcr.Worker']));
+  assert.equal(validateConsumerAssets(assets, packages), 12);
+  assert.throws(() => validateProjectClosure(packages, ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', 'PVAD.FileImporter.ImageOcr.Worker']));
   const probe = read('./GeneratorPackageProbe/ImporterPackageChecks.cs');
-  for (const invariant of ['WorkerDenial', 'typed-worker-revocation-error:', 'regeneration-reflection-field', 'real-protected-worker-native-ocr-text', 'image-analysis-native-and-overlay']) assert.ok(probe.includes(invariant));
+  for (const invariant of ['WorkerDenial', 'typed-worker-revocation-error:', 'regeneration-reflection-field', 'real-protected-worker-native-ocr-text']) assert.ok(probe.includes(invariant));
 });
 
 test('preservation annotations are restricted to the four regenerated PDF contracts and the element field', () => {
@@ -121,12 +121,12 @@ test('preservation annotations are restricted to the four regenerated PDF contra
   assert.ok(read('./pvad-native-licensing.mjs').includes('<SkipType name="*&lt;*" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />'));
 });
 
-test('the execution profile keeps both workers outside its fourteen library packages', () => {
-  assert.equal(Object.keys(executionProjects).length, 16);
-  validateProjectClosure(executionProjects, ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', 'PVAD.FileImporter.ImageOcr.Worker', 'PVAD.CodeWorker', 'PVAD.Infrastructure.Converters']);
+test('the execution profile keeps both workers outside its thirteen library packages', () => {
+  assert.equal(Object.keys(executionProjects).length, 15);
+  validateProjectClosure(executionProjects, ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', 'PVAD.FileImporter.ImageOcr.Worker', 'PVAD.CodeWorker', 'PVAD.Infrastructure.Converters']);
   const libraries = Object.fromEntries(Object.entries(executionProjects).filter(([name]) => !['PVAD.FileImporter.ImageOcr.Worker', 'PVAD.CodeWorker'].includes(name)));
   const assets = { libraries: Object.fromEntries(Object.keys(libraries).map(name => [name + '/1.1.0', { type: 'package' }])) };
-  assert.equal(validateConsumerAssets(assets, libraries), 14);
+  assert.equal(validateConsumerAssets(assets, libraries), 13);
   const extra = structuredClone(assets); extra.libraries['PVAD.CodeWorker/1.1.0'] = { type: 'package' };
   assert.throws(() => validateConsumerAssets(extra, libraries));
   const probe = read('./GeneratorPackageProbe/ExecutionPackageChecks.cs');
@@ -156,8 +156,8 @@ test('the separate execution CI job cannot upload candidates or publish packages
   assert.match(worker, /if \(!response\.Success\)[^]*?response\.CanonicalDesign = null;[^]*?response\.PdfBytes = null;[^]*?response\.SourceMap\.Clear\(\);[^]*?response\.Fidelity = PvadCodeFidelity\.Unsupported;/);
 });
 
-test('the migration profile closes all thirty-eight migration projects and fifty-two packages', () => {
-  assert.equal(Object.keys(migrationProjects).length, 54);
+test('the migration profile closes all thirty-eight migration projects and fifty-one packages', () => {
+  assert.equal(Object.keys(migrationProjects).length, 53);
   assert.equal(Object.keys(migrationProjects).filter(name => name.startsWith('PVAD.Migration.')).length, 38);
   const found = [];
   function visit(directory) {
@@ -169,10 +169,10 @@ test('the migration profile closes all thirty-eight migration projects and fifty
   }
   visit('src/Migrations/');
   assert.deepEqual(found.sort(), Object.entries(migrationProjects).filter(([name]) => name.startsWith('PVAD.Migration.')).map(([, path]) => path).sort());
-  validateProjectClosure(migrationProjects, ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', 'PVAD.FileImporter.ImageOcr.Worker', 'PVAD.CodeWorker', 'PVAD.Infrastructure.Converters',
+  validateProjectClosure(migrationProjects, ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', 'PVAD.FileImporter.ImageOcr.Worker', 'PVAD.CodeWorker', 'PVAD.Infrastructure.Converters',
     'PVAD.Migration.Pdf', 'PVAD.Migration.Spreadsheet', 'PVAD.Migration.Report', 'PVAD.Migration.Pdf.Viewer.Nutrient']);
   const profile = Object.fromEntries(Object.entries(migrationProjects).filter(([name]) => !['PVAD.CodeWorker', 'PVAD.FileImporter.ImageOcr.Worker'].includes(name)));
-  assert.equal(validateConsumerAssets({ libraries: Object.fromEntries(Object.keys(profile).map(name => [name + '/1.1.0', { type: 'package' }])) }, profile), 52);
+  assert.equal(validateConsumerAssets({ libraries: Object.fromEntries(Object.keys(profile).map(name => [name + '/1.1.0', { type: 'package' }])) }, profile), 51);
   for (const [name, libraries] of [['MigrationCodeEngineProbe', ['PVAD.Migration.Pdf', 'PVAD.Migration.Spreadsheet']], ['MigrationReportEngineProbe', ['PVAD.Migration.Report']], ['MigrationViewerEngineProbe', ['PVAD.Migration.Pdf.Viewer.Nutrient']]]) {
     const project = read('./' + name + '/' + name + '.csproj');
     assert.ok(project.includes("Condition=\"'$(PvadProtectedMigrationConsumer)' != 'true'\""));

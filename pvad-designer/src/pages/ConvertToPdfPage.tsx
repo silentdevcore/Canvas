@@ -137,7 +137,7 @@ const ConvertToPdfPage: React.FC = () => {
   const update = (id: string, patch: Partial<QueueItem>) =>
     setItems(current => current.map(item => (item.id === id ? { ...item, ...patch } : item)));
 
-  /** Opens one file in the editor (the existing import path, including image analysis). */
+  /** Opens one file in the editor (the existing supported import path). */
   const openInEditor = async (item: QueueItem) => {
     setEditorError(null);
     try {

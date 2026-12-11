@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/it/docs.json",
     "pointer": "/articles/ai-codegen",
-    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+    "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
   },
   "handbook": {
     "summary": "L’IA può aiutare a scrivere JSON o C#. Controlla il risultato come ogni altro progetto.",

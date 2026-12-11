@@ -195,7 +195,7 @@ export function protect(input, output, expectedModules, { preserveHostContracts 
   assert.ok(modules.length, 'No first-party libraries found.');
   if (expectedModules) assert.deepEqual(modules.sort(), [...expectedModules].sort(), 'The joint protection graph differs from the reviewed profile.');
   if (preserveHostContracts) {
-    assert.equal(modules.length, 56, 'Host preservation requires the reviewed complete WebApi graph.');
+    assert.equal(modules.length, 55, 'Host preservation requires the reviewed complete WebApi graph.');
     for (const name of ['PVAD.WebApi.dll', 'PVAD.Infrastructure.Persistence.dll']) assert.ok(modules.includes(name));
   }
   const runtimes = run('dotnet', ['--list-runtimes']).trim().split(/\r?\n/);

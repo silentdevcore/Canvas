@@ -1,9 +1,6 @@
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Json;
-using PVAD.FileImporter.ImageAnalysis;
-using PVAD.FileImporter.ImageAnalysis.Analysis;
-using PVAD.FileImporter.ImageAnalysis.Templates;
 using PVAD.FileImporter.ImageOcr;
 using PVAD.Licensing;
 using SkiaSharp;
@@ -23,7 +20,6 @@ if (args.Length == 2 && args[0] is "--sleep-fixture" or "--permission-fixture")
 }
 
 var checks = new List<string>();
-var analysis = new ImageAnalysisFileImporter();
 var fake = new FakeOcr();
 var converter = new ImageToPdfConverter(fake);
 var embedded = new EmbeddedTesseractOcrEngine("/nonexistent-synthetic-tessdata");
@@ -33,17 +29,13 @@ var isolated = new ProcessIsolatedTesseractOcrEngine("/never-start.dll", tempRoo
 var defaultRunner = new DefaultOcrWorkerProcessRunner();
 var types = new Dictionary<Type, int>
 {
-    [typeof(ImageAnalysisFileImporter)] = 5, [typeof(Preprocessor)] = 2,
-    [typeof(ColorAnalyzer)] = 6, [typeof(ShapeDetector)] = 10, [typeof(TextEngine)] = 4,
-    [typeof(GlyphRecognizer)] = 5, [typeof(SceneAssembler)] = 2,
-    [typeof(DebugOverlayRenderer)] = 1, [typeof(CharacterTemplates)] = 4,
     [typeof(ImageToPdfConverter)] = 1, [typeof(EmbeddedTesseractOcrEngine)] = 1,
     [typeof(ProcessIsolatedTesseractOcrEngine)] = 1, [typeof(DefaultOcrWorkerProcessRunner)] = 1,
 };
 var methods = types.SelectMany(pair =>
 {
     var found = pair.Key.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly)
-        .Where(m => !m.IsSpecialName && m.Name is not ("ColorDistance" or "NormalizedCrossCorrelation")).ToArray();
+        .Where(m => !m.IsSpecialName).ToArray();
     Check(found.Length == pair.Value, "contract:" + pair.Key.Name);
     return found;
 }).ToArray();
@@ -53,7 +45,7 @@ foreach (var method in methods)
 }
 var instances = new Dictionary<Type, object>
 {
-    [typeof(ImageAnalysisFileImporter)] = analysis, [typeof(ImageToPdfConverter)] = converter,
+    [typeof(ImageToPdfConverter)] = converter,
     [typeof(EmbeddedTesseractOcrEngine)] = embedded,
     [typeof(ProcessIsolatedTesseractOcrEngine)] = isolated,
     [typeof(DefaultOcrWorkerProcessRunner)] = defaultRunner,
@@ -72,20 +64,7 @@ using (var canvas = new SKCanvas(bitmap)) canvas.Clear(SKColors.White);
 using var image = SKImage.FromBitmap(bitmap);
 using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
 var png = encoded.ToArray();
-var positiveChecks = await ImagePositiveChecks.Run(bitmap, png, checks);
-using var stream = new MemoryStream(png);
-var imported = await analysis.ImportWithAnalysisAsync(stream, "Synthetic image", options: new ImageAnalysisOptions { IncludeDebugOverlay = true });
-Check(imported.Design.Pages.Count == 1 && imported.DebugOverlayPng is { Length: > 8 }, "importer-only-analysis-overlay");
-Check(ImageAnalysisFileImporter.Import(bitmap, "Synthetic direct").Pages.Count == 1, "importer-only-static-analysis");
-foreach (var cancellationOverload in new[] { false, true })
-{
-    using var interfaceInput = new MemoryStream(png);
-    PVAD.FileImporter.IFileImporter reader = analysis;
-    var result = cancellationOverload
-        ? await reader.ImportAsync(interfaceInput, "Synthetic interface", CancellationToken.None)
-        : await reader.ImportAsync(interfaceInput, "Synthetic interface");
-    Check(result.Pages.Count == 1 && interfaceInput.CanRead, "importer-only-interface-dispatch:" + cancellationOverload);
-}
+var positiveChecks = new Dictionary<MethodInfo, string>();
 using var converterInput = new MemoryStream(png);
 var converted = await converter.ConvertAsync(converterInput, "synthetic.png", new() { IncludeDebugOverlay = true });
 Check(fake.Calls == 1 && converted.Design.Pages.Count == 1 && converted.DebugOverlayPng is { Length: > 8 }, "importer-only-custom-ocr-and-overlay");
@@ -194,18 +173,6 @@ try
     if (Environment.GetEnvironmentVariable("PVAD_REQUIRE_NATIVE_OCR") == "1")
         Check(realNativeSucceeded, "required-native-ocr-executed");
 
-    using (var renewingInput = new RenewalReadStream(png, () =>
-    {
-        PvadLicense.LoadFromFile(args[1]);
-        try { ImageAnalysisFileImporter.Import(bitmap, "New reentrant import"); throw new InvalidOperationException("Reentrant public import inherited admission."); }
-        catch (PvadLicenseException ex) when (ex.Code == "PVADLIC012") { Check(true, "reentrant-public-analysis-does-not-inherit-admission"); }
-    }))
-    {
-        var completed = await analysis.ImportWithAnalysisAsync(renewingInput, "Admitted before renewal", options: new ImageAnalysisOptions { IncludeDebugOverlay = true });
-        Check(completed.Design.Pages.Count == 1 && completed.DebugOverlayPng is { Length: > 8 }, "analysis-finishes-original-admission-after-mid-read-renewal");
-    }
-    await Denied(() => analysis.ImportAsync(new MemoryStream(png)), "PVADLIC012", "next-analysis-after-renewal-is-a-new-admission");
-    PvadLicense.LoadFromFile(args[0]);
     using (var workerInput = new RenewalReadStream(png, () => PvadLicense.LoadFromFile(args[1])))
     {
         var workerConverter = new ImageToPdfConverter(new ProcessIsolatedTesseractOcrEngine(args[3], tempRoot: temp));
@@ -237,7 +204,6 @@ try
     PvadLicense.LoadFromFile(args[1]);
     await CheckDenied("revoked-after-cache-and-native-use", "PVADLIC012");
     PvadLicense.LoadFromFile(args[0]);
-    Check(CharacterTemplates.MatchTop(new float[1024], 1).Count == 1, "renewed-template-atlas-access");
     positiveChecks.Add(typeof(ImageToPdfConverter).GetMethod("ConvertAsync")!, "importer-only-custom-ocr-and-overlay");
     positiveChecks.Add(typeof(ProcessIsolatedTesseractOcrEngine).GetMethod("RecognizeAsync")!, "isolated-success-and-cleanup");
     positiveChecks.Add(typeof(DefaultOcrWorkerProcessRunner).GetMethod("RunAsync")!, "worker-snapshot-file-permissions");
@@ -247,7 +213,7 @@ try
         NativeSurfaceCoverage.Bind(method, "missing:" + suffix, "wrong-product:" + suffix, positiveChecks.GetValueOrDefault(method));
     }
     Console.WriteLine(JsonSerializer.Serialize(new { checks, protectedProcessingSignatures = methods.Length,
-        scope = "image-analysis-ocr-and-worker", completeImporterEnforcement = false, realNativeSucceeded,
+        scope = "image-ocr-and-worker", completeImporterEnforcement = false, realNativeSucceeded,
         testedSurface = NativeSurfaceCoverage.Snapshot(), phaseEvidence = NativeSurfaceCoverage.PhaseSnapshot(checks) }));
 }
 finally { if (Directory.Exists(temp)) Directory.Delete(temp, true); }
@@ -269,13 +235,8 @@ async Task CheckDenied(string prefix, string code)
         }, code, prefix + ":" + method.DeclaringType!.Name + ":" + method);
     }
     using var unread = new MemoryStream([1, 2, 3]);
-    await Denied(() => analysis.ImportAsync(unread), code, prefix + ":input-stream");
-    PVAD.FileImporter.IFileImporter interfaceReader = analysis;
-    await Denied(() => interfaceReader.ImportAsync(unread), code, prefix + ":explicit-interface");
-    await Denied(() => interfaceReader.ImportAsync(unread, null, CancellationToken.None), code, prefix + ":default-interface-cancellation");
+    await Denied(() => converter.ConvertAsync(unread, "denied.png", new()), code, prefix + ":input-stream");
     Check(unread.Position == 0 && fake.Calls == fakeCalls && runner.Calls == runnerCalls && Directory.Exists(temp) == rootExisted, prefix + ":no-side-effects");
-    Check(ColorAnalyzer.ColorDistance(SKColors.White, SKColors.White) == 0, prefix + ":free-color-distance");
-    Check(CharacterTemplates.NormalizedCrossCorrelation([0, 1], [0, 1]) > 0.9, prefix + ":free-correlation");
 }
 async Task Denied(Func<Task> action, string code, string name)
 {

@@ -26,13 +26,13 @@
     { "id": "spreadsheet", "projectDirectories": ["src/Generation/PVAD.Generator", "src/Infrastructure/PVAD.Infrastructure.Spreadsheet"], "entryPoints": ["Spreadsheet.CreateWorkbook", "PvadWorkbook constructor and authoring methods", "PvadWorksheet/PvadRange/PvadColumn/PvadCell/PvadCellStyle mutations", "PvadWorkbook.ToXlsx/Save", "ExcelWorkbookExporter.Export/Build", "ExcelWorkbookImporter.Import", "ExcelDocumentExporter.Export", "SpreadsheetCalculator.Calculate", "XlsWorkbookIo.Import/Export", "CsvSheetIo.FromCsv/ToCsv", "SpreadsheetOperations.SortRange/FindReplace", "SpreadsheetData.FromRows/Fill", "SpreadsheetToDesignConverter.Convert"], "enforced": true },
     {
       "id": "importer",
-      "projectDirectories": ["src/Importing/PVAD.Importer", "src/Importing/PVAD.FileImporter", "src/Importing/PVAD.FileImporter.ImageAnalysis", "src/Importing/PVAD.FileImporter.ImageOcr", "src/Importing/PVAD.FileImporter.ImageOcr.Worker"],
-      "entryPoints": ["PdfImporter.LoadAsync", "PdfDocumentSaver", "IFileImporter.ImportAsync", "image analysis and OCR"],
+      "projectDirectories": ["src/Importing/PVAD.Importer", "src/Importing/PVAD.FileImporter", "src/Importing/PVAD.FileImporter.ImageOcr", "src/Importing/PVAD.FileImporter.ImageOcr.Worker"],
+      "entryPoints": ["PdfImporter.LoadAsync", "PdfDocumentSaver", "IFileImporter.ImportAsync", "image insertion and OCR"],
       "enforced": true,
       "coverageStatus": "public-entry-points-and-built-in-continuations",
       "acceptanceStatus": "partial-release-validation-and-distribution",
-      "remainingAcceptance": ["complete general compatibility and fuzz validation", "manufacturer trust and production custody", "final contractual and third-party distribution approval", "per-platform direct embedded-OCR phase verification"],
-      "verifiedAcceptance": ["compiled public API and all 201 license-phase entries on macOS/x64", "current built-in dependency and continuation integrations", "protected packages and native OCR/CodeWorker on Windows/x64, Linux/x64 and macOS/Intel"],
+      "remainingAcceptance": ["complete general compatibility and fuzz validation", "manufacturer trust and production custody", "final contractual and third-party distribution approval", "per-platform direct embedded-OCR phase verification", "fresh protected-package acceptance on Windows/x64 and Linux/x64 after custom-image-analysis retirement"],
+      "verifiedAcceptance": ["compiled public API and remaining registered license-phase entries on macOS/x64", "current built-in dependency and continuation integrations", "protected Importer packages and native OCR on macOS/x64 after custom-image-analysis retirement"],
       "coveredEntryPoints": [
         "all eight registry importers and their static entry points",
         "PdfImporter.LoadAsync overloads and Pdf facade",
@@ -60,13 +60,11 @@
         "PdfEInvoiceAttacher and PdfAssociatedFileExtractor",
         "PvadPdfGeneratorBridge regeneration and mapping methods, PdfGeneratorBridgePipeline.SaveAsync",
         "PdfDebugOverlayBuilder.Build and internal Importer-only regeneration without caller generator callbacks",
-        "ImageAnalysisFileImporter and public analysis, glyph/template, scene, and PNG overlay processing",
         "ImageToPdfConverter.ConvertAsync, EmbeddedTesseractOcrEngine.RecognizeAsync, and ProcessIsolatedTesseractOcrEngine.RecognizeAsync",
         "DefaultOcrWorkerProcessRunner.RunAsync, signed OCR worker verification and typed license errors",
         "built-in OCR PDF output through a private Importer-only byte renderer"
       ],
       "admittedContinuations": [
-        "all public image-analysis entries use fresh admission and internal-only closed-scope continuations",
         "image OCR conversion, built-in OCR engines, and API OCR PDF output share in-process admission",
         "PDF regeneration, blank-page creation, and OCR PDF dependencies use purpose-bound internal policies",
         "typed PdfImporter/Pdf facade loads carry original admission through token/object parsing, decryption, built-in decoding, font parsing and graphics building",

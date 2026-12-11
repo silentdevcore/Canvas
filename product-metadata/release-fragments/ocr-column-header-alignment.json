@@ -1,0 +1,8 @@
+{
+  "id": "ocr-column-header-alignment",
+  "impact": "patch",
+  "components": ["importer"],
+  "category": "fixed",
+  "summary": "Prevent address and totals blocks from being reconstructed as invoice tables while preserving sparse table cells.",
+  "breaking": false
+}

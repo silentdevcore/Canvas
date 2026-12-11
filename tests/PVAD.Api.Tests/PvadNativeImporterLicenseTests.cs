@@ -18,6 +18,56 @@ public sealed class NativeImporterLicenseCollection { }
 public sealed class PvadNativeImporterLicenseTests
 {
     [Fact]
+    public async Task Previously_imported_analysis_elements_still_render_without_the_retired_library()
+    {
+        using var factory = new PvadApiTestFactory();
+        using var client = factory.CreateCompanyProductClient();
+        const string payload = """
+        {
+          "id":"legacy-image-import","name":"Existing image import",
+          "pageSettings":{"width":595,"height":842,"unit":"pt"},
+          "pages":[{"id":"page-1","elements":[
+            {"id":"background","type":"rect","x":20,"y":20,"width":240,"height":100,
+             "style":{"fillColor":"#eaf0f7","imageAnalysisType":"color-region"}},
+            {"id":"text","type":"text","x":35,"y":45,"width":200,"height":35,"content":"Existing imported text",
+             "style":{"fontSize":14,"color":"#111111","imageAnalysisType":"text",
+                      "imageAnalysisGlyphs":[{"text":"E","confidence":0.8}]}}
+          ]}]
+        }
+        """;
+        var model = JsonSerializer.Deserialize<DesignExportDto>(payload, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+        var preserved = JsonSerializer.Serialize(model, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.Contains("imageAnalysisGlyphs", preserved);
+        Assert.Contains("Existing imported text", preserved);
+        using var content = new StringContent(payload, Encoding.UTF8, "application/json");
+        using var response = await client.PostAsync("/api/pvad/templates/render-design", content);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("application/pdf", response.Content.Headers.ContentType?.MediaType);
+        Assert.True((await response.Content.ReadAsByteArrayAsync()).AsSpan().StartsWith("%PDF-"u8));
+    }
+
+    [Theory]
+    [InlineData("/api/pvad/document/import-image-analysis")]
+    [InlineData("/api/document/import-image-analysis")]
+    public async Task Retired_analysis_route_returns_gone_and_never_invokes_OCR(string route)
+    {
+        var engine = new SyntheticOcrEngine();
+        using var root = new PvadApiTestFactory();
+        using var factory = root.WithWebHostBuilder(builder => builder.ConfigureServices(services =>
+        {
+            services.RemoveAll<IOcrEngine>();
+            services.AddSingleton<IOcrEngine>(engine);
+        }));
+        using var client = factory.CreateCompanyProductClient();
+        using var response = await client.PostAsync(route, new StringContent(""));
+        Assert.Equal(HttpStatusCode.Gone, response.StatusCode);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal("PVAD_IMAGE_ANALYSIS_RETIRED", body.RootElement.GetProperty("code").GetString());
+        Assert.Contains("convert-image-to-pdf", body.RootElement.GetProperty("error").GetString());
+        Assert.Equal(0, engine.Calls);
+    }
+
+    [Fact]
     public async Task Designer_pdf_import_preserves_mixed_layout_and_requires_importer_rights_per_request()
     {
         var integrated = PvadTestEnvironment.Read("PVAD_NATIVE_LICENSE_PATH")
@@ -60,7 +110,7 @@ public sealed class PvadNativeImporterLicenseTests
     }
 
     [Fact]
-    public async Task Image_analysis_and_OCR_PDF_output_accept_importer_only_rights()
+    public async Task Image_insertion_and_OCR_PDF_output_accept_importer_only_rights()
     {
         var integrated = PvadTestEnvironment.Read("PVAD_NATIVE_LICENSE_PATH")
             ?? throw new InvalidOperationException("Run with a signed native test session.");
@@ -80,12 +130,11 @@ public sealed class PvadNativeImporterLicenseTests
         try
         {
             PvadLicense.LoadFromFile(Path.Combine(Path.GetDirectoryName(integrated)!, "importer.json"));
-            using var analysisUpload = ImageUpload();
-            analysisUpload.Add(new StringContent("true"), "includeDebugOverlay");
-            using var analysis = await client.PostAsync("/api/pvad/document/import-image-analysis", analysisUpload);
-            Assert.Equal(HttpStatusCode.OK, analysis.StatusCode);
-            using var analysisJson = JsonDocument.Parse(await analysis.Content.ReadAsStringAsync());
-            Assert.StartsWith("data:image/png;base64,", analysisJson.RootElement.GetProperty("debugOverlay").GetString());
+            using var imageUpload = ImageUpload();
+            using var inserted = await client.PostAsync("/api/pvad/document/import-image", imageUpload);
+            Assert.Equal(HttpStatusCode.OK, inserted.StatusCode);
+            using var insertedJson = JsonDocument.Parse(await inserted.Content.ReadAsStringAsync());
+            Assert.Equal("image", insertedJson.RootElement.GetProperty("pages")[0].GetProperty("elements")[0].GetProperty("type").GetString());
 
             using var debugUpload = ImageUpload();
             using var debug = await client.PostAsync("/api/pvad/document/convert-image-to-pdf?debug=true", debugUpload);
@@ -169,7 +218,7 @@ public sealed class PvadNativeImporterLicenseTests
             ("import-pdf-engine", "pdf"), ("debug-pdf-engine", "pdf"), ("import-doc", "doc"),
             ("import-docx", "docx"), ("import-markdown", "md"), ("import-odt", "odt"),
             ("import-image", "png"), ("import-svg", "svg"), ("import-pptx", "pptx"),
-            ("import-image-analysis", "png"), ("convert-image-to-pdf", "png"),
+            ("convert-image-to-pdf", "png"),
         };
         try
         {

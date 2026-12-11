@@ -1,3 +1,8 @@
+> Current retirement: the custom ImageAnalysis project and its dedicated tests/tools
+> have been removed. Historical checkpoint counts below describe their original
+> sources. Current graph: three Importer assemblies, 335 public types and 162
+> protected processing entries. See [migration](../../docs/guides/PVAD.Image-Analysis-Retirement.md).
+
 # Native License Preparation And Protection
 
 This tooling provides local preparation and isolated native-license tests, not
@@ -97,7 +102,7 @@ separate requirements.
 
 ## Importer And Migration Phase Reconciliation
 
-`importer-surface.mjs verify` retains the exact 363-type/201-member public
+`importer-surface.mjs verify` retains the exact 335-type/162-member public
 inventory guard. Its `phaseEvidence` additionally ties each member to actual
 executed missing-license, incorrect-product and valid-product check IDs. A
 registered symbol without an executed assertion cannot claim phase coverage.
@@ -706,7 +711,7 @@ of the platform.
 node tools/native-licensing/joint-package-rehearsal.mjs --importer
 ```
 
-This reviewed profile adds Importer, FileImporter, ImageAnalysis, ImageOcr and
+This reviewed profile adds Importer, FileImporter, ImageOcr and
 the OCR executable to the Generator graph: 14 assemblies are protected together,
 13 libraries are packaged, and the worker remains a separate runtime bundle,
 not a NuGet library. Its four first-party DLLs are replaced from the same joint
@@ -767,9 +772,9 @@ node tools/native-licensing/joint-package-rehearsal.mjs --execution
 ```
 
 This profile extends the Importer graph with `PVAD.Infrastructure.Converters`
-and `PVAD.CodeWorker`: 16 first-party modules, 14 library packages, and separate
+and `PVAD.CodeWorker`: 15 first-party modules, 13 library packages, and separate
 OCR/CodeWorker bundles with four/ten matching protected first-party DLLs. Worker
-executables are never packaged as libraries. The nine- and fourteen-module
+executables are never packaged as libraries. The nine- and thirteen-module
 profiles remain available independently. Foreign resolution DLLs remain intact.
 
 The independent package consumer checks all nine Converter formats through 13
@@ -809,7 +814,7 @@ node tools/native-licensing/joint-package-rehearsal.mjs --migrations
 ```
 
 This explicit profile adds all 38 Migration projects to the execution graph:
-54 first-party assemblies, 52 library packages and two separate workers. It
+53 first-party assemblies, 51 library packages and two separate workers. It
 covers 16 PDF Code, eight Spreadsheet Code, eight Report Designer providers and
 the Nutrient Viewer provider, their common/aggregate libraries and the existing
 Generator/Importer/Converter tests. Namespace/project closure and consumer
@@ -943,11 +948,11 @@ The current complete public API gate is:
 node tools/native-licensing/importer-surface.mjs verify
 ```
 
-It compares four freshly built Importer assemblies against
+It compares three freshly built Importer assemblies against
 [`native-importer-public-surface.v1.json`](../../product-metadata/native-importer-public-surface.v1.json),
-then runs both native probes in the same signed isolated session. All 363
-exported types, 5,087 declared public members and two explicit interface bindings
-are tracked. All 201 protected members must match the successful probes'
+then runs both native probes in the same signed isolated session. All 335
+exported types and 4,714 declared public members are tracked. All 162 protected
+members must match the successful probes'
 `testedSurface` registration sets exactly. New public types, constructors,
 methods, properties, base types or interface bindings fail until reviewed.
 

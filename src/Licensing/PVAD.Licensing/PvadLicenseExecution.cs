@@ -5,8 +5,8 @@ internal enum PvadNativeOperation
     PdfSerialization,
     ImporterRegeneration,
     ImporterBlankPage,
-    ImageAnalysis,
-    ImageOcr,
+    // Value 3 belonged to the retired custom image-analysis operation.
+    ImageOcr = 4,
     PdfImport,
     PdfSave,
     PdfAnalysis,
@@ -73,7 +73,7 @@ internal sealed class PvadLicenseExecution : IDisposable
         PvadNativeOperation.PdfDesignerMigration => PvadLicenseProducts.PdfDesignerMigration,
         PvadNativeOperation.ReportDesignerMigration => PvadLicenseProducts.ReportDesignerMigration,
         PvadNativeOperation.ImporterRegeneration or PvadNativeOperation.ImporterBlankPage or
-        PvadNativeOperation.ImageAnalysis or PvadNativeOperation.ImageOcr or
+        PvadNativeOperation.ImageOcr or
         PvadNativeOperation.PdfImport or PvadNativeOperation.PdfSave or
         PvadNativeOperation.PdfAnalysis or PvadNativeOperation.DesignerPdfImport or
         PvadNativeOperation.PdfEditing or PvadNativeOperation.PdfTrustInspection or
@@ -89,7 +89,6 @@ internal sealed class PvadLicenseExecution : IDisposable
     internal static string? CapabilityFor(PvadNativeOperation operation) => operation switch
     {
         PvadNativeOperation.PdfSerialization or PvadNativeOperation.ImporterRegeneration => "export.pdf",
-        PvadNativeOperation.ImageAnalysis => "image.analysis",
         PvadNativeOperation.ImageOcr => "image.ocr",
         PvadNativeOperation.PdfImport or PvadNativeOperation.DesignerPdfImport or PvadNativeOperation.PdfAnalysis => "import.pdf",
         PvadNativeOperation.PdfTrustInspection or PvadNativeOperation.PdfChangeImpact or PvadNativeOperation.PdfTrustPostProcessing => "pdf.trust.inspect",

@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/ar/docs.json",
     "pointer": "/articles/editor-overview",
-    "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+    "sha256": "02d4f309f73b1a69bf92b5763153f14f0ea12f5a18485355abc122ce02c2fb44"
   },
   "handbook": {
     "summary": "تجمع مساحة العمل الصفحات والعناصر والطبقات والخصائص. أظهر اللوحات المناسبة لمهمتك.",

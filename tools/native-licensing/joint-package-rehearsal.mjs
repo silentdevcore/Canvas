@@ -34,7 +34,6 @@ export const importerProjects = Object.freeze({
   ...projects,
   'PVAD.Importer': 'src/Importing/PVAD.Importer/PVAD.Importer.csproj',
   'PVAD.FileImporter': 'src/Importing/PVAD.FileImporter/PVAD.FileImporter.csproj',
-  'PVAD.FileImporter.ImageAnalysis': 'src/Importing/PVAD.FileImporter.ImageAnalysis/PVAD.FileImporter.ImageAnalysis.csproj',
   'PVAD.FileImporter.ImageOcr': 'src/Importing/PVAD.FileImporter.ImageOcr/PVAD.FileImporter.ImageOcr.csproj',
   'PVAD.FileImporter.ImageOcr.Worker': 'src/Importing/PVAD.FileImporter.ImageOcr.Worker/PVAD.FileImporter.ImageOcr.Worker.csproj',
 });
@@ -122,8 +121,8 @@ export function main(args) {
   const packageProjects = Object.fromEntries(Object.entries(profile).filter(([name]) => name !== workerName && name !== codeWorkerName));
   const profileProperties = includeImporter ? ['-p:PvadIncludeImporter=true', ...(includeExecution ? ['-p:PvadIncludeExecution=true'] : []), ...(includeMigrations ? ['-p:PvadIncludeMigrations=true'] : [])] : [];
   validateProjectClosure(profile, includeExecution
-    ? ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', workerName, codeWorkerName, 'PVAD.Infrastructure.Converters', ...(includeMigrations ? migrationRoots : [])]
-    : includeImporter ? ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', workerName] : ['PVAD.Generator']);
+    ? ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', workerName, codeWorkerName, 'PVAD.Infrastructure.Converters', ...(includeMigrations ? migrationRoots : [])]
+    : includeImporter ? ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', workerName] : ['PVAD.Generator']);
   const { version } = checkRepository();
   const baselineTrust = sha(join(root, 'src/Licensing/PVAD.Licensing/TrustedKeys.json'));
   const beforeBuild = regularOutputs(profile);
@@ -407,7 +406,7 @@ export function main(args) {
       pageHashes(join(work, 'original-result'), 'code-worker.pdf', 'code-worker', 2), 'Protected CodeWorker PDF pixels differ.');
     for (const name of thirdParty) assert.equal(sha(join(protectedDirectory, name)), sha(join(original, name)));
     const supportRetention = rehearseSupportRetention({ original, protectedDirectory, modules, work, version });
-    report = { schemaVersion: 1, scope: includeMigrations ? 'native-products-and-migrations-fifty-four-assembly-graph' : includeExecution ? 'generator-importer-converter-workers-sixteen-assembly-graph' : includeImporter ? 'generator-importer-ocr-fourteen-assembly-graph' : 'generator-nine-assembly-graph', version, syntheticOnly: true,
+    report = { schemaVersion: 1, scope: includeMigrations ? 'native-products-and-migrations-fifty-three-assembly-graph' : includeExecution ? 'generator-importer-converter-workers-fifteen-assembly-graph' : includeImporter ? 'generator-importer-ocr-thirteen-assembly-graph' : 'generator-nine-assembly-graph', version, syntheticOnly: true,
       platform: process.platform, architecture: after.processArchitecture, modules, publicApi: surfaces,
       baselineChecks: before.checks.length, protectedChecks: after.checks.length,
       unprotectedRepeatVerified: true, testJitPolicy: 'inherited-runtime-settings',

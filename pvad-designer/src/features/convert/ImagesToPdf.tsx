@@ -8,7 +8,6 @@ import {
 } from 'react-icons/fi';
 import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
 import { hasAccountCapability } from '@/auth/designerPermissions';
-import { useTemplateLoader } from '@/hooks/useTemplateLoader';
 import { blobToDataUrl, writePdfViewerHandoff } from '@/features/pdf-viewer/handoff';
 import { classifyError, downloadBlob, OCR_LANGUAGE_CODES, type ConvertFailure } from './convertFiles';
 import {
@@ -51,12 +50,9 @@ const ImagesToPdf: React.FC<{ incoming: IncomingImages | null }> = ({ incoming }
   const { t, i18n } = useTranslation('convert');
   const navigate = useNavigate();
   const user = useOptionalDesignerAuth()?.user;
-  const { loadFromFile } = useTemplateLoader();
   const canOcr = hasAccountCapability(user, 'image.ocr');
-  const canRebuild = hasAccountCapability(user, 'image.analysis');
   const pickRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
-  const rebuildRef = useRef<HTMLInputElement>(null);
   const cancelRef = useRef(false);
   const nameId = useId();
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -74,7 +70,6 @@ const ImagesToPdf: React.FC<{ incoming: IncomingImages | null }> = ({ incoming }
   const [running, setRunning] = useState(false);
   const [outputs, setOutputs] = useState<Output[]>([]);
   const [previewPages, setPreviewPages] = useState<number | null>(null);
-  const [rebuildError, setRebuildError] = useState<string | null>(null);
   const touch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
   const step = outputs.length > 0 ? 3 : running ? 2 : entries.length > 0 ? 1 : 0;
 
@@ -209,16 +204,6 @@ const ImagesToPdf: React.FC<{ incoming: IncomingImages | null }> = ({ incoming }
     navigate('/pdf/viewer?handoff=session');
   };
 
-  const rebuild = async (file: File | null) => {
-    if (!file) return;
-    setRebuildError(null);
-    try {
-      await loadFromFile(file, 'image-analysis');
-    } catch (error) {
-      setRebuildError(t(`errors.${classifyError(error, 'import').kind}.title`));
-    }
-  };
-
   const steps = [t('images.steps.collect'), t('images.steps.options'), t('images.steps.create'), t('images.steps.download')];
   const failedCount = entries.filter(entry => entry.status === 'error').length;
 
@@ -258,15 +243,6 @@ const ImagesToPdf: React.FC<{ incoming: IncomingImages | null }> = ({ incoming }
               <div className="imp-alt is-static"><span className="imp-alt-icon"><FiLayout aria-hidden="true" /></span><span><strong>{t('images.cases.merge')}</strong><small>{t('images.cases.mergeHint')}</small></span><span /></div>
               <div className="imp-alt is-static"><span className="imp-alt-icon"><FiEye aria-hidden="true" /></span><span><strong>{t('images.cases.search')}</strong><small>{t('images.cases.searchHint')}</small></span><span /></div>
               <div className="imp-alt is-static"><span className="imp-alt-icon"><FiImage aria-hidden="true" /></span><span><strong>{t('images.cases.photo')}</strong><small>{t('images.cases.photoHint')}</small></span><span /></div>
-            </section>
-            <section className="imp-card">
-              <h2>{t('images.rebuild.title')}</h2>
-              <button type="button" className="imp-alt" onClick={() => rebuildRef.current?.click()} disabled={!canRebuild}>
-                <span className="imp-alt-icon"><FiLayout aria-hidden="true" /></span>
-                <span><strong>{t('images.rebuild.action')}</strong><small>{canRebuild ? t('images.rebuild.hint') : t('errors.forbidden.text')}</small></span>
-                <FiArrowRight aria-hidden="true" />
-              </button>
-              {rebuildError && <p className="imp-warning" role="alert"><FiAlertTriangle aria-hidden="true" />{rebuildError}</p>}
             </section>
           </aside>
         </div>
@@ -467,8 +443,6 @@ const ImagesToPdf: React.FC<{ incoming: IncomingImages | null }> = ({ incoming }
         onChange={event => { const files = event.target.files ? Array.from(event.target.files) : null; event.target.value = ''; addFiles(files); }} />
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" style={{ display: 'none' }} aria-label={t('images.camera')}
         onChange={event => { const files = event.target.files ? Array.from(event.target.files) : null; event.target.value = ''; addFiles(files); }} />
-      <input ref={rebuildRef} type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" style={{ display: 'none' }} aria-label={t('images.rebuild.action')}
-        onChange={event => { const file = event.target.files?.[0] ?? null; event.target.value = ''; void rebuild(file); }} />
     </div>
   );
 };

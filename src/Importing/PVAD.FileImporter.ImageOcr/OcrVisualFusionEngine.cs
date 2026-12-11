@@ -112,7 +112,14 @@ internal static class OcrVisualFusionEngine
             if (consumed[i])
                 continue;
 
-            var anchors = ClusterCenters(rows[i].WordCenters, columnTolerance);
+            // A monetary data row is not a column-label header. Otherwise a
+            // retainer block beside a totals summary can seed a spurious table.
+            if (rows[i].Lines.SelectMany(line => line.Words).Any(word =>
+                word.Text.Any(char.IsDigit) && word.Text.Any(character =>
+                    char.GetUnicodeCategory(character) == System.Globalization.UnicodeCategory.CurrencySymbol)))
+                continue;
+
+            var anchors = ClusterCenters(SeedColumnCenters(rows[i]), columnTolerance);
             if (anchors.Count < 3 || anchors[^1] - anchors[0] < contentWidth * 0.35)
                 continue;
 
@@ -136,6 +143,15 @@ internal static class OcrVisualFusionEngine
             }
 
             if (run.Count < 3) // header + at least two body rows
+                continue;
+
+            // A split heading such as BILL TO must not create a header-only third
+            // column in an otherwise two-column address block. Require repeated
+            // support for three columns, while still allowing an occasional empty cell.
+            var recurringColumns = run.SelectMany(row => ColumnsHit(row, anchors, tolerance))
+                .GroupBy(column => column)
+                .Count(group => group.Count() >= 2);
+            if (recurringColumns < 3)
                 continue;
 
             var candidateLines = run.SelectMany(r => r.Lines).ToList();
@@ -193,6 +209,34 @@ internal static class OcrVisualFusionEngine
         return rows.OrderBy(r => r.Top).ToList();
     }
 
+    // Adjacent words such as BILL TO or Unit Price belong to one header cell.
+    // Use the actual whitespace between boxes, not the distance between their
+    // centers, which makes a normal word gap look like a column at larger fonts.
+    private static IReadOnlyList<double> SeedColumnCenters(VisualRow row)
+    {
+        var words = row.Lines.SelectMany(line => line.Words)
+            .Where(word => !string.IsNullOrWhiteSpace(word.Text))
+            .OrderBy(word => word.Bounds.X).ToArray();
+        if (words.Length == 0)
+            return [];
+        var heights = words.Select(word => Math.Max(1, word.Bounds.Height)).Order().ToArray();
+        var wordGap = Math.Max(4, heights[heights.Length / 2] * 0.8);
+        var centers = new List<double>();
+        var left = words[0].Bounds.X;
+        var right = left + words[0].Bounds.Width;
+        foreach (var word in words.Skip(1))
+        {
+            if (word.Bounds.X - right > wordGap)
+            {
+                centers.Add((left + right) / 2.0);
+                left = word.Bounds.X;
+            }
+            right = Math.Max(right, word.Bounds.X + word.Bounds.Width);
+        }
+        centers.Add((left + right) / 2.0);
+        return centers;
+    }
+
     // Collapses word centers into column anchors: centers within <paramref name="tolerance"/> of the
     // running cluster mean are merged, so multi-word cells (e.g. "Visual identity & logo system")
     // contribute a single column rather than several spurious ones.
@@ -231,7 +275,10 @@ internal static class OcrVisualFusionEngine
         return min == double.MaxValue ? 0 : min;
     }
 
-    private static int DistinctColumnsHit(VisualRow row, IReadOnlyList<double> anchors, double tolerance)
+    private static int DistinctColumnsHit(VisualRow row, IReadOnlyList<double> anchors, double tolerance) =>
+        ColumnsHit(row, anchors, tolerance).Count;
+
+    private static IReadOnlyCollection<int> ColumnsHit(VisualRow row, IReadOnlyList<double> anchors, double tolerance)
     {
         var hit = new HashSet<int>();
         foreach (var center in row.WordCenters)
@@ -240,7 +287,7 @@ internal static class OcrVisualFusionEngine
             if (col >= 0)
                 hit.Add(col);
         }
-        return hit.Count;
+        return hit;
     }
 
     private static IReadOnlyList<OcrTableCandidate> DetectWordGridTables(IReadOnlyList<OcrLine> lines)

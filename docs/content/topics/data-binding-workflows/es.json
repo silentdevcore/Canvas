@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/es/docs.json",
     "pointer": "/articles/data-binding",
-    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+    "sha256": "c14bc50e6812caf1d98c72046ce196d399064fb11ac089f5b7464b5bb06ae0f9"
   },
   "handbook": {
     "summary": "Conecta un diseño con datos para reutilizar contenido y generar documentos dinámicos.",

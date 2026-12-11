@@ -1,3 +1,7 @@
+> Retirement note (2026-12-11): the custom image-analysis importer is removed.
+> This document is a historical plan. Tesseract OCR and image insertion remain.
+> See [current migration guidance](../docs/guides/PVAD.Image-Analysis-Retirement.md).
+
 # Image-Converter2.md: New OCR-Based Image-to-PDF Converter
 
 > The broader PDF document-capture milestone is centralized in

@@ -5,10 +5,10 @@ import { validateInventory, validateSurface, validateCoverage, surfaceHash } fro
 
 const inventory = JSON.parse(readFileSync(new URL('../../product-metadata/native-importer-public-surface.v1.json', import.meta.url)));
 
-test('reviewed importer inventory covers all four assemblies and preserves independent acceptance gates', () => {
+test('reviewed importer inventory covers all three remaining assemblies and preserves independent acceptance gates', () => {
   validateInventory(inventory);
-  assert.equal(inventory.assemblies.reduce((n,a) => n+a.types.length, 0), 363);
-  assert.equal(inventory.assemblies.flatMap(a => a.types).reduce((n,t) => n+t.protectedMembers.length, 0), 201);
+  assert.equal(inventory.assemblies.reduce((n,a) => n+a.types.length, 0), 335);
+  assert.equal(inventory.assemblies.flatMap(a => a.types).reduce((n,t) => n+t.protectedMembers.length, 0), 162);
   for (const patch of [{ category: 'unreviewed' }, { surfaceHash: 'unknown' }, { reason: '' }, { evidence: ['../private'] }, { bypass: true }]) {
     const invalid = structuredClone(inventory); Object.assign(invalid.assemblies[0].types[0], patch);
     assert.throws(() => validateInventory(invalid));
@@ -33,7 +33,7 @@ function fixture() {
 
 test('surface guard rejects new types, methods, constructors, property and interface changes', () => {
   const { actual, reviewed } = fixture();
-  assert.equal(validateSurface(reviewed, actual).protectedMembers, 4);
+  assert.equal(validateSurface(reviewed, actual).protectedMembers, 3);
   const mutations = [
     value => value.assemblies[0].types.push({ ...value.assemblies[0].types[0], type: 'PVAD.Importer.NewType' }),
     value => value.assemblies[0].types[0].members.push('Method:Void NewProcessing()'),
@@ -64,8 +64,8 @@ test('native coverage requires the exact registered processing members from both
     });
     return { checks, testedSurface, phaseEvidence };
   });
-  assert.equal(validateCoverage(reviewed, reports).protectedMembers, 4);
-  assert.equal(validateCoverage(reviewed, reports).phaseVerifiedMembers, 4);
+  assert.equal(validateCoverage(reviewed, reports).protectedMembers, 3);
+  assert.equal(validateCoverage(reviewed, reports).phaseVerifiedMembers, 3);
   assert.equal(validateCoverage(reviewed, reports).allPhasesVerified, true);
   for (const mutate of [
     value => value[0].testedSurface.pop(),
@@ -98,7 +98,7 @@ test('only the explicitly unexecuted embedded OCR success may remain pending on 
     return result;
   }, [0, 1].map(() => ({ checks: [], testedSurface: [], phaseEvidence: [], realNativeSucceeded: false })));
   const partial = validateCoverage(inventory, reports);
-  assert.equal(partial.phaseVerifiedMembers, 200);
+  assert.equal(partial.phaseVerifiedMembers, 161);
   assert.equal(partial.pendingPositiveMembers.length, 1);
   assert.equal(partial.allPhasesVerified, false);
   const unrelatedGap = structuredClone(reports);
@@ -109,5 +109,5 @@ test('only the explicitly unexecuted embedded OCR success may remain pending on 
   const row = reports[1].phaseEvidence.find(row => row.valid === null);
   row.valid = { check: 'actual-embedded-ocr-success', mode: 'invoked', diagnostic: null, prerequisite: null };
   reports[1].checks.push(row.valid.check);
-  assert.equal(validateCoverage(inventory, reports).phaseVerifiedMembers, 201);
+  assert.equal(validateCoverage(inventory, reports).phaseVerifiedMembers, 162);
 });

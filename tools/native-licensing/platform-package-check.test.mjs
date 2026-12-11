@@ -8,10 +8,10 @@ import { migrationProjects } from './joint-package-rehearsal.mjs';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 function sample() {
   return { schemaVersion: 1, platform: 'linux', architecture: 'Arm64',
-    scope: 'native-products-and-migrations-fifty-four-assembly-graph',
-    modules: Object.keys(migrationProjects).map(name => name + '.dll'), independentPackageReferences: 52,
+    scope: 'native-products-and-migrations-fifty-three-assembly-graph',
+    modules: Object.keys(migrationProjects).map(name => name + '.dll'), independentPackageReferences: 51,
     singleProductProducts: ['converter', 'importer', 'pdf', 'spreadsheet', 'word'], singleProductChecks: 67,
-    unlicensedMetadataAssemblies: 54, unlicensedCoreDtoTypes: ['PVAD.Core.Contracts.DesignExportDto'], unlicensedContractChecks: 2,
+    unlicensedMetadataAssemblies: 53, unlicensedCoreDtoTypes: ['PVAD.Core.Contracts.DesignExportDto'], unlicensedContractChecks: 2,
     syntheticOnly: true, pdfPixelsEqual: true, jsonWordSpreadsheetEqual: true, nativeOcrExecuted: true,
     unprotectedRepeatVerified: true, testJitPolicy: 'inherited-runtime-settings',
     codeWorkerExecuted: true, codeWorkerPdfPixelsEqual: true, migrationProviderComparisonPassed: true,

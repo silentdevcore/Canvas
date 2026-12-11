@@ -94,12 +94,12 @@ public sealed class NativeLicenseTests : IDisposable
         var payload = Payload() with { Model = PvadLicenseModel.Trial, Grants = [new("importer", [])] };
         using var license = Document(payload);
         authority.Load(license);
-        using (authority.Begin(PvadNativeOperation.ImageAnalysis))
+        using (authority.Begin(PvadNativeOperation.ImageOcr))
         {
             clock.Now = payload.ValidUntil!.Value;
             Assert.Equal(payload.LicenseId, PvadLicenseExecution.Demand("importer").LicenseId);
             Assert.Equal("PVADLIC009", Assert.Throws<PvadLicenseException>(() => authority.Require("importer", null)).Code);
-            Assert.Equal("PVADLIC009", Assert.Throws<PvadLicenseException>(() => authority.Begin(PvadNativeOperation.ImageAnalysis)).Code);
+            Assert.Equal("PVADLIC009", Assert.Throws<PvadLicenseException>(() => authority.Begin(PvadNativeOperation.ImageOcr)).Code);
             Assert.Equal("PVADLIC009", Assert.Throws<PvadLicenseException>(() => authority.CaptureImporterWorkerLicense()).Code);
             Assert.Equal(payload.LicenseId, PvadLicenseExecution.Demand("importer").LicenseId);
         }
@@ -408,7 +408,7 @@ public sealed class NativeLicenseTests : IDisposable
         authority.Load(license);
         await Task.WhenAll(Enumerable.Range(0, 64).Select(i => Task.Run(async () =>
         {
-            var kind = i % 2 == 0 ? PvadNativeOperation.ImageAnalysis : PvadNativeOperation.PdfSerialization;
+            var kind = i % 2 == 0 ? PvadNativeOperation.ImageOcr : PvadNativeOperation.PdfSerialization;
             var product = PvadLicenseExecution.ProductFor(kind);
             using (authority.Begin(kind))
             {

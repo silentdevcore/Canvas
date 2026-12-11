@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "0e5de71c964b8da11a81299b55e896d1295071cb02810c329cf51974ad7c2e7a",
+  "inventorySourceDigest": "238791e773604539753a73d2417ecab470509f14bbcd1173473e2f24845b2ba4",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -1546,37 +1546,37 @@
             "de": {
               "file": "pvad-designer/src/locales/de/docs.json",
               "pointer": "/articles/import-export/parts/0",
-              "instructions": 4,
+              "instructions": 5,
               "treatment": "preserve-all-existing-text-and-steps"
             },
             "en": {
               "file": "pvad-designer/src/locales/en/docs.json",
               "pointer": "/articles/import-export/parts/0",
-              "instructions": 4,
+              "instructions": 5,
               "treatment": "preserve-all-existing-text-and-steps"
             },
             "fr": {
               "file": "pvad-designer/src/locales/fr/docs.json",
               "pointer": "/articles/import-export/parts/0",
-              "instructions": 4,
+              "instructions": 5,
               "treatment": "preserve-all-existing-text-and-steps"
             },
             "es": {
               "file": "pvad-designer/src/locales/es/docs.json",
               "pointer": "/articles/import-export/parts/0",
-              "instructions": 4,
+              "instructions": 5,
               "treatment": "preserve-all-existing-text-and-steps"
             },
             "it": {
               "file": "pvad-designer/src/locales/it/docs.json",
               "pointer": "/articles/import-export/parts/0",
-              "instructions": 4,
+              "instructions": 5,
               "treatment": "preserve-all-existing-text-and-steps"
             },
             "ar": {
               "file": "pvad-designer/src/locales/ar/docs.json",
               "pointer": "/articles/import-export/parts/0",
-              "instructions": 4,
+              "instructions": 5,
               "treatment": "preserve-all-existing-text-and-steps"
             }
           },
