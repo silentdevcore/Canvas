@@ -115,8 +115,8 @@ jobs:
           post-cleanup: all
           create-args: >-
             --override-channels -c conda-forge
-            tesseract=5.5.5=h4f4a88a_0
-            leptonica=1.87.0=h131b440_2
+            tesseract=5.5.2=h5479c25_0
+            leptonica=1.87.0=h2f7ad99_1
             poppler=26.12.0=h59e2a42_2
       - name: Prepare macOS OCR runtime for signed admission tests
         if: runner.os == 'macOS'
@@ -399,8 +399,8 @@ jobs:
           post-cleanup: all
           create-args: >-
             --override-channels -c conda-forge
-            tesseract=5.5.5=h4f4a88a_0
-            leptonica=1.87.0=h131b440_2
+            tesseract=5.5.2=h5479c25_0
+            leptonica=1.87.0=h2f7ad99_1
             poppler=26.12.0=h59e2a42_2
       - name: Install macOS native runtime and PDF tools
         if: runner.os == 'macOS'

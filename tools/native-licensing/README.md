@@ -499,8 +499,10 @@ repository; its commit must never be described as a product or release commit.
 The prepared read-only CI matrix targets Ubuntu 24.04/x64, Windows 2025/x64 and
 macOS 15/Intel. Install Poppler on every host; Debian/Ubuntu Linux also needs
 `libtesseract5` and `liblept5`. The Intel macOS CI jobs use the identical pinned
-Tesseract, Leptonica and Poppler conda-forge builds declared in the workflow,
+Tesseract 5.5.2, Leptonica and Poppler conda-forge builds declared in the workflow,
 installed by the commit-pinned Micromamba action in an isolated environment.
+The Tesseract version matches the existing OCR acceptance runtime; upgrades
+require the full image and table regression suite, including exact amounts.
 The signed-admission job prepares owned library copies with
 `prepare-macos-runtime.mjs`: their environment dependency path remains valid
 after MSBuild copies them into probe and test output folders. Provider binaries

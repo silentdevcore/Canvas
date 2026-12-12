@@ -95,7 +95,7 @@ test('Intel macOS jobs use identical pinned binary tools without a Homebrew sour
     assert.equal(install.uses, 'mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39');
     assert.equal(install.with['micromamba-version'], '2.10.0-0');
     assert.equal(install.with['post-cleanup'], 'all');
-    for (const spec of ['tesseract=5.5.5=h4f4a88a_0', 'leptonica=1.87.0=h131b440_2', 'poppler=26.12.0=h59e2a42_2'])
+    for (const spec of ['tesseract=5.5.2=h5479c25_0', 'leptonica=1.87.0=h2f7ad99_1', 'poppler=26.12.0=h59e2a42_2'])
       assert.ok(install.with['create-args'].includes(spec));
     assert.ok(!job.steps.some(step => step.run?.includes('brew install')));
     assert.ok(job.steps.some(step => step.env?.PVAD_MACOS_RUNTIME_PREFIX === '${{ steps.macos-native.outputs.environment-path }}'));
