@@ -75,6 +75,29 @@ test('runtime aliases retain the reviewed Linux architecture mapping and Windows
   const mac = runtimeLibraries('darwin', 'x64', name => '/opt/' + name);
   assert.equal(mac.length, 2); assert.ok(mac.every(([path]) => path.startsWith('x64/')));
   assert.deepEqual(mac.map(([, path]) => path), ['/opt/leptonica/lib/libleptonica.dylib', '/opt/tesseract/lib/libtesseract.dylib']);
+  const isolated = runtimeLibraries('darwin', 'x64', () => { throw new Error('Homebrew must not run'); }, '/tmp/pvad-native');
+  assert.deepEqual(isolated.map(([, path]) => path), ['/tmp/pvad-native/lib/libleptonica.dylib', '/tmp/pvad-native/lib/libtesseract.dylib']);
+  assert.throws(() => runtimeLibraries('darwin', 'x64', () => '/opt', 'relative/path'), /must be absolute/);
+});
+
+test('Intel macOS jobs use identical pinned binary tools without a Homebrew source build', () => {
+  const require = createRequire(new URL('../../pvad-designer/package.json', import.meta.url));
+  const workflow = require('js-yaml').load(read('../../.github/workflows/native-library-licensing.yml'));
+  const settings = [];
+  for (const name of ['licensing', 'platform-package-protection']) {
+    const job = workflow.jobs[name];
+    const install = job.steps.find(step => step.id === 'macos-native');
+    assert.equal(install.if, "runner.os == 'macOS'");
+    assert.equal(install.uses, 'mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39');
+    assert.equal(install.with['micromamba-version'], '2.10.0-0');
+    assert.equal(install.with['post-cleanup'], 'all');
+    for (const spec of ['tesseract=5.5.5=h4f4a88a_0', 'leptonica=1.87.0=h131b440_2', 'poppler=26.12.0=h59e2a42_2'])
+      assert.ok(install.with['create-args'].includes(spec));
+    assert.ok(!job.steps.some(step => step.run?.includes('brew install')));
+    assert.ok(job.steps.some(step => step.env?.PVAD_MACOS_RUNTIME_PREFIX === '${{ steps.macos-native.outputs.environment-path }}'));
+    settings.push(install.with);
+  }
+  assert.deepEqual(settings[0], settings[1]);
 });
 
 test('the platform wrapper owns only temporary native aliases and never edits source trust or production paths', () => {

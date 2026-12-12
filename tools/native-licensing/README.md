@@ -449,7 +449,7 @@ node --test tools/native-licensing/platform-package-check.test.mjs
 node tools/native-licensing/platform-package-check.mjs
 ```
 
-This runs the existing full 54-assembly/52-package Migration profile with
+This runs the existing full 53-assembly/51-package Migration profile with
 **mandatory actual OCR** in both the original and protected worker. It also
 requires CodeWorker execution, all 62 Converter calls, the 12 CodeWorker request
 cases, provider comparisons and unchanged PDF pixels/Word/Spreadsheet semantics.
@@ -498,8 +498,12 @@ repository; its commit must never be described as a product or release commit.
 
 The prepared read-only CI matrix targets Ubuntu 24.04/x64, Windows 2025/x64 and
 macOS 15/Intel. Install Poppler on every host; Debian/Ubuntu Linux also needs
-`libtesseract5` and `liblept5`, while macOS uses Homebrew `tesseract` and
-`leptonica`. Windows uses the reviewed x64 native files restored by the pinned
+`libtesseract5` and `liblept5`. The Intel macOS CI jobs use the identical pinned
+Tesseract, Leptonica and Poppler conda-forge builds declared in the workflow,
+installed by the commit-pinned Micromamba action in an isolated environment.
+`PVAD_MACOS_RUNTIME_PREFIX` selects its absolute prefix; local runs without that
+setting continue to resolve installed libraries through Homebrew. Windows uses
+the reviewed x64 native files restored by the pinned
 Tesseract package. English language data and the synthetic text's font come
 from the repository. Wrapper-compatible native aliases are created only in an
 owned temporary directory, never in installed product or system directories.

@@ -1,0 +1,12 @@
+{
+  "id": "portable-importer-generator-test-contracts",
+  "impact": "none",
+  "components": [
+    "importer",
+    "generator"
+  ],
+  "category": "fixed",
+  "summary": "Stabilize importer and PDF/A compatibility tests and Intel macOS native test setup.",
+  "breaking": false,
+  "reason": "Test-only runtime dependencies, fixture provenance and machine culture, and pinned macOS CI tools; shipped processing code, pinned PDF hashes and approved validation evidence remain unchanged."
+}

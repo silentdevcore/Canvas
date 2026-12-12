@@ -88,7 +88,8 @@ public sealed class EInvoicePdfaFixtureTests
             PvadEInvoiceStandard.FacturX, "EN 16931", "3b", "compliant",
             () => Invoice("PDFA-FX-0004",
                 [.. ManyRates!.Select((rate, index) =>
-                    Line(index + 1, $"Cross-border service at {rate}%", 1, 25m + index * 3.5m, rate,
+                    // The approved fixture descriptions use decimal commas.
+                    Line(index + 1, $"Cross-border service at {rate.ToString(CultureInfo.GetCultureInfo("de-DE"))}%", 1, 25m + index * 3.5m, rate,
                         rate == 0m ? "Z" : "S"))])),
 
         new("control-not-pdfa",
@@ -116,6 +117,27 @@ public sealed class EInvoicePdfaFixtureTests
                 first.AsSpan().SequenceEqual(second),
                 $"{fixture.Id} is not deterministic; a stored validator report could not be trusted.");
         }
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("en-US")]
+    [InlineData("de-DE")]
+    [InlineData("ar-SA")]
+    public void Tax_group_fixture_matches_approved_bytes_under_each_machine_culture(string culture)
+    {
+        var original = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
+            var manifest = JsonNode.Parse(File.ReadAllBytes(Path.Combine(
+                RepositoryRoot, "test-assets", "e-invoicing", "pdfa-fixtures.json")))!;
+            var approved = Assert.Single(manifest["fixtures"]!.AsArray(),
+                item => item!["id"]!.GetValue<string>() == "factur-x-many-tax-groups")!;
+            Assert.Equal(approved["sha256"]!.GetValue<string>(),
+                Sha256(Render(Fixtures.Single(fixture => fixture.Id == "factur-x-many-tax-groups"))));
+        }
+        finally { CultureInfo.CurrentCulture = original; }
     }
 
     [Fact]
@@ -199,8 +221,88 @@ public sealed class EInvoicePdfaFixtureTests
     {
         File.WriteAllText(candidatePath, expected);
         var actual = File.Exists(manifestPath) ? File.ReadAllText(manifestPath) : string.Empty;
-        Assert.True(string.Equals(actual, expected, StringComparison.Ordinal),
+        Assert.True(HaveSameApprovedFixtures(actual, expected),
             $"{manifestPath} does not match the generated fixtures. Review and validate {candidatePath}; the approved manifest was not changed.");
+    }
+
+    // The approved corpus records its original producing version. A later build
+    // may reproduce exactly those PDF bytes without changing that historical
+    // provenance. Keep the current version in the candidate and compare every
+    // other field, including each PDF's hash and size, against the pinned corpus.
+    private static bool HaveSameApprovedFixtures(string approved, string candidate)
+    {
+        try
+        {
+            if (JsonNode.Parse(approved) is not JsonObject baseline ||
+                JsonNode.Parse(candidate) is not JsonObject generated)
+                return false;
+            return RemoveConsistentGeneratorVersion(baseline) &&
+                RemoveConsistentGeneratorVersion(generated) &&
+                JsonNode.DeepEquals(baseline, generated);
+        }
+        catch (JsonException) { return false; }
+        catch (InvalidOperationException) { return false; }
+    }
+
+    private static bool RemoveConsistentGeneratorVersion(JsonObject manifest)
+    {
+        var version = manifest["generatorVersion"]?.GetValue<string>();
+        if (!Version.TryParse(version, out _) ||
+            manifest["fixtures"] is not JsonArray fixtures || fixtures.Count == 0)
+            return false;
+        foreach (var fixture in fixtures)
+        {
+            if (fixture is not JsonObject item || item["generatorVersion"]?.GetValue<string>() != version)
+                return false;
+            item.Remove("generatorVersion");
+        }
+        manifest.Remove("generatorVersion");
+        return true;
+    }
+
+    [Fact]
+    public void A_new_build_version_preserves_the_approved_manifest_and_current_candidate_provenance()
+    {
+        var approved = File.ReadAllText(Path.Combine(RepositoryRoot, "test-assets", "e-invoicing", "pdfa-fixtures.json"));
+        var candidate = JsonNode.Parse(approved)!.AsObject();
+        candidate["generatorVersion"] = ProductVersion;
+        foreach (var fixture in candidate["fixtures"]!.AsArray())
+            fixture!["generatorVersion"] = ProductVersion;
+        var directory = Path.Combine(Path.GetTempPath(), "pvad-pdfa-version-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var manifestPath = Path.Combine(directory, "approved.json");
+            var candidatePath = Path.Combine(directory, "candidate.json");
+            File.WriteAllText(manifestPath, approved);
+            var expected = candidate.ToJsonString();
+            VerifyApprovedManifest(manifestPath, candidatePath, expected);
+            Assert.Equal(approved, File.ReadAllText(manifestPath));
+            Assert.Equal(expected, File.ReadAllText(candidatePath));
+        }
+        finally { Directory.Delete(directory, recursive: true); }
+    }
+
+    [Theory]
+    [InlineData("sha256")]
+    [InlineData("sizeBytes")]
+    [InlineData("expectedResult")]
+    [InlineData("pdfaFlavour")]
+    [InlineData("schema")]
+    [InlineData("generatorVersion")]
+    [InlineData("missing-fixture")]
+    public void A_new_build_version_does_not_hide_fixture_or_provenance_drift(string field)
+    {
+        var approved = File.ReadAllText(Path.Combine(RepositoryRoot, "test-assets", "e-invoicing", "pdfa-fixtures.json"));
+        var candidate = JsonNode.Parse(approved)!.AsObject();
+        candidate["generatorVersion"] = ProductVersion;
+        var fixtures = candidate["fixtures"]!.AsArray();
+        foreach (var fixture in fixtures) fixture!["generatorVersion"] = ProductVersion;
+        if (field == "schema") candidate["schema"] = "unreviewed-schema";
+        else if (field == "missing-fixture") fixtures.RemoveAt(0);
+        else if (field == "sizeBytes") fixtures[0]![field] = fixtures[0]![field]!.GetValue<int>() + 1;
+        else fixtures[0]![field] = "unreviewed-value";
+        Assert.False(HaveSameApprovedFixtures(approved, candidate.ToJsonString()));
     }
 
     [Fact]

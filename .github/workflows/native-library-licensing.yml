@@ -104,15 +104,30 @@ jobs:
           ln -s /usr/lib/x86_64-linux-gnu/libtesseract.so.5 "$native/x64/libtesseract50.so"
           ln -s /usr/lib/x86_64-linux-gnu/libdl.so.2 "$native/libdl.so"
           echo "LD_LIBRARY_PATH=$native${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+      - name: Install pinned Intel macOS native test tools
+        if: runner.os == 'macOS'
+        id: macos-native
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3
+        with:
+          micromamba-version: '2.10.0-0'
+          environment-name: pvad-native
+          init-shell: none
+          post-cleanup: all
+          create-args: >-
+            --override-channels -c conda-forge
+            tesseract=5.5.5=h4f4a88a_0
+            leptonica=1.87.0=h131b440_2
+            poppler=26.12.0=h59e2a42_2
       - name: Prepare macOS OCR runtime for signed admission tests
         if: runner.os == 'macOS'
         shell: bash
+        env:
+          PVAD_MACOS_RUNTIME_PREFIX: ${{ steps.macos-native.outputs.environment-path }}
         run: |
-          brew install tesseract leptonica
           native="$PWD/src/Importing/PVAD.FileImporter.ImageOcr/native"
           mkdir -p "$native/x64"
-          ln -s "$(brew --prefix leptonica)/lib/libleptonica.dylib" "$native/x64/libleptonica-1.82.0.dylib"
-          ln -s "$(brew --prefix tesseract)/lib/libtesseract.dylib" "$native/x64/libtesseract50.dylib"
+          ln -s "$PVAD_MACOS_RUNTIME_PREFIX/lib/libleptonica.dylib" "$native/x64/libleptonica-1.82.0.dylib"
+          ln -s "$PVAD_MACOS_RUNTIME_PREFIX/lib/libtesseract.dylib" "$native/x64/libtesseract50.dylib"
       - name: Verify direct PDF admission and non-destructive export failures
         run: node tools/native-licensing/with-test-license.mjs pdf
       - name: Verify offline revocations and Code/OCR worker propagation
@@ -376,9 +391,30 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils libtesseract5 liblept5
+      - name: Install pinned Intel macOS native test tools
+        if: runner.os == 'macOS'
+        id: macos-native
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3
+        with:
+          micromamba-version: '2.10.0-0'
+          environment-name: pvad-native
+          init-shell: none
+          post-cleanup: all
+          create-args: >-
+            --override-channels -c conda-forge
+            tesseract=5.5.5=h4f4a88a_0
+            leptonica=1.87.0=h131b440_2
+            poppler=26.12.0=h59e2a42_2
       - name: Install macOS native runtime and PDF tools
         if: runner.os == 'macOS'
-        run: brew install poppler tesseract leptonica
+        shell: bash
+        env:
+          PVAD_MACOS_RUNTIME_PREFIX: ${{ steps.macos-native.outputs.environment-path }}
+        run: |
+          test -f "$PVAD_MACOS_RUNTIME_PREFIX/lib/libtesseract.dylib"
+          test -f "$PVAD_MACOS_RUNTIME_PREFIX/lib/libleptonica.dylib"
+          echo "PVAD_MACOS_RUNTIME_PREFIX=$PVAD_MACOS_RUNTIME_PREFIX" >> "$GITHUB_ENV"
+          echo "$PVAD_MACOS_RUNTIME_PREFIX/bin" >> "$GITHUB_PATH"
       - name: Install Windows PDF tools
         if: runner.os == 'Windows'
         shell: pwsh

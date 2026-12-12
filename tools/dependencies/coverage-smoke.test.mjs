@@ -110,7 +110,7 @@ test('every collector host resolves compatible private VSTest tools on net10', (
     assert.equal(xpath(imports, "count(//*[local-name()='Import' and contains(@Project,'coverlet.collector/10.1.0/')])"), '1', `${name} must import the new collector target`);
     const deps = JSON.parse(readFileSync(join(dirname(build.assembly), `${name}.deps.json`), 'utf8'));
     assert.ok(deps.libraries['Microsoft.TestPlatform.TestHost/18.11.0'], `${name} must build with the new test host`);
-    if (['PVAD.FileImporter.Image.Tests', 'PVAD.Infrastructure.Converters.Tests'].includes(name)) {
+    if (['PVAD.FileImporter.Image.Tests', 'PVAD.FileImporter.Tests', 'PVAD.Infrastructure.Converters.Tests'].includes(name)) {
       const native = 'SkiaSharp.NativeAssets.Linux.NoDependencies';
       assert.equal(reference(native, 'Version'), '3.119.2', name);
       assert.equal(reference(native, 'PrivateAssets'), 'all', name);
