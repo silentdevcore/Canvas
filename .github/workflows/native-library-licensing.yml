@@ -65,7 +65,8 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2025, macos-15-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    # The complete serial suite can exceed an hour on Intel macOS runners.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 90 || 60 }}
     env:
       MSBUILDNOINPROCNODE: '1'
       DOTNET_CLI_USE_MSBUILD_SERVER: '0'
