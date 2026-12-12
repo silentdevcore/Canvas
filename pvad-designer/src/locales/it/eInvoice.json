@@ -1,0 +1,408 @@
+{
+  "title": "Fattura elettronica",
+  "standard": "Standard",
+  "version": "Versione",
+  "profile": "Profilo",
+  "sections": {
+    "document": "Dati della fattura",
+    "seller": "Venditore",
+    "buyer": "Acquirente",
+    "lines": "Righe della fattura",
+    "totals": "Totali",
+    "evidence": "Storico delle validazioni",
+    "standards": "Standard e profilo",
+    "templates": "Layout",
+    "actions": "Genera",
+    "preview": "Risultato",
+    "diagnostics": "Validazione"
+  },
+  "fields": {
+    "invoiceNumber": "Numero della fattura",
+    "issueDate": "Data di emissione",
+    "dueDate": "Data di scadenza",
+    "currency": "Valuta",
+    "currencyDecimalPlaces": "Decimali",
+    "buyerReference": "Riferimento dell'acquirente",
+    "paymentReference": "Riferimento del pagamento",
+    "name": "Nome",
+    "identifier": "Identificativo",
+    "taxIdentifier": "Partita IVA",
+    "endpointIdentifier": "Indirizzo elettronico",
+    "street": "Via",
+    "city": "Città",
+    "postalCode": "CAP",
+    "countryCode": "Paese",
+    "lineIdentifier": "Posizione",
+    "lineDescription": "Descrizione",
+    "lineQuantity": "Quantità",
+    "lineUnitCode": "Unità",
+    "lineUnitPrice": "Prezzo unitario",
+    "lineTaxRate": "Aliquota IVA",
+    "lineTaxCategory": "Categoria IVA",
+    "lineNetAmount": "Importo netto",
+    "notes": "Note",
+    "taxCategory": "Categoria IVA"
+  },
+  "actions": {
+    "addLine": "Aggiungi riga",
+    "removeLine": "Rimuovi riga",
+    "generateXml": "Scarica l'XML",
+    "createPdf": "Crea il PDF ibrido",
+    "attachToPdf": "Allega a un PDF esistente",
+    "validate": "Valida",
+    "viewHistory": "Storico delle validazioni",
+    "downloadXml": "Scarica l'XML",
+    "downloadPdf": "Scarica il PDF",
+    "openInViewer": "Apri in PVADE Viewer",
+    "moveLineUp": "Sposta la riga in alto",
+    "moveLineDown": "Sposta la riga in basso",
+    "insertTemplate": "Inserisci il layout",
+    "clearResult": "Cancella il risultato"
+  },
+  "totals": {
+    "netTotal": "Totale netto",
+    "taxTotal": "Totale IVA",
+    "grandTotal": "Importo da pagare",
+    "taxGroup": "IVA al {{rate}} %",
+    "taxBasis": "Base imponibile",
+    "calculated": "Calcolato da PVADE; non modificabile."
+  },
+  "conformance": {
+    "label": "Conformità",
+    "draft": "Bozza: correggi prima gli errori",
+    "structurallyValid": "Riconosciuta strutturalmente: conformità non valutata",
+    "notEvaluated": "Conformità non valutata",
+    "validated": "Validata con gli artefatti ufficiali fissati",
+    "invalid": "Respinta dagli artefatti ufficiali",
+    "explanation": "Il riconoscimento strutturale non è un'affermazione di conformità. Un giudizio di conformità richiede un insieme di artefatti ufficiali fissato, il cui identificativo e hash accompagnano il risultato.",
+    "artifactSet": "Insieme di artefatti",
+    "unavailable": "Sono stati selezionati artefatti ufficiali ma non è stato possibile verificarli"
+  },
+  "validation": {
+    "invoiceNumberRequired": "È richiesto un numero di fattura.",
+    "currencyRequired": "È richiesto un codice valuta.",
+    "currencyFormat": "La valuta deve essere un codice alfabetico di tre lettere.",
+    "currencyDecimalPlaces": "I decimali devono essere compresi tra zero e quattro.",
+    "linesRequired": "È richiesta almeno una riga di fattura.",
+    "tooManyLines": "Una fattura non può contenere più di {{maximum}} righe.",
+    "lineIdentifierRequired": "La riga {{position}} richiede un numero di posizione.",
+    "lineDescriptionRequired": "La riga {{position}} richiede una descrizione.",
+    "lineUnitCodeRequired": "La riga {{position}} richiede un'unità.",
+    "lineTaxCategoryRequired": "La riga {{position}} richiede una categoria IVA.",
+    "lineIdentifierDuplicated": "Il numero di posizione «{{identifier}}» è usato più di una volta.",
+    "lineQuantityPositive": "La riga {{position}} richiede una quantità maggiore di zero.",
+    "lineUnitPriceNonNegative": "La riga {{position}} non può avere un prezzo unitario negativo.",
+    "lineTaxRateRange": "La riga {{position}} richiede un'aliquota IVA tra zero e 100.",
+    "dueDateBeforeIssueDate": "La data di scadenza non può precedere la data di emissione.",
+    "buyerReferenceRecommended": "XRechnung richiede normalmente un riferimento dell'acquirente (BT-10).",
+    "partyNameRequired": "Il nome del {{role}} è obbligatorio.",
+    "partyStreetRequired": "La via del {{role}} è obbligatoria.",
+    "partyCityRequired": "La città del {{role}} è obbligatoria.",
+    "partyPostalCodeRequired": "Il CAP del {{role}} è obbligatorio.",
+    "partyCountryCodeRequired": "Il paese del {{role}} è obbligatorio.",
+    "partyCountryCodeFormat": "Il paese del {{role}} deve essere un codice di due lettere.",
+    "standardUnsupported": "Questo standard di fatturazione elettronica non è supportato.",
+    "versionUnsupported": "PVADE mantiene {{standard}} nella versione {{expected}}, non «{{actual}}».",
+    "profileUnsupported": "Il profilo «{{profile}}» non è supportato per {{standard}}."
+  },
+  "roles": {
+    "seller": "venditore",
+    "buyer": "acquirente"
+  },
+  "attach": {
+    "title": "Allega a un PDF esistente",
+    "strategyIncremental": "Le pagine originali restano identiche byte per byte e la fattura viene aggiunta come nuova revisione.",
+    "strategyConversion": "L'origine va prima convertita in PDF/A-3b, operazione che riscrive il file.",
+    "approveConversion": "Autorizza la conversione in PDF/A-3b",
+    "approveSignatureInvalidation": "Autorizza la rimozione delle firme esistenti",
+    "approveReplacement": "Autorizza la sostituzione della fattura già allegata",
+    "approveInconsistent": "Allega anche se i valori non compaiono nella pagina visibile",
+    "pagesUnchanged": "Tutte le pagine visibili invariate",
+    "blocked": "L'allegato è stato bloccato. Il file originale è invariato.",
+    "lead": "Scegliete il PDF della fattura e il suo XML. Il controllo preliminare mostra cosa succede al PDF prima di scrivere qualsiasi cosa.",
+    "pdf": "PDF della fattura",
+    "pdfHint": "La fattura visibile.",
+    "xml": "XML della fattura",
+    "xmlHint": "ZUGFeRD, Factur-X o XRechnung.",
+    "preflight": "Verifica cosa cambierà",
+    "checking": "Controllo preliminare in corso...",
+    "attaching": "Allegato in corso...",
+    "failed": "Non è stato possibile completare il controllo preliminare.",
+    "consequences": "Cosa cambierà",
+    "incrementalTitle": "Le pagine originali restano invariate",
+    "conversionTitle": "Il PDF verrà convertito in PDF/A-3",
+    "signatureTitle_one": "{{count}} firma non sarà più valida",
+    "signatureTitle_other": "{{count}} firme non saranno più valide",
+    "signatureText": "Allegare la fattura modifica il file firmato. La firma non confermerà più il documento.",
+    "replaceTitle": "Un allegato di fattura esistente verrà sostituito",
+    "facts": "{{pages}} pagina/e · circa {{size}} · allegato come {{name}}",
+    "confirm": "Confermate",
+    "run": "Allega XML",
+    "confirmFirst": "Confermate prima le conseguenze.",
+    "done": "Fattura allegata",
+    "pagesRewritten": "Il file è stato riscritto"
+  },
+  "consistency": {
+    "label": "Confronto tra PDF e XML",
+    "consistent": "I valori della fattura sono stati trovati nella pagina visibile.",
+    "reviewRequired": "Alcuni valori non sono stati trovati nella pagina visibile; verificala.",
+    "notEvaluated": "Non era disponibile testo estraibile dalla pagina, quindi non è stato fatto alcun confronto."
+  },
+  "evidence": {
+    "recordedAt": "Registrato",
+    "operation": "Operazione",
+    "documentChecksum": "Checksum del documento",
+    "retainUntil": "Conservato fino al",
+    "revalidate": "Rivalida",
+    "revalidated": "Rivalidata con l'insieme di artefatti attuale",
+    "verdictUnchanged": "Il giudizio non è cambiato.",
+    "verdictChanged": "Il giudizio è cambiato.",
+    "empty": "Nessuna validazione è stata ancora registrata."
+  },
+  "template": {
+    "title": "FATTURA",
+    "seller": "Venditore",
+    "buyer": "Acquirente",
+    "issueDate": "Data di emissione",
+    "dueDate": "Data di scadenza",
+    "buyerReference": "Riferimento dell'acquirente",
+    "paymentReference": "Riferimento del pagamento",
+    "linePosition": "N.",
+    "lineDescription": "Descrizione",
+    "lineQuantity": "Quantità",
+    "lineUnitPrice": "Prezzo unitario",
+    "lineTaxRate": "IVA",
+    "lineNet": "Netto",
+    "netTotal": "Totale netto",
+    "taxTotal": "Totale imposta",
+    "amountPayable": "Importo da pagare",
+    "conformanceNote": "L'XML di fattura incorporato è il dato giuridicamente rilevante. Il riconoscimento strutturale di PVADE non è un'affermazione di conformità.",
+    "standardName": "Fattura standard",
+    "standardDescription": "Blocchi venditore e acquirente, tabella delle righe, ripartizione IVA e importo da pagare.",
+    "compactName": "Fattura compatta",
+    "compactDescription": "Il layout standard senza ripartizione IVA per aliquota, per i profili MINIMUM e BASIC WL."
+  },
+  "boundaries": {
+    "title": "Fuori dall'ambito di PVADE",
+    "description": "PVADE produce, incorpora, legge e valida documenti di fattura. Il trasporto Peppol, la trasmissione fiscale nazionale, la contabilità e la conservazione legale sono integrazioni separate."
+  },
+  "page": {
+    "defaultName": "Fattura elettronica",
+    "title": "Fattura elettronica",
+    "subtitle": "Componi la fattura una volta. PVADE genera l'XML, produce la fattura ibrida PDF/A-3 visibile e dichiara cosa ha effettivamente validato."
+  },
+  "empty": {
+    "title": "Nessuna fattura in questo documento",
+    "description": "Avvia una fattura elettronica per modificare le parti, le righe, le imposte e i totali. Inserire un layout mantenuto la disegna sull’area di lavoro.",
+    "action": "Avvia una fattura"
+  },
+  "loading": "Caricamento dell'area di fatturazione...",
+  "unavailable": {
+    "title": "La fatturazione elettronica non è disponibile",
+    "description": "Questa funzione non è abilitata per il tuo spazio di lavoro. Chiedi a un amministratore di abilitarla o verifica il tuo diritto di prodotto."
+  },
+  "save": {
+    "label": "Bozza",
+    "idle": "Non ancora salvata",
+    "changed": "Modifiche non salvate",
+    "saving": "Salvataggio...",
+    "retrying": "Nuovo tentativo di salvataggio...",
+    "saved": "Salvata",
+    "failed": "Salvataggio non riuscito",
+    "offline": "Offline: le modifiche non vengono salvate",
+    "conflict": "Esiste una bozza del server più recente",
+    "reload": "Carica la bozza del server",
+    "saveAsNew": "Salva come nuova bozza",
+    "downloadLocal": "Scarica una copia locale"
+  },
+  "lines": {
+    "caption": "Righe della fattura con quantità, unità, prezzo unitario, IVA e importo netto calcolato",
+    "empty": "Nessuna riga di fattura.",
+    "position": "Riga {{position}}",
+    "netCalculated": "Calcolato da quantità e prezzo unitario"
+  },
+  "structural": {
+    "label": "Riconoscimento strutturale",
+    "pending": "Non ancora verificato",
+    "valid": "Riconosciuto come {{syntax}}",
+    "invalid": "Non riconosciuto"
+  },
+  "business": {
+    "label": "Validazione di business PVADE",
+    "pending": "Non ancora verificato",
+    "ok": "Nessun rilievo bloccante",
+    "errors": "{{count}} errore(i)",
+    "warnings": "{{count}} avviso(i)"
+  },
+  "diagnostics": {
+    "title": "Rilievi",
+    "empty": "Nessun rilievo.",
+    "goToField": "Vai al campo",
+    "code": "Codice",
+    "severityError": "Errore",
+    "severityWarning": "Avviso",
+    "backendTitle": "Segnalato dal server"
+  },
+  "templates": {
+    "title": "Layout mantenuti",
+    "description": "Un layout si collega ai percorsi canonici della fattura. Inserirlo è un solo passo di annullamento.",
+    "insert": "Inserisci",
+    "active": "Inserito",
+    "none": "Nessun layout ancora inserito."
+  },
+  "announce": {
+    "validated": "Validazione completata.",
+    "validationFailed": "La validazione ha segnalato rilievi.",
+    "xmlReady": "XML della fattura generato.",
+    "pdfReady": "PDF ibrido creato.",
+    "generateFailed": "Generazione non riuscita."
+  },
+  "errors": {
+    "offline": "Sembri offline. Riprova appena la connessione torna disponibile.",
+    "validateFailed": "Non è stato possibile completare la validazione.",
+    "generateXmlFailed": "Non è stato possibile generare l'XML della fattura.",
+    "createPdfFailed": "Non è stato possibile creare il PDF ibrido.",
+    "serverCode": "Codice del server"
+  },
+  "result": {
+    "xmlReady": "L'XML della fattura è pronto.",
+    "pdfReady": "Il PDF ibrido è pronto.",
+    "none": "Ancora nulla generato."
+  },
+  "hub": {
+    "back": "Fattura elettronica",
+    "title": "Fattura elettronica",
+    "lead": "Create fatture ZUGFeRD, Factur-X o XRechnung, verificate le fatture elettroniche ricevute e allegate l’XML della fattura a PDF esistenti.",
+    "continue": "Continua la fattura aperta",
+    "noNumber": "Ancora senza numero di fattura",
+    "roleLocked": "Non incluso nel vostro ruolo. Rivolgetevi a un amministratore.",
+    "tasks": {
+      "create": {
+        "title": "Crea una fattura",
+        "text": "Inserite una sola volta parti, righe e imposte. PVADE genera l’XML e il PDF/A-3 visibile.",
+        "action": "Nuova fattura"
+      },
+      "check": {
+        "title": "Verifica una fattura elettronica",
+        "text": "Rilasciate un PDF o un XML: PVADE trova la fattura incorporata e ne verifica struttura e rilievi.",
+        "action": "Verifica un file"
+      },
+      "attach": {
+        "title": "Allega XML a un PDF",
+        "text": "Unite un PDF di fattura esistente al suo XML, con un controllo preliminare che mostra cosa cambierà.",
+        "action": "Scegli PDF e XML"
+      }
+    },
+    "history": {
+      "title": "Verifiche recenti",
+      "export": "Esporta lo storico di convalida",
+      "exportFailed": "Non è stato possibile esportare lo storico di convalida.",
+      "loading": "Caricamento delle verifiche recenti...",
+      "unavailable": "Lo storico di convalida non è disponibile su questo server.",
+      "failed": "Non è stato possibile caricare le verifiche recenti.",
+      "result": "Risultato",
+      "operations": {
+        "validate": "Verificata",
+        "attach": "Allegata",
+        "revalidate": "Verificata di nuovo",
+        "create": "Creata"
+      },
+      "conformance": {
+        "valid": "Conforme (artefatti ufficiali)",
+        "invalid": "Non conforme (artefatti ufficiali)",
+        "unavailable": "Artefatti ufficiali non verificabili",
+        "notEvaluated": "Riconosciuta – conformità non valutata"
+      }
+    }
+  },
+  "locked": {
+    "what": "Con la fattura elettronica create file ZUGFeRD, Factur-X e XRechnung, verificate le fatture ricevute e allegate l’XML della fattura ai PDF.",
+    "role": {
+      "title": "La fattura elettronica non fa parte del vostro ruolo",
+      "why": "Il vostro ruolo nell’organizzazione non include quest’area. Un amministratore può concederla."
+    },
+    "account": {
+      "title": "La fattura elettronica non è inclusa in questo account",
+      "why": "L’area è riservata agli account aziendali. Nei diritti dell’account vedete cosa include il vostro account.",
+      "action": "Vedi i diritti dell’account"
+    },
+    "viewer": "Visualizza le fatture incorporate nel visualizzatore PDF",
+    "technical": "Dettaglio tecnico"
+  },
+  "standards": {
+    "ZUGFeRD": {
+      "name": "ZUGFeRD",
+      "where": "Germania / UE",
+      "text": "PDF con XML incorporato: leggibile da persone e software."
+    },
+    "FacturX": {
+      "name": "Factur-X",
+      "where": "Francia / UE",
+      "text": "Tecnicamente uguale a ZUGFeRD, con il nome francese."
+    },
+    "XRechnung": {
+      "name": "XRechnung",
+      "where": "Settore pubblico",
+      "text": "Solo XML, obbligatorio per il governo federale tedesco e molti Länder."
+    }
+  },
+  "create": {
+    "title": "Crea una fattura",
+    "sectionsNav": "Sezioni della fattura",
+    "progress": "{{done}} di {{total}} sezioni complete",
+    "sections": {
+      "standard": "Standard",
+      "document": "Dati della fattura",
+      "seller": "Venditore",
+      "buyer": "Acquirente",
+      "lines": "Righe",
+      "layout": "Layout"
+    },
+    "open_one": "{{count}} da completare",
+    "open_other": "{{count}} da completare",
+    "optional": "facoltativo",
+    "profileHint": "EN 16931 va bene per la maggior parte delle fatture. Scegliete un altro profilo solo se il destinatario lo richiede.",
+    "summary": "Riepilogo della fattura",
+    "openRequired_one": "Manca ancora {{count}} dato obbligatorio.",
+    "openRequired_other": "Mancano ancora {{count}} dati obbligatori.",
+    "showMissing": "Mostra",
+    "blockedHint": "XML e PDF si possono creare non appena tutti i dati obbligatori sono compilati.",
+    "ready": "Pronta",
+    "preview": {
+      "title": "Anteprima",
+      "hint": "Mostra la prima pagina del PDF ibrido, creato dai valori attuali.",
+      "noLayout": "Senza un layout inserito, il PDF usa il layout standard.",
+      "show": "Mostra anteprima",
+      "create": "Crea anteprima",
+      "loading": "Caricamento dell’anteprima..."
+    }
+  },
+  "files": {
+    "choose": "Scegli file",
+    "replace": "Sostituisci",
+    "remove": "Rimuovi {{name}}",
+    "detected": "Riconosciuto nel file: {{standard}}"
+  },
+  "check": {
+    "title": "Verifica una fattura elettronica",
+    "lead": "PVADE riporta tre cose separatamente: se una fattura è stata trovata e riconosciuta, quali rilievi presenta e se la conformità ufficiale è stata valutata.",
+    "drop": "PDF o XML",
+    "dropHint": "Rilasciate qui il file o sceglietelo.",
+    "validate": "Verifica",
+    "validateLocked": "La verifica di un XML singolo non fa parte del vostro ruolo.",
+    "busy": "Verifica in corso...",
+    "failed": "Non è stato possibile verificare il file.",
+    "found": "Fattura incorporata trovata e riconosciuta",
+    "checksumMismatch": "Il file incorporato non corrisponde al checksum registrato.",
+    "noConformanceClaim": "Nessuna affermazione senza un set di artefatti ufficiale.",
+    "rules": {
+      "ok": "Nessun rilievo",
+      "warn": "Rilievi: solo avvisi",
+      "error": "Rilievi: errori"
+    },
+    "none": {
+      "title": "Nessuna fattura elettronica incorporata",
+      "text": "Questo PDF non contiene XML di fattura. Potete allegarne uno in «Allega XML a un PDF»."
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "defaultLocale": "en",
+  "locales": [
+    "de",
+    "en",
+    "fr",
+    "es",
+    "it",
+    "ar"
+  ],
+  "articles": [
+    {
+      "articleId": "quick-start",
+      "topicId": "first-pdf",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#quickstarts",
+          "id": "handbook-quick-start--guide-1"
+        },
+        {
+          "partIndex": 1,
+          "target": "#designer-details",
+          "id": "handbook-quick-start--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#export-details",
+          "id": "handbook-quick-start--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "documentation-map",
+      "topicId": "orientation-and-licenses",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#overview",
+          "id": "handbook-documentation-map--guide-1"
+        },
+        {
+          "partIndex": 2,
+          "target": "#code-path",
+          "id": "handbook-documentation-map--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "editor-overview",
+      "topicId": "designer-workspace",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#designer-workflow",
+          "id": "handbook-editor-overview--guide-1"
+        },
+        {
+          "partIndex": 1,
+          "target": "#designer-workflow",
+          "id": "handbook-editor-overview--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#designer-workflow",
+          "id": "handbook-editor-overview--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "elements",
+      "topicId": "choose-and-combine-elements",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#element-library-workflow",
+          "id": "handbook-elements--guide-1"
+        }
+      ]
+    },
+    {
+      "articleId": "document-ops",
+      "topicId": "saving-versions-and-pdf-workflows",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#templates-details",
+          "id": "handbook-document-ops--guide-1"
+        },
+        {
+          "partIndex": 1,
+          "target": "#templates-details",
+          "id": "handbook-document-ops--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#pdf-trust-details",
+          "id": "handbook-document-ops--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "word-features",
+      "topicId": "docx-workflows",
+      "sections": [
+        {
+          "partIndex": 2,
+          "target": "#word-export",
+          "id": "handbook-word-features--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "data-binding",
+      "topicId": "data-binding-workflows",
+      "sections": [
+        {
+          "partIndex": 2,
+          "target": "#data-binding-details",
+          "id": "handbook-data-binding--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "import-export",
+      "topicId": "formats-account-rights",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#importer-details",
+          "id": "handbook-import-export--guide-1"
+        },
+        {
+          "partIndex": 1,
+          "target": "#importer-details",
+          "id": "handbook-import-export--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#project-files-details",
+          "id": "handbook-import-export--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "spreadsheets",
+      "topicId": "spreadsheet-workflows",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#spreadsheet-details",
+          "id": "handbook-spreadsheets--guide-1"
+        },
+        {
+          "partIndex": 2,
+          "target": "#project-files-details",
+          "id": "handbook-spreadsheets--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "migrations",
+      "topicId": "migration-approval-and-workflows",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#migration-workflow",
+          "id": "handbook-migrations--guide-1"
+        },
+        {
+          "partIndex": 1,
+          "target": "#migration-workflow",
+          "id": "handbook-migrations--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#migration-diagnostics",
+          "id": "handbook-migrations--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "csharp-examples",
+      "topicId": "complete-csharp-examples",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#code-path",
+          "id": "handbook-csharp-examples--guide-1"
+        },
+        {
+          "partIndex": 2,
+          "target": "#code-path",
+          "id": "handbook-csharp-examples--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "json-to-csharp",
+      "topicId": "code-workspace-workflow",
+      "sections": [
+        {
+          "partIndex": 0,
+          "target": "#code-designer-workspace",
+          "id": "handbook-json-to-csharp--guide-1"
+        },
+        {
+          "partIndex": 1,
+          "target": "#code-designer-workspace",
+          "id": "handbook-json-to-csharp--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#code-designer-workspace",
+          "id": "handbook-json-to-csharp--guide-3"
+        }
+      ]
+    },
+    {
+      "articleId": "ai-codegen",
+      "topicId": "ai-mcp-walkthrough",
+      "sections": [
+        {
+          "partIndex": 1,
+          "target": "#code-path",
+          "id": "handbook-ai-codegen--guide-2"
+        },
+        {
+          "partIndex": 2,
+          "target": "#code-path",
+          "id": "handbook-ai-codegen--guide-3"
+        }
+      ]
+    }
+  ]
+}

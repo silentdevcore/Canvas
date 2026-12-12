@@ -1,0 +1,10 @@
+export const featherPaths: Record<string, string>;
+export function icon(name: string, size?: number): string;
+export const platformTools: Array<{ icon: string; title: string; text: string; href: string | null }>;
+export function renderSiteHeader(options?: { active?: string | null; signedIn?: boolean }): string;
+export function bindSiteHeader(): void;
+export function syncOnWideScreens(selector: string, signal?: AbortSignal): void;
+export const siteFooterGroups: Array<{ title: string; links: Array<[string, string]> }>;
+export function renderSiteFooter(): string;
+export function renderCrumbs(items: Array<[string, string?]>): string;
+export function renderTrialCallout(): string;

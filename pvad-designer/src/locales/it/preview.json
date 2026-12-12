@@ -1,0 +1,74 @@
+{
+  "data": {"serverTitle": "Anteprima PDF con dati di esempio", "serverLoading": "Creazione dell’anteprima esatta con i dati di esempio…", "serverFailed": "Anteprima esatta del server non disponibile ({{message}}). I valori sono mostrati nel browser."},
+  "pageOfTotal": "Pagina {{number}} / {{total}}",
+  "showPage": "Mostra pagina {{number}}",
+  "dismissNotice": "Nascondi avviso",
+  "fitWidth": "Larghezza",
+  "panels": {
+    "navigation": "Pannelli anteprima",
+    "pages": "Pagine",
+    "stage": "Pagine dell'anteprima",
+    "document": "Documento",
+    "documentView": "Pannello documento",
+    "collapse": "Comprimi pannello",
+    "language": "Lingua anteprima",
+    "elements": "Elementi"
+  },
+  "pageCount_one": "{{count}} pagina",
+  "pageCount_other": "{{count}} pagine",
+  "backToEditor": "← Torna all'editor",
+  "heading": "Anteprima: {{name}}",
+  "pageCount": "{{count}} pagina",
+  "pageCount_plural": "{{count}} pagine",
+  "elementCount": "{{count}} elementi",
+  "pageLabel": "Pagina {{number}}",
+  "noElementsOnPage": "Nessun elemento in questa pagina",
+  "zoomOut": "Riduci zoom",
+  "zoomIn": "Aumenta zoom",
+  "resetZoom": "Ripristina zoom",
+  "exportImageFailed": "Esportazione immagine non riuscita",
+  "exportFailed": "Esportazione non riuscita",
+  "printBlocked": "La finestra di stampa PDF è stata bloccata dal browser.",
+  "printPreparing": "Preparazione del PDF per la stampa…",
+  "printTitle": "Stampa di {{name}}",
+  "exporting": "Esportazione in corso…",
+  "exported": "Esportato!",
+  "export": "Esporta",
+  "exportMenu": {
+    "pdf": {
+      "label": "Esporta PDF",
+      "sub": "Rendering con il motore PDF PVADE"
+    },
+    "image": {
+      "label": "Esporta immagine",
+      "sub": "PNG o ZIP per più pagine"
+    },
+    "json": {
+      "label": "Esporta JSON",
+      "sub": "Scarica file modello"
+    },
+    "print": {
+      "label": "Stampa",
+      "sub": "Stampa il PDF generato"
+    },
+    "more": {
+      "label": "Altri formati…",
+      "sub": "Mostra i formati disponibili per questo account"
+    }
+  },
+  "openInPdfViewer": "Apri nel visualizzatore PDF",
+  "watermarkAlt": "Filigrana",
+  "footer": {
+    "template": "Modello",
+    "pages": "Pagine",
+    "pageSize": "Dimensione pagina",
+    "pageSizeValue": "{{width}} × {{height}} px",
+    "mixedPageSizes": "Misto ({{count}} dimensioni)",
+    "quality": "Qualità",
+    "qualityDefault": "stampante",
+    "previewModeTitle": "Modalità anteprima",
+    "wordPreviewBody": "Il documento Word può differire da questa anteprima.",
+    "previewModeBody": "Codici QR, codici a barre e il rendering esatto dei font verranno finalizzati nell'esportazione PDF.",
+    "trustPreviewModeBody": "Questa anteprima non è una prova crittografica. Crittografia, firme e validità PDF/A e PDF/UA esistono solo nel PDF prodotto e devono essere verificate dopo l'esportazione."
+  }
+}

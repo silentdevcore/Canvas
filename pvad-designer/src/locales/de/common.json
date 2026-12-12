@@ -1,0 +1,208 @@
+{
+  "aboutPvaDe": "Über PVADE",
+  "languageSwitcher": {
+    "chooseLanguage": "Sprache auswählen"
+  },
+  "nav": {
+    "home": "Startseite",
+    "pdf": "PVADP",
+    "spreadsheet": "PVADS",
+    "report": "Reports",
+    "docs": "Dokumentation",
+    "logoHome": "PVADE Startseite",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "mobileMenu": "Mobiles Menü",
+    "areas": {
+      "label": "Bereiche",
+      "home": "Start",
+      "pdf": "PDF",
+      "spreadsheet": "Tabellen"
+    },
+    "primary": "Hauptnavigation",
+    "search": {
+      "open": "Suchen oder Befehl ausführen",
+      "placeholder": "Suchen oder Befehl …",
+      "short": "Suchen",
+      "empty": "Nichts gefunden für „{{query}}“.",
+      "hint": "Vorlagen, eigene Dokumente, Werkzeuge und Hilfe",
+      "keys": {
+        "move": "↑↓ wählen",
+        "open": "↵ öffnen",
+        "close": "Esc schließen"
+      },
+      "groups": {
+        "actions": "Aktionen",
+        "documents": "Eigene Dokumente",
+        "templates": "Vorlagen",
+        "tools": "Werkzeuge",
+        "help": "Hilfe"
+      },
+      "actions": {
+        "blank": "Neues leeres PDF",
+        "template": "Neues PDF aus Vorlage",
+        "code": "Neues PDF mit Code",
+        "sheet": "Neue Tabelle"
+      },
+      "locked": "nicht verfügbar"
+    },
+    "help": {
+      "open": "Hilfe",
+      "docs": "Dokumentation",
+      "shortcuts": "Tastenkürzel",
+      "news": "Neuigkeiten",
+      "about": "Über PVADE"
+    },
+    "user": {
+      "open": "Benutzermenü für {{name}} öffnen",
+      "workspace": "Arbeitsbereich",
+      "noWorkspace": "Kein Arbeitsbereich",
+      "switchFailed": "Der Arbeitsbereich konnte nicht gewechselt werden.",
+      "account": "Konto",
+      "profile": "Profil und Konto",
+      "subscription": "Abo und Rechte",
+      "organization": "Organisation",
+      "security": "Sicherheit",
+      "external": "öffnet das Konto-Portal",
+      "settings": "Einstellungen",
+      "language": "Sprache",
+      "experimental": "Experimentelle Funktionen",
+      "signOut": "Abmelden",
+      "signOutFailed": "Abmelden fehlgeschlagen.",
+      "back": "Zurück",
+      "helpAndNews": "Hilfe und Neuigkeiten"
+    }
+  },
+  "sidebar": {
+    "newSheet": {"label": "Neue Tabelle", "blank": "Leere Tabelle", "blankHint": "im Raster-Editor", "data": "Aus Daten", "dataHint": "JSON-Zeilen werden eine Tabelle", "file": "Aus Datei", "fileHint": "Excel, CSV oder JSON", "json": "Workbook-JSON", "jsonHint": "für Entwickler"},
+    "recentSheet": {"title": "Zuletzt geöffnet", "local": "in diesem Browser", "more": "Datei öffnen"},
+    "expand": "Seitenleiste einblenden",
+    "collapse": "Seitenleiste ausblenden",
+    "sectionNav": "Bereichsnavigation",
+    "comingSoon": "Demnächst verfügbar",
+    "locked": "nicht verfügbar",
+    "close": "Schließen",
+    "help": "Hilfe und Dokumentation",
+    "shortcuts": "Tastenkürzel",
+    "groups": {
+      "create": "Erstellen",
+      "files": "Dateien",
+      "check": "Prüfen",
+      "switch": "Umstellen"
+    },
+    "new": {
+      "label": "Neues PDF",
+      "blank": "Leeres Dokument",
+      "blankHint": "im visuellen Editor",
+      "template": "Aus Vorlage",
+      "templateHint": "aus dem Katalog wählen",
+      "code": "Mit Code",
+      "codeHint": "C# oder JavaScript",
+      "file": "Aus Datei",
+      "fileHint": "Word, Bild, PDF …"
+    },
+    "recent": {
+      "title": "Zuletzt geöffnet",
+      "more": "Alle eigenen Vorlagen"
+    },
+    "explain": {
+      "role": "Ihre Rolle in der Organisation enthält diese Funktion nicht. Fragen Sie eine Administratorin oder einen Administrator.",
+      "account": "Diese Funktion gehört nicht zu den Rechten Ihres Kontos.",
+      "accountAction": "Konto-Rechte ansehen",
+      "approval": "Dafür ist zuerst eine Freigabe nötig.",
+      "approvalAction": "Freigabe anfragen"
+    },
+    "shortcutList": {
+      "newPdf": "Neues PDF",
+      "sidebar": "Seitenleiste ein- oder ausblenden",
+      "search": "Suche auf der Seite",
+      "all": "Alle Tastenkürzel",
+      "note": "Tastenkürzel wirken außerhalb von Eingabefeldern."
+    }
+  },
+  "permissions": {
+    "requiredTitle": "Berechtigung erforderlich",
+    "requiredMessage": "Ihre Organisationsrolle erlaubt diese Designer-Funktion nicht.",
+    "sidebarRequired": "Berechtigung erforderlich",
+    "accountTitle": "Kontoeinschränkung",
+    "accountMessage": "Diese Funktion ist in den Rechten Ihres Kontos nicht enthalten.",
+    "approvalTitle": "Admin-Freigabe erforderlich",
+    "approvalMessage": "Migration erfordert eine gesonderte Freigabe durch einen PVAD-Administrator. Ihre Rollenberechtigungen allein erlauben keinen Zugriff.",
+    "accountSidebar": "Kontoeinschränkung",
+    "approvalSidebar": "Admin-Freigabe erforderlich",
+    "xlsDeferred": "Der XLS-Import ist derzeit nicht verfügbar. Wählen Sie eines der aufgeführten Formate.",
+    "formatDenied": "Dieses Dateiformat ist für dieses Konto oder diesen Importmodus nicht verfügbar.",
+    "signInMessage": "Melden Sie sich an, bevor Sie eine Tabelle importieren.",
+    "importFailed": "Die Tabelle konnte nicht importiert werden. Prüfen Sie die Datei und versuchen Sie es erneut."
+  },
+  "pdfSidebar": {
+    "createPdf": "Editor",
+    "editPdf": "Mit Code",
+    "useTemplate": "Vorlagen",
+    "importPdf": "PDF importieren",
+    "convertToPdf": "In PDF umwandeln",
+    "pdfViewer": "PDF-Viewer",
+    "eInvoice": "E-Rechnung",
+    "migrations": "Migrationen"
+  },
+  "spreadsheetSidebar": {
+    "createSpreadsheet": "Editor",
+    "editSpreadsheet": "Workbook-JSON",
+    "importSpreadsheet": "Importieren",
+    "convertToSpreadsheet": "Aus Daten erstellen",
+    "migrations": "Migrationen"
+  },
+  "reportSidebar": { "designerMigration": "Report-Designer-Migration" },
+  "productExperience": {
+    "newRelease": "Neu",
+    "migrationGuide": "Hinweise zur Umstellung",
+    "releaseSyncWarning": "Die Release-Informationen von Designer und Server stimmen nicht überein. Versionsbenachrichtigungen können noch nicht synchronisiert werden.",
+    "retryReleaseSync": "Erneut prüfen",
+    "whatsNew": "Neuigkeiten",
+    "notifications": "Benachrichtigungen",
+    "experimentalFeatures": "Experimentelle Funktionen",
+    "openNotifications": "Benachrichtigungen öffnen ({{count}} ungelesen)",
+    "close": "Bereich schließen",
+    "openDocumentation": "Dokumentation öffnen",
+    "markAllRead": "Alle als gelesen markieren",
+    "markRead": "Als gelesen markieren",
+    "dismiss": "Ausblenden",
+    "allCaughtUp": "Alles ist gelesen",
+    "featuresIntro": "Alpha-Funktionen benötigen die Freigabe der Organisation und Ihre ausdrückliche Zustimmung. Beta-Funktionen sind verfügbar, können sich aber ändern.",
+    "featureEnabled": "Experimentelle Funktion aktiviert.",
+    "featureDisabled": "Experimentelle Funktion deaktiviert.",
+    "refreshFailed": "Einige Produktaktualisierungen konnten nicht geladen werden. Die bestehenden Designer-Abläufe bleiben verfügbar.",
+    "designerReleases": "Designer-Versionen",
+    "unreadRelease": "Ungelesene Version",
+    "release": "Version",
+    "build": "Build",
+    "new": "Neu",
+    "on": "Ein",
+    "off": "Aus",
+    "featureStatus": "Funktionsstatus: {{status}}{{newStatus}}",
+    "maturity": { "alpha": "Alpha", "beta": "Beta", "stable": "Stabil" },
+    "changeCategories": { "added": "Hinzugefügt", "improved": "Verbessert", "fixed": "Behoben", "security": "Sicherheit", "deprecated": "Veraltet", "breaking": "Inkompatibel" },
+    "notificationCategories": { "System": "System", "Security": "Sicherheit", "Subscription": "Abonnement", "ActionRequired": "Aktion erforderlich", "Legal": "Rechtliches" },
+    "decisions": {
+      "PVAD_DESIGNER_ALPHA_NOT_ALLOWED": "Ihre Organisation erlaubt diese Alpha-Funktion nicht.",
+      "PVAD_DESIGNER_ALPHA_OPT_IN_REQUIRED": "Aktivieren Sie diese Alpha-Funktion vor der Verwendung.",
+      "PVAD_DESIGNER_FEATURE_DISABLED": "Diese Funktion ist derzeit deaktiviert.",
+      "PVAD_DESIGNER_FEATURE_ENABLED": "Die Funktion ist verfügbar.",
+      "PVAD_DESIGNER_FEATURE_UNKNOWN": "Diese Funktion ist in dieser Designer-Version nicht verfügbar."
+    }
+  },
+  "features": {
+    "releaseNotes": { "title": "Versionshinweise", "description": "Prüfen Sie neue, verbesserte und behobene Designer-Funktionen." },
+    "notifications": { "title": "Benachrichtigungszentrale", "description": "Versionen und wichtige Produktmeldungen bleiben auch nach kurzzeitigen Hinweisen verfügbar." },
+    "experimental": { "title": "Experimentelle Funktionen", "description": "Aktivieren Sie von Ihrer Organisation freigegebene Alpha-Funktionen." },
+    "pdfViewer": { "title": "PDF-Viewer", "description": "Prüfen Sie PDFs, Anmerkungen, Formulare, Gliederungen und zugehörige Dokumentdaten." },
+    "eInvoice": {
+      "title": "Elektronische Rechnungen",
+      "description": "Factur-X-, ZUGFeRD- und XRechnung-Rechnungen erstellen, das XML erzeugen und ein PDF/A-3-Hybrid-Rechnung anlegen."
+    },
+    "pdfChartRecognition": { "title": "PDF-Diagrammerkennung", "description": "Stellen Sie unterstützte PDF-Diagramme als bearbeitbare Designer-Elemente mit Konfidenzprüfung wieder her." },
+    "codeWorkspace": { "title": "Code-Arbeitsbereich", "description": "Konvertieren, validieren und führen Sie JSON-, C#-Modell- und PVAD-PDF-Code sicher neben dem visuellen Designer aus." },
+    "spreadsheet": { "title": "Tabellenkalkulation", "description": "Erstellen, importieren, berechnen und exportieren Sie arbeitsmappenbasierte Inhalte." },
+    "aiLayout": { "title": "KI-Layout-Assistent", "description": "Testen Sie einen experimentellen unterstützten Layout-Ablauf, wenn Ihre Organisation ihn freigibt." }
+  }
+}

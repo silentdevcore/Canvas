@@ -1,0 +1,315 @@
+{
+  "heading": "Converti in PDF",
+  "subheading": "Trasforma documenti, presentazioni e immagini in PDF – scarica subito o continua a modificare nell’editor.",
+  "steps": {
+    "label": "Passaggi di conversione",
+    "choose": "Scegli file",
+    "options": "Obiettivo e opzioni",
+    "convert": "Converti",
+    "result": "Scarica o modifica"
+  },
+  "drop": {
+    "title": "Trascina qui i file",
+    "or": "oppure",
+    "choose": "Scegli file",
+    "hint": "Più file insieme · il tipo viene riconosciuto dal file"
+  },
+  "goals": {
+    "title": "Due obiettivi",
+    "pdf": "Scarica PDF",
+    "pdfHint": "Convertito e salvato direttamente come PDF.",
+    "editor": "Modifica nell’editor",
+    "editorHint": "Si apre come documento modificabile.",
+    "editorOneFile": "Possibile per un file alla volta."
+  },
+  "alreadyPdf": {
+    "title": "È già un PDF?",
+    "import": "Rendi modificabile un PDF",
+    "importHint": "con selezione delle pagine",
+    "viewer": "Visualizza e controlla un PDF",
+    "viewerHint": "senza conversione"
+  },
+  "list": {
+    "label": "File",
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} file",
+    "summary": "{{done}} pronti · {{working}} in attesa · {{failed}} non possibili"
+  },
+  "options": {
+    "title": "Opzioni",
+    "nothing": "Nessuno di questi file viene convertito qui.",
+    "goal": "Obiettivo"
+  },
+  "image": {
+    "title": "Cosa fare dell’immagine?",
+    "embed": "Incorpora immagine",
+    "embedHint": "La pagina mostra l’immagine; il testo non è ricercabile.",
+    "ocr": "Riconosci testo (OCR)",
+    "ocrHint": "L’immagine resta visibile, il testo diventa ricercabile e copiabile. Consigliato per le scansioni.",
+    "rebuild": "Ricostruisci modificabile",
+    "rebuildHint": "Testo, forme e colori come elementi separati – solo nell’editor, un’immagine.",
+    "languages": "Lingue nell’immagine",
+    "removeLanguage": "Rimuovi {{language}}",
+    "addLanguage": "Aggiungi lingua…",
+    "pageSize": "Formato pagina"
+  },
+  "pageSizes": {
+    "a4": "A4",
+    "original": "Come l’immagine",
+    "a5": "A5",
+    "a3": "A3",
+    "letter": "Letter"
+  },
+  "advanced": {
+    "title": "Avanzate",
+    "preprocess": "Migliora l’immagine prima del riconoscimento",
+    "threshold": "Segna le parole incerte sotto il {{percent}} %",
+    "assetBaseUri": "Indirizzo base per le immagini Markdown",
+    "assetBaseUriHint": "Cartella HTTP(S) pubblica facoltativa per risolvere percorsi immagine relativi.",
+    "diagnostics": "Diagnostica (amministratori)",
+    "diagnosticsInclude": "Includi diagnostica",
+    "debugOverlay": "Aggiungi pagina di debug",
+    "fallbackLayer": "Aggiungi livello immagine di riserva"
+  },
+  "kinds": {
+    "docx": "Word",
+    "doc": "Word 97-2003",
+    "odt": "OpenDocument",
+    "pptx": "PowerPoint",
+    "markdown": "Markdown",
+    "svg": "SVG",
+    "image": "Immagine",
+    "pdf": "PDF",
+    "spreadsheet": "Foglio di calcolo",
+    "unknown": "Tipo sconosciuto"
+  },
+  "status": {
+    "waiting": "in attesa",
+    "working": "conversione…",
+    "ocr": "riconoscimento testo…",
+    "done": "pronto",
+    "note": "pronto con nota",
+    "cancelled": "annullato",
+    "pdf": "già un PDF",
+    "unsupported": "non supportato qui"
+  },
+  "skipped": {
+    "pdfImport": "Rendi modificabile",
+    "pdfViewer": "Apri nel visualizzatore",
+    "spreadsheet": "Usa l’importazione fogli",
+    "unknown": "Questo tipo di file non può essere convertito."
+  },
+  "errors": {
+    "ocrFormat": "Il riconoscimento del testo supporta PNG, JPEG, WebP, BMP e TIFF.",
+    "unsupported": {
+      "title": "Non supportato",
+      "text": "Questo tipo di file non può essere convertito qui."
+    },
+    "damaged": {
+      "title": "Non leggibile",
+      "text": "Il file potrebbe essere danneggiato o protetto da password. Salvalo di nuovo nel suo programma e riprova."
+    },
+    "forbidden": {
+      "title": "Non incluso in questo account",
+      "text": "Questa conversione non fa parte dei diritti di questo account."
+    },
+    "renderUnavailable": {
+      "title": "Creazione PDF non disponibile",
+      "text": "Il servizio PDF non è disponibile (ad es. nessuna licenza sul server). Puoi comunque aprire il file nell’editor."
+    },
+    "offline": {
+      "title": "Servizio non raggiungibile",
+      "text": "Controlla la connessione e riprova."
+    },
+    "failed": {
+      "title": "Conversione non riuscita",
+      "text": "Il server non è riuscito a convertire questo file."
+    }
+  },
+  "technicalDetails": "Dettagli tecnici",
+  "actions": {
+    "view": "Visualizza",
+    "downloadNamed": "Scarica {{name}}",
+    "editor": "Apri nell’editor",
+    "remove": "Rimuovi {{name}}",
+    "startOver": "Ricomincia",
+    "add": "Aggiungi file",
+    "openEditor": "Apri nell’editor",
+    "convert_one": "Converti {{count}} file",
+    "convert_other": "Converti {{count}} file",
+    "cancelRest": "Fermati dopo questo file",
+    "more": "Nuovi file",
+    "downloadAll_one": "Scarica {{count}} PDF",
+    "downloadAll_other": "Scarica tutti i PDF ({{count}})",
+    "download": "Scarica",
+    "openViewer": "Apri nel visualizzatore"
+  },
+  "result": {
+    "ready": "{{name}} è pronto",
+    "pages": "Pagine",
+    "size": "Dimensione"
+  },
+  "ocrLanguages": {
+    "eng": "Inglese",
+    "deu": "Tedesco",
+    "fra": "Francese",
+    "spa": "Spagnolo",
+    "ita": "Italiano",
+    "por": "Portoghese",
+    "nld": "Olandese",
+    "pol": "Polacco",
+    "swe": "Svedese",
+    "dan": "Danese",
+    "nor": "Norvegese",
+    "fin": "Finlandese",
+    "ces": "Ceco",
+    "rus": "Russo",
+    "ukr": "Ucraino",
+    "ell": "Greco",
+    "chi_sim": "Cinese (semplificato)",
+    "jpn": "Giapponese",
+    "kor": "Coreano",
+    "ara": "Arabo"
+  },
+  "formats": {
+    "title": "Formati supportati",
+    "pick": "Scegli file",
+    "becomes": "diventa un",
+    "orEditor": "– o un documento modificabile nell’editor",
+    "docx": {
+      "name": "Word",
+      "hint": "Documenti con tabelle e immagini"
+    },
+    "doc": {
+      "name": "Word 97–2003",
+      "hint": "Documenti Word meno recenti"
+    },
+    "pptx": {
+      "name": "PowerPoint",
+      "hint": "Ogni diapositiva diventa una pagina"
+    },
+    "odt": {
+      "name": "OpenDocument",
+      "hint": "Testo di LibreOffice e OpenOffice"
+    },
+    "md": {
+      "name": "Markdown",
+      "hint": "Titoli, elenchi, tabelle"
+    },
+    "svg": {
+      "name": "SVG",
+      "hint": "Grafica vettoriale, nitida a ogni dimensione"
+    },
+    "image": {
+      "name": "Immagini",
+      "hint": "Foto e scansioni, con riconoscimento del testo"
+    }
+  },
+  "tabs": {
+    "label": "Cosa vuoi convertire?",
+    "documents": "Documenti",
+    "documentsHint": "Word, PowerPoint, ODT, Markdown, SVG",
+    "images": "Immagini",
+    "imagesHint": "PNG, JPG, WebP, BMP, GIF, TIFF",
+    "split": "I file sono stati suddivisi: {{documents}} documenti e {{images}} immagini. Ogni area ha le sue impostazioni.",
+    "toImages_one": "Continua con {{count}} immagine",
+    "toImages_other": "Continua con {{count}} immagini",
+    "toDocuments_one": "Continua con {{count}} documento",
+    "toDocuments_other": "Continua con {{count}} documenti",
+    "dismiss": "Chiudi"
+  },
+  "images": {
+    "dropTitle": "Trascina qui le immagini",
+    "choose": "Scegli immagini",
+    "camera": "Scatta una foto",
+    "limits": "Foto, scansioni, screenshot · fino a 25 MB e 40 megapixel per immagine",
+    "cases": {
+      "title": "Casi tipici",
+      "merge": "Più scansioni → un PDF",
+      "mergeHint": "ad es. 5 foto di un contratto come 5 pagine",
+      "search": "Rendi ricercabile",
+      "searchHint": "il testo nell’immagine viene riconosciuto e copiabile",
+      "photo": "Invia una foto come PDF",
+      "photoHint": "leggero, con margine, senza riconoscimento"
+    },
+    "rebuild": {
+      "title": "Meglio modificare l’immagine?",
+      "action": "Ricostruisci un’immagine modificabile",
+      "hint": "Testo, forme e colori come elementi nell’editor"
+    },
+    "order": "Ordine",
+    "count_one": "{{count}} immagine",
+    "count_other": "{{count}} immagini",
+    "orderHint": "trascina per ordinare · ruota · rimuovi",
+    "sortName": "Ordina per nome",
+    "reverse": "Inverti",
+    "noPreview": "Nessuna anteprima",
+    "moveEarlier": "Sposta avanti {{name}}",
+    "moveLater": "Sposta indietro {{name}}",
+    "rotate": "Ruota {{name}}",
+    "noRotateTiff": "Le immagini TIFF non possono essere ruotate nel browser.",
+    "add": "Aggiungi immagini",
+    "readyMany_one": "{{count}} PDF è pronto",
+    "readyMany_other": "{{count}} PDF sono pronti",
+    "searchable": "Ricercabile",
+    "yes": "sì",
+    "no": "no",
+    "someFailed_one": "{{count}} immagine non è stata convertita.",
+    "someFailed_other": "{{count}} immagini non sono state convertite.",
+    "changeSettings": "Modifica impostazioni",
+    "summary": "{{count}} immagini · {{size}}",
+    "result": "Risultato",
+    "single": "Un PDF",
+    "singleHint_one": "{{count}} pagina in quest’ordine",
+    "singleHint_other": "{{count}} pagine in quest’ordine",
+    "each": "Un PDF per immagine",
+    "eachHint_one": "{{count}} file",
+    "eachHint_other": "{{count}} file",
+    "fileName": "Nome file",
+    "ocr": "Riconosci testo (OCR)",
+    "ocrHint": "rende il PDF ricercabile · alcuni secondi per immagine",
+    "page": "Pagina",
+    "pageSizes": {
+      "a4": "A4",
+      "image": "Come l’immagine",
+      "letter": "Letter",
+      "a5": "A5"
+    },
+    "orientation": "Orientamento",
+    "orientations": {
+      "auto": "Orientamento automatico",
+      "portrait": "Verticale",
+      "landscape": "Orizzontale"
+    },
+    "marginQuality": "Margine e qualità",
+    "margin": "Margine",
+    "margins": {
+      "none": "Senza margine",
+      "narrow": "Stretto",
+      "wide": "Ampio"
+    },
+    "quality": "Qualità",
+    "qualities": {
+      "high": "Alta",
+      "medium": "Media",
+      "small": "File leggero"
+    },
+    "ocrSettingsNote": "Con il riconoscimento del testo il server stabilisce margine e qualità. Disattivalo per scegliere il margine e ottenere file più piccoli.",
+    "tiffQualityNote": "Formato pagina, orientamento e margine valgono anche per le immagini TIFF. La qualità vale per PNG, JPG, WebP, BMP e GIF; le immagini TIFF mantengono la qualità della conversione sul server.",
+    "blocked_one": "{{count}} immagine supera i limiti o non è riconoscibile e verrà saltata.",
+    "blocked_other": "{{count}} immagini superano i limiti o non sono riconoscibili e verranno saltate.",
+    "createSingle_one": "Crea un PDF di {{count}} pagina",
+    "createSingle_other": "Crea un PDF di {{count}} pagine",
+    "createEach_one": "Crea {{count}} PDF",
+    "createEach_other": "Crea {{count}} PDF",
+    "limitBytes": "Più di 25 MB",
+    "limitPixels": "Più di 40 megapixel",
+    "noOcrFormat": "Il riconoscimento non supporta GIF",
+    "steps": {
+      "collect": "Raccogli immagini",
+      "options": "Pagine e testo",
+      "create": "Crea",
+      "download": "Scarica"
+    }
+  }
+}

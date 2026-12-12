@@ -1,0 +1,1974 @@
+{
+  "dataPanel": {
+    "issueList": "{{path}}: ليست قائمة",
+    "importSchema": "استيراد مخطط JSON",
+    "exportSchema": "تصدير مخطط JSON",
+    "schemaSample": "من المخطط",
+    "schemaImported": "تم استيراد {{count}} حقول من المخطط",
+    "schemaImported_one": "تم استيراد حقل واحد ({{count}}) من المخطط",
+    "schemaImported_other": "تم استيراد {{count}} حقول من المخطط",
+    "schemaInvalid": "تعذرت قراءة المخطط: {{message}}",
+    "editField": "تحرير الحقل {{name}}",
+    "fieldName": "الاسم",
+    "fieldType": "النوع",
+    "fieldNameInvalid": "أحرف وأرقام و _ فقط؛ دون رقم في البداية.",
+    "fieldNameTaken": "يوجد هنا حقل بهذا الاسم بالفعل.",
+    "renameHint": "تغيير الاسم يغيّر أيضًا العناصر النائبة والشروط وجميع الأمثلة.",
+    "removeField": "إزالة الحقل",
+    "checkTypesHint": "يتم التحقق من القيم أيضًا وفق أنواع الحقول.",
+    "statusLabel": "بيانات نموذجية", "statusHint": "تستخدم الصفحة والمعاينة والتصدير هذا النموذج", "statusSample": "البيانات: {{name}}", "issueType": "{{path}}: القيمة لا تناسب التنسيق أو نوع الحقل",
+    "view": {"values": "القيم", "placeholders": "العناصر النائبة"},
+    "statusIssues": "{{count}} ملاحظات بيانات", "statusIssues_one": "{{count}} ملاحظة بيانات", "statusIssues_other": "{{count}} ملاحظات بيانات",
+    "railLabel": "البيانات",
+    "title": "البيانات",
+    "samples": "بيانات نموذجية",
+    "activeSample": "النموذج النشط",
+    "editSample": "تحرير JSON النموذج",
+    "addSample": "إضافة نموذج",
+    "removeSample": "إزالة النموذج",
+    "sampleName": "نموذج {{number}}",
+    "sampleNameLabel": "الاسم",
+    "sampleJson": "بيانات نموذجية (JSON)",
+    "invalidJson": "JSON غير صالح: {{message}}",
+    "translatedHint": "نص مترجم: اكتب { \"de\": \"…\", \"en\": \"…\" } كقيمة.",
+    "applySample": "تطبيق",
+    "fields": "الحقول",
+    "searchFields": "البحث في الحقول",
+    "noFields": "لا توجد حقول بعد. الصق JSON نموذجيًا أعلاه، وتُشتق الحقول منه.",
+    "translatable": "قابل للترجمة",
+    "translatableHint": "قيمة لكل لغة: { \"de\": …, \"en\": … }",
+    "translationMissingHint": "لا توجد قيمة لهذه اللغة في النموذج النشط",
+    "missingShort": "مفقود",
+    "unused": "غير مستخدم",
+    "documentValues": "المستند",
+    "dragHint": "السحب إلى الصفحة = نص مع عنصر نائب · إلى عنصر = ربط",
+    "notInSchema": "مستخدم في المستند وغير موجود في الحقول",
+    "addToSchema": "إضافة",
+    "check": "الفحص لكل لغة",
+    "complete": "مكتمل",
+    "issueMissing": "{{path}}: لا توجد قيمة",
+    "issueUntranslated": "{{path}}: الترجمة مفقودة، تُستخدم اللغة الافتراضية",
+    "checkHint": "يُفحص مقابل النموذج النشط. تعرض الترجمات المفقودة اللغة الافتراضية.",
+    "types": {
+      "text": "نص",
+      "number": "رقم",
+      "date": "تاريخ",
+      "boolean": "نعم/لا",
+      "list": "قائمة",
+      "object": "مجموعة"
+    }
+  },
+  "dataTab": {
+    "formatPerPlaceholder": "التنسيق لكل عنصر نائب",
+    "formatOf": "تنسيق {{path}}",
+    "appliesTo": "ينطبق على",
+    "allLanguages": "كل اللغات",
+    "onlyLanguage": "فقط {{language}}",
+    "appliesToHint": "يستخدم «فقط …» لغة المعاينة في شريط الحالة، كما في الموضع.",
+    "legacyBinding": "الربط القديم «{{path}}» لا يصل إلى المخرجات.",
+    "convertBinding": "التحويل إلى عنصر نائب",
+    "value": "القيمة",
+    "modes": {
+      "fixed": "نص ثابت",
+      "placeholder": "عنصر نائب",
+      "expression": "تعبير"
+    },
+    "expression": "تعبير",
+    "text": "نص",
+    "format": "التنسيق",
+    "fallback": "نص بديل",
+    "preview": "المعاينة لكل لغة",
+    "noSample": "لا توجد بيانات نموذجية",
+    "missingValue": "لا قيمة",
+    "standardLanguageUsed": "اللغة الافتراضية",
+    "expressionHint": "يُحسب التعبير عند التصدير.",
+    "otherTypesHint": "اكتب عناصر نائبة مثل {{customer.name}} في حقول العنصر نفسه (تبويب التصميم).",
+    "rowsFromList": "صفوف من قائمة",
+    "tableRepeat": "صف لكل إدخال في قائمة",
+    "columns": "أعمدة الصف المكرر",
+    "column": "العمود {{number}}",
+    "columnsHint": "يبقى الرأس والصفوف بعد الصف المكرر كما هي.",
+    "needTemplateRow": "أضف صفًا تحت الرأس: يتكرر لكل إدخال.",
+    "entryFields": "حقول الإدخال: {{fields}}",
+    "perLanguage": "ربط البيانات لكل لغة",
+    "noPerLanguage": "الربط نفسه في كل اللغات.",
+    "formats": {
+      "none": "بدون",
+      "date": "التاريخ (اللغة)",
+      "date_dd_MM_yyyy": "التاريخ dd.MM.yyyy",
+      "number_0": "رقم، 0 منازل عشرية",
+      "number_2": "رقم، منزلتان عشريتان",
+      "currency_EUR": "العملة EUR",
+      "currency_USD": "العملة USD",
+      "upper": "أحرف كبيرة",
+      "lower": "أحرف صغيرة",
+      "mixed": "مختلف لكل عنصر نائب"
+    },
+    "fields": {
+      "content": "نص",
+      "htmlContent": "نص منسق",
+      "expression": "تعبير",
+      "visibleExpression": "شرط",
+      "fallbackText": "نص بديل",
+      "cellData": "خلايا الجدول"
+    }
+  },
+  "inspectorHeader": {
+    "layer": "الطبقة {{current}}/{{total}}",
+    "rename": "إعادة التسمية",
+    "more": "إجراءات أخرى",
+    "sections": "أقسام المفتش",
+    "tabs": {
+      "design": "التصميم",
+      "data": "البيانات",
+      "languages": "اللغات"
+    },
+    "setCount": "{{count}} محددة",
+    "setCount_one": "{{count}} محدد",
+    "setCount_other": "{{count}} محددة",
+    "showInOutput": "إظهار في المخرجات",
+    "hideInOutput": "إخفاء في المخرجات",
+    "deleteKey": "Del",
+    "pageOf": "الصفحة {{current}} من {{total}}",
+    "duplicatePage": "تكرار الصفحة"
+  },
+  "inspectorData": {
+    "allPages": "كل الصفحات",
+    "pageShort": "ص {{number}}",
+    "placeholders": "العناصر النائبة في المحتوى",
+    "noPlaceholders": "لا توجد عناصر نائبة للبيانات بعد.",
+    "insertPlaceholder": "إدراج حقل بيانات …",
+    "insert": "إدراج حقل بيانات",
+    "placeholdersInContent": "تُكتب العناصر النائبة في محتوى عناصر النص.",
+    "binding": "ربط قيمة",
+    "bindingPath": "مسار البيانات",
+    "bindingHint": "تستخدمه عناصر التاريخ (وضع «الربط») والفواتير الإلكترونية. للنص، أدرج عنصرًا نائبًا أعلاه.",
+    "repeat": "تكرار",
+    "repeatEach": "لكل إدخال في قائمة",
+    "repeatList": "القائمة",
+    "condition": "الشرط",
+    "showWhen": "الإظهار فقط عندما",
+    "conditionHint": "فارغ = مرئي دائمًا.",
+    "documentFields": "حقول البيانات في المستند",
+    "noDocumentFields": "لا يستخدم المستند حقول بيانات بعد.",
+    "selectHint": "انقر على عنصر لتحديده في الصفحة.",
+    "formFields": "حقول النموذج",
+    "noFormFields": "لا توجد حقول نموذج قابلة للتعبئة."
+  },
+  "inspectorLanguages": {
+    "dataBinding": "ربط البيانات لكل لغة", "ownDataBinding": "ربط بيانات خاص",
+    "railLabel": "اللغات", "railTitle": "اللغات", "selectedElement": "العنصر المحدد: {{name}}", "selectElementHint": "حدد عنصرًا لتعديل لغته وتعديلاته.", "overview": "التعديلات في المستند",
+    "elementLanguage": "لغة العنصر",
+    "language": "اللغة",
+    "likeDocument": "مثل المستند",
+    "direction": "اتجاه الكتابة",
+    "directions": {
+      "auto": "تلقائي",
+      "ltr": "LTR",
+      "rtl": "RTL"
+    },
+    "assistiveLanguage": "اللغة للتقنيات المساعدة",
+    "onlyIn": "الإظهار فقط في",
+    "allLanguages": "كل اللغات",
+    "adjustments": "التعديلات لكل لغة",
+    "singleLanguage": "للمستند لغة واحدة. أضف لغات من الصفحة ← اللغات.",
+    "adjusted": "تم تعديل الموضع",
+    "asStandard": "مثل الافتراضي",
+    "reset": "إعادة تعيين",
+    "adjustmentsHint": "تظهر التعديلات عند نقل العنصر أثناء اختيار لغة معاينة في شريط الحالة.",
+    "singleLanguageDocument": "أضف لغة ثانية لتعديل العناصر لكل لغة.",
+    "elementsAdjusted": "{{count}} عناصر معدّلة",
+    "elementsAdjusted_one": "{{count}} عنصر معدّل",
+    "elementsAdjusted_other": "{{count}} عناصر معدّلة",
+    "noAdjustments": "لا توجد تعديلات",
+    "show": "إظهار"
+  },
+  "languageTabs": {
+    "language": "اللغة"
+  },
+  "localizedProperties": {
+    "heading": "الخصائص المترجمة",
+    "editing": "اللغة قيد التحرير:",
+    "empty": "لا توجد خصائص لهذه اللغة حتى الآن. أضف خاصية أدناه.",
+    "own": "خاصة",
+    "ownTitle": "خاصية خاصة — تظهر في هذه اللغة فقط",
+    "global": "عامة",
+    "globalTitle": "خاصية عامة — متاحة بجميع اللغات",
+    "globalModeTitle": "متاحة بجميع اللغات مع قيمة مستقلة لكل لغة",
+    "ownModeTitle": "للغة {{language}} فقط",
+    "delete": "حذف الخاصية",
+    "valueOwn": "القيمة للغة {{language}} فقط",
+    "notExported": "لا يتم تصديرها للغات الأخرى.",
+    "value": "القيمة للغة {{language}}",
+    "languageMissing": "{{language}}: مفقودة",
+    "missing": "القيم المفقودة: {{languages}}",
+    "add": "إضافة خاصية",
+    "globalAll": "عامة (جميع اللغات)",
+    "ownOnly": "خاصة ({{language}} فقط)",
+    "keyPlaceholder": "المفتاح",
+    "valuePlaceholder": "القيمة ({{language}})",
+    "usageBefore": "استخدم",
+    "usageAfter": "داخل محتوى العنصر لإدراج القيمة."
+  },
+  "diagnostics": {
+    "chart": "مخطط",
+    "noChartData": "لا توجد بيانات للمخطط",
+    "imageAnalysis": "تحليل الصورة",
+    "elements": "العناصر",
+    "glyphs": "المحارف",
+    "lowConfidence": "ثقة منخفضة",
+    "source": "المصدر",
+    "working": "صورة العمل",
+    "scale": "المقياس",
+    "regions": "المناطق",
+    "shapes": "الأشكال",
+    "textLines": "أسطر النص",
+    "words": "الكلمات",
+    "imageOcr": "التعرف الضوئي على نص الصورة",
+    "lines": "الأسطر",
+    "confidence": "الثقة",
+    "pages": "الصفحات",
+    "languages": "اللغات",
+    "engine": "المحرك",
+    "runtime": "مدة التنفيذ",
+    "markdownImport": "استيراد Markdown",
+    "importIssue": "مشكلة في الاستيراد",
+    "markdownCodes": {
+      "PVAD-MD-001": "تمت إزالة أهداف روابط Markdown غير الآمنة.",
+      "PVAD-MD-002": "تمت إزالة صورة مضمنة غير صالحة أو غير مدعومة.",
+      "PVAD-MD-003": "الصور المضمنة داخل النص غير مدعومة وتم حذفها.",
+      "PVAD-MD-004": "تم تخطي كتلة Markdown غير مدعومة.",
+      "PVAD-MD-005": "تم تبسيط التنسيق أثناء تقسيم فقرة كبيرة جدًا.",
+      "PVAD-MD-006": "تم تجاهل قيمة غير صالحة في بيانات YAML الأمامية.",
+      "PVAD-MD-100": "تم تقسيم مستند Markdown على عدة صفحات.",
+      "PVAD-MD-201": "تعذر حل صورة نسبية بدون عنوان URL أساسي للموارد.",
+      "PVAD-MD-202": "تم رفض صورة لأن موارد HTTP(S) فقط هي المدعومة.",
+      "PVAD-MD-203": "تعذر تنزيل صورة بعيدة أو التحقق منها."
+    }
+  },
+  "help": {
+    "ariaLabel": "مساعدة",
+    "title": "المساعدة والمرجع",
+    "close": "إغلاق",
+    "docsLink": "فتح التوثيق الكامل",
+    "tabs": {
+      "quickstart": "البدء السريع",
+      "shortcuts": "اختصارات",
+      "elements": "العناصر",
+      "faq": "الأسئلة الشائعة"
+    },
+    "shortcutsTable": {
+      "shortcut": "الاختصار",
+      "action": "الإجراء"
+    },
+    "elementsTable": {
+      "element": "العنصر",
+      "description": "الوصف",
+      "pdf": "PDF",
+      "word": "Word"
+    },
+    "quickSteps": {
+      "1": {
+        "title": "فتح قالب",
+        "desc": "تصفّح معرض القوالب وانقر على \"استخدام هذا القالب\" للبدء."
+      },
+      "2": {
+        "title": "إضافة عناصر",
+        "desc": "انقر على أي أداة في شريط الأدوات الأيسر لوضعها على اللوحة، أو اسحبها إلى موضع معين."
+      },
+      "3": {
+        "title": "تحرير الخصائص",
+        "desc": "حدد عنصرًا واضبط محتواه ونمطه وتخطيطه في لوحة الفحص اليمنى."
+      },
+      "4": {
+        "title": "معاينة مستندك",
+        "desc": "انقر على \"معاينة\" في الشريط العلوي لرؤية عرض مباشر لقالبك ببيانات نموذجية."
+      },
+      "5": {
+        "title": "التصدير",
+        "desc": "انقر على أيقونة التصدير للتنزيل بصيغة PDF أو Word أو JSON أو صورة أو تنسيقات أخرى."
+      }
+    },
+    "shortcuts": {
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "selectAll": "تحديد جميع العناصر",
+      "copy": "نسخ العنصر المحدد",
+      "paste": "لصق العنصر",
+      "duplicate": "تكرار العنصر",
+      "delete": "حذف العنصر المحدد",
+      "moveOnePx": "تحريك العنصر بمقدار 1 بكسل",
+      "moveTenPx": "تحريك العنصر بمقدار 10 بكسل",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "zoomReset": "إعادة تعيين التكبير إلى 100%",
+      "deselect": "إلغاء التحديد / إلغاء الرسم",
+      "openHelp": "فتح مربع حوار المساعدة هذا"
+    },
+    "faq": {
+      "exportPdf": {
+        "q": "كيف أُصدّر ملف PDF؟",
+        "a": "انقر على أيقونة التصدير (⬆) في الشريط العلوي، واختر \"PDF\" من قائمة التنسيقات، ثم انقر على تنزيل."
+      },
+      "backgroundImage": {
+        "q": "كيف أضيف صورة خلفية؟",
+        "a": "انقر على أيقونة إعدادات الصفحة (⚙) عندما لا يكون هناك تحديد، ثم اضبط \"صورة الخلفية\" في لوحة الفحص."
+      },
+      "templateVariables": {
+        "q": "كيف أستخدم متغيرات القالب؟",
+        "a": "اكتب {{VARIABLE_NAME}} داخل أي عنصر نصي. تُملأ المتغيرات وقت العرض من بيانات JSON الخاصة بك."
+      },
+      "secondPage": {
+        "q": "كيف أضيف صفحة ثانية؟",
+        "a": "انقر على زر + في شريط الصفحات أسفل منطقة اللوحة."
+      },
+      "multiLanguage": {
+        "q": "كيف أُعِدّ تعدد اللغات؟",
+        "a": "في إعدادات الصفحة، أضف لغات ضمن قسم \"اللغات\". يظهر تبويب لكل لغة فوق اللوحة."
+      },
+      "drawLine": {
+        "q": "كيف أرسم خطًا أو سهمًا؟",
+        "a": "انقر على أداة الخط أو السهم أو الرسم في شريط الأدوات — تظهر شارة زرقاء. ثم اسحب على اللوحة لوضع العنصر."
+      },
+      "tableOfContents": {
+        "q": "كيف أُنشئ جدول محتويات؟",
+        "a": "أضف عنصر \"جدول المحتويات\"، ثم اضبط مستوى العنوان على عناصرك النصية. انقر على \"تحديث جدول المحتويات\" في لوحة الفحص."
+      },
+      "addressForm": {
+        "q": "كيف أُدرج نموذج عنوان؟",
+        "a": "انقر على \"إدراج كتلة نموذج\" أسفل شريط الأدوات الأيسر واختر كتلة العنوان."
+      }
+    }
+  },
+  "export": {
+    "ariaLabel": "تصدير التصميم",
+    "title": "تصدير",
+    "close": "إغلاق",
+    "groups": {
+      "Documents": "مستندات",
+      "Data": "بيانات",
+      "Images": "صور",
+      "Text": "نص"
+    },
+    "formats": {
+      "pdf": {
+        "label": "PDF",
+        "description": "مستند دقيق بكسليًا عبر محرك العرض الخلفي"
+      },
+      "word": {
+        "label": "Word (.docx)",
+        "description": "مستند Microsoft Word قابل للتحرير"
+      },
+      "odt": {
+        "label": "ODT",
+        "description": "نص OpenDocument (LibreOffice / Google Docs)"
+      },
+      "html": {
+        "label": "HTML",
+        "description": "HTML موضّع مع CSS مضمّن"
+      },
+      "json": {
+        "label": "JSON",
+        "description": "تعريف القالب الكامل (من جانب العميل)"
+      },
+      "xml": {
+        "label": "XML",
+        "description": "بيانات عناصر منظَّمة"
+      },
+      "excel": {
+        "label": "Excel (.xlsx)",
+        "description": "الجداول كأوراق عمل، النص كملخص"
+      },
+      "csv": {
+        "label": "CSV",
+        "description": "مفصول بفواصل، متوافق مع Excel"
+      },
+      "png": {
+        "label": "PNG",
+        "description": "صورة نقطية بدقة 150 نقطة في البوصة عبر SkiaSharp"
+      },
+      "jpeg": {
+        "label": "JPEG",
+        "description": "صورة مضغوطة، حجم ملف أصغر"
+      },
+      "tiff": {
+        "label": "TIFF",
+        "description": "TIFF متعدد الصفحات للطباعة والأرشفة"
+      },
+      "svg": {
+        "label": "SVG",
+        "description": "متجه قابل للتحجيم، متعدد الصفحات كملف zip"
+      },
+      "md": {
+        "label": "Markdown",
+        "description": "نص بترتيب القراءة، جداول GFM"
+      }
+    },
+    "lastUsed": "آخر استخدام",
+    "exportFailed": "فشل التصدير",
+    "checkingAvailability": "جارٍ التحقق من توفر الخادم…",
+    "unavailable": "هذا التنسيق غير متاح على الخادم المتصل.",
+    "done": "تم!",
+    "retry": "إعادة المحاولة",
+    "exportAction": "تصدير",
+    "exportAriaLabel": "تصدير كـ {{label}}",
+    "multiLanguage": {
+      "sectionLabel": "تعدد اللغات",
+      "cardLabel": "جميع اللغات (ZIP)",
+      "cardDescription": "تصدير ملف PDF لكل لغة: {{languages}}",
+      "exportZipAriaLabel": "تصدير جميع اللغات كملف ZIP",
+      "exportZip": "تصدير ZIP"
+    },
+    "signDocx": {
+      "button": "توقيع DOCX…",
+      "tooltip": "تطبيق توقيع رقمي X.509 على ملف DOCX"
+    }
+  },
+  "findReplace": {
+    "ariaLabel": "البحث والاستبدال",
+    "title": "البحث والاستبدال",
+    "close": "إغلاق",
+    "find": "بحث",
+    "findPlaceholderRegex": "تعبير عادي…",
+    "findPlaceholderText": "نص للبحث عنه…",
+    "replaceWith": "الاستبدال بـ",
+    "replacePlaceholder": "نص الاستبدال…",
+    "caseSensitive": "مطابقة حالة الأحرف",
+    "wholeWord": "الكلمة كاملة",
+    "regex": "تعبير عادي",
+    "failed": "فشل البحث والاستبدال",
+    "noMatches": "لم يتم العثور على تطابقات.",
+    "replacedSummary": "تم استبدال {{count}} تكرار في {{elementCount}} عنصر.",
+    "replacedSummary_plural": "تم استبدال {{count}} تكرارات في {{elementCount}} عنصر.",
+    "cancel": "إلغاء",
+    "replaceAll": "استبدال الكل"
+  },
+  "formBlock": {
+    "ariaLabel": "إدراج كتلة نموذج",
+    "title": "إدراج كتلة نموذج",
+    "close": "إغلاق",
+    "fieldLabelsHeading": "تسميات الحقول",
+    "addField": "+ إضافة حقل",
+    "startX": "بداية X (بكسل)",
+    "startY": "بداية Y (بكسل)",
+    "fieldsToInsert": "الحقول المراد إدراجها",
+    "cancel": "إلغاء",
+    "insertBlock": "إدراج الكتلة",
+    "blocks": {
+      "address": {
+        "title": "كتلة العنوان",
+        "description": "العنوان البريدي الكامل: الاسم، الشارع، المدينة، الرمز البريدي، البلد.",
+        "fields": {
+          "name": "الاسم الكامل",
+          "street": "الشارع",
+          "city": "المدينة",
+          "postalCode": "الرمز البريدي",
+          "country": "البلد"
+        }
+      },
+      "contact": {
+        "title": "كتلة الاتصال",
+        "description": "رقم الهاتف والبريد الإلكتروني والموقع الإلكتروني.",
+        "fields": {
+          "phone": "الهاتف",
+          "email": "البريد الإلكتروني",
+          "website": "الموقع الإلكتروني"
+        }
+      },
+      "personal": {
+        "title": "الكتلة الشخصية",
+        "description": "تاريخ الميلاد والجنس والجنسية.",
+        "fields": {
+          "dob": "تاريخ الميلاد",
+          "gender": "الجنس",
+          "nationality": "الجنسية"
+        },
+        "genderOptions": {
+          "male": "ذكر",
+          "female": "أنثى",
+          "nonBinary": "غير ثنائي",
+          "preferNotToSay": "تفضيل عدم الذكر"
+        }
+      },
+      "custom": {
+        "title": "كتلة مخصصة",
+        "description": "اختر عدد الحقول وأدخل تسمياتها.",
+        "fieldPlaceholder": "حقل {{number}}"
+      }
+    }
+  },
+  "signDocxModal": {
+    "ariaLabel": "توقيع DOCX",
+    "title": "توقيع DOCX",
+    "close": "إغلاق",
+    "intro": "طبّق توقيعًا رقميًا X.509 على ملف DOCX باستخدام شهادة PFX/P12 الخاصة بك. سيتم تنزيل الملف الموقّع تلقائيًا.",
+    "docxFile": "ملف DOCX",
+    "chooseDocx": "اختيار ملف DOCX…",
+    "certificate": "شهادة PFX / P12",
+    "chooseCertificate": "اختيار شهادة…",
+    "password": "كلمة مرور الشهادة",
+    "passwordOptional": "(اختياري)",
+    "passwordPlaceholder": "اتركه فارغًا إذا لم يكن للشهادة كلمة مرور",
+    "signingFailed": "فشل التوقيع",
+    "signedAndDownloaded": "تم التوقيع والتنزيل ({{sizeKb}} كيلوبايت)",
+    "cancel": "إلغاء",
+    "signing": "جارٍ التوقيع…",
+    "signAgain": "توقيع مرة أخرى",
+    "signAndDownload": "توقيع وتنزيل"
+  },
+  "tools": {
+    "text": {
+      "label": "نص",
+      "hint": "كتلة نص بسطر واحد"
+    },
+    "qrcode": {
+      "label": "رمز QR",
+      "hint": "كتلة رابط قابل للمسح"
+    },
+    "barcode": {
+      "label": "باركود",
+      "hint": "كود المنتج أو الطلب"
+    },
+    "signature": {
+      "label": "توقيع",
+      "hint": "سطر الموافقة"
+    },
+    "richtext": {
+      "label": "نص منسق",
+      "hint": "نسخة HTML منسقة"
+    },
+    "field": {
+      "label": "حقل نصي",
+      "hint": "إدخال نموذج قابل للتعبئة"
+    },
+    "textarea": {
+      "label": "منطقة نص",
+      "hint": "إدخال نص متعدد الأسطر قابل للتعبئة"
+    },
+    "checkbox": {
+      "label": "خانة اختيار",
+      "hint": "حقل اختيار واحد"
+    },
+    "image": {
+      "label": "صورة",
+      "hint": "عنصر نائب للصورة"
+    },
+    "shape": {
+      "label": "شكل",
+      "hint": "كتلة شكل عام"
+    },
+    "table": {
+      "label": "جدول",
+      "hint": "منطقة محتوى جدولي"
+    },
+    "line": {
+      "label": "خط",
+      "hint": "عنصر فاصل"
+    },
+    "rect": {
+      "label": "مستطيل",
+      "hint": "مستطيل ممتلئ"
+    },
+    "circle": {
+      "label": "دائرة",
+      "hint": "شكل دائري"
+    },
+    "chart": {
+      "label": "مخطط",
+      "hint": "كتلة مخطط بيانات"
+    },
+    "subsection": {
+      "label": "قسم فرعي",
+      "hint": "قسم محتوى متداخل"
+    },
+    "area": {
+      "label": "منطقة",
+      "hint": "حاوية منطقة تخطيط"
+    },
+    "button": {
+      "label": "زر",
+      "hint": "زر إجراء"
+    },
+    "dropdown": {
+      "label": "قائمة منسدلة",
+      "hint": "إدخال تحديد"
+    },
+    "optionlist": {
+      "label": "قائمة خيارات",
+      "hint": "قائمة خيارات"
+    },
+    "radio": {
+      "label": "مجموعة اختيار",
+      "hint": "خيارات اختيار واحد"
+    },
+    "watermark": {
+      "label": "علامة مائية",
+      "hint": "علامة نص أو صورة عامة"
+    },
+    "note": {
+      "label": "ملاحظة",
+      "hint": "تعليق توضيحي على المستند"
+    },
+    "arrow": {
+      "label": "سهم",
+      "hint": "علامة اتجاه"
+    },
+    "draw": {
+      "label": "رسم",
+      "hint": "رسم متجه حر"
+    },
+    "date": {
+      "label": "تاريخ",
+      "hint": "تاريخ ثابت أو ديناميكي"
+    },
+    "highlight": {
+      "label": "تمييز",
+      "hint": "تمييز شفاف"
+    },
+    "checkmark": {
+      "label": "علامة صح",
+      "hint": "علامة صح أو إكس أو نقطة"
+    },
+    "pageboundary": {
+      "label": "بداية/نهاية الصفحة",
+      "hint": "علامة حد الصفحة"
+    },
+    "pagenumber": {
+      "label": "رقم الصفحة",
+      "hint": "عنصر نائب لرقم الصفحة"
+    },
+    "toc": {
+      "label": "جدول المحتويات",
+      "hint": "جدول محتويات يُنشأ تلقائيًا من العناوين"
+    },
+    "link": {
+      "label": "رابط",
+      "hint": "عنصر رابط تشعبي"
+    },
+    "number": {
+      "label": "رقم",
+      "hint": "قيمة رقمية منسقة"
+    },
+    "footnote": {
+      "label": "حاشية سفلية",
+      "hint": "مرجع حاشية سفلية DOCX"
+    },
+    "endnote": {
+      "label": "حاشيةختامية",
+      "hint": "مرجع حاشية ختامية DOCX"
+    },
+    "bookmark": {
+      "label": "إشارة مرجعية",
+      "hint": "مرساة مسمّاة للإحالات المرجعية"
+    },
+    "comment": {
+      "label": "تعليق",
+      "hint": "تعليق هامشي أصلي في Word"
+    },
+    "contentcontrol": {
+      "label": "عنصر تحكم بالمحتوى",
+      "hint": "عنصر تحكم بمحتوى Word منظَّم (SDT)"
+    }
+  },
+  "toolGroups": {
+    "favorites": "المفضلة",
+    "textData": "النص والبيانات",
+    "formsInput": "النماذج والإدخال",
+    "tablesCharts": "الجداول والمخططات",
+    "mediaCodes": "الوسائط والرموز",
+    "shapesLayout": "الأشكال والتخطيط",
+    "documentNavigation": "المستند والتنقل",
+    "wordElements": "عناصر Word",
+    "text": "عناصر نصية",
+    "form": "عناصر النموذج",
+    "visual": "عناصر مرئية",
+    "layout": "الأشكال والتخطيط",
+    "advanced": "عناصر مستند متقدمة",
+    "word": "عناصر Word / DOCX"
+  },
+  "toasts": {
+    "designCloned": "تم استنساخ التصميم بمعرّف جديد",
+    "cloneFailed": "فشل الاستنساخ",
+    "pageExtracted": "تم استخراج الصفحة {{number}}",
+    "extractFailed": "فشل الاستخراج"
+  },
+  "warnings": {
+    "pageRangeNeeded": "يحتاج النطاق المحدد إلى قيمة نطاق صفحات.",
+    "bindingPathNeeded": "يحتاج وضع الربط إلى مسار ربط بيانات.",
+    "dateFormatFallback": "تنسيق التاريخ غير مدعوم؛ يتم استخدام تنسيق ISO.",
+    "dateLocaleFallback": "لغة التاريخ غير مدعومة؛ يتم استخدام الإنجليزية.",
+    "dateTimezoneFallback": "المنطقة الزمنية للتاريخ غير معروفة؛ يتم استخدام UTC.",
+    "dateHistoricalTimezoneFallback": "هذا التاريخ خارج النطاق التاريخي المدعوم لتحويل المناطق الزمنية؛ يتم استخدام UTC.",
+    "dateBindingUnresolved": "ربط التاريخ مفقود أو لا يحتوي على تاريخ ISO صالح.",
+    "dateLayoutOverflow": "محتوى التاريخ يتجاوز حجم الحقل. قم بزيادة عرضه أو ارتفاعه.",
+    "drawPathNeeded": "يحتاج عنصر الرسم إلى بيانات مسار SVG.",
+    "opacityRange": "يجب أن تكون العتامة بين 0 و1."
+  },
+  "placeholders": {
+    "qrCode": "رمز QR",
+    "barcode": "باركود",
+    "signatureLine": "سطر التوقيع",
+    "requiredField": "حقل مطلوب",
+    "required": "مطلوب",
+    "optional": "اختياري",
+    "image": "صورة"
+  },
+  "pagePanel": {
+    "pagesTab": "الصفحات",
+    "moveUp": "نقل الصفحة إلى أعلى",
+    "moveDown": "نقل الصفحة إلى أسفل",
+
+    "pageTitle": "صفحة {{number}}",
+    "duplicatePage": "تكرار الصفحة",
+    "extractPageToJson": "استخراج الصفحة إلى JSON",
+    "deletePage": "حذف الصفحة",
+    "deletePageConfirm": "حذف الصفحة {{number}}؟",
+    "addPage": "إضافة صفحة",
+    "workspaceHorizontalScroll": "التمرير الأفقي لمساحة الصفحة",
+    "navigationHorizontalScroll": "التمرير الأفقي للتنقل بين الصفحات",
+    "scrollLeft": "التمرير إلى اليسار",
+    "scrollRight": "التمرير إلى اليمين"
+  },
+  "inspector": {
+    "documentExport": "المستند والتصدير", "documentExportSummary": "البيانات الوصفية، PDF/A، الحماية …", "wordOutput": "مخرجات Word",
+    "summary": {"noBackground": "بدون خلفية", "noBorder": "بدون إطار"},
+    "pageContext": "الصفحة",
+    "elementContext": "العنصر",
+    "contextView": "عرض الخصائص",
+
+    "imageCrop": "اقتصاص الصورة ونقطة التركيز",
+    "positionLayout": "الموضع والتخطيط",
+    "structureValidation": "البنية والتحقق",
+    "appearance": "المظهر",
+    "visibilityMetadata": "الظهور والبيانات الوصفية",
+    "advancedDocument": "إعدادات المستند المتقدمة",
+    "selectionCount": "تم تحديد {{count}} من العناصر",
+
+    "ariaLabel": "خصائص العنصر",
+    "inspectorTab": "الفحص",
+    "pageSettingsTab": "إعدادات الصفحة",
+    "layersTab": "الطبقات",
+    "propertiesTab": "الخصائص",
+    "elementNamePlaceholder": "اسم العنصر…",
+    "outsideMarginWarning": "العنصر خارج منطقة الأمان الهامشية.",
+    "layerOf": "الطبقة {{current}} من {{total}}",
+    "sendToBack": "إرسال إلى الخلف",
+    "sendBackward": "إرسال للخلف خطوة",
+    "bringForward": "إحضار للأمام خطوة",
+    "bringToFront": "إحضار إلى الأمام",
+    "locked": "مقفل",
+    "editable": "قابل للتحرير",
+    "languageScope": "نطاق اللغة",
+    "positionAppliesToLangOnly": "تطبَّق تعديلات الموضع على {{lang}} فقط",
+    "switchToLangOnlyEditing": "التبديل إلى التحرير الخاص بـ {{lang}} فقط",
+    "positionAppliesToAll": "تطبَّق تعديلات الموضع على جميع تبويبات اللغة",
+    "switchToAllLanguagesEditing": "التبديل إلى تحرير جميع اللغات",
+    "all": "الكل",
+    "x": "X",
+    "y": "Y",
+    "width": "العرض",
+    "height": "الارتفاع",
+    "rotation": "الدوران °",
+    "resetRotation": "إعادة تعيين الدوران",
+    "reset": "إعادة تعيين",
+    "align": "محاذاة",
+    "alignLeftTitle": "محاذاة الحواف اليسرى مع الهامش",
+    "alignHCenterTitle": "محاذاة المراكز الأفقية",
+    "alignRightTitle": "محاذاة الحواف اليمنى مع الهامش",
+    "alignTopTitle": "محاذاة الحواف العلوية مع الهامش",
+    "alignVCenterTitle": "محاذاة المراكز الرأسية",
+    "alignBottomTitle": "محاذاة الحواف السفلية مع الهامش",
+    "distribute": "توزيع",
+    "distributeHorizontally": "توزيع أفقي",
+    "distributeVertically": "توزيع رأسي",
+    "headingLevel": "مستوى العنوان",
+    "headingNone": "بلا (نص أساسي)",
+    "heading1": "عنوان 1",
+    "heading2": "عنوان 2",
+    "heading3": "عنوان 3",
+    "headingTocNote": "تُدرَج العناوين في عنصر جدول المحتويات.",
+    "formValidation": "النموذج والتحقق",
+    "tabIndex": "فهرس التبويب",
+    "tabIndexPlaceholder": "تلقائي",
+    "minLength": "الحد الأدنى للطول",
+    "maxLength": "الحد الأقصى للطول",
+    "lengthPlaceholder": "—",
+    "patternRegex": "النمط (تعبير عادي)",
+    "patternPlaceholder": "مثال: \\d{5}"
+  },
+  "accessibility": {
+    "heading": "إمكانية الوصول", "profile": "ملف PDF ميسّر", "profileNone": "بدون ملف إمكانية وصول",
+    "role": "دور البنية", "selectRole": "اختر دورًا", "decorative": "عنصر زخرفي (تتجاهله التقنيات المساعدة)",
+    "readingOrder": "ترتيب القراءة", "language": "لغة العنصر", "languagePlaceholder": "مثال ar",
+    "parent": "العنصر الأب المنطقي", "noParent": "جذر المستند", "alternateText": "النص البديل", "actualText": "النص البديل الفعلي",
+    "customRole": "دور بنية مخصص", "customRolePlaceholder": "مثال NutrientCallout", "namespaceUri": "معرف URI لمساحة الاسم المصدر", "namespaceUriPlaceholder": "مثال urn:provider:document",
+    "headerScope": "نطاق رأس الجدول", "headerIds": "معرفات الرؤوس المرتبطة", "headerIdsPlaceholder": "header-1, header-2",
+    "useSuggested": "استخدام الدلالات المقترحة", "applySuggestions": "تطبيق الدلالات المقترحة على المستند",
+    "suggestionsApplied": "تم تطبيق دلالات إمكانية الوصول المقترحة.", "elementReady": "لم يتم اكتشاف أخطاء إمكانية وصول لهذا العنصر.",
+    "preflightReady": "نجح فحص PDF/UA.", "preflightErrors": "وجد فحص PDF/UA عدد {{count}} من المشكلات.",
+    "exportBlocked": "عالج أخطاء PDF/UA قبل التصدير.",
+    "scopes": { "None": "بلا", "Row": "صف", "Column": "عمود", "Both": "صف وعمود" },
+    "diagnostics": {
+      "PVADPDFUA002": "عيّن عنوان المستند في بيانات التصدير.", "PVADPDFUA003": "اختر لغة المستند.",
+      "PVADPDFUA004": "التشفير غير مدعوم بعد لتصدير PDF/UA.", "PVADPDFUA005": "عيّن دلالات أو علّم العنصر كزخرفي.",
+      "PVADPDFUA007": "أضف نصًا بديلاً ذا معنى.", "PVADPDFUA009": "اختر نطاق الصف أو العمود لرأس الجدول.",
+      "PVADPDFUA010": "لا يحتوي هذا الرابط أو حقل النموذج على تعليق PDF تفاعلي مدعوم.", "PVADPDFUA011": "معرف رأس جدول مرتبط غير موجود.",
+      "PVADPDFUA013": "العنصر الأب المنطقي المحدد لم يعد موجودًا.", "PVADPDFUA014": "تحتوي البنية المنطقية على حلقة.", "PVADPDFUA015": "استخدم وسم لغة BCP 47 صالحًا.",
+      "PVADPDFUA016": "لا يمكن أن يكون ترتيب القراءة سالبًا.", "PVADPDFUA017": "أضف نص رابط ذا معنى.",
+      "PVADPDFUA018": "أضف تسمية نموذج ميسّرة.", "PVADPDFUA019": "علّم الصف الأول كرأس للجدول.",
+      "PVADPDFUA020": "يتطلب الجدول بنية كاملة للصفوف والخلايا.", "PVADPDFUA021": "اختر دورًا هيكليًا.", "PVADPDFUA022": "تحتاج مجموعة الخيارات إلى خيارين فريدين على الأقل وقيمة محددة واحدة كحد أقصى.", "PVADPDFUA023": "حدد ترتيب قراءة صريحًا لضمان تنقل متوقع بلوحة المفاتيح.", "PVADPDFUA024": "موضع التركيز هذا مخصص أيضًا لعنصر تحكم تفاعلي آخر.",
+      "PVADPDFUA025": "استخدم دورًا مخصصًا مميزًا يتكون من أحرف وأرقام ونقاط وشرطات أو شرطات سفلية.", "PVADPDFUA026": "يرتبط هذا الدور المخصص بأدوار قياسية متعارضة.", "PVADPDFUA027": "استخدم URI مطلقًا لمساحة الاسم مع دور مخصص فقط.", "PVADPDFUA028": "يستخدم هذا الدور المخصص مساحات أسماء مصدر متعارضة."
+    }
+  },
+  "layers": {
+    "allPagesHeaderFooter": "كل الصفحات (رأس/تذييل الصفحة)",
+    "pageHeading": "صفحة {{number}}",
+    "show": "إظهار",
+    "hide": "إخفاء",
+    "lock": "قفل",
+    "unlock": "إلغاء القفل",
+    "noElementsYet": "لا توجد عناصر بعد. أضف عنصرًا من شريط الأدوات.",
+    "noElementsOnPageYet": "لا توجد عناصر في هذه الصفحة بعد.",
+    "shiftClickMultiSelect": "Shift+نقر للتحديد المتعدد",
+    "duplicate": "تكرار"
+  },
+  "contextMenu": {
+    "copy": "نسخ",
+    "duplicate": "تكرار",
+    "paste": "لصق",
+    "unlock": "إلغاء القفل",
+    "lock": "قفل",
+    "show": "إظهار",
+    "hide": "إخفاء",
+    "bringToFront": "إحضار إلى الأمام",
+    "bringForward": "إحضار للأمام خطوة",
+    "sendBackward": "إرسال للخلف خطوة",
+    "sendToBack": "إرسال إلى الخلف",
+    "deleteFromAllLanguagesTitle": "حذف هذا العنصر من جميع تبويبات اللغة",
+    "deleteFromAllLanguages": "الحذف من جميع اللغات",
+    "delete": "حذف",
+    "selectAll": "تحديد الكل"
+  },
+  "mobileOverlay": {
+    "title": "مطلوب جهاز كمبيوتر مكتبي",
+    "body": "المحرر مصمم للشاشات الأكبر. يرجى فتحه على جهاز كمبيوتر مكتبي أو جهاز لوحي."
+  },
+  "projectImport": {
+    "legacyFormat": "يفتح المشروع القديم دون تغيير الملف الأصلي. يؤدي حفظ المشروع إلى تنزيل نسخة جديدة بصيغة PVADP أو PVADS مع إعادة حساب قيم التحقق من السلامة.",
+    "opening": "جارٍ فتح المشروع", "review": "راجع المشروع قبل فتحه", "failed": "تعذر فتح المشروع",
+    "uploading": "جارٍ رفع المشروع", "validating": "جارٍ التحقق من الحزمة", "assets": "جارٍ حفظ الأصول", "applying": "جارٍ تطبيق المشروع",
+    "cancel": "إلغاء", "dismiss": "إغلاق", "openAnyway": "فتح المشروع", "keepCurrent": "الاحتفاظ بالمستند الحالي",
+    "preserved": "يبقى المستند الحالي دون تغيير حتى يتم تطبيق المشروع.", "missingFeature": "ميزة غير متاحة: {{feature}}"
+  },
+  "topbar": {
+    "createVersion": "إنشاء إصدار",
+    "publish": "نشر",
+    "archive": "أرشفة",
+    "autosave": "حفظ تلقائي",
+    "autosaveHint": "حفظ التغييرات تلقائيًا",
+    "save": "حفظ",
+    "retrySave": "إعادة المحاولة",
+    "statusSaved": "تم الحفظ",
+    "statusChanged": "تغييرات غير محفوظة",
+    "statusSaving": "جارٍ الحفظ…",
+
+    "workspaceViews": "طرق عرض العمل",
+    "designView": "التصميم",
+    "codeView": "الشيفرة",
+    "exportWord": "تنزيل Word",
+    "exportingWord": "جارٍ تصدير Word…",
+    "moreFormats": "صيغ تصدير أخرى",
+    "wordExportFailed": "فشل تصدير Word.",
+    "exportPdf": "تصدير PDF",
+    "exportingPdf": "جارٍ تصدير PDF…",
+    "viewChangeFailed": "تعذّر تغيير العرض.",
+    "pdfExportFailed": "فشل تصدير PDF.",
+
+    "openProject": "فتح مشروع PVADP",
+    "saveProject": "حفظ مشروع PVADP",
+    "projectOpened": "تم فتح مشروع PVADP.",
+    "projectOpenedWithWarnings": "راجع هذا المشروع قبل تحريره. {{details}}",
+    "projectSaved": "تم حفظ مشروع PVADP.",
+    "projectOpenFailed": "تعذر فتح مشروع PVADP.",
+    "projectSaveFailed": "تعذر حفظ مشروع PVADP.",
+    "projectHasNoPages": "لا يحتوي مشروع PVADP على صفحات.",
+    "backToGallery": "العودة إلى المعرض",
+    "backToDesign": "العودة إلى التصميم",
+    "kicker": "مصمم الواجهة",
+    "designActions": "إجراءات التصميم",
+    "cloneDesign": "استنساخ التصميم",
+    "renameLabel": "اسم المستند",
+    "renameAction": "إعادة تسمية {{name}}",
+    "renameHint": "إعادة تسمية المستند",
+    "renameValidation": "أدخل اسم مستند يتراوح بين 1 و200 حرف.",
+    "pageDimensions": "{{width}} × {{height}} بكسل",
+    "undo": "تراجع (⌘Z)",
+    "redo": "إعادة (⌘⇧Z)",
+    "pageSettingsPending": "إعدادات الصفحة — لم يتم تصدير التغييرات بعد",
+    "pageSettings": "إعدادات الصفحة",
+    "findReplace": "البحث والاستبدال",
+    "exportCode": "تصدير الكود (JSON / C#)",
+    "outputModeTitle": "وضع الإخراج: يؤثر في العناصر المعروضة في شريط الأدوات",
+    "pdf": "PDF",
+    "word": "Word",
+    "help": "مساعدة (F1)",
+    "preview": "معاينة"
+  },
+  "toolPanel": {
+    "emptyFavorites": "استخدم النجمة بجانب العنصر لإضافته هنا.",
+    "noMatchingFavorites": "لا توجد مفضلات تطابق البحث أو وضع المستند.",
+    "addElements": "إضافة عناصر",
+    "libraryMode": "وضع مكتبة المصمم",
+    "elements": "العناصر",
+    "content": "المحتوى",
+    "searchElements": "البحث عن عناصر",
+    "addFavorite": "إضافة إلى المفضلة",
+    "removeFavorite": "إزالة من المفضلة",
+    "favoriteSaveFailed": "تعذر حفظ المفضلة. تمت استعادة التحديد السابق.",
+    "noElements": "لا توجد عناصر مطابقة",
+    "loadingFavorites": "جارٍ تحميل المفضلة…",
+    "offlineFavorites": "غير متصل: يتم عرض آخر مفضلة محفوظة.",
+    "wordOnlyWarning": "بعض العناصر على اللوحة خاصة بـ Word فقط ولن تُعرض في تصدير PDF.",
+    "insertFormBlockTitle": "إدراج مجموعة جاهزة من حقول النموذج (عنوان، اتصال، إلخ)",
+    "insertFormBlock": "إدراج كتلة نموذج",
+    "layers": "الطبقات"
+  },
+  "contentLibrary": {
+    "clearSearch": "مسح البحث", "resetAll": "إعادة تعيين الكل", "removeAllFilters": "إزالة كل عوامل التصفية", "removeFilter": "إزالة عامل التصفية «{{name}}»", "recent": "المستخدمة مؤخرًا", "details": "التفاصيل", "dragHint": "اسحب للوضع على الصفحة · انقر لعرض التفاصيل", "scaledBlock": "تم تصغير الكتلة إلى {{percent}} %.", "newPageGhost": "صفحة جديدة بعد الصفحة {{page}}",
+    "results": "{{count}} نتائج", "results_one": "{{count}} نتيجة", "results_other": "{{count}} نتائج", "hiddenByFilters": "{{count}} نتائج أخرى مخفية بواسطة عوامل التصفية.", "hiddenByFilters_one": "{{count}} نتيجة أخرى مخفية بواسطة عوامل التصفية.", "hiddenByFilters_other": "{{count}} نتائج أخرى مخفية بواسطة عوامل التصفية.", "pages": "{{count}} صفحات", "pages_one": "{{count}} صفحة", "pages_other": "{{count}} صفحات",
+    "view": { "label": "العرض", "tiles": "مربعات", "list": "قائمة" }, "kindFilter": { "label": "النوع", "all": "الكل", "block": "كتل", "pageKit": "صفحات" },
+    "filter": { "open": "تصفية", "activeLabel": "تصفية ({{count}} نشطة)", "category": "الفئة", "properties": "الخصائص", "reset": "إعادة تعيين", "show": "عرض {{count}}" },
+    "properties": { "dataFields": "مع حقول بيانات", "formFields": "حقول نموذج قابلة للتعبئة", "wordComplete": "كامل في Word" },
+    "formats": { "a4Portrait": "A4 عمودي", "a4Landscape": "A4 أفقي", "a5Portrait": "A5 عمودي", "widescreen": "16:9", "custom": "{{width}} × {{height}} px" },
+    "meta": { "texts": "{{count}} نصوص", "texts_one": "{{count}} نص", "texts_other": "{{count}} نصوص", "fields": "{{count}} حقول", "fields_one": "{{count}} حقل", "fields_other": "{{count}} حقول", "signatures": "{{count}} توقيعات", "signatures_one": "{{count}} توقيع", "signatures_other": "{{count}} توقيعات", "dataFields": "{{count}} حقول بيانات", "dataFields_one": "{{count}} حقل بيانات", "dataFields_other": "{{count}} حقول بيانات", "table": "جدول {{columns}} × {{rows}}", "chart": "مخطط", "customFields": "حقول حسب اختيارك" },
+    "word": { "native": "كامل", "simplified": "مبسط", "placeholder": "كإشارة فقط", "marker": "يبسّط Word هذا المحتوى" },
+    "detail": { "size": "الحجم", "format": "التنسيق", "contains": "يحتوي على", "data": "البيانات", "placement": "إدراج", "auto": "تلقائي", "center": "منتصف الصفحة", "atTop": "أعلى الصفحة {{page}}", "below": "أسفل «{{name}}» في الصفحة {{page}}", "inCenter": "في منتصف الصفحة {{page}}", "scaledDown": "يُصغَّر إلى {{percent}} % ليتسع بين الهوامش.", "full": "لا توجد مساحة كافية في الصفحة {{page}}.", "newPage": "في صفحة جديدة", "centerAnyway": "التوسيط على أي حال", "afterPage": "يُدرج بعد الصفحة {{page}}." },
+    "search": "البحث في المحتوى", "categoriesLabel": "فئات المحتوى",
+    "categories": { "all": "الكل", "forms": "النماذج", "invoices": "الفواتير", "books": "الكتب", "certificates": "الشهادات", "presentations": "العروض", "reports": "التقارير" },
+    "kinds": { "block": "كتلة", "pageKit": "حزمة صفحات" }, "preview": "معاينة المحتوى", "insert": "إدراج المحتوى", "close": "إغلاق المعاينة", "cancel": "إلغاء", "empty": "لا يوجد محتوى مطابق", "inserted": "تم إدراج المحتوى", "insertFailed": "تعذر إدراج المحتوى.", "scaled": "تم ملاءمة حزمة الصفحات لهذا المستند بنسبة {{percent}}٪.", "scalingNote": "ستتم ملاءمة هذه الحزمة بشكل متناسب مع حجم الصفحة الحالي.", "fieldLabels": "تسميات الحقول", "fieldNumber": "الحقل {{number}}", "removeField": "إزالة الحقل", "addField": "إضافة حقل", "newField": "الحقل {{number}}",
+    "items": {
+      "address": { "title": "كتلة العنوان" }, "contact": { "title": "كتلة الاتصال" }, "personal": { "title": "البيانات الشخصية" }, "customFields": { "title": "حقول مخصصة" }, "formPage": { "title": "نموذج كامل" },
+      "invoiceHeader": { "title": "رأس الفاتورة" }, "customerDetails": { "title": "بيانات العميل" }, "invoiceItems": { "title": "بنود الفاتورة" }, "invoiceTotals": { "title": "إجماليات الفاتورة" }, "invoicePage": { "title": "فاتورة كاملة" },
+      "chapterHeading": { "title": "عنوان الفصل" }, "bodySection": { "title": "قسم النص" }, "bibliographyPage": { "title": "صفحة المراجع" }, "bookKit": { "title": "كتاب متعدد الصفحات" },
+      "certificateRecipient": { "title": "مستلم الشهادة" }, "signatureRow": { "title": "صف التوقيعات" }, "certificatePage": { "title": "شهادة كاملة" },
+      "titleSlide": { "title": "شريحة العنوان" }, "contentSlideBlock": { "title": "شريحة المحتوى" }, "chartSlideBlock": { "title": "شريحة المخطط" }, "slideDeck": { "title": "عرض تقديمي" },
+      "reportHeader": { "title": "رأس التقرير" }, "kpiSection": { "title": "قسم مؤشرات الأداء" }, "reportChart": { "title": "مخطط التقرير" }, "reportPage": { "title": "تقرير مؤشرات أداء كامل" }, "reportKit": { "title": "تقرير متعدد الصفحات" },
+      "addressDescription": "حقول الاسم والعنوان البريدي.", "contactDescription": "حقول الهاتف والبريد الإلكتروني والموقع.", "personalDescription": "حقول شائعة للمعلومات الشخصية.", "customFieldsDescription": "تكوين قائمة حقول خاصة وإدراجها.", "formPageDescription": "صفحة كاملة لنموذج طلب وظيفة.",
+      "invoiceHeaderDescription": "عنوان الفاتورة ورقمها وتاريخها.", "customerDetailsDescription": "مستلم الفاتورة وعنوانه.", "invoiceItemsDescription": "جدول قابل للتحرير لبنود الفاتورة.", "invoiceTotalsDescription": "ملخص المجموع الفرعي والضريبة والإجمالي.", "invoicePageDescription": "صفحة فاتورة احترافية كاملة.",
+      "chapterHeadingDescription": "تنسيق رقم الفصل وعنوانه.", "bodySectionDescription": "قسم نص منسق للمحتوى الطويل.", "bibliographyPageDescription": "صفحة مراجع منسقة.", "bookKitDescription": "هيكل كتاب كامل من عشر صفحات.",
+      "certificateRecipientDescription": "اسم المستلم ونص التكريم.", "signatureRowDescription": "منطقتان لتوقيعات الاعتماد.", "certificatePageDescription": "صفحة كاملة لشهادة دورة.",
+      "titleSlideDescription": "صفحة عنوان العرض وعنوانه الفرعي.", "contentSlideBlockDescription": "عنوان الشريحة والنقاط الرئيسية.", "chartSlideBlockDescription": "عنوان ومخطط قابل للتحرير.", "slideDeckDescription": "حزمة عرض تقديمي قابلة لإعادة الاستخدام.",
+      "reportHeaderDescription": "عنوان التقرير وفترته.", "kpiSectionDescription": "ثلاثة مؤشرات أداء مرتبطة.", "reportChartDescription": "مخطط اتجاه قابل للتحرير للتقارير.", "reportPageDescription": "صفحة تقرير لوحة معلومات كاملة.", "reportKitDescription": "صفحات لتقارير الأداء والمالية والمشاريع."
+    }
+  },
+  "statusBar": {
+    "pageOfTotal": "الصفحة {{current}} من {{total}}",
+    "presentation": "عرض تقديمي {{ratio}}",
+    "squareFormat": "تنسيق مربع",
+    "square": "مربع"
+  },
+  "canvasStage": {
+    "horizontalRuler": "مسطرة أفقية بوحدة {{unit}}، عرض الصفحة {{extent}}",
+    "verticalRuler": "مسطرة عمودية بوحدة {{unit}}، ارتفاع الصفحة {{extent}}",
+
+    "fitPage": "ملاءمة الصفحة",
+    "ariaLabel": "لوحة المستند",
+    "pageOfTotal": "صفحة {{current}} / {{total}}",
+    "pageDimensions": "{{width}} × {{height}} بكسل",
+    "customSize": "مخصص",
+    "zoomOut": "تصغير (⌘−)",
+    "zoomIn": "تكبير (⌘+)",
+    "drawingLine": "جارٍ رسم خط",
+    "drawingArrow": "جارٍ رسم سهم",
+    "freehandDrawing": "رسم حر",
+    "drawInstructions": "— انقر واسحب على اللوحة",
+    "cancelHint": "للإلغاء",
+    "headerGuide": "رأس الصفحة",
+    "footerGuide": "تذييل الصفحة",
+    "watermarkAlt": "علامة مائية"
+  },
+  "emptyState": {
+    "title": "ابدأ بعنصر",
+    "body": "اسحب أداة من اليسار إلى صفحة PDF، أو انقر على أداة لإضافتها تلقائيًا."
+  },
+  "pageSettings": {
+    "scope": {
+      "heading": "تخطيط الصفحة",
+      "thisPage": "هذه الصفحة",
+      "overrideBadge": "مخصص",
+      "defaultBadge": "إعداد المستند",
+      "applyAll": "تطبيق على كل الصفحات",
+      "reset": "إعادة تعيين إلى إعداد المستند",
+      "overflowWarning": "يمتد {{count}} عنصر خارج هذه الصفحة وقد يتم قصه."
+    },
+    "paper": {
+      "heading": "الورق",
+      "size": "الحجم",
+      "customOption": "مخصص",
+      "unit": "الوحدة",
+      "units": {
+        "px": "بكسل",
+        "pt": "نقطة",
+        "mm": "مم",
+        "cm": "سم",
+        "in": "بوصة"
+      },
+      "width": "العرض ({{unit}})",
+      "height": "الارتفاع ({{unit}})",
+      "portrait": "عمودي",
+      "landscape": "أفقي"
+    },
+    "background": {
+      "heading": "الخلفية",
+      "color": "اللون",
+      "fit": "الملاءمة",
+      "fitOptions": {
+        "cover": "تغطية",
+        "contain": "احتواء",
+        "fill": "تمدد",
+        "tile": "تجانب"
+      },
+      "imageUrl": "رابط الصورة",
+      "imageUrlPlaceholder": "https://…",
+      "removeImage": "إزالة الصورة"
+    },
+    "margins": {
+      "heading": "الهوامش",
+      "unlinkMargins": "فصل الهوامش",
+      "linkMargins": "ربط الهوامش",
+      "presets": {
+        "none": "بلا",
+        "narrow": "ضيق",
+        "normal": "عادي",
+        "wide": "واسع"
+      },
+      "sideLabel": "{{side}} ({{unit}})",
+      "sides": {
+        "top": "أعلى",
+        "right": "يمين",
+        "bottom": "أسفل",
+        "left": "يسار"
+      }
+    },
+    "workspace": {
+      "heading": "مساحة العمل",
+      "showGrid": "إظهار الشبكة",
+      "snapToGrid": "الالتصاق بالشبكة",
+      "gridSize": "حجم الشبكة (بكسل)",
+      "showMarginGuide": "إظهار دليل الهامش",
+      "showSafeAreaGuide": "إظهار دليل المنطقة الآمنة"
+    },
+    "headerFooter": {
+      "heading": "الرأس والتذييل",
+      "enableHeader": "تفعيل الرأس",
+      "headerHeight": "ارتفاع الرأس (بكسل)",
+      "headerFirstPageDifferent": "رأس مختلف في الصفحة الأولى",
+      "headerOddEvenDifferent": "رأس مختلف في الصفحات الفردية/الزوجية",
+      "insertIntoHeader": "إدراج في الرأس",
+      "enableFooter": "تفعيل التذييل",
+      "footerHeight": "ارتفاع التذييل (بكسل)",
+      "footerFirstPageDifferent": "تذييل مختلف في الصفحة الأولى",
+      "footerOddEvenDifferent": "تذييل مختلف في الصفحات الفردية/الزوجية",
+      "insertIntoFooter": "إدراج في التذييل",
+      "insertText": "نص",
+      "insertPageNumber": "رقم الصفحة",
+      "insertDate": "تاريخ",
+      "insertLogo": "شعار"
+    },
+    "bleed": {
+      "heading": "منطقة القص",
+      "bleedSize": "حجم منطقة القص (بكسل) — 0 = إيقاف",
+      "bleedNote": "يوضّح خط القص الأحمر مكان قص الورق. مدّد عناصر الخلفية حتى حافة الصفحة.",
+      "showCropMarks": "إظهار علامات القص"
+    },
+    "watermark": {
+      "heading": "علامة مائية عامة",
+      "enable": "تفعيل العلامة المائية",
+      "modeText": "نص",
+      "modeImageUrl": "رابط الصورة",
+      "textPlaceholder": "مثال: مسودة",
+      "urlPlaceholder": "https://...",
+      "opacity": "العتامة (0–1)",
+      "rotation": "الدوران (°)",
+      "fontSize": "حجم الخط (بكسل)",
+      "color": "اللون",
+      "pageScope": "نطاق الصفحات",
+      "scopeAll": "كل الصفحات",
+      "scopeFirst": "الصفحة الأولى فقط",
+      "scopeOdd": "الصفحات الفردية",
+      "scopeEven": "الصفحات الزوجية",
+      "scopeRange": "نطاق الصفحات",
+      "pageRange": "نطاق الصفحات (مثل 2-5)",
+      "pageRangePlaceholder": "مثال: 2-5"
+    },
+    "pageNumbering": {
+      "heading": "ترقيم الصفحات",
+      "enable": "تفعيل أرقام الصفحات",
+      "format": "التنسيق",
+      "formatPageOfTotal": "صفحة X من Y",
+      "formatCurrent": "رقم الصفحة فقط",
+      "formatTotal": "إجمالي الصفحات فقط",
+      "formatRoman": "أرقام رومانية",
+      "formatAlphabetic": "أبجدي",
+      "startAt": "البدء من",
+      "prefix": "بادئة",
+      "prefixPlaceholder": "مثال: صفحة ",
+      "suffix": "لاحقة",
+      "suffixPlaceholder": "مثال:  | مسودة",
+      "showOnFirstPage": "إظهار في الصفحة الأولى",
+      "placement": "الموضع",
+      "placements": {
+        "top-left": "أعلى اليسار",
+        "top-center": "أعلى الوسط",
+        "top-right": "أعلى اليمين",
+        "bottom-left": "أسفل اليسار",
+        "bottom-center": "أسفل الوسط",
+        "bottom-right": "أسفل اليمين"
+      },
+      "placeOnCanvas": "وضع على اللوحة"
+    },
+    "exportMetadata": {
+      "heading": "بيانات تعريف التصدير",
+      "fields": {
+        "title": "العنوان",
+        "author": "المؤلف",
+        "subject": "الموضوع",
+        "keywords": "الكلمات المفتاحية"
+      },
+      "keywordsPlaceholder": "مفصولة بفواصل"
+    },
+    "exportDefaults": {
+      "heading": "إعدادات التصدير الافتراضية",
+      "pdfQuality": "جودة PDF",
+      "qualityScreen": "الشاشة (72 dpi)",
+      "qualityEbook": "الكتاب الإلكتروني (150 dpi)",
+      "qualityPrinter": "الطابعة (300 dpi)",
+      "qualityPrepress": "ما قبل الطباعة (400 dpi)",
+      "embedFonts": "تضمين الخطوط",
+      "compressImages": "ضغط الصور",
+      "accessibilityTagged": "إمكانية الوصول (PDF موسوم)"
+    },
+    "pagination": {
+      "heading": "التقسيم إلى صفحات",
+      "pageBreaks": "فواصل الصفحات",
+      "breaksAutomatic": "تلقائي",
+      "breaksManual": "يدوي فقط (عناصر حدود الصفحة)",
+      "sectionStart": "بداية القسم",
+      "sectionContinue": "المتابعة في نفس الصفحة",
+      "sectionNewPage": "البدء في صفحة جديدة",
+      "sectionOddPage": "البدء في صفحة فردية",
+      "sectionEvenPage": "البدء في صفحة زوجية",
+      "repeatTableHeader": "تكرار رأس الجدول في كل صفحة",
+      "keepWithNext": "إبقاء العناوين مع المحتوى التالي",
+      "orphanLines": "الأسطر اليتيمة (الحد الأدنى)",
+      "widowLines": "الأسطر الأرملة (الحد الأدنى)"
+    },
+    "trackChanges": {
+      "heading": "تتبع التغييرات",
+      "enable": "تفعيل تتبع المراجعات في تصدير DOCX"
+    },
+    "protection": {
+      "heading": "حماية المستند",
+      "enable": "تفعيل الحماية",
+      "restrictionMode": "وضع التقييد",
+      "modeReadOnly": "للقراءة فقط",
+      "modeComments": "التعليقات فقط",
+      "modeTrackedChanges": "التغييرات المتتبعة فقط",
+      "modeFormFields": "حقول النموذج فقط",
+      "passwordHash": "تجزئة كلمة المرور (اختياري)",
+      "passwordHashPlaceholder": "اتركه فارغًا لعدم وجود كلمة مرور"
+    },
+    "compliance": {
+      "heading": "أرشفة PDF",
+      "profile": "ملف التوافق",
+      "none": "PDF قياسي",
+      "description": "يقوم PDF/A-2b بتضمين الخطوط والبيانات الوصفية وملف إخراج RGB. يمنع المحتوى غير المدعوم التصدير بدلاً من إصدار ادعاء توافق غير صحيح.",
+      "encryptionDisabled": "التشفير غير متاح لأن ملفات PDF/A يجب أن تبقى غير مشفرة."
+    },
+    "encryption": {
+      "heading": "تشفير PDF",
+      "enable": "تشفير PDF بكلمة مرور",
+      "userPassword": "كلمة مرور المستخدم (للفتح)",
+      "userPasswordPlaceholder": "اتركه فارغًا للفتح دون طلب",
+      "ownerPassword": "كلمة مرور المالك (الأذونات)",
+      "ownerPasswordPlaceholder": "تُستخدم كلمة مرور المستخدم افتراضيًا",
+      "ownerPasswordRequired": "يلزم استخدام كلمة مرور مالك منفصلة عند تقييد الأذونات.",
+      "passwordStrength": {
+        "label": "قوة كلمة المرور",
+        "weak": "ضعيفة",
+        "fair": "متوسطة",
+        "strong": "قوية",
+        "useMoreCharacters": "استخدم 16 حرفًا على الأقل.",
+        "mixCharacters": "امزج بين الحروف والأرقام والرموز."
+      },
+      "algorithm": "الخوارزمية",
+      "algorithmAes256": "AES 256-بت (موصى به)",
+      "algorithmRc4": "RC4 128-بت (قديم)",
+      "algorithmAes128": "AES 128-بت (للتوافق)",
+      "permissionsHeading": "الأذونات",
+      "permissions": {
+        "print": "الطباعة",
+        "copy": "النسخ / استخراج النص",
+        "modify": "تعديل المحتوى",
+        "annotate": "التعليق التوضيحي وملء النماذج",
+        "fillForms": "ملء حقول النموذج فقط",
+        "extractAccessibility": "الاستخراج لإمكانية الوصول",
+        "assemble": "التجميع (إدراج/تدوير/حذف الصفحات)",
+        "printHighResolution": "طباعة عالية الدقة"
+      }
+    },
+    "customProperties": {
+      "heading": "خصائص مخصصة",
+      "namePlaceholder": "الاسم",
+      "valuePlaceholder": "القيمة",
+      "typeText": "نص",
+      "typeNumber": "رقم",
+      "typeBoolean": "منطقي",
+      "typeDate": "تاريخ",
+      "remove": "إزالة",
+      "addProperty": "إضافة خاصية"
+    },
+    "languages": {
+      "heading": "اللغات",
+      "systemLanguage": "لغة النظام:",
+      "systemLanguageNote": "(يتم اكتشافها تلقائيًا وتُستخدم كبديل)",
+      "chooseLanguages": "اختيار اللغات",
+      "selectedCount": "تم اختيار {{count}} لغة",
+      "selectedCount_plural": "تم اختيار {{count}} لغات",
+      "selectedLanguages": "اللغات المختارة",
+      "noneSelected": "لم يتم اختيار أي لغة",
+      "removeLanguage": "إزالة {{language}}"
+    },
+    "namedStyles": {
+      "heading": "الأنماط المسمّاة",
+      "idPlaceholder": "المعرّف",
+      "displayNamePlaceholder": "اسم العرض",
+      "typeParagraph": "فقرة",
+      "typeCharacter": "حرف",
+      "typeList": "قائمة",
+      "typeTable": "جدول",
+      "remove": "إزالة",
+      "basedOnPlaceholder": "مبني على (معرّف)",
+      "nextStylePlaceholder": "النمط التالي (معرّف)",
+      "addStyle": "إضافة نمط"
+    },
+    "reset": "إعادة التعيين إلى الافتراضي"
+  },
+  "elementInspector": {
+    "toc": {
+      "heading": "جدول المحتويات",
+      "title": "العنوان",
+      "titlePlaceholder": "جدول المحتويات",
+      "minLevel": "الحد الأدنى للمستوى",
+      "maxLevel": "الحد الأقصى للمستوى",
+      "showPageNumbers": "إظهار أرقام الصفحات",
+      "showLeaderDots": "إظهار نقاط التوجيه",
+      "noHeadingsWarning": "لم يتم العثور على عناصر عناوين. حدد عنصرًا نصيًا واضبط مستوى العنوان في لوحة الفحص.",
+      "entriesSummary": "{{count}} إدخال (H{{min}}–H{{max}}) عبر {{pages}} صفحة",
+      "entriesSummary_plural": "{{count}} إدخالات (H{{min}}–H{{max}}) عبر {{pages}} صفحات",
+      "lastUpdated": "· آخر تحديث: {{count}} إدخالات",
+      "assignHeadingLevelsFirst": "قم أولًا بتعيين مستويات العناوين للعناصر النصية",
+      "rebuildTocTitle": "فحص كل الصفحات وإعادة بناء قائمة جدول المحتويات",
+      "updateToc": "تحديث جدول المحتويات"
+    },
+    "content": {
+      "heading": "المحتوى",
+      "placeholder": "محتوى نصي أو {{KEY}}",
+      "globalBadge": "عام",
+      "insertGlobalPropertyTitle": "إدراج {{tag}} — خاصية عامة",
+      "ownBadge": "خاص · {{lang}}",
+      "insertOwnPropertyTitle": "إدراج {{tag}} — خاصية خاصة بـ {{lang}}"
+    },
+    "imageAnalysisGlyphs": {
+      "heading": "رموز تحليل الصورة",
+      "unknownMethod": "غير معروف"
+    },
+    "richtext": {
+      "htmlContent": "محتوى HTML",
+      "htmlPlaceholder": "<p>نصك <strong>المنسّق</strong> هنا</p>"
+    },
+    "field": {
+      "fieldLabel": "تسمية الحقل",
+      "fieldLabelPlaceholder": "نص التسمية أو {{key}}",
+      "localizedValuesHint": "استخدم {{key}} للقيم المترجمة",
+      "fieldName": "اسم الحقل",
+      "fillBackground": "تعبئة الخلفية"
+    },
+    "common": {
+      "fontSize": "حجم الخط",
+      "textColor": "لون النص",
+      "color": "اللون"
+    },
+    "textarea": {
+      "fieldLabel": "تسمية الحقل",
+      "fieldLabelPlaceholder": "نص التسمية أو {{key}}",
+      "localizedValuesHint": "استخدم {{key}} للقيم المترجمة",
+      "fieldName": "اسم الحقل",
+      "placeholderText": "نص العنصر النائب",
+      "fillBackground": "تعبئة الخلفية"
+    },
+    "checkbox": {
+      "label": "تسمية خانة الاختيار",
+      "labelPlaceholder": "تسمية أو {{key}}",
+      "localizedValuesHint": "استخدم {{key}} للقيم المترجمة",
+      "fieldName": "اسم الحقل"
+    },
+    "button": {
+      "label": "التسمية",
+      "actionType": "نوع الإجراء",
+      "actionNone": "— بلا —",
+      "actionOpenUrl": "فتح رابط",
+      "actionGoToPage": "الانتقال إلى صفحة",
+      "actionSubmitForm": "إرسال النموذج",
+      "actionResetForm": "إعادة تعيين النموذج",
+      "url": "الرابط",
+      "urlPlaceholder": "https://example.com",
+      "pageNumber": "رقم الصفحة",
+      "background": "الخلفية",
+      "radius": "نصف القطر"
+    },
+    "dropdown": {
+      "options": "خيارات (واحد في كل سطر)",
+      "optionsPlaceholder": "خيار 1\nخيار 2\nخيار 3",
+      "multiSelect": "تحديد متعدد"
+    },
+    "optionlist": {
+      "listStyle": "نمط القائمة",
+      "styleBulletDisc": "• نقطة (قرص)",
+      "styleCircle": "○ دائرة",
+      "styleSquare": "▪ مربع",
+      "styleDash": "– شرطة",
+      "styleAsterisk": "* نجمة",
+      "styleNone": "بلا علامة",
+      "styleDecimal": "1. عشري",
+      "styleLowerAlpha": "a. أبجدي صغير",
+      "styleUpperAlpha": "A. أبجدي كبير",
+      "styleLowerRoman": "i. روماني صغير",
+      "styleUpperRoman": "I. روماني كبير",
+      "items": "عناصر (واحد في كل سطر)",
+      "itemsPlaceholder": "عنصر 1\nعنصر 2\nعنصر 3"
+    },
+    "radio": {
+      "options": "خيارات",
+      "optionPlaceholder": "خيار {{number}}",
+      "removeOption": "إزالة الخيار",
+      "addOption": "+ إضافة خيار"
+    },
+    "checkmark": {
+      "label": "التسمية",
+      "labelPlaceholder": "تسمية أو {{key}}",
+      "localizedValuesHint": "استخدم {{key}} للقيم المترجمة",
+      "state": "الحالة",
+      "stateChecked": "محدد",
+      "stateCross": "علامة إكس",
+      "stateDot": "نقطة",
+      "stateEmpty": "فارغ",
+      "markColor": "لون العلامة",
+      "stroke": "سُمك الخط"
+    },
+    "watermark": {
+      "mode": "الوضع",
+      "modeText": "نص",
+      "modeImage": "صورة",
+      "imageUrl": "رابط الصورة",
+      "text": "نص",
+      "color": "اللون",
+      "opacity": "العتامة",
+      "rotation": "الدوران",
+      "scale": "المقياس",
+      "pageScope": "نطاق الصفحات",
+      "scopeAll": "كل الصفحات",
+      "scopeCurrent": "الصفحة الحالية",
+      "scopeFirst": "الصفحة الأولى فقط",
+      "scopeLast": "الصفحة الأخيرة فقط",
+      "scopeRange": "النطاق المحدد",
+      "pageRange": "نطاق الصفحات",
+      "pageRangePlaceholder": "1-3, 5"
+    },
+    "note": {
+      "title": "العنوان",
+      "body": "النص",
+      "author": "المؤلف",
+      "noteColor": "لون الملاحظة",
+      "collapsed": "ملاحظة مطوية"
+    },
+    "date": {
+      "mode": "الوضع",
+      "modeStatic": "تاريخ ثابت",
+      "modeRender": "تاريخ العرض",
+      "modeBinding": "ربط البيانات",
+      "staticValue": "قيمة ثابتة / احتياطية",
+      "locale": "المنطقة المحلية",
+      "timezone": "المنطقة الزمنية",
+      "format": "التنسيق",
+      "color": "اللون"
+    },
+    "pagenumber": {
+      "format": "التنسيق",
+      "formatCurrent": "الصفحة الحالية",
+      "formatTotal": "إجمالي الصفحات",
+      "formatPageOfTotal": "صفحة X من Y",
+      "formatRoman": "روماني",
+      "formatAlphabetic": "أبجدي",
+      "start": "البداية",
+      "pageScope": "نطاق الصفحات",
+      "scopeAll": "الكل",
+      "scopeCurrent": "الحالية",
+      "scopeFirst": "الأولى",
+      "scopeLast": "الأخيرة",
+      "scopeOdd": "فردية",
+      "scopeEven": "زوجية",
+      "scopeRange": "نطاق",
+      "pageRange": "نطاق الصفحات",
+      "pageRangePlaceholder": "1-3, 5",
+      "prefix": "بادئة",
+      "suffix": "لاحقة"
+    },
+    "arrow": {
+      "direction": "الاتجاه",
+      "directions": {
+        "up": "أعلى",
+        "down": "أسفل",
+        "left": "يسار",
+        "right": "يمين"
+      },
+      "rotation": "الدوران (°)",
+      "arrowMode": "وضع السهم",
+      "modeStraight": "مستقيم",
+      "modeElbow": "زاوية",
+      "modeCurved": "منحنٍ",
+      "startHead": "رأس البداية",
+      "endHead": "رأس النهاية",
+      "markerNone": "بلا",
+      "markerFilled": "▶ ممتلئ",
+      "markerOpen": "▷ مفتوح",
+      "markerDot": "● نقطة",
+      "markerDiamond": "◆ معين",
+      "markerSquare": "■ مربع",
+      "markerCircle": "○ دائرة",
+      "color": "اللون",
+      "stroke": "السُمك",
+      "dashStyle": "نمط الشرطات",
+      "dashSolid": "متصل",
+      "dashDashed": "متقطع",
+      "dashDotted": "منقّط"
+    },
+    "typography": {
+      "heading": "الطباعة",
+      "fontFamily": "عائلة الخط",
+      "language": "اللغة",
+      "languageNone": "(بلا)",
+      "languages": {
+        "en": "الإنجليزية",
+        "de": "الألمانية",
+        "fr": "الفرنسية",
+        "es": "الإسبانية",
+        "it": "الإيطالية",
+        "pt": "البرتغالية",
+        "ru": "الروسية",
+        "el": "اليونانية",
+        "ar": "العربية (RTL)",
+        "zh-CN": "الصينية (المبسطة)",
+        "zh-TW": "الصينية (التقليدية)",
+        "ja": "اليابانية",
+        "ko": "الكورية",
+        "hi": "الهندية",
+        "th": "التايلاندية"
+      },
+      "direction": "الاتجاه",
+      "directionLtrTitle": "من اليسار إلى اليمين",
+      "directionRtlTitle": "من اليمين إلى اليسار",
+      "color": "اللون",
+      "lineHeight": "ارتفاع السطر",
+      "letterSpacing": "تباعد الأحرف",
+      "bold": "غامق",
+      "italic": "مائل",
+      "underline": "تسطير",
+      "alignLeft": "محاذاة لليسار",
+      "alignCenter": "توسيط",
+      "alignRight": "محاذاة لليمين",
+      "alignJustify": "ضبط"
+    },
+    "background": {
+      "heading": "الخلفية",
+      "color": "اللون",
+      "opacityPercent": "العتامة %",
+      "transparent": "شفاف (بلا خلفية)"
+    },
+    "border": {
+      "heading": "الحدود",
+      "width": "العرض",
+      "color": "اللون",
+      "style": "النمط",
+      "styleNone": "بلا",
+      "styleSolid": "متصل",
+      "styleDashed": "متقطع",
+      "styleDotted": "منقّط",
+      "styleDouble": "مزدوج",
+      "radius": "نصف القطر"
+    },
+    "padding": {
+      "heading": "الحشو",
+      "unlinkTitle": "فصل الجوانب",
+      "linkTitle": "ربط جميع الجوانب",
+      "allSides": "جميع الجوانب",
+      "top": "أعلى",
+      "right": "يمين",
+      "bottom": "أسفل",
+      "left": "يسار"
+    },
+    "qrcode": {
+      "value": "قيمة رمز QR",
+      "valuePlaceholder": "https://example.com",
+      "size": "الحجم"
+    },
+    "barcode": {
+      "value": "قيمة الباركود",
+      "valuePlaceholder": "123456789012",
+      "type": "النوع",
+      "typeCode128": "Code 128",
+      "typeCode39": "Code 39",
+      "typeEan13": "EAN-13",
+      "typeUpc": "UPC"
+    },
+    "signature": {
+      "label": "تسمية التوقيع",
+      "labelPlaceholder": "توقيع أو {{key}}",
+      "localizedValuesHint": "استخدم {{key}} للقيم المترجمة"
+    },
+    "image": {
+      "dropHere": "أسقط الصورة هنا أو",
+      "browse": "استعراض",
+      "uploaded": "تم تخزين الصورة بأمان",
+      "uploadFailed": "فشل تحميل الصورة",
+      "sourceUrl": "رابط المصدر",
+      "fitMode": "وضع الملاءمة",
+      "fitContain": "احتواء",
+      "fitCover": "تغطية",
+      "fitFill": "تمدد",
+      "fitNone": "بلا",
+      "cropX": "قص X",
+      "cropY": "قص Y",
+      "cropWidth": "عرض القص",
+      "cropHeight": "ارتفاع القص",
+      "focalX": "النقطة البؤرية X (%)",
+      "focalY": "النقطة البؤرية Y (%)",
+      "preserveAspectRatio": "الحفاظ على نسبة العرض إلى الارتفاع"
+    },
+    "table": {
+      "rows": "الصفوف",
+      "columns": "الأعمدة",
+      "borderWidth": "عرض الحد",
+      "borderColor": "لون الحد",
+      "cellPadding": "حشو الخلية",
+      "cellFontSize": "حجم خط الخلية",
+      "cellFont": "خط الخلية",
+      "cellTextColor": "لون نص الخلية",
+      "boldCellText": "نص الخلية غامق",
+      "headerRow": "صف الرأس",
+      "headerBackground": "خلفية الرأس",
+      "footerRow": "صف التذييل",
+      "alternatingRows": "صفوف متناوبة",
+      "evenRowColor": "لون الصفوف الزوجية",
+      "columnAlignment": "محاذاة الأعمدة",
+      "col": "عمود {{number}}",
+      "columnWidths": "عرض الأعمدة (بكسل، 0 = تلقائي)",
+      "widthPlaceholder": "تلقائي",
+      "cellContent": "محتوى الخلية",
+      "cellStyle": "نمط الخلية",
+      "row": "الصف",
+      "colLabel": "عمود",
+      "cellTitle": "الخلية {{row}}:{{col}}",
+      "cellTitleStyled": "الخلية {{row}}:{{col}} منسّقة",
+      "background": "الخلفية",
+      "textColor": "لون النص",
+      "fontSize": "حجم الخط",
+      "padding": "الحشو",
+      "fontFamily": "عائلة الخط",
+      "fontFamilyDefault": "افتراضي",
+      "alignTitle": "محاذاة {{align}}",
+      "bold": "غامق",
+      "italic": "مائل",
+      "clearCellStyle": "مسح نمط الخلية"
+    },
+    "chart": {
+      "chartType": "نوع المخطط",
+      "typeBar": "أعمدة",
+      "typeLine": "خط",
+      "typePie": "دائري",
+      "chartData": "بيانات المخطط (JSON)",
+      "emptyState": "لا توجد بيانات للمخطط",
+      "recognitionTitle": "التعرف على مخططات PDF",
+      "confidence": "درجة الثقة",
+      "compareOriginal": "مقارنة بالأصل",
+      "restoreOriginal": "استعادة الأصل",
+      "category": "الفئة",
+      "addCategory": "إضافة فئة",
+      "seriesName": "اسم السلسلة",
+      "seriesType": "نوع السلسلة",
+      "color": "اللون",
+      "removeSeries": "إزالة السلسلة",
+      "addSeries": "إضافة سلسلة",
+      "title": "العنوان",
+      "subtitle": "العنوان الفرعي",
+      "locale": "الإعدادات المحلية للأرقام",
+      "showLegend": "إظهار وسيلة الإيضاح",
+      "showDataLabels": "إظهار تسميات البيانات",
+      "minimum": "الحد الأدنى",
+      "maximum": "الحد الأقصى",
+      "gridLines": "خطوط الشبكة",
+      "dataPath": "مسار البيانات",
+      "categoryField": "حقل الفئة",
+      "seriesField": "حقل السلسلة",
+      "valueField": "حقل القيمة",
+      "invalidJson": "JSON المخطط غير صالح",
+      "tabs": { "data": "البيانات", "series": "السلاسل", "appearance": "المظهر", "axes": "المحاور", "binding": "ربط البيانات", "advanced": "متقدم" },
+      "types": { "bar": "أعمدة", "line": "خط", "area": "مساحة", "pie": "دائري", "doughnut": "حلقي", "stackedBar": "أعمدة مكدسة", "combo": "مركب" },
+      "status": { "automatic": "تم التعرف تلقائيًا", "reviewRequired": "تتطلب مراجعة", "visualFallback": "تم الاحتفاظ بالأصل" }
+    },
+    "line": {
+      "color": "اللون",
+      "thickness": "السُمك (بكسل)"
+    },
+    "link": {
+      "displayText": "النص المعروض",
+      "displayTextPlaceholder": "انقر هنا",
+      "url": "الرابط (href)",
+      "urlPlaceholder": "https://example.com",
+      "target": "الهدف",
+      "targetBlank": "علامة تبويب جديدة (_blank)",
+      "targetSelf": "نفس علامة التبويب (_self)",
+      "color": "اللون"
+    },
+    "number": {
+      "value": "القيمة",
+      "style": "النمط",
+      "styleDecimal": "عشري (1,234.56)",
+      "styleCurrency": "عملة (1,234.56 €)",
+      "stylePercent": "نسبة مئوية (12.5%)",
+      "styleScientific": "علمي (1.23e+3)",
+      "styleOrdinal": "ترتيبي (الأول، الثاني…)",
+      "decimals": "الخانات العشرية",
+      "locale": "المنطقة المحلية",
+      "currency": "العملة",
+      "color": "اللون",
+      "prefix": "بادئة",
+      "prefixPlaceholder": "مثال: ~",
+      "suffix": "لاحقة",
+      "suffixPlaceholder": "مثال: نقاط"
+    },
+    "draw": {
+      "tool": "الأداة",
+      "toolPen": "قلم",
+      "toolHighlighter": "قلم تمييز",
+      "toolEraser": "ممحاة",
+      "pathData": "بيانات المسار",
+      "color": "اللون",
+      "stroke": "السُمك",
+      "opacity": "العتامة"
+    },
+    "highlight": {
+      "mode": "الوضع",
+      "modeRectangle": "مستطيل",
+      "modeText": "علامة نصية",
+      "color": "اللون",
+      "opacity": "العتامة",
+      "radius": "نصف القطر"
+    },
+    "pageboundary": {
+      "boundary": "الحد",
+      "boundaryStart": "بداية الصفحة",
+      "boundaryEnd": "نهاية الصفحة",
+      "label": "التسمية",
+      "color": "اللون"
+    },
+    "footnote": {
+      "footnoteText": "نص الحاشية السفلية",
+      "endnoteText": "نص الحاشية الختامية",
+      "placeholder": "نص الملاحظة…"
+    },
+    "bookmark": {
+      "name": "اسم الإشارة المرجعية",
+      "namePlaceholder": "مثال: مقدمة-القسم",
+      "linkTarget": "هدف الرابط (اختياري)",
+      "linkTargetPlaceholder": "اسم الإشارة المرجعية المراد الربط بها"
+    },
+    "comment": {
+      "text": "نص التعليق",
+      "textPlaceholder": "تعليق…",
+      "author": "المؤلف",
+      "date": "التاريخ",
+      "id": "معرّف التعليق",
+      "idPlaceholder": "يُنشأ تلقائيًا إذا تُرك فارغًا"
+    },
+    "contentcontrol": {
+      "controlType": "نوع عنصر التحكم",
+      "typeRichText": "نص منسق",
+      "typePlainText": "نص عادي",
+      "typeDate": "منتقي التاريخ",
+      "typeComboBox": "مربع تحرير وسرد",
+      "typePicture": "صورة",
+      "title": "العنوان",
+      "tag": "الوسم",
+      "placeholderText": "نص العنصر النائب",
+      "defaultContent": "المحتوى الافتراضي"
+    },
+    "visibility": {
+      "heading": "الظهور",
+      "visibleInOutput": "ظاهر في الإخراج",
+      "visibleExpression": "تعبير الظهور"
+    },
+    "wordDocx": {
+      "heading": "Word / DOCX",
+      "paragraphStyle": "نمط الفقرة",
+      "none": "— بلا —",
+      "characterStyle": "نمط الحرف",
+      "autoHyphenation": "الفصل الآلي للمقاطع",
+      "revisionType": "نوع المراجعة",
+      "revisionInsert": "إدراج",
+      "revisionDelete": "حذف",
+      "revisionFormat": "تغيير التنسيق",
+      "revisionAuthor": "مؤلف المراجعة",
+      "revisionDate": "تاريخ المراجعة",
+      "revisionId": "معرّف المراجعة",
+      "autoGenerated": "يُنشأ تلقائيًا إذا تُرك فارغًا"
+    },
+    "deleteElement": "حذف العنصر"
+  },
+  "codeView": {
+    "zoomIn": "تكبير الشيفرة (⌘/Ctrl +)", "zoomOut": "تصغير الشيفرة (⌘/Ctrl −)", "zoomReset": "إعادة تكبير الشيفرة إلى 100 %",
+    "fold": { "label": "طي الشيفرة", "collapseLines": "طي الأسطر {{start}}–{{end}}", "expandLines": "توسيع الأسطر {{start}}–{{end}}", "collapseAll": "طي الكل", "expandAll": "توسيع الكل", "level": "الطي حتى المستوى", "levelOption": "المستوى {{level}}", "hiddenLines": "{{count}} أسطر", "hiddenLines_one": "{{count}} سطر", "hiddenLines_other": "{{count}} أسطر", "collapsedCount": "{{count}} كتل مطوية", "collapsedCount_one": "{{count}} كتلة مطوية", "collapsedCount_other": "{{count}} كتل مطوية" },
+    "title": "شيفرة التصميم",
+    "panels": "لوحات الشيفرة",
+    "outline": "المخطط",
+    "language": "لغة الشيفرة",
+    "variant": "صيغة C#",
+    "variants": {
+      "csharpPdf": "منشئ PDF",
+      "csharpModel": "نموذج",
+      "csharpBase64": "مضغوط (Base64)"
+    },
+    "readOnly": "للقراءة فقط · يتبع التصميم",
+    "search": "البحث في الشيفرة",
+    "noMatches": "لا توجد نتائج",
+    "copy": "نسخ",
+    "copied": "تم نسخ الشيفرة.",
+    "copyFailed": "تعذر نسخ الشيفرة.",
+    "download": "تنزيل {{extension}}",
+    "saveFirst": "يتم إنشاء C# بعد حفظ التصميم.",
+    "csharpFailed": "تعذر إنشاء C#.",
+    "retry": "إعادة المحاولة",
+    "generating": "جارٍ إنشاء الشيفرة …",
+    "codeRegion": "شيفرة {{language}}",
+    "lineCount_one": "{{count}} سطر",
+    "lineCount_other": "{{count}} أسطر",
+    "lineShort": "س {{line}}",
+    "selected": "المحدد: {{name}} (الأسطر {{start}}–{{end}})",
+    "followsDesign": "محدّث مع التصميم",
+    "editInCodeWorkspace": "تعديل في «PDF مع الشيفرة»"
+  },
+  "outputCompat": {
+    "title": "توافق {{format}}",
+    "native_one": "عنصر يُصدَّر أصليًا في {{format}}",
+    "native_other": "عناصر تُصدَّر أصليًا في {{format}}",
+    "noIssues": "يُصدَّر كل شيء في {{format}} كما يظهر في الصفحة.",
+    "levels": {
+      "simplified": "مبسّط ({{count}})",
+      "placeholder": "كملاحظة فقط ({{count}})",
+      "missing": "غير موجود في {{format}} ({{count}})"
+    },
+    "notes": {
+      "signature": "سطر نصي",
+      "field": "سطر عنصر نائب",
+      "textarea": "سطر عنصر نائب",
+      "checkbox": "رمز ☐",
+      "note": "فقرة مظللة",
+      "optionlist": "قائمة نصية",
+      "number": "نص عادي",
+      "qrcode": "صورة",
+      "barcode": "صورة",
+      "default": "عرض مبسّط"
+    },
+    "placeholderNote": "يُصدَّر كملاحظة [{{type}}]",
+    "missingNote": "في Word فقط – غير موجود في تصدير PDF",
+    "selectHint": "انقر على إدخال لتحديد العنصر في الصفحة.",
+    "docxWarnings": "تُحفظ الملاحظات أيضًا في خصائص مستند ‎.docx (ExportWarnings).",
+    "badgeSimplified": "في Word كـ {{note}}",
+    "badgePlaceholder": "في Word كملاحظة فقط",
+    "badgeMissing": "غير موجود في PDF",
+    "paletteHint": "مبسّط أو كملاحظة فقط في Word",
+    "statusAria": "الإخراج {{format}}، {{count}} ملاحظات – فتح التوافق",
+    "statusOutput": "الإخراج: {{format}}",
+    "statusIssues_one": "{{count}} ملاحظة {{format}}",
+    "statusIssues_other": "{{count}} ملاحظات {{format}}"
+  },
+  "quickFormat": {
+    "label": "تنسيق سريع",
+    "more": "مزيد من الخصائص"
+  },
+  "workspacePanels": {
+    "collapse": "طي اللوحة",
+    "view": "عرض",
+    "elements": "العناصر",
+    "pages": "الصفحات",
+    "layers": "الطبقات",
+    "properties": "الخصائص",
+    "reset": "استعادة العرض الافتراضي",
+    "navigation": "اللوحات اليسرى",
+    "guides": "خطوط الإرشاد"
+  },
+  "layerTree": {
+    "path": "مسار التحديد",
+    "search": "البحث في الطبقات",
+    "rename": "إعادة تسمية العنصر",
+    "noMatches": "لا توجد طبقات مطابقة.",
+    "invalid": "بنية الطبقات المحفوظة غير صالحة. تُعرض العناصر دون تجميع."
+  },
+  "layerGroups": {
+    "actions": "إجراءات المجموعة",
+    "name": "اسم المجموعة",
+    "defaultName": "مجموعة",
+    "group": "تجميع",
+    "rename": "إعادة تسمية المجموعة",
+    "ungroup": "فك التجميع",
+    "delete": "حذف المجموعة",
+    "destination": "النقل إلى",
+    "scopeRoot": "جذر الصفحة أو العناصر المشتركة",
+    "reparent": "النقل إلى المجموعة",
+    "raise": "تقديم",
+    "lower": "إرجاع",
+    "moveX": "الإزاحة الأفقية",
+    "moveY": "الإزاحة الرأسية",
+    "move": "نقل المجموعة",
+    "selectTwo": "حدد عنصرين على الأقل.",
+    "sameParent": "حدد عناصر من الأب والنطاق نفسيهما.",
+    "isLocked": "ألغ قفل المجموعة وعناصرها أولاً.",
+    "orderConflict": "سيؤدي هذا إلى تغيير ترتيب الرسم.",
+    "invalidName": "أدخل اسماً لا يزيد عن 200 حرف.",
+    "notFound": "لم تعد الطبقة موجودة.",
+    "invalidMove": "أدخل قيماً رقمية محدودة للإزاحة.",
+    "cycle": "لا يمكن أن تحتوي المجموعة على نفسها.",
+    "failed": "تعذر إكمال إجراء المجموعة.",
+    "confirmOrder": "قد تتغير تراكبات الطبقات. هل تريد المتابعة؟",
+    "scale": "المقياس (%)",
+    "rotation": "الدوران (°)",
+    "transform": "تطبيق التحويل",
+    "invalidTransform": "أدخل مقياساً موجباً وزاوية محدودة.",
+    "unsupportedTransform": "تحتوي هذه المجموعة على عناصر تفاعلية أو متدفقة لا يمكن تحويلها معاً."
+  },
+  "guides": {
+    "title": "خطوط الإرشاد",
+    "hint": "اسحب من المسطرة. أفلت خارج الصفحة لإزالة خط إرشاد غير مقفل.",
+    "horizontal": "خط إرشاد أفقي",
+    "vertical": "خط إرشاد رأسي",
+    "addHorizontal": "إضافة خط إرشاد أفقي",
+    "addVertical": "إضافة خط إرشاد رأسي",
+    "locked": "مقفل",
+    "lock": "قفل خط الإرشاد {{number}}",
+    "delete": "حذف خط الإرشاد {{number}}",
+    "horizontalAt": "خط إرشاد أفقي عند {{position}} {{unit}}",
+    "verticalAt": "خط إرشاد رأسي عند {{position}} {{unit}}",
+    "smartSnapping": "المحاذاة الذكية (Alt للتجاوز)",
+    "invalid": "خطوط إرشاد الصفحة غير صالحة."
+  },
+  "multiSelection": {
+    "textStyle": "نمط النص",
+    "lockedUnchanged": "تبقى العناصر المقفلة دون تغيير ({{count}}).",
+    "title": "خصائص مشتركة",
+    "mixed": "قيم مختلفة",
+    "lockedCount": "مقفل: {{count}}",
+    "styleScope": "تنطبق تغييرات النمط على العناصر المتوافقة غير المقفلة في جميع اللغات.",
+    "noEditable": "لم يتم تحديد عناصر قابلة للتحرير.",
+    "eligible": "ينطبق على {{count}} من {{total}} عناصر",
+    "layout": "محاذاة وتوزيع",
+    "mixedScope": "قم بمحاذاة عناصر الصفحة والعناصر المشتركة بشكل منفصل.",
+    "reference": "المحاذاة بالنسبة إلى",
+    "selection": "التحديد",
+    "page": "الصفحة",
+    "positionScope": "تغييرات الموضع",
+    "currentLanguage": "اللغة الحالية ({{language}})",
+    "allLanguages": "جميع اللغات",
+    "align_x_start": "محاذاة لليسار",
+    "align_x_center": "توسيط أفقي",
+    "align_x_end": "محاذاة لليمين",
+    "align_y_start": "محاذاة للأعلى",
+    "align_y_center": "توسيط عمودي",
+    "align_y_end": "محاذاة للأسفل",
+    "distribute_x": "توزيع أفقي",
+    "distribute_y": "توزيع عمودي",
+    "unlockToDistribute": "ألغِ قفل جميع العناصر المحددة لتوزيعها.",
+    "invalidValue": "أدخل قيمة صالحة.",
+    "selectThree": "حدد ثلاثة عناصر على الأقل.",
+    "notEnoughSpace": "لا توجد مساحة كافية لتوزيع هذه العناصر.",
+    "stale": "تغير التحديد. حدد العناصر مرة أخرى.",
+    "fontFamily": "نوع الخط",
+    "fontSize": "حجم الخط",
+    "color": "لون النص",
+    "fontWeight": "سُمك الخط",
+    "fontStyle": "نمط الخط",
+    "textAlign": "محاذاة النص",
+    "backgroundColor": "لون التعبئة",
+    "borderColor": "لون الحد",
+    "borderWidth": "عرض الحد",
+    "fitMode": "ملاءمة الصورة",
+    "value_normal": "عادي",
+    "value_bold": "عريض",
+    "value_italic": "مائل",
+    "value_left": "يسار",
+    "value_center": "وسط",
+    "value_right": "يمين",
+    "value_justify": "ضبط",
+    "value_contain": "احتواء",
+    "value_cover": "تغطية",
+    "value_fill": "تمديد",
+    "value_none": "الحجم الأصلي"
+  },
+  "historyActions": {
+    "editElement": "تحرير عنصر",
+    "commonProperties": "تغيير الخصائص المشتركة",
+    "align": "محاذاة العناصر",
+    "distribute": "توزيع العناصر",
+    "guides": "تغيير الأدلة",
+    "openProject": "فتح مشروع",
+    "addElement": "إضافة عنصر",
+    "insertElements": "إدراج عناصر",
+    "deleteElement": "حذف عنصر",
+    "order": "تغيير ترتيب الطبقات",
+    "pageSettings": "تغيير إعدادات الصفحة",
+    "addPage": "إضافة صفحة",
+    "insertPages": "إدراج صفحات",
+    "deletePage": "حذف صفحة",
+    "duplicatePage": "تكرار صفحة",
+    "movePage": "نقل صفحة",
+    "replaceContent": "استبدال المحتوى",
+    "renameDataField": "إعادة تسمية حقل البيانات",
+    "eInvoice": "تغيير الفاتورة الإلكترونية",
+    "resize": "تغيير حجم عنصر",
+    "rotate": "تدوير عنصر",
+    "move": "نقل العناصر",
+    "group_group": "تجميع العناصر",
+    "group_ungroup": "فك تجميع العناصر",
+    "group_delete": "حذف المجموعة أو العنصر",
+    "group_duplicate": "تكرار المجموعة أو العنصر",
+    "group_rename": "إعادة تسمية المجموعة",
+    "group_hidden": "تغيير ظهور المجموعة",
+    "group_locked": "تغيير قفل المجموعة",
+    "group_transform": "تغيير حجم المجموعة أو تدويرها",
+    "group_move": "نقل المجموعة",
+    "group_reparent": "نقل إلى مجموعة",
+    "group_order": "تغيير ترتيب المجموعات",
+    "group_paste": "لصق مجموعة"
+  },
+  "workspaceHistory": {
+    "title": "السجل",
+    "localOnly": "سجل محلي: حتى 50 تغييرًا في جلسة التحرير الحالية. منفصل عن الإصدارات المحفوظة ويُمسح عند إعادة التحميل أو فتح مستند آخر.",
+    "steps": "خطوات السجل",
+    "start": "بداية السجل المتاح",
+    "current": "الحالي"
+  },
+  "workspaceFocus": {
+    "enter": "وضع التركيز",
+    "exit": "إنهاء التركيز",
+    "shortcut": "وضع التركيز: Ctrl/Cmd + Shift + F. ينهي Escape الوضع خارج حقول النص والقوائم."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "retire-custom-image-analysis",
+  "impact": "major",
+  "components": ["designer", "api", "importer", "documentation"],
+  "category": "breaking",
+  "summary": "Remove custom image analysis. Use image insertion or Tesseract OCR; existing imported documents remain supported.",
+  "documentation": ["/?lang=en#handbook-import-export--guide-1"],
+  "breaking": true
+}

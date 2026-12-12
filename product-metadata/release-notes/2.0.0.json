@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "version": "2.0.0",
+  "title": "PVADE 2.0: Document workspaces and licensing",
+  "summary": "A redesigned document workspace, clearer guidance and revised license management bring everyday document work together. Existing integrations require an upgrade review.",
+  "migrationPath": "/#release-upgrade-2-0-0",
+  "highlights": [
+    {
+      "category": "improved",
+      "text": "Create PDF gains configurable panels, a hierarchical layer tree, nested groups, guides and more precise editing.",
+      "fragmentIds": [
+        "create-pdf-configurable-panels",
+        "create-pdf-layer-tree",
+        "create-pdf-group-actions",
+        "create-pdf-guides-and-snapping"
+      ]
+    },
+    {
+      "category": "improved",
+      "text": "Find concise technical references in Designer and detailed workflows, examples and explanations in the handbook.",
+      "fragmentIds": [
+        "documentation-handbook-guides",
+        "designer-documentation-handbook-links"
+      ]
+    },
+    {
+      "category": "added",
+      "text": "Manage offline licenses for private users and organizations, with renewable free licenses valid for three months.",
+      "fragmentIds": [
+        "native-free-account-renewal",
+        "native-free-calendar-expiry"
+      ]
+    },
+    {
+      "category": "improved",
+      "text": "Navigate redesigned product websites and clearer Account and Admin workspaces.",
+      "fragmentIds": [
+        "website-navigation-and-workspace-redesign"
+      ]
+    },
+    {
+      "category": "breaking",
+      "text": "Existing integrations must adopt the current technical names, API and licensing contracts. Review the upgrade guide before updating.",
+      "fragmentIds": [
+        "designer-local-draft-recovery",
+        "native-account-capability-enforcement",
+        "native-code-migration-analysis-continuations",
+        "native-code-migration-provider-admission",
+        "native-converter-license-enforcement",
+        "native-free-calendar-expiry",
+        "native-image-ocr-license-enforcement",
+        "native-import-color-font-license-enforcement",
+        "native-import-direct-engine-license-enforcement",
+        "native-import-editing-license-enforcement",
+        "native-import-entry-license-enforcement",
+        "native-import-regeneration-license-enforcement",
+        "native-import-trust-license-enforcement",
+        "native-nutrient-viewer-designer-license-admission",
+        "native-pdf-license-enforcement",
+        "native-personal-license-ownership",
+        "native-report-designer-license-admission",
+        "native-spreadsheet-license-enforcement",
+        "native-word-license-enforcement",
+        "pvad-api-and-runtime-identities",
+        "pvad-compose-service-names",
+        "pvad-former-name-retirement",
+        "pvad-migration-artifact-writers",
+        "pvad-monitoring-identity-coverage",
+        "pvad-oauth-client-identities",
+        "pvad-observability-source-file-names",
+        "pvad-technical-namespace-rename",
+        "pvad-xml-export-envelope",
+        "server-license-issuer-separation"
+      ]
+    }
+  ]
+}

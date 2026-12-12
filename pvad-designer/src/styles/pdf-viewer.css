@@ -1,0 +1,2445 @@
+.route-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: var(--color-bg, #fafaf9);
+  color: var(--color-text, #1c1917);
+  font-weight: 700;
+}
+
+.pdfv-page {
+  min-height: 100vh;
+  background: var(--color-bg, #fafaf9);
+  color: var(--color-text, #1c1917);
+}
+
+.pdfv-shell {
+  display: flex;
+  min-height: calc(100vh - 72px);
+  flex-direction: column;
+}
+
+.pdfv-toolbar,
+.pdfv-search-panel,
+.pdfv-print-panel,
+.pdfv-form-panel,
+.pdfv-review-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 12px 20px;
+}
+
+.pdfv-trust-panel {
+  display: grid;
+  gap: 12px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  background: #fff;
+  padding: 14px 20px;
+}
+
+.pdfv-trust-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pdfv-trust-header > div {
+  display: grid;
+  gap: 3px;
+}
+
+.pdfv-trust-header span {
+  color: #57534e;
+  font-size: 0.78rem;
+}
+
+.pdfv-trust-content {
+  display: grid;
+  gap: 12px;
+}
+
+.pdfv-compliance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 8px;
+  background: #fafaf9;
+  padding: 10px;
+}
+
+.pdfv-signing-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  align-items: end;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 8px;
+  background: #fafaf9;
+  padding: 10px;
+}
+
+.pdfv-signing-panel > strong,
+.pdfv-signing-panel > small,
+.pdfv-signing-panel > .pdfv-api-status {
+  grid-column: 1 / -1;
+}
+
+.pdfv-signing-panel label:not(.pdfv-checkbox) {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: #57534e;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.pdfv-signing-panel input,
+.pdfv-signing-panel select {
+  min-width: 0;
+}
+
+.pdfv-signing-panel small {
+  color: #57534e;
+  line-height: 1.4;
+}
+
+.pdfv-compliance-actions > span {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pdfv-compliance-actions > span[data-status='0'] { color: #137333; }
+.pdfv-compliance-actions > span[data-status='1'] { color: #b42318; }
+.pdfv-compliance-actions > span[data-status='2'] { color: #b45309; }
+
+.pdfv-compliance-actions label {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.pdfv-compliance-actions .pdfv-trust-diagnostics {
+  flex-basis: 100%;
+  width: 100%;
+}
+
+.pdfv-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.pdfv-trust-grid > div {
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 8px;
+  background: #fafaf9;
+  padding: 9px 10px;
+}
+
+.pdfv-trust-grid dt {
+  color: #57534e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pdfv-trust-grid dd {
+  margin: 0;
+  color: #292524;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.pdfv-trust-status {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  max-width: 100%;
+  color: #57534e;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pdfv-trust-status svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.pdfv-trust-status[data-status='0'] { color: #137333; }
+.pdfv-trust-status[data-status='1'] { color: #b42318; }
+.pdfv-trust-status[data-status='2'] { color: #9a5b00; }
+.pdfv-trust-status[data-status='3'] { color: #7c3aed; }
+.pdfv-trust-status[data-status='4'] { color: #57534e; }
+
+.pdfv-trust-grid dd[data-status='0'] { color: #137333; }
+.pdfv-trust-grid dd[data-status='1'] { color: #b42318; }
+.pdfv-trust-grid dd[data-status='2'],
+.pdfv-trust-grid dd[data-status='3'] { color: #b45309; }
+
+.pdfv-signature-list {
+  display: grid;
+  gap: 8px;
+}
+
+.pdfv-signature-item {
+  display: grid;
+  gap: 8px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.pdfv-signature-item header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pdfv-signature-item dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.pdfv-signature-item dl > div {
+  min-width: 0;
+}
+
+.pdfv-signature-item dt {
+  color: #57534e;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pdfv-signature-item dd {
+  overflow: hidden;
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-inline-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #1d4ed8;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.pdfv-signature-item [data-status='0'] { color: #137333; }
+.pdfv-signature-item [data-status='1'] { color: #b42318; }
+.pdfv-signature-item [data-status='2'],
+.pdfv-signature-item [data-status='3'] { color: #b45309; }
+
+.pdfv-trust-diagnostics {
+  display: grid;
+  gap: 6px;
+  max-height: 150px;
+  margin: 0;
+  overflow: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.pdfv-trust-diagnostics li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  align-items: start;
+  border-inline-start: 3px solid #78716c;
+  background: #fafaf9;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.pdfv-trust-diagnostics li[data-severity='1'] { border-inline-start-color: #d97706; }
+.pdfv-trust-diagnostics li[data-severity='2'] { border-inline-start-color: #b42318; }
+
+.pdfv-diagnostic-targets {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.pdfv-diagnostic-technical {
+  grid-column: 2;
+  color: #57534e;
+  font-size: 0.76rem;
+}
+
+.pdfv-diagnostic-technical summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.pdfv-diagnostic-technical > span {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.pdfv-trust-error {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 0;
+  border-inline-start: 4px solid #b42318;
+  background: #fff7ed;
+  padding: 10px 12px;
+  color: #b42318;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.pdfv-trust-error span {
+  grid-column: 1;
+  color: #57534e;
+  font-weight: 500;
+}
+
+.pdfv-trust-error .pdfv-button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.pdfv-trust-operation {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-inline-start: 4px solid #2563eb;
+  background: #eff6ff;
+  padding: 9px 12px;
+  color: #1e3a8a;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.pdfv-trust-mutation-warning {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: start;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+  padding: 10px 12px;
+  color: #78350f;
+}
+
+.pdfv-trust-mutation-warning > div {
+  display: grid;
+  gap: 3px;
+}
+
+.pdfv-trust-mutation-warning > div span,
+.pdfv-trust-mutation-warning label {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.pdfv-trust-mutation-warning label {
+  display: flex;
+  grid-column: 2;
+  gap: 7px;
+  align-items: flex-start;
+  font-weight: 650;
+}
+
+.pdfv-redaction-compare {
+  display: grid;
+  gap: 12px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.12);
+  background: #fff;
+  padding: 14px 20px;
+}
+
+.pdfv-redaction-compare > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pdfv-redaction-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  overflow: auto;
+}
+
+.pdfv-redaction-compare figure {
+  display: grid;
+  min-width: 440px;
+  gap: 8px;
+  justify-items: center;
+  margin: 0;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 8px;
+  background: #f5f5f4;
+  padding: 10px;
+}
+
+.pdfv-redaction-compare figcaption {
+  width: 100%;
+  color: #44403c;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.pdfv-redaction-findings li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pdfv-redaction-findings .pdfv-button {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 880px) {
+  .pdfv-redaction-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pdfv-source-group,
+.pdfv-tool-group,
+.pdfv-url-form,
+.pdfv-search-form,
+.pdfv-result-controls,
+.pdfv-print-options,
+.pdfv-print-actions,
+.pdfv-form-header,
+.pdfv-form-actions,
+.pdfv-review-tools,
+.pdfv-review-actions,
+.pdfv-annotation-controls {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pdfv-url-form,
+.pdfv-search-form {
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 8px;
+}
+
+.pdfv-url-form svg,
+.pdfv-search-form svg {
+  flex: 0 0 auto;
+  color: #57534e;
+}
+
+.pdfv-url-form input,
+.pdfv-search-form input {
+  width: min(32vw, 360px);
+  min-width: 180px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: 0;
+}
+
+.pdfv-button,
+.pdfv-icon-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  color: #292524;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  padding: 0 12px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.pdfv-icon-button {
+  width: 36px;
+  padding: 0;
+}
+
+.pdfv-button:hover:not(:disabled),
+.pdfv-icon-button:hover:not(:disabled) {
+  border-color: rgba(217, 119, 6, 0.46);
+  box-shadow: 0 8px 18px rgba(23, 23, 23, 0.08);
+  transform: translateY(-1px);
+}
+
+.pdfv-button:disabled,
+.pdfv-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pdfv-button-primary {
+  border-color: #d97706;
+  background: #d97706;
+  color: #fff;
+}
+
+.pdfv-button.is-active {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pdfv-page-jump {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+
+.pdfv-page-jump input {
+  width: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  outline: 0;
+  text-align: center;
+}
+
+.pdfv-zoom-value,
+.pdfv-result-summary {
+  color: #44403c;
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pdfv-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #44403c;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.pdfv-print-options strong {
+  margin-inline-end: 2px;
+  white-space: nowrap;
+}
+
+.pdfv-radio {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  color: #44403c;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 650;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.pdfv-radio.is-active {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pdfv-range-input {
+  height: 36px;
+  width: 132px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  padding: 0 10px;
+  outline: 0;
+}
+
+.pdfv-print-error {
+  color: #b42318;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.pdfv-action-error {
+  max-width: 220px;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.pdfv-form-panel {
+  align-items: flex-start;
+}
+
+.pdfv-form-header {
+  min-height: 36px;
+}
+
+.pdfv-form-header strong {
+  white-space: nowrap;
+}
+
+.pdfv-form-fields {
+  display: grid;
+  flex: 1 1 520px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.pdfv-form-field {
+  display: grid;
+  gap: 6px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px;
+}
+
+.pdfv-form-field > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pdfv-form-field strong {
+  overflow: hidden;
+  color: #292524;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-form-field small,
+.pdfv-form-field em {
+  color: #57534e;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 650;
+}
+
+.pdfv-form-field input:not([type='checkbox']),
+.pdfv-form-field select,
+.pdfv-form-field textarea {
+  min-height: 34px;
+  width: 100%;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 7px;
+  background: #fafaf9;
+  color: #292524;
+  font: inherit;
+  padding: 6px 8px;
+  outline: 0;
+}
+
+.pdfv-form-field textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.pdfv-form-field input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+}
+
+.pdfv-form-empty {
+  color: #57534e;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.pdfv-api-status {
+  color: #44403c;
+  font-size: 0.86rem;
+  font-weight: 650;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-review-tools strong {
+  margin-inline-end: 2px;
+  white-space: nowrap;
+}
+
+.pdfv-author-input {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  color: #44403c;
+  font-size: 0.86rem;
+  font-weight: 650;
+  padding: 0 10px;
+}
+
+.pdfv-author-input input {
+  width: 112px;
+  border: 0;
+  background: transparent;
+  color: #292524;
+  font: inherit;
+  outline: 0;
+}
+
+.pdfv-stamp-text-input input {
+  width: 164px;
+}
+
+.pdfv-stamp-select {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  color: #44403c;
+  font-size: 0.86rem;
+  font-weight: 650;
+  padding: 0 10px;
+}
+
+.pdfv-stamp-select select {
+  border: 0;
+  background: transparent;
+  color: #292524;
+  font: inherit;
+  outline: 0;
+}
+
+.pdfv-annotation-controls {
+  border-inline-start: 1px solid rgba(28, 25, 23, 0.12);
+  padding-inline-start: 12px;
+}
+
+.pdfv-annotation-controls strong {
+  white-space: nowrap;
+}
+
+.pdfv-color-input,
+.pdfv-size-input {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  color: #44403c;
+  font-size: 0.86rem;
+  font-weight: 650;
+  padding: 0 10px;
+}
+
+.pdfv-color-input input {
+  width: 28px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pdfv-color-input input:disabled,
+.pdfv-size-input input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pdfv-size-input input {
+  width: 54px;
+  border: 0;
+  background: transparent;
+  color: #292524;
+  font: inherit;
+  outline: 0;
+}
+
+.pdfv-slider-input input {
+  width: 96px;
+}
+
+.pdfv-slider-input small {
+  min-width: 34px;
+  color: #57534e;
+  font-size: 0.74rem;
+  text-align: end;
+}
+
+.pdfv-workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pdfv-empty {
+  display: grid;
+  width: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.pdfv-empty svg {
+  width: 56px;
+  height: 56px;
+  color: #d97706;
+}
+
+.pdfv-empty h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.pdfv-empty p {
+  max-width: 620px;
+  margin: 0;
+  color: #44403c;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.pdfv-document {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.pdfv-sidebar {
+  display: flex;
+  width: 180px;
+  min-width: 180px;
+  flex-direction: column;
+  border-inline-end: 1px solid rgba(28, 25, 23, 0.1);
+  background: #fff;
+}
+
+.pdfv-sidebar-header {
+  display: grid;
+  gap: 4px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  padding: 14px;
+}
+
+.pdfv-sidebar-header strong {
+  overflow: hidden;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-sidebar-header span {
+  color: #57534e;
+  font-size: 0.82rem;
+}
+
+.pdfv-thumbnails {
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  padding: 14px;
+}
+
+.pdfv-thumbnail {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 8px;
+  background: #fafaf9;
+  color: #44403c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px;
+}
+
+.pdfv-thumbnail.is-active {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #b45309;
+  box-shadow: inset 0 0 0 1px #d97706;
+}
+
+.pdfv-thumbnail .react-pdf__Page {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(23, 23, 23, 0.12);
+}
+
+.pdfv-thumb-loading {
+  display: inline-flex;
+  width: 104px;
+  height: 140px;
+  align-items: center;
+  justify-content: center;
+  color: #57534e;
+}
+
+.pdfv-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: #e7e5e4;
+  padding: 24px;
+}
+
+.pdfv-page-frame {
+  display: flex;
+  min-height: 100%;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.pdfv-page-stack {
+  position: relative;
+  display: inline-flex;
+  background: #fff;
+}
+
+.pdfv-page-stack.is-annotating {
+  cursor: crosshair;
+}
+
+.pdfv-page-stack.is-annotating .pdfv-ink-layer {
+  cursor: crosshair;
+}
+
+.pdfv-page-frame .react-pdf__Page {
+  background: #fff;
+  box-shadow: 0 18px 38px rgba(23, 23, 23, 0.18);
+}
+
+.pdfv-page-frame .pdfv-text-match {
+  border-radius: 2px;
+  background: #fde047;
+  color: inherit;
+  box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.34);
+}
+
+.pdfv-annotation-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pdfv-ink-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pdfv-ink-layer polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: stroke;
+  vector-effect: non-scaling-stroke;
+}
+
+.pdfv-ink-layer polyline.is-selected {
+  filter: drop-shadow(0 0 4px rgba(217, 119, 6, 0.8));
+}
+
+.pdfv-ink-layer polyline.is-erasable {
+  cursor: crosshair;
+  filter: drop-shadow(0 0 5px rgba(180, 35, 24, 0.55));
+}
+
+.pdfv-ink-layer polyline.is-locked {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pdfv-annotation {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  min-width: 120px;
+  border: 2px solid #facc15;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(23, 23, 23, 0.18);
+  padding: 8px;
+  pointer-events: auto;
+}
+
+.pdfv-annotation-drag {
+  position: absolute;
+  top: -10px;
+  inset-inline-start: 10px;
+  width: 32px;
+  height: 14px;
+  border: 1px solid rgba(28, 25, 23, 0.16);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, #57534e 1px, transparent 2px) 6px 5px / 8px 4px repeat-x,
+    #fff;
+  cursor: grab;
+}
+
+.pdfv-annotation-drag:active {
+  cursor: grabbing;
+}
+
+.pdfv-annotation.is-selected {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+.pdfv-annotation.is-locked {
+  opacity: 0.92;
+}
+
+.pdfv-annotation.is-locked::after {
+  position: absolute;
+  top: -12px;
+  inset-inline-end: 8px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: #44403c;
+  content: 'Locked';
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+}
+
+.pdfv-annotation-note {
+  background: rgba(254, 249, 195, 0.96);
+}
+
+.pdfv-annotation-freeText {
+  background: rgba(240, 249, 255, 0.96);
+}
+
+.pdfv-annotation-stamp {
+  align-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  transform: rotate(-7deg);
+}
+
+.pdfv-annotation-image {
+  overflow: hidden;
+  padding: 0;
+}
+
+.pdfv-annotation-line,
+.pdfv-annotation-rectangle,
+.pdfv-annotation-circle,
+.pdfv-annotation-highlight,
+.pdfv-annotation-redaction,
+.pdfv-annotation-underline,
+.pdfv-annotation-strikeout {
+  background: transparent;
+  border-color: transparent !important;
+  box-shadow: none;
+  padding: 0;
+}
+
+.pdfv-annotation-line.is-selected,
+.pdfv-annotation-rectangle.is-selected,
+.pdfv-annotation-circle.is-selected,
+.pdfv-annotation-highlight.is-selected,
+.pdfv-annotation-redaction.is-selected,
+.pdfv-annotation-underline.is-selected,
+.pdfv-annotation-strikeout.is-selected {
+  outline-offset: 6px;
+}
+
+.pdfv-shape-rectangle,
+.pdfv-shape-circle,
+.pdfv-markup-highlight,
+.pdfv-markup-redaction,
+.pdfv-markup-underline,
+.pdfv-markup-strikeout {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 24px;
+  color: inherit;
+  pointer-events: none;
+}
+
+.pdfv-shape-line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 24px;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pdfv-shape-line line {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: var(--pdfv-stroke-width, 3px);
+  vector-effect: non-scaling-stroke;
+}
+
+.pdfv-markup-underline::before,
+.pdfv-markup-strikeout::before {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  height: var(--pdfv-stroke-width, 3px);
+  background: currentColor;
+  content: '';
+  transform: translateY(-50%);
+}
+
+.pdfv-markup-highlight {
+  min-height: 18px;
+  background: currentColor;
+}
+
+.pdfv-markup-quads {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.pdfv-markup-quads .pdfv-markup-highlight,
+.pdfv-markup-quads .pdfv-markup-underline,
+.pdfv-markup-quads .pdfv-markup-strikeout {
+  position: absolute;
+  min-height: 0;
+}
+
+.pdfv-markup-redaction {
+  min-height: 24px;
+  border: var(--pdfv-stroke-width, 1px) solid #000;
+  background: currentColor;
+}
+
+.pdfv-markup-underline,
+.pdfv-markup-strikeout {
+  position: relative;
+  min-height: 18px;
+}
+
+.pdfv-markup-underline::before {
+  top: 82%;
+}
+
+.pdfv-markup-strikeout::before {
+  top: 50%;
+}
+
+.pdfv-shape-rectangle {
+  border: var(--pdfv-stroke-width, 3px) solid currentColor;
+  background: var(--pdfv-fill-color, transparent);
+}
+
+.pdfv-shape-circle {
+  border: var(--pdfv-stroke-width, 3px) solid currentColor;
+  border-radius: 999px;
+  background: var(--pdfv-fill-color, transparent);
+}
+
+.pdfv-stamp-label {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pdfv-image-content {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 72px;
+  border-radius: 4px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pdfv-annotation textarea {
+  min-height: 54px;
+  resize: vertical;
+  border: 0;
+  background: transparent;
+  color: #292524;
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  outline: 0;
+}
+
+.pdfv-annotation textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.pdfv-annotation-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #57534e;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.pdfv-annotation-meta button {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #57534e;
+  cursor: pointer;
+}
+
+.pdfv-annotation-meta button:disabled,
+.pdfv-annotation-drag:disabled,
+.pdfv-annotation-resize:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.pdfv-annotation-meta button:hover {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.pdfv-annotation-meta button:disabled:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #57534e;
+}
+
+.pdfv-annotation-resize {
+  position: absolute;
+  inset-inline-end: -7px;
+  bottom: -7px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: #d97706;
+  box-shadow: 0 4px 10px rgba(23, 23, 23, 0.2);
+  cursor: nwse-resize;
+}
+
+.pdfv-match-banner {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  max-width: 780px;
+  margin: 0 auto 14px;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #b45309;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px rgba(23, 23, 23, 0.12);
+}
+
+.pdfv-match-banner span {
+  overflow: hidden;
+  color: #44403c;
+  font-size: 0.86rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-state {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  color: #44403c;
+  font-weight: 700;
+}
+
+.pdfv-state.is-error {
+  color: #b42318;
+}
+
+/* ── Layout: header, document, side panel, tool rail ─────────────────────── */
+
+.pdfv-page {
+  min-height: 0;
+}
+
+.pdfv-shell {
+  height: calc(100dvh - 72px);
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.pdfv-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  background: #fff;
+}
+
+.pdfv-file,
+.pdfv-controls,
+.pdfv-actions,
+.pdfv-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdfv-file { min-width: 0; flex: 1 1 0; }
+.pdfv-controls { flex: none; gap: 10px; }
+.pdfv-actions { flex: 1 1 0; justify-content: flex-end; }
+
+.pdfv-group {
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pdfv-group .pdfv-icon-button {
+  border-color: transparent;
+}
+
+.pdfv-file-name {
+  display: grid;
+  min-width: 0;
+}
+
+.pdfv-file-name strong {
+  overflow: hidden;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-file-name small {
+  color: #78716c;
+  font-size: 0.75rem;
+}
+
+.pdfv-fit-select select {
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #292524;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.pdfv-actions .pdfv-search-form {
+  flex-wrap: nowrap;
+  width: min(260px, 100%);
+  height: 36px;
+  padding: 0 10px;
+}
+
+.pdfv-actions .pdfv-search-form input,
+.pdfv-menu-list .pdfv-url-form input,
+.pdfv-empty .pdfv-url-form input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.pdfv-menu-list .pdfv-url-form,
+.pdfv-empty .pdfv-url-form {
+  flex-wrap: nowrap;
+}
+
+.pdfv-url-form svg,
+.pdfv-search-form svg,
+.pdfv-empty .pdfv-url-form svg,
+.pdfv-empty .pdfv-button svg {
+  width: 16px;
+  height: 16px;
+  color: #57534e;
+}
+
+.pdfv-empty .pdfv-button-primary svg {
+  color: #fff;
+}
+
+.pdfv-empty .pdfv-empty-icon svg {
+  width: 28px;
+  height: 28px;
+  color: #d97706;
+}
+
+.pdfv-shell.is-empty .pdfv-controls,
+.pdfv-shell.is-empty .pdfv-actions,
+.pdfv-shell.is-empty .pdfv-sidebar-toggle {
+  visibility: hidden;
+}
+
+/* Menus built on <details> */
+.pdfv-menu {
+  position: relative;
+}
+
+.pdfv-menu > summary {
+  list-style: none;
+}
+
+.pdfv-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdfv-menu-list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 240px;
+  padding: 6px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(23, 23, 23, 0.16);
+}
+
+.pdfv-menu--end .pdfv-menu-list {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.pdfv-open-menu {
+  min-width: 340px;
+}
+
+.pdfv-menu-item {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #292524;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: start;
+}
+
+.pdfv-menu-item:hover:not(:disabled) {
+  background: #f5f5f4;
+}
+
+.pdfv-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pdfv-menu-item small {
+  color: #78716c;
+  font-size: 0.75rem;
+}
+
+.pdfv-menu-item.is-danger strong {
+  color: #b91c1c;
+}
+
+.pdfv-menu-list .pdfv-url-form {
+  margin: 4px;
+}
+
+/* Workspace */
+.pdfv-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  flex: 1;
+}
+
+.pdfv-workspace.has-panel {
+  grid-template-columns: minmax(0, 1fr) 360px auto;
+}
+
+.pdfv-shell.is-empty .pdfv-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pdfv-document {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pdfv-sidebar {
+  width: 168px;
+  min-width: 168px;
+  min-height: 0;
+}
+
+.pdfv-sidebar-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+}
+
+.pdfv-sidebar-tabs button {
+  flex: 1;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #57534e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pdfv-sidebar-tabs button.is-active {
+  background: #f5f5f4;
+  color: #1c1917;
+}
+
+.pdfv-sidebar-tabs button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pdfv-thumbnails {
+  min-height: 0;
+}
+
+.pdfv-thumb-holder {
+  display: inline-flex;
+  min-height: 140px;
+  align-items: center;
+}
+
+.pdfv-outline {
+  display: grid;
+  gap: 1px;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: 8px;
+  list-style: none;
+}
+
+.pdfv-outline button {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #44403c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: start;
+}
+
+.pdfv-outline button:hover,
+.pdfv-outline button.is-active {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.pdfv-outline small {
+  margin-inline-start: auto;
+  color: #a8a29e;
+}
+
+.pdfv-stage {
+  min-height: 0;
+}
+
+.pdfv-page-pill {
+  position: sticky;
+  bottom: 8px;
+  left: 50%;
+  display: table;
+  margin: 12px auto 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.82);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Floating annotation tools */
+.pdfv-floating-tools {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  padding: 4px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(23, 23, 23, 0.14);
+}
+
+.pdfv-floating-tools > button,
+.pdfv-tool-file {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #44403c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pdfv-floating-tools > button:hover,
+.pdfv-tool-file:hover {
+  background: #f5f5f4;
+}
+
+.pdfv-floating-tools > button.is-active,
+.pdfv-tool-file.is-active {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.pdfv-floating-tools svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pdfv-strike-icon {
+  font-weight: 800;
+  text-decoration: line-through;
+}
+
+.pdfv-tool-sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 3px;
+  background: rgba(28, 25, 23, 0.12);
+}
+
+.pdfv-tool-options {
+  display: flex;
+  flex-basis: 100%;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px;
+  border-top: 1px solid rgba(28, 25, 23, 0.08);
+}
+
+.pdfv-tool-hint {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 2px 6px 4px;
+  color: #78716c;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Side panel */
+.pdfv-side-panel {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border-inline-start: 1px solid rgba(28, 25, 23, 0.1);
+  background: #fff;
+}
+
+.pdfv-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+}
+
+.pdfv-panel-header h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.pdfv-panel-header .pdfv-icon-button {
+  margin-inline-start: auto;
+  border-color: transparent;
+}
+
+.pdfv-panel-body {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+}
+
+.pdfv-panel-body > * {
+  min-width: 0;
+}
+
+.pdfv-panel-note {
+  margin: 0;
+  color: #78716c;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.pdfv-panel-section {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(28, 25, 23, 0.08);
+}
+
+.pdfv-panel-section h3,
+.pdfv-annotation-list h3 {
+  margin: 0;
+  color: #a8a29e;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pdfv-wide {
+  width: 100%;
+  justify-content: center;
+}
+
+.pdfv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdfv-check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdfv-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  background: #f0fdf4;
+}
+
+.pdfv-verdict[data-state='warn'] { border-color: #fde68a; background: #fffbeb; }
+.pdfv-verdict[data-state='bad'] { border-color: #fecaca; background: #fef2f2; }
+
+.pdfv-verdict-icon {
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 800;
+}
+
+.pdfv-verdict[data-state='warn'] .pdfv-verdict-icon { background: #d97706; }
+.pdfv-verdict[data-state='bad'] .pdfv-verdict-icon { background: #dc2626; }
+
+.pdfv-verdict strong { display: block; font-size: 0.9rem; }
+.pdfv-verdict small { color: #57534e; font-size: 0.76rem; }
+
+.pdfv-check-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdfv-check-rows li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f4;
+}
+
+.pdfv-check-rows strong { display: block; font-size: 0.84rem; font-weight: 600; }
+.pdfv-check-rows small { color: #78716c; font-size: 0.76rem; }
+
+.pdfv-check-dot {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d6d3d1;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.pdfv-check-rows [data-state='ok'] .pdfv-check-dot { background: #16a34a; }
+.pdfv-check-rows [data-state='warn'] .pdfv-check-dot { background: #d97706; }
+.pdfv-check-rows [data-state='bad'] .pdfv-check-dot { background: #dc2626; }
+
+.pdfv-technical {
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.pdfv-technical > summary {
+  color: #9a3412;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pdfv-technical[open] > summary {
+  margin-bottom: 8px;
+}
+
+.pdfv-side-panel .pdfv-trust-grid,
+.pdfv-side-panel .pdfv-signature-item dl {
+  grid-template-columns: 1fr;
+}
+
+.pdfv-side-panel .pdfv-compliance-actions,
+.pdfv-side-panel .pdfv-trust-error,
+.pdfv-side-panel .pdfv-trust-operation,
+.pdfv-side-panel .pdfv-trust-mutation-warning {
+  flex-wrap: wrap;
+}
+
+.pdfv-side-panel .pdfv-form-fields {
+  grid-template-columns: 1fr;
+}
+
+.pdfv-side-panel .pdfv-form-header,
+.pdfv-side-panel .pdfv-form-actions,
+.pdfv-side-panel .pdfv-annotation-controls,
+.pdfv-side-panel .pdfv-review-actions,
+.pdfv-side-panel .pdfv-result-controls {
+  flex-wrap: wrap;
+  padding: 0;
+  border: 0;
+}
+
+.pdfv-side-panel .pdfv-annotation-controls {
+  padding: 10px;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  border-radius: 10px;
+}
+
+.pdfv-side-panel .pdfv-author-input,
+.pdfv-side-panel .pdfv-author-input input {
+  width: 100%;
+}
+
+.pdfv-hits {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdfv-hits button,
+.pdfv-annotation-list button {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  border-radius: 9px;
+  background: #fff;
+  color: #292524;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: start;
+}
+
+.pdfv-hits button.is-active,
+.pdfv-annotation-list button.is-active {
+  border-color: #fdba74;
+  background: #fffbeb;
+}
+
+.pdfv-hits small {
+  color: #78716c;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pdfv-annotation-list,
+.pdfv-annotation-list ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdfv-annotation-list > li {
+  display: grid;
+  gap: 6px;
+}
+
+.pdfv-annotation-list button {
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdfv-annotation-list i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.pdfv-annotation-list span small {
+  display: block;
+  overflow: hidden;
+  color: #57534e;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdfv-annotation-list button > small {
+  color: #a8a29e;
+  font-size: 0.72rem;
+}
+
+.pdfv-redaction-box {
+  padding: 12px;
+  border: 1px solid rgba(28, 25, 23, 0.1);
+  border-radius: 10px;
+  background: #fafaf9;
+}
+
+.pdfv-review-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pdfv-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.pdfv-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f5f5f4;
+  font-size: 0.84rem;
+}
+
+.pdfv-facts dt { color: #78716c; }
+.pdfv-facts dd { margin: 0; font-weight: 700; text-align: end; overflow-wrap: anywhere; }
+
+.pdfv-events {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-inline-start: 18px;
+  color: #57534e;
+  font-size: 0.78rem;
+}
+
+/* Tool rail */
+.pdfv-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 60px;
+  padding: 10px 0;
+  border-inline-start: 1px solid rgba(28, 25, 23, 0.1);
+  background: #fff;
+}
+
+.pdfv-rail button {
+  position: relative;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #57534e;
+  cursor: pointer;
+}
+
+.pdfv-rail button:hover { background: #f5f5f4; }
+.pdfv-rail button.is-active { background: #fff7ed; color: #c2410c; }
+.pdfv-rail button svg { width: 19px; height: 19px; }
+.pdfv-rail button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pdfv-rail-dot {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #d6d3d1;
+}
+
+.pdfv-rail-dot[data-state='ok'] { background: #16a34a; }
+.pdfv-rail-dot[data-state='warn'] { background: #d97706; }
+.pdfv-rail-dot[data-state='bad'] { background: #dc2626; }
+
+.pdfv-rail-count {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 3px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #fff;
+  font-size: 0.62rem;
+  line-height: 16px;
+}
+
+/* Empty state */
+.pdfv-empty {
+  width: auto;
+  align-content: center;
+  margin: 24px;
+  border: 2px dashed #d6d3d1;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.pdfv-empty.is-over {
+  border-color: #d97706;
+  background: #fff7ed;
+}
+
+.pdfv-empty-icon {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 16px;
+  background: #fff7ed;
+}
+
+
+.pdfv-empty h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.pdfv-empty .pdfv-url-form {
+  width: min(460px, 100%);
+}
+
+.pdfv-empty small {
+  max-width: 520px;
+  color: #78716c;
+}
+
+/* Dialogs */
+.pdfv-modal-root {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.pdfv-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 23, 23, 0.45);
+}
+
+.pdfv-modal {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  outline: none;
+}
+
+.pdfv-modal.pdfv-print-panel {
+  display: grid;
+  border: 0;
+}
+
+.pdfv-print-panel .pdfv-print-options {
+  display: grid;
+  gap: 8px;
+}
+
+.pdfv-print-panel h2,
+.pdfv-modal-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.pdfv-print-panel .pdfv-print-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pdfv-sign-dialog {
+  width: min(640px, 100%);
+}
+
+.pdfv-modal .pdfv-signing-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.pdfv-modal .pdfv-signing-panel label:not(.pdfv-checkbox) {
+  font-size: 0.82rem;
+  color: #44403c;
+}
+
+.pdfv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pdfv-steps {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdfv-steps li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  color: #78716c;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pdfv-steps b {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f5f4;
+  color: #57534e;
+  font-size: 0.75rem;
+}
+
+.pdfv-steps li.is-active { color: #1c1917; }
+.pdfv-steps li.is-active b { background: #d97706; color: #fff; }
+.pdfv-steps li.is-done b { background: #16a34a; color: #fff; }
+
+.pdfv-sign-step {
+  display: grid;
+  gap: 10px;
+}
+
+.pdfv-sign-step label:not(.pdfv-checkbox) {
+  display: grid;
+  gap: 4px;
+  color: #44403c;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pdfv-sign-step input:not([type='checkbox']),
+.pdfv-sign-step select {
+  height: 36px;
+  border: 1px solid rgba(28, 25, 23, 0.2);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  padding: 0 10px;
+}
+
+.pdfv-sign-step input[type='file'] {
+  padding: 6px;
+}
+
+.pdfv-sign-step small {
+  color: #78716c;
+}
+
+.pdfv-sign-placement {
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: start;
+}
+
+.pdfv-sign-options {
+  display: grid;
+  gap: 10px;
+}
+
+.pdfv-sign-preview {
+  position: relative;
+  width: 240px;
+  box-shadow: 0 6px 18px rgba(23, 23, 23, 0.16);
+}
+
+.pdfv-sign-canvas {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pdfv-sign-box {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px dashed #d97706;
+  border-radius: 4px;
+  background: rgba(255, 247, 237, 0.85);
+  color: #9a3412;
+  font-size: 0.7rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.pdfv-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Focus */
+.pdfv-rail button:focus-visible,
+.pdfv-floating-tools > button:focus-visible,
+.pdfv-tool-file:focus-within,
+.pdfv-sidebar-tabs button:focus-visible,
+.pdfv-outline button:focus-visible,
+.pdfv-hits button:focus-visible,
+.pdfv-annotation-list button:focus-visible,
+.pdfv-menu-item:focus-visible,
+.pdfv-menu > summary:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* ── Small screens ───────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .pdfv-workspace.has-panel {
+    grid-template-columns: minmax(0, 1fr) 320px auto;
+  }
+
+  .pdfv-actions .pdfv-search-form {
+    width: 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pdfv-shell {
+    height: calc(100dvh - 64px);
+  }
+
+  .pdfv-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .pdfv-file { flex-basis: 100%; }
+  .pdfv-controls { flex: 1; justify-content: space-between; }
+  .pdfv-actions { flex: 1 1 100%; }
+  .pdfv-actions .pdfv-search-form { flex: 1; width: auto; }
+  .pdfv-zoom-value { display: none; }
+
+  .pdfv-workspace,
+  .pdfv-workspace.has-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .pdfv-sidebar {
+    position: absolute;
+    z-index: 20;
+    inset-block: 0;
+    inset-inline-start: 0;
+    box-shadow: 0 8px 24px rgba(23, 23, 23, 0.2);
+  }
+
+  .pdfv-document { position: relative; }
+
+  .pdfv-side-panel {
+    position: fixed;
+    z-index: 900;
+    inset-inline: 0;
+    bottom: 64px;
+    max-height: 62vh;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 28px rgba(23, 23, 23, 0.2);
+  }
+
+  .pdfv-rail {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    padding: 4px 6px;
+    border-inline-start: 0;
+    border-top: 1px solid rgba(28, 25, 23, 0.1);
+  }
+
+  .pdfv-floating-tools {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .pdfv-tool-options,
+  .pdfv-tool-hint { display: none; }
+
+  .pdfv-sign-placement {
+    grid-template-columns: 1fr;
+  }
+
+  .pdfv-open-menu {
+    min-width: min(340px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 900px) {
+  /* While a tool is active on a phone, the sheet folds to its header so the page stays reachable. */
+  .pdfv-side-panel.is-tool-active .pdfv-panel-body {
+    display: none;
+  }
+}

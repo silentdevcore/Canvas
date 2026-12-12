@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pvade.com/schemas/pvad-project-manifest-reader.schema.json",
+  "title": "PVAD Native Project Manifest Reader",
+  "description": "Structural validation for PVADP/PVADS manifests. Does not validate ZIP entries, checksums, feature support or runtime version compatibility.",
+  "$ref": "https://pvade.com/schemas/pvad-project-manifest.schema.json"
+}

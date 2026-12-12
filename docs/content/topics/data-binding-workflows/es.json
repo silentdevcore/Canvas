@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "data-binding-workflows",
+  "locale": "es",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/es/docs.json",
+    "pointer": "/articles/data-binding",
+    "sha256": "c14bc50e6812caf1d98c72046ce196d399064fb11ac089f5b7464b5bb06ae0f9"
+  },
+  "handbook": {
+    "summary": "Conecta un diseño con datos para reutilizar contenido y generar documentos dinámicos.",
+    "parts": [
+      {
+        "title": "Asignar campos",
+        "body": "Usa rutas de datos para campos y enlaces. Comprueba valores con un conjunto pequeño y contempla los campos ausentes."
+      },
+      {
+        "title": "Expresiones y repeticiones",
+        "body": "Las expresiones calculan contenido; las repeticiones recorren listas. Mantén cálculos y formatos claros y prueba listas vacías y valores ausentes."
+      },
+      {
+        "title": "Generar con datos",
+        "body": "Sigue el flujo documentado con diseño y datos. Revisa el documento generado, además del JSON. Los ejemplos explican campos, formatos e idiomas."
+      }
+    ]
+  }
+}

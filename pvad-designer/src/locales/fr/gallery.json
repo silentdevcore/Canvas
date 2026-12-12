@@ -1,0 +1,188 @@
+{
+  "page": {
+    "title": "Modèles",
+    "searchLabel": "Rechercher des modèles",
+    "searchPlaceholder": "Rechercher tous les modèles – nom, champ, mot-clé",
+    "clearSearch": "Effacer la recherche",
+    "import": "Importer",
+    "blank": "Document vierge",
+    "dismiss": "Fermer"
+  },
+  "views": {
+    "label": "Vues des modèles",
+    "overview": "Vue d’ensemble",
+    "mine": "Mes modèles",
+    "catalog": "Catalogue",
+    "favorites": "Favoris"
+  },
+  "recent": {
+    "title": "Modifiés récemment",
+    "subtitle": "Vos modèles enregistrés",
+    "manageAll": "Tout gérer"
+  },
+  "catalog": {
+    "title": "Catalogue",
+    "count_one": "{{count}} modèle",
+    "count_other": "{{count}} modèles",
+    "filteredCount": "{{shown}} sur {{total}} modèles",
+    "sortLabel": "Trier les modèles",
+    "sort": {
+      "popular": "Recommandés",
+      "alpha": "A – Z",
+      "group": "Par catégorie"
+    }
+  },
+  "filters": {
+    "title": "Filtres",
+    "group": "Catégorie",
+    "all": "Tous",
+    "format": "Format",
+    "properties": "Propriétés",
+    "withFormFields": "Avec champs de formulaire",
+    "rightToLeft": "Droite à gauche (arabe)",
+    "multiPage": "Plusieurs pages",
+    "reset": "Réinitialiser les filtres",
+    "open": "Filtres",
+    "openWithCount": "Filtres ({{count}})",
+    "apply_one": "Afficher {{count}} modèle",
+    "apply_other": "Afficher {{count}} modèles",
+    "close": "Fermer les filtres"
+  },
+  "formats": {
+    "portrait": "Portrait",
+    "landscape": "Paysage",
+    "square": "Carré",
+    "widescreen": "Grand écran",
+    "widescreenSize": "16:9",
+    "sized": "{{size}} {{orientation}}"
+  },
+  "groups": {
+    "invoices": "Factures",
+    "receipts": "Reçus",
+    "proposals": "Offres",
+    "contracts": "Contrats",
+    "letters": "Lettres",
+    "reports": "Rapports et procès-verbaux",
+    "forms": "Formulaires",
+    "certificates": "Certificats",
+    "cards": "Cartes et badges",
+    "shipping": "Étiquettes et bons de livraison",
+    "resumes": "CV",
+    "publishing": "Présentations et livres",
+    "newsletters": "Newsletters et flyers"
+  },
+  "card": {
+    "preview": "Aperçu",
+    "previewOf": "Aperçu de {{name}}",
+    "use": "Utiliser",
+    "favoriteAdd": "Ajouter {{name}} aux favoris",
+    "favoriteRemove": "Retirer {{name}} des favoris",
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "fields_one": "{{count}} champ",
+    "fields_other": "{{count}} champs",
+    "rtl": "RTL"
+  },
+  "detail": {
+    "close": "Fermer",
+    "pages": "Pages",
+    "pageLabel": "Page {{page}} sur {{count}}",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "facts": {
+      "format": "Format",
+      "pages": "Pages",
+      "languages": "Langues",
+      "elements": "Éléments"
+    },
+    "formFields_one": "{{count}} champ de formulaire",
+    "formFields_other": "{{count}} champs de formulaire",
+    "noFormFields": "Aucun champ de formulaire",
+    "moreFields_one": "et {{count}} autre",
+    "moreFields_other": "et {{count}} autres",
+    "required": "obligatoire",
+    "fieldTypes": {
+      "field": "Champ texte",
+      "checkbox": "Case à cocher",
+      "signature": "Signature",
+      "radio": "Option",
+      "dropdown": "Liste déroulante",
+      "listbox": "Liste"
+    },
+    "use": "Utiliser le modèle",
+    "favorite": "Favori",
+    "favorited": "Dans les favoris",
+    "openCode": "Ouvrir en code",
+    "similar": "Modèles similaires"
+  },
+  "favorites": {
+    "emptyTitle": "Pas encore de favoris",
+    "emptyCopy": "Marquez des modèles avec l’étoile pour les retrouver ici. Les favoris sont conservés dans ce navigateur."
+  },
+  "empty": {
+    "title": "Aucun modèle ne correspond à ces filtres",
+    "titleQuery": "Aucun modèle pour « {{query}} »",
+    "suggestions": "Modèles similaires sans filtres :",
+    "reset": "Réinitialiser les filtres"
+  },
+  "saved": {
+    "filterLabel": "Afficher les modèles",
+    "active": "Actifs",
+    "archived": "Archivés",
+    "loading": "Chargement de vos modèles…",
+    "retry": "Réessayer",
+    "copyName": "{{name}} (copie)",
+    "revision": "Rév. {{revision}}",
+    "emptyArchived": "Aucun modèle archivé.",
+    "status": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "archived": "Archivé"
+    },
+    "columns": {
+      "preview": "Aperçu",
+      "name": "Nom",
+      "status": "Statut",
+      "revision": "Révision",
+      "updated": "Modifié",
+      "actions": "Actions"
+    },
+    "actions": {
+      "open": "Ouvrir",
+      "openNamed": "Ouvrir {{name}}",
+      "duplicate": "Dupliquer",
+      "duplicateNamed": "Dupliquer {{name}}",
+      "rename": "Renommer",
+      "publish": "Publier",
+      "archive": "Archiver",
+      "restore": "Restaurer",
+      "more": "Autres actions pour {{name}}"
+    },
+    "rename": {
+      "title": "Renommer le modèle",
+      "label": "Nom",
+      "save": "Enregistrer",
+      "cancel": "Annuler"
+    },
+    "empty": {
+      "title": "Vos modèles apparaissent ici",
+      "copy": "Chaque document est enregistré automatiquement. Commencez avec un modèle du catalogue ou un document vierge.",
+      "browse": "Voir le catalogue"
+    },
+    "notice": {
+      "duplicate": "« {{name}} » a été créé.",
+      "rename": "Renommé en « {{name}} ».",
+      "publish": "« {{name}} » a été publié.",
+      "archive": "« {{name}} » a été archivé.",
+      "restore": "« {{name}} » a été restauré."
+    },
+    "errors": {
+      "offline": "Le service de modèles est injoignable.",
+      "loadFailed": "Vos modèles n’ont pas pu être chargés.",
+      "conflict": "« {{name}} » a été modifié ailleurs. La liste a été rechargée ; veuillez réessayer.",
+      "forbidden": "Votre compte n’est pas autorisé à effectuer cette action sur « {{name}} ».",
+      "notFound": "« {{name}} » n’existe plus.",
+      "failed": "L’action sur « {{name}} » a échoué."
+    }
+  }
+}

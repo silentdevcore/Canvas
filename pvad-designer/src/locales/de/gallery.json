@@ -1,0 +1,188 @@
+{
+  "page": {
+    "title": "Vorlagen",
+    "searchLabel": "Vorlagen durchsuchen",
+    "searchPlaceholder": "Alle Vorlagen durchsuchen – Name, Feld, Schlagwort",
+    "clearSearch": "Suche löschen",
+    "import": "Importieren",
+    "blank": "Leeres Dokument",
+    "dismiss": "Schließen"
+  },
+  "views": {
+    "label": "Vorlagen-Ansichten",
+    "overview": "Übersicht",
+    "mine": "Meine Vorlagen",
+    "catalog": "Katalog",
+    "favorites": "Favoriten"
+  },
+  "recent": {
+    "title": "Zuletzt bearbeitet",
+    "subtitle": "Ihre gespeicherten Vorlagen",
+    "manageAll": "Alle verwalten"
+  },
+  "catalog": {
+    "title": "Katalog",
+    "count_one": "{{count}} Vorlage",
+    "count_other": "{{count}} Vorlagen",
+    "filteredCount": "{{shown}} von {{total}} Vorlagen",
+    "sortLabel": "Vorlagen sortieren",
+    "sort": {
+      "popular": "Empfohlen",
+      "alpha": "A – Z",
+      "group": "Nach Kategorie"
+    }
+  },
+  "filters": {
+    "title": "Filter",
+    "group": "Kategorie",
+    "all": "Alle",
+    "format": "Format",
+    "properties": "Eigenschaften",
+    "withFormFields": "Mit Formularfeldern",
+    "rightToLeft": "Rechts-nach-links (Arabisch)",
+    "multiPage": "Mehrere Seiten",
+    "reset": "Filter zurücksetzen",
+    "open": "Filter",
+    "openWithCount": "Filter ({{count}})",
+    "apply_one": "{{count}} Vorlage anzeigen",
+    "apply_other": "{{count}} Vorlagen anzeigen",
+    "close": "Filter schließen"
+  },
+  "formats": {
+    "portrait": "Hochformat",
+    "landscape": "Querformat",
+    "square": "Quadratisch",
+    "widescreen": "Breitbild",
+    "widescreenSize": "16:9",
+    "sized": "{{size}} {{orientation}}"
+  },
+  "groups": {
+    "invoices": "Rechnungen",
+    "receipts": "Quittungen",
+    "proposals": "Angebote",
+    "contracts": "Verträge",
+    "letters": "Briefe",
+    "reports": "Berichte & Protokolle",
+    "forms": "Formulare",
+    "certificates": "Zertifikate",
+    "cards": "Karten & Ausweise",
+    "shipping": "Etiketten & Lieferscheine",
+    "resumes": "Lebensläufe",
+    "publishing": "Präsentationen & Bücher",
+    "newsletters": "Newsletter & Flyer"
+  },
+  "card": {
+    "preview": "Vorschau",
+    "previewOf": "Vorschau von {{name}}",
+    "use": "Verwenden",
+    "favoriteAdd": "{{name}} zu Favoriten hinzufügen",
+    "favoriteRemove": "{{name}} aus Favoriten entfernen",
+    "pages_one": "{{count}} Seite",
+    "pages_other": "{{count}} Seiten",
+    "fields_one": "{{count}} Feld",
+    "fields_other": "{{count}} Felder",
+    "rtl": "RTL"
+  },
+  "detail": {
+    "close": "Schließen",
+    "pages": "Seiten",
+    "pageLabel": "Seite {{page}} von {{count}}",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "facts": {
+      "format": "Format",
+      "pages": "Seiten",
+      "languages": "Sprachen",
+      "elements": "Elemente"
+    },
+    "formFields_one": "{{count}} Formularfeld",
+    "formFields_other": "{{count}} Formularfelder",
+    "noFormFields": "Keine Formularfelder",
+    "moreFields_one": "und {{count}} weiteres",
+    "moreFields_other": "und {{count}} weitere",
+    "required": "Pflicht",
+    "fieldTypes": {
+      "field": "Textfeld",
+      "checkbox": "Kontrollkästchen",
+      "signature": "Unterschrift",
+      "radio": "Option",
+      "dropdown": "Auswahlliste",
+      "listbox": "Liste"
+    },
+    "use": "Vorlage verwenden",
+    "favorite": "Favorit",
+    "favorited": "In Favoriten",
+    "openCode": "Als Code öffnen",
+    "similar": "Ähnliche Vorlagen"
+  },
+  "favorites": {
+    "emptyTitle": "Noch keine Favoriten",
+    "emptyCopy": "Markieren Sie Vorlagen mit dem Stern, um sie hier zu finden. Favoriten bleiben in diesem Browser gespeichert."
+  },
+  "empty": {
+    "title": "Keine Vorlage passt zu diesen Filtern",
+    "titleQuery": "Keine Vorlage für „{{query}}“",
+    "suggestions": "Ähnliche Vorlagen ohne Filter:",
+    "reset": "Filter zurücksetzen"
+  },
+  "saved": {
+    "filterLabel": "Vorlagen anzeigen",
+    "active": "Aktiv",
+    "archived": "Archiviert",
+    "loading": "Ihre Vorlagen werden geladen …",
+    "retry": "Erneut versuchen",
+    "copyName": "{{name}} (Kopie)",
+    "revision": "Rev. {{revision}}",
+    "emptyArchived": "Keine archivierten Vorlagen.",
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert"
+    },
+    "columns": {
+      "preview": "Vorschau",
+      "name": "Name",
+      "status": "Status",
+      "revision": "Revision",
+      "updated": "Geändert",
+      "actions": "Aktionen"
+    },
+    "actions": {
+      "open": "Öffnen",
+      "openNamed": "{{name}} öffnen",
+      "duplicate": "Duplizieren",
+      "duplicateNamed": "{{name}} duplizieren",
+      "rename": "Umbenennen",
+      "publish": "Veröffentlichen",
+      "archive": "Archivieren",
+      "restore": "Wiederherstellen",
+      "more": "Weitere Aktionen für {{name}}"
+    },
+    "rename": {
+      "title": "Vorlage umbenennen",
+      "label": "Name",
+      "save": "Speichern",
+      "cancel": "Abbrechen"
+    },
+    "empty": {
+      "title": "Ihre Vorlagen erscheinen hier",
+      "copy": "Jedes Dokument wird automatisch gespeichert. Starten Sie mit einer Katalog-Vorlage oder einem leeren Dokument.",
+      "browse": "Katalog ansehen"
+    },
+    "notice": {
+      "duplicate": "„{{name}}“ wurde erstellt.",
+      "rename": "Umbenannt in „{{name}}“.",
+      "publish": "„{{name}}“ wurde veröffentlicht.",
+      "archive": "„{{name}}“ wurde archiviert.",
+      "restore": "„{{name}}“ wurde wiederhergestellt."
+    },
+    "errors": {
+      "offline": "Der Vorlagendienst ist nicht erreichbar.",
+      "loadFailed": "Ihre Vorlagen konnten nicht geladen werden.",
+      "conflict": "„{{name}}“ wurde an anderer Stelle geändert. Die Liste wurde neu geladen; bitte erneut versuchen.",
+      "forbidden": "Ihr Konto darf diese Aktion für „{{name}}“ nicht ausführen.",
+      "notFound": "„{{name}}“ existiert nicht mehr.",
+      "failed": "Die Aktion für „{{name}}“ ist fehlgeschlagen."
+    }
+  }
+}

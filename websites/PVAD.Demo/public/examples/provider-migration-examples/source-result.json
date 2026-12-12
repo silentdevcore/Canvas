@@ -1,0 +1,17 @@
+{
+  "migrationResult": "preview",
+  "provider": "DevExpress",
+  "targetNamespace": "PVAD.Migration.PDF.Code.DevExpress",
+  "diagnostics": [
+    {
+      "id": "PVADMIG001",
+      "severity": "info",
+      "message": "Provider detected: DevExpress PDF Code"
+    },
+    {
+      "id": "PVADMIG101",
+      "severity": "warning",
+      "message": "Manual review required for processor lifetime and file IO."
+    }
+  ]
+}

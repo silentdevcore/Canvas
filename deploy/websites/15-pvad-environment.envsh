@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sourced by the official Nginx entrypoint before template substitution.
+if [ -z "${PVAD_API_UPSTREAM-}" ] || [ -z "${PVAD_SPA_ROUTE_PATTERN-}" ]; then
+    printf 'PVAD_API_UPSTREAM and PVAD_SPA_ROUTE_PATTERN must be nonempty.\n' >&2
+    exit 1
+fi
+case "$PVAD_SPA_ROUTE_PATTERN" in
+    '^/'*'$') ;;
+    *) printf 'PVAD_SPA_ROUTE_PATTERN must be anchored.\n' >&2; exit 1 ;;
+esac

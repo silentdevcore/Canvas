@@ -1,0 +1,1974 @@
+{
+  "dataPanel": {
+    "issueList": "{{path}} : n’est pas une liste",
+    "importSchema": "Importer un schéma JSON",
+    "exportSchema": "Exporter le schéma JSON",
+    "schemaSample": "Depuis le schéma",
+    "schemaImported": "{{count}} champs importés depuis le schéma",
+    "schemaImported_one": "{{count}} champ importé depuis le schéma",
+    "schemaImported_other": "{{count}} champs importés depuis le schéma",
+    "schemaInvalid": "Impossible de lire le schéma : {{message}}",
+    "editField": "Modifier le champ {{name}}",
+    "fieldName": "Nom",
+    "fieldType": "Type",
+    "fieldNameInvalid": "Lettres, chiffres et _ uniquement ; pas de chiffre au début.",
+    "fieldNameTaken": "Un champ portant ce nom existe déjà ici.",
+    "renameHint": "Le renommage modifie aussi les espaces réservés, les conditions et tous les exemples.",
+    "removeField": "Supprimer le champ",
+    "checkTypesHint": "Les valeurs sont aussi vérifiées selon les types de champ.",
+    "statusLabel": "Données d’exemple", "statusHint": "La page, l’aperçu et l’export utilisent cet exemple", "statusSample": "Données : {{name}}", "issueType": "{{path}} : la valeur ne correspond pas au format ou au type de champ",
+    "view": {"values": "Valeurs", "placeholders": "Espaces réservés"},
+    "statusIssues": "{{count}} remarques sur les données", "statusIssues_one": "{{count}} remarque sur les données", "statusIssues_other": "{{count}} remarques sur les données",
+    "railLabel": "Données",
+    "title": "Données",
+    "samples": "Données d’exemple",
+    "activeSample": "Exemple actif",
+    "editSample": "Modifier le JSON d’exemple",
+    "addSample": "Ajouter un exemple",
+    "removeSample": "Supprimer l’exemple",
+    "sampleName": "Exemple {{number}}",
+    "sampleNameLabel": "Nom",
+    "sampleJson": "Données d’exemple (JSON)",
+    "invalidJson": "JSON non valide : {{message}}",
+    "translatedHint": "Texte traduit : écrivez { \"de\": \"…\", \"en\": \"…\" } comme valeur.",
+    "applySample": "Appliquer",
+    "fields": "Champs",
+    "searchFields": "Rechercher des champs",
+    "noFields": "Aucun champ. Collez un JSON d’exemple ci-dessus – les champs en sont dérivés.",
+    "translatable": "traduisible",
+    "translatableHint": "Une valeur par langue : { \"de\": …, \"en\": … }",
+    "translationMissingHint": "Aucune valeur pour cette langue dans l’exemple actif",
+    "missingShort": "manquant",
+    "unused": "libre",
+    "documentValues": "Document",
+    "dragHint": "Glisser sur la page = texte avec espace réservé · sur un élément = lier",
+    "notInSchema": "Utilisé dans le document, absent des champs",
+    "addToSchema": "Ajouter",
+    "check": "Contrôle par langue",
+    "complete": "complet",
+    "issueMissing": "{{path}} : aucune valeur",
+    "issueUntranslated": "{{path}} : traduction manquante, la langue standard est utilisée",
+    "checkHint": "Contrôlé avec l’exemple actif. Les traductions manquantes affichent la langue standard.",
+    "types": {
+      "text": "Texte",
+      "number": "Nombre",
+      "date": "Date",
+      "boolean": "Oui/Non",
+      "list": "Liste",
+      "object": "Groupe"
+    }
+  },
+  "dataTab": {
+    "formatPerPlaceholder": "Format par espace réservé",
+    "formatOf": "Format de {{path}}",
+    "appliesTo": "S’applique à",
+    "allLanguages": "Toutes les langues",
+    "onlyLanguage": "Seulement {{language}}",
+    "appliesToHint": "« Seulement … » utilise la langue d’aperçu de la barre d’état, comme pour la position.",
+    "legacyBinding": "L’ancienne liaison « {{path}} » n’atteint pas la sortie.",
+    "convertBinding": "Convertir en espace réservé",
+    "value": "Valeur",
+    "modes": {
+      "fixed": "Texte fixe",
+      "placeholder": "Espace réservé",
+      "expression": "Expression"
+    },
+    "expression": "Expression",
+    "text": "Texte",
+    "format": "Format",
+    "fallback": "Texte de remplacement",
+    "preview": "Aperçu par langue",
+    "noSample": "pas de données d’exemple",
+    "missingValue": "aucune valeur",
+    "standardLanguageUsed": "langue standard",
+    "expressionHint": "L’expression est calculée lors de l’export.",
+    "otherTypesHint": "Écrivez des espaces réservés comme {{customer.name}} dans les champs de l’élément (onglet Mise en forme).",
+    "rowsFromList": "Lignes d’une liste",
+    "tableRepeat": "Une ligne par entrée d’une liste",
+    "columns": "Colonnes de la ligne répétée",
+    "column": "Colonne {{number}}",
+    "columnsHint": "L’en-tête et les lignes après la ligne répétée restent inchangés.",
+    "needTemplateRow": "Ajoutez une ligne sous l’en-tête : elle est répétée par entrée.",
+    "entryFields": "Champs d’une entrée : {{fields}}",
+    "perLanguage": "Liaison de données par langue",
+    "noPerLanguage": "Même liaison dans toutes les langues.",
+    "formats": {
+      "none": "Aucun",
+      "date": "Date (langue)",
+      "date_dd_MM_yyyy": "Date jj.MM.aaaa",
+      "number_0": "Nombre, 0 décimale",
+      "number_2": "Nombre, 2 décimales",
+      "currency_EUR": "Devise EUR",
+      "currency_USD": "Devise USD",
+      "upper": "Majuscules",
+      "lower": "Minuscules",
+      "mixed": "Différent par espace réservé"
+    },
+    "fields": {
+      "content": "Texte",
+      "htmlContent": "Texte enrichi",
+      "expression": "Expression",
+      "visibleExpression": "Condition",
+      "fallbackText": "Texte de remplacement",
+      "cellData": "Cellules"
+    }
+  },
+  "inspectorHeader": {
+    "layer": "Calque {{current}}/{{total}}",
+    "rename": "Renommer",
+    "more": "Autres actions",
+    "sections": "Sections de l’inspecteur",
+    "tabs": {
+      "design": "Mise en forme",
+      "data": "Données",
+      "languages": "Langues"
+    },
+    "setCount": "{{count}} définis",
+    "setCount_one": "{{count}} défini",
+    "setCount_other": "{{count}} définis",
+    "showInOutput": "Afficher dans la sortie",
+    "hideInOutput": "Masquer dans la sortie",
+    "deleteKey": "Suppr",
+    "pageOf": "Page {{current}} sur {{total}}",
+    "duplicatePage": "Dupliquer la page"
+  },
+  "inspectorData": {
+    "allPages": "Toutes les pages",
+    "pageShort": "p. {{number}}",
+    "placeholders": "Espaces réservés dans le contenu",
+    "noPlaceholders": "Aucun espace réservé de données.",
+    "insertPlaceholder": "Insérer un champ de données …",
+    "insert": "Insérer un champ de données",
+    "placeholdersInContent": "Les espaces réservés s’écrivent dans le contenu des éléments texte.",
+    "binding": "Lier une valeur",
+    "bindingPath": "Chemin de données",
+    "bindingHint": "Utilisé par les éléments date (mode « liaison ») et les factures électroniques. Pour du texte, insérez un espace réservé ci-dessus.",
+    "repeat": "Répéter",
+    "repeatEach": "Pour chaque entrée d’une liste",
+    "repeatList": "Liste",
+    "condition": "Condition",
+    "showWhen": "Afficher uniquement si",
+    "conditionHint": "Vide = toujours visible.",
+    "documentFields": "Champs de données du document",
+    "noDocumentFields": "Le document n’utilise encore aucun champ de données.",
+    "selectHint": "Cliquez sur un élément pour le sélectionner sur la page.",
+    "formFields": "Champs de formulaire",
+    "noFormFields": "Aucun champ de formulaire à remplir."
+  },
+  "inspectorLanguages": {
+    "dataBinding": "Liaison de données par langue", "ownDataBinding": "Liaison propre",
+    "railLabel": "Langues", "railTitle": "Langues", "selectedElement": "Élément sélectionné : {{name}}", "selectElementHint": "Sélectionnez un élément pour modifier sa langue et ses ajustements.", "overview": "Ajustements dans le document",
+    "elementLanguage": "Langue de l’élément",
+    "language": "Langue",
+    "likeDocument": "Comme le document",
+    "direction": "Sens d’écriture",
+    "directions": {
+      "auto": "Automatique",
+      "ltr": "LTR",
+      "rtl": "RTL"
+    },
+    "assistiveLanguage": "Langue pour les technologies d’assistance",
+    "onlyIn": "Afficher uniquement en",
+    "allLanguages": "Toutes les langues",
+    "adjustments": "Ajustements par langue",
+    "singleLanguage": "Le document a une seule langue. Ajoutez-en sous Page → Langues.",
+    "adjusted": "Position ajustée",
+    "asStandard": "Comme la norme",
+    "reset": "Réinitialiser",
+    "adjustmentsHint": "Les ajustements apparaissent lorsque vous déplacez l’élément avec une langue d’aperçu choisie dans la barre d’état.",
+    "singleLanguageDocument": "Ajoutez une deuxième langue pour ajuster les éléments par langue.",
+    "elementsAdjusted": "{{count}} éléments ajustés",
+    "elementsAdjusted_one": "{{count}} élément ajusté",
+    "elementsAdjusted_other": "{{count}} éléments ajustés",
+    "noAdjustments": "Aucun ajustement",
+    "show": "Afficher"
+  },
+  "languageTabs": {
+    "language": "Langue"
+  },
+  "localizedProperties": {
+    "heading": "Propriétés localisées",
+    "editing": "Langue modifiée :",
+    "empty": "Aucune propriété pour cette langue. Ajoutez-en une ci-dessous.",
+    "own": "Spécifique",
+    "ownTitle": "Propriété spécifique — visible uniquement dans cette langue",
+    "global": "Globale",
+    "globalTitle": "Propriété globale — disponible dans toutes les langues",
+    "globalModeTitle": "Disponible dans toutes les langues avec une valeur propre à chacune",
+    "ownModeTitle": "Uniquement pour {{language}}",
+    "delete": "Supprimer la propriété",
+    "valueOwn": "Valeur uniquement pour {{language}}",
+    "notExported": "Non exportée pour les autres langues.",
+    "value": "Valeur pour {{language}}",
+    "languageMissing": "{{language}} : manquante",
+    "missing": "Manquantes : {{languages}}",
+    "add": "Ajouter une propriété",
+    "globalAll": "Globale (toutes les langues)",
+    "ownOnly": "Spécifique ({{language}} uniquement)",
+    "keyPlaceholder": "CLÉ",
+    "valuePlaceholder": "Valeur ({{language}})",
+    "usageBefore": "Utilisez",
+    "usageAfter": "dans le contenu de l'élément pour insérer la valeur."
+  },
+  "diagnostics": {
+    "chart": "Graphique",
+    "noChartData": "Aucune donnée de graphique",
+    "imageAnalysis": "Analyse d'image",
+    "elements": "Éléments",
+    "glyphs": "Glyphes",
+    "lowConfidence": "Faible niveau de confiance",
+    "source": "Source",
+    "working": "Image de travail",
+    "scale": "Échelle",
+    "regions": "Régions",
+    "shapes": "Formes",
+    "textLines": "Lignes de texte",
+    "words": "Mots",
+    "imageOcr": "OCR de l'image",
+    "lines": "Lignes",
+    "confidence": "Niveau de confiance",
+    "pages": "Pages",
+    "languages": "Langues",
+    "engine": "Moteur",
+    "runtime": "Durée d'exécution",
+    "markdownImport": "Import Markdown",
+    "importIssue": "Problème d'importation",
+    "markdownCodes": {
+      "PVAD-MD-001": "Des cibles de liens Markdown non sécurisées ont été supprimées.",
+      "PVAD-MD-002": "Une image intégrée non valide ou non prise en charge a été supprimée.",
+      "PVAD-MD-003": "Les images intégrées dans le texte ne sont pas prises en charge et ont été omises.",
+      "PVAD-MD-004": "Un bloc Markdown non pris en charge a été ignoré.",
+      "PVAD-MD-005": "La mise en forme a été simplifiée lors du fractionnement d’un paragraphe trop grand.",
+      "PVAD-MD-006": "Une valeur YAML front matter non valide a été ignorée.",
+      "PVAD-MD-100": "Le document Markdown a été réparti sur plusieurs pages.",
+      "PVAD-MD-201": "Une image relative n’a pas pu être résolue sans URL de base des ressources.",
+      "PVAD-MD-202": "Une image a été rejetée, car seules les ressources HTTP(S) sont prises en charge.",
+      "PVAD-MD-203": "Une image distante n’a pas pu être téléchargée ou validée."
+    }
+  },
+  "help": {
+    "ariaLabel": "Aide",
+    "title": "Aide & Référence",
+    "close": "Fermer",
+    "docsLink": "Ouvrir la documentation complète",
+    "tabs": {
+      "quickstart": "Démarrage rapide",
+      "shortcuts": "Raccourcis",
+      "elements": "Éléments",
+      "faq": "FAQ"
+    },
+    "shortcutsTable": {
+      "shortcut": "Raccourci",
+      "action": "Action"
+    },
+    "elementsTable": {
+      "element": "Élément",
+      "description": "Description",
+      "pdf": "PDF",
+      "word": "Word"
+    },
+    "quickSteps": {
+      "1": {
+        "title": "Ouvrir un modèle",
+        "desc": "Parcourez la galerie de modèles et cliquez sur « Utiliser ce modèle » pour commencer."
+      },
+      "2": {
+        "title": "Ajouter des éléments",
+        "desc": "Cliquez sur un outil dans la barre d'outils de gauche pour le placer dans la zone de travail, ou faites-le glisser à un endroit précis."
+      },
+      "3": {
+        "title": "Modifier les propriétés",
+        "desc": "Sélectionnez un élément et ajustez son contenu, son style et sa disposition dans le panneau d'inspection à droite."
+      },
+      "4": {
+        "title": "Aperçu de votre document",
+        "desc": "Cliquez sur « Aperçu » dans la barre supérieure pour voir un rendu en direct de votre modèle avec des exemples de données."
+      },
+      "5": {
+        "title": "Exporter",
+        "desc": "Cliquez sur l'icône d'exportation pour télécharger en PDF, Word, JSON, image ou autres formats."
+      }
+    },
+    "shortcuts": {
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "selectAll": "Sélectionner tous les éléments",
+      "copy": "Copier l'élément sélectionné",
+      "paste": "Coller l'élément",
+      "duplicate": "Dupliquer l'élément",
+      "delete": "Supprimer l'élément sélectionné",
+      "moveOnePx": "Déplacer l'élément de 1 px",
+      "moveTenPx": "Déplacer l'élément de 10 px",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "zoomReset": "Réinitialiser le zoom à 100 %",
+      "deselect": "Désélectionner / annuler le dessin",
+      "openHelp": "Ouvrir cette boîte de dialogue d'aide"
+    },
+    "faq": {
+      "exportPdf": {
+        "q": "Comment exporter un PDF ?",
+        "a": "Cliquez sur l'icône d'exportation (⬆) dans la barre supérieure, sélectionnez « PDF » dans la liste des formats, puis cliquez sur Télécharger."
+      },
+      "backgroundImage": {
+        "q": "Comment ajouter une image de fond ?",
+        "a": "Cliquez sur l'icône des paramètres de page (⚙) lorsque rien n'est sélectionné, puis définissez « Image de fond » dans l'inspecteur."
+      },
+      "templateVariables": {
+        "q": "Comment utiliser les variables de modèle ?",
+        "a": "Tapez {{VARIABLE_NAME}} dans n'importe quel élément de texte. Les variables sont remplies au moment du rendu à partir de vos données JSON."
+      },
+      "secondPage": {
+        "q": "Comment ajouter une deuxième page ?",
+        "a": "Cliquez sur le bouton + dans la bande de pages en bas de la zone de travail."
+      },
+      "multiLanguage": {
+        "q": "Comment configurer le multilingue ?",
+        "a": "Dans les paramètres de page, ajoutez des langues dans la section « Langues ». Un onglet par langue apparaît au-dessus de la zone de travail."
+      },
+      "drawLine": {
+        "q": "Comment dessiner une ligne ou une flèche ?",
+        "a": "Cliquez sur l'outil Ligne, Flèche ou Dessin dans la barre d'outils — un indicateur bleu apparaît. Faites ensuite glisser dans la zone de travail pour placer l'élément."
+      },
+      "tableOfContents": {
+        "q": "Comment générer une table des matières ?",
+        "a": "Ajoutez un élément « Table des matières », puis définissez le niveau de titre sur vos éléments de texte. Cliquez sur « Mettre à jour la table des matières » dans l'inspecteur."
+      },
+      "addressForm": {
+        "q": "Comment insérer un formulaire d'adresse ?",
+        "a": "Cliquez sur « Insérer un bloc de formulaire » en bas de la barre d'outils de gauche et choisissez Bloc d'adresse."
+      }
+    }
+  },
+  "export": {
+    "ariaLabel": "Exporter le design",
+    "title": "Exporter",
+    "close": "Fermer",
+    "groups": {
+      "Documents": "Documents",
+      "Data": "Données",
+      "Images": "Images",
+      "Text": "Texte"
+    },
+    "formats": {
+      "pdf": {
+        "label": "PDF",
+        "description": "Document parfait au pixel près via le moteur de rendu backend"
+      },
+      "word": {
+        "label": "Word (.docx)",
+        "description": "Document Microsoft Word modifiable"
+      },
+      "odt": {
+        "label": "ODT",
+        "description": "OpenDocument Text (LibreOffice / Google Docs)"
+      },
+      "html": {
+        "label": "HTML",
+        "description": "HTML positionné avec CSS en ligne"
+      },
+      "json": {
+        "label": "JSON",
+        "description": "Définition complète du modèle (côté client)"
+      },
+      "xml": {
+        "label": "XML",
+        "description": "Données d'éléments structurées"
+      },
+      "excel": {
+        "label": "Excel (.xlsx)",
+        "description": "Tableaux en feuilles de calcul, texte en résumé"
+      },
+      "csv": {
+        "label": "CSV",
+        "description": "Séparé par des virgules, compatible Excel"
+      },
+      "png": {
+        "label": "PNG",
+        "description": "Image matricielle à 150 dpi via SkiaSharp"
+      },
+      "jpeg": {
+        "label": "JPEG",
+        "description": "Image compressée, taille de fichier réduite"
+      },
+      "tiff": {
+        "label": "TIFF",
+        "description": "TIFF multi-pages pour l'impression et l'archivage"
+      },
+      "svg": {
+        "label": "SVG",
+        "description": "Vecteur évolutif, multi-pages sous forme de zip"
+      },
+      "md": {
+        "label": "Markdown",
+        "description": "Texte dans l'ordre de lecture, tableaux GFM"
+      }
+    },
+    "lastUsed": "Dernière utilisation",
+    "exportFailed": "Échec de l'exportation",
+    "checkingAvailability": "Vérification de la disponibilité du serveur…",
+    "unavailable": "Ce format n'est pas disponible sur le serveur connecté.",
+    "done": "Terminé !",
+    "retry": "Réessayer",
+    "exportAction": "Exporter",
+    "exportAriaLabel": "Exporter en {{label}}",
+    "multiLanguage": {
+      "sectionLabel": "Multilingue",
+      "cardLabel": "Toutes les langues (ZIP)",
+      "cardDescription": "Exporter un PDF par langue : {{languages}}",
+      "exportZipAriaLabel": "Exporter toutes les langues en ZIP",
+      "exportZip": "Exporter le ZIP"
+    },
+    "signDocx": {
+      "button": "Signer un DOCX…",
+      "tooltip": "Appliquer une signature numérique X.509 à un fichier DOCX"
+    }
+  },
+  "findReplace": {
+    "ariaLabel": "Rechercher et remplacer",
+    "title": "Rechercher & remplacer",
+    "close": "Fermer",
+    "find": "Rechercher",
+    "findPlaceholderRegex": "Expression régulière…",
+    "findPlaceholderText": "Texte à rechercher…",
+    "replaceWith": "Remplacer par",
+    "replacePlaceholder": "Texte de remplacement…",
+    "caseSensitive": "Sensible à la casse",
+    "wholeWord": "Mot entier",
+    "regex": "Regex",
+    "failed": "Échec de la recherche et du remplacement",
+    "noMatches": "Aucune correspondance trouvée.",
+    "replacedSummary": "{{count}} occurrence remplacée dans {{elementCount}} éléments.",
+    "replacedSummary_plural": "{{count}} occurrences remplacées dans {{elementCount}} éléments.",
+    "cancel": "Annuler",
+    "replaceAll": "Tout remplacer"
+  },
+  "formBlock": {
+    "ariaLabel": "Insérer un bloc de formulaire",
+    "title": "Insérer un bloc de formulaire",
+    "close": "Fermer",
+    "fieldLabelsHeading": "Libellés des champs",
+    "addField": "+ Ajouter un champ",
+    "startX": "Début X (px)",
+    "startY": "Début Y (px)",
+    "fieldsToInsert": "Champs à insérer",
+    "cancel": "Annuler",
+    "insertBlock": "Insérer le bloc",
+    "blocks": {
+      "address": {
+        "title": "Bloc d'adresse",
+        "description": "Adresse postale complète : nom, rue, ville, code postal, pays.",
+        "fields": {
+          "name": "Nom complet",
+          "street": "Rue",
+          "city": "Ville",
+          "postalCode": "Code postal",
+          "country": "Pays"
+        }
+      },
+      "contact": {
+        "title": "Bloc de contact",
+        "description": "Numéro de téléphone, adresse e-mail et site web.",
+        "fields": {
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "website": "Site web"
+        }
+      },
+      "personal": {
+        "title": "Bloc personnel",
+        "description": "Date de naissance, sexe et nationalité.",
+        "fields": {
+          "dob": "Date de naissance",
+          "gender": "Sexe",
+          "nationality": "Nationalité"
+        },
+        "genderOptions": {
+          "male": "Homme",
+          "female": "Femme",
+          "nonBinary": "Non-binaire",
+          "preferNotToSay": "Préfère ne pas préciser"
+        }
+      },
+      "custom": {
+        "title": "Bloc personnalisé",
+        "description": "Choisissez le nombre de champs et saisissez leurs libellés.",
+        "fieldPlaceholder": "Champ {{number}}"
+      }
+    }
+  },
+  "signDocxModal": {
+    "ariaLabel": "Signer un DOCX",
+    "title": "Signer un DOCX",
+    "close": "Fermer",
+    "intro": "Appliquez une signature numérique X.509 à un fichier DOCX à l'aide de votre certificat PFX/P12. Le fichier signé sera téléchargé automatiquement.",
+    "docxFile": "Fichier DOCX",
+    "chooseDocx": "Choisir un fichier DOCX…",
+    "certificate": "Certificat PFX / P12",
+    "chooseCertificate": "Choisir un certificat…",
+    "password": "Mot de passe du certificat",
+    "passwordOptional": "(facultatif)",
+    "passwordPlaceholder": "Laisser vide si le certificat n'a pas de mot de passe",
+    "signingFailed": "Échec de la signature",
+    "signedAndDownloaded": "Signé et téléchargé ({{sizeKb}} Ko)",
+    "cancel": "Annuler",
+    "signing": "Signature en cours…",
+    "signAgain": "Signer à nouveau",
+    "signAndDownload": "Signer et télécharger"
+  },
+  "tools": {
+    "text": {
+      "label": "Texte",
+      "hint": "Bloc de texte sur une seule ligne"
+    },
+    "qrcode": {
+      "label": "Code QR",
+      "hint": "Bloc de lien scannable"
+    },
+    "barcode": {
+      "label": "Code-barres",
+      "hint": "Code produit ou commande"
+    },
+    "signature": {
+      "label": "Signature",
+      "hint": "Ligne d'approbation"
+    },
+    "richtext": {
+      "label": "Texte enrichi",
+      "hint": "Copie HTML formatée"
+    },
+    "field": {
+      "label": "Champ de texte",
+      "hint": "Saisie de formulaire remplissable"
+    },
+    "textarea": {
+      "label": "Zone de texte",
+      "hint": "Saisie de texte multiligne remplissable"
+    },
+    "checkbox": {
+      "label": "Case à cocher",
+      "hint": "Champ à choix unique"
+    },
+    "image": {
+      "label": "Image",
+      "hint": "Espace réservé pour image"
+    },
+    "shape": {
+      "label": "Forme",
+      "hint": "Bloc de forme générique"
+    },
+    "table": {
+      "label": "Tableau",
+      "hint": "Zone de contenu tabulaire"
+    },
+    "line": {
+      "label": "Ligne",
+      "hint": "Élément de séparation"
+    },
+    "rect": {
+      "label": "Rectangle",
+      "hint": "Rectangle rempli"
+    },
+    "circle": {
+      "label": "Cercle",
+      "hint": "Forme circulaire"
+    },
+    "chart": {
+      "label": "Graphique",
+      "hint": "Bloc de graphique de données"
+    },
+    "subsection": {
+      "label": "Sous-section",
+      "hint": "Section de contenu imbriquée"
+    },
+    "area": {
+      "label": "Zone",
+      "hint": "Conteneur de zone de mise en page"
+    },
+    "button": {
+      "label": "Bouton",
+      "hint": "Bouton d'action"
+    },
+    "dropdown": {
+      "label": "Liste déroulante",
+      "hint": "Saisie de sélection"
+    },
+    "optionlist": {
+      "label": "Liste d'options",
+      "hint": "Liste de choix"
+    },
+    "radio": {
+      "label": "Groupe de boutons radio",
+      "hint": "Options à choix unique"
+    },
+    "watermark": {
+      "label": "Filigrane",
+      "hint": "Marque de texte ou d'image globale"
+    },
+    "note": {
+      "label": "Note",
+      "hint": "Annotation de document"
+    },
+    "arrow": {
+      "label": "Flèche",
+      "hint": "Marqueur de direction"
+    },
+    "draw": {
+      "label": "Dessin",
+      "hint": "Trait vectoriel à main levée"
+    },
+    "date": {
+      "label": "Date",
+      "hint": "Date statique ou dynamique"
+    },
+    "highlight": {
+      "label": "Surlignage",
+      "hint": "Surlignage transparent"
+    },
+    "checkmark": {
+      "label": "Coche",
+      "hint": "Marque de coche, croix ou point"
+    },
+    "pageboundary": {
+      "label": "Début/fin de page",
+      "hint": "Marqueur de limite de page"
+    },
+    "pagenumber": {
+      "label": "Numéro de page",
+      "hint": "Espace réservé pour numéro de page"
+    },
+    "toc": {
+      "label": "Table des matières",
+      "hint": "Table des matières générée automatiquement à partir des titres"
+    },
+    "link": {
+      "label": "Lien",
+      "hint": "Élément hyperlien"
+    },
+    "number": {
+      "label": "Nombre",
+      "hint": "Valeur numérique formatée"
+    },
+    "footnote": {
+      "label": "Note de bas de page",
+      "hint": "Référence de note de bas de page DOCX"
+    },
+    "endnote": {
+      "label": "Note de fin",
+      "hint": "Référence de note de fin DOCX"
+    },
+    "bookmark": {
+      "label": "Signet",
+      "hint": "Ancre nommée pour les renvois"
+    },
+    "comment": {
+      "label": "Commentaire",
+      "hint": "Commentaire en marge natif de Word"
+    },
+    "contentcontrol": {
+      "label": "Contrôle de contenu",
+      "hint": "Contrôle de contenu Word structuré (SDT)"
+    }
+  },
+  "toolGroups": {
+    "favorites": "Favoris",
+    "textData": "Texte et données",
+    "formsInput": "Formulaires et saisie",
+    "tablesCharts": "Tableaux et graphiques",
+    "mediaCodes": "Médias et codes",
+    "shapesLayout": "Formes et mise en page",
+    "documentNavigation": "Document et navigation",
+    "wordElements": "Éléments Word",
+    "text": "Éléments de texte",
+    "form": "Éléments de formulaire",
+    "visual": "Éléments visuels",
+    "layout": "Formes et mise en page",
+    "advanced": "Éléments de document avancés",
+    "word": "Éléments Word / DOCX"
+  },
+  "toasts": {
+    "designCloned": "Design cloné avec un nouvel ID",
+    "cloneFailed": "Échec du clonage",
+    "pageExtracted": "Page {{number}} extraite",
+    "extractFailed": "Échec de l'extraction"
+  },
+  "warnings": {
+    "pageRangeNeeded": "La plage sélectionnée nécessite une valeur de plage de pages.",
+    "bindingPathNeeded": "Le mode de liaison nécessite un chemin de liaison de données.",
+    "dateFormatFallback": "Format de date non pris en charge ; le format ISO est utilisé.",
+    "dateLocaleFallback": "Langue de date non prise en charge ; l’anglais est utilisé.",
+    "dateTimezoneFallback": "Fuseau horaire de date inconnu ; UTC est utilisé.",
+    "dateHistoricalTimezoneFallback": "Cette date historique est hors de la plage de conversion des fuseaux horaires ; UTC est utilisé.",
+    "dateBindingUnresolved": "La liaison de date est absente ou ne contient pas de date ISO valide.",
+    "dateLayoutOverflow": "Le contenu de la date dépasse la taille du champ. Augmentez sa largeur ou sa hauteur.",
+    "drawPathNeeded": "L'élément de dessin nécessite des données de chemin SVG.",
+    "opacityRange": "L'opacité doit être comprise entre 0 et 1."
+  },
+  "placeholders": {
+    "qrCode": "Code QR",
+    "barcode": "Code-barres",
+    "signatureLine": "Ligne de signature",
+    "requiredField": "Champ obligatoire",
+    "required": "Obligatoire",
+    "optional": "Facultatif",
+    "image": "Image"
+  },
+  "pagePanel": {
+    "pagesTab": "Pages",
+    "moveUp": "Déplacer la page vers le haut",
+    "moveDown": "Déplacer la page vers le bas",
+
+    "pageTitle": "Page {{number}}",
+    "duplicatePage": "Dupliquer la page",
+    "extractPageToJson": "Extraire la page en JSON",
+    "deletePage": "Supprimer la page",
+    "deletePageConfirm": "Supprimer la page {{number}} ?",
+    "addPage": "Ajouter une page",
+    "workspaceHorizontalScroll": "Défilement horizontal de l’espace de page",
+    "navigationHorizontalScroll": "Défilement horizontal de la navigation des pages",
+    "scrollLeft": "Faire défiler vers la gauche",
+    "scrollRight": "Faire défiler vers la droite"
+  },
+  "inspector": {
+    "documentExport": "Document et export", "documentExportSummary": "Métadonnées, PDF/A, protection …", "wordOutput": "Sortie Word",
+    "summary": {"noBackground": "Pas d’arrière-plan", "noBorder": "pas de bordure"},
+    "pageContext": "Page",
+    "elementContext": "Élément",
+    "contextView": "Vue des propriétés",
+
+    "imageCrop": "Recadrage et point focal",
+    "positionLayout": "Position et disposition",
+    "structureValidation": "Structure et validation",
+    "appearance": "Apparence",
+    "visibilityMetadata": "Visibilité et métadonnées",
+    "advancedDocument": "Paramètres avancés du document",
+    "selectionCount": "{{count}} éléments sélectionnés",
+
+    "ariaLabel": "Propriétés de l'élément",
+    "inspectorTab": "Inspecteur",
+    "pageSettingsTab": "Paramètres de page",
+    "layersTab": "Calques",
+    "propertiesTab": "Propriétés",
+    "elementNamePlaceholder": "Nom de l'élément…",
+    "outsideMarginWarning": "L'élément est en dehors de la zone de sécurité des marges.",
+    "layerOf": "Calque {{current}} sur {{total}}",
+    "sendToBack": "Envoyer à l'arrière-plan",
+    "sendBackward": "Envoyer vers l'arrière",
+    "bringForward": "Avancer",
+    "bringToFront": "Mettre au premier plan",
+    "locked": "Verrouillé",
+    "editable": "Modifiable",
+    "languageScope": "Portée linguistique",
+    "positionAppliesToLangOnly": "Les modifications de position s'appliquent uniquement à {{lang}}",
+    "switchToLangOnlyEditing": "Passer à l'édition {{lang}} uniquement",
+    "positionAppliesToAll": "Les modifications de position s'appliquent à tous les onglets de langue",
+    "switchToAllLanguagesEditing": "Passer à l'édition de toutes les langues",
+    "all": "Tout",
+    "x": "X",
+    "y": "Y",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "rotation": "Rotation °",
+    "resetRotation": "Réinitialiser la rotation",
+    "reset": "Réinitialiser",
+    "align": "Aligner",
+    "alignLeftTitle": "Aligner les bords gauches sur la marge",
+    "alignHCenterTitle": "Aligner les centres horizontaux",
+    "alignRightTitle": "Aligner les bords droits sur la marge",
+    "alignTopTitle": "Aligner les bords supérieurs sur la marge",
+    "alignVCenterTitle": "Aligner les centres verticaux",
+    "alignBottomTitle": "Aligner les bords inférieurs sur la marge",
+    "distribute": "Distribuer",
+    "distributeHorizontally": "Distribuer horizontalement",
+    "distributeVertically": "Distribuer verticalement",
+    "headingLevel": "Niveau de titre",
+    "headingNone": "Aucun (texte de base)",
+    "heading1": "Titre 1",
+    "heading2": "Titre 2",
+    "heading3": "Titre 3",
+    "headingTocNote": "Les titres sont inclus dans l'élément de table des matières.",
+    "formValidation": "Formulaire & validation",
+    "tabIndex": "Index de tabulation",
+    "tabIndexPlaceholder": "auto",
+    "minLength": "Longueur min.",
+    "maxLength": "Longueur max.",
+    "lengthPlaceholder": "—",
+    "patternRegex": "Modèle (regex)",
+    "patternPlaceholder": "ex. \\d{5}"
+  },
+  "accessibility": {
+    "heading": "Accessibilité", "profile": "Profil PDF accessible", "profileNone": "Aucun profil d’accessibilité",
+    "role": "Rôle de structure", "selectRole": "Sélectionner un rôle", "decorative": "Artefact décoratif (ignoré par les technologies d’assistance)",
+    "readingOrder": "Ordre de lecture", "language": "Langue de l’élément", "languagePlaceholder": "p. ex. fr-CH",
+    "parent": "Parent logique", "noParent": "Racine du document", "alternateText": "Texte alternatif", "actualText": "Texte de remplacement",
+    "customRole": "Rôle de structure personnalisé", "customRolePlaceholder": "p. ex. NutrientCallout", "namespaceUri": "URI de l’espace de noms source", "namespaceUriPlaceholder": "p. ex. urn:fournisseur:document",
+    "headerScope": "Portée de l’en-tête de tableau", "headerIds": "ID d’en-têtes associés", "headerIdsPlaceholder": "header-1, header-2",
+    "useSuggested": "Utiliser la sémantique suggérée", "applySuggestions": "Appliquer la sémantique suggérée au document",
+    "suggestionsApplied": "La sémantique d’accessibilité suggérée a été appliquée.", "elementReady": "Aucune erreur d’accessibilité détectée pour cet élément.",
+    "preflightReady": "Contrôle PDF/UA réussi.", "preflightErrors": "Le contrôle PDF/UA a trouvé {{count}} problème(s).",
+    "exportBlocked": "Corrigez les erreurs PDF/UA avant l’export.",
+    "scopes": { "None": "Aucune", "Row": "Ligne", "Column": "Colonne", "Both": "Ligne et colonne" },
+    "diagnostics": {
+      "PVADPDFUA002": "Définissez un titre dans les métadonnées d’export.", "PVADPDFUA003": "Sélectionnez une langue de document.",
+      "PVADPDFUA004": "Le chiffrement n’est pas encore pris en charge pour l’export PDF/UA.", "PVADPDFUA005": "Attribuez une sémantique ou marquez cet élément comme décoratif.",
+      "PVADPDFUA007": "Ajoutez un texte alternatif significatif.", "PVADPDFUA009": "Sélectionnez la portée de ligne ou de colonne de cet en-tête.",
+      "PVADPDFUA010": "Ce lien ou ce champ de formulaire ne possède aucune annotation PDF interactive prise en charge.", "PVADPDFUA011": "Un ID d’en-tête associé n’existe pas.",
+      "PVADPDFUA013": "Le parent logique sélectionné n’existe plus.", "PVADPDFUA014": "La hiérarchie logique contient un cycle.", "PVADPDFUA015": "Utilisez une balise de langue BCP 47 valide.",
+      "PVADPDFUA016": "L’ordre de lecture ne peut pas être négatif.", "PVADPDFUA017": "Ajoutez un texte de lien significatif.",
+      "PVADPDFUA018": "Ajoutez une étiquette de formulaire accessible.", "PVADPDFUA019": "Marquez la première ligne comme en-tête.",
+      "PVADPDFUA020": "Le tableau nécessite une structure complète de lignes et de cellules.", "PVADPDFUA021": "Sélectionnez un rôle de structure.", "PVADPDFUA022": "Un groupe d'options nécessite au moins deux options uniques et une seule valeur sélectionnée au maximum.", "PVADPDFUA023": "Définissez un ordre de lecture explicite pour un focus clavier prévisible.", "PVADPDFUA024": "Cette position de focus est également attribuée à un autre contrôle interactif.",
+      "PVADPDFUA025": "Utilisez un rôle personnalisé distinct avec des lettres, chiffres, points, tirets ou traits de soulignement.", "PVADPDFUA026": "Ce rôle personnalisé correspond à des rôles standard contradictoires.", "PVADPDFUA027": "Utilisez une URI d’espace de noms absolue uniquement avec un rôle personnalisé.", "PVADPDFUA028": "Ce rôle personnalisé utilise des espaces de noms source contradictoires."
+    }
+  },
+  "layers": {
+    "allPagesHeaderFooter": "Toutes les pages (en-tête / pied de page)",
+    "pageHeading": "Page {{number}}",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "lock": "Verrouiller",
+    "unlock": "Déverrouiller",
+    "noElementsYet": "Aucun élément pour l'instant. Ajoutez-en un depuis la barre d'outils.",
+    "noElementsOnPageYet": "Aucun élément sur cette page pour l'instant.",
+    "shiftClickMultiSelect": "Maj+clic pour une sélection multiple",
+    "duplicate": "Dupliquer"
+  },
+  "contextMenu": {
+    "copy": "Copier",
+    "duplicate": "Dupliquer",
+    "paste": "Coller",
+    "unlock": "Déverrouiller",
+    "lock": "Verrouiller",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "bringToFront": "Mettre au premier plan",
+    "bringForward": "Avancer",
+    "sendBackward": "Envoyer vers l'arrière",
+    "sendToBack": "Envoyer à l'arrière-plan",
+    "deleteFromAllLanguagesTitle": "Supprimer cet élément de tous les onglets de langue",
+    "deleteFromAllLanguages": "Supprimer de toutes les langues",
+    "delete": "Supprimer",
+    "selectAll": "Tout sélectionner"
+  },
+  "mobileOverlay": {
+    "title": "Ordinateur de bureau requis",
+    "body": "L'éditeur est conçu pour les grands écrans. Veuillez l'ouvrir sur un ordinateur de bureau ou une tablette."
+  },
+  "projectImport": {
+    "legacyFormat": "Ce projet hérité est ouvert sans modifier le fichier original. Enregistrer le projet télécharge une nouvelle copie PVADP ou PVADS avec des empreintes intégrité recalculées.",
+    "opening": "Ouverture du projet", "review": "Vérifier le projet avant de l’ouvrir", "failed": "Impossible d’ouvrir le projet",
+    "uploading": "Téléversement du projet", "validating": "Validation du paquet", "assets": "Enregistrement des ressources", "applying": "Application du projet",
+    "cancel": "Annuler", "dismiss": "Fermer", "openAnyway": "Ouvrir le projet", "keepCurrent": "Conserver le document actuel",
+    "preserved": "Le document actuel reste inchangé jusqu’à l’application du projet.", "missingFeature": "Fonction indisponible : {{feature}}"
+  },
+  "topbar": {
+    "createVersion": "Créer une version",
+    "publish": "Publier",
+    "archive": "Archiver",
+    "autosave": "Enregistrement auto",
+    "autosaveHint": "Enregistrer automatiquement les modifications",
+    "save": "Enregistrer",
+    "retrySave": "Réessayer",
+    "statusSaved": "Enregistré",
+    "statusChanged": "Modifications non enregistrées",
+    "statusSaving": "Enregistrement…",
+
+    "workspaceViews": "Vues de travail",
+    "designView": "Conception",
+    "codeView": "Code",
+    "exportWord": "Télécharger Word",
+    "exportingWord": "Export Word…",
+    "moreFormats": "Autres formats d’export",
+    "wordExportFailed": "L’export Word a échoué.",
+    "exportPdf": "Exporter le PDF",
+    "exportingPdf": "Export du PDF…",
+    "viewChangeFailed": "Impossible de changer de vue.",
+    "pdfExportFailed": "Échec de l’export PDF.",
+
+    "openProject": "Ouvrir un projet PVADP",
+    "saveProject": "Enregistrer le projet PVADP",
+    "projectOpened": "Projet PVADP ouvert.",
+    "projectOpenedWithWarnings": "Vérifiez ce projet avant de le modifier. {{details}}",
+    "projectSaved": "Projet PVADP enregistré.",
+    "projectOpenFailed": "Le projet PVADP n'a pas pu être ouvert.",
+    "projectSaveFailed": "Le projet PVADP n'a pas pu être enregistré.",
+    "projectHasNoPages": "Le projet PVADP ne contient aucune page.",
+    "backToGallery": "Retour à la galerie",
+    "backToDesign": "Retour à la conception",
+    "kicker": "Concepteur d'interface",
+    "designActions": "Actions de conception",
+    "cloneDesign": "Cloner le design",
+    "renameLabel": "Nom du document",
+    "renameAction": "Renommer {{name}}",
+    "renameHint": "Renommer le document",
+    "renameValidation": "Saisissez un nom de document de 1 à 200 caractères.",
+    "pageDimensions": "{{width}} × {{height}} px",
+    "undo": "Annuler (⌘Z)",
+    "redo": "Rétablir (⌘⇧Z)",
+    "pageSettingsPending": "Paramètres de page — modifications non encore exportées",
+    "pageSettings": "Paramètres de page",
+    "findReplace": "Rechercher & remplacer",
+    "exportCode": "Exporter le code (JSON / C#)",
+    "outputModeTitle": "Mode de sortie : détermine quels éléments sont affichés dans la barre d'outils",
+    "pdf": "PDF",
+    "word": "Word",
+    "help": "Aide (F1)",
+    "preview": "Aperçu"
+  },
+  "toolPanel": {
+    "emptyFavorites": "Utilisez l’étoile à côté d’un élément pour l’ajouter ici.",
+    "noMatchingFavorites": "Aucun favori ne correspond à la recherche ou au mode du document.",
+    "addElements": "Ajouter des éléments",
+    "libraryMode": "Mode de bibliothèque du concepteur",
+    "elements": "Éléments",
+    "content": "Contenu",
+    "searchElements": "Rechercher des éléments",
+    "addFavorite": "Ajouter aux favoris",
+    "removeFavorite": "Retirer des favoris",
+    "favoriteSaveFailed": "Les favoris n'ont pas pu être enregistrés. La sélection précédente a été restaurée.",
+    "noElements": "Aucun élément correspondant",
+    "loadingFavorites": "Chargement des favoris…",
+    "offlineFavorites": "Hors ligne : affichage des derniers favoris enregistrés.",
+    "wordOnlyWarning": "Certains éléments de la zone de travail sont réservés à Word et ne seront pas rendus dans l'export PDF.",
+    "insertFormBlockTitle": "Insérer un groupe préconstruit de champs de formulaire (adresse, contact, etc.)",
+    "insertFormBlock": "Insérer un bloc de formulaire",
+    "layers": "Calques"
+  },
+  "contentLibrary": {
+    "clearSearch": "Effacer la recherche", "resetAll": "Tout réinitialiser", "removeAllFilters": "Retirer tous les filtres", "removeFilter": "Retirer le filtre « {{name}} »", "recent": "Utilisés récemment", "details": "Détails", "dragHint": "Glisser pour placer sur la page · Clic pour les détails", "scaledBlock": "Le bloc a été réduit à {{percent}} %.", "newPageGhost": "Nouvelle page après la page {{page}}",
+    "results": "{{count}} résultats", "results_one": "{{count}} résultat", "results_other": "{{count}} résultats", "hiddenByFilters": "{{count}} autres résultats masqués par les filtres.", "hiddenByFilters_one": "{{count}} autre résultat masqué par les filtres.", "hiddenByFilters_other": "{{count}} autres résultats masqués par les filtres.", "pages": "{{count}} pages", "pages_one": "{{count}} page", "pages_other": "{{count}} pages",
+    "view": { "label": "Affichage", "tiles": "Vignettes", "list": "Liste" }, "kindFilter": { "label": "Type", "all": "Tous", "block": "Blocs", "pageKit": "Pages" },
+    "filter": { "open": "Filtrer", "activeLabel": "Filtrer ({{count}} actifs)", "category": "Catégorie", "properties": "Propriétés", "reset": "Réinitialiser", "show": "Afficher {{count}}" },
+    "properties": { "dataFields": "Avec champs de données", "formFields": "Champs de formulaire à remplir", "wordComplete": "Complet dans Word" },
+    "formats": { "a4Portrait": "A4 portrait", "a4Landscape": "A4 paysage", "a5Portrait": "A5 portrait", "widescreen": "16:9", "custom": "{{width}} × {{height}} px" },
+    "meta": { "texts": "{{count}} textes", "texts_one": "{{count}} texte", "texts_other": "{{count}} textes", "fields": "{{count}} champs", "fields_one": "{{count}} champ", "fields_other": "{{count}} champs", "signatures": "{{count}} signatures", "signatures_one": "{{count}} signature", "signatures_other": "{{count}} signatures", "dataFields": "{{count}} champs de données", "dataFields_one": "{{count}} champ de données", "dataFields_other": "{{count}} champs de données", "table": "Tableau {{columns}} × {{rows}}", "chart": "Graphique", "customFields": "Champs au choix" },
+    "word": { "native": "complet", "simplified": "simplifié", "placeholder": "simple mention", "marker": "Word simplifie ce contenu" },
+    "detail": { "size": "Taille", "format": "Format", "contains": "Contient", "data": "Données", "placement": "Insérer", "auto": "Automatique", "center": "Centre de la page", "atTop": "En haut de la page {{page}}", "below": "Sous « {{name}} » sur la page {{page}}", "inCenter": "Au centre de la page {{page}}", "scaledDown": "Réduit à {{percent}} % pour tenir entre les marges.", "full": "Plus de place sur la page {{page}}.", "newPage": "Sur une nouvelle page", "centerAnyway": "Centrer quand même", "afterPage": "Inséré après la page {{page}}." },
+    "search": "Rechercher du contenu", "categoriesLabel": "Catégories de contenu",
+    "categories": { "all": "Tout", "forms": "Formulaires", "invoices": "Factures", "books": "Livres", "certificates": "Certificats", "presentations": "Présentations", "reports": "Rapports" },
+    "kinds": { "block": "Bloc", "pageKit": "Kit de pages" }, "preview": "Aperçu du contenu", "insert": "Insérer le contenu", "close": "Fermer l'aperçu", "cancel": "Annuler", "empty": "Aucun contenu correspondant", "inserted": "Contenu inséré", "insertFailed": "Le contenu n'a pas pu être inséré.", "scaled": "Le kit a été ajusté à ce document à {{percent}} %.", "scalingNote": "Ce kit sera ajusté proportionnellement à la taille de page actuelle.", "fieldLabels": "Libellés des champs", "fieldNumber": "Champ {{number}}", "removeField": "Supprimer le champ", "addField": "Ajouter un champ", "newField": "Champ {{number}}",
+    "items": {
+      "address": { "title": "Bloc d'adresse" }, "contact": { "title": "Bloc de contact" }, "personal": { "title": "Informations personnelles" }, "customFields": { "title": "Champs personnalisés" }, "formPage": { "title": "Formulaire complet" },
+      "invoiceHeader": { "title": "En-tête de facture" }, "customerDetails": { "title": "Coordonnées client" }, "invoiceItems": { "title": "Lignes de facture" }, "invoiceTotals": { "title": "Totaux de facture" }, "invoicePage": { "title": "Facture complète" },
+      "chapterHeading": { "title": "Titre de chapitre" }, "bodySection": { "title": "Section de texte" }, "bibliographyPage": { "title": "Page de bibliographie" }, "bookKit": { "title": "Livre multipage" },
+      "certificateRecipient": { "title": "Destinataire du certificat" }, "signatureRow": { "title": "Ligne de signatures" }, "certificatePage": { "title": "Certificat complet" },
+      "titleSlide": { "title": "Diapositive de titre" }, "contentSlideBlock": { "title": "Diapositive de contenu" }, "chartSlideBlock": { "title": "Diapositive graphique" }, "slideDeck": { "title": "Présentation" },
+      "reportHeader": { "title": "En-tête de rapport" }, "kpiSection": { "title": "Section KPI" }, "reportChart": { "title": "Graphique de rapport" }, "reportPage": { "title": "Rapport KPI complet" }, "reportKit": { "title": "Rapport multipage" },
+      "addressDescription": "Champs pour le nom et l'adresse postale.", "contactDescription": "Champs pour le téléphone, l'e-mail et le site web.", "personalDescription": "Champs courants d'informations personnelles.", "customFieldsDescription": "Configurez et insérez votre propre liste de champs.", "formPageDescription": "Une page complète de candidature.",
+      "invoiceHeaderDescription": "Titre, numéro et date de la facture.", "customerDetailsDescription": "Destinataire et adresse de facturation.", "invoiceItemsDescription": "Tableau modifiable des lignes de facture.", "invoiceTotalsDescription": "Résumé du sous-total, de la taxe et du total.", "invoicePageDescription": "Une page de facture professionnelle complète.",
+      "chapterHeadingDescription": "Mise en forme du numéro et du titre de chapitre.", "bodySectionDescription": "Section de texte enrichi pour contenu long.", "bibliographyPageDescription": "Une page de références mise en forme.", "bookKitDescription": "Une structure complète de livre en dix pages.",
+      "certificateRecipientDescription": "Nom du destinataire et texte de distinction.", "signatureRowDescription": "Deux zones de signature d'approbation.", "certificatePageDescription": "Une page complète de certificat de formation.",
+      "titleSlideDescription": "Page de titre et sous-titre de présentation.", "contentSlideBlockDescription": "Titre et points clés de la diapositive.", "chartSlideBlockDescription": "Titre et graphique modifiable.", "slideDeckDescription": "Un kit de présentation réutilisable.",
+      "reportHeaderDescription": "Titre et période du rapport.", "kpiSectionDescription": "Trois indicateurs de performance liés.", "reportChartDescription": "Graphique de tendance modifiable pour les rapports.", "reportPageDescription": "Une page complète de rapport de tableau de bord.", "reportKitDescription": "Pages de rapports KPI, financiers et de projet."
+    }
+  },
+  "statusBar": {
+    "pageOfTotal": "Page {{current}} sur {{total}}",
+    "presentation": "Présentation {{ratio}}",
+    "squareFormat": "Format carré",
+    "square": "Carré"
+  },
+  "canvasStage": {
+    "horizontalRuler": "Règle horizontale en {{unit}}, largeur de page {{extent}}",
+    "verticalRuler": "Règle verticale en {{unit}}, hauteur de page {{extent}}",
+
+    "fitPage": "Ajuster la page",
+    "ariaLabel": "Canevas du document",
+    "pageOfTotal": "Page {{current}} / {{total}}",
+    "pageDimensions": "{{width}} × {{height}} px",
+    "customSize": "Personnalisé",
+    "zoomOut": "Zoom arrière (⌘−)",
+    "zoomIn": "Zoom avant (⌘+)",
+    "drawingLine": "Dessin d'une ligne",
+    "drawingArrow": "Dessin d'une flèche",
+    "freehandDrawing": "Dessin à main levée",
+    "drawInstructions": "— cliquez et faites glisser dans la zone de travail",
+    "cancelHint": "pour annuler",
+    "headerGuide": "En-tête",
+    "footerGuide": "Pied de page",
+    "watermarkAlt": "Filigrane"
+  },
+  "emptyState": {
+    "title": "Commencer avec un élément",
+    "body": "Faites glisser un outil depuis la gauche sur la page PDF, ou cliquez sur un outil pour l'ajouter automatiquement."
+  },
+  "pageSettings": {
+    "scope": {
+      "heading": "Mise en page",
+      "thisPage": "Cette page",
+      "overrideBadge": "Personnalisée",
+      "defaultBadge": "Valeur du document",
+      "applyAll": "Appliquer à toutes les pages",
+      "reset": "Rétablir la valeur du document",
+      "overflowWarning": "{{count}} élément(s) dépassent cette page et peuvent être tronqués."
+    },
+    "paper": {
+      "heading": "Papier",
+      "size": "Taille",
+      "customOption": "Personnalisé",
+      "unit": "Unité",
+      "units": {
+        "px": "px",
+        "pt": "pt",
+        "mm": "mm",
+        "cm": "cm",
+        "in": "pouce"
+      },
+      "width": "Largeur ({{unit}})",
+      "height": "Hauteur ({{unit}})",
+      "portrait": "Portrait",
+      "landscape": "Paysage"
+    },
+    "background": {
+      "heading": "Arrière-plan",
+      "color": "Couleur",
+      "fit": "Ajustement",
+      "fitOptions": {
+        "cover": "Couvrir",
+        "contain": "Contenir",
+        "fill": "Étirer",
+        "tile": "Mosaïque"
+      },
+      "imageUrl": "URL de l'image",
+      "imageUrlPlaceholder": "https://…",
+      "removeImage": "Supprimer l'image"
+    },
+    "margins": {
+      "heading": "Marges",
+      "unlinkMargins": "Dissocier les marges",
+      "linkMargins": "Lier les marges",
+      "presets": {
+        "none": "Aucune",
+        "narrow": "Étroite",
+        "normal": "Normale",
+        "wide": "Large"
+      },
+      "sideLabel": "{{side}} ({{unit}})",
+      "sides": {
+        "top": "Haut",
+        "right": "Droite",
+        "bottom": "Bas",
+        "left": "Gauche"
+      }
+    },
+    "workspace": {
+      "heading": "Espace de travail",
+      "showGrid": "Afficher la grille",
+      "snapToGrid": "Aligner sur la grille",
+      "gridSize": "Taille de la grille (px)",
+      "showMarginGuide": "Afficher le guide de marge",
+      "showSafeAreaGuide": "Afficher le guide de zone de sécurité"
+    },
+    "headerFooter": {
+      "heading": "En-tête et pied de page",
+      "enableHeader": "Activer l'en-tête",
+      "headerHeight": "Hauteur de l'en-tête (px)",
+      "headerFirstPageDifferent": "En-tête différent sur la première page",
+      "headerOddEvenDifferent": "En-tête différent sur pages paires/impaires",
+      "insertIntoHeader": "Insérer dans l'en-tête",
+      "enableFooter": "Activer le pied de page",
+      "footerHeight": "Hauteur du pied de page (px)",
+      "footerFirstPageDifferent": "Pied de page différent sur la première page",
+      "footerOddEvenDifferent": "Pied de page différent sur pages paires/impaires",
+      "insertIntoFooter": "Insérer dans le pied de page",
+      "insertText": "Texte",
+      "insertPageNumber": "N° de page",
+      "insertDate": "Date",
+      "insertLogo": "Logo"
+    },
+    "bleed": {
+      "heading": "Fond perdu",
+      "bleedSize": "Taille du fond perdu (px) — 0 = désactivé",
+      "bleedNote": "La ligne de coupe rouge indique où le papier sera découpé. Étendez les éléments d'arrière-plan jusqu'au bord de la page.",
+      "showCropMarks": "Afficher les repères de coupe"
+    },
+    "watermark": {
+      "heading": "Filigrane global",
+      "enable": "Activer le filigrane",
+      "modeText": "Texte",
+      "modeImageUrl": "URL de l'image",
+      "textPlaceholder": "p. ex. BROUILLON",
+      "urlPlaceholder": "https://...",
+      "opacity": "Opacité (0–1)",
+      "rotation": "Rotation (°)",
+      "fontSize": "Taille de police (px)",
+      "color": "Couleur",
+      "pageScope": "Portée des pages",
+      "scopeAll": "Toutes les pages",
+      "scopeFirst": "Première page uniquement",
+      "scopeOdd": "Pages impaires",
+      "scopeEven": "Pages paires",
+      "scopeRange": "Plage de pages",
+      "pageRange": "Plage de pages (ex. 2-5)",
+      "pageRangePlaceholder": "ex. 2-5"
+    },
+    "pageNumbering": {
+      "heading": "Numérotation des pages",
+      "enable": "Activer la numérotation des pages",
+      "format": "Format",
+      "formatPageOfTotal": "Page X sur Y",
+      "formatCurrent": "Numéro de page seul",
+      "formatTotal": "Total des pages seul",
+      "formatRoman": "Chiffres romains",
+      "formatAlphabetic": "Alphabétique",
+      "startAt": "Commencer à",
+      "prefix": "Préfixe",
+      "prefixPlaceholder": "ex. Page ",
+      "suffix": "Suffixe",
+      "suffixPlaceholder": "ex.  | Brouillon",
+      "showOnFirstPage": "Afficher sur la première page",
+      "placement": "Emplacement",
+      "placements": {
+        "top-left": "haut gauche",
+        "top-center": "haut centre",
+        "top-right": "haut droite",
+        "bottom-left": "bas gauche",
+        "bottom-center": "bas centre",
+        "bottom-right": "bas droite"
+      },
+      "placeOnCanvas": "Placer dans la zone de travail"
+    },
+    "exportMetadata": {
+      "heading": "Métadonnées d'exportation",
+      "fields": {
+        "title": "Titre",
+        "author": "Auteur",
+        "subject": "Sujet",
+        "keywords": "Mots-clés"
+      },
+      "keywordsPlaceholder": "séparés par des virgules"
+    },
+    "exportDefaults": {
+      "heading": "Paramètres d'exportation par défaut",
+      "pdfQuality": "Qualité PDF",
+      "qualityScreen": "Écran (72 dpi)",
+      "qualityEbook": "Livre électronique (150 dpi)",
+      "qualityPrinter": "Imprimante (300 dpi)",
+      "qualityPrepress": "Prépresse (400 dpi)",
+      "embedFonts": "Intégrer les polices",
+      "compressImages": "Compresser les images",
+      "accessibilityTagged": "Accessibilité (PDF balisé)"
+    },
+    "pagination": {
+      "heading": "Pagination",
+      "pageBreaks": "Sauts de page",
+      "breaksAutomatic": "Automatique",
+      "breaksManual": "Manuel uniquement (éléments de limite de page)",
+      "sectionStart": "Début de section",
+      "sectionContinue": "Continuer sur la même page",
+      "sectionNewPage": "Commencer sur une nouvelle page",
+      "sectionOddPage": "Commencer sur une page impaire",
+      "sectionEvenPage": "Commencer sur une page paire",
+      "repeatTableHeader": "Répéter l'en-tête du tableau sur chaque page",
+      "keepWithNext": "Garder les titres avec le contenu suivant",
+      "orphanLines": "Lignes orphelines (min.)",
+      "widowLines": "Lignes veuves (min.)"
+    },
+    "trackChanges": {
+      "heading": "Suivi des modifications",
+      "enable": "Activer le suivi des révisions dans l'export DOCX"
+    },
+    "protection": {
+      "heading": "Protection du document",
+      "enable": "Activer la protection",
+      "restrictionMode": "Mode de restriction",
+      "modeReadOnly": "Lecture seule",
+      "modeComments": "Commentaires uniquement",
+      "modeTrackedChanges": "Modifications suivies uniquement",
+      "modeFormFields": "Champs de formulaire uniquement",
+      "passwordHash": "Hachage du mot de passe (facultatif)",
+      "passwordHashPlaceholder": "Laisser vide pour aucun mot de passe"
+    },
+    "compliance": {
+      "heading": "Archivage PDF",
+      "profile": "Profil de conformité",
+      "none": "PDF standard",
+      "description": "PDF/A-2b incorpore les polices, les métadonnées et un profil de sortie RVB. Un contenu non pris en charge bloque l'export au lieu de produire une fausse déclaration.",
+      "encryptionDisabled": "Le chiffrement est indisponible car les fichiers PDF/A doivent rester non chiffrés."
+    },
+    "encryption": {
+      "heading": "Chiffrement PDF",
+      "enable": "Chiffrer le PDF avec un mot de passe",
+      "userPassword": "Mot de passe utilisateur (pour ouvrir)",
+      "userPasswordPlaceholder": "Laisser vide pour ouvrir sans invite",
+      "ownerPassword": "Mot de passe propriétaire (autorisations)",
+      "ownerPasswordPlaceholder": "Par défaut, le mot de passe utilisateur",
+      "ownerPasswordRequired": "Un mot de passe propriétaire distinct est requis lorsque les autorisations sont limitées.",
+      "passwordStrength": {
+        "label": "Robustesse du mot de passe",
+        "weak": "Faible",
+        "fair": "Moyenne",
+        "strong": "Forte",
+        "useMoreCharacters": "Utilisez au moins 16 caractères.",
+        "mixCharacters": "Mélangez lettres, chiffres et symboles."
+      },
+      "algorithm": "Algorithme",
+      "algorithmAes256": "AES 256 bits (recommandé)",
+      "algorithmRc4": "RC4 128 bits (hérité)",
+      "algorithmAes128": "AES 128 bits (compatibilité)",
+      "permissionsHeading": "Autorisations",
+      "permissions": {
+        "print": "Impression",
+        "copy": "Copier / extraire le texte",
+        "modify": "Modifier le contenu",
+        "annotate": "Annoter et remplir les formulaires",
+        "fillForms": "Remplir uniquement les champs de formulaire",
+        "extractAccessibility": "Extraire pour l'accessibilité",
+        "assemble": "Assembler (insérer/pivoter/supprimer des pages)",
+        "printHighResolution": "Impression haute résolution"
+      }
+    },
+    "customProperties": {
+      "heading": "Propriétés personnalisées",
+      "namePlaceholder": "Nom",
+      "valuePlaceholder": "Valeur",
+      "typeText": "texte",
+      "typeNumber": "nombre",
+      "typeBoolean": "booléen",
+      "typeDate": "date",
+      "remove": "Supprimer",
+      "addProperty": "Ajouter une propriété"
+    },
+    "languages": {
+      "heading": "Langues",
+      "systemLanguage": "Langue système :",
+      "systemLanguageNote": "(détectée automatiquement, utilisée en repli)",
+      "chooseLanguages": "Choisir les langues",
+      "selectedCount": "{{count}} langue sélectionnée",
+      "selectedCount_plural": "{{count}} langues sélectionnées",
+      "selectedLanguages": "Langues sélectionnées",
+      "noneSelected": "Aucune langue sélectionnée",
+      "removeLanguage": "Supprimer {{language}}"
+    },
+    "namedStyles": {
+      "heading": "Styles nommés",
+      "idPlaceholder": "ID",
+      "displayNamePlaceholder": "Nom d'affichage",
+      "typeParagraph": "paragraphe",
+      "typeCharacter": "caractère",
+      "typeList": "liste",
+      "typeTable": "tableau",
+      "remove": "Supprimer",
+      "basedOnPlaceholder": "Basé sur (ID)",
+      "nextStylePlaceholder": "Style suivant (ID)",
+      "addStyle": "Ajouter un style"
+    },
+    "reset": "Réinitialiser aux valeurs par défaut"
+  },
+  "elementInspector": {
+    "toc": {
+      "heading": "Table des matières",
+      "title": "Titre",
+      "titlePlaceholder": "Table des matières",
+      "minLevel": "Niveau min.",
+      "maxLevel": "Niveau max.",
+      "showPageNumbers": "Afficher les numéros de page",
+      "showLeaderDots": "Afficher les points de suite",
+      "noHeadingsWarning": "Aucun élément de titre trouvé. Sélectionnez un élément de texte et définissez un niveau de titre dans l'inspecteur.",
+      "entriesSummary": "{{count}} entrée (H{{min}}–H{{max}}) sur {{pages}} page",
+      "entriesSummary_plural": "{{count}} entrées (H{{min}}–H{{max}}) sur {{pages}} pages",
+      "lastUpdated": "· dernière mise à jour : {{count}} entrées",
+      "assignHeadingLevelsFirst": "Attribuez d'abord des niveaux de titre aux éléments de texte",
+      "rebuildTocTitle": "Analyser toutes les pages et reconstruire la liste de la table des matières",
+      "updateToc": "Mettre à jour la table des matières"
+    },
+    "content": {
+      "heading": "Contenu",
+      "placeholder": "Contenu texte ou {{KEY}}",
+      "globalBadge": "GLOBAL",
+      "insertGlobalPropertyTitle": "Insérer {{tag}} — propriété globale",
+      "ownBadge": "PROPRE · {{lang}}",
+      "insertOwnPropertyTitle": "Insérer {{tag}} — propriété propre pour {{lang}}"
+    },
+    "imageAnalysisGlyphs": {
+      "heading": "Glyphes d'analyse d'image",
+      "unknownMethod": "inconnu"
+    },
+    "richtext": {
+      "htmlContent": "Contenu HTML",
+      "htmlPlaceholder": "<p>Votre texte <strong>enrichi</strong> ici</p>"
+    },
+    "field": {
+      "fieldLabel": "Libellé du champ",
+      "fieldLabelPlaceholder": "Texte du libellé ou {{key}}",
+      "localizedValuesHint": "Utilisez {{key}} pour les valeurs localisées",
+      "fieldName": "Nom du champ",
+      "fillBackground": "Remplir l'arrière-plan"
+    },
+    "common": {
+      "fontSize": "Taille de police",
+      "textColor": "Couleur du texte",
+      "color": "Couleur"
+    },
+    "textarea": {
+      "fieldLabel": "Libellé du champ",
+      "fieldLabelPlaceholder": "Texte du libellé ou {{key}}",
+      "localizedValuesHint": "Utilisez {{key}} pour les valeurs localisées",
+      "fieldName": "Nom du champ",
+      "placeholderText": "Texte d'espace réservé",
+      "fillBackground": "Remplir l'arrière-plan"
+    },
+    "checkbox": {
+      "label": "Libellé de la case à cocher",
+      "labelPlaceholder": "Libellé ou {{key}}",
+      "localizedValuesHint": "Utilisez {{key}} pour les valeurs localisées",
+      "fieldName": "Nom du champ"
+    },
+    "button": {
+      "label": "Libellé",
+      "actionType": "Type d'action",
+      "actionNone": "— Aucun —",
+      "actionOpenUrl": "Ouvrir l'URL",
+      "actionGoToPage": "Aller à la page",
+      "actionSubmitForm": "Envoyer le formulaire",
+      "actionResetForm": "Réinitialiser le formulaire",
+      "url": "URL",
+      "urlPlaceholder": "https://example.com",
+      "pageNumber": "Numéro de page",
+      "background": "Arrière-plan",
+      "radius": "Rayon"
+    },
+    "dropdown": {
+      "options": "Options (une par ligne)",
+      "optionsPlaceholder": "Option 1\nOption 2\nOption 3",
+      "multiSelect": "Sélection multiple"
+    },
+    "optionlist": {
+      "listStyle": "Style de liste",
+      "styleBulletDisc": "• Puce (disque)",
+      "styleCircle": "○ Cercle",
+      "styleSquare": "▪ Carré",
+      "styleDash": "– Tiret",
+      "styleAsterisk": "* Astérisque",
+      "styleNone": "Aucun marqueur",
+      "styleDecimal": "1. Décimal",
+      "styleLowerAlpha": "a. Alpha minuscule",
+      "styleUpperAlpha": "A. Alpha majuscule",
+      "styleLowerRoman": "i. Romain minuscule",
+      "styleUpperRoman": "I. Romain majuscule",
+      "items": "Éléments (un par ligne)",
+      "itemsPlaceholder": "Élément 1\nÉlément 2\nÉlément 3"
+    },
+    "radio": {
+      "options": "Options",
+      "optionPlaceholder": "Option {{number}}",
+      "removeOption": "Supprimer l'option",
+      "addOption": "+ Ajouter une option"
+    },
+    "checkmark": {
+      "label": "Libellé",
+      "labelPlaceholder": "Libellé ou {{key}}",
+      "localizedValuesHint": "Utilisez {{key}} pour les valeurs localisées",
+      "state": "État",
+      "stateChecked": "Coché",
+      "stateCross": "Croix",
+      "stateDot": "Point",
+      "stateEmpty": "Vide",
+      "markColor": "Couleur de la marque",
+      "stroke": "Épaisseur du trait"
+    },
+    "watermark": {
+      "mode": "Mode",
+      "modeText": "Texte",
+      "modeImage": "Image",
+      "imageUrl": "URL de l'image",
+      "text": "Texte",
+      "color": "Couleur",
+      "opacity": "Opacité",
+      "rotation": "Rotation",
+      "scale": "Échelle",
+      "pageScope": "Portée des pages",
+      "scopeAll": "Toutes les pages",
+      "scopeCurrent": "Page actuelle",
+      "scopeFirst": "Première page uniquement",
+      "scopeLast": "Dernière page uniquement",
+      "scopeRange": "Plage sélectionnée",
+      "pageRange": "Plage de pages",
+      "pageRangePlaceholder": "1-3, 5"
+    },
+    "note": {
+      "title": "Titre",
+      "body": "Corps",
+      "author": "Auteur",
+      "noteColor": "Couleur de la note",
+      "collapsed": "Note repliée"
+    },
+    "date": {
+      "mode": "Mode",
+      "modeStatic": "Date statique",
+      "modeRender": "Date de rendu",
+      "modeBinding": "Liaison de données",
+      "staticValue": "Valeur statique / repli",
+      "locale": "Locale",
+      "timezone": "Fuseau horaire",
+      "format": "Format",
+      "color": "Couleur"
+    },
+    "pagenumber": {
+      "format": "Format",
+      "formatCurrent": "Page actuelle",
+      "formatTotal": "Total des pages",
+      "formatPageOfTotal": "Page X sur Y",
+      "formatRoman": "Romain",
+      "formatAlphabetic": "Alphabétique",
+      "start": "Début",
+      "pageScope": "Portée des pages",
+      "scopeAll": "Toutes",
+      "scopeCurrent": "Actuelle",
+      "scopeFirst": "Première",
+      "scopeLast": "Dernière",
+      "scopeOdd": "Impaires",
+      "scopeEven": "Paires",
+      "scopeRange": "Plage",
+      "pageRange": "Plage de pages",
+      "pageRangePlaceholder": "1-3, 5",
+      "prefix": "Préfixe",
+      "suffix": "Suffixe"
+    },
+    "arrow": {
+      "direction": "Direction",
+      "directions": {
+        "up": "Haut",
+        "down": "Bas",
+        "left": "Gauche",
+        "right": "Droite"
+      },
+      "rotation": "Rotation (°)",
+      "arrowMode": "Mode de la flèche",
+      "modeStraight": "Droite",
+      "modeElbow": "Coudée",
+      "modeCurved": "Courbée",
+      "startHead": "Tête de départ",
+      "endHead": "Tête d'arrivée",
+      "markerNone": "Aucun",
+      "markerFilled": "▶ Plein",
+      "markerOpen": "▷ Ouvert",
+      "markerDot": "● Point",
+      "markerDiamond": "◆ Losange",
+      "markerSquare": "■ Carré",
+      "markerCircle": "○ Cercle",
+      "color": "Couleur",
+      "stroke": "Épaisseur",
+      "dashStyle": "Style de tirets",
+      "dashSolid": "Plein",
+      "dashDashed": "Tirets",
+      "dashDotted": "Pointillés"
+    },
+    "typography": {
+      "heading": "Typographie",
+      "fontFamily": "Police",
+      "language": "Langue",
+      "languageNone": "(aucune)",
+      "languages": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Français",
+        "es": "Espagnol",
+        "it": "Italien",
+        "pt": "Portugais",
+        "ru": "Russe",
+        "el": "Grec",
+        "ar": "Arabe (RTL)",
+        "zh-CN": "Chinois (simplifié)",
+        "zh-TW": "Chinois (traditionnel)",
+        "ja": "Japonais",
+        "ko": "Coréen",
+        "hi": "Hindi",
+        "th": "Thaï"
+      },
+      "direction": "Direction",
+      "directionLtrTitle": "De gauche à droite",
+      "directionRtlTitle": "De droite à gauche",
+      "color": "Couleur",
+      "lineHeight": "Hauteur de ligne",
+      "letterSpacing": "Espacement des lettres",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "alignLeft": "Aligner à gauche",
+      "alignCenter": "Centrer",
+      "alignRight": "Aligner à droite",
+      "alignJustify": "Justifier"
+    },
+    "background": {
+      "heading": "Arrière-plan",
+      "color": "Couleur",
+      "opacityPercent": "Opacité %",
+      "transparent": "Transparent (pas d'arrière-plan)"
+    },
+    "border": {
+      "heading": "Bordure",
+      "width": "Largeur",
+      "color": "Couleur",
+      "style": "Style",
+      "styleNone": "Aucune",
+      "styleSolid": "Pleine",
+      "styleDashed": "Tirets",
+      "styleDotted": "Pointillés",
+      "styleDouble": "Double",
+      "radius": "Rayon"
+    },
+    "padding": {
+      "heading": "Marge intérieure",
+      "unlinkTitle": "Dissocier les côtés",
+      "linkTitle": "Lier tous les côtés",
+      "allSides": "Tous les côtés",
+      "top": "Haut",
+      "right": "Droite",
+      "bottom": "Bas",
+      "left": "Gauche"
+    },
+    "qrcode": {
+      "value": "Valeur du code QR",
+      "valuePlaceholder": "https://example.com",
+      "size": "Taille"
+    },
+    "barcode": {
+      "value": "Valeur du code-barres",
+      "valuePlaceholder": "123456789012",
+      "type": "Type",
+      "typeCode128": "Code 128",
+      "typeCode39": "Code 39",
+      "typeEan13": "EAN-13",
+      "typeUpc": "UPC"
+    },
+    "signature": {
+      "label": "Libellé de signature",
+      "labelPlaceholder": "Signature ou {{key}}",
+      "localizedValuesHint": "Utilisez {{key}} pour les valeurs localisées"
+    },
+    "image": {
+      "dropHere": "Déposez l'image ici ou",
+      "browse": "Parcourir",
+      "uploaded": "Image stockée en toute sécurité",
+      "uploadFailed": "Échec du téléversement de l'image",
+      "sourceUrl": "URL source",
+      "fitMode": "Mode d'ajustement",
+      "fitContain": "Contenir",
+      "fitCover": "Couvrir",
+      "fitFill": "Étirer",
+      "fitNone": "Aucun",
+      "cropX": "Recadrage X",
+      "cropY": "Recadrage Y",
+      "cropWidth": "Largeur de recadrage",
+      "cropHeight": "Hauteur de recadrage",
+      "focalX": "Point focal X (%)",
+      "focalY": "Point focal Y (%)",
+      "preserveAspectRatio": "Conserver les proportions"
+    },
+    "table": {
+      "rows": "Lignes",
+      "columns": "Colonnes",
+      "borderWidth": "Largeur de bordure",
+      "borderColor": "Couleur de bordure",
+      "cellPadding": "Marge des cellules",
+      "cellFontSize": "Taille de police des cellules",
+      "cellFont": "Police des cellules",
+      "cellTextColor": "Couleur du texte des cellules",
+      "boldCellText": "Texte des cellules en gras",
+      "headerRow": "Ligne d'en-tête",
+      "headerBackground": "Arrière-plan de l'en-tête",
+      "footerRow": "Ligne de pied de page",
+      "alternatingRows": "Lignes alternées",
+      "evenRowColor": "Couleur des lignes paires",
+      "columnAlignment": "Alignement des colonnes",
+      "col": "Col. {{number}}",
+      "columnWidths": "Largeurs de colonnes (px, 0 = auto)",
+      "widthPlaceholder": "Auto",
+      "cellContent": "Contenu des cellules",
+      "cellStyle": "Style de cellule",
+      "row": "Ligne",
+      "colLabel": "Col.",
+      "cellTitle": "Cellule {{row}}:{{col}}",
+      "cellTitleStyled": "Cellule {{row}}:{{col}} stylée",
+      "background": "Arrière-plan",
+      "textColor": "Couleur du texte",
+      "fontSize": "Taille de police",
+      "padding": "Marge intérieure",
+      "fontFamily": "Police",
+      "fontFamilyDefault": "Par défaut",
+      "alignTitle": "Aligner {{align}}",
+      "bold": "Gras",
+      "italic": "Italique",
+      "clearCellStyle": "Effacer le style de cellule"
+    },
+    "chart": {
+      "chartType": "Type de graphique",
+      "typeBar": "Barres",
+      "typeLine": "Ligne",
+      "typePie": "Camembert",
+      "chartData": "Données du graphique (JSON)",
+      "emptyState": "Aucune donnée de graphique",
+      "recognitionTitle": "Reconnaissance de graphiques PDF",
+      "confidence": "Confiance",
+      "compareOriginal": "Comparer à l'original",
+      "restoreOriginal": "Restaurer l'original",
+      "category": "Catégorie",
+      "addCategory": "Ajouter une catégorie",
+      "seriesName": "Nom de la série",
+      "seriesType": "Type de série",
+      "color": "Couleur",
+      "removeSeries": "Supprimer la série",
+      "addSeries": "Ajouter une série",
+      "title": "Titre",
+      "subtitle": "Sous-titre",
+      "locale": "Paramètres régionaux des nombres",
+      "showLegend": "Afficher la légende",
+      "showDataLabels": "Afficher les étiquettes de données",
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "gridLines": "Quadrillage",
+      "dataPath": "Chemin des données",
+      "categoryField": "Champ de catégorie",
+      "seriesField": "Champ de série",
+      "valueField": "Champ de valeur",
+      "invalidJson": "JSON de graphique non valide",
+      "tabs": { "data": "Données", "series": "Séries", "appearance": "Apparence", "axes": "Axes", "binding": "Liaison", "advanced": "Avancé" },
+      "types": { "bar": "Barres", "line": "Ligne", "area": "Aires", "pie": "Camembert", "doughnut": "Anneau", "stackedBar": "Barres empilées", "combo": "Combiné" },
+      "status": { "automatic": "Reconnu automatiquement", "reviewRequired": "Vérification requise", "visualFallback": "Original conservé" }
+    },
+    "line": {
+      "color": "Couleur",
+      "thickness": "Épaisseur (px)"
+    },
+    "link": {
+      "displayText": "Texte affiché",
+      "displayTextPlaceholder": "Cliquez ici",
+      "url": "URL (href)",
+      "urlPlaceholder": "https://example.com",
+      "target": "Cible",
+      "targetBlank": "Nouvel onglet (_blank)",
+      "targetSelf": "Même onglet (_self)",
+      "color": "Couleur"
+    },
+    "number": {
+      "value": "Valeur",
+      "style": "Style",
+      "styleDecimal": "Décimal (1 234,56)",
+      "styleCurrency": "Devise (1 234,56 €)",
+      "stylePercent": "Pourcentage (12,5 %)",
+      "styleScientific": "Scientifique (1,23e+3)",
+      "styleOrdinal": "Ordinal (1er, 2e…)",
+      "decimals": "Décimales",
+      "locale": "Locale",
+      "currency": "Devise",
+      "color": "Couleur",
+      "prefix": "Préfixe",
+      "prefixPlaceholder": "ex. ~",
+      "suffix": "Suffixe",
+      "suffixPlaceholder": "ex. pts"
+    },
+    "draw": {
+      "tool": "Outil",
+      "toolPen": "Stylo",
+      "toolHighlighter": "Surligneur",
+      "toolEraser": "Gomme",
+      "pathData": "Données de tracé",
+      "color": "Couleur",
+      "stroke": "Épaisseur",
+      "opacity": "Opacité"
+    },
+    "highlight": {
+      "mode": "Mode",
+      "modeRectangle": "Rectangle",
+      "modeText": "Marqueur de texte",
+      "color": "Couleur",
+      "opacity": "Opacité",
+      "radius": "Rayon"
+    },
+    "pageboundary": {
+      "boundary": "Limite",
+      "boundaryStart": "Début de page",
+      "boundaryEnd": "Fin de page",
+      "label": "Libellé",
+      "color": "Couleur"
+    },
+    "footnote": {
+      "footnoteText": "Texte de la note de bas de page",
+      "endnoteText": "Texte de la note de fin",
+      "placeholder": "Texte de la note…"
+    },
+    "bookmark": {
+      "name": "Nom du signet",
+      "namePlaceholder": "ex. introduction-section",
+      "linkTarget": "Cible du lien (facultatif)",
+      "linkTargetPlaceholder": "Nom du signet à lier"
+    },
+    "comment": {
+      "text": "Texte du commentaire",
+      "textPlaceholder": "Commentaire…",
+      "author": "Auteur",
+      "date": "Date",
+      "id": "ID du commentaire",
+      "idPlaceholder": "Généré automatiquement si vide"
+    },
+    "contentcontrol": {
+      "controlType": "Type de contrôle",
+      "typeRichText": "Texte enrichi",
+      "typePlainText": "Texte brut",
+      "typeDate": "Sélecteur de date",
+      "typeComboBox": "Zone de liste modifiable",
+      "typePicture": "Image",
+      "title": "Titre",
+      "tag": "Balise",
+      "placeholderText": "Texte d'espace réservé",
+      "defaultContent": "Contenu par défaut"
+    },
+    "visibility": {
+      "heading": "Visibilité",
+      "visibleInOutput": "Visible dans la sortie",
+      "visibleExpression": "Expression de visibilité"
+    },
+    "wordDocx": {
+      "heading": "Word / DOCX",
+      "paragraphStyle": "Style de paragraphe",
+      "none": "— Aucun —",
+      "characterStyle": "Style de caractère",
+      "autoHyphenation": "Césure automatique",
+      "revisionType": "Type de révision",
+      "revisionInsert": "Insertion",
+      "revisionDelete": "Suppression",
+      "revisionFormat": "Modification de format",
+      "revisionAuthor": "Auteur de la révision",
+      "revisionDate": "Date de révision",
+      "revisionId": "ID de révision",
+      "autoGenerated": "Généré automatiquement si vide"
+    },
+    "deleteElement": "Supprimer l'élément"
+  },
+  "codeView": {
+    "zoomIn": "Agrandir le code (⌘/Ctrl +)", "zoomOut": "Réduire le code (⌘/Ctrl −)", "zoomReset": "Rétablir le zoom du code à 100 %",
+    "fold": { "label": "Repli du code", "collapseLines": "Replier les lignes {{start}}–{{end}}", "expandLines": "Déplier les lignes {{start}}–{{end}}", "collapseAll": "Tout replier", "expandAll": "Tout déplier", "level": "Replier jusqu’au niveau", "levelOption": "Niveau {{level}}", "hiddenLines": "{{count}} lignes", "hiddenLines_one": "{{count}} ligne", "hiddenLines_other": "{{count}} lignes", "collapsedCount": "{{count}} blocs repliés", "collapsedCount_one": "{{count}} bloc replié", "collapsedCount_other": "{{count}} blocs repliés" },
+    "title": "Code du design",
+    "panels": "Panneaux du code",
+    "outline": "Structure",
+    "language": "Langage du code",
+    "variant": "Variante C#",
+    "variants": {
+      "csharpPdf": "Générateur PDF",
+      "csharpModel": "Modèle",
+      "csharpBase64": "Compact (Base64)"
+    },
+    "readOnly": "Lecture seule · suit le design",
+    "search": "Rechercher dans le code",
+    "noMatches": "Aucun résultat",
+    "copy": "Copier",
+    "copied": "Code copié.",
+    "copyFailed": "Le code n'a pas pu être copié.",
+    "download": "Télécharger {{extension}}",
+    "saveFirst": "Le C# est généré dès que le design est enregistré.",
+    "csharpFailed": "Le C# n'a pas pu être généré.",
+    "retry": "Réessayer",
+    "generating": "Génération du code …",
+    "codeRegion": "Code {{language}}",
+    "lineCount_one": "{{count}} ligne",
+    "lineCount_other": "{{count}} lignes",
+    "lineShort": "L. {{line}}",
+    "selected": "Sélection : {{name}} (lignes {{start}}–{{end}})",
+    "followsDesign": "À jour avec le design",
+    "editInCodeWorkspace": "Modifier dans « PDF avec code »"
+  },
+  "outputCompat": {
+    "title": "Compatibilité {{format}}",
+    "native_one": "élément est restitué nativement en {{format}}",
+    "native_other": "éléments sont restitués nativement en {{format}}",
+    "noIssues": "Tout est restitué en {{format}} comme sur la page.",
+    "levels": {
+      "simplified": "Simplifié ({{count}})",
+      "placeholder": "Remarque seulement ({{count}})",
+      "missing": "Absent en {{format}} ({{count}})"
+    },
+    "notes": {
+      "signature": "ligne de texte",
+      "field": "ligne de saisie",
+      "textarea": "ligne de saisie",
+      "checkbox": "caractère ☐",
+      "note": "paragraphe ombré",
+      "optionlist": "liste de texte",
+      "number": "texte simple",
+      "qrcode": "image",
+      "barcode": "image",
+      "default": "rendu simplifié"
+    },
+    "placeholderNote": "Exporté comme remarque [{{type}}]",
+    "missingNote": "Word uniquement – absent de l’export PDF",
+    "selectHint": "Cliquez sur une entrée pour sélectionner l’élément sur la page.",
+    "docxWarnings": "Les remarques figurent aussi dans les propriétés du document .docx (ExportWarnings).",
+    "badgeSimplified": "Dans Word : {{note}}",
+    "badgePlaceholder": "Dans Word : remarque seulement",
+    "badgeMissing": "Absent du PDF",
+    "paletteHint": "Simplifié ou remarque seulement dans Word",
+    "statusAria": "Sortie {{format}}, {{count}} remarques – ouvrir la compatibilité",
+    "statusOutput": "Sortie : {{format}}",
+    "statusIssues_one": "{{count}} remarque {{format}}",
+    "statusIssues_other": "{{count}} remarques {{format}}"
+  },
+  "quickFormat": {
+    "label": "Mise en forme rapide",
+    "more": "Plus de propriétés"
+  },
+  "workspacePanels": {
+    "collapse": "Replier le panneau",
+    "view": "Affichage",
+    "elements": "Éléments",
+    "pages": "Pages",
+    "layers": "Calques",
+    "properties": "Propriétés",
+    "reset": "Rétablir la vue par défaut",
+    "navigation": "Panneaux de gauche",
+    "guides": "Repères"
+  },
+  "layerTree": {
+    "path": "Chemin de la sélection",
+    "search": "Rechercher des calques",
+    "rename": "Renommer l’élément",
+    "noMatches": "Aucun calque correspondant.",
+    "invalid": "La hiérarchie enregistrée est invalide. Les éléments sont affichés sans regroupement."
+  },
+  "layerGroups": {
+    "actions": "Actions de groupe",
+    "name": "Nom du groupe",
+    "defaultName": "Groupe",
+    "group": "Grouper",
+    "rename": "Renommer le groupe",
+    "ungroup": "Dissocier",
+    "delete": "Supprimer le groupe",
+    "destination": "Déplacer vers",
+    "scopeRoot": "Racine de la page ou des éléments communs",
+    "reparent": "Déplacer dans",
+    "raise": "Avancer",
+    "lower": "Reculer",
+    "moveX": "Déplacement horizontal",
+    "moveY": "Déplacement vertical",
+    "move": "Déplacer le groupe",
+    "selectTwo": "Sélectionnez au moins deux éléments.",
+    "sameParent": "Sélectionnez des éléments de même parent et portée.",
+    "isLocked": "Déverrouillez le groupe et ses enfants.",
+    "orderConflict": "Cela modifie l’ordre de dessin.",
+    "invalidName": "Saisissez un nom de 200 caractères maximum.",
+    "notFound": "Le calque n’existe plus.",
+    "invalidMove": "Saisissez des valeurs numériques finies.",
+    "cycle": "Un groupe ne peut pas se contenir lui-même.",
+    "failed": "L’action de groupe a échoué.",
+    "confirmOrder": "Cela peut modifier les superpositions. Continuer ?",
+    "scale": "Échelle (%)",
+    "rotation": "Rotation (°)",
+    "transform": "Appliquer",
+    "invalidTransform": "Saisissez une échelle positive et un angle fini.",
+    "unsupportedTransform": "Cette sélection contient des éléments interactifs ou de flux incompatibles avec cette transformation."
+  },
+  "guides": {
+    "title": "Repères",
+    "hint": "Faites glisser depuis une règle. Déposez hors de la page pour retirer un repère déverrouillé.",
+    "horizontal": "Repère horizontal",
+    "vertical": "Repère vertical",
+    "addHorizontal": "Ajouter un repère horizontal",
+    "addVertical": "Ajouter un repère vertical",
+    "locked": "Verrouillé",
+    "lock": "Verrouiller le repère {{number}}",
+    "delete": "Supprimer le repère {{number}}",
+    "horizontalAt": "Repère horizontal à {{position}} {{unit}}",
+    "verticalAt": "Repère vertical à {{position}} {{unit}}",
+    "smartSnapping": "Alignement intelligent (Alt pour suspendre)",
+    "invalid": "Repères de page invalides."
+  },
+  "multiSelection": {
+    "textStyle": "Style du texte",
+    "lockedUnchanged": "Les éléments verrouillés restent inchangés ({{count}}).",
+    "title": "Propriétés communes",
+    "mixed": "Valeurs différentes",
+    "lockedCount": "Verrouillés : {{count}}",
+    "styleScope": "Le style s’applique aux éléments compatibles déverrouillés dans toutes les langues.",
+    "noEditable": "Aucun élément modifiable sélectionné.",
+    "eligible": "Concerne {{count}} éléments sur {{total}}",
+    "layout": "Aligner et répartir",
+    "mixedScope": "Alignez séparément les éléments de page et les éléments partagés.",
+    "reference": "Aligner par rapport à",
+    "selection": "Sélection",
+    "page": "Page",
+    "positionScope": "Changements de position",
+    "currentLanguage": "Langue actuelle ({{language}})",
+    "allLanguages": "Toutes les langues",
+    "align_x_start": "Aligner à gauche",
+    "align_x_center": "Centrer horizontalement",
+    "align_x_end": "Aligner à droite",
+    "align_y_start": "Aligner en haut",
+    "align_y_center": "Centrer verticalement",
+    "align_y_end": "Aligner en bas",
+    "distribute_x": "Répartir horizontalement",
+    "distribute_y": "Répartir verticalement",
+    "unlockToDistribute": "Déverrouillez tous les éléments sélectionnés pour les répartir.",
+    "invalidValue": "Saisissez une valeur valide.",
+    "selectThree": "Sélectionnez au moins trois éléments.",
+    "notEnoughSpace": "L’espace est insuffisant pour répartir ces éléments.",
+    "stale": "La sélection a changé. Sélectionnez à nouveau les éléments.",
+    "fontFamily": "Police",
+    "fontSize": "Taille de police",
+    "color": "Couleur du texte",
+    "fontWeight": "Graisse",
+    "fontStyle": "Style de police",
+    "textAlign": "Alignement du texte",
+    "backgroundColor": "Couleur de remplissage",
+    "borderColor": "Couleur de bordure",
+    "borderWidth": "Épaisseur de bordure",
+    "fitMode": "Ajustement de l’image",
+    "value_normal": "Normal",
+    "value_bold": "Gras",
+    "value_italic": "Italique",
+    "value_left": "Gauche",
+    "value_center": "Centré",
+    "value_right": "Droite",
+    "value_justify": "Justifié",
+    "value_contain": "Contenir",
+    "value_cover": "Couvrir",
+    "value_fill": "Étirer",
+    "value_none": "Taille originale"
+  },
+  "historyActions": {
+    "editElement": "Modifier un élément",
+    "commonProperties": "Modifier les propriétés communes",
+    "align": "Aligner les éléments",
+    "distribute": "Répartir les éléments",
+    "guides": "Modifier les repères",
+    "openProject": "Ouvrir un projet",
+    "addElement": "Ajouter un élément",
+    "insertElements": "Insérer des éléments",
+    "deleteElement": "Supprimer un élément",
+    "order": "Modifier l’ordre des calques",
+    "pageSettings": "Modifier les paramètres de page",
+    "addPage": "Ajouter une page",
+    "insertPages": "Insérer des pages",
+    "deletePage": "Supprimer une page",
+    "duplicatePage": "Dupliquer une page",
+    "movePage": "Déplacer une page",
+    "replaceContent": "Remplacer le contenu",
+    "renameDataField": "Renommer le champ de données",
+    "eInvoice": "Modifier la facture électronique",
+    "resize": "Redimensionner un élément",
+    "rotate": "Pivoter un élément",
+    "move": "Déplacer les éléments",
+    "group_group": "Grouper les éléments",
+    "group_ungroup": "Dissocier les éléments",
+    "group_delete": "Supprimer le groupe ou l’élément",
+    "group_duplicate": "Dupliquer le groupe ou l’élément",
+    "group_rename": "Renommer le groupe",
+    "group_hidden": "Modifier la visibilité du groupe",
+    "group_locked": "Modifier le verrouillage du groupe",
+    "group_transform": "Redimensionner ou pivoter le groupe",
+    "group_move": "Déplacer le groupe",
+    "group_reparent": "Déplacer dans le groupe",
+    "group_order": "Modifier l’ordre des groupes",
+    "group_paste": "Coller le groupe"
+  },
+  "workspaceHistory": {
+    "title": "Historique",
+    "localOnly": "Historique local : jusqu’à 50 modifications dans cette session. Distinct des versions enregistrées ; effacé au rechargement ou à l’ouverture d’un autre document.",
+    "steps": "Étapes de l’historique",
+    "start": "Début de l’historique disponible",
+    "current": "Actuel"
+  },
+  "workspaceFocus": {
+    "enter": "Mode concentration",
+    "exit": "Quitter la concentration",
+    "shortcut": "Mode concentration : Ctrl/Cmd + Maj + F. Échap quitte hors des champs de texte et menus."
+  }
+}

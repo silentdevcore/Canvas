@@ -1,0 +1,315 @@
+{
+  "heading": "In PDF umwandeln",
+  "subheading": "Dokumente, Präsentationen und Bilder in PDF umwandeln – direkt herunterladen oder im Editor weiterbearbeiten.",
+  "steps": {
+    "label": "Umwandlungsschritte",
+    "choose": "Dateien wählen",
+    "options": "Ziel und Optionen",
+    "convert": "Umwandeln",
+    "result": "Herunterladen oder bearbeiten"
+  },
+  "drop": {
+    "title": "Dateien hier ablegen",
+    "or": "oder",
+    "choose": "Dateien wählen",
+    "hint": "Mehrere Dateien möglich · der Typ wird an der Datei erkannt"
+  },
+  "goals": {
+    "title": "Zwei Ziele",
+    "pdf": "PDF herunterladen",
+    "pdfHint": "Wird umgewandelt und direkt als PDF gespeichert.",
+    "editor": "Im Editor bearbeiten",
+    "editorHint": "Öffnet als bearbeitbares Dokument.",
+    "editorOneFile": "Nur für eine Datei auf einmal möglich."
+  },
+  "alreadyPdf": {
+    "title": "Schon ein PDF?",
+    "import": "PDF bearbeitbar machen",
+    "importHint": "mit Seitenauswahl",
+    "viewer": "PDF ansehen und prüfen",
+    "viewerHint": "ohne Umwandlung"
+  },
+  "list": {
+    "label": "Dateien",
+    "count_one": "{{count}} Datei",
+    "count_other": "{{count}} Dateien",
+    "summary": "{{done}} fertig · {{working}} offen · {{failed}} nicht möglich"
+  },
+  "options": {
+    "title": "Optionen",
+    "nothing": "Keine dieser Dateien wird hier umgewandelt.",
+    "goal": "Ziel"
+  },
+  "image": {
+    "title": "Was soll aus dem Bild werden?",
+    "embed": "Bild einbetten",
+    "embedHint": "Die Seite zeigt das Bild; Text ist nicht durchsuchbar.",
+    "ocr": "Text erkennen (OCR)",
+    "ocrHint": "Bild bleibt sichtbar, Text wird durchsuchbar und kopierbar. Empfohlen für Scans.",
+    "rebuild": "Bearbeitbar nachbauen",
+    "rebuildHint": "Text, Formen und Farben als einzelne Elemente – nur im Editor, ein Bild.",
+    "languages": "Sprachen im Bild",
+    "removeLanguage": "{{language}} entfernen",
+    "addLanguage": "Sprache hinzufügen …",
+    "pageSize": "Seitengröße"
+  },
+  "pageSizes": {
+    "a4": "A4",
+    "original": "Wie das Bild",
+    "a5": "A5",
+    "a3": "A3",
+    "letter": "Letter"
+  },
+  "advanced": {
+    "title": "Erweitert",
+    "preprocess": "Bild vor der Erkennung verbessern",
+    "threshold": "Unsichere Wörter unter {{percent}} % markieren",
+    "assetBaseUri": "Basisadresse für Markdown-Bilder",
+    "assetBaseUriHint": "Optionaler öffentlicher HTTP(S)-Ordner zum Auflösen relativer Bildpfade.",
+    "diagnostics": "Diagnose (Administratoren)",
+    "diagnosticsInclude": "Diagnose einschließen",
+    "debugOverlay": "Debug-Overlay-Seite hinzufügen",
+    "fallbackLayer": "Fallback-Bildebene hinzufügen"
+  },
+  "kinds": {
+    "docx": "Word",
+    "doc": "Word 97-2003",
+    "odt": "OpenDocument",
+    "pptx": "PowerPoint",
+    "markdown": "Markdown",
+    "svg": "SVG",
+    "image": "Bild",
+    "pdf": "PDF",
+    "spreadsheet": "Tabelle",
+    "unknown": "Unbekannter Typ"
+  },
+  "status": {
+    "waiting": "wartet",
+    "working": "wird umgewandelt …",
+    "ocr": "Text wird erkannt …",
+    "done": "fertig",
+    "note": "fertig mit Hinweis",
+    "cancelled": "abgebrochen",
+    "pdf": "schon ein PDF",
+    "unsupported": "hier nicht unterstützt"
+  },
+  "skipped": {
+    "pdfImport": "Bearbeitbar machen",
+    "pdfViewer": "Im Viewer öffnen",
+    "spreadsheet": "Tabellen-Import verwenden",
+    "unknown": "Dieser Dateityp kann nicht umgewandelt werden."
+  },
+  "errors": {
+    "ocrFormat": "Die Texterkennung unterstützt PNG, JPEG, WebP, BMP und TIFF.",
+    "unsupported": {
+      "title": "Nicht unterstützt",
+      "text": "Dieser Dateityp kann hier nicht umgewandelt werden."
+    },
+    "damaged": {
+      "title": "Nicht lesbar",
+      "text": "Die Datei ist möglicherweise beschädigt oder passwortgeschützt. Speichern Sie sie im Ursprungsprogramm neu und versuchen Sie es erneut."
+    },
+    "forbidden": {
+      "title": "Nicht im Konto enthalten",
+      "text": "Diese Umwandlung gehört nicht zu den Rechten dieses Kontos."
+    },
+    "renderUnavailable": {
+      "title": "PDF-Erstellung nicht verfügbar",
+      "text": "Der PDF-Dienst ist nicht verfügbar (z. B. keine Lizenz am Server). Im Editor kann die Datei trotzdem geöffnet werden."
+    },
+    "offline": {
+      "title": "Dienst nicht erreichbar",
+      "text": "Prüfen Sie die Verbindung und versuchen Sie es erneut."
+    },
+    "failed": {
+      "title": "Umwandlung fehlgeschlagen",
+      "text": "Der Server konnte diese Datei nicht umwandeln."
+    }
+  },
+  "technicalDetails": "Technische Details",
+  "actions": {
+    "view": "Ansehen",
+    "downloadNamed": "{{name}} herunterladen",
+    "editor": "Im Editor öffnen",
+    "remove": "{{name}} entfernen",
+    "startOver": "Neu beginnen",
+    "add": "Dateien hinzufügen",
+    "openEditor": "Im Editor öffnen",
+    "convert_one": "{{count}} Datei umwandeln",
+    "convert_other": "{{count}} Dateien umwandeln",
+    "cancelRest": "Nach dieser Datei stoppen",
+    "more": "Neue Dateien",
+    "downloadAll_one": "{{count}} PDF herunterladen",
+    "downloadAll_other": "Alle PDFs laden ({{count}})",
+    "download": "Herunterladen",
+    "openViewer": "Im Viewer öffnen"
+  },
+  "result": {
+    "ready": "{{name}} ist fertig",
+    "pages": "Seiten",
+    "size": "Größe"
+  },
+  "ocrLanguages": {
+    "eng": "Englisch",
+    "deu": "Deutsch",
+    "fra": "Französisch",
+    "spa": "Spanisch",
+    "ita": "Italienisch",
+    "por": "Portugiesisch",
+    "nld": "Niederländisch",
+    "pol": "Polnisch",
+    "swe": "Schwedisch",
+    "dan": "Dänisch",
+    "nor": "Norwegisch",
+    "fin": "Finnisch",
+    "ces": "Tschechisch",
+    "rus": "Russisch",
+    "ukr": "Ukrainisch",
+    "ell": "Griechisch",
+    "chi_sim": "Chinesisch (Vereinfacht)",
+    "jpn": "Japanisch",
+    "kor": "Koreanisch",
+    "ara": "Arabisch"
+  },
+  "formats": {
+    "title": "Unterstützte Formate",
+    "pick": "Datei wählen",
+    "becomes": "wird zu",
+    "orEditor": "– oder zu einem bearbeitbaren Dokument im Editor",
+    "docx": {
+      "name": "Word",
+      "hint": "Dokumente mit Tabellen und Bildern"
+    },
+    "doc": {
+      "name": "Word 97–2003",
+      "hint": "Ältere Word-Dokumente"
+    },
+    "pptx": {
+      "name": "PowerPoint",
+      "hint": "Jede Folie wird eine Seite"
+    },
+    "odt": {
+      "name": "OpenDocument",
+      "hint": "Text aus LibreOffice und OpenOffice"
+    },
+    "md": {
+      "name": "Markdown",
+      "hint": "Überschriften, Listen, Tabellen"
+    },
+    "svg": {
+      "name": "SVG",
+      "hint": "Vektorgrafiken, scharf in jeder Größe"
+    },
+    "image": {
+      "name": "Bilder",
+      "hint": "Fotos und Scans, mit Texterkennung"
+    }
+  },
+  "tabs": {
+    "label": "Was möchten Sie umwandeln?",
+    "documents": "Dokumente",
+    "documentsHint": "Word, PowerPoint, ODT, Markdown, SVG",
+    "images": "Bilder",
+    "imagesHint": "PNG, JPG, WebP, BMP, GIF, TIFF",
+    "split": "Ihre Dateien wurden aufgeteilt: {{documents}} Dokumente und {{images}} Bilder. Beide Bereiche haben eigene Einstellungen.",
+    "toImages_one": "Weiter mit {{count}} Bild",
+    "toImages_other": "Weiter mit {{count}} Bildern",
+    "toDocuments_one": "Weiter mit {{count}} Dokument",
+    "toDocuments_other": "Weiter mit {{count}} Dokumenten",
+    "dismiss": "Schließen"
+  },
+  "images": {
+    "dropTitle": "Bilder hier ablegen",
+    "choose": "Bilder wählen",
+    "camera": "Foto aufnehmen",
+    "limits": "Fotos, Scans, Screenshots · bis 25 MB und 40 Megapixel je Bild",
+    "cases": {
+      "title": "Typische Fälle",
+      "merge": "Mehrere Scans → ein PDF",
+      "mergeHint": "z. B. 5 Fotos eines Vertrags als 5 Seiten",
+      "search": "Durchsuchbar machen",
+      "searchHint": "Text im Bild wird erkannt und kopierbar",
+      "photo": "Foto als PDF verschicken",
+      "photoHint": "klein, mit Rand, ohne Texterkennung"
+    },
+    "rebuild": {
+      "title": "Bild lieber bearbeiten?",
+      "action": "Bild bearbeitbar nachbauen",
+      "hint": "Text, Formen und Farben als Elemente im Editor"
+    },
+    "order": "Reihenfolge",
+    "count_one": "{{count}} Bild",
+    "count_other": "{{count}} Bilder",
+    "orderHint": "ziehen zum Sortieren · drehen · entfernen",
+    "sortName": "Nach Name sortieren",
+    "reverse": "Umkehren",
+    "noPreview": "Keine Vorschau",
+    "moveEarlier": "{{name}} nach vorne",
+    "moveLater": "{{name}} nach hinten",
+    "rotate": "{{name}} drehen",
+    "noRotateTiff": "TIFF-Bilder können im Browser nicht gedreht werden.",
+    "add": "Bilder hinzufügen",
+    "readyMany_one": "{{count}} PDF ist fertig",
+    "readyMany_other": "{{count}} PDFs sind fertig",
+    "searchable": "Durchsuchbar",
+    "yes": "ja",
+    "no": "nein",
+    "someFailed_one": "{{count}} Bild konnte nicht umgewandelt werden.",
+    "someFailed_other": "{{count}} Bilder konnten nicht umgewandelt werden.",
+    "changeSettings": "Einstellungen ändern",
+    "summary": "{{count}} Bilder · {{size}}",
+    "result": "Ergebnis",
+    "single": "Ein PDF",
+    "singleHint_one": "{{count}} Seite in dieser Reihenfolge",
+    "singleHint_other": "{{count}} Seiten in dieser Reihenfolge",
+    "each": "Ein PDF pro Bild",
+    "eachHint_one": "{{count}} Datei",
+    "eachHint_other": "{{count}} Dateien",
+    "fileName": "Dateiname",
+    "ocr": "Text erkennen (OCR)",
+    "ocrHint": "macht das PDF durchsuchbar · dauert pro Bild einige Sekunden",
+    "page": "Seite",
+    "pageSizes": {
+      "a4": "A4",
+      "image": "Wie das Bild",
+      "letter": "Letter",
+      "a5": "A5"
+    },
+    "orientation": "Ausrichtung",
+    "orientations": {
+      "auto": "Ausrichtung automatisch",
+      "portrait": "Hoch",
+      "landscape": "Quer"
+    },
+    "marginQuality": "Rand und Qualität",
+    "margin": "Rand",
+    "margins": {
+      "none": "Ohne Rand",
+      "narrow": "Schmal",
+      "wide": "Breit"
+    },
+    "quality": "Qualität",
+    "qualities": {
+      "high": "Hoch",
+      "medium": "Mittel",
+      "small": "Kleine Datei"
+    },
+    "ocrSettingsNote": "Mit Texterkennung legt der Server Rand und Qualität fest. Für eigenen Rand und kleinere Dateien die Texterkennung ausschalten.",
+    "tiffQualityNote": "Seitengröße, Ausrichtung und Rand gelten auch für TIFF-Bilder. Die Qualität gilt für PNG, JPG, WebP, BMP und GIF; TIFF-Bilder behalten die Qualität der Server-Umwandlung.",
+    "blocked_one": "{{count}} Bild überschreitet die Grenzen oder ist nicht erkennbar und wird übersprungen.",
+    "blocked_other": "{{count}} Bilder überschreiten die Grenzen oder sind nicht erkennbar und werden übersprungen.",
+    "createSingle_one": "PDF mit {{count}} Seite erstellen",
+    "createSingle_other": "PDF mit {{count}} Seiten erstellen",
+    "createEach_one": "{{count}} PDF erstellen",
+    "createEach_other": "{{count}} PDFs erstellen",
+    "limitBytes": "Größer als 25 MB",
+    "limitPixels": "Mehr als 40 Megapixel",
+    "noOcrFormat": "Texterkennung unterstützt kein GIF",
+    "steps": {
+      "collect": "Bilder sammeln",
+      "options": "Seiten und Text",
+      "create": "Erstellen",
+      "download": "Herunterladen"
+    }
+  }
+}

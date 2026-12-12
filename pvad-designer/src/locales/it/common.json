@@ -1,0 +1,196 @@
+{
+  "aboutPvaDe": "Informazioni su PVADE",
+  "languageSwitcher": {
+    "chooseLanguage": "Scegli la lingua"
+  },
+  "nav": {
+    "home": "Pagina iniziale",
+    "pdf": "PVADP",
+    "spreadsheet": "PVADS",
+    "report": "Report",
+    "docs": "Documentazione",
+    "logoHome": "Pagina iniziale di PVADE",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "mobileMenu": "Menu mobile",
+    "areas": {
+      "label": "Aree",
+      "home": "Inizio",
+      "pdf": "PDF",
+      "spreadsheet": "Fogli di calcolo"
+    },
+    "primary": "Navigazione principale",
+    "search": {
+      "open": "Cerca o esegui un comando",
+      "placeholder": "Cerca o comando …",
+      "short": "Cerca",
+      "empty": "Nessun risultato per «{{query}}».",
+      "hint": "Modelli, i suoi documenti, strumenti e guida",
+      "keys": {
+        "move": "↑↓ scegli",
+        "open": "↵ apri",
+        "close": "Esc chiudi"
+      },
+      "groups": {
+        "actions": "Azioni",
+        "documents": "I suoi documenti",
+        "templates": "Modelli",
+        "tools": "Strumenti",
+        "help": "Guida"
+      },
+      "actions": {
+        "blank": "Nuovo PDF vuoto",
+        "template": "Nuovo PDF da un modello",
+        "code": "Nuovo PDF con codice",
+        "sheet": "Nuovo foglio di calcolo"
+      },
+      "locked": "non disponibile"
+    },
+    "help": {
+      "open": "Guida",
+      "docs": "Documentazione",
+      "shortcuts": "Scorciatoie da tastiera",
+      "news": "Novità",
+      "about": "Informazioni su PVADE"
+    },
+    "user": {
+      "open": "Apri il menu utente di {{name}}",
+      "workspace": "Area di lavoro",
+      "noWorkspace": "Nessuna area di lavoro",
+      "switchFailed": "Impossibile cambiare area di lavoro.",
+      "account": "Account",
+      "profile": "Profilo e account",
+      "subscription": "Abbonamento e diritti",
+      "organization": "Organizzazione",
+      "security": "Sicurezza",
+      "external": "apre il portale dell’account",
+      "settings": "Impostazioni",
+      "language": "Lingua",
+      "experimental": "Funzioni sperimentali",
+      "signOut": "Esci",
+      "signOutFailed": "Disconnessione non riuscita.",
+      "back": "Indietro",
+      "helpAndNews": "Guida e novità"
+    }
+  },
+  "sidebar": {
+    "newSheet": {"label": "Nuovo foglio di calcolo", "blank": "Foglio vuoto", "blankHint": "nell’editor a griglia", "data": "Da dati", "dataHint": "righe JSON diventano una tabella", "file": "Da un file", "fileHint": "Excel, CSV o JSON", "json": "Workbook JSON", "jsonHint": "per sviluppatori"},
+    "recentSheet": {"title": "Aperti di recente", "local": "in questo browser", "more": "Apri un file"},
+    "expand": "Espandi barra laterale",
+    "collapse": "Comprimi barra laterale",
+    "sectionNav": "Navigazione sezione",
+    "comingSoon": "Prossimamente",
+    "locked": "non disponibile",
+    "close": "Chiudi",
+    "help": "Guida e documentazione",
+    "shortcuts": "Scorciatoie da tastiera",
+    "groups": {
+      "create": "Crea",
+      "files": "File",
+      "check": "Verifica",
+      "switch": "Migra"
+    },
+    "new": {
+      "label": "Nuovo PDF",
+      "blank": "Documento vuoto",
+      "blankHint": "nell’editor visuale",
+      "template": "Da un modello",
+      "templateHint": "scegli dal catalogo",
+      "code": "Con codice",
+      "codeHint": "C# o JavaScript",
+      "file": "Da un file",
+      "fileHint": "Word, immagine, PDF …"
+    },
+    "recent": {
+      "title": "Aperti di recente",
+      "more": "Tutti i miei modelli"
+    },
+    "explain": {
+      "role": "Il tuo ruolo nell’organizzazione non include questa funzione. Chiedi a un amministratore.",
+      "account": "Questa funzione non fa parte dei diritti del tuo account.",
+      "accountAction": "Vedi diritti dell’account",
+      "approval": "Prima serve un’approvazione.",
+      "approvalAction": "Richiedi approvazione"
+    },
+    "shortcutList": {
+      "newPdf": "Nuovo PDF",
+      "sidebar": "Mostra o nascondi la barra laterale",
+      "search": "Cerca nella pagina",
+      "all": "Tutte le scorciatoie",
+      "note": "Le scorciatoie funzionano fuori dai campi di input."
+    }
+  },
+  "permissions": {
+    "requiredTitle": "Autorizzazione richiesta",
+    "requiredMessage": "Il ruolo nell'organizzazione non consente questa funzione del Designer.",
+    "sidebarRequired": "Autorizzazione richiesta",
+    "accountTitle": "Restrizione dell’account",
+    "accountMessage": "Questa operazione non è inclusa nei diritti del tuo account.",
+    "approvalTitle": "Approvazione amministratore richiesta",
+    "approvalMessage": "La migrazione richiede un’approvazione separata da un amministratore PVAD. I permessi del tuo ruolo non sono sufficienti.",
+    "accountSidebar": "Restrizione dell’account",
+    "approvalSidebar": "Approvazione amministratore richiesta",
+    "xlsDeferred": "L’importazione XLS non è ancora disponibile. Scegli uno dei formati elencati.",
+    "formatDenied": "Questo formato di file non è disponibile per questo account o per questa modalità di importazione.",
+    "signInMessage": "Accedi prima di importare un foglio di calcolo.",
+    "importFailed": "Impossibile importare il foglio di calcolo. Controlla il file e riprova."
+  },
+  "pdfSidebar": {
+    "createPdf": "Editor",
+    "editPdf": "Con codice",
+    "useTemplate": "Modelli",
+    "importPdf": "Importa PDF",
+    "convertToPdf": "Converti in PDF",
+    "pdfViewer": "Visualizzatore PDF",
+    "eInvoice": "Fattura elettronica",
+    "migrations": "Migrazioni"
+  },
+  "spreadsheetSidebar": {
+    "createSpreadsheet": "Editor",
+    "editSpreadsheet": "Workbook JSON",
+    "importSpreadsheet": "Importa",
+    "convertToSpreadsheet": "Crea da dati",
+    "migrations": "Migrazioni"
+  },
+  "reportSidebar": { "designerMigration": "Migrazione del report designer" },
+  "productExperience": {
+    "newRelease": "Novità",
+    "migrationGuide": "Guida all’aggiornamento",
+    "releaseSyncWarning": "Le informazioni sulla versione del Designer e del server non corrispondono. Le notifiche di versione non possono ancora essere sincronizzate.",
+    "retryReleaseSync": "Riprova",
+    "whatsNew": "Novità",
+    "notifications": "Notifiche",
+    "experimentalFeatures": "Funzioni sperimentali",
+    "openNotifications": "Apri notifiche ({{count}} non lette)",
+    "close": "Chiudi pannello",
+    "openDocumentation": "Apri documentazione",
+    "markAllRead": "Segna tutto come letto",
+    "markRead": "Segna come letto",
+    "dismiss": "Ignora",
+    "allCaughtUp": "Tutto aggiornato",
+    "featuresIntro": "Le funzioni Alpha richiedono l'approvazione dell'organizzazione e il consenso esplicito. Le funzioni Beta sono disponibili ma possono cambiare.",
+    "featureEnabled": "Funzione sperimentale attivata.",
+    "featureDisabled": "Funzione sperimentale disattivata.",
+    "refreshFailed": "Non è stato possibile caricare alcuni aggiornamenti del prodotto. I flussi esistenti del Designer restano disponibili.",
+    "designerReleases": "Versioni del Designer", "unreadRelease": "Versione non letta", "release": "Versione", "build": "Build", "new": "Nuovo", "on": "Attivo", "off": "Disattivo",
+    "featureStatus": "Stato funzione: {{status}}{{newStatus}}",
+    "maturity": { "alpha": "Alfa", "beta": "Beta", "stable": "Stabile" },
+    "changeCategories": { "added": "Aggiunto", "improved": "Migliorato", "fixed": "Corretto", "security": "Sicurezza", "deprecated": "Obsoleto", "breaking": "Incompatibile" },
+    "notificationCategories": { "System": "Sistema", "Security": "Sicurezza", "Subscription": "Abbonamento", "ActionRequired": "Azione richiesta", "Legal": "Legale" },
+    "decisions": { "PVAD_DESIGNER_ALPHA_NOT_ALLOWED": "La tua organizzazione non consente questa funzione Alfa.", "PVAD_DESIGNER_ALPHA_OPT_IN_REQUIRED": "Attiva questa funzione Alfa prima dell'uso.", "PVAD_DESIGNER_FEATURE_DISABLED": "Questa funzione è disattivata.", "PVAD_DESIGNER_FEATURE_ENABLED": "La funzione è disponibile.", "PVAD_DESIGNER_FEATURE_UNKNOWN": "Questa funzione non è disponibile in questa versione del Designer." }
+  },
+  "features": {
+    "releaseNotes": { "title": "Note di versione", "description": "Consulta le funzioni del Designer aggiunte, migliorate e corrette." },
+    "notifications": { "title": "Centro notifiche", "description": "Mantieni disponibili versioni e messaggi importanti dopo la scomparsa degli avvisi temporanei." },
+    "experimental": { "title": "Funzioni sperimentali", "description": "Attiva le funzioni Alfa approvate dalla tua organizzazione." },
+    "pdfViewer": { "title": "Visualizzatore PDF", "description": "Esamina PDF, annotazioni, moduli, segnalibri e dati correlati." },
+    "eInvoice": {
+      "title": "Fatturazione elettronica",
+      "description": "Comporre fatture Factur-X, ZUGFeRD e XRechnung, generare l'XML e creare una fattura ibrida PDF/A-3."
+    },
+    "pdfChartRecognition": { "title": "Riconoscimento grafici PDF", "description": "Recupera i grafici PDF supportati come elementi modificabili con verifica dell'affidabilità." },
+    "codeWorkspace": { "title": "Area di lavoro codice", "description": "Converti, convalida ed esegui in sicurezza JSON, modelli C# e codice PDF PVADE insieme al Designer visuale." },
+    "spreadsheet": { "title": "Foglio di calcolo", "description": "Crea, importa, calcola ed esporta contenuti basati su cartelle di lavoro." },
+    "aiLayout": { "title": "Assistente layout IA", "description": "Prova un flusso sperimentale di layout assistito quando autorizzato dalla tua organizzazione." }
+  }
+}

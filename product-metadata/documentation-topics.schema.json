@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pvade.com/schemas/documentation-topics.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "allocationPath",
+    "topics"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "allocationPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner",
+          "technicalTopicId",
+          "handbookTopicId",
+          "designerTarget",
+          "handbookTargets",
+          "locales",
+          "sourcePaths",
+          "sectionIds",
+          "exampleIds",
+          "contentFiles",
+          "implementationStatus",
+          "accountPolicyStatus",
+          "documentationReviewStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technicalTopicId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "handbookTopicId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "designerTarget": {
+            "type": "string",
+            "minLength": 1
+          },
+          "handbookTargets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "locales": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "de",
+                "en",
+                "fr",
+                "es",
+                "it",
+                "ar"
+              ]
+            }
+          },
+          "sourcePaths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "sectionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exampleIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "contentFiles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "implementationStatus": {
+            "enum": [
+              "allocation-only",
+              "staged-pilot",
+              "integrated",
+              "handbook-integrated",
+              "technical-reference-retained"
+            ]
+          },
+          "accountPolicyStatus": {
+            "enum": [
+              "not-evaluated",
+              "verified",
+              "review-required"
+            ]
+          },
+          "documentationReviewStatus": {
+            "enum": [
+              "pending-semantic-review",
+              "verified",
+              "review-required"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "page": {
+    "title": "Templates",
+    "searchLabel": "Search templates",
+    "searchPlaceholder": "Search all templates – name, field, keyword",
+    "clearSearch": "Clear search",
+    "import": "Import",
+    "blank": "Blank document",
+    "dismiss": "Dismiss"
+  },
+  "views": {
+    "label": "Template views",
+    "overview": "Overview",
+    "mine": "My templates",
+    "catalog": "Catalog",
+    "favorites": "Favorites"
+  },
+  "recent": {
+    "title": "Recently edited",
+    "subtitle": "Your saved templates",
+    "manageAll": "Manage all"
+  },
+  "catalog": {
+    "title": "Catalog",
+    "count_one": "{{count}} template",
+    "count_other": "{{count}} templates",
+    "filteredCount": "{{shown}} of {{total}} templates",
+    "sortLabel": "Sort templates",
+    "sort": {
+      "popular": "Recommended",
+      "alpha": "A – Z",
+      "group": "By category"
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "group": "Category",
+    "all": "All",
+    "format": "Format",
+    "properties": "Properties",
+    "withFormFields": "With form fields",
+    "rightToLeft": "Right-to-left (Arabic)",
+    "multiPage": "Multiple pages",
+    "reset": "Reset filters",
+    "open": "Filters",
+    "openWithCount": "Filters ({{count}})",
+    "apply_one": "Show {{count}} template",
+    "apply_other": "Show {{count}} templates",
+    "close": "Close filters"
+  },
+  "formats": {
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "square": "Square",
+    "widescreen": "Widescreen",
+    "widescreenSize": "16:9",
+    "sized": "{{size}} {{orientation}}"
+  },
+  "groups": {
+    "invoices": "Invoices",
+    "receipts": "Receipts",
+    "proposals": "Proposals",
+    "contracts": "Contracts",
+    "letters": "Letters",
+    "reports": "Reports & minutes",
+    "forms": "Forms",
+    "certificates": "Certificates",
+    "cards": "Cards & badges",
+    "shipping": "Labels & delivery notes",
+    "resumes": "Resumes",
+    "publishing": "Presentations & books",
+    "newsletters": "Newsletters & flyers"
+  },
+  "card": {
+    "preview": "Preview",
+    "previewOf": "Preview {{name}}",
+    "use": "Use",
+    "favoriteAdd": "Add {{name}} to favorites",
+    "favoriteRemove": "Remove {{name}} from favorites",
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "fields_one": "{{count}} field",
+    "fields_other": "{{count}} fields",
+    "rtl": "RTL"
+  },
+  "detail": {
+    "close": "Close",
+    "pages": "Pages",
+    "pageLabel": "Page {{page}} of {{count}}",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "facts": {
+      "format": "Format",
+      "pages": "Pages",
+      "languages": "Languages",
+      "elements": "Elements"
+    },
+    "formFields_one": "{{count}} form field",
+    "formFields_other": "{{count}} form fields",
+    "noFormFields": "No form fields",
+    "moreFields_one": "and {{count}} more",
+    "moreFields_other": "and {{count}} more",
+    "required": "required",
+    "fieldTypes": {
+      "field": "Text field",
+      "checkbox": "Checkbox",
+      "signature": "Signature",
+      "radio": "Option",
+      "dropdown": "Drop-down",
+      "listbox": "List"
+    },
+    "use": "Use template",
+    "favorite": "Favorite",
+    "favorited": "In favorites",
+    "openCode": "Open as code",
+    "similar": "Similar templates"
+  },
+  "favorites": {
+    "emptyTitle": "No favorites yet",
+    "emptyCopy": "Mark templates with the star to find them here. Favorites are kept in this browser."
+  },
+  "empty": {
+    "title": "No templates match these filters",
+    "titleQuery": "No template for “{{query}}”",
+    "suggestions": "Similar templates without filters:",
+    "reset": "Reset filters"
+  },
+  "saved": {
+    "filterLabel": "Show templates",
+    "active": "Active",
+    "archived": "Archived",
+    "loading": "Loading your templates…",
+    "retry": "Try again",
+    "copyName": "{{name}} (copy)",
+    "revision": "Rev. {{revision}}",
+    "emptyArchived": "No archived templates.",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "columns": {
+      "preview": "Preview",
+      "name": "Name",
+      "status": "Status",
+      "revision": "Revision",
+      "updated": "Changed",
+      "actions": "Actions"
+    },
+    "actions": {
+      "open": "Open",
+      "openNamed": "Open {{name}}",
+      "duplicate": "Duplicate",
+      "duplicateNamed": "Duplicate {{name}}",
+      "rename": "Rename",
+      "publish": "Publish",
+      "archive": "Archive",
+      "restore": "Restore",
+      "more": "More actions for {{name}}"
+    },
+    "rename": {
+      "title": "Rename template",
+      "label": "Name",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "empty": {
+      "title": "Your templates appear here",
+      "copy": "Every document is saved automatically. Start from a catalog template or a blank document.",
+      "browse": "Browse catalog"
+    },
+    "notice": {
+      "duplicate": "“{{name}}” was created.",
+      "rename": "Renamed to “{{name}}”.",
+      "publish": "“{{name}}” was published.",
+      "archive": "“{{name}}” was archived.",
+      "restore": "“{{name}}” was restored."
+    },
+    "errors": {
+      "offline": "The template service is not reachable.",
+      "loadFailed": "Your templates could not be loaded.",
+      "conflict": "“{{name}}” was changed elsewhere. The list was reloaded; please try again.",
+      "forbidden": "Your account is not allowed to do this with “{{name}}”.",
+      "notFound": "“{{name}}” no longer exists.",
+      "failed": "The action for “{{name}}” failed."
+    }
+  }
+}

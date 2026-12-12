@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "choose-and-combine-elements",
+  "locale": "it",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/it/docs.json",
+    "pointer": "/articles/elements",
+    "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
+  },
+  "handbook": {
+    "summary": "Scegli gli elementi secondo lo scopo e verifica proprietà e formati supportati.",
+    "parts": [
+      {
+        "title": "Scegliere un elemento",
+        "body": "Testo, tabelle, immagini, campi e forme hanno proprietà diverse. La documentazione usa lo stesso catalogo dell’applicazione."
+      },
+      {
+        "title": "Modificare le proprietà",
+        "body": "Posizione e dimensioni regolano la collocazione. Contenuto, stile e collegamenti dati completano l’elemento. I nomi tecnici type, style e binding restano invariati."
+      },
+      {
+        "title": "Verificare l’output",
+        "body": "La matrice descrive i motori di rendering, non i permessi dell’account. Gli esempi JSON e i frammenti C# disponibili si trovano nella vista dell’elemento."
+      }
+    ]
+  }
+}

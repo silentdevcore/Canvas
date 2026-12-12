@@ -1,0 +1,117 @@
+{
+  "heading": "PDF importieren",
+  "subheading": "Aus einem PDF wird ein bearbeitbares Dokument mit Texten, Formen, Bildern und Diagrammen.",
+  "chooseFile": "PDF-Datei wählen",
+  "otherFile": "Andere Datei",
+  "openViewer": "Im PDF-Viewer öffnen",
+  "retry": "Erneut versuchen",
+  "technicalDetails": "Technische Details",
+  "dropTitle": "PDF hier ablegen",
+  "or": "oder",
+  "dropHint": "Sie wählen Seiten und Optionen, bevor etwas hochgeladen wird.",
+  "keeps": {
+    "title": "Was übernommen wird",
+    "text": "Texte mit Schrift, Größe und Farbe – bearbeitbar",
+    "graphics": "Linien, Flächen, Vektorgrafiken und Bilder",
+    "charts": "Diagramme als bearbeitbare Diagramme (wenn erkannt)",
+    "scans": "Gescannte Seiten nur als Bild, ohne bearbeitbaren Text",
+    "password": "Passwortgeschützte PDFs vorher entsperren"
+  },
+  "alternatives": {
+    "title": "Etwas anderes vor?",
+    "viewer": "PDF nur ansehen, prüfen oder kommentieren",
+    "viewerHint": "ohne Umwandlung",
+    "convert": "Word, Bild oder Markdown",
+    "convertHint": "in ein PDF umwandeln"
+  },
+  "steps": {
+    "label": "Import-Schritte",
+    "choose": "Datei wählen",
+    "pages": "Seiten und Optionen",
+    "import": "Importieren",
+    "edit": "Im Editor bearbeiten"
+  },
+  "pages": {
+    "title": "Seiten",
+    "count_one": "{{count}} Seite",
+    "count_other": "{{count}} Seiten",
+    "all": "Alle",
+    "none": "Keine",
+    "range": "Bereich",
+    "reading": "PDF wird gelesen …",
+    "page": "Seite {{page}}",
+    "scan": "Scan",
+    "selected_one": "{{count}} von {{total}} Seite ausgewählt",
+    "selected_other": "{{count}} von {{total}} Seiten ausgewählt",
+    "scansSelected_one": "{{count}} gescannte Seite (nur Bild)",
+    "scansSelected_other": "{{count}} gescannte Seiten (nur Bild)",
+    "checking": "Seiten werden auf Text geprüft …"
+  },
+  "options": {
+    "title": "Optionen",
+    "charts": "Diagramme",
+    "chart": {
+      "off": "Aus",
+      "offHint": "Diagramme bleiben Linien und Flächen",
+      "safe": "Sicher (empfohlen)",
+      "safeHint": "Nur eindeutig erkannte Diagramme werden bearbeitbar",
+      "review": "Mit Prüfung",
+      "reviewHint": "Auch unsichere Treffer, mit Hinweis zum Prüfen"
+    },
+    "name": "Name im Editor",
+    "allScans": "Die gewählten Seiten enthalten keinen Text. Sie werden als Bilder übernommen.",
+    "import_one": "{{count}} Seite importieren",
+    "import_other": "{{count}} Seiten importieren",
+    "privacy": "Vorschau und Seitenprüfung laufen im Browser; das PDF wird erst beim Importieren hochgeladen."
+  },
+  "running": {
+    "title_one": "{{count}} Seite wird importiert",
+    "title_other": "{{count}} Seiten werden importiert",
+    "upload": "Hochladen ({{percent}} %)",
+    "process": "Seiten lesen und Elemente aufbauen",
+    "cancel": "Abbrechen"
+  },
+  "result": {
+    "title_one": "Import fertig – {{count}} Hinweis",
+    "title_other": "Import fertig – {{count}} Hinweise",
+    "open": "Im Editor öffnen",
+    "pages": "Seiten",
+    "texts": "Texte",
+    "graphics": "Bilder und Grafiken",
+    "charts": "Diagramme",
+    "hints": "Hinweise",
+    "page": "Seite {{page}}",
+    "show": "Im Editor zeigen"
+  },
+  "errors": {
+    "notPdf": "Diese Datei ist kein PDF.",
+    "damaged": {
+      "title": "Das PDF lässt sich nicht lesen",
+      "text": "Die Datei ist möglicherweise beschädigt. Exportieren Sie sie neu oder öffnen Sie sie im PDF-Viewer und speichern Sie sie erneut."
+    },
+    "password": {
+      "title": "Das PDF ist passwortgeschützt",
+      "text": "Verschlüsselte PDFs können noch nicht importiert werden. Entfernen Sie das Passwort im erstellenden Programm und versuchen Sie es erneut."
+    },
+    "forbidden": {
+      "title": "Nicht im Konto enthalten",
+      "text": "PDF-Import gehört nicht zu den Rechten dieses Kontos."
+    },
+    "tooLarge": {
+      "title": "Die Datei ist zu groß",
+      "text": "Der Server nimmt eine Datei dieser Größe nicht an. Verkleinern Sie das PDF oder teilen Sie es auf."
+    },
+    "offline": {
+      "title": "Der Importdienst ist nicht erreichbar",
+      "text": "Prüfen Sie die Verbindung und versuchen Sie es erneut."
+    },
+    "cancelled": {
+      "title": "Import abgebrochen",
+      "text": "Es wurde nichts importiert."
+    },
+    "failed": {
+      "title": "Der Import ist fehlgeschlagen",
+      "text": "Der Server konnte dieses PDF nicht importieren. Versuchen Sie es erneut oder wählen Sie eine andere Datei."
+    }
+  }
+}

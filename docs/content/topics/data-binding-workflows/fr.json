@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "topicId": "data-binding-workflows",
+  "locale": "fr",
+  "stage": "handbook-source",
+  "source": {
+    "path": "pvad-designer/src/locales/fr/docs.json",
+    "pointer": "/articles/data-binding",
+    "sha256": "a7f5dce528bd4ec2c0831cb806b2e3e8b3ad028d042eff759893379cb067f481"
+  },
+  "handbook": {
+    "summary": "Associez un modèle à des données pour réutiliser le contenu et produire des documents dynamiques.",
+    "parts": [
+      {
+        "title": "Associer les champs",
+        "body": "Utilisez des chemins de données pour les champs et les liaisons. Vérifiez les valeurs avec un petit jeu d’essai et prévoyez les champs manquants."
+      },
+      {
+        "title": "Expressions et répétitions",
+        "body": "Les expressions calculent le contenu ; les répétitions parcourent des listes. Gardez les calculs lisibles et testez les listes vides et les valeurs absentes."
+      },
+      {
+        "title": "Produire avec les données",
+        "body": "Suivez le parcours de rendu documenté avec modèle et données. Vérifiez le document produit, au-delà du JSON. Les exemples expliquent champs, formats et langues."
+      }
+    ]
+  }
+}

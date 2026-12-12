@@ -1,0 +1,9 @@
+.brand-logo { display: block; flex: none; object-fit: contain; direction: ltr; transform: none; }
+.brand-logo--wordmark { width: 144px; height: auto; aspect-ratio: 1860 / 520; }
+.brand-logo--icon { width: 36px; height: 36px; }
+.brand-logo-picture { display: block; flex: none; line-height: 0; }
+.ah-bar .pdf-logo { gap: 8px; }
+.hub-sidebar-head .brand-logo { width: 112px; height: auto; }
+@media (max-width: 1320px) {
+  .brand-logo--responsive { width: 36px; height: 36px; aspect-ratio: 1; }
+}

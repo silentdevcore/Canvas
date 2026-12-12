@@ -1,0 +1,169 @@
+{
+  "id": "nested-area-fixture",
+  "name": "Area with circles and text",
+  "pages": [
+    {
+      "id": "area-page",
+      "elements": [
+        {
+          "id": "circle-1",
+          "name": "Circle shape 1",
+          "type": "circle",
+          "x": 45,
+          "y": 45,
+          "width": 110,
+          "height": 110,
+          "style": {
+            "backgroundColor": "#fff7ed",
+            "borderColor": "#ea580c",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "text-1",
+          "name": "Text field 1",
+          "type": "text",
+          "content": "Circle 1",
+          "x": 60,
+          "y": 90,
+          "width": 80,
+          "height": 22,
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 14,
+            "color": "#101828",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "circle-2",
+          "name": "Circle shape 2",
+          "type": "circle",
+          "x": 220,
+          "y": 45,
+          "width": 110,
+          "height": 110,
+          "style": {
+            "backgroundColor": "#fff7ed",
+            "borderColor": "#ea580c",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "text-2",
+          "name": "Text field 2",
+          "type": "text",
+          "content": "Circle 2",
+          "x": 235,
+          "y": 90,
+          "width": 80,
+          "height": 22,
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 14,
+            "color": "#101828",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "circle-3",
+          "name": "Circle shape 3",
+          "type": "circle",
+          "x": 130,
+          "y": 230,
+          "width": 110,
+          "height": 110,
+          "style": {
+            "backgroundColor": "#fff7ed",
+            "borderColor": "#ea580c",
+            "borderWidth": 1
+          }
+        },
+        {
+          "id": "text-3",
+          "name": "Text field 3",
+          "type": "text",
+          "content": "Circle 3",
+          "x": 145,
+          "y": 275,
+          "width": 80,
+          "height": 22,
+          "style": {
+            "fontFamily": "Arial",
+            "fontSize": 14,
+            "color": "#101828",
+            "textAlign": "center"
+          }
+        }
+      ],
+      "layerTree": [
+        {
+          "kind": "group",
+          "id": "area",
+          "name": "Area",
+          "children": [
+            {
+              "kind": "group",
+              "id": "circle-group-1",
+              "name": "Circle 1",
+              "children": [
+                {
+                  "kind": "element",
+                  "elementId": "circle-1"
+                },
+                {
+                  "kind": "element",
+                  "elementId": "text-1"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "circle-group-2",
+              "name": "Circle 2",
+              "children": [
+                {
+                  "kind": "element",
+                  "elementId": "circle-2"
+                },
+                {
+                  "kind": "element",
+                  "elementId": "text-2"
+                }
+              ]
+            },
+            {
+              "kind": "group",
+              "id": "circle-group-3",
+              "name": "Circle 3",
+              "children": [
+                {
+                  "kind": "element",
+                  "elementId": "circle-3"
+                },
+                {
+                  "kind": "element",
+                  "elementId": "text-3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedElements": [],
+  "pageSettings": {
+    "width": 400,
+    "height": 400,
+    "orientation": "portrait",
+    "unit": "pt",
+    "backgroundColor": "#ffffff",
+    "margins": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    }
+  }
+}

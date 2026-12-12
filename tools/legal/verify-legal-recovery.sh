@@ -2,6 +2,7 @@
 
 set -eu
 
+
 script_directory=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$script_directory/postgres-common.sh"
 
@@ -9,7 +10,7 @@ load_database_url
 require_command psql
 
 query() {
-  psql "$PXA_DATABASE_URL" -X -qAt -v ON_ERROR_STOP=1 -c "$1"
+  psql "$PVAD_DATABASE_URL" -X -qAt -v ON_ERROR_STOP=1 -c "$1"
 }
 
 for relation in \
