@@ -6,7 +6,7 @@
     "generator"
   ],
   "category": "fixed",
-  "summary": "Stabilize importer and PDF/A compatibility tests and Intel macOS native test setup.",
+  "summary": "Stabilize importer and PDF/A compatibility tests and full-graph Intel macOS package builds.",
   "breaking": false,
-  "reason": "Test-only runtime dependencies, fixture provenance and machine culture, and pinned macOS CI tools; shipped processing code, pinned PDF hashes and approved validation evidence remain unchanged."
+  "reason": "Test-only runtime dependencies, fixture provenance and machine culture, pinned macOS CI tools, and bounded cold-build timing with accurate process failure diagnostics; shipped processing code, pinned PDF hashes and approved validation evidence remain unchanged."
 }

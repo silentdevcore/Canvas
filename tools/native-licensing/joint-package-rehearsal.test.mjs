@@ -3,9 +3,29 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { posix } from 'node:path';
 import { test } from 'node:test';
 import { createRequire } from 'node:module';
-import { projects, importerProjects, executionProjects, migrationProjects, validateProjectClosure, validateConsumerAssets, comparableSemantics, main } from './joint-package-rehearsal.mjs';
+import { projects, importerProjects, executionProjects, migrationProjects, validateProjectClosure, validateConsumerAssets, comparableSemantics, main, run } from './joint-package-rehearsal.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('a process timeout remains a failure even if the main process exited with zero', () => {
+  for (const status of [0, null]) {
+    const error = Object.assign(new Error('spawn timed out'), { code: 'ETIMEDOUT' });
+    assert.throws(() => run('dotnet', [], {}, () => ({ status, error, stdout: '', stderr: '' })), failure => {
+      assert.match(failure.message, /dotnet failed \(ETIMEDOUT; exit (?:0|null)\)/);
+      assert.equal(failure.cause, error);
+      return true;
+    });
+  }
+});
+
+test('terminated and nonzero package commands cannot produce passing evidence', () => {
+  for (const result of [{ status: 1 }, { status: null, signal: 'SIGTERM' }, { status: 0, signal: 'SIGTERM' }])
+    assert.throws(() => run('dotnet', [], {}, () => result), /dotnet failed/);
+});
+
+test('successful package commands preserve their structured output', () => {
+  assert.equal(run('dotnet', [], {}, () => ({ status: 0, stdout: '{"checks":["passed"]}' })), '{"checks":["passed"]}');
+});
 
 test('the joint profile is exactly the current nine-assembly Generator project closure', () => {
   assert.equal(Object.keys(projects).length, 9);

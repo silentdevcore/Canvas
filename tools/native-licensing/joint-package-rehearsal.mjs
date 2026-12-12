@@ -71,9 +71,12 @@ export function validateProjectClosure(profile = projects, roots = ['PVAD.Genera
   assert.deepEqual([...visited].sort(), Object.values(profile).map(path => resolve(root, path)).sort(), 'The selected dependency graph changed; review protection coverage before continuing.');
 }
 
-function run(command, args, options = {}) {
-  const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', timeout: 600_000, maxBuffer: 32 * 1024 * 1024, ...options });
-  if (result.error || result.status !== 0) throw new Error(`${command} failed (${result.status}):\n${result.stdout ?? ''}\n${result.stderr ?? ''}`, { cause: result.error });
+export function run(command, args, options = {}, spawn = spawnSync) {
+  const result = spawn(command, args, { cwd: root, encoding: 'utf8', timeout: 600_000, maxBuffer: 32 * 1024 * 1024, ...options });
+  if (result.error || result.signal || result.status !== 0) {
+    const failure = result.error?.code ?? result.signal ?? result.status;
+    throw new Error(`${command} failed (${failure}; exit ${result.status}):\n${result.stdout ?? ''}\n${result.stderr ?? ''}`, { cause: result.error });
+  }
   for (const line of (result.stdout ?? '').split(/\r?\n/).filter(line => !/^[\[{]/.test(line.trim()) && /warning|warnung|NPOI:/i.test(line))) console.error(line);
   return result.stdout;
 }
@@ -144,7 +147,9 @@ export function main(args) {
       '-p:DebugType=None', '-p:DebugSymbols=false', '-p:EmbedAllSources=false', '-p:EnableSourceLink=false', '-p:EnableSourceControlManagerQueries=false'];
     console.error('Building the isolated original product dependency graph.');
     run('dotnet', ['build', probe, '-c', 'Release', '--artifacts-path', build, ...common, ...protectionOptions, ...profileProperties,
-      '-p:PvadOriginalBaseline=true', '-p:CopyLocalLockFileAssemblies=true', `-p:PvadLicenseTrustStorePath=${licenses.trustPath}`]);
+      '-p:PvadOriginalBaseline=true', '-p:CopyLocalLockFileAssemblies=true', `-p:PvadLicenseTrustStorePath=${licenses.trustPath}`],
+      // Cold serial builds of the full migration graph can exceed ten minutes on Intel macOS runners.
+      { timeout: includeMigrations && process.platform === 'darwin' ? 900_000 : 600_000 });
     const original = join(build, 'bin/GeneratorPackageProbe/release');
     const originalWorker = join(build, `bin/${workerName}/release`);
     const originalCodeWorker = join(build, `bin/${codeWorkerName}/release`);
