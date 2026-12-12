@@ -2718,8 +2718,8 @@ test('Convert to PDF: several files, goal, direct PDF, per-file results and erro
 test('Images to PDF: collect, reorder, rotate, text recognition, one merged PDF', async ({ page }) => {
   await fixture(page, true);
   const mobile = Boolean(test.info().project.use.isMobile);
-  const photo = readFileSync(path.resolve('../tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/RealSamples/invoice-photo-01.jpg'));
-  const scan = readFileSync(path.resolve('../tests/PVAD.FileImporter.ImageAnalysis.Tests/Fixtures/RealSamples/scanned-report-01.jpg'));
+  const photo = readFileSync(path.resolve('../test-assets/image-import/invoice-photo-01.jpg'));
+  const scan = readFileSync(path.resolve('../test-assets/image-import/scanned-report-01.jpg'));
   const png = readFileSync(path.resolve('public/icons/project-192.png'));
   const ocrPdf = readFileSync(path.resolve('../tests/PVAD.Importer.Tests/Fixtures/PdfTrustExternal/libreoffice-pdfua1.pdf'));
   const ocrCalls: Array<{ name: string; languages: string }> = [];

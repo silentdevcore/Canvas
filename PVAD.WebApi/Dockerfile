@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 ARG PVAD_COMMIT=unknown
 WORKDIR /src
 
@@ -24,7 +24,7 @@ RUN dotnet publish src/Execution/PVAD.CodeWorker/PVAD.CodeWorker.csproj \
     /p:PvadBuildMetadata=$PVAD_COMMIT \
     /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS final
 ARG PVAD_VERSION=2.0.0
 ARG PVAD_COMMIT=unknown
 ARG PVAD_BUILD_TIME=unknown

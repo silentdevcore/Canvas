@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/de/docs.json",
     "pointer": "/articles/ai-codegen",
-    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+    "sha256": "1fe7f763e10a6564c171cf0dc0bf569ade4a0279af16b579c39129a1da0ead8d"
   },
   "handbook": {
     "summary": "KI kann beim Entwerfen von JSON oder C# helfen. Prüfe das Ergebnis wie jeden anderen Dokumententwurf.",

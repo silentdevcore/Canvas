@@ -20,7 +20,7 @@ public sealed class PvadNativeWordLicenseTests
         var error = Assert.Throws<PvadLicenseException>(() => PvadLicense.LoadFromFile(path));
         using var certificateStream = new MemoryStream([1]);
         var certificate = new FormFile(certificateStream, 0, 1, "certificate", "synthetic.pfx");
-        var controller = new DocumentOpsController(null!, null!, null!, [], null!);
+        var controller = new DocumentOpsController(null!, null!, null!, []);
         using var server = new TestServer(new WebHostBuilder()
             .ConfigureServices(services =>
             {

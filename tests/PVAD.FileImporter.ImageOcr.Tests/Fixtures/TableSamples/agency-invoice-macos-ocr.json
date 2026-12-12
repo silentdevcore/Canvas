@@ -1,0 +1,1658 @@
+[
+  {
+    "Text": "LOGO Pixel & Co. Creative #AGY-2024-088 INVOICE",
+    "Bounds": {
+      "X": 114,
+      "Y": 63,
+      "Width": 1042,
+      "Height": 64
+    },
+    "Confidence": 0.9182,
+    "Words": [
+      {
+        "Text": "LOGO",
+        "Bounds": {
+          "X": 114,
+          "Y": 98,
+          "Width": 65,
+          "Height": 17
+        },
+        "Confidence": 0.9627
+      },
+      {
+        "Text": "Pixel",
+        "Bounds": {
+          "X": 235,
+          "Y": 73,
+          "Width": 83,
+          "Height": 28
+        },
+        "Confidence": 0.9292
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 332,
+          "Y": 72,
+          "Width": 26,
+          "Height": 29
+        },
+        "Confidence": 0.9292
+      },
+      {
+        "Text": "Co.",
+        "Bounds": {
+          "X": 370,
+          "Y": 72,
+          "Width": 57,
+          "Height": 29
+        },
+        "Confidence": 0.9681
+      },
+      {
+        "Text": "Creative",
+        "Bounds": {
+          "X": 441,
+          "Y": 72,
+          "Width": 146,
+          "Height": 29
+        },
+        "Confidence": 0.9657
+      },
+      {
+        "Text": "#AGY-2024-088",
+        "Bounds": {
+          "X": 991,
+          "Y": 110,
+          "Width": 165,
+          "Height": 17
+        },
+        "Confidence": 0.7098
+      },
+      {
+        "Text": "INVOICE",
+        "Bounds": {
+          "X": 1021,
+          "Y": 63,
+          "Width": 134,
+          "Height": 26
+        },
+        "Confidence": 0.9626
+      }
+    ]
+  },
+  {
+    "Text": "Brand - Digital - Strategy May 2024 - Net 14",
+    "Bounds": {
+      "X": 234,
+      "Y": 127,
+      "Width": 922,
+      "Height": 44
+    },
+    "Confidence": 0.9272,
+    "Words": [
+      {
+        "Text": "Brand",
+        "Bounds": {
+          "X": 234,
+          "Y": 131,
+          "Width": 59,
+          "Height": 17
+        },
+        "Confidence": 0.9331
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 292,
+          "Y": 127,
+          "Width": 11,
+          "Height": 30
+        },
+        "Confidence": 0.8912
+      },
+      {
+        "Text": "Digital",
+        "Bounds": {
+          "X": 317,
+          "Y": 131,
+          "Width": 60,
+          "Height": 22
+        },
+        "Confidence": 0.9329
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 387,
+          "Y": 138,
+          "Width": 3,
+          "Height": 3
+        },
+        "Confidence": 0.9196
+      },
+      {
+        "Text": "Strategy",
+        "Bounds": {
+          "X": 400,
+          "Y": 131,
+          "Width": 84,
+          "Height": 22
+        },
+        "Confidence": 0.9645
+      },
+      {
+        "Text": "May",
+        "Bounds": {
+          "X": 987,
+          "Y": 152,
+          "Width": 37,
+          "Height": 19
+        },
+        "Confidence": 0.9668
+      },
+      {
+        "Text": "2024",
+        "Bounds": {
+          "X": 1031,
+          "Y": 152,
+          "Width": 45,
+          "Height": 15
+        },
+        "Confidence": 0.9314
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 1084,
+          "Y": 158,
+          "Width": 3,
+          "Height": 2
+        },
+        "Confidence": 0.8172
+      },
+      {
+        "Text": "Net",
+        "Bounds": {
+          "X": 1097,
+          "Y": 152,
+          "Width": 31,
+          "Height": 15
+        },
+        "Confidence": 0.9676
+      },
+      {
+        "Text": "14",
+        "Bounds": {
+          "X": 1135,
+          "Y": 152,
+          "Width": 21,
+          "Height": 15
+        },
+        "Confidence": 0.9477
+      }
+    ]
+  },
+  {
+    "Text": "Period: 01-31 May 2024",
+    "Bounds": {
+      "X": 931,
+      "Y": 189,
+      "Width": 225,
+      "Height": 19
+    },
+    "Confidence": 0.9502,
+    "Words": [
+      {
+        "Text": "Period:",
+        "Bounds": {
+          "X": 931,
+          "Y": 189,
+          "Width": 62,
+          "Height": 15
+        },
+        "Confidence": 0.9631
+      },
+      {
+        "Text": "01-31",
+        "Bounds": {
+          "X": 1002,
+          "Y": 189,
+          "Width": 53,
+          "Height": 15
+        },
+        "Confidence": 0.9217
+      },
+      {
+        "Text": "May",
+        "Bounds": {
+          "X": 1067,
+          "Y": 189,
+          "Width": 37,
+          "Height": 19
+        },
+        "Confidence": 0.9569
+      },
+      {
+        "Text": "2024",
+        "Bounds": {
+          "X": 1111,
+          "Y": 189,
+          "Width": 45,
+          "Height": 15
+        },
+        "Confidence": 0.9591
+      }
+    ]
+  },
+  {
+    "Text": "FROM BILL TO",
+    "Bounds": {
+      "X": 84,
+      "Y": 271,
+      "Width": 688,
+      "Height": 12
+    },
+    "Confidence": 0.9375,
+    "Words": [
+      {
+        "Text": "FROM",
+        "Bounds": {
+          "X": 84,
+          "Y": 271,
+          "Width": 48,
+          "Height": 12
+        },
+        "Confidence": 0.9673
+      },
+      {
+        "Text": "BILL",
+        "Bounds": {
+          "X": 709,
+          "Y": 271,
+          "Width": 35,
+          "Height": 12
+        },
+        "Confidence": 0.9226
+      },
+      {
+        "Text": "TO",
+        "Bounds": {
+          "X": 751,
+          "Y": 271,
+          "Width": 21,
+          "Height": 12
+        },
+        "Confidence": 0.9226
+      }
+    ]
+  },
+  {
+    "Text": "Pixel & Go. Creative ff REBRYRNSHER LESS io",
+    "Bounds": {
+      "X": 85,
+      "Y": 303,
+      "Width": 938,
+      "Height": 57
+    },
+    "Confidence": 0.5334,
+    "Words": [
+      {
+        "Text": "Pixel",
+        "Bounds": {
+          "X": 85,
+          "Y": 311,
+          "Width": 60,
+          "Height": 20
+        },
+        "Confidence": 0.7206
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 158,
+          "Y": 311,
+          "Width": 15,
+          "Height": 20
+        },
+        "Confidence": 0.928
+      },
+      {
+        "Text": "Go.",
+        "Bounds": {
+          "X": 182,
+          "Y": 311,
+          "Width": 41,
+          "Height": 20
+        },
+        "Confidence": 0.7794
+      },
+      {
+        "Text": "Creative",
+        "Bounds": {
+          "X": 233,
+          "Y": 311,
+          "Width": 105,
+          "Height": 20
+        },
+        "Confidence": 0.9433
+      },
+      {
+        "Text": "ff",
+        "Bounds": {
+          "X": 685,
+          "Y": 311,
+          "Width": 34,
+          "Height": 33
+        },
+        "Confidence": 0
+      },
+      {
+        "Text": "REBRYRNSHER",
+        "Bounds": {
+          "X": 729,
+          "Y": 311,
+          "Width": 291,
+          "Height": 39
+        },
+        "Confidence": 0
+      },
+      {
+        "Text": "LESS",
+        "Bounds": {
+          "X": 937,
+          "Y": 303,
+          "Width": 48,
+          "Height": 57
+        },
+        "Confidence": 0.3442
+      },
+      {
+        "Text": "io",
+        "Bounds": {
+          "X": 999,
+          "Y": 303,
+          "Width": 24,
+          "Height": 57
+        },
+        "Confidence": 0.5514
+      }
+    ]
+  },
+  {
+    "Text": "studio@pixelandco.com PO-REF: HV-2024-PO-77",
+    "Bounds": {
+      "X": 84,
+      "Y": 357,
+      "Width": 912,
+      "Height": 35
+    },
+    "Confidence": 0.9127,
+    "Words": [
+      {
+        "Text": "studio@pixelandco.com",
+        "Bounds": {
+          "X": 84,
+          "Y": 357,
+          "Width": 286,
+          "Height": 35
+        },
+        "Confidence": 0.9183
+      },
+      {
+        "Text": "PO-REF:",
+        "Bounds": {
+          "X": 687,
+          "Y": 362,
+          "Width": 106,
+          "Height": 20
+        },
+        "Confidence": 0.9282
+      },
+      {
+        "Text": "HV-2024-PO-77",
+        "Bounds": {
+          "X": 805,
+          "Y": 362,
+          "Width": 191,
+          "Height": 20
+        },
+        "Confidence": 0.8917
+      }
+    ]
+  },
+  {
+    "Text": "VAT: GB123456789 New York, USA",
+    "Bounds": {
+      "X": 83,
+      "Y": 399,
+      "Width": 790,
+      "Height": 25
+    },
+    "Confidence": 0.9434,
+    "Words": [
+      {
+        "Text": "VAT:",
+        "Bounds": {
+          "X": 83,
+          "Y": 399,
+          "Width": 58,
+          "Height": 20
+        },
+        "Confidence": 0.9329
+      },
+      {
+        "Text": "GB123456789",
+        "Bounds": {
+          "X": 152,
+          "Y": 399,
+          "Width": 173,
+          "Height": 20
+        },
+        "Confidence": 0.9081
+      },
+      {
+        "Text": "New",
+        "Bounds": {
+          "X": 687,
+          "Y": 400,
+          "Width": 52,
+          "Height": 20
+        },
+        "Confidence": 0.9536
+      },
+      {
+        "Text": "York,",
+        "Bounds": {
+          "X": 747,
+          "Y": 400,
+          "Width": 61,
+          "Height": 24
+        },
+        "Confidence": 0.9585
+      },
+      {
+        "Text": "USA",
+        "Bounds": {
+          "X": 820,
+          "Y": 400,
+          "Width": 53,
+          "Height": 20
+        },
+        "Confidence": 0.964
+      }
+    ]
+  },
+  {
+    "Text": "London, UK",
+    "Bounds": {
+      "X": 85,
+      "Y": 437,
+      "Width": 141,
+      "Height": 24
+    },
+    "Confidence": 0.9656,
+    "Words": [
+      {
+        "Text": "London,",
+        "Bounds": {
+          "X": 85,
+          "Y": 437,
+          "Width": 94,
+          "Height": 24
+        },
+        "Confidence": 0.965
+      },
+      {
+        "Text": "UK",
+        "Bounds": {
+          "X": 191,
+          "Y": 437,
+          "Width": 35,
+          "Height": 20
+        },
+        "Confidence": 0.9663
+      }
+    ]
+  },
+  {
+    "Text": "PHASE 1 — DISCOVERY & STRATEGY",
+    "Bounds": {
+      "X": 95,
+      "Y": 621,
+      "Width": 306,
+      "Height": 12
+    },
+    "Confidence": 0.926,
+    "Words": [
+      {
+        "Text": "PHASE",
+        "Bounds": {
+          "X": 95,
+          "Y": 621,
+          "Width": 55,
+          "Height": 12
+        },
+        "Confidence": 0.964
+      },
+      {
+        "Text": "1",
+        "Bounds": {
+          "X": 157,
+          "Y": 621,
+          "Width": 6,
+          "Height": 12
+        },
+        "Confidence": 0.889
+      },
+      {
+        "Text": "—",
+        "Bounds": {
+          "X": 170,
+          "Y": 628,
+          "Width": 17,
+          "Height": 1
+        },
+        "Confidence": 0.889
+      },
+      {
+        "Text": "DISCOVERY",
+        "Bounds": {
+          "X": 192,
+          "Y": 621,
+          "Width": 97,
+          "Height": 12
+        },
+        "Confidence": 0.9319
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 295,
+          "Y": 621,
+          "Width": 11,
+          "Height": 12
+        },
+        "Confidence": 0.9319
+      },
+      {
+        "Text": "STRATEGY",
+        "Bounds": {
+          "X": 311,
+          "Y": 621,
+          "Width": 90,
+          "Height": 12
+        },
+        "Confidence": 0.9504
+      }
+    ]
+  },
+  {
+    "Text": "SERVICE HOURS RATE AMOUNT",
+    "Bounds": {
+      "X": 103,
+      "Y": 690,
+      "Width": 886,
+      "Height": 27
+    },
+    "Confidence": 0.9658,
+    "Words": [
+      {
+        "Text": "SERVICE",
+        "Bounds": {
+          "X": 103,
+          "Y": 694,
+          "Width": 81,
+          "Height": 14
+        },
+        "Confidence": 0.9632
+      },
+      {
+        "Text": "HOURS",
+        "Bounds": {
+          "X": 371,
+          "Y": 694,
+          "Width": 67,
+          "Height": 14
+        },
+        "Confidence": 0.9672
+      },
+      {
+        "Text": "RATE",
+        "Bounds": {
+          "X": 636,
+          "Y": 690,
+          "Width": 53,
+          "Height": 27
+        },
+        "Confidence": 0.9646
+      },
+      {
+        "Text": "AMOUNT",
+        "Bounds": {
+          "X": 907,
+          "Y": 694,
+          "Width": 82,
+          "Height": 14
+        },
+        "Confidence": 0.9684
+      }
+    ]
+  },
+  {
+    "Text": "stakeholder Brand workshop interviews & Bh £180/h £1,440.00",
+    "Bounds": {
+      "X": 102,
+      "Y": 755,
+      "Width": 888,
+      "Height": 38
+    },
+    "Confidence": 0.8883,
+    "Words": [
+      {
+        "Text": "stakeholder",
+        "Bounds": {
+          "X": 102,
+          "Y": 779,
+          "Width": 97,
+          "Height": 14
+        },
+        "Confidence": 0.893
+      },
+      {
+        "Text": "Brand",
+        "Bounds": {
+          "X": 103,
+          "Y": 755,
+          "Width": 48,
+          "Height": 14
+        },
+        "Confidence": 0.967
+      },
+      {
+        "Text": "workshop",
+        "Bounds": {
+          "X": 157,
+          "Y": 755,
+          "Width": 80,
+          "Height": 18
+        },
+        "Confidence": 0.933
+      },
+      {
+        "Text": "interviews",
+        "Bounds": {
+          "X": 205,
+          "Y": 779,
+          "Width": 82,
+          "Height": 14
+        },
+        "Confidence": 0.9631
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 244,
+          "Y": 755,
+          "Width": 11,
+          "Height": 14
+        },
+        "Confidence": 0.931
+      },
+      {
+        "Text": "Bh",
+        "Bounds": {
+          "X": 370,
+          "Y": 767,
+          "Width": 25,
+          "Height": 14
+        },
+        "Confidence": 0.658
+      },
+      {
+        "Text": "£180/h",
+        "Bounds": {
+          "X": 639,
+          "Y": 767,
+          "Width": 66,
+          "Height": 14
+        },
+        "Confidence": 0.9179
+      },
+      {
+        "Text": "£1,440.00",
+        "Bounds": {
+          "X": 907,
+          "Y": 767,
+          "Width": 83,
+          "Height": 17
+        },
+        "Confidence": 0.8432
+      }
+    ]
+  },
+  {
+    "Text": "Competitive positioning report audit & 6h £180/h £1,080.00",
+    "Bounds": {
+      "X": 103,
+      "Y": 828,
+      "Width": 887,
+      "Height": 42
+    },
+    "Confidence": 0.9347,
+    "Words": [
+      {
+        "Text": "Competitive",
+        "Bounds": {
+          "X": 103,
+          "Y": 828,
+          "Width": 98,
+          "Height": 18
+        },
+        "Confidence": 0.9609
+      },
+      {
+        "Text": "positioning",
+        "Bounds": {
+          "X": 103,
+          "Y": 852,
+          "Width": 87,
+          "Height": 18
+        },
+        "Confidence": 0.9667
+      },
+      {
+        "Text": "report",
+        "Bounds": {
+          "X": 198,
+          "Y": 853,
+          "Width": 48,
+          "Height": 17
+        },
+        "Confidence": 0.9693
+      },
+      {
+        "Text": "audit",
+        "Bounds": {
+          "X": 207,
+          "Y": 828,
+          "Width": 40,
+          "Height": 14
+        },
+        "Confidence": 0.9231
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 253,
+          "Y": 828,
+          "Width": 11,
+          "Height": 14
+        },
+        "Confidence": 0.9231
+      },
+      {
+        "Text": "6h",
+        "Bounds": {
+          "X": 371,
+          "Y": 840,
+          "Width": 24,
+          "Height": 14
+        },
+        "Confidence": 0.9638
+      },
+      {
+        "Text": "£180/h",
+        "Bounds": {
+          "X": 639,
+          "Y": 840,
+          "Width": 66,
+          "Height": 14
+        },
+        "Confidence": 0.874
+      },
+      {
+        "Text": "£1,080.00",
+        "Bounds": {
+          "X": 907,
+          "Y": 840,
+          "Width": 83,
+          "Height": 17
+        },
+        "Confidence": 0.8969
+      }
+    ]
+  },
+  {
+    "Text": "PHASE 2 — DESIGN & PRODUCTION",
+    "Bounds": {
+      "X": 95,
+      "Y": 903,
+      "Width": 292,
+      "Height": 12
+    },
+    "Confidence": 0.936,
+    "Words": [
+      {
+        "Text": "PHASE",
+        "Bounds": {
+          "X": 95,
+          "Y": 903,
+          "Width": 55,
+          "Height": 12
+        },
+        "Confidence": 0.9659
+      },
+      {
+        "Text": "2",
+        "Bounds": {
+          "X": 157,
+          "Y": 903,
+          "Width": 7,
+          "Height": 12
+        },
+        "Confidence": 0.917
+      },
+      {
+        "Text": "—",
+        "Bounds": {
+          "X": 170,
+          "Y": 910,
+          "Width": 17,
+          "Height": 1
+        },
+        "Confidence": 0.917
+      },
+      {
+        "Text": "DESIGN",
+        "Bounds": {
+          "X": 192,
+          "Y": 903,
+          "Width": 62,
+          "Height": 12
+        },
+        "Confidence": 0.9329
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 261,
+          "Y": 903,
+          "Width": 11,
+          "Height": 12
+        },
+        "Confidence": 0.9316
+      },
+      {
+        "Text": "PRODUCTION",
+        "Bounds": {
+          "X": 277,
+          "Y": 903,
+          "Width": 110,
+          "Height": 12
+        },
+        "Confidence": 0.9513
+      }
+    ]
+  },
+  {
+    "Text": "SERVICE HOURS RATE AMOUNT",
+    "Bounds": {
+      "X": 103,
+      "Y": 959,
+      "Width": 886,
+      "Height": 27
+    },
+    "Confidence": 0.9658,
+    "Words": [
+      {
+        "Text": "SERVICE",
+        "Bounds": {
+          "X": 103,
+          "Y": 963,
+          "Width": 81,
+          "Height": 14
+        },
+        "Confidence": 0.9632
+      },
+      {
+        "Text": "HOURS",
+        "Bounds": {
+          "X": 371,
+          "Y": 963,
+          "Width": 67,
+          "Height": 14
+        },
+        "Confidence": 0.9672
+      },
+      {
+        "Text": "RATE",
+        "Bounds": {
+          "X": 636,
+          "Y": 959,
+          "Width": 53,
+          "Height": 27
+        },
+        "Confidence": 0.9646
+      },
+      {
+        "Text": "AMOUNT",
+        "Bounds": {
+          "X": 907,
+          "Y": 963,
+          "Width": 82,
+          "Height": 14
+        },
+        "Confidence": 0.9684
+      }
+    ]
+  },
+  {
+    "Text": "Visual identity & logo system 20h £180/h £3,600.00",
+    "Bounds": {
+      "X": 102,
+      "Y": 1033,
+      "Width": 888,
+      "Height": 18
+    },
+    "Confidence": 0.9083,
+    "Words": [
+      {
+        "Text": "Visual",
+        "Bounds": {
+          "X": 102,
+          "Y": 1033,
+          "Width": 50,
+          "Height": 14
+        },
+        "Confidence": 0.9633
+      },
+      {
+        "Text": "identity",
+        "Bounds": {
+          "X": 159,
+          "Y": 1033,
+          "Width": 58,
+          "Height": 18
+        },
+        "Confidence": 0.9279
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 224,
+          "Y": 1033,
+          "Width": 11,
+          "Height": 14
+        },
+        "Confidence": 0.9279
+      },
+      {
+        "Text": "logo",
+        "Bounds": {
+          "X": 242,
+          "Y": 1033,
+          "Width": 34,
+          "Height": 18
+        },
+        "Confidence": 0.9516
+      },
+      {
+        "Text": "system",
+        "Bounds": {
+          "X": 281,
+          "Y": 1034,
+          "Width": 59,
+          "Height": 17
+        },
+        "Confidence": 0.8343
+      },
+      {
+        "Text": "20h",
+        "Bounds": {
+          "X": 370,
+          "Y": 1033,
+          "Width": 35,
+          "Height": 14
+        },
+        "Confidence": 0.8343
+      },
+      {
+        "Text": "£180/h",
+        "Bounds": {
+          "X": 639,
+          "Y": 1033,
+          "Width": 66,
+          "Height": 14
+        },
+        "Confidence": 0.9071
+      },
+      {
+        "Text": "£3,600.00",
+        "Bounds": {
+          "X": 907,
+          "Y": 1033,
+          "Width": 83,
+          "Height": 17
+        },
+        "Confidence": 0.9202
+      }
+    ]
+  },
+  {
+    "Text": "Website screens) UI design (10 16h £180/h £2,880.00",
+    "Bounds": {
+      "X": 102,
+      "Y": 1087,
+      "Width": 888,
+      "Height": 46
+    },
+    "Confidence": 0.8983,
+    "Words": [
+      {
+        "Text": "Website",
+        "Bounds": {
+          "X": 102,
+          "Y": 1091,
+          "Width": 67,
+          "Height": 14
+        },
+        "Confidence": 0.9561
+      },
+      {
+        "Text": "screens)",
+        "Bounds": {
+          "X": 102,
+          "Y": 1115,
+          "Width": 71,
+          "Height": 18
+        },
+        "Confidence": 0.7829
+      },
+      {
+        "Text": "UI",
+        "Bounds": {
+          "X": 176,
+          "Y": 1091,
+          "Width": 17,
+          "Height": 14
+        },
+        "Confidence": 0.8739
+      },
+      {
+        "Text": "design",
+        "Bounds": {
+          "X": 199,
+          "Y": 1091,
+          "Width": 54,
+          "Height": 18
+        },
+        "Confidence": 0.9574
+      },
+      {
+        "Text": "(10",
+        "Bounds": {
+          "X": 260,
+          "Y": 1091,
+          "Width": 26,
+          "Height": 18
+        },
+        "Confidence": 0.9638
+      },
+      {
+        "Text": "16h",
+        "Bounds": {
+          "X": 372,
+          "Y": 1103,
+          "Width": 33,
+          "Height": 14
+        },
+        "Confidence": 0.9295
+      },
+      {
+        "Text": "£180/h",
+        "Bounds": {
+          "X": 639,
+          "Y": 1103,
+          "Width": 66,
+          "Height": 14
+        },
+        "Confidence": 0.874
+      },
+      {
+        "Text": "£2,880.00",
+        "Bounds": {
+          "X": 903,
+          "Y": 1087,
+          "Width": 87,
+          "Height": 37
+        },
+        "Confidence": 0.849
+      }
+    ]
+  },
+  {
+    "Text": "Brand guidelines document 6h £180/h £1,080.00",
+    "Bounds": {
+      "X": 103,
+      "Y": 1173,
+      "Width": 887,
+      "Height": 18
+    },
+    "Confidence": 0.949,
+    "Words": [
+      {
+        "Text": "Brand",
+        "Bounds": {
+          "X": 103,
+          "Y": 1173,
+          "Width": 48,
+          "Height": 14
+        },
+        "Confidence": 0.969
+      },
+      {
+        "Text": "guidelines",
+        "Bounds": {
+          "X": 157,
+          "Y": 1173,
+          "Width": 84,
+          "Height": 18
+        },
+        "Confidence": 0.9636
+      },
+      {
+        "Text": "document",
+        "Bounds": {
+          "X": 247,
+          "Y": 1173,
+          "Width": 82,
+          "Height": 14
+        },
+        "Confidence": 0.9664
+      },
+      {
+        "Text": "6h",
+        "Bounds": {
+          "X": 371,
+          "Y": 1173,
+          "Width": 24,
+          "Height": 14
+        },
+        "Confidence": 0.9682
+      },
+      {
+        "Text": "£180/h",
+        "Bounds": {
+          "X": 639,
+          "Y": 1173,
+          "Width": 66,
+          "Height": 14
+        },
+        "Confidence": 0.9131
+      },
+      {
+        "Text": "£1,080.00",
+        "Bounds": {
+          "X": 907,
+          "Y": 1173,
+          "Width": 83,
+          "Height": 17
+        },
+        "Confidence": 0.914
+      }
+    ]
+  },
+  {
+    "Text": "MONTHLY RETAINER (JUNE) Subtotal £12,080.00",
+    "Bounds": {
+      "X": 120,
+      "Y": 1267,
+      "Width": 1004,
+      "Height": 29
+    },
+    "Confidence": 0.9477,
+    "Words": [
+      {
+        "Text": "MONTHLY",
+        "Bounds": {
+          "X": 120,
+          "Y": 1271,
+          "Width": 81,
+          "Height": 12
+        },
+        "Confidence": 0.9666
+      },
+      {
+        "Text": "RETAINER",
+        "Bounds": {
+          "X": 207,
+          "Y": 1271,
+          "Width": 84,
+          "Height": 12
+        },
+        "Confidence": 0.9625
+      },
+      {
+        "Text": "(JUNE)",
+        "Bounds": {
+          "X": 297,
+          "Y": 1271,
+          "Width": 54,
+          "Height": 15
+        },
+        "Confidence": 0.9625
+      },
+      {
+        "Text": "Subtotal",
+        "Bounds": {
+          "X": 699,
+          "Y": 1267,
+          "Width": 82,
+          "Height": 29
+        },
+        "Confidence": 0.9683
+      },
+      {
+        "Text": "£12,080.00",
+        "Bounds": {
+          "X": 1010,
+          "Y": 1275,
+          "Width": 114,
+          "Height": 17
+        },
+        "Confidence": 0.8787
+      }
+    ]
+  },
+  {
+    "Text": "Account management & ongoing Retainer £2,000.00",
+    "Bounds": {
+      "X": 121,
+      "Y": 1316,
+      "Width": 1003,
+      "Height": 35
+    },
+    "Confidence": 0.9473,
+    "Words": [
+      {
+        "Text": "Account",
+        "Bounds": {
+          "X": 121,
+          "Y": 1320,
+          "Width": 98,
+          "Height": 20
+        },
+        "Confidence": 0.9574
+      },
+      {
+        "Text": "management",
+        "Bounds": {
+          "X": 228,
+          "Y": 1321,
+          "Width": 157,
+          "Height": 25
+        },
+        "Confidence": 0.933
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 393,
+          "Y": 1320,
+          "Width": 17,
+          "Height": 20
+        },
+        "Confidence": 0.9325
+      },
+      {
+        "Text": "ongoing",
+        "Bounds": {
+          "X": 418,
+          "Y": 1320,
+          "Width": 95,
+          "Height": 26
+        },
+        "Confidence": 0.9612
+      },
+      {
+        "Text": "Retainer",
+        "Bounds": {
+          "X": 696,
+          "Y": 1316,
+          "Width": 89,
+          "Height": 35
+        },
+        "Confidence": 0.9689
+      },
+      {
+        "Text": "£2,000.00",
+        "Bounds": {
+          "X": 1023,
+          "Y": 1320,
+          "Width": 101,
+          "Height": 20
+        },
+        "Confidence": 0.931
+      }
+    ]
+  },
+  {
+    "Text": "support VAT (20%) £2,816.00",
+    "Bounds": {
+      "X": 122,
+      "Y": 1355,
+      "Width": 1002,
+      "Height": 38
+    },
+    "Confidence": 0.9566,
+    "Words": [
+      {
+        "Text": "support",
+        "Bounds": {
+          "X": 122,
+          "Y": 1355,
+          "Width": 90,
+          "Height": 38
+        },
+        "Confidence": 0.9666
+      },
+      {
+        "Text": "VAT",
+        "Bounds": {
+          "X": 698,
+          "Y": 1366,
+          "Width": 44,
+          "Height": 17
+        },
+        "Confidence": 0.9667
+      },
+      {
+        "Text": "(20%)",
+        "Bounds": {
+          "X": 750,
+          "Y": 1366,
+          "Width": 59,
+          "Height": 22
+        },
+        "Confidence": 0.965
+      },
+      {
+        "Text": "£2,816.00",
+        "Bounds": {
+          "X": 1023,
+          "Y": 1366,
+          "Width": 101,
+          "Height": 20
+        },
+        "Confidence": 0.9282
+      }
+    ]
+  },
+  {
+    "Text": "£2,000.00 / month",
+    "Bounds": {
+      "X": 121,
+      "Y": 1395,
+      "Width": 216,
+      "Height": 24
+    },
+    "Confidence": 0.9406,
+    "Words": [
+      {
+        "Text": "£2,000.00",
+        "Bounds": {
+          "X": 121,
+          "Y": 1395,
+          "Width": 119,
+          "Height": 24
+        },
+        "Confidence": 0.9264
+      },
+      {
+        "Text": "/",
+        "Bounds": {
+          "X": 249,
+          "Y": 1395,
+          "Width": 8,
+          "Height": 20
+        },
+        "Confidence": 0.9295
+      },
+      {
+        "Text": "month",
+        "Bounds": {
+          "X": 266,
+          "Y": 1395,
+          "Width": 71,
+          "Height": 20
+        },
+        "Confidence": 0.966
+      }
+    ]
+  },
+  {
+    "Text": "TOTAL DUE £16,896.00",
+    "Bounds": {
+      "X": 740,
+      "Y": 1452,
+      "Width": 352,
+      "Height": 30
+    },
+    "Confidence": 0.9505,
+    "Words": [
+      {
+        "Text": "TOTAL",
+        "Bounds": {
+          "X": 740,
+          "Y": 1457,
+          "Width": 55,
+          "Height": 12
+        },
+        "Confidence": 0.9599
+      },
+      {
+        "Text": "DUE",
+        "Bounds": {
+          "X": 801,
+          "Y": 1457,
+          "Width": 33,
+          "Height": 12
+        },
+        "Confidence": 0.9693
+      },
+      {
+        "Text": "£16,896.00",
+        "Bounds": {
+          "X": 927,
+          "Y": 1452,
+          "Width": 165,
+          "Height": 30
+        },
+        "Confidence": 0.9224
+      }
+    ]
+  },
+  {
+    "Text": "Pixel & Co. Creative - studio@pixelandco.com - pixelandco.com - Bank: Barclays - Sort: 20-00-00 - Acc: 12345678",
+    "Bounds": {
+      "X": 198,
+      "Y": 1692,
+      "Width": 843,
+      "Height": 24
+    },
+    "Confidence": 0.9163,
+    "Words": [
+      {
+        "Text": "Pixel",
+        "Bounds": {
+          "X": 198,
+          "Y": 1696,
+          "Width": 76,
+          "Height": 12
+        },
+        "Confidence": 0.9323
+      },
+      {
+        "Text": "&",
+        "Bounds": {
+          "X": 242,
+          "Y": 1692,
+          "Width": 8,
+          "Height": 24
+        },
+        "Confidence": 0.9323
+      },
+      {
+        "Text": "Co.",
+        "Bounds": {
+          "X": 256,
+          "Y": 1692,
+          "Width": 24,
+          "Height": 24
+        },
+        "Confidence": 0.9647
+      },
+      {
+        "Text": "Creative",
+        "Bounds": {
+          "X": 285,
+          "Y": 1696,
+          "Width": 60,
+          "Height": 12
+        },
+        "Confidence": 0.9329
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 352,
+          "Y": 1692,
+          "Width": 8,
+          "Height": 24
+        },
+        "Confidence": 0.8906
+      },
+      {
+        "Text": "studio@pixelandco.com",
+        "Bounds": {
+          "X": 362,
+          "Y": 1696,
+          "Width": 176,
+          "Height": 15
+        },
+        "Confidence": 0.9222
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 538,
+          "Y": 1692,
+          "Width": 8,
+          "Height": 24
+        },
+        "Confidence": 0.9012
+      },
+      {
+        "Text": "pixelandco.com",
+        "Bounds": {
+          "X": 554,
+          "Y": 1696,
+          "Width": 114,
+          "Height": 15
+        },
+        "Confidence": 0.9298
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 670,
+          "Y": 1692,
+          "Width": 6,
+          "Height": 24
+        },
+        "Confidence": 0.769
+      },
+      {
+        "Text": "Bank:",
+        "Bounds": {
+          "X": 685,
+          "Y": 1696,
+          "Width": 36,
+          "Height": 12
+        },
+        "Confidence": 0.9659
+      },
+      {
+        "Text": "Barclays",
+        "Bounds": {
+          "X": 732,
+          "Y": 1696,
+          "Width": 62,
+          "Height": 15
+        },
+        "Confidence": 0.9317
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 798,
+          "Y": 1692,
+          "Width": 6,
+          "Height": 24
+        },
+        "Confidence": 0.8161
+      },
+      {
+        "Text": "Sort:",
+        "Bounds": {
+          "X": 811,
+          "Y": 1696,
+          "Width": 29,
+          "Height": 12
+        },
+        "Confidence": 0.9694
+      },
+      {
+        "Text": "20-00-00",
+        "Bounds": {
+          "X": 851,
+          "Y": 1696,
+          "Width": 64,
+          "Height": 12
+        },
+        "Confidence": 0.9328
+      },
+      {
+        "Text": "-",
+        "Bounds": {
+          "X": 920,
+          "Y": 1692,
+          "Width": 8,
+          "Height": 24
+        },
+        "Confidence": 0.8635
+      },
+      {
+        "Text": "Acc:",
+        "Bounds": {
+          "X": 931,
+          "Y": 1696,
+          "Width": 28,
+          "Height": 12
+        },
+        "Confidence": 0.9538
+      },
+      {
+        "Text": "12345678",
+        "Bounds": {
+          "X": 970,
+          "Y": 1696,
+          "Width": 71,
+          "Height": 12
+        },
+        "Confidence": 0.9684
+      }
+    ]
+  }
+]

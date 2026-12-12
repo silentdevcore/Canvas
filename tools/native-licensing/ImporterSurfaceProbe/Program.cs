@@ -1,12 +1,11 @@
 using System.Reflection;
 using System.Text.Json;
 using PVAD.FileImporter;
-using PVAD.FileImporter.ImageAnalysis;
 using PVAD.FileImporter.ImageOcr;
 using PVAD.Importer;
 
 var assemblies = new[] { typeof(PdfImporter).Assembly, typeof(IFileImporter).Assembly,
-    typeof(ImageAnalysisFileImporter).Assembly, typeof(IOcrEngine).Assembly };
+    typeof(IOcrEngine).Assembly };
 Console.WriteLine(JsonSerializer.Serialize(new
 {
     schemaVersion = 1,

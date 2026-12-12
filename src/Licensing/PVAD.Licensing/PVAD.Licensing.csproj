@@ -21,7 +21,6 @@
     <InternalsVisibleTo Include="PVAD.Licensing.Tests" />
     <InternalsVisibleTo Include="PVAD.LicenseIssuer" />
     <InternalsVisibleTo Include="PVAD.FileImporter.ImageOcr" />
-    <InternalsVisibleTo Include="PVAD.FileImporter.ImageAnalysis" />
     <InternalsVisibleTo Include="PVAD.Pdf" />
     <InternalsVisibleTo Include="PVAD.Generator" />
     <InternalsVisibleTo Include="PVAD.Importer" />

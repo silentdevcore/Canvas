@@ -22,7 +22,7 @@
     <PackageReference Include="HarfBuzzSharp" Version="14.4.0.100" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="14.4.0.100" />
     <PackageReference Include="Unicode.Bidi" Version="0.4.0" GeneratePathProperty="true" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

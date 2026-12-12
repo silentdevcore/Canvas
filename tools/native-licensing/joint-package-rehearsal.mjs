@@ -34,7 +34,6 @@ export const importerProjects = Object.freeze({
   ...projects,
   'PVAD.Importer': 'src/Importing/PVAD.Importer/PVAD.Importer.csproj',
   'PVAD.FileImporter': 'src/Importing/PVAD.FileImporter/PVAD.FileImporter.csproj',
-  'PVAD.FileImporter.ImageAnalysis': 'src/Importing/PVAD.FileImporter.ImageAnalysis/PVAD.FileImporter.ImageAnalysis.csproj',
   'PVAD.FileImporter.ImageOcr': 'src/Importing/PVAD.FileImporter.ImageOcr/PVAD.FileImporter.ImageOcr.csproj',
   'PVAD.FileImporter.ImageOcr.Worker': 'src/Importing/PVAD.FileImporter.ImageOcr.Worker/PVAD.FileImporter.ImageOcr.Worker.csproj',
 });
@@ -72,9 +71,12 @@ export function validateProjectClosure(profile = projects, roots = ['PVAD.Genera
   assert.deepEqual([...visited].sort(), Object.values(profile).map(path => resolve(root, path)).sort(), 'The selected dependency graph changed; review protection coverage before continuing.');
 }
 
-function run(command, args, options = {}) {
-  const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', timeout: 600_000, maxBuffer: 32 * 1024 * 1024, ...options });
-  if (result.error || result.status !== 0) throw new Error(`${command} failed (${result.status}):\n${result.stdout ?? ''}\n${result.stderr ?? ''}`, { cause: result.error });
+export function run(command, args, options = {}, spawn = spawnSync) {
+  const result = spawn(command, args, { cwd: root, encoding: 'utf8', timeout: 600_000, maxBuffer: 32 * 1024 * 1024, ...options });
+  if (result.error || result.signal || result.status !== 0) {
+    const failure = result.error?.code ?? result.signal ?? result.status;
+    throw new Error(`${command} failed (${failure}; exit ${result.status}):\n${result.stdout ?? ''}\n${result.stderr ?? ''}`, { cause: result.error });
+  }
   for (const line of (result.stdout ?? '').split(/\r?\n/).filter(line => !/^[\[{]/.test(line.trim()) && /warning|warnung|NPOI:/i.test(line))) console.error(line);
   return result.stdout;
 }
@@ -122,8 +124,8 @@ export function main(args) {
   const packageProjects = Object.fromEntries(Object.entries(profile).filter(([name]) => name !== workerName && name !== codeWorkerName));
   const profileProperties = includeImporter ? ['-p:PvadIncludeImporter=true', ...(includeExecution ? ['-p:PvadIncludeExecution=true'] : []), ...(includeMigrations ? ['-p:PvadIncludeMigrations=true'] : [])] : [];
   validateProjectClosure(profile, includeExecution
-    ? ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', workerName, codeWorkerName, 'PVAD.Infrastructure.Converters', ...(includeMigrations ? migrationRoots : [])]
-    : includeImporter ? ['PVAD.Generator', 'PVAD.FileImporter.ImageAnalysis', workerName] : ['PVAD.Generator']);
+    ? ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', workerName, codeWorkerName, 'PVAD.Infrastructure.Converters', ...(includeMigrations ? migrationRoots : [])]
+    : includeImporter ? ['PVAD.Generator', 'PVAD.FileImporter', 'PVAD.FileImporter.ImageOcr', workerName] : ['PVAD.Generator']);
   const { version } = checkRepository();
   const baselineTrust = sha(join(root, 'src/Licensing/PVAD.Licensing/TrustedKeys.json'));
   const beforeBuild = regularOutputs(profile);
@@ -145,7 +147,9 @@ export function main(args) {
       '-p:DebugType=None', '-p:DebugSymbols=false', '-p:EmbedAllSources=false', '-p:EnableSourceLink=false', '-p:EnableSourceControlManagerQueries=false'];
     console.error('Building the isolated original product dependency graph.');
     run('dotnet', ['build', probe, '-c', 'Release', '--artifacts-path', build, ...common, ...protectionOptions, ...profileProperties,
-      '-p:PvadOriginalBaseline=true', '-p:CopyLocalLockFileAssemblies=true', `-p:PvadLicenseTrustStorePath=${licenses.trustPath}`]);
+      '-p:PvadOriginalBaseline=true', '-p:CopyLocalLockFileAssemblies=true', `-p:PvadLicenseTrustStorePath=${licenses.trustPath}`],
+      // Cold serial builds of the full migration graph can exceed ten minutes on Intel macOS runners.
+      { timeout: includeMigrations && process.platform === 'darwin' ? 900_000 : 600_000 });
     const original = join(build, 'bin/GeneratorPackageProbe/release');
     const originalWorker = join(build, `bin/${workerName}/release`);
     const originalCodeWorker = join(build, `bin/${codeWorkerName}/release`);
@@ -407,7 +411,7 @@ export function main(args) {
       pageHashes(join(work, 'original-result'), 'code-worker.pdf', 'code-worker', 2), 'Protected CodeWorker PDF pixels differ.');
     for (const name of thirdParty) assert.equal(sha(join(protectedDirectory, name)), sha(join(original, name)));
     const supportRetention = rehearseSupportRetention({ original, protectedDirectory, modules, work, version });
-    report = { schemaVersion: 1, scope: includeMigrations ? 'native-products-and-migrations-fifty-four-assembly-graph' : includeExecution ? 'generator-importer-converter-workers-sixteen-assembly-graph' : includeImporter ? 'generator-importer-ocr-fourteen-assembly-graph' : 'generator-nine-assembly-graph', version, syntheticOnly: true,
+    report = { schemaVersion: 1, scope: includeMigrations ? 'native-products-and-migrations-fifty-three-assembly-graph' : includeExecution ? 'generator-importer-converter-workers-fifteen-assembly-graph' : includeImporter ? 'generator-importer-ocr-thirteen-assembly-graph' : 'generator-nine-assembly-graph', version, syntheticOnly: true,
       platform: process.platform, architecture: after.processArchitecture, modules, publicApi: surfaces,
       baselineChecks: before.checks.length, protectedChecks: after.checks.length,
       unprotectedRepeatVerified: true, testJitPolicy: 'inherited-runtime-settings',

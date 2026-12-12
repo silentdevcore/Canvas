@@ -205,14 +205,15 @@ test('Importer public entry closure retains separate package and platform accept
     assert.ok(importer.coveredEntryPoints.some(entry => entry.includes(name)), `Missing Trust entry inventory: ${name}`);
   for (const name of ['PvadPdfGeneratorBridge', 'PdfGeneratorBridgePipeline.SaveAsync', 'PdfDebugOverlayBuilder.Build'])
     assert.ok(importer.coveredEntryPoints.some(entry => entry.includes(name)), `Missing regeneration entry inventory: ${name}`);
-  for (const name of ['ImageAnalysisFileImporter', 'ImageToPdfConverter.ConvertAsync', 'DefaultOcrWorkerProcessRunner.RunAsync'])
+  for (const name of ['ImageToPdfConverter.ConvertAsync', 'DefaultOcrWorkerProcessRunner.RunAsync'])
     assert.ok(importer.coveredEntryPoints.some(entry => entry.includes(name)), `Missing image/OCR entry inventory: ${name}`);
   assert.equal(importer.acceptanceStatus, 'partial-release-validation-and-distribution');
   for (const name of ['complete general compatibility and fuzz validation', 'manufacturer trust and production custody', 'final contractual and third-party distribution approval', 'per-platform direct embedded-OCR phase verification'])
     assert.ok(importer.remainingAcceptance.some(entry => entry.includes(name)), `Missing remaining Importer acceptance: ${name}`);
   assert.equal(importer.verifiedAcceptance.length, 3);
-  assert.ok(importer.verifiedAcceptance.some(entry => entry.includes('all 201')));
-  assert.ok(importer.verifiedAcceptance.some(entry => entry.includes('Windows/x64, Linux/x64 and macOS/Intel')));
+  assert.ok(importer.verifiedAcceptance.some(entry => entry.includes('remaining registered license-phase entries')));
+  assert.ok(importer.verifiedAcceptance.some(entry => entry.includes('macOS/x64 after custom-image-analysis retirement')));
+  assert.ok(importer.remainingAcceptance.some(entry => entry.includes('Windows/x64 and Linux/x64 after custom-image-analysis retirement')));
   assert.ok(importer.admittedContinuations.some(entry => entry.includes('non-PDF file importers')));
   const require = createRequire(new URL('../../pvad-designer/package.json', import.meta.url));
   const { load } = require('js-yaml');
@@ -226,7 +227,7 @@ test('Importer public entry closure retains separate package and platform accept
     assert.ok(commands.includes(`FullyQualifiedName~${name}`));
   for (const project of ['PVAD.Importer.Tests', 'PVAD.FileImporter.Tests'])
     assert.ok(commands.includes(`tests/${project}/${project}.csproj`));
-  for (const project of ['PVAD.Generator.Tests', 'PVAD.Infrastructure.Pdf.Tests', 'PVAD.FileImporter.ImageAnalysis.Tests', 'PVAD.FileImporter.ImageOcr.Tests']) {
+  for (const project of ['PVAD.Generator.Tests', 'PVAD.Infrastructure.Pdf.Tests', 'PVAD.FileImporter.ImageOcr.Tests']) {
     assert.ok(workflow.on.pull_request.paths.includes(`tests/${project}/**`));
     assert.ok(commands.includes(`tests/${project}/${project}.csproj`));
   }

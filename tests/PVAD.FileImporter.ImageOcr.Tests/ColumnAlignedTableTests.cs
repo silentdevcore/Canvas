@@ -47,6 +47,16 @@ public sealed class ColumnAlignedTableTests
 
         var tables = result.Design.Pages[0].Elements.Where(e => e.Type == "table").ToList();
 
+        // Optional artifacts contain this repository fixture only, never arbitrary user input.
+        var artifacts = Environment.GetEnvironmentVariable("PVAD_OCR_TEST_ARTIFACTS");
+        if (!string.IsNullOrWhiteSpace(artifacts))
+        {
+            Directory.CreateDirectory(artifacts);
+            await File.WriteAllTextAsync(Path.Combine(artifacts, "agency-invoice-ocr.json"),
+                System.Text.Json.JsonSerializer.Serialize(new { result.OcrPages, result.Diagnostics, Tables = tables },
+                    new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+        }
+
         // Both PHASE line-item tables are reconstructed — and only those (the 2-column totals
         // summary and FROM/BILL-TO block must NOT become tables).
         Assert.Equal(2, tables.Count);

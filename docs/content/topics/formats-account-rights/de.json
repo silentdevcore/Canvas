@@ -6,20 +6,20 @@
   "source": {
     "path": "pvad-designer/src/locales/de/docs.json",
     "pointer": "/articles/import-export",
-    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+    "sha256": "1fe7f763e10a6564c171cf0dc0bf569ade4a0279af16b579c39129a1da0ead8d"
   },
   "handbook": {
     "summary": "Import erstellt bearbeitbare Inhalte; Export erzeugt eine Ausgabe. Eine Projektdatei dient dem erneuten Bearbeiten.",
     "parts": [
       {
         "title": "Konto, Rolle und Verfügbarkeit",
-        "body": "Kontorechte, deine zugewiesene Rolle, die bereitgestellte Funktion und gegebenenfalls die native Produktlizenz werden getrennt geprüft. Eine Formatliste oder Anleitung schaltet keine Aktion frei.",
-        "instructions": "Privatkonten dürfen grundsätzlich Dokumente erstellen, bearbeiten und drucken, Vorlagen erstellen, versionieren und veröffentlichen sowie eigenen Code und API-/Servicekontenfunktionen nutzen. Die passende Rollenberechtigung bleibt erforderlich.\nFirmenrechte gelten im Organisationskontext; persönliche Lizenzen gehören dem Privatnutzer. Prüfe bei Firmen den aktiven Arbeitsbereich und die zugewiesene Rolle.\nEine höhere Rolle hebt keine Kontosperre auf. Auch ein Firmenkonto erhält keine pauschale Migrationsfreigabe; diese wird gesondert für Fähigkeit und Anbieter geprüft.\nErlaubt bedeutet nicht implementiert: HTML/XML-Import ist in der Kontopolitik erlaubt, aber noch nicht als Importfunktion umgesetzt. Nutze nur die tatsächlich angebotenen Aktionen."
+        "body": "Kontorechte, deine zugewiesene Rolle, die bereitgestellte Funktion und gegebenenfalls die native Produktlizenz werden getrennt geprüft. Eine Formatliste oder Anleitung schaltet keine Aktion frei.\nDie eigene Bildanalyse wurde entfernt. Bild einfügen und Tesseract OCR bleiben verfügbar; der bisherige Endpunkt import-image-analysis antwortet mit HTTP 410.",
+        "instructions": "Privatkonten dürfen grundsätzlich Dokumente erstellen, bearbeiten und drucken, Vorlagen erstellen, versionieren und veröffentlichen sowie eigenen Code und API-/Servicekontenfunktionen nutzen. Die passende Rollenberechtigung bleibt erforderlich.\nFirmenrechte gelten im Organisationskontext; persönliche Lizenzen gehören dem Privatnutzer. Prüfe bei Firmen den aktiven Arbeitsbereich und die zugewiesene Rolle.\nEine höhere Rolle hebt keine Kontosperre auf. Auch ein Firmenkonto erhält keine pauschale Migrationsfreigabe; diese wird gesondert für Fähigkeit und Anbieter geprüft.\nErlaubt bedeutet nicht implementiert: HTML/XML-Import ist in der Kontopolitik erlaubt, aber noch nicht als Importfunktion umgesetzt. Nutze nur die tatsächlich angebotenen Aktionen.\nErsetze die bisherige Bildanalyse-API bzw. das SDK durch import-image / ImageFileImporter für das vollständige Bild oder convert-image-to-pdf / ImageToPdfConverter für OCR und bearbeitbare Rekonstruktion. Bereits importierte Dokumente behalten ihre normalen Text-, Form- und Bildelemente. Native Importer-Lizenz und Kontoberechtigungen bleiben erforderlich."
       },
       {
         "title": "Import- und Exportrechte prüfen",
         "body": "Die folgenden Regeln beschreiben die kostenlose Kontopolitik. Sie sind keine vollständige Liste implementierter Renderer oder eine Garantie identischer Formattreue.",
-        "instructions": "Privat erlaubt: Import von DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX und Markdown. PDF-, SVG- und Bildimport sowie Bildanalyse/OCR sind für Privatkonten gesperrt.\nPrivat erlaubt: PDF-, DOCX-, ODT- und XLSX-Export. PPTX, HTML, XML, Markdown, CSV, TSV, SVG sowie PNG/JPEG/TIFF sind als Privat-Export gesperrt.\nJSON-Export und bestimmte Lese-/Prüfaktionen für PDF-Vertrauen, Signaturen, Schwärzung, Konformität und E-Rechnungen sind für Privatkonten noch unentschieden. Daraus entsteht keine Freigabe.\nXLS-Import und XLS-Export bleiben für beide Kontotypen zurückgestellt. Eine technische Verarbeitungskomponente oder eine alte Formatliste ändert diese Entscheidung nicht."
+        "instructions": "Privat erlaubt: Import von DOC, DOCX, XLSX, CSV, TSV, ODT, PPTX und Markdown. PDF-, SVG- und Bildimport sowie OCR sind für Privatkonten gesperrt.\nPrivat erlaubt: PDF-, DOCX-, ODT- und XLSX-Export. PPTX, HTML, XML, Markdown, CSV, TSV, SVG sowie PNG/JPEG/TIFF sind als Privat-Export gesperrt.\nJSON-Export und bestimmte Lese-/Prüfaktionen für PDF-Vertrauen, Signaturen, Schwärzung, Konformität und E-Rechnungen sind für Privatkonten noch unentschieden. Daraus entsteht keine Freigabe.\nXLS-Import und XLS-Export bleiben für beide Kontotypen zurückgestellt. Eine technische Verarbeitungskomponente oder eine alte Formatliste ändert diese Entscheidung nicht."
       },
       {
         "title": "Projekt und Ausgabe trennen",

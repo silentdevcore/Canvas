@@ -233,7 +233,7 @@ tenant isolation and application permissions still apply independently.
 | PDF creation and public serialization | `pdf` |
 | DOCX generation and native Word signing | `word` |
 | Workbook authoring, calculation and IO | `spreadsheet` |
-| Document import, PDF editing/Trust, image analysis and OCR | `importer` |
+| Document import, PDF editing/Trust, image insertion and OCR | `importer` |
 | HTML, Markdown, CSV, XML, SVG, ODT and image-format exports | `converter` |
 | PDF Code migration | `migration.pdf.code` plus canonical provider |
 | PDF Viewer migration | `migration.pdf.viewer` plus canonical provider |

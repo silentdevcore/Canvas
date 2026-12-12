@@ -65,15 +65,17 @@ protected WebApi/friend-reference graph also passes its HTTP/worker checks;
 its synthetic principal and in-memory database do not establish a real-browser
 or PostgreSQL production deployment.
 
-The compiled Importer inventory has 201 protected processing entries and 363
-public types. Full missing/incorrect/valid phase coverage, including embedded
+The current Importer inventory has 162 protected processing entries and 335
+public types after custom image-analysis retirement. Full missing/incorrect/valid phase coverage, including embedded
 native OCR, is verified on macOS/x64. The Linux and Windows surface probes
 explicitly leave the embedded-OCR positive phase pending; their successful
 package/worker OCR execution is a separate test, not a reason to relabel those
 individual entry checks as executed.
 
-General compatibility CI is not green: image-analysis quality/overlay/snapshot
-failures are tracked separately and are not waived by licensing checks. Complete
+The custom image-analysis importer has been removed; see the
+[retirement and migration guide](guides/PVAD.Image-Analysis-Retirement.md).
+Remaining OCR compatibility and current platform/package checks must be rerun;
+retirement alone is not a green CI result. Complete
 CI, visual/fuzz campaigns, manufacturer trust, final EULA/notice review, native
 asset provenance and distribution approvals remain release gates. No package
 publisher, private-key custody or production configuration is approved here.
@@ -88,7 +90,7 @@ internet call, activation bypass, or production signing-key generation.
 
 **Breaking behavior:** with the empty source trust register, ordinary builds
 cannot create/export PDFs, generate/sign DOCX, process spreadsheets, export
-Converter formats, or run licensed imports/image analysis/OCR until
+Converter formats, or run licensed imports/OCR until
 manufacturer trust is provisioned and the respective native product grant is loaded. Development tests
 use isolated synthetic builds, not a runtime exemption or an embedded trial key.
 
@@ -553,11 +555,10 @@ for the actual run results and remaining acceptance boundaries.
 ### Complete Public Importer API Contract
 
 The [reviewed public surface](../product-metadata/native-importer-public-surface.v1.json)
-covers `PVAD.Importer`, `PVAD.FileImporter`, `PVAD.FileImporter.ImageAnalysis` and
-`PVAD.FileImporter.ImageOcr`: 363 exported types and 5,087 declared public members.
-Eighty-one processing types expose 201 protected entries, including the signing-key
-constructor. The remaining types are 236 models, 25 utilities and 21 interface
-contracts. A contract declaration is not a right to call an implementation:
+covers the three remaining assemblies `PVAD.Importer`, `PVAD.FileImporter` and
+`PVAD.FileImporter.ImageOcr`: 335 exported types and 162 protected entries,
+including the signing-key constructor. The retired custom image-analysis assembly
+is no longer in the graph. A contract declaration is not a right to call an implementation:
 built-in methods and delegated interface calls still require native admission.
 
 The compiled contract checks members, base types, implemented interfaces and
@@ -840,9 +841,15 @@ is still open. See the
 [regeneration milestone](../checklists/PVAD.Native-Library-Licensing-And-Protection.md#native-importer-regeneration-and-debug-milestone)
 for direct, reentrant, API, compatibility, and cleanup evidence.
 
-## Image Analysis And OCR
+<a id="image-analysis-and-ocr"></a>
 
-Load an issued native Importer license before image analysis or OCR:
+## Image OCR
+
+The custom image-analysis library has been removed. Historical milestones below
+describe its former coverage; current behavior is in the
+[retirement guide](guides/PVAD.Image-Analysis-Retirement.md).
+
+Load an issued native Importer license before OCR:
 
 ```csharp
 using PVAD.Licensing;
@@ -918,7 +925,7 @@ for exact validation evidence and remaining work.
 
 An operation that passed admission can finish its supported internal work after
 license expiry or renewal. This does not authorize another public operation.
-The currently integrated paths are image analysis, in-process OCR conversion,
+The currently integrated paths are in-process OCR conversion,
 built-in embedded/isolated-engine continuations within that conversion, the
 API's built-in OCR PDF completion, typed PDF loading, full/incremental PDF
 saving with their built-in validation, PDF-to-Designer scene/DTO mapping, page
@@ -1521,7 +1528,7 @@ processing APIs from silently inheriting this status without review and tests.
 | PDF | Native generation, byte/stream/file output, mapper rendering |
 | Word | Facade, both direct Word export overloads, and DOCX signing service |
 | Spreadsheet | Builder/retained-handle mutations, calculation, XLSX/XLS/CSV/TSV IO, data operations, and design conversion |
-| Importer | All 201 classified public processing entries guarded, including built-in imports, PDF parse/save/edit/Trust, regeneration, image analysis and OCR; individual platform phase limits and overall release gates remain explicit |
+| Importer | All 162 remaining classified public processing entries guarded, including built-in imports, PDF parse/save/edit/Trust, regeneration and OCR; individual platform phase limits and overall release gates remain explicit |
 | Converter | Each direct exporter/converter implementation |
 | PDF Code migration | Every canonical PDF code provider |
 | PDF Viewer migration | Every canonical PDF viewer provider |

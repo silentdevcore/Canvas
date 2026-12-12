@@ -8,10 +8,10 @@ import { migrationProjects } from './joint-package-rehearsal.mjs';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 function sample() {
   return { schemaVersion: 1, platform: 'linux', architecture: 'Arm64',
-    scope: 'native-products-and-migrations-fifty-four-assembly-graph',
-    modules: Object.keys(migrationProjects).map(name => name + '.dll'), independentPackageReferences: 52,
+    scope: 'native-products-and-migrations-fifty-three-assembly-graph',
+    modules: Object.keys(migrationProjects).map(name => name + '.dll'), independentPackageReferences: 51,
     singleProductProducts: ['converter', 'importer', 'pdf', 'spreadsheet', 'word'], singleProductChecks: 67,
-    unlicensedMetadataAssemblies: 54, unlicensedCoreDtoTypes: ['PVAD.Core.Contracts.DesignExportDto'], unlicensedContractChecks: 2,
+    unlicensedMetadataAssemblies: 53, unlicensedCoreDtoTypes: ['PVAD.Core.Contracts.DesignExportDto'], unlicensedContractChecks: 2,
     syntheticOnly: true, pdfPixelsEqual: true, jsonWordSpreadsheetEqual: true, nativeOcrExecuted: true,
     unprotectedRepeatVerified: true, testJitPolicy: 'inherited-runtime-settings',
     codeWorkerExecuted: true, codeWorkerPdfPixelsEqual: true, migrationProviderComparisonPassed: true,
@@ -29,10 +29,14 @@ test('signed admission jobs install Unix OCR dependencies before executing nativ
   const firstProbe = job.steps.findIndex(step => step.run === 'node tools/native-licensing/with-test-license.mjs pdf');
   const inventory = job.steps.findIndex(step => step.run === 'node --test tools/native-licensing/*.test.mjs');
   for (const [os, library] of [['Linux', 'liblept.so.5'], ['macOS', 'libleptonica.dylib']]) {
-    const index = job.steps.findIndex(step => step.if === `runner.os == '${os}'` && step.run?.includes(library));
+    const index = job.steps.findIndex(step => step.if === `runner.os == '${os}'` && (step.run?.includes(library) || (os === 'macOS' && step.run?.includes('prepare-macos-runtime.mjs'))));
     assert.ok(index > inventory && inventory >= 0 && index < firstProbe, os);
-    assert.ok(job.steps[index].run.includes('ln -s'));
-    assert.ok(!job.steps[index].run.includes('ln -sf'), 'Existing runtime files must not be overwritten.');
+    if (os === 'Linux') {
+      assert.ok(job.steps[index].run.includes('ln -s'));
+      assert.ok(!job.steps[index].run.includes('ln -sf'), 'Existing runtime files must not be overwritten.');
+    } else {
+      assert.ok(job.steps[index].run.includes('prepare-macos-runtime.mjs'));
+    }
   }
   const probe = read('./ImporterEngineProbe/ImporterEngineProbe.csproj');
   assert.ok(probe.includes('SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.2"'));
@@ -75,6 +79,29 @@ test('runtime aliases retain the reviewed Linux architecture mapping and Windows
   const mac = runtimeLibraries('darwin', 'x64', name => '/opt/' + name);
   assert.equal(mac.length, 2); assert.ok(mac.every(([path]) => path.startsWith('x64/')));
   assert.deepEqual(mac.map(([, path]) => path), ['/opt/leptonica/lib/libleptonica.dylib', '/opt/tesseract/lib/libtesseract.dylib']);
+  const isolated = runtimeLibraries('darwin', 'x64', () => { throw new Error('Homebrew must not run'); }, '/tmp/pvad-native');
+  assert.deepEqual(isolated.map(([, path]) => path), ['/tmp/pvad-native/lib/libleptonica.dylib', '/tmp/pvad-native/lib/libtesseract.dylib']);
+  assert.throws(() => runtimeLibraries('darwin', 'x64', () => '/opt', 'relative/path'), /must be absolute/);
+});
+
+test('Intel macOS jobs use identical pinned binary tools without a Homebrew source build', () => {
+  const require = createRequire(new URL('../../pvad-designer/package.json', import.meta.url));
+  const workflow = require('js-yaml').load(read('../../.github/workflows/native-library-licensing.yml'));
+  const settings = [];
+  for (const name of ['licensing', 'platform-package-protection']) {
+    const job = workflow.jobs[name];
+    const install = job.steps.find(step => step.id === 'macos-native');
+    assert.equal(install.if, "runner.os == 'macOS'");
+    assert.equal(install.uses, 'mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39');
+    assert.equal(install.with['micromamba-version'], '2.10.0-0');
+    assert.equal(install.with['post-cleanup'], 'all');
+    for (const spec of ['tesseract=5.5.2=h5479c25_0', 'leptonica=1.87.0=h2f7ad99_1', 'poppler=26.12.0=h59e2a42_2'])
+      assert.ok(install.with['create-args'].includes(spec));
+    assert.ok(!job.steps.some(step => step.run?.includes('brew install')));
+    assert.ok(job.steps.some(step => step.env?.PVAD_MACOS_RUNTIME_PREFIX === '${{ steps.macos-native.outputs.environment-path }}'));
+    settings.push(install.with);
+  }
+  assert.deepEqual(settings[0], settings[1]);
 });
 
 test('the platform wrapper owns only temporary native aliases and never edits source trust or production paths', () => {

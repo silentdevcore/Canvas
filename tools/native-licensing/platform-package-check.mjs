@@ -10,7 +10,7 @@ import { main as rehearse, migrationProjects } from './joint-package-rehearsal.m
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const controlledEnvironment = ['PVAD_PACKAGE_REQUIRE_NATIVE_OCR', 'PVAD_PACKAGE_OCR_NATIVE_PATH', 'PVAD_PACKAGE_OCR_TESSDATA_PATH', 'LD_LIBRARY_PATH'];
 
-export function runtimeLibraries(platform, architecture, brewPrefix) {
+export function runtimeLibraries(platform, architecture, brewPrefix, macosPrefix) {
   assert.ok(['x64', 'arm64'].includes(architecture), 'Unreviewed native runtime architecture.');
   if (platform === 'win32') {
     assert.equal(architecture, 'x64', 'Windows ARM64 OCR is not a reviewed runtime.');
@@ -22,20 +22,22 @@ export function runtimeLibraries(platform, architecture, brewPrefix) {
       ['x64/libtesseract50.so', posix.join(directory, 'libtesseract.so.5')], ['libdl.so', posix.join(directory, 'libdl.so.2')]];
   }
   assert.equal(platform, 'darwin', 'Unreviewed operating system.');
-  return [['x64/libleptonica-1.82.0.dylib', posix.join(brewPrefix('leptonica'), 'lib/libleptonica.dylib')],
-    ['x64/libtesseract50.dylib', posix.join(brewPrefix('tesseract'), 'lib/libtesseract.dylib')]];
+  if (macosPrefix !== undefined) assert.ok(posix.isAbsolute(macosPrefix), 'macOS runtime prefix must be absolute.');
+  const prefix = name => macosPrefix ?? brewPrefix(name);
+  return [['x64/libleptonica-1.82.0.dylib', posix.join(prefix('leptonica'), 'lib/libleptonica.dylib')],
+    ['x64/libtesseract50.dylib', posix.join(prefix('tesseract'), 'lib/libtesseract.dylib')]];
 }
 
 export function validatePlatformResult(report, platform) {
   assert.equal(report.schemaVersion, 1);
   assert.equal(report.platform, platform);
-  assert.equal(report.scope, 'native-products-and-migrations-fifty-four-assembly-graph');
-  assert.equal(report.modules.length, 54);
+  assert.equal(report.scope, 'native-products-and-migrations-fifty-three-assembly-graph');
+  assert.equal(report.modules.length, 53);
   assert.deepEqual([...report.modules].sort(), Object.keys(migrationProjects).map(name => name + '.dll').sort());
-  assert.equal(report.independentPackageReferences, 52);
+  assert.equal(report.independentPackageReferences, 51);
   assert.deepEqual(report.singleProductProducts, ['converter', 'importer', 'pdf', 'spreadsheet', 'word']);
   assert.equal(report.singleProductChecks, 67);
-  assert.equal(report.unlicensedMetadataAssemblies, 54);
+  assert.equal(report.unlicensedMetadataAssemblies, 53);
   assert.ok(Array.isArray(report.unlicensedCoreDtoTypes) && report.unlicensedCoreDtoTypes.length > 0);
   assert.equal(new Set(report.unlicensedCoreDtoTypes).size, report.unlicensedCoreDtoTypes.length);
   assert.ok(report.unlicensedCoreDtoTypes.every(type => type.startsWith('PVAD.Core.Contracts.')));
@@ -64,7 +66,7 @@ export function main(args) {
       assert.equal(result.status, 0, 'The reviewed OCR runtime must be installed.');
       return result.stdout.trim();
     };
-    const libraries = runtimeLibraries(process.platform, process.arch, prefix);
+    const libraries = runtimeLibraries(process.platform, process.arch, prefix, process.env.PVAD_MACOS_RUNTIME_PREFIX);
     for (const [name, source] of libraries) {
       assert.ok(existsSync(source), 'A required native OCR runtime is unavailable.');
       const target = join(native, name); mkdirSync(dirname(target), { recursive: true }); symlinkSync(source, target);

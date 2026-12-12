@@ -12,7 +12,7 @@ const require = createRequire(join(root, 'pvad-designer/package.json'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export const projects = [
   'PVAD.Licensing.Tests', 'PVAD.Generator.Tests', 'PVAD.Infrastructure.Pdf.Tests',
-  'PVAD.Importer.Tests', 'PVAD.FileImporter.Tests', 'PVAD.FileImporter.ImageAnalysis.Tests',
+  'PVAD.Importer.Tests', 'PVAD.FileImporter.Tests',
   'PVAD.FileImporter.ImageOcr.Tests', 'PVAD.Infrastructure.Converters.Tests',
   'PVAD.Infrastructure.Word.Tests', 'PVAD.Infrastructure.Spreadsheet.Tests',
 ];

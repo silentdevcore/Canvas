@@ -37,7 +37,7 @@ test('all 29 allocated guides are published exactly once in all six languages wi
       }
     }
     assert.equal(document.querySelectorAll('[data-handbook-topic]').length, 29);
-    assert.equal(steps, 58);
+    assert.equal(steps, 59); // Includes the image-analysis retirement/migration instruction.
     mountHandbookGuides(document, manifest, sources, `?lang=${locale}`);
     assert.equal(document.querySelectorAll('[data-handbook-topic]').length, 29);
     assert.ok([...document.querySelectorAll('section > p')].every(node => node.textContent === 'Existing content'));

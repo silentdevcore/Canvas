@@ -78,7 +78,7 @@ public sealed class PvadAccountCapabilityMiddleware(RequestDelegate next)
                 return "migration.pdf.code";
         }
         if (value.EndsWith("/convert-image-to-pdf")) return "image.ocr";
-        if (value.EndsWith("/import-image-analysis")) return "image.analysis";
+        if (value.EndsWith("/import-image-analysis")) return "import.image"; // Retired route: existing image-import access is still required.
         if (value.EndsWith("/debug-pdf-engine")) return "import.pdf";
         var marker = value.LastIndexOf("/import-", StringComparison.Ordinal);
         if (marker >= 0)

@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/fr/docs.json",
     "pointer": "/articles/document-ops",
-    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+    "sha256": "a7f5dce528bd4ec2c0831cb806b2e3e8b3ad028d042eff759893379cb067f481"
   },
   "handbook": {
     "summary": "Modifiez le contenu ou appliquez une opération adaptée au format et à vos droits.",

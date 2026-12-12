@@ -1,0 +1,12 @@
+{
+  "id": "portable-importer-generator-test-contracts",
+  "impact": "none",
+  "components": [
+    "importer",
+    "generator"
+  ],
+  "category": "fixed",
+  "summary": "Stabilize importer, synthetic timestamp and PDF/A compatibility tests and Intel macOS native validation timing.",
+  "breaking": false,
+  "reason": "Test-only runtime dependencies, fixture provenance and culture, fixed whole/fractional TSA instants, pinned macOS tools, and bounded CI timing with accurate process diagnostics; shipped processing code, pinned PDF hashes and approved validation evidence remain unchanged."
+}

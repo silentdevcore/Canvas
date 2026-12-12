@@ -267,7 +267,7 @@ const DocumentationReference: React.FC<{ id: DocArticleId }> = ({ id }) => {
                     ['.odt',  'OpenDocument Text',      'Paragraphs and headings with style resolution; draw:frame images extracted as base64'],
                     ['.svg',  'SVG',                    'Dedicated SVG importer maps vector-oriented content into editable PVADE elements where possible'],
                     ['.pptx', 'PowerPoint',             'Slides become PVADE pages; text, images, and shapes are mapped into editable elements'],
-                    ['.png / .jpg / .jpeg / .gif / .webp / .bmp / .tiff', 'Raster image', 'Direct image import creates a single-page design; ImageAnalysis/OCR paths can reconstruct editable text, shapes, and diagnostics'],
+                    ['.png / .jpg / .jpeg / .gif / .webp / .bmp / .tiff', 'Raster image', 'Direct image import creates a single-page design; Tesseract OCR can reconstruct editable text, shapes, and diagnostics'],
                   ] as [string,string,string][]).map(([ext, fmt, note]) => (
                     <tr key={ext}>
                       <td><code className="docs-inline-code">{ext}</code></td>
@@ -803,7 +803,7 @@ var output = System.Text.Json.JsonSerializer.Serialize(design, options);`}</Code
                 { method: 'POST', path: '/api/pvad/document/import-image',      desc: 'Import raster image (PNG, JPG, GIF, WebP, BMP, TIFF) → DesignExportDto. Creates a single-page design with the image filling the page.' },
                 { method: 'POST', path: '/api/pvad/document/import-svg',        desc: 'Import SVG → DesignExportDto. Multipart file upload.' },
                 { method: 'POST', path: '/api/pvad/document/import-pptx',       desc: 'Import PowerPoint .pptx → DesignExportDto. Multipart file upload.' },
-                { method: 'POST', path: '/api/pvad/document/import-image-analysis', desc: 'Import raster image through the deterministic image-analysis pipeline → DesignExportDto plus optional diagnostics.' },
+                { method: 'POST', path: '/api/pvad/document/import-image-analysis', desc: 'Retired: HTTP 410. Use import-image for image insertion or convert-image-to-pdf for Tesseract OCR.' },
                 { method: 'GET',  path: '/api/pvad/migration/frameworks',       desc: 'List supported PDF code migration frameworks and their status.' },
                 { method: 'POST', path: '/api/pvad/migration/convert',          desc: 'Convert vendor PDF-generation C# source to PVAD PDF C# with diagnostics.' },
                 { method: 'POST', path: '/api/pvad/migration/report-to-design', desc: 'Convert XtraReport/REPX/RDL/RPX style report sources to editable DesignExportDto.' },

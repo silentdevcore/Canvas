@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using PVAD.Core.Contracts;
 using PVAD.FileImporter;
-using PVAD.FileImporter.ImageAnalysis;
 using PVAD.FileImporter.ImageOcr;
 using PVAD.Importer;
 using PVAD.Importer.Generation;
@@ -84,11 +83,6 @@ internal static class ImporterPackageChecks
         using (var canvas = new SKCanvas(bitmap)) { canvas.Clear(SKColors.White); using var paint = new SKPaint { Color = SKColors.DarkBlue }; canvas.DrawRect(20, 20, 40, 20, paint); }
         using var image = SKImage.FromBitmap(bitmap);
         using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
-        using var imageStream = new MemoryStream(encoded.ToArray());
-        var analyzed = await new ImageAnalysisFileImporter().ImportWithAnalysisAsync(imageStream, "Synthetic analysis", options: new ImageAnalysisOptions { IncludeDebugOverlay = true });
-        Check(imageStream.CanRead && analyzed.Design.Pages.Count == 1 && analyzed.DebugOverlayPng is { Length: > 8 }, "image-analysis-native-and-overlay", checks);
-        projections["analysis"] = Projection(analyzed.Design);
-
         var workerPath = Environment.GetEnvironmentVariable("PVAD_PACKAGE_OCR_WORKER_PATH")!;
         var workerDirectory = Path.GetDirectoryName(workerPath)!;
         var scratch = Path.Combine(args[4], "ocr-tests"); Directory.CreateDirectory(scratch);

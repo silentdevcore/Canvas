@@ -140,9 +140,6 @@ export function useTemplateLoader() {
     pageWidthPt?: number,
     pageHeightPt?: number,
     options: {
-      includeImageAnalysisDiagnostics?: boolean;
-      includeImageAnalysisDebugOverlay?: boolean;
-      includeImageAnalysisFallbackLayer?: boolean;
       imageOcrLanguages?: string;
       includeImageOcrBackgroundImage?: boolean;
       includeImageOcrDiagnostics?: boolean;
@@ -154,37 +151,15 @@ export function useTemplateLoader() {
     } = {},
   ): Promise<void> => {
     const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-    const capability = formatId === 'image-analysis' ? 'image.analysis'
-      : formatId === 'image-ocr' ? 'image.ocr' : formatCapability('import', ext);
+    if (formatId === 'image-analysis') throw new Error('The custom image-analysis importer has been removed. Choose image OCR instead.');
+    const capability = formatId === 'image-ocr' ? 'image.ocr' : formatCapability('import', ext);
     if (!hasAccountCapability(auth?.user, capability))
       throw new Error('This import format is not included in your account rights.');
     const imageExts = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'tiff', 'tif'];
     let design: any;
-    let imageAnalysisMeta: any = null;
     let imageOcrMeta: any = null;
     let markdownImportMeta: any = null;
-    if (formatId === 'image-analysis') {
-      const result: any = await ExportService.importImageAnalysis(
-        file,
-        pageWidthPt,
-        pageHeightPt,
-        {
-          includeDiagnostics: options.includeImageAnalysisDiagnostics,
-          includeDebugOverlay: options.includeImageAnalysisDebugOverlay,
-          includeFallbackImageLayer: options.includeImageAnalysisFallbackLayer,
-        },
-      );
-      if (result?.design) {
-        design = result.design;
-        imageAnalysisMeta = {
-          diagnostics: result.diagnostics,
-          debugOverlay: result.debugOverlay,
-        };
-      } else {
-        design = result;
-      }
-    }
-    else if (formatId === 'image-ocr') {
+    if (formatId === 'image-ocr') {
       const result: any = await ExportService.importImageOcr(
         file,
         pageWidthPt,
@@ -232,31 +207,9 @@ export function useTemplateLoader() {
     else throw new Error(`Unsupported file type: .${ext}`);
 
     const pages = design.pages ?? [{ id: 'page-1', elements: [] }];
-    const pagesWithDebugOverlay = imageAnalysisMeta?.debugOverlay && design.pageSettings?.width && design.pageSettings?.height
-      ? [
-          ...pages,
-          {
-            id: 'image-analysis-debug-overlay',
-            elements: [
-              {
-                id: `image-analysis-debug-overlay-${Date.now()}`,
-                type: 'image',
-                x: 0,
-                y: 0,
-                width: design.pageSettings.width,
-                height: design.pageSettings.height,
-                content: imageAnalysisMeta.debugOverlay,
-                fitMode: 'fill',
-                locked: true,
-                style: { imageAnalysisType: 'debug-overlay' },
-              },
-            ],
-          },
-        ]
-      : pages;
     const pagesWithOcrDebugOverlay = imageOcrMeta?.debugOverlay && design.pageSettings?.width && design.pageSettings?.height
       ? [
-          ...pagesWithDebugOverlay,
+          ...pages,
           {
             id: 'image-ocr-debug-overlay',
             elements: [
@@ -275,7 +228,7 @@ export function useTemplateLoader() {
             ],
           },
         ]
-      : pagesWithDebugOverlay;
+      : pages;
 
     setCurrentTemplate({
       id: design.id ?? `import-${Date.now()}`,
@@ -286,7 +239,6 @@ export function useTemplateLoader() {
       sharedElements: design.sharedElements ?? [],
       sharedLayerTree: design.sharedLayerTree,
       data: {
-        ...(imageAnalysisMeta ? { imageAnalysis: imageAnalysisMeta } : {}),
         ...(imageOcrMeta ? { imageOcr: imageOcrMeta } : {}),
         ...(markdownImportMeta ? { markdownImport: markdownImportMeta } : {}),
       },

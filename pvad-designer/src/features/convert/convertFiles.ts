@@ -14,7 +14,7 @@ const EXTENSIONS: Record<string, ConvertKind> = {
 };
 
 export const CONVERTIBLE_ACCEPT = '.docx,.doc,.odt,.pptx,.md,.markdown,.svg,.png,.jpg,.jpeg,.gif,.webp,.bmp,.tiff,.tif,.pdf,.xlsx,.xls,.ods,.csv';
-/** Images OCR and image analysis accept (no GIF). */
+/** Image OCR accepts these formats (no GIF). */
 const OCR_IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'webp', 'bmp', 'tiff', 'tif']);
 const ANALYSIS_IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg']);
 

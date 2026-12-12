@@ -8,7 +8,7 @@
         {
           "type": "PVAD.Importer.Analysis.BarcodeDetection",
           "category": "model",
-        "surfaceHash": "d2905ef2b36f29df5d3dcced0a6d89ffca782d5bf3bd552b70900de648a19e79",
+          "surfaceHash": "d2905ef2b36f29df5d3dcced0a6d89ffca782d5bf3bd552b70900de648a19e79",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -123,7 +123,7 @@
         {
           "type": "PVAD.Importer.Analysis.PrimitiveGraphicsStateSnapshot",
           "category": "model",
-        "surfaceHash": "17a29f220cd27233461f3fef8b442cd0b7efb937e3f4b1f6d097c1ff7359efcf",
+          "surfaceHash": "17a29f220cd27233461f3fef8b442cd0b7efb937e3f4b1f6d097c1ff7359efcf",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -159,7 +159,7 @@
         {
           "type": "PVAD.Importer.Analysis.PrimitiveLayer",
           "category": "model",
-        "surfaceHash": "6efd23c885a77cde316834a126971995ecf32a9efda90547d5668e2df43139fb",
+          "surfaceHash": "6efd23c885a77cde316834a126971995ecf32a9efda90547d5668e2df43139fb",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -213,7 +213,7 @@
         {
           "type": "PVAD.Importer.Analysis.ReadingColumn",
           "category": "model",
-        "surfaceHash": "c71396758fa0103fc0e934bb4d33263baa2b539f1655ecb89622731bef828cce",
+          "surfaceHash": "c71396758fa0103fc0e934bb4d33263baa2b539f1655ecb89622731bef828cce",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -222,7 +222,7 @@
         {
           "type": "PVAD.Importer.Analysis.ReadingLine",
           "category": "model",
-        "surfaceHash": "0ab6e710d3c6e88f8d7c61748fe2bd3c24c684817a72abb204290ce0ce032764",
+          "surfaceHash": "0ab6e710d3c6e88f8d7c61748fe2bd3c24c684817a72abb204290ce0ce032764",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -256,7 +256,7 @@
         {
           "type": "PVAD.Importer.Analysis.ReadingParagraph",
           "category": "model",
-        "surfaceHash": "1d44d4148a8dd1dfc3b553e77030ef5c7a49c02d797419e742281d2f17c70dd5",
+          "surfaceHash": "1d44d4148a8dd1dfc3b553e77030ef5c7a49c02d797419e742281d2f17c70dd5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -265,7 +265,7 @@
         {
           "type": "PVAD.Importer.Analysis.ReconstructedWord",
           "category": "model",
-        "surfaceHash": "b3e37b8c8e41efd644db1274978e0af75de17ac1640e68699e8077e00f08e8f0",
+          "surfaceHash": "b3e37b8c8e41efd644db1274978e0af75de17ac1640e68699e8077e00f08e8f0",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -274,7 +274,7 @@
         {
           "type": "PVAD.Importer.Analysis.ResolvedXObject",
           "category": "model",
-        "surfaceHash": "c1851bd6ed352a6519194ced342581d0041506523219f1fc53d08f30413008aa",
+          "surfaceHash": "c1851bd6ed352a6519194ced342581d0041506523219f1fc53d08f30413008aa",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -351,7 +351,7 @@
         {
           "type": "PVAD.Importer.Analysis.VisualGroup",
           "category": "model",
-        "surfaceHash": "27cce0c8475ef31a01405b74ce4806332cc35c91c5980e31e3b90cf5cff99828",
+          "surfaceHash": "27cce0c8475ef31a01405b74ce4806332cc35c91c5980e31e3b90cf5cff99828",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -375,7 +375,7 @@
         {
           "type": "PVAD.Importer.Color.PdfColorRewriteResult",
           "category": "model",
-        "surfaceHash": "6b88e913127afce6d98dde29fe10c4afbd1102427f36e06121d7e42669a13fd1",
+          "surfaceHash": "6b88e913127afce6d98dde29fe10c4afbd1102427f36e06121d7e42669a13fd1",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -420,7 +420,7 @@
         {
           "type": "PVAD.Importer.Color.PdfResolvedColorSpace",
           "category": "model",
-        "surfaceHash": "fca59b2155c52da6dae14e4dbb8c20a4091e06369ae505070ef4842694b0e39f",
+          "surfaceHash": "fca59b2155c52da6dae14e4dbb8c20a4091e06369ae505070ef4842694b0e39f",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -443,7 +443,7 @@
         {
           "type": "PVAD.Importer.Content.PdfContentCommand",
           "category": "model",
-        "surfaceHash": "850c2b928b01fe22f40acf2bae9c7f698e95793779c12113d7212d702352c60d",
+          "surfaceHash": "850c2b928b01fe22f40acf2bae9c7f698e95793779c12113d7212d702352c60d",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -488,7 +488,7 @@
         {
           "type": "PVAD.Importer.Content.PdfOperatorDescriptor",
           "category": "model",
-        "surfaceHash": "75808097fa61c4896d4235a968eaa35bdb965c1a18cdf3c723392ac2eee16bde",
+          "surfaceHash": "75808097fa61c4896d4235a968eaa35bdb965c1a18cdf3c723392ac2eee16bde",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -521,7 +521,7 @@
         {
           "type": "PVAD.Importer.Debugging.PdfDebugOverlayItem",
           "category": "model",
-        "surfaceHash": "babbd50e690573806174f9c233d03feb63b04ed8be9d99fe46596bea3095e016",
+          "surfaceHash": "babbd50e690573806174f9c233d03feb63b04ed8be9d99fe46596bea3095e016",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -641,7 +641,7 @@
         {
           "type": "PVAD.Importer.EInvoicing.PdfEInvoiceAttachmentOptions",
           "category": "model",
-        "surfaceHash": "2f58a88bc70d201103bc0b0bba6424b8331f697693081b361d115eceaa0ccc9e",
+          "surfaceHash": "2f58a88bc70d201103bc0b0bba6424b8331f697693081b361d115eceaa0ccc9e",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -650,7 +650,7 @@
         {
           "type": "PVAD.Importer.EInvoicing.PdfEInvoiceAttachmentPayload",
           "category": "model",
-        "surfaceHash": "4f683591eea5e7d87816fbc2fdf25fc5bcfacbb2c377dce30823327837201cfd",
+          "surfaceHash": "4f683591eea5e7d87816fbc2fdf25fc5bcfacbb2c377dce30823327837201cfd",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -659,7 +659,7 @@
         {
           "type": "PVAD.Importer.EInvoicing.PdfEInvoiceAttachmentPreflightReport",
           "category": "model",
-        "surfaceHash": "29afe49bc7514f5a220e91256a9f7d1cce0101ca0413a8ca6cce4856a79783b5",
+          "surfaceHash": "29afe49bc7514f5a220e91256a9f7d1cce0101ca0413a8ca6cce4856a79783b5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -668,7 +668,7 @@
         {
           "type": "PVAD.Importer.EInvoicing.PdfEInvoiceAttachmentResult",
           "category": "model",
-        "surfaceHash": "f8c0d9a97dd0fd926a54cc3fad9cc497b64a42b7dc93b4f5da20d96bb9ff8b48",
+          "surfaceHash": "f8c0d9a97dd0fd926a54cc3fad9cc497b64a42b7dc93b4f5da20d96bb9ff8b48",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -686,7 +686,7 @@
         {
           "type": "PVAD.Importer.EInvoicing.PdfExtractedAssociatedFile",
           "category": "model",
-        "surfaceHash": "ef33c58224cf04df1b56055f7aa31b6670b1910868b9713c3308c17385ff98c1",
+          "surfaceHash": "ef33c58224cf04df1b56055f7aa31b6670b1910868b9713c3308c17385ff98c1",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -695,7 +695,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfDeletePageOperation",
           "category": "model",
-        "surfaceHash": "ab91d6a317a41349a82ad9892883821f9b16ba659dad72891edb6fb1d11846a0",
+          "surfaceHash": "ab91d6a317a41349a82ad9892883821f9b16ba659dad72891edb6fb1d11846a0",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -704,7 +704,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfDocumentSplitResult",
           "category": "model",
-        "surfaceHash": "7be4ea70acc573337e045ac62c4be864591899f75b4f530a53e57efad98505a7",
+          "surfaceHash": "7be4ea70acc573337e045ac62c4be864591899f75b4f530a53e57efad98505a7",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -806,7 +806,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfMovePageOperation",
           "category": "model",
-        "surfaceHash": "4b8af8a74063bce9486890cc66ca33e9ac058386ee05a1ec3ccae344a400e3fa",
+          "surfaceHash": "4b8af8a74063bce9486890cc66ca33e9ac058386ee05a1ec3ccae344a400e3fa",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -815,7 +815,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageBoxCoordinates",
           "category": "model",
-        "surfaceHash": "761214ca909c0625a158fbe95c1efeb5f2bb06f60efb4e2349650ab800f161f1",
+          "surfaceHash": "761214ca909c0625a158fbe95c1efeb5f2bb06f60efb4e2349650ab800f161f1",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -851,7 +851,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageCompositionOptions",
           "category": "model",
-        "surfaceHash": "a851028a6faa84aea8f3d7020c8d84a47ccb061710144584e06667213ffd6354",
+          "surfaceHash": "a851028a6faa84aea8f3d7020c8d84a47ccb061710144584e06667213ffd6354",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -860,7 +860,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageCompositionResult",
           "category": "model",
-        "surfaceHash": "30ad1aa555a0f77058d505d69a68d2ed6c95d9d9d8c7b5f31ee6ba33dd19bbd9",
+          "surfaceHash": "30ad1aa555a0f77058d505d69a68d2ed6c95d9d9d8c7b5f31ee6ba33dd19bbd9",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -869,7 +869,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageEditOperation",
           "category": "model",
-        "surfaceHash": "9e47f2ca18ed71453f864afe7c4804296eceaa31ce2363d8f47488eeb9cd98ac",
+          "surfaceHash": "9e47f2ca18ed71453f864afe7c4804296eceaa31ce2363d8f47488eeb9cd98ac",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -878,7 +878,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageEditOptions",
           "category": "utility",
-        "surfaceHash": "4fe745dc816323950a437fe189659d5ec394d9b80f7852191c47ba6ea527f603",
+          "surfaceHash": "4fe745dc816323950a437fe189659d5ec394d9b80f7852191c47ba6ea527f603",
           "protectedMembers": [],
           "freeMethods": [
             "Method:System.String ToString()"
@@ -889,7 +889,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageEditResult",
           "category": "model",
-        "surfaceHash": "9e81c3ccb8f39a9d74d6ec6313caa23f154da48cb0dfef1da5d98c161c1b8c7c",
+          "surfaceHash": "9e81c3ccb8f39a9d74d6ec6313caa23f154da48cb0dfef1da5d98c161c1b8c7c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -912,7 +912,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageImport",
           "category": "model",
-        "surfaceHash": "d122581563b3afdb183f29b8cbaaa78fcc607bae5e53e6b9d7d52b18c4b04436",
+          "surfaceHash": "d122581563b3afdb183f29b8cbaaa78fcc607bae5e53e6b9d7d52b18c4b04436",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -930,7 +930,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfPageRange",
           "category": "model",
-        "surfaceHash": "6119680e58140aa595c565eebb33e3de5c4a9b026e69b8fc7cdc809938b1d486",
+          "surfaceHash": "6119680e58140aa595c565eebb33e3de5c4a9b026e69b8fc7cdc809938b1d486",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -950,7 +950,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfRemovePageBoxOperation",
           "category": "model",
-        "surfaceHash": "54b1703323b0b235278f222edc04fd84d783677e259d761b0a0259dcfca31e11",
+          "surfaceHash": "54b1703323b0b235278f222edc04fd84d783677e259d761b0a0259dcfca31e11",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -959,7 +959,7 @@
         {
           "type": "PVAD.Importer.Editing.PdfSetPageBoxOperation",
           "category": "model",
-        "surfaceHash": "778b0f7735f550a61a22dcf655572e349119b82f908bd913bf463b348cb6eef8",
+          "surfaceHash": "778b0f7735f550a61a22dcf655572e349119b82f908bd913bf463b348cb6eef8",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1114,7 +1114,7 @@
         {
           "type": "PVAD.Importer.Graphics.ClosePathSegment",
           "category": "model",
-        "surfaceHash": "abd9ad67098d07b86e0396625685cc553630d7b4cf8f9536ecb07152c9738d3c",
+          "surfaceHash": "abd9ad67098d07b86e0396625685cc553630d7b4cf8f9536ecb07152c9738d3c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1123,7 +1123,7 @@
         {
           "type": "PVAD.Importer.Graphics.CurveToSegment",
           "category": "model",
-        "surfaceHash": "28c0f47b49ba312d7b057f561aef77450b39d00e1d75199eb3604b178b8b8cb2",
+          "surfaceHash": "28c0f47b49ba312d7b057f561aef77450b39d00e1d75199eb3604b178b8b8cb2",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1132,7 +1132,7 @@
         {
           "type": "PVAD.Importer.Graphics.GraphicsState",
           "category": "model",
-        "surfaceHash": "1c0d157f44fa106af6ab4dcde2f61d94be035bcf098ceb5116df0dca78e38c5b",
+          "surfaceHash": "1c0d157f44fa106af6ab4dcde2f61d94be035bcf098ceb5116df0dca78e38c5b",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1154,7 +1154,7 @@
         {
           "type": "PVAD.Importer.Graphics.LineToSegment",
           "category": "model",
-        "surfaceHash": "d8824c429606b68c94a8d3792e14598c7cb1eb02db9edabae56ed1df68977049",
+          "surfaceHash": "d8824c429606b68c94a8d3792e14598c7cb1eb02db9edabae56ed1df68977049",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1184,7 +1184,7 @@
         {
           "type": "PVAD.Importer.Graphics.MoveToSegment",
           "category": "model",
-        "surfaceHash": "20083db8e99bb221ecae7789e05de10bc2c5a3a0d12f0bd2a20c598df2e274e8",
+          "surfaceHash": "20083db8e99bb221ecae7789e05de10bc2c5a3a0d12f0bd2a20c598df2e274e8",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1193,7 +1193,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfClippingPath",
           "category": "model",
-        "surfaceHash": "47093c6b82eead29b4994ef634a33967a58edbdfdd02d6bb664534f850c7d748",
+          "surfaceHash": "47093c6b82eead29b4994ef634a33967a58edbdfdd02d6bb664534f850c7d748",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1202,7 +1202,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfColor",
           "category": "model",
-        "surfaceHash": "56c5f6991e5e71231478046ace5900bb762fdcb7d1a8289a6f8c47f391ba8bd2",
+          "surfaceHash": "56c5f6991e5e71231478046ace5900bb762fdcb7d1a8289a6f8c47f391ba8bd2",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1261,7 +1261,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfMatrix",
           "category": "utility",
-        "surfaceHash": "0065384db32766430c0cccd4b0780dd662711b257db54d45ae3d121d21d4bee9",
+          "surfaceHash": "0065384db32766430c0cccd4b0780dd662711b257db54d45ae3d121d21d4bee9",
           "protectedMembers": [],
           "freeMethods": [
             "Method:PVAD.Importer.Graphics.PdfMatrix Multiply(PVAD.Importer.Graphics.PdfMatrix)"
@@ -1281,7 +1281,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfPathSegment",
           "category": "model",
-        "surfaceHash": "fe201fe6cc1bc227814c9ec29f924878eec7ef2fea341e94022fce77ffdd18e3",
+          "surfaceHash": "fe201fe6cc1bc227814c9ec29f924878eec7ef2fea341e94022fce77ffdd18e3",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1290,7 +1290,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfPoint",
           "category": "model",
-        "surfaceHash": "0e61feda42896beca3e1c8e6967fab236790423ba108f386fb6320627347f162",
+          "surfaceHash": "0e61feda42896beca3e1c8e6967fab236790423ba108f386fb6320627347f162",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1299,7 +1299,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfRectangle",
           "category": "utility",
-        "surfaceHash": "d973c06a49c13c2331781dd0c5bdb733b7abd889d25f0e6c61e28e21bbb21f6d",
+          "surfaceHash": "d973c06a49c13c2331781dd0c5bdb733b7abd889d25f0e6c61e28e21bbb21f6d",
           "protectedMembers": [],
           "freeMethods": [
             "Method:Boolean Intersects(PVAD.Importer.Graphics.PdfRectangle)",
@@ -1331,7 +1331,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfTextGlyph",
           "category": "model",
-        "surfaceHash": "3e68cfd0b491337b46d264d26ec46d5c9eecea12f01ccc2589f592d6e80e0a62",
+          "surfaceHash": "3e68cfd0b491337b46d264d26ec46d5c9eecea12f01ccc2589f592d6e80e0a62",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1340,7 +1340,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfTextReplacementRun",
           "category": "model",
-        "surfaceHash": "4d94e37092cd0b9fb2bf1073bcd71aa5ed4eb9455e348442d235b9f622e11386",
+          "surfaceHash": "4d94e37092cd0b9fb2bf1073bcd71aa5ed4eb9455e348442d235b9f622e11386",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1349,7 +1349,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfVector",
           "category": "utility",
-        "surfaceHash": "c66a98d3a3263763c76507af20a275c742a1c045e34b44ba9dff28fdd898130c",
+          "surfaceHash": "c66a98d3a3263763c76507af20a275c742a1c045e34b44ba9dff28fdd898130c",
           "protectedMembers": [],
           "freeMethods": [
             "Method:PVAD.Importer.Graphics.PdfVector Normalize()"
@@ -1360,7 +1360,7 @@
         {
           "type": "PVAD.Importer.Graphics.RectangleSegment",
           "category": "model",
-        "surfaceHash": "4f0e2fcfcd65a913dc1c4b7d24005ce6057c4ef7eb397c4b479eb3f691134e24",
+          "surfaceHash": "4f0e2fcfcd65a913dc1c4b7d24005ce6057c4ef7eb397c4b479eb3f691134e24",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1369,7 +1369,7 @@
         {
           "type": "PVAD.Importer.Graphics.TextGeometry",
           "category": "model",
-        "surfaceHash": "6ff09963ac9ca072dc1f46074867a1bbbb359a71f767863db34569e0b3a31011",
+          "surfaceHash": "6ff09963ac9ca072dc1f46074867a1bbbb359a71f767863db34569e0b3a31011",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1390,7 +1390,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfArray",
           "category": "utility",
-        "surfaceHash": "7f81ce867b29a176de8b829e5bf560459ab7c7f109b88e8409b324cdbbf00901",
+          "surfaceHash": "7f81ce867b29a176de8b829e5bf560459ab7c7f109b88e8409b324cdbbf00901",
           "protectedMembers": [],
           "freeMethods": [
             "Method:Void Add(PVAD.Importer.Objects.PdfObject)"
@@ -1401,7 +1401,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfBoolean",
           "category": "model",
-        "surfaceHash": "f5b9ea3009966be925ffdcf9ff847c53260dd51d46a1db60bf3fe423687625f4",
+          "surfaceHash": "f5b9ea3009966be925ffdcf9ff847c53260dd51d46a1db60bf3fe423687625f4",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1410,7 +1410,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfDictionary",
           "category": "model",
-        "surfaceHash": "28246018be97189ea468245f6847a97ff7526c3a2364f59cb6775aa16899d140",
+          "surfaceHash": "28246018be97189ea468245f6847a97ff7526c3a2364f59cb6775aa16899d140",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1428,7 +1428,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfInteger",
           "category": "model",
-        "surfaceHash": "6b9f7ecef25088ccc86bbe910e80ebcc863401ac0e41da63830650496ec71891",
+          "surfaceHash": "6b9f7ecef25088ccc86bbe910e80ebcc863401ac0e41da63830650496ec71891",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1437,7 +1437,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfName",
           "category": "model",
-        "surfaceHash": "47895c694ec6a82c9b012884b6ea36bb250001e828a6a4b76f85d2d24f14c489",
+          "surfaceHash": "47895c694ec6a82c9b012884b6ea36bb250001e828a6a4b76f85d2d24f14c489",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1446,7 +1446,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfNull",
           "category": "model",
-        "surfaceHash": "d53b4e414fc4b5be1f538eb560738c391d72280120627b301cc9cff6b3b2a706",
+          "surfaceHash": "d53b4e414fc4b5be1f538eb560738c391d72280120627b301cc9cff6b3b2a706",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1455,7 +1455,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfNumber",
           "category": "model",
-        "surfaceHash": "34c34fd64d113e22199227e73cf45b289f68f699b798576de95eb3473c695b7c",
+          "surfaceHash": "34c34fd64d113e22199227e73cf45b289f68f699b798576de95eb3473c695b7c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1464,7 +1464,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfObject",
           "category": "model",
-        "surfaceHash": "e0498d662cdc2a4caa5ac993e4bb19cb6a687eefec45e56fd16d6f5902eb7e75",
+          "surfaceHash": "e0498d662cdc2a4caa5ac993e4bb19cb6a687eefec45e56fd16d6f5902eb7e75",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1485,7 +1485,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfObjectId",
           "category": "model",
-        "surfaceHash": "6a56bc3ae03a0d51deac59f1c38949a17fc7bd53e3ec5fcb3c3dee5b56a074d2",
+          "surfaceHash": "6a56bc3ae03a0d51deac59f1c38949a17fc7bd53e3ec5fcb3c3dee5b56a074d2",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1494,7 +1494,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfReference",
           "category": "model",
-        "surfaceHash": "90db994a33e33fcd53a06b3e283508d94ef6a1489b7a12931d8e0a6185a040ce",
+          "surfaceHash": "90db994a33e33fcd53a06b3e283508d94ef6a1489b7a12931d8e0a6185a040ce",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1503,7 +1503,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfSourceSpan",
           "category": "model",
-        "surfaceHash": "ee8510b68e81b81151ef39bd245f344fd1767288cf2df90009177a1b5fd11dd1",
+          "surfaceHash": "ee8510b68e81b81151ef39bd245f344fd1767288cf2df90009177a1b5fd11dd1",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1512,7 +1512,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfStreamObject",
           "category": "utility",
-        "surfaceHash": "9d1a2c573c84c4f0e76278e4c20301e66100e4b22d81742b1e687ca5c2c1b939",
+          "surfaceHash": "9d1a2c573c84c4f0e76278e4c20301e66100e4b22d81742b1e687ca5c2c1b939",
           "protectedMembers": [],
           "freeMethods": [
             "Method:Void SetDecodedBytes(System.ReadOnlyMemory`1[System.Byte])"
@@ -1523,7 +1523,7 @@
         {
           "type": "PVAD.Importer.Objects.PdfString",
           "category": "utility",
-        "surfaceHash": "eacb02abf66aa145124a3afdea04fcfa82d18c7bb65746a6228c2851cfa1c311",
+          "surfaceHash": "eacb02abf66aa145124a3afdea04fcfa82d18c7bb65746a6228c2851cfa1c311",
           "protectedMembers": [],
           "freeMethods": [
             "Method:System.ReadOnlyMemory`1[System.Byte] GetDecodedBytes()",
@@ -1575,7 +1575,7 @@
         {
           "type": "PVAD.Importer.Parsing.PdfParseDiagnostic",
           "category": "model",
-        "surfaceHash": "cc82bd5fdbaddc1f3afda05055dd3a84022e3fbe17f00dafb647b24b6d4bbb6d",
+          "surfaceHash": "cc82bd5fdbaddc1f3afda05055dd3a84022e3fbe17f00dafb647b24b6d4bbb6d",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1593,7 +1593,7 @@
         {
           "type": "PVAD.Importer.Parsing.PdfParseLimits",
           "category": "model",
-        "surfaceHash": "3abeec6a5a5c660a362075b4b661d83666d23bc21b531cfbad1cecd58e152f84",
+          "surfaceHash": "3abeec6a5a5c660a362075b4b661d83666d23bc21b531cfbad1cecd58e152f84",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1617,7 +1617,7 @@
         {
           "type": "PVAD.Importer.PdfImportOptions",
           "category": "model",
-        "surfaceHash": "4057c2de5d75df889c99e2925eeae0c2461039b46fc859523512766fe568930d",
+          "surfaceHash": "4057c2de5d75df889c99e2925eeae0c2461039b46fc859523512766fe568930d",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1641,7 +1641,7 @@
         {
           "type": "PVAD.Importer.PdfImporterOptions",
           "category": "model",
-        "surfaceHash": "29f99c352a6e07a83e23634dbdb15976863ae6d4889386ea53513ab0f1e89dab",
+          "surfaceHash": "29f99c352a6e07a83e23634dbdb15976863ae6d4889386ea53513ab0f1e89dab",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1685,7 +1685,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionApplyOptions",
           "category": "model",
-        "surfaceHash": "f91fd82719e336af2a21db1daac9eff2ef58298d4abf4a0efb831711b0e4bd55",
+          "surfaceHash": "f91fd82719e336af2a21db1daac9eff2ef58298d4abf4a0efb831711b0e4bd55",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1694,7 +1694,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionApplyResult",
           "category": "model",
-        "surfaceHash": "73376d03c47f521f65f0b4db2759a1be0331cd318e0d73009246076835650fc8",
+          "surfaceHash": "73376d03c47f521f65f0b4db2759a1be0331cd318e0d73009246076835650fc8",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1703,7 +1703,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionAuditRecord",
           "category": "model",
-        "surfaceHash": "fc3f711e6adde03a52159e08295f8447e18665d29c7187b09ecfcdbe8cac4f64",
+          "surfaceHash": "fc3f711e6adde03a52159e08295f8447e18665d29c7187b09ecfcdbe8cac4f64",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1712,7 +1712,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionAuditSignature",
           "category": "model",
-        "surfaceHash": "0dab21177db8c92f183b56c19e290e627acbd74102194c5bf0d5740062c848f3",
+          "surfaceHash": "0dab21177db8c92f183b56c19e290e627acbd74102194c5bf0d5740062c848f3",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1761,7 +1761,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionCoveredContent",
           "category": "model",
-        "surfaceHash": "b9214c9697a558bce5a8d32a9e6f8eaf1417f637a7edfe6c5eb25190305a0326",
+          "surfaceHash": "b9214c9697a558bce5a8d32a9e6f8eaf1417f637a7edfe6c5eb25190305a0326",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1770,7 +1770,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionFinding",
           "category": "model",
-        "surfaceHash": "4b2e5d7a286c843f11216a0f63cb77131932b8a8ffb46b13fd020d424db70146",
+          "surfaceHash": "4b2e5d7a286c843f11216a0f63cb77131932b8a8ffb46b13fd020d424db70146",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1792,7 +1792,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionPreflightOptions",
           "category": "model",
-        "surfaceHash": "55bff5730696a3ba1b13c911fe465e1016d2314f6dfa9fd9d9a3a4a0cdb1e4e4",
+          "surfaceHash": "55bff5730696a3ba1b13c911fe465e1016d2314f6dfa9fd9d9a3a4a0cdb1e4e4",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1801,7 +1801,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionPreflightReport",
           "category": "model",
-        "surfaceHash": "3d3a3773270f5ec52940511dc61027761af9b7af3ef02c86b1eee96b902a6a98",
+          "surfaceHash": "3d3a3773270f5ec52940511dc61027761af9b7af3ef02c86b1eee96b902a6a98",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1810,7 +1810,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionRegion",
           "category": "model",
-        "surfaceHash": "911ea806e190d1696210b2f0b75a8b4e95f4365196bdc7db9a7e20690349bd9a",
+          "surfaceHash": "911ea806e190d1696210b2f0b75a8b4e95f4365196bdc7db9a7e20690349bd9a",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1819,7 +1819,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionRegionReport",
           "category": "model",
-        "surfaceHash": "9c89ba376f22e644edeba27424c582d2de45ba2650c001a8544607feef25038b",
+          "surfaceHash": "9c89ba376f22e644edeba27424c582d2de45ba2650c001a8544607feef25038b",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1828,7 +1828,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionSanitizationPolicy",
           "category": "model",
-        "surfaceHash": "eb33a17df2c4c93109bf90c560d9ff343d19370db3c5fcf0d4e1fb8eb394e122",
+          "surfaceHash": "eb33a17df2c4c93109bf90c560d9ff343d19370db3c5fcf0d4e1fb8eb394e122",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1837,7 +1837,7 @@
         {
           "type": "PVAD.Importer.Redaction.PdfRedactionVerificationReport",
           "category": "model",
-        "surfaceHash": "dffc50815e9d615b4e748e72d3178d7e5ec1d0a88a83f98d43bd83c76942c0af",
+          "surfaceHash": "dffc50815e9d615b4e748e72d3178d7e5ec1d0a88a83f98d43bd83c76942c0af",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1859,7 +1859,7 @@
         {
           "type": "PVAD.Importer.Saving.PdfFullRewriteOptions",
           "category": "utility",
-        "surfaceHash": "1bb9717f5cdd5cd0410619e6738d4dd122d7213b0bcc60d015b69092abdace48",
+          "surfaceHash": "1bb9717f5cdd5cd0410619e6738d4dd122d7213b0bcc60d015b69092abdace48",
           "protectedMembers": [],
           "freeMethods": [
             "Method:System.String ToString()"
@@ -1870,7 +1870,7 @@
         {
           "type": "PVAD.Importer.Saving.PdfFullRewriteResult",
           "category": "model",
-        "surfaceHash": "3b3ae04466e33f4b71634c4a1eaafce10b995e69f8ddd9196b1c22f43077ba09",
+          "surfaceHash": "3b3ae04466e33f4b71634c4a1eaafce10b995e69f8ddd9196b1c22f43077ba09",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1893,7 +1893,7 @@
         {
           "type": "PVAD.Importer.Saving.PdfIncrementalObjectUpdate",
           "category": "model",
-        "surfaceHash": "4d8970d2640e62cff8b1d090d889d8f2f2c1d70420764ca150ba9f5997b58bd3",
+          "surfaceHash": "4d8970d2640e62cff8b1d090d889d8f2f2c1d70420764ca150ba9f5997b58bd3",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1902,7 +1902,7 @@
         {
           "type": "PVAD.Importer.Saving.PdfIncrementalUpdateResult",
           "category": "model",
-        "surfaceHash": "fbc1afbb2a7799da6dfa4e1a64b8f2c46545b59d287e6c1852b70135f1994b92",
+          "surfaceHash": "fbc1afbb2a7799da6dfa4e1a64b8f2c46545b59d287e6c1852b70135f1994b92",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1924,7 +1924,7 @@
         {
           "type": "PVAD.Importer.Saving.PdfSaveRequest",
           "category": "model",
-        "surfaceHash": "5f448db7dd7d2c5081bede16bace5febb38a4983eec0b1cf9a0859a8dd167c90",
+          "surfaceHash": "5f448db7dd7d2c5081bede16bace5febb38a4983eec0b1cf9a0859a8dd167c90",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1933,7 +1933,7 @@
         {
           "type": "PVAD.Importer.Saving.PdfSaveResult",
           "category": "model",
-        "surfaceHash": "873717ab8a254a0ce2517c83c328a192afc7b12bee2887231a76d49b501f3f8c",
+          "surfaceHash": "873717ab8a254a0ce2517c83c328a192afc7b12bee2887231a76d49b501f3f8c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1942,7 +1942,7 @@
         {
           "type": "PVAD.Importer.Security.PdfDecryptionResult",
           "category": "model",
-        "surfaceHash": "167ccd703aaa2a48df8d0938a169dc12df72dc5913e8a71e9b22bb3f1abcdad9",
+          "surfaceHash": "167ccd703aaa2a48df8d0938a169dc12df72dc5913e8a71e9b22bb3f1abcdad9",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -1978,7 +1978,7 @@
         {
           "type": "PVAD.Importer.Security.PdfDocumentEncryptionOptions",
           "category": "utility",
-        "surfaceHash": "00dd16717bf0c6212926393b1a07edef7ec36d6b4a7762109c13aafa71717262",
+          "surfaceHash": "00dd16717bf0c6212926393b1a07edef7ec36d6b4a7762109c13aafa71717262",
           "protectedMembers": [],
           "freeMethods": [
             "Method:System.String ToString()"
@@ -2110,7 +2110,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfDocumentTimestampOptions",
           "category": "model",
-        "surfaceHash": "478b6760c732b24a829f40d33f93888b8bcce88309b2d1ce5874a59592c008c3",
+          "surfaceHash": "478b6760c732b24a829f40d33f93888b8bcce88309b2d1ce5874a59592c008c3",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2119,7 +2119,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfDocumentTimestampResult",
           "category": "model",
-        "surfaceHash": "70f2a07d198aafcbe26971bb9c2b823f9c44ee255282308c9d0732be86d53620",
+          "surfaceHash": "70f2a07d198aafcbe26971bb9c2b823f9c44ee255282308c9d0732be86d53620",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2141,7 +2141,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfLongTermValidationContext",
           "category": "model",
-        "surfaceHash": "3e64a08265d80e50bb1b758401d8f7af7788223edc0f92aa7783f45b3e747102",
+          "surfaceHash": "3e64a08265d80e50bb1b758401d8f7af7788223edc0f92aa7783f45b3e747102",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2150,7 +2150,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfLongTermValidationMaterial",
           "category": "model",
-        "surfaceHash": "b8a7125f6e71469980e2b35906e1c26a088cb97c688afc28137f56a59742f59b",
+          "surfaceHash": "b8a7125f6e71469980e2b35906e1c26a088cb97c688afc28137f56a59742f59b",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2198,7 +2198,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfPostSignValidationPolicy",
           "category": "model",
-        "surfaceHash": "429837852e3290272dc1fed2b8b4e572ca2cb8a22410c7c4b89ac9f0175e1f2d",
+          "surfaceHash": "429837852e3290272dc1fed2b8b4e572ca2cb8a22410c7c4b89ac9f0175e1f2d",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2229,7 +2229,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfRfc3161TimestampAuthorityOptions",
           "category": "model",
-        "surfaceHash": "d953133eb60e7c4edc252820b2577cebfafb2a1594c085458f357d5bae6a9fe5",
+          "surfaceHash": "d953133eb60e7c4edc252820b2577cebfafb2a1594c085458f357d5bae6a9fe5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2238,7 +2238,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfSignatureAppearanceOptions",
           "category": "model",
-        "surfaceHash": "32bddfa6c19224a94d7163973de99ad72128dd99df71a7c75b4ee53d84597c26",
+          "surfaceHash": "32bddfa6c19224a94d7163973de99ad72128dd99df71a7c75b4ee53d84597c26",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2256,7 +2256,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfSignatureFieldLock",
           "category": "model",
-        "surfaceHash": "6eb54e892173a114eb8384f0fa13a84cea6eb3d94e3b04f724d23225ee49a580",
+          "surfaceHash": "6eb54e892173a114eb8384f0fa13a84cea6eb3d94e3b04f724d23225ee49a580",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2274,7 +2274,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfSigningCertificateSource",
           "category": "model",
-        "surfaceHash": "38d23bf0082fcfe047213d75662eb9291b6efd9291dadacf6a08279be44f5d95",
+          "surfaceHash": "38d23bf0082fcfe047213d75662eb9291b6efd9291dadacf6a08279be44f5d95",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2292,7 +2292,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfSigningOptions",
           "category": "model",
-        "surfaceHash": "614a4189826bc1bc9198e0a4e5cda6c6a0d3f2b99f26e32f1f86b86d762ddbcf",
+          "surfaceHash": "614a4189826bc1bc9198e0a4e5cda6c6a0d3f2b99f26e32f1f86b86d762ddbcf",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2301,7 +2301,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfSigningResult",
           "category": "model",
-        "surfaceHash": "22f130d3b9c88efe7aff6193eecdbe5d75ae73a32e4718ce0c21717bc61973de",
+          "surfaceHash": "22f130d3b9c88efe7aff6193eecdbe5d75ae73a32e4718ce0c21717bc61973de",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2319,7 +2319,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfTimestampPolicy",
           "category": "model",
-        "surfaceHash": "ad82158b2a2bff0f07b0faf939c7aa94b2256e287c48f8706b647b9cec75d28c",
+          "surfaceHash": "ad82158b2a2bff0f07b0faf939c7aa94b2256e287c48f8706b647b9cec75d28c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2328,7 +2328,7 @@
         {
           "type": "PVAD.Importer.Signing.PdfTimestampToken",
           "category": "model",
-        "surfaceHash": "1d633db558539295feed8c82dcd575d552b74d17c975defd9d66e19739d4d04b",
+          "surfaceHash": "1d633db558539295feed8c82dcd575d552b74d17c975defd9d66e19739d4d04b",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2440,7 +2440,7 @@
         {
           "type": "PVAD.Importer.Streams.PdfStreamDecoderSupport",
           "category": "model",
-        "surfaceHash": "43e8e7e412f6a1dc5bc5910a17c629e5fd0f3758d1e01cf3614266a80e8798c7",
+          "surfaceHash": "43e8e7e412f6a1dc5bc5910a17c629e5fd0f3758d1e01cf3614266a80e8798c7",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2458,7 +2458,7 @@
         {
           "type": "PVAD.Importer.Tokenizer.PdfToken",
           "category": "model",
-        "surfaceHash": "43fbc7f6a3f086c0c4baac417df0facae6efe2ecb52bda7202dc83c987a3f0d8",
+          "surfaceHash": "43fbc7f6a3f086c0c4baac417df0facae6efe2ecb52bda7202dc83c987a3f0d8",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2555,7 +2555,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfA2bConversionOptions",
           "category": "model",
-        "surfaceHash": "1ddcea7c03f54d818b54231af39ff7d6bf8a7cb218f7485011b514b5f8d49b73",
+          "surfaceHash": "1ddcea7c03f54d818b54231af39ff7d6bf8a7cb218f7485011b514b5f8d49b73",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2564,7 +2564,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfA2bConversionPreflightReport",
           "category": "model",
-        "surfaceHash": "2518c745dcc6574e9ef61fbb8393cb72339f3871a50a0946d76f38536eac575a",
+          "surfaceHash": "2518c745dcc6574e9ef61fbb8393cb72339f3871a50a0946d76f38536eac575a",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2573,7 +2573,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfA2bConversionResult",
           "category": "model",
-        "surfaceHash": "0b043e75b54ef8005c81eb45a5abf71e2a817a4575bdd4ca063e5f8f0c9d7459",
+          "surfaceHash": "0b043e75b54ef8005c81eb45a5abf71e2a817a4575bdd4ca063e5f8f0c9d7459",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2627,7 +2627,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfCertificationInspection",
           "category": "model",
-        "surfaceHash": "b9fd870ca709294feb9f9376258d45e494979c52ebc4f446db87cf05eca6d3fb",
+          "surfaceHash": "b9fd870ca709294feb9f9376258d45e494979c52ebc4f446db87cf05eca6d3fb",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2658,7 +2658,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfChangeImpactReport",
           "category": "model",
-        "surfaceHash": "36a1a76595b7e0248241443de329a8abac8b61f3835df81af34f98a75ddd59b5",
+          "surfaceHash": "36a1a76595b7e0248241443de329a8abac8b61f3835df81af34f98a75ddd59b5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2676,7 +2676,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfColorConversionAnalysis",
           "category": "model",
-        "surfaceHash": "01ad859f97604e3aa401795e141b640c86f6a24126ae681f42e201fade098848",
+          "surfaceHash": "01ad859f97604e3aa401795e141b640c86f6a24126ae681f42e201fade098848",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2685,7 +2685,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfComplianceChangeImpact",
           "category": "model",
-        "surfaceHash": "cfef019e34c97652ec0bf9688a855e761b559bd438e8dabac51380ce82808faf",
+          "surfaceHash": "cfef019e34c97652ec0bf9688a855e761b559bd438e8dabac51380ce82808faf",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2694,7 +2694,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfComplianceClaim",
           "category": "model",
-        "surfaceHash": "64a81eaa466475baa07ffcfcf9cf2a3c381a19169f46956f2428ae7d2cc5ed4c",
+          "surfaceHash": "64a81eaa466475baa07ffcfcf9cf2a3c381a19169f46956f2428ae7d2cc5ed4c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2712,7 +2712,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfComplianceConversionFinding",
           "category": "model",
-        "surfaceHash": "ee07fe8a68eb74369dcb2d6e7be3a6ee55e45b0a044e665115dae3b16d687cd3",
+          "surfaceHash": "ee07fe8a68eb74369dcb2d6e7be3a6ee55e45b0a044e665115dae3b16d687cd3",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2735,7 +2735,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfEmbeddedValidationMaterialInspection",
           "category": "model",
-        "surfaceHash": "5dcb946436b34cf54e1f73b7012d624c969dd7faad0f3bb53c75da8f0f12bab2",
+          "surfaceHash": "5dcb946436b34cf54e1f73b7012d624c969dd7faad0f3bb53c75da8f0f12bab2",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2744,7 +2744,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfEncryptionInspection",
           "category": "model",
-        "surfaceHash": "debf0d521994c98fe17c69b1d33fc1f11dc4581744d16d2b0f700ce3702ffc48",
+          "surfaceHash": "debf0d521994c98fe17c69b1d33fc1f11dc4581744d16d2b0f700ce3702ffc48",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2753,7 +2753,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfIssuerCertificateRequest",
           "category": "model",
-        "surfaceHash": "8d453565f4f11e8f05309e5027047d48e8c853ffc35abffb844025372be4338a",
+          "surfaceHash": "8d453565f4f11e8f05309e5027047d48e8c853ffc35abffb844025372be4338a",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2762,7 +2762,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfIssuerCertificateResult",
           "category": "model",
-        "surfaceHash": "5e5ea550c166615873a239e384e8e8770894ad4f6c0913414cf7c45c038a2da5",
+          "surfaceHash": "5e5ea550c166615873a239e384e8e8770894ad4f6c0913414cf7c45c038a2da5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2795,7 +2795,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfRevisionInspection",
           "category": "model",
-        "surfaceHash": "342ee5105301d786e5d5d566efea7bda9ba035b2306a8571011a6411be9f04d5",
+          "surfaceHash": "342ee5105301d786e5d5d566efea7bda9ba035b2306a8571011a6411be9f04d5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2804,7 +2804,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfRevocationEvidence",
           "category": "model",
-        "surfaceHash": "7d85af6f8a519ad72a239745d64b95a7ee4571367bb77a7be418cb53679c4e95",
+          "surfaceHash": "7d85af6f8a519ad72a239745d64b95a7ee4571367bb77a7be418cb53679c4e95",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2813,7 +2813,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfRevocationEvidenceInspection",
           "category": "model",
-        "surfaceHash": "f67e9ab03ca014cd5e1132ba440f526db0ee67f3afd52573ab8b09ec80ec7b1f",
+          "surfaceHash": "f67e9ab03ca014cd5e1132ba440f526db0ee67f3afd52573ab8b09ec80ec7b1f",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2831,7 +2831,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfRevocationEvidenceRequest",
           "category": "model",
-        "surfaceHash": "a456f7071169425b0c76de2a9e91092bd725081e221ee19734880db5d971aea0",
+          "surfaceHash": "a456f7071169425b0c76de2a9e91092bd725081e221ee19734880db5d971aea0",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2840,7 +2840,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfRevocationEvidenceResult",
           "category": "utility",
-        "surfaceHash": "746a23d5b8d5b62408811ca9cf3384c57878011417d5d737ded908217966bb4f",
+          "surfaceHash": "746a23d5b8d5b62408811ca9cf3384c57878011417d5d737ded908217966bb4f",
           "protectedMembers": [],
           "freeMethods": [
             "Method:PVAD.Importer.Trust.PdfRevocationEvidenceResult Unavailable(System.String)"
@@ -2851,7 +2851,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfRiskInspection",
           "category": "model",
-        "surfaceHash": "389c25dc692beb84a2019b8b80d533255e014cc025e7a87756f0acfec69b3f58",
+          "surfaceHash": "389c25dc692beb84a2019b8b80d533255e014cc025e7a87756f0acfec69b3f58",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2869,7 +2869,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfSignatureChangeImpact",
           "category": "model",
-        "surfaceHash": "a04ff6516f7709e544dc474366767e44bc88fdf6687e70ebc4ef9ac07246c031",
+          "surfaceHash": "a04ff6516f7709e544dc474366767e44bc88fdf6687e70ebc4ef9ac07246c031",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2878,7 +2878,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfSignatureEmbeddedValidationMaterialInspection",
           "category": "model",
-        "surfaceHash": "465140677777037aef3e316bb88eeb5bdad42f46aa6e050a34a8940eeb385ae0",
+          "surfaceHash": "465140677777037aef3e316bb88eeb5bdad42f46aa6e050a34a8940eeb385ae0",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2887,7 +2887,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfSignatureInspection",
           "category": "model",
-        "surfaceHash": "92ff8f4a5ab05b027b84760ceecc44a2b416b505b0827af0032d88e93ea7c3ae",
+          "surfaceHash": "92ff8f4a5ab05b027b84760ceecc44a2b416b505b0827af0032d88e93ea7c3ae",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2896,7 +2896,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfSignatureValidationPolicy",
           "category": "model",
-        "surfaceHash": "32642c90904f04e596ecddd9a3499fd29f50b79cfc6315e45b8fe2bf43384f19",
+          "surfaceHash": "32642c90904f04e596ecddd9a3499fd29f50b79cfc6315e45b8fe2bf43384f19",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2905,7 +2905,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustDiagnostic",
           "category": "model",
-        "surfaceHash": "cbf3b3d75ef1128ae239109feab9e15861bd535b14fc39b0ed9e2a855cb93624",
+          "surfaceHash": "cbf3b3d75ef1128ae239109feab9e15861bd535b14fc39b0ed9e2a855cb93624",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2923,7 +2923,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustInspectionOptions",
           "category": "model",
-        "surfaceHash": "85c6a1bc8ce061573cc3c055fe1d224ba489ab8db27ef9947e960340aa224685",
+          "surfaceHash": "85c6a1bc8ce061573cc3c055fe1d224ba489ab8db27ef9947e960340aa224685",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2945,7 +2945,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustPipelineContext",
           "category": "model",
-        "surfaceHash": "19332e45ab04b7ac73f5f3b7325671df2a56c81311b42255454935d287922c60",
+          "surfaceHash": "19332e45ab04b7ac73f5f3b7325671df2a56c81311b42255454935d287922c60",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2972,7 +2972,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustPipelineValidationPolicy",
           "category": "model",
-        "surfaceHash": "d9f829cdc78188af6f6c6ce2b4359c9f6ac12accd1a8a8b56815affb3334c304",
+          "surfaceHash": "d9f829cdc78188af6f6c6ce2b4359c9f6ac12accd1a8a8b56815affb3334c304",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -2981,7 +2981,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustPostProcessingOptions",
           "category": "model",
-        "surfaceHash": "211d81ed877977960c76309437b83f19bff3dcce253e363b296e0cca5fd4e6e6",
+          "surfaceHash": "211d81ed877977960c76309437b83f19bff3dcce253e363b296e0cca5fd4e6e6",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3003,7 +3003,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustPostProcessingResult",
           "category": "model",
-        "surfaceHash": "97e9baeaaf33395b464eeef5a4cccb7d52ef9d794f667c0425c01388af82c308",
+          "surfaceHash": "97e9baeaaf33395b464eeef5a4cccb7d52ef9d794f667c0425c01388af82c308",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3012,7 +3012,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustRedactionOptions",
           "category": "model",
-        "surfaceHash": "4f6e34eca6db7242224ddb9196c8d67f9c2286077d3698718777faf114a3c149",
+          "surfaceHash": "4f6e34eca6db7242224ddb9196c8d67f9c2286077d3698718777faf114a3c149",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3021,7 +3021,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustReport",
           "category": "model",
-        "surfaceHash": "544c9e94e97b529fbfaff07e39ec610a944de1d0d4f4b3ad41c493ac4dff7cce",
+          "surfaceHash": "544c9e94e97b529fbfaff07e39ec610a944de1d0d4f4b3ad41c493ac4dff7cce",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3030,7 +3030,7 @@
         {
           "type": "PVAD.Importer.Trust.PdfTrustSigningOptions",
           "category": "model",
-        "surfaceHash": "8cf25dc464055b4760e7bf9ececf55bec0d1558baf9d01cd67695aaa219f10a2",
+          "surfaceHash": "8cf25dc464055b4760e7bf9ececf55bec0d1558baf9d01cd67695aaa219f10a2",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3048,7 +3048,7 @@
         {
           "type": "PVAD.Importer.Xref.PdfCrossReferenceDiagnostic",
           "category": "model",
-        "surfaceHash": "2dbb7dd0a1afc8b1cb94bec3877e844d12d98d8ec5521d2c8a89737978bc71e7",
+          "surfaceHash": "2dbb7dd0a1afc8b1cb94bec3877e844d12d98d8ec5521d2c8a89737978bc71e7",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3057,7 +3057,7 @@
         {
           "type": "PVAD.Importer.Xref.PdfCrossReferenceEntry",
           "category": "model",
-        "surfaceHash": "5ab47782ad41827cbbf3de097d023c368118c154580665c29e9cbbbf10abdee9",
+          "surfaceHash": "5ab47782ad41827cbbf3de097d023c368118c154580665c29e9cbbbf10abdee9",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3088,7 +3088,7 @@
         {
           "type": "PVAD.Importer.Xref.PdfCrossReferenceRevision",
           "category": "model",
-        "surfaceHash": "9eac9eb94689d51416b23e3272063ba9f6ab0000d0347e4f01cca7e9a0b821a5",
+          "surfaceHash": "9eac9eb94689d51416b23e3272063ba9f6ab0000d0347e4f01cca7e9a0b821a5",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3312,335 +3312,6 @@
       ]
     },
     {
-      "assembly": "PVAD.FileImporter.ImageAnalysis",
-      "types": [
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo",
-          "category": "model",
-          "surfaceHash": "071d4ffbcf966b28532ea118a26d2c1f9a5b98e47c91cf3a7d11629da40d7701",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ColorAnalysisResult",
-          "category": "model",
-          "surfaceHash": "1c813654e79b02d487e579f878573d272b23dc40c37768cd99075ba49cf9cc0d",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ColorAnalyzer",
-          "category": "processing",
-          "surfaceHash": "141f1594e2c9a79272bae0ebbd308f23b0633b657c3fbcbde29f471cd4b6dcd9",
-          "protectedMembers": [
-            "Method:PVAD.FileImporter.ImageAnalysis.Analysis.ColorAnalysisResult Analyze(PVAD.FileImporter.ImageAnalysis.Analysis.PreparedImage)",
-            "Method:SkiaSharp.SKColor DetectBackground(SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ColorRegion] DetectImageLikeRegions(SkiaSharp.SKBitmap, SkiaSharp.SKColor, System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ColorRegion])",
-            "Method:System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ColorRegion] MergeAdjacentRegions(System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ColorRegion], Int32)",
-            "Method:System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ColorRegion] SegmentRegions(SkiaSharp.SKBitmap, SkiaSharp.SKColor)",
-            "Method:System.Collections.Generic.IReadOnlyList`1[SkiaSharp.SKColor] BuildPalette(SkiaSharp.SKBitmap)"
-          ],
-          "freeMethods": [
-            "Method:Int32 ColorDistance(SkiaSharp.SKColor, SkiaSharp.SKColor)"
-          ],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ColorRegion",
-          "category": "model",
-          "surfaceHash": "18a013696e7a5f27dc104edf0959564423489cbdf9293977cc62d93917bfe8e5",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.DebugOverlayRenderer",
-          "category": "processing",
-          "surfaceHash": "dddd552e7360515a61498435ceba36d62a2e1246a9bc285e76e34d57eae06942",
-          "protectedMembers": [
-            "Method:Byte[] RenderPng(PVAD.FileImporter.ImageAnalysis.Analysis.PreparedImage, PVAD.FileImporter.ImageAnalysis.Analysis.ColorAnalysisResult, PVAD.FileImporter.ImageAnalysis.Analysis.ShapeDetectionResult, PVAD.FileImporter.ImageAnalysis.Analysis.TextAnalysisResult)"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.GlyphRecognitionDiagnostics",
-          "category": "model",
-          "surfaceHash": "ef0a83946036a3518aad8d2d62251a184574874be31de956b689fc941e4c85e6",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.GlyphRecognizer",
-          "category": "processing",
-          "surfaceHash": "694db5e510999f4bf93ba8742072f442b22cdb07370979eaed718b610ad31ed5",
-          "protectedMembers": [
-            "Method:Double ProjectionProfileDistanceForTest(Single[], Char)",
-            "Method:Double ZoningDistanceForTest(Single[], Char)",
-            "Method:Int32 CountEnclosedWhiteRegionsForTest(SkiaSharp.SKBitmap, PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo)",
-            "Method:PVAD.FileImporter.ImageAnalysis.Analysis.RecognizedChar Recognize(SkiaSharp.SKBitmap, PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo)",
-            "Method:Single[] ExtractPatchForTest(SkiaSharp.SKBitmap, SkiaSharp.SKRectI)"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ImagePrimitive",
-          "category": "model",
-          "surfaceHash": "97863e1c515c61767615634435933dff19c7a0b4c31c8c57622eb19fc3185e70",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ImageRegionPrimitive",
-          "category": "model",
-          "surfaceHash": "0fd0aa34e664f9446310d54c2da8f4cbb4b9f317eaa1cf9f975aaca028f559f2",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ImageShapePrimitive",
-          "category": "model",
-          "surfaceHash": "9f7ab7dde5efc990de80df647f73d54e87c682983c6efe3a86573053c4731425",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ImageTextPrimitive",
-          "category": "model",
-          "surfaceHash": "dc0d62701a72dcf76abab2f9dd6adad54991d2e2735d04753008781176405622",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.LineSegment",
-          "category": "model",
-          "surfaceHash": "fa0313fb28acf7e57f09945c35be1b966eb09391e1b3c5e9b8fbf6283727f0ba",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.PreparedImage",
-          "category": "utility",
-          "surfaceHash": "a8a7843fe5b7767fe914afea95eda0f2f2b9636954db84e09f8d6a8040268964",
-          "protectedMembers": [],
-          "freeMethods": [
-            "Method:Void Dispose()"
-          ],
-          "reason": "Owns already supplied bitmaps and permits disposal without a license; does not preprocess an input.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.Preprocessor",
-          "category": "processing",
-          "surfaceHash": "dbee4e54fed6ef94174bef52ff8329c9516a9f31d863319081e6c6896321fb65",
-          "protectedMembers": [
-            "Method:Int32 ComputeOtsuThreshold(SkiaSharp.SKBitmap)",
-            "Method:PVAD.FileImporter.ImageAnalysis.Analysis.PreparedImage Prepare(SkiaSharp.SKBitmap)"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.RecognizedChar",
-          "category": "model",
-          "surfaceHash": "4d5f76eca06bbe6620c07dfe52692c2d48f4c4252c778eef0703c7eaade87048",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.RecognizedWord",
-          "category": "model",
-          "surfaceHash": "3f6df6ff321d79444dd0996505dd1603b65832aa88bdd19fb5b58f01c3092c6b",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.RoundedRectCandidate",
-          "category": "model",
-        "surfaceHash": "ef38cd7a3c0a6ac2e83c403f288a2c91fba945ca8df7539e59ab5b8922fc0ff7",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.SceneAssembler",
-          "category": "processing",
-          "surfaceHash": "82cb8e87e59a1fe90c27e8f894cf4e3a4301e5a6b8af485e58f12753e37f85d9",
-          "protectedMembers": [
-            "Method:PVAD.Core.Contracts.DesignExportDto ToDesign(System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ImagePrimitive], SkiaSharp.SKColor, Int32, Int32, Double, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double], PVAD.FileImporter.ImageAnalysis.ImageAnalysisOptions, System.String)",
-            "Method:System.Collections.Generic.IReadOnlyList`1[PVAD.FileImporter.ImageAnalysis.Analysis.ImagePrimitive] Assemble(PVAD.FileImporter.ImageAnalysis.Analysis.ColorAnalysisResult, PVAD.FileImporter.ImageAnalysis.Analysis.ShapeDetectionResult, PVAD.FileImporter.ImageAnalysis.Analysis.TextAnalysisResult)"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ShapeDetectionResult",
-          "category": "model",
-          "surfaceHash": "4e9f2bba17f413f8b8039585c35f3805403a469b6e94a1333635a89a5def265c",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ShapeDetector",
-          "category": "processing",
-          "surfaceHash": "3d314e262a8d3239e27c801983ec81e35a43ef77f8e5985bb56317d3d313d2b0",
-          "protectedMembers": [
-            "Method:Byte[] ComputeSobelEdgeMap(SkiaSharp.SKBitmap)",
-            "Method:PVAD.FileImporter.ImageAnalysis.Analysis.ShapeDetectionResult Detect(PVAD.FileImporter.ImageAnalysis.Analysis.PreparedImage, PVAD.FileImporter.ImageAnalysis.Analysis.ColorAnalysisResult)",
-            "Method:System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.LineSegment] FindHorizontalSegments(Byte[], Int32, Int32)",
-            "Method:System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.LineSegment] FindVerticalSegments(Byte[], Int32, Int32)",
-            "Method:System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.RoundedRectCandidate] FindRoundedRectangles(SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.List`1[SkiaSharp.SKRectI] AssembleRectangles(System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.LineSegment], System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.LineSegment])",
-            "Method:System.Collections.Generic.List`1[SkiaSharp.SKRectI] FindEllipses(SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.List`1[SkiaSharp.SKRectI] FindFilledRectangles(SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.List`1[SkiaSharp.SKRectI] FindIconClusters(SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.List`1[SkiaSharp.SKRectI] FindImageClusters(SkiaSharp.SKBitmap)"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.ShapeKind",
-          "category": "model",
-          "surfaceHash": "8dd141f2cc5792c3caa3f6911045613ddcc45ad0f15b4333c3072e88d8fed6d3",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.TextAnalysisResult",
-          "category": "model",
-          "surfaceHash": "19c0612690632bdaed56993daaeff5ac90a2af757ff8eab7e80c82d0bd1ab166",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Analysis.TextEngine",
-          "category": "processing",
-          "surfaceHash": "4fd19dd71c13ed25d6df3975a62f4fcdc3374be9204794181c7ed2cc04c0e532",
-          "protectedMembers": [
-            "Method:PVAD.FileImporter.ImageAnalysis.Analysis.TextAnalysisResult Analyze(PVAD.FileImporter.ImageAnalysis.Analysis.PreparedImage)",
-            "Method:System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo] FilterCharCandidates(System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo], SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo] LabelConnectedComponents(SkiaSharp.SKBitmap)",
-            "Method:System.Collections.Generic.List`1[System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo]] AssembleLines(System.Collections.Generic.List`1[PVAD.FileImporter.ImageAnalysis.Analysis.BlobInfo])"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.ImageAnalysisDiagnostics",
-          "category": "model",
-          "surfaceHash": "5677e64cd7938b8e3e2827254eb600a2d97aaa712c777e60e3991f2828e2a583",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.ImageAnalysisFileImporter",
-          "category": "processing",
-          "surfaceHash": "5c3713c03bfbfa487e44534b47cf1cff6964b9ac28e996092ed315207a0a78eb",
-          "protectedMembers": [
-            "Method:PVAD.Core.Contracts.DesignExportDto Import(SkiaSharp.SKBitmap, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double])",
-            "Method:PVAD.FileImporter.ImageAnalysis.ImageAnalysisImportResult ImportWithAnalysis(SkiaSharp.SKBitmap, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double], PVAD.FileImporter.ImageAnalysis.ImageAnalysisOptions)",
-            "Method:System.Threading.Tasks.Task`1[PVAD.Core.Contracts.DesignExportDto] ImportAsync(System.IO.Stream, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double])",
-            "Method:System.Threading.Tasks.Task`1[PVAD.FileImporter.ImageAnalysis.ImageAnalysisImportResult] ImportWithAnalysisAsync(System.IO.Stream, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double], Boolean)",
-            "Method:System.Threading.Tasks.Task`1[PVAD.FileImporter.ImageAnalysis.ImageAnalysisImportResult] ImportWithAnalysisAsync(System.IO.Stream, System.String, System.Nullable`1[System.Double], System.Nullable`1[System.Double], PVAD.FileImporter.ImageAnalysis.ImageAnalysisOptions)"
-          ],
-          "freeMethods": [],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.ImageAnalysisImportResult",
-          "category": "model",
-          "surfaceHash": "391009336d54a59205684c635cd4dae4080f81a631bb79ca630e5f724a40ac54",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.ImageAnalysisOptions",
-          "category": "model",
-          "surfaceHash": "f6a31713d85ee3b795b4dae329e563fa4f9706ba5f3a805ccbaeb6e5135cdff5",
-          "protectedMembers": [],
-          "freeMethods": [],
-          "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
-          "evidence": []
-        },
-        {
-          "type": "PVAD.FileImporter.ImageAnalysis.Templates.CharacterTemplates",
-          "category": "processing",
-          "surfaceHash": "fb19cc6ad505f0c987d2c054195c9b752593cff6cf37f7f007ef0ed47127d740",
-          "protectedMembers": [
-            "Method:Boolean TryGetBestTemplate(Char, Single[], Single[] ByRef, Double ByRef)",
-            "Method:Boolean TryGetTemplate(Char, Single[] ByRef)",
-            "Method:System.Collections.Generic.IReadOnlyList`1[System.ValueTuple`2[System.Char,System.Double]] MatchTop(Single[], Int32)",
-            "Method:System.ValueTuple`2[System.Char,System.Double] Match(Single[])"
-          ],
-          "freeMethods": [
-            "Method:Double NormalizedCrossCorrelation(Single[], Single[])"
-          ],
-          "reason": "Listed processing members require Importer rights; other members are setup, configuration, capability lookup, value arithmetic or disposal, not a reusable processing grant.",
-          "evidence": [
-            "tools/native-licensing/ImageEngineProbe/Program.cs"
-          ]
-        }
-      ]
-    },
-    {
       "assembly": "PVAD.FileImporter.ImageOcr",
       "types": [
         {
@@ -3779,7 +3450,7 @@
         {
           "type": "PVAD.FileImporter.ImageOcr.OcrBoundingBox",
           "category": "model",
-        "surfaceHash": "c75c89b554a1ca3fbbd94bcbfe3e49949fa92f1e73223d707056eda0cc2a84e6",
+          "surfaceHash": "c75c89b554a1ca3fbbd94bcbfe3e49949fa92f1e73223d707056eda0cc2a84e6",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3788,7 +3459,7 @@
         {
           "type": "PVAD.FileImporter.ImageOcr.OcrImagePage",
           "category": "model",
-        "surfaceHash": "18229c09ab387ccdd25e450ce6cce1826d166e850169f8f2c8b1cc5dcd025a7c",
+          "surfaceHash": "18229c09ab387ccdd25e450ce6cce1826d166e850169f8f2c8b1cc5dcd025a7c",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
@@ -3851,7 +3522,7 @@
         {
           "type": "PVAD.FileImporter.ImageOcr.OcrWorkerProcessResult",
           "category": "model",
-        "surfaceHash": "44d5018aadedef289832bee2db7d818695a283bcd4bb91ad34463dfc05e3179f",
+          "surfaceHash": "44d5018aadedef289832bee2db7d818695a283bcd4bb91ad34463dfc05e3179f",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",

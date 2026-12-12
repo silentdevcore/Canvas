@@ -1,4 +1,5 @@
 using System.Formats.Asn1;
+using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
 using System.Security.Cryptography.Pkcs;
@@ -9,10 +10,15 @@ namespace PVAD.Importer.Tests;
 
 public sealed class PdfRfc3161TimestampAuthorityTests
 {
-    [Fact]
-    public async Task GetTimestampTokenAsync_ShouldValidateResponseNonceImprintAndSignature()
+    [Theory]
+    [InlineData("2026-01-15T12:30:00Z")]
+    [InlineData("2026-01-15T12:30:00.5Z")]
+    [InlineData("2026-01-15T12:30:00.125Z")]
+    public async Task GetTimestampTokenAsync_ShouldValidateResponseNonceImprintAndSignature(string timestampValue)
     {
-        var timestamp = DateTimeOffset.UtcNow;
+        // Exercise whole and fractional seconds without depending on the system clock's
+        // arbitrary 100-ns remainder, which the framework's ASN.1 roundtrip can round.
+        var timestamp = DateTimeOffset.Parse(timestampValue, CultureInfo.InvariantCulture);
         using var handler = new TimestampHandler(timestamp);
         using var client = new HttpClient(handler);
         var authority = new PdfRfc3161TimestampAuthority(

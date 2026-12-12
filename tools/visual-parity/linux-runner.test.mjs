@@ -7,7 +7,8 @@ const runner = readFileSync(new URL('./linux/run.sh', import.meta.url), 'utf8');
 
 test('Linux parity uses the project browser, Node 22 and .NET 10 without a privileged runtime user', () => {
   assert.match(dockerfile, /FROM node:22-bookworm-slim AS node/);
-  assert.match(dockerfile, /FROM mcr\.microsoft\.com\/dotnet\/sdk:10\.0-noble AS dotnet/);
+  const sdk = JSON.parse(readFileSync(new URL('../../global.json', import.meta.url), 'utf8')).sdk.version;
+  assert.ok(dockerfile.includes(`FROM mcr.microsoft.com/dotnet/sdk:${sdk}-noble AS dotnet`), 'Linux parity must use the serviced repository SDK.');
   assert.match(dockerfile, /FROM mcr\.microsoft\.com\/playwright:v1\.64\.1-noble/);
   assert.match(dockerfile, /USER pwuser/);
   assert.match(dockerfile, /HOME=\/tmp\/pvad-linux-home/);

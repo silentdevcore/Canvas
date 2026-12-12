@@ -1,3 +1,7 @@
+> Retirement note (2026-12-11): the custom image-analysis importer is removed.
+> This document is a historical plan. Tesseract OCR and image insertion remain.
+> See [current migration guidance](../docs/guides/PVAD.Image-Analysis-Retirement.md).
+
 # Image -> PVAD JSON / PDF Conversion Checklist
 
 Scope: build a custom raster-image analysis engine (`PVAD.FileImporter.ImageAnalysis`) that converts images into editable PVADE designs by recognizing layout, colors, shapes, and eventually text content without external OCR/CV binaries such as Tesseract. The engine should mirror the staged architecture of `PVAD.Importer`, but stay deterministic, testable, and self-contained.

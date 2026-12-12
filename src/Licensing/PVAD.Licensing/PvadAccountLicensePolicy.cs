@@ -64,6 +64,7 @@ internal static class PvadAccountLicensePolicy
         new("import.xml", Allow),
         new("import.svg", Deny),
         new("import.image", Deny),
+        // Compatibility ID for existing signed licenses; no active importer uses it.
         new("image.analysis", Deny),
         new("image.ocr", Deny),
 

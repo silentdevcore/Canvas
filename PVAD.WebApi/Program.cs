@@ -9,7 +9,6 @@ using OpenIddict.Validation.AspNetCore;
 using System.Threading.RateLimiting;
 using PVAD.Core.Contracts;
 using PVAD.FileImporter;
-using PVAD.FileImporter.ImageAnalysis;
 using PVAD.FileImporter.ImageOcr;
 using PVAD.Infrastructure.Persistence;
 using PVAD.Infrastructure.Persistence.Identity;
@@ -654,7 +653,6 @@ builder.Services.AddTransient<IFileImporter, MarkdownFileImporter>();
 builder.Services.AddTransient<IFileImporter, OdtFileImporter>();
 builder.Services.AddTransient<IFileImporter, SvgFileImporter>();
 builder.Services.AddTransient<IFileImporter, ImageFileImporter>();
-builder.Services.AddTransient<ImageAnalysisFileImporter>();
 builder.Services.AddSingleton<IOcrEngine>(sp =>
 {
     var tessDataPath = builder.Configuration["Ocr:TessDataPath"];

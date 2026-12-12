@@ -65,7 +65,7 @@
                 "$ref": "#/components/schemas/RequestAccountClosureRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestAccountClosureRequest"
               }
@@ -114,7 +114,7 @@
                 "$ref": "#/components/schemas/RequestAccountClosureRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestAccountClosureRequest"
               }
@@ -450,7 +450,7 @@
                 "$ref": "#/components/schemas/UpdateAccountOrganizationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAccountOrganizationRequest"
               }
@@ -535,7 +535,7 @@
                 "$ref": "#/components/schemas/InviteAccountOrganizationMemberRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/InviteAccountOrganizationMemberRequest"
               }
@@ -595,7 +595,7 @@
                 "$ref": "#/components/schemas/UpdateAccountOrganizationMemberRolesRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAccountOrganizationMemberRolesRequest"
               }
@@ -696,7 +696,7 @@
                 "$ref": "#/components/schemas/UpdateDisplayNameRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateDisplayNameRequest"
               }
@@ -745,7 +745,7 @@
                 "$ref": "#/components/schemas/UpdateLocaleRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateLocaleRequest"
               }
@@ -794,7 +794,7 @@
                 "$ref": "#/components/schemas/RequestEmailChangeRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestEmailChangeRequest"
               }
@@ -826,7 +826,7 @@
                 "$ref": "#/components/schemas/ChangePasswordRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ChangePasswordRequest"
               }
@@ -858,7 +858,7 @@
                 "$ref": "#/components/schemas/UpdateAccountConsentRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAccountConsentRequest"
               }
@@ -945,7 +945,7 @@
                 "$ref": "#/components/schemas/RegisterAccountRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RegisterAccountRequest"
               }
@@ -994,7 +994,7 @@
                 "$ref": "#/components/schemas/ResendVerificationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ResendVerificationRequest"
               }
@@ -1043,7 +1043,7 @@
                 "$ref": "#/components/schemas/VerifyRegistrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/VerifyRegistrationRequest"
               }
@@ -1201,7 +1201,7 @@
                 "$ref": "#/components/schemas/CreateAccountServiceAccountRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateAccountServiceAccountRequest"
               }
@@ -1261,7 +1261,7 @@
                 "$ref": "#/components/schemas/CreateAccountApiKeyRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateAccountApiKeyRequest"
               }
@@ -1755,7 +1755,7 @@
                 "$ref": "#/components/schemas/AuditExportRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AuditExportRequest"
               }
@@ -1821,7 +1821,7 @@
                 "$ref": "#/components/schemas/CreateAdminInvitationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateAdminInvitationRequest"
               }
@@ -1897,7 +1897,7 @@
                 "$ref": "#/components/schemas/CreateLegalDocumentRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateLegalDocumentRequest"
               }
@@ -2082,7 +2082,7 @@
                 "$ref": "#/components/schemas/AdminLegalAcceptanceExportRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AdminLegalAcceptanceExportRequest"
               }
@@ -2154,7 +2154,7 @@
                 "$ref": "#/components/schemas/CreateLegalVersionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateLegalVersionRequest"
               }
@@ -2214,7 +2214,7 @@
                 "$ref": "#/components/schemas/UpdateLegalVersionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateLegalVersionRequest"
               }
@@ -2314,7 +2314,7 @@
                 "$ref": "#/components/schemas/ReviewLegalVersionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReviewLegalVersionRequest"
               }
@@ -2374,7 +2374,7 @@
                 "$ref": "#/components/schemas/PublishLegalVersionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/PublishLegalVersionRequest"
               }
@@ -2499,7 +2499,7 @@
                 "$ref": "#/components/schemas/IssueOfflineLicenseRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/IssueOfflineLicenseRequest"
               }
@@ -2622,7 +2622,7 @@
                 "$ref": "#/components/schemas/ReplaceOfflineLicenseRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReplaceOfflineLicenseRequest"
               }
@@ -2749,7 +2749,7 @@
                 "$ref": "#/components/schemas/RevokeOfflineLicenseRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RevokeOfflineLicenseRequest"
               }
@@ -3001,7 +3001,7 @@
                 "$ref": "#/components/schemas/CreateAdminOrganizationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateAdminOrganizationRequest"
               }
@@ -3099,7 +3099,7 @@
                 "$ref": "#/components/schemas/UpdateAdminOrganizationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAdminOrganizationRequest"
               }
@@ -3206,7 +3206,7 @@
                 "$ref": "#/components/schemas/AddAdminOrganizationMemberRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AddAdminOrganizationMemberRequest"
               }
@@ -3390,7 +3390,7 @@
                 "$ref": "#/components/schemas/CreateRetentionLegalHoldRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateRetentionLegalHoldRequest"
               }
@@ -3450,7 +3450,7 @@
                 "$ref": "#/components/schemas/ReleaseRetentionLegalHoldRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReleaseRetentionLegalHoldRequest"
               }
@@ -3526,7 +3526,7 @@
                 "$ref": "#/components/schemas/AdminRoleWriteRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AdminRoleWriteRequest"
               }
@@ -3648,7 +3648,7 @@
                 "$ref": "#/components/schemas/AdminRoleWriteRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AdminRoleWriteRequest"
               }
@@ -3767,7 +3767,7 @@
                 "$ref": "#/components/schemas/AdminRoleCloneRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AdminRoleCloneRequest"
               }
@@ -3896,7 +3896,7 @@
                 "$ref": "#/components/schemas/CreateServiceAccountRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateServiceAccountRequest"
               }
@@ -3956,7 +3956,7 @@
                 "$ref": "#/components/schemas/CreateApiKeyRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateApiKeyRequest"
               }
@@ -4129,7 +4129,7 @@
                 "$ref": "#/components/schemas/CreateAdminSubscriptionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateAdminSubscriptionRequest"
               }
@@ -4227,7 +4227,7 @@
                 "$ref": "#/components/schemas/UpdateAdminSubscriptionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAdminSubscriptionRequest"
               }
@@ -4487,7 +4487,7 @@
                 "$ref": "#/components/schemas/ExtendTrialRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ExtendTrialRequest"
               }
@@ -4547,7 +4547,7 @@
                 "$ref": "#/components/schemas/RenewSubscriptionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RenewSubscriptionRequest"
               }
@@ -4607,7 +4607,7 @@
                 "$ref": "#/components/schemas/GracePeriodRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/GracePeriodRequest"
               }
@@ -4667,7 +4667,7 @@
                 "$ref": "#/components/schemas/CancelSubscriptionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CancelSubscriptionRequest"
               }
@@ -4912,7 +4912,7 @@
                 "$ref": "#/components/schemas/UpdateAdminUserProfileRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAdminUserProfileRequest"
               }
@@ -5012,7 +5012,7 @@
                 "$ref": "#/components/schemas/UpdateAdminUserDeletionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAdminUserDeletionRequest"
               }
@@ -5110,7 +5110,7 @@
                 "$ref": "#/components/schemas/BulkAdminUserRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/BulkAdminUserRequest"
               }
@@ -5291,7 +5291,7 @@
                 "$ref": "#/components/schemas/UpdateAdminUserStatusRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAdminUserStatusRequest"
               }
@@ -5351,7 +5351,7 @@
                 "$ref": "#/components/schemas/UpdateAdminUserRolesRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAdminUserRolesRequest"
               }
@@ -5458,7 +5458,7 @@
                 "$ref": "#/components/schemas/LoginRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginRequest"
               }
@@ -5567,7 +5567,7 @@
                 "$ref": "#/components/schemas/LoginRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginRequest"
               }
@@ -5774,7 +5774,7 @@
                 "$ref": "#/components/schemas/SwitchOrganizationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SwitchOrganizationRequest"
               }
@@ -5823,7 +5823,7 @@
                 "$ref": "#/components/schemas/SwitchOrganizationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SwitchOrganizationRequest"
               }
@@ -5896,7 +5896,7 @@
                 "$ref": "#/components/schemas/AcceptInvitationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AcceptInvitationRequest"
               }
@@ -5928,7 +5928,7 @@
                 "$ref": "#/components/schemas/AcceptInvitationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AcceptInvitationRequest"
               }
@@ -5960,7 +5960,7 @@
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
@@ -5992,7 +5992,7 @@
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
@@ -6024,7 +6024,7 @@
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
@@ -6056,7 +6056,7 @@
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestPasswordResetRequest"
               }
@@ -6088,7 +6088,7 @@
                 "$ref": "#/components/schemas/ConfirmPasswordResetRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ConfirmPasswordResetRequest"
               }
@@ -6120,7 +6120,7 @@
                 "$ref": "#/components/schemas/ConfirmPasswordResetRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ConfirmPasswordResetRequest"
               }
@@ -6152,7 +6152,7 @@
                 "$ref": "#/components/schemas/ConfirmEmailChangeRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ConfirmEmailChangeRequest"
               }
@@ -6184,7 +6184,7 @@
                 "$ref": "#/components/schemas/ConfirmEmailChangeRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ConfirmEmailChangeRequest"
               }
@@ -6216,7 +6216,7 @@
                 "$ref": "#/components/schemas/BrowserTelemetryBatch"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/BrowserTelemetryBatch"
               }
@@ -6396,7 +6396,7 @@
                 "$ref": "#/components/schemas/CreateDesignerHandoffRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateDesignerHandoffRequest"
               }
@@ -6428,7 +6428,7 @@
                 "$ref": "#/components/schemas/ExchangeDesignerHandoffRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ExchangeDesignerHandoffRequest"
               }
@@ -6509,7 +6509,7 @@
                 "$ref": "#/components/schemas/SaveCodeWorkspaceRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SaveCodeWorkspaceRequest"
               }
@@ -6569,7 +6569,7 @@
                 "$ref": "#/components/schemas/CodeOperationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CodeOperationRequest"
               }
@@ -6612,7 +6612,7 @@
                 "$ref": "#/components/schemas/ConvertCodeWorkspaceRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ConvertCodeWorkspaceRequest"
               }
@@ -6672,7 +6672,7 @@
                 "$ref": "#/components/schemas/CodeOperationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CodeOperationRequest"
               }
@@ -6732,7 +6732,7 @@
                 "$ref": "#/components/schemas/CompareCodeWorkspaceRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CompareCodeWorkspaceRequest"
               }
@@ -6792,7 +6792,7 @@
                 "$ref": "#/components/schemas/ApplyCodeWorkspaceRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ApplyCodeWorkspaceRequest"
               }
@@ -6901,7 +6901,7 @@
                 "$ref": "#/components/schemas/RestoreCodeWorkspaceRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/RestoreCodeWorkspaceRequest"
               }
@@ -6977,7 +6977,7 @@
                 "$ref": "#/components/schemas/ReplaceDesignerElementFavoritesRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReplaceDesignerElementFavoritesRequest"
               }
@@ -7074,7 +7074,7 @@
                 "$ref": "#/components/schemas/SetDesignerFeaturePreferenceRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SetDesignerFeaturePreferenceRequest"
               }
@@ -7133,7 +7133,7 @@
                 "$ref": "#/components/schemas/SetDesignerFeaturePolicyRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SetDesignerFeaturePolicyRequest"
               }
@@ -7380,7 +7380,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -7400,7 +7400,7 @@
               }
             },
             "content": {
-              "application/vnd.pvad.pvadp\u002Bzip": {
+              "application/vnd.pvad.pvadp+zip": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
@@ -7431,7 +7431,7 @@
                 "$ref": "#/components/schemas/PvadPdfProjectExportRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/PvadPdfProjectExportRequest"
               }
@@ -7451,7 +7451,7 @@
               }
             },
             "content": {
-              "application/vnd.pvad.pvadp\u002Bzip": {
+              "application/vnd.pvad.pvadp+zip": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
@@ -7482,7 +7482,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -7502,7 +7502,7 @@
               }
             },
             "content": {
-              "application/vnd.pvad.pvads\u002Bzip": {
+              "application/vnd.pvad.pvads+zip": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
@@ -7519,7 +7519,7 @@
           "Designer Projects"
         ],
         "summary": "Open a PVADP PDF Project",
-        "description": "Accepts a bounded .pvadp package (or its matching previous-generation extension) as multipart field \u0060file\u0060. Optional \u0060reservedIds\u0060 is a JSON string array used only to remap IDs that collide with the selected target. A reviewed schema upgrade is reported through \u0060upgradeReport\u0060 and never modifies the uploaded source package.",
+        "description": "Accepts a bounded .pvadp package (or its matching previous-generation extension) as multipart field `file`. Optional `reservedIds` is a JSON string array used only to remap IDs that collide with the selected target. A reviewed schema upgrade is reported through `upgradeReport` and never modifies the uploaded source package.",
         "operationId": "openPdfProject",
         "requestBody": {
           "content": {
@@ -7575,7 +7575,7 @@
           "Designer Projects"
         ],
         "summary": "Open a PVADS Spreadsheet Project",
-        "description": "Accepts a bounded .pvads package (or its matching previous-generation extension) as multipart field \u0060file\u0060. Optional \u0060reservedIds\u0060 is a JSON string array used only to remap IDs that collide with the selected target. A reviewed schema upgrade is reported through \u0060upgradeReport\u0060 and never modifies the uploaded source package.",
+        "description": "Accepts a bounded .pvads package (or its matching previous-generation extension) as multipart field `file`. Optional `reservedIds` is a JSON string array used only to remap IDs that collide with the selected target. A reviewed schema upgrade is reported through `upgradeReport` and never modifies the uploaded source package.",
         "operationId": "openSpreadsheetProject",
         "requestBody": {
           "content": {
@@ -7631,7 +7631,7 @@
           "Designer Projects"
         ],
         "summary": "Validate a PVADP PDF Project",
-        "description": "Accepts a bounded .pvadp package (or its matching previous-generation extension) as multipart field \u0060file\u0060.",
+        "description": "Accepts a bounded .pvadp package (or its matching previous-generation extension) as multipart field `file`.",
         "operationId": "validatePdfProject",
         "requestBody": {
           "content": {
@@ -7683,7 +7683,7 @@
           "Designer Projects"
         ],
         "summary": "Validate a PVADS Spreadsheet Project",
-        "description": "Accepts a bounded .pvads package (or its matching previous-generation extension) as multipart field \u0060file\u0060.",
+        "description": "Accepts a bounded .pvads package (or its matching previous-generation extension) as multipart field `file`.",
         "operationId": "validateSpreadsheetProject",
         "requestBody": {
           "content": {
@@ -7735,7 +7735,7 @@
           "Designer Projects"
         ],
         "summary": "Inspect a PVADP PDF Project",
-        "description": "Accepts a bounded .pvadp package (or its matching previous-generation extension) as multipart field \u0060file\u0060.",
+        "description": "Accepts a bounded .pvadp package (or its matching previous-generation extension) as multipart field `file`.",
         "operationId": "inspectPdfProject",
         "requestBody": {
           "content": {
@@ -7787,7 +7787,7 @@
           "Designer Projects"
         ],
         "summary": "Inspect a PVADS Spreadsheet Project",
-        "description": "Accepts a bounded .pvads package (or its matching previous-generation extension) as multipart field \u0060file\u0060.",
+        "description": "Accepts a bounded .pvads package (or its matching previous-generation extension) as multipart field `file`.",
         "operationId": "inspectSpreadsheetProject",
         "requestBody": {
           "content": {
@@ -7850,7 +7850,7 @@
                 "$ref": "#/components/schemas/DesignerSymbolRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignerSymbolRequest"
               }
@@ -7962,7 +7962,7 @@
                 "$ref": "#/components/schemas/CreateDesignerTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateDesignerTemplateRequest"
               }
@@ -8062,7 +8062,7 @@
                 "$ref": "#/components/schemas/UpdateDesignerTemplateMetadataRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateDesignerTemplateMetadataRequest"
               }
@@ -8122,7 +8122,7 @@
                 "$ref": "#/components/schemas/UpdateDesignerTemplateDraftRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateDesignerTemplateDraftRequest"
               }
@@ -8182,7 +8182,7 @@
                 "$ref": "#/components/schemas/TemplateRevisionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/TemplateRevisionRequest"
               }
@@ -8242,7 +8242,7 @@
                 "$ref": "#/components/schemas/TemplateRevisionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/TemplateRevisionRequest"
               }
@@ -8349,7 +8349,7 @@
                 "$ref": "#/components/schemas/CreateDesignerTemplateVersionRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateDesignerTemplateVersionRequest"
               }
@@ -8459,7 +8459,7 @@
                 "$ref": "#/components/schemas/PublishDesignerTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/PublishDesignerTemplateRequest"
               }
@@ -8562,7 +8562,7 @@
             "name": "dpi",
             "in": "query",
             "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
               "type": [
                 "number",
                 "string"
@@ -8603,7 +8603,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -8662,7 +8662,7 @@
                 "$ref": "#/components/schemas/CodeMigrationJobRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CodeMigrationJobRequest"
               }
@@ -8711,7 +8711,7 @@
                 "$ref": "#/components/schemas/FindAndReplaceApiRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/FindAndReplaceApiRequest"
               }
@@ -8780,7 +8780,7 @@
                 "$ref": "#/components/schemas/FindAndReplaceApiRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/FindAndReplaceApiRequest"
               }
@@ -8849,7 +8849,7 @@
                 "$ref": "#/components/schemas/CloneApiRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CloneApiRequest"
               }
@@ -8918,7 +8918,7 @@
                 "$ref": "#/components/schemas/CloneApiRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CloneApiRequest"
               }
@@ -8987,7 +8987,7 @@
                 "$ref": "#/components/schemas/ExtractPagesApiRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ExtractPagesApiRequest"
               }
@@ -9056,7 +9056,7 @@
                 "$ref": "#/components/schemas/ExtractPagesApiRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ExtractPagesApiRequest"
               }
@@ -10317,134 +10317,14 @@
         "tags": [
           "DocumentOps"
         ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "allOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "file": {
-                        "$ref": "#/components/schemas/IFormFile"
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "pageWidthPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
-                        "type": [
-                          "number",
-                          "string"
-                        ],
-                        "format": "double"
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "pageHeightPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
-                        "type": [
-                          "number",
-                          "string"
-                        ],
-                        "format": "double"
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "includeDiagnostics": {
-                        "type": "boolean",
-                        "default": false
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "includeDebugOverlay": {
-                        "type": "boolean",
-                        "default": false
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "includeFallbackImageLayer": {
-                        "type": "boolean",
-                        "default": false
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "lowConfidenceThreshold": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
-                        "type": [
-                          "number",
-                          "string"
-                        ],
-                        "format": "double"
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/DesignExportDto"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DesignExportDto"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DesignExportDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+          "410": {
+            "description": "The custom image-analysis importer has been removed."
           }
-        }
+        },
+        "deprecated": true,
+        "summary": "Retired custom image-analysis importer",
+        "description": "Returns HTTP 410. Use import-image for an image element or convert-image-to-pdf for Tesseract OCR."
       }
     },
     "/api/pvad/document/import-image-analysis": {
@@ -10452,134 +10332,14 @@
         "tags": [
           "DocumentOps"
         ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "allOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "file": {
-                        "$ref": "#/components/schemas/IFormFile"
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "pageWidthPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
-                        "type": [
-                          "number",
-                          "string"
-                        ],
-                        "format": "double"
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "pageHeightPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
-                        "type": [
-                          "number",
-                          "string"
-                        ],
-                        "format": "double"
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "includeDiagnostics": {
-                        "type": "boolean",
-                        "default": false
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "includeDebugOverlay": {
-                        "type": "boolean",
-                        "default": false
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "includeFallbackImageLayer": {
-                        "type": "boolean",
-                        "default": false
-                      }
-                    }
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "lowConfidenceThreshold": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
-                        "type": [
-                          "number",
-                          "string"
-                        ],
-                        "format": "double"
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/DesignExportDto"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DesignExportDto"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DesignExportDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+          "410": {
+            "description": "The custom image-analysis importer has been removed."
           }
-        }
+        },
+        "deprecated": true,
+        "summary": "Retired custom image-analysis importer",
+        "description": "Returns HTTP 410. Use import-image for an image element or convert-image-to-pdf for Tesseract OCR."
       }
     },
     "/api/document/sign-docx": {
@@ -10735,7 +10495,7 @@
             "name": "dpi",
             "in": "query",
             "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
               "type": [
                 "number",
                 "string"
@@ -10775,7 +10535,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -10847,7 +10607,7 @@
             "name": "dpi",
             "in": "query",
             "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
               "type": [
                 "number",
                 "string"
@@ -10887,7 +10647,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -10959,7 +10719,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -11011,7 +10771,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -11145,7 +10905,7 @@
                     "type": "object",
                     "properties": {
                       "pageWidthPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                         "type": [
                           "number",
                           "string"
@@ -11158,7 +10918,7 @@
                     "type": "object",
                     "properties": {
                       "pageHeightPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                         "type": [
                           "number",
                           "string"
@@ -11243,7 +11003,7 @@
                     "type": "object",
                     "properties": {
                       "lowConfidenceThreshold": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                         "type": [
                           "number",
                           "string"
@@ -11367,7 +11127,7 @@
                     "type": "object",
                     "properties": {
                       "pageWidthPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                         "type": [
                           "number",
                           "string"
@@ -11380,7 +11140,7 @@
                     "type": "object",
                     "properties": {
                       "pageHeightPt": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                         "type": [
                           "number",
                           "string"
@@ -11465,7 +11225,7 @@
                     "type": "object",
                     "properties": {
                       "lowConfidenceThreshold": {
-                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                        "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                         "type": [
                           "number",
                           "string"
@@ -12180,7 +11940,7 @@
                 "$ref": "#/components/schemas/MigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/MigrationRequest"
               }
@@ -12232,7 +11992,7 @@
                 "$ref": "#/components/schemas/MigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/MigrationRequest"
               }
@@ -12284,7 +12044,7 @@
                 "$ref": "#/components/schemas/ReportToDesignRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReportToDesignRequest"
               }
@@ -12336,7 +12096,7 @@
                 "$ref": "#/components/schemas/ReportToDesignRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReportToDesignRequest"
               }
@@ -12388,7 +12148,7 @@
                 "$ref": "#/components/schemas/MigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/MigrationRequest"
               }
@@ -12440,7 +12200,7 @@
                 "$ref": "#/components/schemas/MigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/MigrationRequest"
               }
@@ -12550,7 +12310,7 @@
                 "$ref": "#/components/schemas/NutrientViewerMigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/NutrientViewerMigrationRequest"
               }
@@ -12614,7 +12374,7 @@
                 "$ref": "#/components/schemas/DynamicClientRegistrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DynamicClientRegistrationRequest"
               }
@@ -12743,7 +12503,7 @@
           "PdfEInvoices"
         ],
         "summary": "Generate invoice XML from typed invoice data",
-        "description": "Produces deterministic CII (Factur-X, ZUGFeRD) or UBL (XRechnung) XML from a typed invoice document. Tax groups and totals are calculated by PVAD. Requires the \u0060designer.pdf.e-invoices.generate\u0060 permission and the \u0060generator\u0060 product entitlement. The JSON request body is limited to 2 MiB.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Produces deterministic CII (Factur-X, ZUGFeRD) or UBL (XRechnung) XML from a typed invoice document. Tax groups and totals are calculated by PVAD. Requires the `designer.pdf.e-invoices.generate` permission and the `generator` product entitlement. The JSON request body is limited to 2 MiB.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -12795,8 +12555,8 @@
                           "description": "PVAD Generator subscription",
                           "quantity": 1,
                           "unitCode": "C62",
-                          "netAmount": 100.00,
-                          "taxRatePercent": 19.00
+                          "netAmount": 100.0,
+                          "taxRatePercent": 19.0
                         }
                       ]
                     }
@@ -12839,8 +12599,8 @@
                           "description": "PVAD Generator subscription",
                           "quantity": 1,
                           "unitCode": "C62",
-                          "netAmount": 100.00,
-                          "taxRatePercent": 19.00
+                          "netAmount": 100.0,
+                          "taxRatePercent": 19.0
                         }
                       ]
                     }
@@ -12883,8 +12643,8 @@
                           "description": "PVAD Generator subscription",
                           "quantity": 1,
                           "unitCode": "C62",
-                          "netAmount": 100.00,
-                          "taxRatePercent": 19.00
+                          "netAmount": 100.0,
+                          "taxRatePercent": 19.0
                         }
                       ]
                     }
@@ -12892,7 +12652,7 @@
                 }
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -12946,7 +12706,7 @@
           "PdfEInvoices"
         ],
         "summary": "Create a visible PDF/A-3 hybrid invoice",
-        "description": "Renders a visible invoice page and embeds the generated XML as a PDF/A-3 associated file, so the rendered content and the embedded semantic values agree. Requires the \u0060designer.pdf.e-invoices.create\u0060 permission and the \u0060generator\u0060 entitlement. Limited to 2 000 invoice lines and a 50 MiB generated PDF.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Renders a visible invoice page and embeds the generated XML as a PDF/A-3 associated file, so the rendered content and the embedded semantic values agree. Requires the `designer.pdf.e-invoices.create` permission and the `generator` entitlement. Limited to 2 000 invoice lines and a 50 MiB generated PDF.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -12998,8 +12758,8 @@
                           "description": "PVAD Generator subscription",
                           "quantity": 1,
                           "unitCode": "C62",
-                          "netAmount": 100.00,
-                          "taxRatePercent": 19.00
+                          "netAmount": 100.0,
+                          "taxRatePercent": 19.0
                         }
                       ]
                     }
@@ -13042,8 +12802,8 @@
                           "description": "PVAD Generator subscription",
                           "quantity": 1,
                           "unitCode": "C62",
-                          "netAmount": 100.00,
-                          "taxRatePercent": 19.00
+                          "netAmount": 100.0,
+                          "taxRatePercent": 19.0
                         }
                       ]
                     }
@@ -13086,8 +12846,8 @@
                           "description": "PVAD Generator subscription",
                           "quantity": 1,
                           "unitCode": "C62",
-                          "netAmount": 100.00,
-                          "taxRatePercent": 19.00
+                          "netAmount": 100.0,
+                          "taxRatePercent": 19.0
                         }
                       ]
                     }
@@ -13095,7 +12855,7 @@
                 }
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -13149,7 +12909,7 @@
           "PdfEInvoices"
         ],
         "summary": "Validate invoice XML",
-        "description": "Validates uploaded invoice XML against the declared standard, version and profile. Requires the \u0060designer.pdf.e-invoices.validate\u0060 permission. The upload is limited to 10 MiB; DTDs, external entities and unsupported syntaxes are rejected.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Validates uploaded invoice XML against the declared standard, version and profile. Requires the `designer.pdf.e-invoices.validate` permission. The upload is limited to 10 MiB; DTDs, external entities and unsupported syntaxes are rejected.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -13244,7 +13004,7 @@
           "PdfEInvoices"
         ],
         "summary": "Inspect the invoice attachments of a PDF",
-        "description": "Lists every document-associated file, its integrity state, the recognised standard, syntax, profile and semantic values, and a conservative comparison against the visible PDF text. Requires the \u0060designer.pdf.e-invoices.read\u0060 permission. The upload is limited to 100 MiB.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Lists every document-associated file, its integrity state, the recognised standard, syntax, profile and semantic values, and a conservative comparison against the visible PDF text. Requires the `designer.pdf.e-invoices.read` permission. The upload is limited to 100 MiB.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -13319,7 +13079,7 @@
           "PdfEInvoices"
         ],
         "summary": "Extract one invoice attachment byte for byte",
-        "description": "Returns one associated file exactly as it is stored, after verifying its declared size and PDF checksum. Requires the \u0060designer.pdf.e-invoices.read\u0060 permission.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Returns one associated file exactly as it is stored, after verifying its declared size and PDF checksum. Requires the `designer.pdf.e-invoices.read` permission.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -13403,7 +13163,7 @@
           "PdfEInvoices"
         ],
         "summary": "Report what attaching an invoice would do",
-        "description": "Runs every attachment check without producing a document: archival profile, required conversion, signatures, conflicting attachments, XMP readability, estimated output size, invoice validation and PDF/XML semantic consistency. Requires the same permission as \u0060attach\u0060, because the report describes the document\u0027s content.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Runs every attachment check without producing a document: archival profile, required conversion, signatures, conflicting attachments, XMP readability, estimated output size, invoice validation and PDF/XML semantic consistency. Requires the same permission as `attach`, because the report describes the document's content.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -13586,7 +13346,7 @@
           "PdfEInvoices"
         ],
         "summary": "Attach invoice XML to an existing PDF",
-        "description": "Embeds validated invoice XML into a PDF that already exists. A source that already identifies PDF/A-3b receives an incremental update, so the original bytes are the prefix of the result and no visible page can change. A source whose archival identification forbids embedded files is converted to PDF/A-3b first, which rewrites the file and therefore requires \u0060allowArchiveConversion=true\u0060. Modifying a signed document requires \u0060allowSignatureInvalidation=true\u0060: a rewrite removes its signatures, while an incremental attachment preserves the signed bytes but adds a later revision. Replacing an existing invoice attachment (\u0060replaceExistingInvoice\u0060) and attaching an invoice whose values were not found in the visible page (\u0060allowInconsistentPdf\u0060) each require their own explicit approval. Blocked operations return \u0060409\u0060 with the full preflight report and never modify the source. Requires the \u0060designer.pdf.e-invoices.attach\u0060 permission and the \u0060generator\u0060 entitlement; the source PDF is limited to 100 MiB, the invoice XML to 10 MiB and the result to 120 MiB.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | \u0060isStructurallyValid\u0060 | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | \u0060diagnostics\u0060 with stable invoice-validation codes | PVAD\u0027s own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | \u0060isConformanceValidated\u0060, \u0060conformanceStatus\u0060 | \u0060validated\u0060, \u0060invalid\u0060 or \u0060notEvaluated\u0060, produced only by a pinned official XSD/Schematron artifact set that is identified by \u0060validatorArtifactSetId\u0060 and \u0060validatorArtifactSetSha256\u0060. \u0060notEvaluated\u0060 means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
+        "description": "Embeds validated invoice XML into a PDF that already exists. A source that already identifies PDF/A-3b receives an incremental update, so the original bytes are the prefix of the result and no visible page can change. A source whose archival identification forbids embedded files is converted to PDF/A-3b first, which rewrites the file and therefore requires `allowArchiveConversion=true`. Modifying a signed document requires `allowSignatureInvalidation=true`: a rewrite removes its signatures, while an incremental attachment preserves the signed bytes but adds a later revision. Replacing an existing invoice attachment (`replaceExistingInvoice`) and attaching an invoice whose values were not found in the visible page (`allowInconsistentPdf`) each require their own explicit approval. Blocked operations return `409` with the full preflight report and never modify the source. Requires the `designer.pdf.e-invoices.attach` permission and the `generator` entitlement; the source PDF is limited to 100 MiB, the invoice XML to 10 MiB and the result to 120 MiB.\n### Validation states\n\nPVAD reports three independent states and never merges them:\n\n| State | Field | Meaning |\n| --- | --- | --- |\n| Structural recognition | `isStructurallyValid` | The XML parsed under a bounded, DTD-free reader and was recognised as CII or UBL with a declared guideline identifier. It is **not** a conformance claim. |\n| PVAD business validation | `diagnostics` with stable invoice-validation codes | PVAD's own checks, for example profile/standard agreement and arithmetic totals. Wire identifiers are unchanged. |\n| Official conformance | `isConformanceValidated`, `conformanceStatus` | `validated`, `invalid` or `notEvaluated`, produced only by a pinned official XSD/Schematron artifact set that is identified by `validatorArtifactSetId` and `validatorArtifactSetSha256`. `notEvaluated` means no artifact set was configured for that standard, version, profile and syntax. |\n\nAn invoice is never reported as conformant on the strength of structural validation alone.",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -14452,7 +14212,7 @@
                     "format": "int32"
                   },
                   "X": {
-                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                     "type": [
                       "number",
                       "string"
@@ -14460,7 +14220,7 @@
                     "format": "double"
                   },
                   "Y": {
-                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                     "type": [
                       "number",
                       "string"
@@ -14468,7 +14228,7 @@
                     "format": "double"
                   },
                   "Width": {
-                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                     "type": [
                       "number",
                       "string"
@@ -14476,7 +14236,7 @@
                     "format": "double"
                   },
                   "Height": {
-                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
                     "type": [
                       "number",
                       "string"
@@ -15158,7 +14918,7 @@
                 ]
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -15247,7 +15007,7 @@
                 ]
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -16596,7 +16356,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -16666,7 +16426,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -16718,7 +16478,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -16787,7 +16547,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17007,7 +16767,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17102,7 +16862,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17189,7 +16949,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17273,7 +17033,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17386,7 +17146,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17499,7 +17259,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17594,7 +17354,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17672,7 +17432,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17724,7 +17484,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17776,7 +17536,7 @@
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/SpreadsheetDto"
               }
@@ -17858,7 +17618,7 @@
                 ]
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -17966,7 +17726,7 @@
                 ]
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -18058,7 +17818,7 @@
                 ]
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -18130,7 +17890,7 @@
                 ]
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "oneOf": [
                   {
@@ -18258,7 +18018,7 @@
             "text/json": {
               "schema": {}
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {}
             }
           },
@@ -18360,7 +18120,7 @@
             "text/json": {
               "schema": {}
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {}
             }
           },
@@ -18460,7 +18220,7 @@
                 "$ref": "#/components/schemas/TemplateRenderRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/TemplateRenderRequest"
               }
@@ -18539,7 +18299,7 @@
                 "$ref": "#/components/schemas/TemplateRenderRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/TemplateRenderRequest"
               }
@@ -18608,7 +18368,7 @@
                 "$ref": "#/components/schemas/CreateTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateTemplateRequest"
               }
@@ -18719,7 +18479,7 @@
                 "$ref": "#/components/schemas/CreateTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateTemplateRequest"
               }
@@ -18907,7 +18667,7 @@
                 "$ref": "#/components/schemas/UpdateTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateTemplateRequest"
               }
@@ -19076,7 +18836,7 @@
                 "$ref": "#/components/schemas/UpdateTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateTemplateRequest"
               }
@@ -19168,7 +18928,7 @@
                 "$ref": "#/components/schemas/ValidateTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ValidateTemplateRequest"
               }
@@ -19240,7 +19000,7 @@
                 "$ref": "#/components/schemas/ValidateTemplateRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ValidateTemplateRequest"
               }
@@ -19312,7 +19072,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -19384,7 +19144,7 @@
                 "$ref": "#/components/schemas/DesignExportDto"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/DesignExportDto"
               }
@@ -19456,7 +19216,7 @@
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
@@ -19528,7 +19288,7 @@
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
@@ -19600,7 +19360,7 @@
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
@@ -19655,7 +19415,7 @@
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
@@ -19710,7 +19470,7 @@
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
@@ -19765,7 +19525,7 @@
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CsharpToJsonRequest"
               }
@@ -19984,7 +19744,7 @@
                 "$ref": "#/components/schemas/UnifiedMigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UnifiedMigrationRequest"
               }
@@ -20118,7 +19878,7 @@
                 "$ref": "#/components/schemas/UnifiedMigrationRequest"
               }
             },
-            "application/*\u002Bjson": {
+            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UnifiedMigrationRequest"
               }
@@ -21586,7 +21346,7 @@
             "format": "int32"
           },
           "completionPercentage": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "number",
               "string"
@@ -23366,7 +23126,7 @@
             ]
           },
           "strokeWidth": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23554,7 +23314,7 @@
             ]
           },
           "value": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23617,7 +23377,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23626,7 +23386,7 @@
             "format": "double"
           },
           "borderRadius": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23661,7 +23421,7 @@
             ]
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23670,7 +23430,7 @@
             "format": "double"
           }
         },
-        "description": "A single cell border side (carries source designers\u0027 per-side pens, e.g. RDL/ActiveReports)."
+        "description": "A single cell border side (carries source designers' per-side pens, e.g. RDL/ActiveReports)."
       },
       "CellDto": {
         "type": "object",
@@ -23693,7 +23453,7 @@
           },
           "type": {
             "type": "string",
-            "description": "\u0022number\u0022 | \u0022text\u0022 | \u0022boolean\u0022 | \u0022date\u0022 | \u0022formula\u0022 | \u0022empty\u0022."
+            "description": "\"number\" | \"text\" | \"boolean\" | \"date\" | \"formula\" | \"empty\"."
           },
           "value": {
             "description": "The literal value (text/number/bool/date) or, for a formula cell, its last computed value."
@@ -23703,14 +23463,14 @@
               "null",
               "string"
             ],
-            "description": "An A1 formula starting with \u0027=\u0027, e.g. \u0022=SUM(A1:A10)\u0022. Set when string CellDto.Type = \u0022formula\u0022."
+            "description": "An A1 formula starting with '=', e.g. \"=SUM(A1:A10)\". Set when string CellDto.Type = \"formula\"."
           },
           "numberFormat": {
             "type": [
               "null",
               "string"
             ],
-            "description": "Excel number-format code, e.g. \u0022#,##0.00\u0022, \u00220%\u0022, \u0022dd.MM.yyyy\u0022."
+            "description": "Excel number-format code, e.g. \"#,##0.00\", \"0%\", \"dd.MM.yyyy\"."
           },
           "style": {
             "oneOf": [
@@ -23718,7 +23478,7 @@
                 "type": "null"
               },
               {
-                "description": "Cell styling. Reuses CellStyleDto; its Row/Col are unused here (this cell\u0027s own\n            int CellDto.Row/int CellDto.Col are authoritative).",
+                "description": "Cell styling. Reuses CellStyleDto; its Row/Col are unused here (this cell's own\n            int CellDto.Row/int CellDto.Col are authoritative).",
                 "$ref": "#/components/schemas/CellStyleDto"
               }
             ]
@@ -23735,7 +23495,7 @@
               "null",
               "string"
             ],
-            "description": "Hyperlink target (URL or internal \u0022Sheet!A1\u0022)."
+            "description": "Hyperlink target (URL or internal \"Sheet!A1\")."
           }
         },
         "description": "A single sparse cell. int CellDto.Row/int CellDto.Col are 0-based."
@@ -23779,7 +23539,7 @@
             "description": "Uniform border for all four sides; per-side overrides win when present."
           },
           "borderWidth": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23828,7 +23588,7 @@
             ]
           },
           "padding": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23843,7 +23603,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23900,7 +23660,7 @@
             ]
           },
           "minimum": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -23909,7 +23669,7 @@
             "format": "double"
           },
           "maximum": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -24121,7 +23881,7 @@
             "type": "string"
           },
           "confidence": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -24166,7 +23926,7 @@
           "values": {
             "type": "array",
             "items": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
               "type": [
                 "null",
                 "number",
@@ -24217,7 +23977,7 @@
             ]
           },
           "size": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -24267,7 +24027,7 @@
             ]
           },
           "strokeWidth": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -24442,7 +24202,7 @@
             ]
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -24532,14 +24292,14 @@
           },
           "type": {
             "type": "string",
-            "description": "\u0022cellIs\u0022 | \u0022colorScale\u0022 | \u0022dataBar\u0022."
+            "description": "\"cellIs\" | \"colorScale\" | \"dataBar\"."
           },
           "operator": {
             "type": [
               "null",
               "string"
             ],
-            "description": "For cellIs: \u0022greaterThan\u0022 | \u0022lessThan\u0022 | \u0022equalTo\u0022 | \u0022between\u0022 | \u0022contains\u0022."
+            "description": "For cellIs: \"greaterThan\" | \"lessThan\" | \"equalTo\" | \"between\" | \"contains\"."
           },
           "value": {
             "type": [
@@ -25171,14 +24931,14 @@
           },
           "type": {
             "type": "string",
-            "description": "\u0022list\u0022 | \u0022wholeNumber\u0022 | \u0022decimal\u0022 | \u0022date\u0022 | \u0022textLength\u0022."
+            "description": "\"list\" | \"wholeNumber\" | \"decimal\" | \"date\" | \"textLength\"."
           },
           "operator": {
             "type": [
               "null",
               "string"
             ],
-            "description": "For non-list types: \u0022between\u0022 | \u0022greaterThan\u0022 | \u0022lessThan\u0022 | \u0022equalTo\u0022."
+            "description": "For non-list types: \"between\" | \"greaterThan\" | \"lessThan\" | \"equalTo\"."
           },
           "value1": {
             "type": [
@@ -25254,7 +25014,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -25358,7 +25118,7 @@
             "type": "object"
           },
           "x": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -25367,7 +25127,7 @@
             "format": "double"
           },
           "y": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -25376,7 +25136,7 @@
             "format": "double"
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -25385,7 +25145,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26493,7 +26253,7 @@
             ]
           },
           "strokeWidth": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26502,7 +26262,7 @@
             "format": "double"
           },
           "opacity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26543,7 +26303,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26626,7 +26386,7 @@
             ]
           },
           "x": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -26634,7 +26394,7 @@
             "format": "double"
           },
           "y": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -26642,7 +26402,7 @@
             "format": "double"
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -26650,7 +26410,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -26778,7 +26538,7 @@
               "array"
             ],
             "items": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
               "type": [
                 "number",
                 "string"
@@ -26872,7 +26632,7 @@
             ]
           },
           "cropX": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26881,7 +26641,7 @@
             "format": "double"
           },
           "cropY": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26890,7 +26650,7 @@
             "format": "double"
           },
           "cropWidth": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26899,7 +26659,7 @@
             "format": "double"
           },
           "cropHeight": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26908,7 +26668,7 @@
             "format": "double"
           },
           "focalX": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26917,7 +26677,7 @@
             "format": "double"
           },
           "focalY": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -26956,7 +26716,7 @@
             ]
           },
           "arrowRotation": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -27020,7 +26780,7 @@
             "additionalProperties": {
               "$ref": "#/components/schemas/LangOverrideDto"
             },
-            "description": "Per-language position/rotation overrides. Key = BCP-47 tag (e.g. \u0022de\u0022, \u0022ar\u0022)."
+            "description": "Per-language position/rotation overrides. Key = BCP-47 tag (e.g. \"de\", \"ar\")."
           },
           "dateMode": {
             "type": [
@@ -27171,7 +26931,7 @@
             ]
           },
           "numberValue": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -27404,7 +27164,7 @@
               "null",
               "string"
             ],
-            "description": "\u0022beginning\u0022 | \u0022end\u0022 \u2014 only used when the TOC element controls a separate TOC page."
+            "description": "\"beginning\" | \"end\" — only used when the TOC element controls a separate TOC page."
           },
           "tocEntries": {
             "type": [
@@ -27414,7 +27174,7 @@
             "items": {
               "$ref": "#/components/schemas/TocEntryDto"
             },
-            "description": "Pre-computed TOC entries from the frontend \u0022Update TOC\u0022 action."
+            "description": "Pre-computed TOC entries from the frontend \"Update TOC\" action."
           }
         },
         "description": "Maps directly to the frontend SimpleElement type."
@@ -27732,7 +27492,7 @@
             ]
           },
           "rotation": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -27740,7 +27500,7 @@
             "format": "double"
           },
           "scale": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -27766,7 +27526,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -27803,7 +27563,7 @@
             ]
           },
           "opacity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -27812,7 +27572,7 @@
             "format": "double"
           },
           "borderRadius": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -27983,7 +27743,7 @@
         "type": "object",
         "properties": {
           "x": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -27992,7 +27752,7 @@
             "format": "double"
           },
           "y": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -28001,7 +27761,7 @@
             "format": "double"
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -28010,7 +27770,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -28019,7 +27779,7 @@
             "format": "double"
           },
           "rotation": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -28133,7 +27893,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -28151,14 +27911,14 @@
           },
           "scope": {
             "type": "string",
-            "description": "\u0022global\u0022 = exists in all languages (each fills its own value); \u0022own\u0022 = exists only for OwnerLanguage."
+            "description": "\"global\" = exists in all languages (each fills its own value); \"own\" = exists only for OwnerLanguage."
           },
           "ownerLanguage": {
             "type": [
               "null",
               "string"
             ],
-            "description": "Set only when Scope == \u0022own\u0022. Identifies the single language that owns this property."
+            "description": "Set only when Scope == \"own\". Identifies the single language that owns this property."
           },
           "localizedValues": {
             "type": "object",
@@ -28202,7 +27962,7 @@
         "type": "object",
         "properties": {
           "top": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28210,7 +27970,7 @@
             "format": "double"
           },
           "right": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28218,7 +27978,7 @@
             "format": "double"
           },
           "bottom": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28226,7 +27986,7 @@
             "format": "double"
           },
           "left": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28239,7 +27999,7 @@
         "type": "object",
         "properties": {
           "top": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28247,7 +28007,7 @@
             "format": "double"
           },
           "right": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28255,7 +28015,7 @@
             "format": "double"
           },
           "bottom": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28263,7 +28023,7 @@
             "format": "double"
           },
           "left": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28882,7 +28642,7 @@
         "type": "object",
         "properties": {
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28890,7 +28650,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28907,7 +28667,7 @@
             "default": 0
           },
           "cropLeft": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -28916,7 +28676,7 @@
             "default": 0
           },
           "cropTop": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -29277,7 +29037,7 @@
         "type": "object",
         "properties": {
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -29286,7 +29046,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -29329,7 +29089,7 @@
             ]
           },
           "bleedSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -29388,7 +29148,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -29436,7 +29196,7 @@
         "type": "object",
         "properties": {
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -29444,7 +29204,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -29469,7 +29229,7 @@
         "type": "object",
         "properties": {
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -29477,7 +29237,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -29522,7 +29282,7 @@
             ]
           },
           "bleedSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -29697,7 +29457,7 @@
             "format": "int32"
           },
           "scale": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -30475,7 +30235,7 @@
         "type": "object",
         "properties": {
           "x": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30483,7 +30243,7 @@
             "format": "double"
           },
           "y": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30491,7 +30251,7 @@
             "format": "double"
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30499,7 +30259,7 @@
             "format": "double"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30507,7 +30267,7 @@
             "format": "double"
           },
           "left": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30515,7 +30275,7 @@
             "format": "double"
           },
           "right": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30523,7 +30283,7 @@
             "format": "double"
           },
           "bottom": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30531,7 +30291,7 @@
             "format": "double"
           },
           "top": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30539,7 +30299,7 @@
             "format": "double"
           },
           "centerX": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30547,7 +30307,7 @@
             "format": "double"
           },
           "centerY": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -30624,7 +30384,7 @@
             ]
           }
         },
-        "description": "Evidence that a redaction happened, carrying hashes and region geometry but never the\nremoved content. string PdfRedactionAuditRecord.RecordSha256 covers the record\u0027s own canonical form, so a\nlater change to it is detectable. Deployments can additionally attach a dedicated audit\nsignature to prove origin."
+        "description": "Evidence that a redaction happened, carrying hashes and region geometry but never the\nremoved content. string PdfRedactionAuditRecord.RecordSha256 covers the record's own canonical form, so a\nlater change to it is detectable. Deployments can additionally attach a dedicated audit\nsignature to prove origin."
       },
       "PdfRedactionAuditSignature": {
         "required": [
@@ -30672,7 +30432,7 @@
             ]
           }
         },
-        "description": "A detached CMS signature over string PdfRedactionAuditRecord.RecordSha256, and the\nidentity that produced it. The signature covers the record\u0027s canonical hash, so it proves\nboth origin and that the record has not changed."
+        "description": "A detached CMS signature over string PdfRedactionAuditRecord.RecordSha256, and the\nidentity that produced it. The signature covers the record's canonical hash, so it proves\nboth origin and that the record has not changed."
       },
       "PdfRedactionCapability": {
         "type": "integer",
@@ -31314,7 +31074,7 @@
               "array"
             ],
             "items": {
-              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
               "type": [
                 "number",
                 "string"
@@ -31659,7 +31419,7 @@
             "format": "int32"
           },
           "xPct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31667,7 +31427,7 @@
             "format": "double"
           },
           "yPct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31675,7 +31435,7 @@
             "format": "double"
           },
           "widthPct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31683,7 +31443,7 @@
             "format": "double"
           },
           "heightPct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31707,7 +31467,7 @@
             "type": "boolean"
           },
           "opacity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31866,7 +31626,7 @@
         "type": "object",
         "properties": {
           "x1Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31874,7 +31634,7 @@
             "format": "double"
           },
           "y1Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31882,7 +31642,7 @@
             "format": "double"
           },
           "x2Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31890,7 +31650,7 @@
             "format": "double"
           },
           "y2Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31898,7 +31658,7 @@
             "format": "double"
           },
           "x3Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31906,7 +31666,7 @@
             "format": "double"
           },
           "y3Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31914,7 +31674,7 @@
             "format": "double"
           },
           "x4Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -31922,7 +31682,7 @@
             "format": "double"
           },
           "y4Pct": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "number",
               "string"
@@ -32761,7 +32521,7 @@
                 "type": "null"
               },
               {
-                "description": "The validator\u0027s own finding, when this diagnostic came from an official artifact set.",
+                "description": "The validator's own finding, when this diagnostic came from an official artifact set.",
                 "$ref": "#/components/schemas/PvadEInvoiceOriginalFinding"
               }
             ]
@@ -32848,7 +32608,7 @@
             "type": "string"
           },
           "quantity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "number",
               "string"
@@ -32859,7 +32619,7 @@
             "type": "string"
           },
           "unitPrice": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "number",
               "string"
@@ -32867,7 +32627,7 @@
             "format": "double"
           },
           "taxRate": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "number",
               "string"
@@ -32903,7 +32663,7 @@
             ]
           },
           "quantity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -32918,7 +32678,7 @@
             ]
           },
           "netAmount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -32940,7 +32700,7 @@
         "properties": {
           "source": {
             "type": "string",
-            "description": "Which validation step produced it, for example \u0060xsd\u0060 or \u0060schematron\u0060."
+            "description": "Which validation step produced it, for example `xsd` or `schematron`."
           },
           "ruleId": {
             "type": [
@@ -32954,7 +32714,7 @@
               "null",
               "string"
             ],
-            "description": "The validator\u0027s own severity, not PVAD\u0027s."
+            "description": "The validator's own severity, not PVAD's."
           },
           "location": {
             "type": [
@@ -32965,7 +32725,7 @@
           },
           "message": {
             "type": "string",
-            "description": "The validator\u0027s own wording, unaltered."
+            "description": "The validator's own wording, unaltered."
           },
           "test": {
             "type": [
@@ -33080,7 +32840,7 @@
             "$ref": "#/components/schemas/PvadEInvoiceParty"
           },
           "lineNetTotal": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -33089,7 +32849,7 @@
             "format": "double"
           },
           "taxExclusiveTotal": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -33098,7 +32858,7 @@
             "format": "double"
           },
           "taxTotal": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -33107,7 +32867,7 @@
             "format": "double"
           },
           "taxInclusiveTotal": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -33116,7 +32876,7 @@
             "format": "double"
           },
           "payableAmount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
             "type": [
               "null",
               "number",
@@ -34623,7 +34383,7 @@
             ]
           }
         },
-        "description": "Repeat configuration \u2014 iterates a data path and stamps a template element."
+        "description": "Repeat configuration — iterates a data path and stamps a template element."
       },
       "ReplaceDesignerElementFavoritesRequest": {
         "required": [
@@ -34883,7 +34643,7 @@
             ]
           },
           "baseFontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -35067,13 +34827,13 @@
             "format": "int32"
           },
           "width": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
               "string"
             ],
-            "description": "Width in Excel character units (ClosedXML\u0027s column width unit).",
+            "description": "Width in Excel character units (ClosedXML's column width unit).",
             "format": "double"
           },
           "hidden": {
@@ -35133,14 +34893,14 @@
             "items": {
               "$ref": "#/components/schemas/CellDto"
             },
-            "description": "Sparse cells \u2014 only non-empty/styled cells are present."
+            "description": "Sparse cells — only non-empty/styled cells are present."
           },
           "merges": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Merged ranges in A1 notation, e.g. \u0022A1:B2\u0022."
+            "description": "Merged ranges in A1 notation, e.g. \"A1:B2\"."
           },
           "frozenRows": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -35163,7 +34923,7 @@
               "null",
               "string"
             ],
-            "description": "Range (A1) the auto-filter dropdowns cover, e.g. \u0022A1:D20\u0022."
+            "description": "Range (A1) the auto-filter dropdowns cover, e.g. \"A1:D20\"."
           },
           "pageSetup": {
             "oneOf": [
@@ -35219,7 +34979,7 @@
             "format": "int32"
           },
           "height": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -35250,11 +35010,11 @@
               "null",
               "string"
             ],
-            "description": "Optional JSON Schema URL for editor/tooling validation (the \u0060$schema\u0060 property)."
+            "description": "Optional JSON Schema URL for editor/tooling validation (the `$schema` property)."
           },
           "schemaVersion": {
             "type": "string",
-            "description": "PVAD Workbook JSON format version, e.g. \u00221.0\u0022. Defaults so older payloads still load."
+            "description": "PVAD Workbook JSON format version, e.g. \"1.0\". Defaults so older payloads still load."
           },
           "id": {
             "type": "string"
@@ -35273,7 +35033,7 @@
             "items": {
               "$ref": "#/components/schemas/DefinedNameDto"
             },
-            "description": "Named ranges (e.g. \u0022Sales\u0022 \u2192 \u0022Sheet1!$A$1:$A$10\u0022)."
+            "description": "Named ranges (e.g. \"Sales\" → \"Sheet1!$A$1:$A$10\")."
           },
           "importDiagnostics": {
             "type": [
@@ -35285,7 +35045,7 @@
             }
           }
         },
-        "description": "A workbook for the Spreadsheet Editor SDK \u2014 an Excel-like model distinct from the document\nDesignExportDto. This is the canonical \u003Cb\u003EPVAD Workbook JSON\u003C/b\u003E format (camelCase);\nround-trips to/from \u0060.xlsx\u0060 (ClosedXML) preserving typed values, formulas, number formats, styles,\nmerges, column widths, frozen panes, and defined names."
+        "description": "A workbook for the Spreadsheet Editor SDK — an Excel-like model distinct from the document\nDesignExportDto. This is the canonical <b>PVAD Workbook JSON</b> format (camelCase);\nround-trips to/from `.xlsx` (ClosedXML) preserving typed values, formulas, number formats, styles,\nmerges, column widths, frozen panes, and defined names."
       },
       "SpreadsheetImageDto": {
         "type": "object",
@@ -35589,7 +35349,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -35628,7 +35388,7 @@
             ]
           },
           "lineHeight": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -35714,7 +35474,7 @@
             ]
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -36582,7 +36342,7 @@
             ]
           },
           "opacity": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -36591,7 +36351,7 @@
             "format": "double"
           },
           "rotation": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -36600,7 +36360,7 @@
             "format": "double"
           },
           "scale": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",
@@ -36609,7 +36369,7 @@
             "format": "double"
           },
           "fontSize": {
-            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
               "null",
               "number",

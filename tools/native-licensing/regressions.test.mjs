@@ -22,7 +22,7 @@ test('strict TRX audit requires complete passing rows, counters, identities and 
 });
 
 test('fixed regression scope keeps full libraries and explicit API/worker/roundtrip groups', () => {
-  assert.equal(projects.length, 10);
+  assert.equal(projects.length, 9);
   assert.equal(new Set(projects).size, projects.length);
   for (const project of projects) assert.ok(readFileSync(new URL(`../../tests/${project}/${project}.csproj`, import.meta.url)).length > 0);
   for (const name of ['CodeWorkspaceConversionTests', 'MigrationGeneratedCodeExecutionTests', 'PdfTrust', 'PdfRedaction', 'PvadNativeTrustLicenseTests',

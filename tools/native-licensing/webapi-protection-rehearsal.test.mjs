@@ -7,8 +7,8 @@ import { main, webApiProjects } from './webapi-protection-rehearsal.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('host protection explicitly covers all fifty-six native, persistence and WebApi projects', () => {
-  assert.equal(Object.keys(webApiProjects).length, 56);
+test('host protection explicitly covers all fifty-five native, persistence and WebApi projects', () => {
+  assert.equal(Object.keys(webApiProjects).length, 55);
   validateProjectClosure(webApiProjects, ['PVAD.WebApi']);
   const partial = { ...webApiProjects }; delete partial['PVAD.Infrastructure.Persistence'];
   assert.throws(() => validateProjectClosure(partial, ['PVAD.WebApi']), /dependency graph changed/);
@@ -18,7 +18,7 @@ test('host protection explicitly covers all fifty-six native, persistence and We
 test('host preservation is narrow and does not retain private implementation names in native libraries', () => {
   const source = read('./pvad-native-licensing.mjs');
   assert.ok(source.includes('preserveHostContracts = false'));
-  assert.ok(source.includes("assert.equal(modules.length, 56"));
+  assert.ok(source.includes("assert.equal(modules.length, 55"));
   assert.ok(source.includes("preserveHostContracts && ['PVAD.WebApi.dll', 'PVAD.Infrastructure.Persistence.dll'].includes(file)"));
   const runner = read('./webapi-protection-rehearsal.mjs');
   assert.ok(runner.includes('{ preserveHostContracts: true }'));
