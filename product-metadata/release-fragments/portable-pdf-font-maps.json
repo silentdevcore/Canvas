@@ -1,0 +1,10 @@
+{
+  "id": "portable-pdf-font-maps",
+  "impact": "patch",
+  "components": [
+    "generator"
+  ],
+  "category": "fixed",
+  "summary": "Make embedded-font PDF output reproducible across operating systems by using consistent Unicode-map line endings.",
+  "breaking": false
+}

@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/native-fixture-diagnostics.yml'
       - 'tests/PVAD.Generator.Tests/EInvoicePdfaFixtureTests.cs'
+      - 'src/Generation/PVAD.Pdf/Serialization/PdfWriter.cs'
 
 permissions:
   contents: read

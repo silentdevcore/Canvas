@@ -2367,35 +2367,36 @@ internal sealed class PdfWriter
             .Select(static group => group.First())
             .OrderBy(static mapping => mapping.GlyphId)
             .ToList();
+        // PDF serialization must not inherit the host platform's line endings.
         var sb = new StringBuilder();
-        sb.AppendLine("/CIDInit /ProcSet findresource begin");
-        sb.AppendLine("12 dict begin");
-        sb.AppendLine("begincmap");
-        sb.AppendLine("/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> def");
-        sb.AppendLine("/CMapName /Adobe-Identity-H def");
-        sb.AppendLine("/CMapType 1 def");
-        sb.AppendLine("1 begincodespacerange");
-        sb.AppendLine("<0000> <FFFF>");
-        sb.AppendLine("endcodespacerange");
+        sb.Append("/CIDInit /ProcSet findresource begin").Append('\n');
+        sb.Append("12 dict begin").Append('\n');
+        sb.Append("begincmap").Append('\n');
+        sb.Append("/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> def").Append('\n');
+        sb.Append("/CMapName /Adobe-Identity-H def").Append('\n');
+        sb.Append("/CMapType 1 def").Append('\n');
+        sb.Append("1 begincodespacerange").Append('\n');
+        sb.Append("<0000> <FFFF>").Append('\n');
+        sb.Append("endcodespacerange").Append('\n');
 
         const int chunkSize = 100;
         for (var i = 0; i < mappings.Count; i += chunkSize)
         {
             var chunk = mappings.Skip(i).Take(chunkSize).ToList();
-            sb.AppendLine($"{chunk.Count} beginbfchar");
+            sb.Append($"{chunk.Count} beginbfchar").Append('\n');
             foreach (var mapping in chunk)
             {
                 var cidHex = mapping.GlyphId.ToString("X4", CultureInfo.InvariantCulture);
                 var unicodeHex = Convert.ToHexString(Encoding.BigEndianUnicode.GetBytes(mapping.Unicode));
-                sb.AppendLine($"<{cidHex}> <{unicodeHex}>");
+                sb.Append($"<{cidHex}> <{unicodeHex}>").Append('\n');
             }
-            sb.AppendLine("endbfchar");
+            sb.Append("endbfchar").Append('\n');
         }
 
-        sb.AppendLine("endcmap");
-        sb.AppendLine("CMapName currentdict /CMap defineresource pop");
-        sb.AppendLine("end");
-        sb.AppendLine("end");
+        sb.Append("endcmap").Append('\n');
+        sb.Append("CMapName currentdict /CMap defineresource pop").Append('\n');
+        sb.Append("end").Append('\n');
+        sb.Append("end").Append('\n');
         return sb.ToString();
     }
 
