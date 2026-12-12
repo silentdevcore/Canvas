@@ -501,6 +501,10 @@ macOS 15/Intel. Install Poppler on every host; Debian/Ubuntu Linux also needs
 `libtesseract5` and `liblept5`. The Intel macOS CI jobs use the identical pinned
 Tesseract, Leptonica and Poppler conda-forge builds declared in the workflow,
 installed by the commit-pinned Micromamba action in an isolated environment.
+The signed-admission job prepares owned library copies with
+`prepare-macos-runtime.mjs`: their environment dependency path remains valid
+after MSBuild copies them into probe and test output folders. Provider binaries
+are unchanged; existing destination files are never replaced.
 `PVAD_MACOS_RUNTIME_PREFIX` selects its absolute prefix; local runs without that
 setting continue to resolve installed libraries through Homebrew. Windows uses
 the reviewed x64 native files restored by the pinned

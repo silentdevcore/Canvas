@@ -124,10 +124,7 @@ jobs:
         env:
           PVAD_MACOS_RUNTIME_PREFIX: ${{ steps.macos-native.outputs.environment-path }}
         run: |
-          native="$PWD/src/Importing/PVAD.FileImporter.ImageOcr/native"
-          mkdir -p "$native/x64"
-          ln -s "$PVAD_MACOS_RUNTIME_PREFIX/lib/libleptonica.dylib" "$native/x64/libleptonica-1.82.0.dylib"
-          ln -s "$PVAD_MACOS_RUNTIME_PREFIX/lib/libtesseract.dylib" "$native/x64/libtesseract50.dylib"
+          node tools/native-licensing/prepare-macos-runtime.mjs
       - name: Verify direct PDF admission and non-destructive export failures
         run: node tools/native-licensing/with-test-license.mjs pdf
       - name: Verify offline revocations and Code/OCR worker propagation

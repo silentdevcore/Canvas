@@ -29,10 +29,14 @@ test('signed admission jobs install Unix OCR dependencies before executing nativ
   const firstProbe = job.steps.findIndex(step => step.run === 'node tools/native-licensing/with-test-license.mjs pdf');
   const inventory = job.steps.findIndex(step => step.run === 'node --test tools/native-licensing/*.test.mjs');
   for (const [os, library] of [['Linux', 'liblept.so.5'], ['macOS', 'libleptonica.dylib']]) {
-    const index = job.steps.findIndex(step => step.if === `runner.os == '${os}'` && step.run?.includes(library));
+    const index = job.steps.findIndex(step => step.if === `runner.os == '${os}'` && (step.run?.includes(library) || (os === 'macOS' && step.run?.includes('prepare-macos-runtime.mjs'))));
     assert.ok(index > inventory && inventory >= 0 && index < firstProbe, os);
-    assert.ok(job.steps[index].run.includes('ln -s'));
-    assert.ok(!job.steps[index].run.includes('ln -sf'), 'Existing runtime files must not be overwritten.');
+    if (os === 'Linux') {
+      assert.ok(job.steps[index].run.includes('ln -s'));
+      assert.ok(!job.steps[index].run.includes('ln -sf'), 'Existing runtime files must not be overwritten.');
+    } else {
+      assert.ok(job.steps[index].run.includes('prepare-macos-runtime.mjs'));
+    }
   }
   const probe = read('./ImporterEngineProbe/ImporterEngineProbe.csproj');
   assert.ok(probe.includes('SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.2"'));
