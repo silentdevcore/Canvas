@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/demo-samples/generate.mjs",
+  "engine": {
+    "version": "1.1.0",
+    "commit": "784ca963ee9ee0dee76e3695e95f5ada872e84ed"
+  },
+  "license": "Synthetic test session; used only to render these samples.",
+  "inputs": {
+    "form.json": "44e809a2056bab80ef67714a726abce645a2c6be813670a10c23e7f2a60c5223",
+    "invoice.ar.json": "822f0b5ec51748392fd3cb3f4071902e5a85bc4dc5f153c334e073c5c076832a",
+    "invoice.de.json": "7269930b87c1acbe1ca7d92bf0d51ab0b1aa95d55105ee2f38bc1f3556f77564",
+    "invoice.en.json": "0ed4ecb94d53d28a36856cbe58da8550b7d8acf3942b9ddaf6b153fad9f6d639",
+    "report.json": "b7779860286e487d1c04642a12c12363955a95ea40fb3b5a506cbeac215b8ba9"
+  },
+  "program": "fdcfab9447cdb83a8f11182f61ba3abed81a6da28d85d439939f6f15944ed41f",
+  "excerpts": {
+    "report": "public static PdfDocument Report(ReportInput data, string dataset, int rowCount, string fonts)\n{\n    var document = NewDocument(fonts, $\"{data.Title} – {data.Datasets[dataset]}\");\n    var text = (double size, bool bold) => new PdfDrawTextOptions { FontSize = size, Bold = bold, Language = \"en\" };\n    var money = (decimal value) => value.ToString(\"N2\", CultureInfo.InvariantCulture);\n\n    // Deterministic pseudo-random orders: the same seed always yields the same report.\n    var random = new Random(data.Seed);\n    var start = new DateOnly(2026, 10, 1);\n    var orders = Enumerable.Range(0, rowCount).Select(index =>\n    {\n        var region = data.Regions[random.Next(data.Regions.Count)];\n        var product = data.Products[random.Next(data.Products.Count)];\n        var quantity = random.Next(1, 40);\n        var revenue = quantity * (decimal)Math.Round(5 + random.NextDouble() * 60, 2);\n        return (Id: $\"SO-{10001 + index}\", Date: start.AddDays(index * 91 / rowCount), Region: region,\n            Product: product, Quantity: quantity, Revenue: revenue);\n    }).ToList();\n    var totals = data.Regions.ToDictionary(region => region, region => orders.Where(order => order.Region == region).Sum(order => order.Revenue));\n\n    PdfTableOptions Table(bool withRegion) => new()\n    {\n        HasHeaderRow = true, ShowContinuationMarkers = true, HeaderFillColor = Band,\n        AlternateRowFillColor = PdfColor.FromRgb(250, 251, 253), BorderColor = Rule, FontSize = 9, RowHeight = 20,\n        DrawInnerVerticalBorders = false,\n        ColumnWidths = withRegion ? [70, 72, 60, 120, 50, 143] : [80, 80, 150, 60, 145],\n        ColumnAlignments = withRegion\n            ? [PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Right, PdfTextAlignment.Right]\n            : [PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Right, PdfTextAlignment.Right],\n    };\n    IReadOnlyList<string> Row((string Id, DateOnly Date, string Region, string Product, int Quantity, decimal Revenue) order, bool withRegion) =>\n        withRegion\n            ? [order.Id, order.Date.ToString(\"yyyy-MM-dd\", CultureInfo.InvariantCulture), order.Region, order.Product, $\"{order.Quantity}\", money(order.Revenue)]\n            : [order.Id, order.Date.ToString(\"yyyy-MM-dd\", CultureInfo.InvariantCulture), order.Product, $\"{order.Quantity}\", money(order.Revenue)];\n\n    if (dataset == \"chart\")\n    {\n        // Bar chart drawn with page drawing calls (rectangles and text); PVAD.Pdf has no chart element.\n        var page = document.AddPage();\n        var writer = new InvoiceWriter(page, rtl: false);\n        writer.Text(data.Title, 40, 70, 22, bold: true, color: Accent);\n        writer.Text(data.Subtitle, 40, 92, 10, color: Muted);\n        writer.Text(\"Revenue by region (EUR)\", 40, 140, 14, bold: true);\n        var maximum = Math.Max(1m, totals.Values.Max());\n        var top = 170.0;\n        foreach (var region in data.Regions)\n        {\n            var length = (double)(totals[region] / maximum) * 330;\n            writer.Text(region, 40, top + 14, 10);\n            page.DrawRectangle(110, page.Height - top - 20, Math.Max(1, length), 20, 0.1, fill: true, strokeColor: Accent, fillColor: Accent);\n            writer.Text(money(totals[region]), 118 + length, top + 14, 10);\n            top += 34;\n        }\n        writer.Rule(40, top + 6, 515);\n        writer.Text($\"Total: {money(totals.Values.Sum())} EUR from {orders.Count} orders\", 40, top + 28, 11, bold: true);\n        writer.Text(\"The order list starts on the next page.\", 40, top + 48, 10, color: Muted);\n    }\n\n    var flow = document.CreateFlow(new PdfFlowOptions { MarginTop = 56, MarginBottom = 56, KeepHeadingsWithNextBlock = true });\n    if (dataset != \"chart\")\n    {\n        flow.AddBookmark(data.Title);\n        flow.AddTextLine(data.Title, new PdfDrawTextOptions { FontSize = 22, Bold = true, FillColor = Accent, Language = \"en\" });\n        flow.AddParagraph(data.Subtitle, new PdfParagraphOptions { FontSize = 10, FillColor = Muted, Language = \"en\" });\n    }\n\n    if (dataset == \"grouped\")\n    {\n        // Master-detail: one table per region, each with its own repeated header and a subtotal.\n        foreach (var region in data.Regions)\n        {\n            var group = orders.Where(order => order.Region == region).ToList();\n            flow.AddBookmark(region);\n            flow.AddTextLine($\"{region} – {group.Count} orders\", text(14, true));\n            var rows = new List<IReadOnlyList<string>> { data.Columns.Where(column => column != \"Region\").ToList() };\n            rows.AddRange(group.Select(order => Row(order, withRegion: false)));\n            flow.AddSimpleTable(rows, Table(withRegion: false));\n            flow.AddParagraph($\"Subtotal {region}: {money(totals[region])} EUR\",\n                new PdfParagraphOptions { FontSize = 10, Bold = true, Alignment = PdfTextAlignment.Right, Language = \"en\" });\n        }\n        flow.AddParagraph($\"Total: {money(totals.Values.Sum())} EUR\", new PdfParagraphOptions { FontSize = 12, Bold = true, Alignment = PdfTextAlignment.Right, Language = \"en\" });\n    }\n    else\n    {\n        flow.AddBookmark(\"Order details\");\n        flow.AddTextLine(\"Order details\", text(14, true));\n        var rows = new List<IReadOnlyList<string>> { data.Columns };\n        rows.AddRange(orders.Select(order => Row(order, withRegion: true)));\n        flow.AddSimpleTable(rows, Table(withRegion: true));\n    }\n\n    document.AddPageNumbers(new PdfPageNumberOptions { FontSize = 8, FillColor = Muted, Y = 28 });\n    return document;\n}",
+    "form": "public static PdfDocument Form(FormInput data, string fonts)\n{\n    var document = NewDocument(fonts, data.Title);\n    var page = document.AddPage();\n    var writer = new InvoiceWriter(page, rtl: false);\n    writer.Text(data.Title, 50, 70, 22, bold: true, color: Accent);\n    writer.Text(data.Subtitle, 50, 92, 10, color: Muted);\n    var top = 140.0;\n    foreach (var field in data.TextFields)\n    {\n        writer.Text(field.Label, 50, top, 10, bold: true);\n        // The visible label becomes the field's accessible name (/TU), read by screen readers and viewers.\n        using (page.BeginAccessibilityElement(new PdfAccessibilityProperties { Role = PdfStructureRole.Form, AlternateText = field.Label }))\n            page.AddTextField(field.Name, 50, page.Height - top - 34, 495, 24, field.Value, 11);\n        top += 62;\n    }\n    foreach (var box in data.CheckBoxes)\n    {\n        using (page.BeginAccessibilityElement(new PdfAccessibilityProperties { Role = PdfStructureRole.Form, AlternateText = box.Label }))\n            page.AddCheckBox(box.Name, 50, page.Height - top - 2, 12, box.Checked);\n        writer.Text(box.Label, 70, top - 1, 10);\n        top += 28;\n    }\n    return document;\n}"
+  },
+  "samples": [
+    {
+      "id": "invoice-en",
+      "file": "invoice.en.pdf",
+      "input": "invoice.en.json",
+      "kind": "invoice",
+      "language": "en",
+      "sha256": "062ed848d0a6c6f59b8aea2efb41c3c141bdc4291e28168608c9a7aedf9af837",
+      "bytes": 183038,
+      "pages": 1,
+      "thumbnail": "invoice.en.png",
+      "thumbnailSha256": "4a5dd9efd28e14f35f705d8a57b22feaa2f0b4b76a60b9c9b0b4af64c76e8dcb"
+    },
+    {
+      "id": "invoice-de",
+      "file": "invoice.de.pdf",
+      "input": "invoice.de.json",
+      "kind": "invoice",
+      "language": "de",
+      "sha256": "e79852d0646979e9bfed5a09db1a64e18c8d3f555adbab02ccb2ace1f5626b2a",
+      "bytes": 183182,
+      "pages": 1,
+      "thumbnail": "invoice.de.png",
+      "thumbnailSha256": "8e35b734c3368d76cfba53b61d672bbc757093585de8bedae859be2910f782a9"
+    },
+    {
+      "id": "invoice-ar",
+      "file": "invoice.ar.pdf",
+      "input": "invoice.ar.json",
+      "kind": "invoice",
+      "language": "ar",
+      "sha256": "c1e12b479bd2c3cab273b2889a57f3189f126dbb3ec49d52c113ef3435b4cb72",
+      "bytes": 295244,
+      "pages": 1,
+      "thumbnail": "invoice.ar.png",
+      "thumbnailSha256": "2ae7fe1bb292ed4e95baf4c542a20e1eec74a6a35b8cce01f74444830cc485a9"
+    },
+    {
+      "id": "report-orders-short",
+      "file": "report.orders.short.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "orders",
+      "scope": "short",
+      "sha256": "c55360f4d7a3a493132979e7264140d7b792ce91b24437107aed602d4a8c3dcb",
+      "bytes": 185791,
+      "pages": 2,
+      "thumbnail": "report.orders.short.png",
+      "thumbnailSha256": "c1fd4f87da738ba512760be71e336a393fb127c549cc9e10a42ad81d3125c59a"
+    },
+    {
+      "id": "report-orders-long",
+      "file": "report.orders.long.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "orders",
+      "scope": "long",
+      "sha256": "e4e3e134f00ae49a565c698c79abbdd30d7894b3b6bf432faee0bbcc07eb65bc",
+      "bytes": 215421,
+      "pages": 13,
+      "thumbnail": "report.orders.long.png",
+      "thumbnailSha256": "e333377d9b8a93420e234927fbbca3454c886709bc44d991f769c5d9d410ebcd"
+    },
+    {
+      "id": "report-grouped-short",
+      "file": "report.grouped.short.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "grouped",
+      "scope": "short",
+      "sha256": "10dbf4d6005c27ec779ccbac8c7717535848c87fc4bd2ab2d8d1f65fa4bfc9de",
+      "bytes": 186625,
+      "pages": 2,
+      "thumbnail": "report.grouped.short.png",
+      "thumbnailSha256": "037d27381a06a7d71749c00354c6ec667312d75aa23e2abcf1c2fd1f7b0d671c"
+    },
+    {
+      "id": "report-grouped-long",
+      "file": "report.grouped.long.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "grouped",
+      "scope": "long",
+      "sha256": "d58885f5e19b5f29295e7ecd093107e24b037d6664acb91038cfcfcafe9ae3b9",
+      "bytes": 214126,
+      "pages": 13,
+      "thumbnail": "report.grouped.long.png",
+      "thumbnailSha256": "4ac53bf32d3386ba626b14b377f5719aed2f7340f3521a8084abfffa52457c09"
+    },
+    {
+      "id": "report-chart-short",
+      "file": "report.chart.short.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "chart",
+      "scope": "short",
+      "sha256": "c2358ec0828ded09aa03150256e6914680a34c4be7a7ad570f8d3bd1e4effd24",
+      "bytes": 186651,
+      "pages": 3,
+      "thumbnail": "report.chart.short.png",
+      "thumbnailSha256": "a587232f650b6505d0c5819afc84a332efbaf97c47b0470bed5d86379d7012c1"
+    },
+    {
+      "id": "report-chart-long",
+      "file": "report.chart.long.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "chart",
+      "scope": "long",
+      "sha256": "2b560378e10a74f047660085479911ad64ce5e88518c955430735163375ea328",
+      "bytes": 216331,
+      "pages": 14,
+      "thumbnail": "report.chart.long.png",
+      "thumbnailSha256": "8cc5d7d243a885795de429756761cc8015f4b720e507147f47f75e4d95ea7c9f"
+    },
+    {
+      "id": "form",
+      "file": "form.pdf",
+      "input": "form.json",
+      "kind": "form",
+      "language": "en",
+      "sha256": "27c6404c28fb75a7dd18d9b5bed71cba36749c87f725f68ee159adbd2751893e",
+      "bytes": 184711,
+      "pages": 1,
+      "thumbnail": "form.png",
+      "thumbnailSha256": "65f41f0013244c0108690a4618257f9153f33224b823c06720a0fb3f59cbf0ed"
+    }
+  ],
+  "codePackage": {
+    "file": "pvade-demo-samples-code.zip",
+    "sha256": "aa5c3b95bc8692ecd414be6c338444e83f55808276015bcc9b61172e3c9350ea"
+  }
+}

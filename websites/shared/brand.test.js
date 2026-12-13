@@ -10,7 +10,9 @@ test('current public website sources contain no former product names', () => {
     'websites/PVAD.Company', 'websites/PVAD.Documentation', 'websites/PVAD.Demo',
   ], { cwd: root, encoding: 'utf8' }).split('\0').filter(file =>
     /\/src\//.test(file) && !/\.test\./.test(file)
-    || /\.html$/.test(file) && !file.includes('/public/'));
+    || /\.html$/.test(file) && !file.includes('/public/'))
+    // A tracked file deleted in the working tree (not yet committed) has no content left to check.
+    .filter(file => fs.existsSync(new URL(file, root)));
   assert.ok(files.length > 25);
   for (const file of files) {
     const absolute = new URL(file, root);

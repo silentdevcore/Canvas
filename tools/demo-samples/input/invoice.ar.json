@@ -1,0 +1,59 @@
+{
+  "language": "ar",
+  "culture": "en-GB",
+  "direction": "rtl",
+  "currency": "EUR",
+  "accent": "#062D55",
+  "sampleNotice": "ملف تجريبي - بيانات وهمية، ليست فاتورة حقيقية",
+  "labels": {
+    "title": "فاتورة",
+    "number": "رقم الفاتورة",
+    "date": "تاريخ الفاتورة",
+    "due": "تاريخ الاستحقاق",
+    "billTo": "إلى",
+    "description": "الوصف",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "amount": "المبلغ",
+    "subtotal": "المجموع الفرعي",
+    "tax": "ضريبة القيمة المضافة ١٩٪",
+    "total": "المبلغ المستحق",
+    "pageCounter": "صفحة {page} من {total}"
+  },
+  "seller": {
+    "name": "شركة مثال لقاعات المؤتمرات",
+    "lines": [
+      "1 Sample Street",
+      "10115 Berlin"
+    ]
+  },
+  "buyer": {
+    "name": "Northwind Travel Desk",
+    "lines": [
+      "22 Placeholder Road",
+      "20095 Hamburg"
+    ]
+  },
+  "number": "BR-2026-0713",
+  "date": "2026-07-13",
+  "due": "2026-08-12",
+  "taxRate": 0.19,
+  "items": [
+    {
+      "description": "حجز قاعة المؤتمرات",
+      "quantity": 1,
+      "unitPrice": 840.00
+    },
+    {
+      "description": "باقة الضيافة",
+      "quantity": 24,
+      "unitPrice": 19.00
+    },
+    {
+      "description": "الخدمة والتجهيز",
+      "quantity": 1,
+      "unitPrice": 180.00
+    }
+  ],
+  "note": "يرجى تحويل المبلغ الإجمالي قبل تاريخ الاستحقاق مع ذكر رقم الفاتورة."
+}

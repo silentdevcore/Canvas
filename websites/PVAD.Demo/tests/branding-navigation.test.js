@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { renderApp } from '../src/renderers.js';
-import { areas, demos, publicDemos } from '../src/demoData.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { renderApp, renderExamplePage } from '../src/renderers.js';
+import { demos, publicDemos } from '../src/demoData.js';
+import { comingNext, examples, legacyRoutes, packageFiles, tasks, viewExamples } from '../src/try/startPage.js';
 
-function renderFor(hash) {
+function renderFor(hash, content) {
   const oldWindow = globalThis.window;
   try {
     globalThis.window = { location: { hash, href: `http://localhost:5175/${hash}`, search: '' } };
     const root = { innerHTML: '' };
-    renderApp(root);
+    renderApp(root, content?.());
     return root.innerHTML;
   } finally {
     if (oldWindow === undefined) delete globalThis.window;
@@ -28,13 +30,45 @@ test('Demo uses the shared header and footer with "Demos" as the current area (d
   assert.doesNotMatch(html, /pvad-brand__mark|>Live demo<|pvad-site-header/);
 });
 
-test('every public demo renders as selected demo, with working links and no undefined values', () => {
-  for (const demo of publicDemos) {
-    const html = renderFor(`#demo/${demo.id}`);
-    assert.match(html, new RegExp(`<h2 id="dm-detail-title" tabindex="-1">${demo.title.replace(/[/]/g, '\\/')}</h2>`), demo.id);
-    assert.match(html, new RegExp(`class="dm-card is-active"[^>]*data-area="${demo.area}"`), demo.id);
-    assert.doesNotMatch(html, /undefined|href="#source-context"/, demo.id);
+test('start page: approved structure, five examples, no e-invoice card, "Coming next" without links (D1, D2, D7)', () => {
+  const html = renderFor('');
+  assert.match(html, /<h1 id="tw-title" tabindex="-1">Pick an example, change the data and check the result\.<\/h1>/);
+  assert.match(html, /href="#try\/invoice">Start with an invoice/);
+  assert.deepEqual(examples.map((example) => example.title),
+    ['Create an invoice', 'Multi-page report', 'Check and fill a PDF', 'Spreadsheet import/export', 'Provider migration examples']);
+  assert.deepEqual(examples.map((example) => example.interactive), [true, true, true, false, false]);
+  assert.ok(examples.every((example) => tasks.includes(example.task)));
+  assert.doesNotMatch(html, /Check an e-invoice|undefined/);
+  const next = html.slice(html.indexOf('id="ts-next-title"'), html.indexOf('id="developers"'));
+  assert.equal(comingNext.length, 5);
+  assert.doesNotMatch(next, /<a |20\d\d/);
+  for (const example of examples) {
+    if (!example.image) continue;
+    assert.ok(existsSync(new URL(`../public/examples/try/${example.image}`, import.meta.url)), example.image);
   }
+});
+
+test('old #demo/<id> links lead to the demo that replaced them; the others stay as "View example" pages', () => {
+  const routes = Object.values(legacyRoutes);
+  assert.ok(routes.every((route) => /^#try\/(invoice|report|viewer)(\?|$)/.test(route)));
+  assert.deepEqual([...Object.keys(legacyRoutes), ...viewExamples.map((demo) => demo.id)].sort(), publicDemos.map((demo) => demo.id).sort());
+  for (const demo of viewExamples) {
+    const html = renderFor(`#demo/${demo.id}`, () => renderExamplePage(demo));
+    assert.match(html, new RegExp(`<h1 id="tw-title" tabindex="-1">${demo.title.replace(/[/]/g, '\\/')}</h1>`), demo.id);
+    assert.match(html, /not connected to the live runtime/, demo.id);
+    assert.doesNotMatch(html, /undefined|Planned|>Checklist</, demo.id);
+  }
+});
+
+test('the developer section lists exactly the top-level contents of the code package', () => {
+  // File names from the ZIP central directory (signature 0x02014b50; name length at +28, name at +46).
+  const zip = readFileSync(new URL('../public/examples/try/pvade-demo-samples-code.zip', import.meta.url));
+  const names = [];
+  for (let at = zip.indexOf(Buffer.from([0x50, 0x4b, 1, 2])); at >= 0; at = zip.indexOf(Buffer.from([0x50, 0x4b, 1, 2]), at + 46)) {
+    const name = zip.subarray(at + 46, at + 46 + zip.readUInt16LE(at + 28)).toString('utf8');
+    names.push(name.replace(/^pvade-demo-samples\//, '').replace(/^input\/.*\.json$/, 'input/*.json'));
+  }
+  assert.deepEqual([...new Set(names)].sort(), packageFiles.map(([, file]) => file).sort());
 });
 
 test('only ready and preview demos are public; internal project status stays off the page (decision L)', () => {
@@ -46,6 +80,12 @@ test('only ready and preview demos are public; internal project status stays off
   }
   assert.doesNotMatch(html, /Planned|planned|Status model|Source context|Demo status|checklist status|>Checklist</);
   for (const demo of demos) assert.ok(!html.includes(`>${demo.checklist}<`) && !html.includes(`"checklist"`), demo.checklist);
-  // A filter exists only for areas with a public demo; areas use the Company product names.
-  assert.deepEqual(areas, ['PDF documents', 'Spreadsheets', 'PDF Viewer', 'Designer', 'Migration']);
+});
+
+test('without JavaScript the page offers the real sample files instead of an empty page (step 7)', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const noscript = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? '';
+  const links = [...noscript.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(links.length, 4);
+  for (const link of links) assert.ok(existsSync(new URL(`../public${link}`, import.meta.url)), link);
 });

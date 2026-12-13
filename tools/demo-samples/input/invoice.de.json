@@ -1,0 +1,62 @@
+{
+  "language": "de",
+  "culture": "de-DE",
+  "direction": "ltr",
+  "currency": "EUR",
+  "accent": "#062D55",
+  "sampleNotice": "Musterdatei – fiktive Daten, keine echte Rechnung",
+  "labels": {
+    "title": "Rechnung",
+    "number": "Rechnungsnr.",
+    "date": "Rechnungsdatum",
+    "due": "Fällig am",
+    "billTo": "Rechnungsempfänger",
+    "description": "Beschreibung",
+    "quantity": "Menge",
+    "unitPrice": "Einzelpreis",
+    "amount": "Betrag",
+    "subtotal": "Zwischensumme",
+    "tax": "USt. 19 %",
+    "total": "Gesamtbetrag",
+    "pageCounter": "Seite {page} von {total}"
+  },
+  "seller": {
+    "name": "Beispiel Tagungshaus GmbH",
+    "lines": [
+      "Musterstraße 1",
+      "10115 Berlin",
+      "Deutschland"
+    ]
+  },
+  "buyer": {
+    "name": "Northwind Travel Desk",
+    "lines": [
+      "z. Hd. Buchhaltung",
+      "Platzhalterweg 22",
+      "20095 Hamburg",
+      "Deutschland"
+    ]
+  },
+  "number": "BR-2026-0713",
+  "date": "2026-07-13",
+  "due": "2026-08-12",
+  "taxRate": 0.19,
+  "items": [
+    {
+      "description": "Buchung Konferenzraum",
+      "quantity": 1,
+      "unitPrice": 840.00
+    },
+    {
+      "description": "Catering-Paket",
+      "quantity": 24,
+      "unitPrice": 19.00
+    },
+    {
+      "description": "Service und Aufbau",
+      "quantity": 1,
+      "unitPrice": 180.00
+    }
+  ],
+  "note": "Bitte überweisen Sie den Gesamtbetrag bis zum Fälligkeitsdatum unter Angabe der Rechnungsnummer."
+}
