@@ -162,8 +162,7 @@ Route `#try/invoice` (Teilen-Link `#try/invoice?s=…`); erreichbar über „Ope
 
 ### Offen aus Schritt 6
 
-- [ ] Doku und Company auf die neuen Adressen umstellen (bisher per Weiterleitung abgedeckt; Änderung an
-  `PVAD.Documentation/src/main.js` braucht Doku-Pflege nach Skill).
+- [x] Doku und Company auf die neuen Adressen umgestellt (2026-12-13), siehe „Nach Schritt 7 – Links in Doku und Company“.
 
 ## Schritt 7 – Gesamtprüfung und Re-Review-Handoff (2026-12-13)
 
@@ -193,4 +192,24 @@ Auftrag: „ja, nimm die Demo- und Musterdatei-Tests in die CI auf“.
   (der Doku-Schritt ist unverändert); neuer Nachweis mit Befehlen, Datum, Umgebung und Umfang, alte Nachweise erhalten.
 - Bleibt lokal: `generate.mjs --check` (braucht .NET-SDK und native Testsitzung) und die Sites-Browser-Suite.
 - Prüfungen: Konfigurations-/Workflow-Tests 213, Doku-Prüfung 154, Abhängigkeitsprüfung gültig (vorbestehend 1 Blocker).
+
+## Nach Schritt 7 – Links in Doku und Company (2026-12-13)
+
+Auftrag: „ja, stelle Doku und Company auf die neuen Adressen um“.
+
+- [x] Gemeinsame Zuordnung `websites/shared/demoRoutes.js` (alte Beispiel-ID → neue Adresse); Demo (`legacyRoutes`),
+  Company (vier „Open demo“-Stellen) und die Doku-Beispielkarten nutzen sie.
+- [x] Doku: feste Links als Literale auf `#try/invoice`, `#try/report?d=grouped|chart&s=short`, `#try/viewer`;
+  Spreadsheet und Provider-Migration bleiben `#demo/<id>` („View example“). „Booking receipt demo“ heißt „Invoice demo“.
+- [x] Vorbestehend kaputt behoben: zwei Doku-Links auf die geplante, nicht öffentliche Importer-Demo endeten auf
+  „Example not found“. Verweis „Importer demo“ entfernt; Kochbuch „Import/export“ öffnet die Importer-Produktseite
+  (wie Company „Import“ nach Entscheidung L).
+- [x] Test `websites/PVAD.Demo/tests/demo-links.test.js` (läuft in CI): jede Demo-Adresse in Doku und Company öffnet eine
+  echte Demo (Datensatz/Größe/Datei geprüft); Gegenprobe mit falschem Datensatz schlägt fehl.
+- [x] Doku-Pflege nach Skill: `inventory-current.mjs` stellt `demoRoute` in der Sandbox bereit und erfasst `demoRoutes.js`
+  als Quelle; Inventar und Zuordnung neu erzeugt (Diff: nur Demo-Links, Beschriftung, Zeilennummern). Katalog-IDs der
+  Beispiele (`demo:<id>`) bleiben stabil. 28 Aufgaben mit `PVAD.Documentation/src/main.js` im Umfang: neuer Fingerabdruck
+  und neuer Nachweis, Status und alte Nachweise unverändert.
+- Prüfungen: Doku-Prüfung 156, Browser Sites 77 + Company 48 bestanden, Demo-Unit 25, Company 93, Documentation 79,
+  Shared 41, Builds Demo/Company/Documentation ok, `git diff --check` sauber.
 

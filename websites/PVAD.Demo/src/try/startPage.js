@@ -3,15 +3,11 @@
 import { publicDemos } from '../demoData.js';
 import { icon, renderCrumbs, renderTrialCallout } from '../../../shared/siteChrome.js';
 import { siteLinks } from '../../../shared/siteLinks.js';
+import { demoRoutes } from '../../../shared/demoRoutes.js';
 import { codePackage, samplePath } from './invoiceModel.js';
 
-// Old gallery links (#demo/<id>) lead to the demo that replaced them; Documentation and Company still use them.
-export const legacyRoutes = {
-  'booking-receipt': '#try/invoice',
-  'master-detail-report': '#try/report?d=grouped&s=short',
-  'chart-report': '#try/report?d=chart&s=short',
-  'pdf-viewer-annotations-forms': '#try/viewer',
-};
+// Old gallery links (#demo/<id>) lead to the demo that replaced them (shared with Company and Documentation).
+export const legacyRoutes = Object.fromEntries(Object.entries(demoRoutes).filter(([, route]) => route.startsWith('#try/')));
 
 // Public demos without a hands-on workspace stay reachable as "View example" pages under their old address.
 export const viewExamples = publicDemos.filter((demo) => !legacyRoutes[demo.id]);

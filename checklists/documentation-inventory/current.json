@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "eaf21a0a7c803a73f0568de79b76aace877b32f23f68e8e813a01fd3b5108578",
+  "sourceDigest": "9a05e7dd999372ef3cd0bd9f59433b0cf7d92fcc71f438318fe0b7c73edda43f",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -554,7 +554,7 @@
     },
     {
       "path": "tools/documentation/inventory-current.mjs",
-      "sha256": "edcb647192a2a972d1d2c070647a2054ea64a0f173279c1b10d178235784555b"
+      "sha256": "4fdca3f10aec6c7e78b4fa465cc03ad53c303fb6e24e83e4b2eaa70f47877157"
     },
     {
       "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
@@ -1074,7 +1074,11 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "e6ccf52a1f3b7b16b646ee2b2d6975c77f74464d87d909b4f8b5bd3b84791c64"
+      "sha256": "755d58915c36b15806346121afc7619a805c33f85fe2d6f2f255f26d3561f42e"
+    },
+    {
+      "path": "websites/shared/demoRoutes.js",
+      "sha256": "65ba81206e82f95cbc1dc8eb4d27585470461c0f184bcd6e1676712a5a7ed231"
     },
     {
       "path": "websites/shared/siteLinks.js",
@@ -6425,7 +6429,7 @@
       "editorSections": [
         {
           "key": "Designer",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6441,7 +6445,7 @@
         },
         {
           "key": "Project Files",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6457,7 +6461,7 @@
         },
         {
           "key": "Templates",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6473,7 +6477,7 @@
         },
         {
           "key": "Page Layout",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6489,7 +6493,7 @@
         },
         {
           "key": "Elements",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6505,7 +6509,7 @@
         },
         {
           "key": "Element Library",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6521,7 +6525,7 @@
         },
         {
           "key": "Localization",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6537,7 +6541,7 @@
         },
         {
           "key": "Data Binding",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6553,7 +6557,7 @@
         },
         {
           "key": "PDF Viewer",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6569,7 +6573,7 @@
         },
         {
           "key": "PDF Trust",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6585,7 +6589,7 @@
         },
         {
           "key": "PDF/A compliance",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6601,7 +6605,7 @@
         },
         {
           "key": "PDF/UA accessibility",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6617,7 +6621,7 @@
         },
         {
           "key": "Spreadsheet",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6633,7 +6637,7 @@
         },
         {
           "key": "Importer",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6649,7 +6653,7 @@
         },
         {
           "key": "Export",
-          "sourceLine": 19,
+          "sourceLine": 20,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6667,7 +6671,7 @@
       "editorDocs": [
         {
           "key": "Designer",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6687,7 +6691,7 @@
         },
         {
           "key": "Project Files",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6730,7 +6734,7 @@
         },
         {
           "key": "PDF/A compliance",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6766,7 +6770,7 @@
         },
         {
           "key": "PDF/UA accessibility",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6802,7 +6806,7 @@
         },
         {
           "key": "Templates",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6822,7 +6826,7 @@
         },
         {
           "key": "Page Layout",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6859,7 +6863,7 @@
         },
         {
           "key": "Elements",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6879,7 +6883,7 @@
         },
         {
           "key": "Element Library",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6899,7 +6903,7 @@
         },
         {
           "key": "Localization",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6935,7 +6939,7 @@
         },
         {
           "key": "Data Binding",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6971,7 +6975,7 @@
         },
         {
           "key": "PDF Viewer",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7049,7 +7053,7 @@
         },
         {
           "key": "PDF Trust",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -7107,7 +7111,7 @@
         },
         {
           "key": "Electronic invoicing",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7185,7 +7189,7 @@
         },
         {
           "key": "Spreadsheet",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7205,7 +7209,7 @@
         },
         {
           "key": "Importer",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7241,7 +7245,7 @@
         },
         {
           "key": "Export",
-          "sourceLine": 97,
+          "sourceLine": 98,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -14813,7 +14817,7 @@
       },
       {
         "label": "Master-detail demo",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -14831,7 +14835,7 @@
       },
       {
         "label": "Master-detail demo",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -14914,8 +14918,8 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Booking receipt demo",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "label": "Invoice demo",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -14963,7 +14967,7 @@
       },
       {
         "label": "Chart report demo",
-        "target": "${siteLinks.demo}#demo/chart-report",
+        "target": "${siteLinks.demo}#try/report?d=chart&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15041,7 +15045,7 @@
       },
       {
         "label": "Viewer demo",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15172,12 +15176,6 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Importer demo",
-        "target": "${siteLinks.demo}#demo/file-importer-flow",
-        "configuredSite": "demo",
-        "check": "link-recorded-no-network-check"
-      },
-      {
         "label": "PVAD.Importer",
         "target": "#api-reference",
         "configuredSite": null,
@@ -15238,8 +15236,8 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Booking receipt demo",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "label": "Invoice demo",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15491,7 +15489,7 @@
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15503,31 +15501,31 @@
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/file-importer-flow",
-        "configuredSite": "demo",
+        "target": "${siteLinks.company}products/importer",
+        "configuredSite": "company",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15557,7 +15555,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15587,7 +15585,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/chart-report",
+        "target": "${siteLinks.demo}#try/report?d=chart&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15617,7 +15615,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },

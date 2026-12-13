@@ -1,5 +1,6 @@
 import { publicExamplePaths } from '../../websites/PVAD.Documentation/publicGuides.js';
 import { mountHandbookGuides } from '../../websites/PVAD.Documentation/src/handbook.js';
+import { demoRoute } from '../../websites/shared/demoRoutes.js';
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
@@ -107,6 +108,7 @@ export function collectInventory() {
     pvadReleaseManifest: json('product-metadata/pvad-releases.json'), designerFeatureManifest: json('product-metadata/designer-features.json'),
     siteLinks: Object.fromEntries(['company','documentation','designer','demo','account','operator'].map(name => [name, `https://${name}.inventory.invalid/`])),
     companyPage: path => `https://company.inventory.invalid/${path}`,
+    demoRoute,
   };
   // Only local declarations/render functions execute. No page initializers, events, network or samples run.
   runInNewContext(`${declarations}\n globalThis.inventoryData = {${names.join(',')}}; globalThis.inventoryMarkup = ${assignment.expression.right.getText(tree)};`, context, { timeout: 10000 });
@@ -167,7 +169,7 @@ export function collectInventory() {
     ...languages.flatMap(lang => [`pvad-designer/src/locales/${lang}/docs.json`,`pvad-designer/src/locales/${lang}/editor.json`]),
     ...publicStaticFiles.map(item => item.path),
     ...demos.flatMap(item => item.assets.filter(asset => asset.exists).map(asset => asset.path)),
-    ...handbookPaths,'docs/content/element-facts.json','docs/content/handbook-manifest.json','websites/PVAD.Documentation/src/handbook.js','websites/PVAD.Documentation/src/handbook-content.js',publicPath,'websites/PVAD.Documentation/index.html','websites/PVAD.Documentation/publicGuides.js','websites/shared/siteLinks.js','product-metadata/pvad-releases.json','product-metadata/designer-features.json', ...publishedFiles.filter(file => file.exists).map(file => file.path),
+    ...handbookPaths,'docs/content/element-facts.json','docs/content/handbook-manifest.json','websites/PVAD.Documentation/src/handbook.js','websites/PVAD.Documentation/src/handbook-content.js',publicPath,'websites/PVAD.Documentation/index.html','websites/PVAD.Documentation/publicGuides.js','websites/shared/siteLinks.js','websites/shared/demoRoutes.js','product-metadata/pvad-releases.json','product-metadata/designer-features.json', ...publishedFiles.filter(file => file.exists).map(file => file.path),
   ])].sort();
   const sourceFiles = sourcePaths.map(path => ({ path, sha256: sourceHash(path) }));
   return {

@@ -94,8 +94,8 @@ nur farblich erkennbar (jetzt unterstrichen).
   Test lässt den Schritt fehlschlagen. Doku-Pflege: drei Aufgaben (`migrate-documentation-map`, `INV-08`, `INV-09`) mit
   neuem Nachweis, alte Nachweise unverändert. `generate.mjs --check` (braucht .NET und native Testsitzung) und die
   Sites-Browser-Suite bleiben lokal.
-- [ ] Doku (`websites/PVAD.Documentation/src/main.js`) und Company direkt auf die neuen Adressen umstellen statt Weiterleitung
-  (Doku-Änderung braucht Doku-Pflege nach Skill).
+- [x] Doku und Company verlinken direkt die neuen Adressen (2026-12-13, Nutzerauftrag) über `websites/shared/demoRoutes.js`;
+  Test `demo-links.test.js`; Doku-Pflege für 28 Aufgaben mit neuem Nachweis. Die Weiterleitung bleibt für externe alte Links.
 - [ ] Commit der Schritte 3–7 (nur auf Auftrag).
 
 ## Reproduktion

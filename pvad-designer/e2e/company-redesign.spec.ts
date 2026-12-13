@@ -166,7 +166,7 @@ for (const product of productPages) {
       await expect(page.getByRole('link', { name: /Open demo/ })).toHaveCount(0);
       await expect(page.getByText('See it working')).toHaveCount(0);
     } else {
-      await expect(head.getByRole('link', { name: /Open demo/ })).toHaveAttribute('href', /#demo\/[a-z-]+$/);
+      await expect(head.getByRole('link', { name: /Open demo/ })).toHaveAttribute('href', /#(?:try\/[a-z]+(?:\?[a-z=&]+)?|demo\/[a-z-]+)$/);
     }
     const docs = await head.getByRole('link', { name: 'Read docs' }).getAttribute('href');
     expect(docs).not.toMatch(/#(?:spreadsheet|pdf-viewer)$/);
