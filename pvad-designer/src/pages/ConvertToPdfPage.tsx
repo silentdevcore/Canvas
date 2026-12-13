@@ -290,6 +290,7 @@ const ConvertToPdfPage: React.FC = () => {
           </button>
           <button type="button" role="tab" id="cvt-tab-images" aria-controls="cvt-panel-images" aria-selected={tab === 'images'} className={tab === 'images' ? 'is-active' : ''} onClick={() => setTab('images')}>
             <FiImage aria-hidden="true" /><span><strong>{t('tabs.images')}</strong><small>{t('tabs.imagesHint')}</small></span>
+            <span className="pvad-feature-badge is-beta">{t('common:productExperience.maturity.beta')}</span>
           </button>
         </div>
 

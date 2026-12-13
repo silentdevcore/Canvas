@@ -676,6 +676,10 @@
 .cvt-split > svg { width: 16px; height: 16px; flex: none; }
 .cvt-split > span { flex: 1 1 260px; }
 .cvt-images { display: flex; flex-direction: column; gap: 18px; }
+.cvt-beta-notice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #ddd6fe; border-radius: 12px; background: #f5f3ff; color: #4c1d95; font-size: 13px; line-height: 1.5; }
+.cvt-beta-notice > svg { flex: none; width: 18px; height: 18px; margin-block-start: 1px; }
+.cvt-beta-notice > div { min-width: 0; }
+.cvt-beta-notice p { margin: 3px 0 0; }
 .cvt-image-glyphs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .cvt-thumbs { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 4px; list-style: none; }
 .cvt-thumb { display: grid; gap: 4px; justify-items: center; width: 132px; cursor: grab; }

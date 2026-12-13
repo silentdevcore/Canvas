@@ -1,5 +1,14 @@
 # Convert to PDF redesign (`/pdf/convert`)
 
+## Current image-conversion status (2026-12-13)
+
+- [x] Label the Images tab as Beta and retain a localized OCR/layout review notice throughout the image workflow, in all six interface locales.
+- [x] Check the badge and notice in desktop/mobile browser scenarios with explicitly mocked API responses; this does not establish OCR accuracy.
+- [x] Record the [image-to-PDF quality analysis and proposed benchmark](Image-To-PDF-Quality-Analysis.md).
+- [ ] Measure the proposed alternatives before choosing a new default engine or removing the Beta designation.
+
+The remaining sections record the earlier design and its implementation history.
+
 Design: artifact boards "In PDF umwandeln: heute", "Vorschlag: In PDF umwandeln – Start / Ziel und Optionen / Liste und Ergebnis", "In PDF umwandeln: Fehler und Telefon", "In PDF umwandeln: Vorschlag im Überblick".
 
 ## Decisions (approved with the proposals)
