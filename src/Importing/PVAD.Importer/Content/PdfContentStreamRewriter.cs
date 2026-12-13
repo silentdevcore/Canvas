@@ -125,19 +125,79 @@ public sealed class PdfContentStreamRewriter
             text.FillColorSpaceResourceName, text.FillPatternResourceName, text.FillPatternComponents);
         WriteColor(stream, text.StrokeColor, stroke: true,
             text.StrokeColorSpaceResourceName, text.StrokePatternResourceName, text.StrokePatternComponents);
+        WriteTextState(stream, text);
         WriteMatrixOperator(stream, transform, "Tm");
-        if (replacement is null)
-        {
-            WriteString(stream, text.Text);
-        }
-        else
+        if (replacement is not null)
         {
             WriteObject(stream, replacement);
             WriteAscii(stream, " ");
+            WriteOperator(stream, "Tj");
+        }
+        else if (text.Glyphs.Count > 0 && Math.Abs(text.FontSize * text.HorizontalScaling) > 1e-9)
+        {
+            // Write the original glyph codes, not the decoded text: for a CID font (Identity-H) or a simple font with
+            // its own encoding, re-encoding the Unicode text selects different glyphs. Gaps the source made with TJ
+            // numbers come back as TJ numbers, so every glyph keeps its position.
+            WriteGlyphArray(stream, text);
+            WriteOperator(stream, "TJ");
+        }
+        else
+        {
+            WriteString(stream, text.Text);
+            WriteOperator(stream, "Tj");
         }
 
-        WriteOperator(stream, "Tj");
         WriteAscii(stream, "ET\n");
+    }
+
+    private static void WriteTextState(Stream stream, PdfTextElement text)
+    {
+        WriteNumber(stream, text.CharacterSpacing);
+        WriteOperator(stream, "Tc");
+        WriteNumber(stream, text.WordSpacing);
+        WriteOperator(stream, "Tw");
+        WriteNumber(stream, text.HorizontalScaling * 100);
+        WriteOperator(stream, "Tz");
+    }
+
+    private static void WriteGlyphArray(Stream stream, PdfTextElement text)
+    {
+        var scale = text.FontSize * text.HorizontalScaling;
+        var expected = 0d;
+        var pending = new List<byte>();
+        WriteAscii(stream, "[");
+        foreach (var glyph in text.Glyphs)
+        {
+            var gap = glyph.Offset - expected;
+            if (Math.Abs(gap) > 1e-6)
+            {
+                FlushGlyphBytes(stream, pending);
+                WriteNumber(stream, -gap / scale * 1000);
+            }
+
+            pending.AddRange(glyph.Bytes.ToArray());
+            expected = glyph.Offset + glyph.Advance;
+        }
+
+        FlushGlyphBytes(stream, pending);
+        WriteAscii(stream, "] ");
+    }
+
+    private static void FlushGlyphBytes(Stream stream, List<byte> pending)
+    {
+        if (pending.Count == 0)
+        {
+            return;
+        }
+
+        WriteAscii(stream, "<");
+        foreach (var value in pending)
+        {
+            WriteAscii(stream, value.ToString("X2", CultureInfo.InvariantCulture));
+        }
+
+        WriteAscii(stream, "> ");
+        pending.Clear();
     }
 
     private static void WriteGroup(Stream stream, PdfGroupElement group)

@@ -91,6 +91,7 @@ public sealed class PdfRedactionApplier(IPdfRedactionPreflight preflight) : IPdf
         var updates = new List<PdfIncrementalObjectUpdate>();
         var rewrittenPages = new List<int>();
         var rewriter = new PdfContentStreamRewriter();
+        var retainedText = new Dictionary<int, string>();
         var nextObjectNumber = graph.Objects.Keys.Max(static id => id.Number) + 1;
 
         foreach (var (pageNumber, pageRegions) in regionsByPage.OrderBy(static entry => entry.Key))
@@ -137,6 +138,7 @@ public sealed class PdfRedactionApplier(IPdfRedactionPreflight preflight) : IPdf
 
             removedElements += removedOnPage;
             rewrittenPages.Add(pageNumber);
+            retainedText[pageNumber] = RetainedText(page.GraphicsObjects);
             AppendContentStreamUpdates(graph, page, rewriter.RewriteAdmitted(page), resourceOverride, updates);
         }
 
@@ -170,7 +172,7 @@ public sealed class PdfRedactionApplier(IPdfRedactionPreflight preflight) : IPdf
             edited,
             new PdfFullRewriteOptions { AllowSignatureInvalidation = true });
 
-        var verification = Verify(rewritten.Bytes, regionsByPage, removedText, cancellationToken);
+        var verification = Verify(rewritten.Bytes, regionsByPage, removedText, retainedText, cancellationToken);
         var audit = await CreateAuditRecordAsync(
             source,
             rewritten.Bytes,
@@ -728,10 +730,41 @@ public sealed class PdfRedactionApplier(IPdfRedactionPreflight preflight) : IPdf
         return applied;
     }
 
+    private static string RetainedText(IEnumerable<PdfGraphicsElement> elements)
+    {
+        var text = new StringBuilder();
+        foreach (var element in elements)
+        {
+            if (element.IsDeleted)
+            {
+                continue;
+            }
+
+            switch (element)
+            {
+                case PdfTextElement run when run.ReplacementRuns is { } replacements:
+                    foreach (var replacement in replacements) text.Append(replacement.Text);
+                    break;
+                case PdfTextElement run when run.Glyphs.Count > 0:
+                    foreach (var glyph in run.Glyphs) text.Append(glyph.Text);
+                    break;
+                case PdfTextElement run:
+                    text.Append(run.Text);
+                    break;
+                case PdfGroupElement group:
+                    text.Append(RetainedText(group.Children));
+                    break;
+            }
+        }
+
+        return text.ToString();
+    }
+
     private PdfRedactionVerificationReport Verify(
         byte[] result,
         IReadOnlyDictionary<int, PdfRectangle[]> regionsByPage,
         IReadOnlyList<string> removedText,
+        IReadOnlyDictionary<int, string> retainedText,
         CancellationToken cancellationToken)
     {
         var findings = new List<PdfRedactionFinding>();
@@ -787,6 +820,23 @@ public sealed class PdfRedactionApplier(IPdfRedactionPreflight preflight) : IPdf
                 "PVADPDFREDACT302",
                 PdfRedactionCapability.Unsupported,
                 $"{residualMatches} removed text run(s) are still extractable from the result."));
+        }
+
+        // Text outside the regions must survive the rewrite unchanged. Without this check a rewrite that wrote
+        // the wrong glyph codes (CID fonts) emptied the page and still passed, because nothing was left to find.
+        var changedPages = retainedText
+            .Where(entry => document.Pages.ElementAtOrDefault(entry.Key - 1) is not { } page ||
+                            !string.Equals(RetainedText(page.GraphicsObjects), entry.Value, StringComparison.Ordinal))
+            .Select(static entry => entry.Key)
+            .Order()
+            .ToArray();
+        if (changedPages.Length > 0)
+        {
+            findings.Add(new PdfRedactionFinding(
+                "PVADPDFREDACT304",
+                PdfRedactionCapability.Unsupported,
+                $"Text outside the redaction regions changed on page(s) {string.Join(", ", changedPages)}.",
+                changedPages[0]));
         }
 
         PdfRedactionResidueScanner.ScanAdmitted(graph, document, regionsByPage, findings);

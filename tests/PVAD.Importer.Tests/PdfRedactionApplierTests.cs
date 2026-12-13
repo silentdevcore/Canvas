@@ -260,6 +260,61 @@ public sealed class PdfRedactionApplierTests
         Assert.DoesNotContain("annotation-secret", Encoding.Latin1.GetString(result.Bytes), StringComparison.Ordinal);
     }
 
+    // PVADE writes embedded fonts as CID fonts (Identity-H, two-byte glyph IDs). The rewrite used to write the decoded
+    // text back as Latin-1, which selected other glyphs: the page lost all text and verification still passed.
+    [Fact]
+    public async Task Apply_WithEmbeddedCidFont_KeepsTextOutsideTheRegionReadableAndInPlace()
+    {
+        var pdf = CreateEmbeddedFontPdf();
+        var region = await RegionCoveringAsync(pdf, Secret);
+
+        var result = await ApplyAsync(pdf, region);
+
+        Assert.True(result.Verification.Passed, string.Join(" | ", result.Verification.Findings.Select(static item => item.Message)));
+        var extracted = ExtractText(result.Bytes);
+        Assert.DoesNotContain(Secret, extracted, StringComparison.Ordinal);
+        Assert.Contains("Public heading", extracted, StringComparison.Ordinal);
+        Assert.Contains("Spaced and narrow 1,341.00 \u20ac", extracted, StringComparison.Ordinal);
+        var before = await RetainedGlyphPositionsAsync(pdf);
+        var after = await RetainedGlyphPositionsAsync(result.Bytes);
+        Assert.Equal(before.Count, after.Count);
+        foreach (var (expected, actual) in before.Zip(after))
+        {
+            Assert.Equal(expected.Text, actual.Text);
+            Assert.Equal(expected.X, actual.X, 3);
+            Assert.Equal(expected.Y, actual.Y, 3);
+        }
+    }
+
+    private static byte[] CreateEmbeddedFontPdf()
+    {
+        var document = new PdfDocument { FontLoader = new PdfFontLoader(Path.Combine(AppContext.BaseDirectory, "fonts")) };
+        var page = document.AddPage();
+        page.DrawText("Public heading", 40, 700, new PdfDrawTextOptions { FontSize = 18, Bold = true });
+        page.DrawText(Secret, 40, 400);
+        page.DrawText("Spaced and narrow 1,341.00 \u20ac", 40, 300,
+            new PdfDrawTextOptions { CharacterSpacing = 1.5, HorizontalScalingPercent = 80 });
+        var bytes = document.ToBytes();
+        Assert.Contains("Identity-H", Encoding.Latin1.GetString(bytes), StringComparison.Ordinal);
+        return bytes;
+    }
+
+    private static async Task<List<(string Text, double X, double Y)>> RetainedGlyphPositionsAsync(byte[] pdf)
+    {
+        await using var stream = new MemoryStream(pdf);
+        var document = await new PdfImporter().LoadAsync(stream);
+        return document.Pages[0].GraphicsObjects
+            .OfType<PdfTextElement>()
+            .Where(static item => !item.Text.Contains(Secret, StringComparison.Ordinal))
+            .SelectMany(static item => item.Glyphs.Select(glyph =>
+            {
+                var origin = MatrixEngine.TransformPoint(new Graphics.PdfPoint(glyph.Offset, 0), item.Transform);
+                return (glyph.Text, origin.X, origin.Y);
+            }))
+            .Where(static glyph => glyph.Text.Trim().Length > 0)
+            .ToList();
+    }
+
     private static async Task<PdfRedactionApplyResult> ApplyAsync(
         byte[] pdf,
         PdfRedactionRegion region,
