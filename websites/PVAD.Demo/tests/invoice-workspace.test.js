@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   arabicFontProblems, codeSamples, decodeShare, defaultState, encodeShare, formatDate, formatMoney, invoiceInput,
-  paginate, switchLanguage, totals,
+  limits, lineCents, paginate, switchLanguage, toCents, totals,
 } from '../src/try/invoiceModel.js';
 import { getWorkspaceState, loadWorkspaceState, renderInvoiceWorkspace } from '../src/try/invoiceWorkspace.js';
 
@@ -104,4 +104,28 @@ test('code samples: C# uses only the code package, other languages keep placehol
 test('Arabic data with characters outside the sample font is reported', () => {
   const state = { ...defaultState('ar'), items: [{ description: 'حجز A4 (قاعة)', quantity: 1, unitPrice: 1 }], edited: true };
   assert.deepEqual(arabicFontProblems(invoiceInput(state)), ['حجز A4 (قاعة)']);
+});
+
+test('amounts are rounded to cents like Program.cs, without binary float errors (re-review R-1)', () => {
+  assert.equal(toCents(1.005), 101);
+  assert.equal(toCents(0.333), 33);
+  assert.equal(lineCents({ quantity: 1.5, unitPrice: 0.33 }), 50); // 0.495 rounds half away from zero
+  const input = invoiceInput({ ...defaultState('en'), items: [
+    { description: 'Half units', quantity: 1.5, unitPrice: 0.333 },
+    { description: 'Float edge', quantity: 3, unitPrice: 1.005 },
+  ] });
+  // The data handed to the code package carries the same two-decimal values the preview computes with.
+  assert.deepEqual(input.items.map((item) => [item.quantity, item.unitPrice]), [[1.5, 0.33], [3, 1.01]]);
+  assert.deepEqual(totals(input), { subtotal: 353, tax: 67, total: 420 });
+  const largest = invoiceInput({ ...defaultState('en'), items: Array.from({ length: limits.items }, () => ({ description: 'x', quantity: limits.quantity, unitPrice: limits.price })) });
+  assert.ok(Number.isSafeInteger(totals(largest).total));
+});
+
+test('share links: big inputs encode without errors; every link within the limit opens again (re-review R-2)', () => {
+  const big = { ...defaultState('ar'), edited: true, items: Array.from({ length: limits.items }, () => ({ description: 'ف'.repeat(limits.text), quantity: 1, unitPrice: 1 })) };
+  const encoded = encodeShare(big);
+  assert.ok(encoded.length > limits.link, 'the workspace must refuse this link instead of handing it out');
+  assert.equal(decodeShare(encoded), null);
+  const small = { ...defaultState('ar'), edited: true };
+  assert.deepEqual(decodeShare(encodeShare(small)), { ...small, stress: { longText: false, manyItems: false, emptyOptional: false } });
 });

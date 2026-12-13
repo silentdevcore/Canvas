@@ -63,5 +63,6 @@ test('pdf.js is the audited Designer install, not a second copy (decision E2)', 
   assert.ok(lock.packages['node_modules/pdfjs-dist']?.version, 'pdfjs-dist is locked by the Designer');
   assert.equal(existsSync(new URL('websites/PVAD.Demo/package-lock.json', root)), false, 'the Demo has no own install');
   const stage = readFileSync(new URL('src/try/pdfStage.js', new URL('websites/PVAD.Demo/', root)), 'utf8');
-  assert.match(stage, /await import\('pdfjs-dist'\)/, 'pdf.js is loaded on demand only');
+  assert.match(stage, /\bimport\('pdfjs-dist'\)/, 'pdf.js is loaded on demand');
+  assert.doesNotMatch(stage, /^import[^(\n]*pdfjs-dist/m, 'pdf.js is not part of the start bundle');
 });

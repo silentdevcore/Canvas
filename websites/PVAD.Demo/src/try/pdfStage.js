@@ -8,22 +8,26 @@ import { escapeHtml as e } from './invoiceModel.js';
 const workerUrl = new URL('../../../../pvad-designer/node_modules/pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).href;
 let libraries = null;
 
-async function loadLibraries() {
+// Loads pdf.js once: core and stylesheet in parallel, then the viewer (it reads the core from a global). One worker
+// is started as soon as the core is there and shared by every document, so switching files does not start a new one.
+function loadLibraries() {
   libraries ??= (async () => {
-    const pdfjs = await import('pdfjs-dist');
+    const [pdfjs] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/web/pdf_viewer.css')]);
     pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-    // pdf_viewer.mjs reads the core library from this global.
+    const worker = new pdfjs.PDFWorker();
     globalThis.pdfjsLib = pdfjs;
     const viewer = await import('pdfjs-dist/web/pdf_viewer.mjs');
-    await import('pdfjs-dist/web/pdf_viewer.css');
-    return { pdfjs, viewer };
-  })();
-  try {
-    return await libraries;
-  } catch (error) {
+    return { pdfjs, viewer, worker };
+  })().catch((error) => {
     libraries = null;
     throw error;
-  }
+  });
+  return libraries;
+}
+
+/** Starts loading the PDF viewer before it is needed, e.g. when a pointer or focus reaches a link to a PDF demo. */
+export function preloadPdfViewer() {
+  loadLibraries().catch(() => {});
 }
 
 export function renderPdfStage({ label, file, href }) {
@@ -68,10 +72,17 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
     controller.viewer?.setDocument?.(null);
     controller.document?.destroy();
   };
+  // The file downloads while pdf.js loads instead of after it.
+  const bytes = fetch(url, { signal }).then((response) => {
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText} for ${url}`);
+    return response.arrayBuffer();
+  });
+  bytes.catch(() => {});
   let pdfjs;
   let viewerModule;
+  let worker;
   try {
-    ({ pdfjs, viewer: viewerModule } = await loadLibraries());
+    ({ pdfjs, viewer: viewerModule, worker } = await loadLibraries());
   } catch (error) {
     console.error('PDF viewer could not be loaded.', error);
     $('[data-pdf-state]').textContent = '';
@@ -93,7 +104,7 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
 
   let document;
   try {
-    document = await pdfjs.getDocument({ url, isEvalSupported: false }).promise;
+    document = await pdfjs.getDocument({ data: await bytes, worker, isEvalSupported: false }).promise;
   } catch (error) {
     console.error('PDF could not be opened.', error);
     if (controller.destroyed) return controller;
@@ -117,8 +128,20 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
     $('[data-pdf-zoom="-1"]').disabled = viewer.currentScale <= 0.5;
     $('[data-pdf-zoom="1"]').disabled = viewer.currentScale >= 3;
   };
+  // Fit the page to the width until the user zooms. A stage inside a hidden pane (phone: Input or Guide shown)
+  // has no width yet, so fit again whenever the width changes instead of computing a scale from 0.
+  let fitToWidth = true;
+  const fit = () => { if (fitToWidth && container.clientWidth > 0 && viewer.pagesCount) viewer.currentScaleValue = 'page-width'; };
+  let lastWidth = container.clientWidth;
+  const resize = new ResizeObserver(() => {
+    if (container.clientWidth === lastWidth) return;
+    lastWidth = container.clientWidth;
+    fit();
+  });
+  resize.observe(container);
+  signal.addEventListener('abort', () => resize.disconnect(), { once: true });
   eventBus.on('pagesinit', () => {
-    viewer.currentScaleValue = 'page-width';
+    fit();
     $('[data-pdf-state]').textContent = '';
     root.querySelectorAll('[data-pdf-toolbar] [disabled]').forEach((element) => { element.disabled = false; });
     update();
@@ -155,6 +178,7 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
     if (!button || !root.contains(button)) return;
     if (button.dataset.pdfPage) viewer.currentPageNumber = Math.min(document.numPages, Math.max(1, viewer.currentPageNumber + Number(button.dataset.pdfPage)));
     if (button.dataset.pdfZoom) {
+      fitToWidth = false;
       const next = Number(button.dataset.pdfZoom) > 0 ? viewer.currentScale * 1.25 : viewer.currentScale / 1.25;
       viewer.currentScale = Math.min(3, Math.max(0.5, next));
     }

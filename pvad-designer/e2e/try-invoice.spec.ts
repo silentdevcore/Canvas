@@ -3,7 +3,17 @@ import { expect, test, type Page } from '@playwright/test';
 // Invoice workspace (checklists/Try-PVADE-Redesign.md, step 4): live preview, sample file from the engine,
 // language switch with RTL, stress tests, share link, code and data. Synthetic data only; nothing is sent anywhere.
 const demo = 'http://127.0.0.1:5295/';
-test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+// Clipboard permissions exist only in Chromium; other engines record what the page copies instead.
+test.use({ permissions: async ({ browserName }, use) => use(browserName === 'chromium' ? ['clipboard-read', 'clipboard-write'] : []) });
+test.beforeEach(async ({ page, browserName }) => {
+  if (browserName === 'chromium') return;
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async (text: string) => { sessionStorage.setItem('pw-copied', text); },
+      readText: async () => sessionStorage.getItem('pw-copied') ?? '',
+    } });
+  });
+});
 
 async function open(page: Page, hash = '#try/invoice') {
   await page.goto(`${demo}${hash}`);
@@ -83,6 +93,19 @@ test('Arabic switches the document to right to left; the sample file follows the
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('the date field explains the date format of the document language', async ({ page }) => {
+  await open(page);
+  await show(page, 'Input');
+  const date = page.getByLabel('Date', { exact: true });
+  await expect(date).toHaveAccessibleDescription('On the invoice: 13/07/2026');
+  await page.getByRole('group', { name: 'Document language' }).getByRole('button', { name: 'Deutsch' }).click();
+  await expect(date).toHaveAccessibleDescription('On the invoice: 13.07.2026');
+  await date.fill('2026-12-24');
+  await expect(date).toHaveAccessibleDescription('On the invoice: 24.12.2026');
+  await date.fill('');
+  await expect(date).toHaveAccessibleDescription('No date on the invoice');
+});
+
 test('stress tests: 150 items paginate with repeated headers; empty optional fields disappear', async ({ page }) => {
   await open(page);
   await show(page, 'Input');
@@ -134,7 +157,7 @@ test('details tabs work with arrow keys; code languages, data download and limit
   await tabs.getByRole('tab', { name: 'Data' }).focus();
   await page.keyboard.press('End');
   await expect(tabs.getByRole('tab', { name: 'Limits' })).toBeFocused();
-  await expect(page.getByRole('tabpanel')).toContainText('copying or searching text currently returns the letters in reverse order');
+  await expect(page.getByRole('tabpanel')).toContainText('are copied as a single character');
   await expect(page.getByRole('tabpanel')).toContainText(/SHA-256 [0-9a-f]{64}/);
   await tabs.getByRole('tab', { name: 'Code' }).click();
   await page.getByRole('button', { name: 'curl' }).click();
@@ -160,8 +183,8 @@ test('zoom and reset', async ({ page }) => {
   await expect(page.getByLabel('Customer')).toHaveValue('Northwind Travel Desk');
 });
 
-test('phone: one pane at a time, switched with the view buttons', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'chromium-mobile', 'phone layout only');
+test('phone: one pane at a time, switched with the view buttons', async ({ page }) => {
+  test.skip(!isPhone(page), 'phone layout only');
   await open(page);
   await expect(page.getByLabel('Customer')).toBeVisible();
   await expect(preview(page)).toBeHidden();

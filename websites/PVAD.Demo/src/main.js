@@ -16,6 +16,7 @@ import {
   bindViewerWorkspace, loadViewerState, renderViewerWorkspace, unbindViewerWorkspace, viewerRoute,
 } from './try/viewerWorkspace.js';
 import { bindStartPage, legacyRoutes, renderStartPage, viewExamples } from './try/startPage.js';
+import { preloadPdfViewer } from './try/pdfStage.js';
 
 // Try PVADE demos (checklists/Try-PVADE-Redesign.md, steps 4–5). Options follow the route after "?".
 const workspaces = [
@@ -94,3 +95,12 @@ window.addEventListener('hashchange', () => mount({ fromHashChange: true }));
 
 mount();
 initializeStorageNotice();
+
+// Pointer or focus on a link to a PDF demo starts loading pdf.js, so the viewer is ready sooner after the click.
+const pdfDemoLink = 'a[href*="#try/report"], a[href*="#try/viewer"], a[href*="#demo/master-detail-report"], a[href*="#demo/chart-report"], a[href*="#demo/pdf-viewer-annotations-forms"]';
+const preloadOnIntent = (event) => {
+  if (!event.target.closest?.(pdfDemoLink)) return;
+  preloadPdfViewer();
+  for (const type of ['pointerover', 'focusin', 'touchstart']) document.removeEventListener(type, preloadOnIntent);
+};
+for (const type of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(type, preloadOnIntent, { passive: true });

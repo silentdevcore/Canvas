@@ -16,7 +16,8 @@ export const stressTests = [
   { key: 'manyItems', title: '150 line items', text: 'Page breaks and repeated table header' },
   { key: 'emptyOptional', title: 'Empty optional fields', text: 'What the template does with missing data' },
 ];
-export const limits = { items: 200, text: 300, reference: 40 };
+// Quantity and price caps keep every amount an exact integer number of cents in JavaScript (below 2^53).
+export const limits = { items: 200, text: 300, reference: 40, quantity: 100_000, price: 1_000_000, link: 32_000 };
 export const samplePath = '/examples/try/';
 export const codePackage = `${samplePath}pvade-demo-samples-code.zip`;
 
@@ -68,16 +69,23 @@ export function invoiceInput(state) {
     number: state.reference,
     date: state.date,
     due: empty ? '' : base.due,
-    items,
+    items: items.map((item) => ({ ...item, quantity: toCents(item.quantity) / 100, unitPrice: toCents(item.unitPrice) / 100 })),
     note: empty ? '' : base.note,
   };
 }
 
-const cents = (value) => Math.round(Number(value) * 100);
+/** Rounds to whole cents, half away from zero, without binary float errors (1.005 → 101, not 100). */
+export const toCents = (value) => Math.round(Number(`${Number(value)}e2`)) || 0;
+
+// Amounts are rounded like Program.cs: Math.Round(value, 2, MidpointRounding.AwayFromZero), all values are positive.
+const roundedDivide = (numerator, divisor) => Number((numerator + divisor / 2n) / divisor);
+
+/** Line amount in cents: quantity × unit price, both with two decimals, rounded to cents. */
+export const lineCents = (item) => roundedDivide(BigInt(toCents(item.quantity)) * BigInt(toCents(item.unitPrice)), 100n);
 
 export function totals(input) {
-  const subtotal = input.items.reduce((sum, item) => sum + Math.round(Number(item.quantity) * cents(item.unitPrice)), 0);
-  const tax = Math.round(subtotal * input.taxRate);
+  const subtotal = input.items.reduce((sum, item) => sum + lineCents(item), 0);
+  const tax = roundedDivide(BigInt(subtotal) * BigInt(Math.round(input.taxRate * 10_000)), 10_000n);
   return { subtotal, tax, total: subtotal + tax };
 }
 
@@ -116,8 +124,13 @@ export const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch
 }[character]));
 
 // Share links carry the inputs in the URL fragment: browsers do not send it to the server.
-const toBase64Url = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)))
-  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function toBase64Url(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  // In chunks: spreading a large array into fromCharCode exceeds the argument limit of some browsers.
+  for (let index = 0; index < bytes.length; index += 8192) binary += String.fromCharCode(...bytes.subarray(index, index + 8192));
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
 const fromBase64Url = (text) => new TextDecoder('utf-8', { fatal: true }).decode(
   Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (character) => character.charCodeAt(0)),
 );
@@ -131,19 +144,19 @@ export function encodeShare(state) {
 }
 
 const isText = (value, max) => typeof value === 'string' && value.length <= max;
-const isAmount = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1e9;
+const isAmount = (value, max) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= max;
 
 /** Returns the shared state, or null when the link is damaged or outside the limits. */
 export function decodeShare(encoded) {
   try {
-    if (typeof encoded !== 'string' || encoded.length > 40_000) return null;
+    if (typeof encoded !== 'string' || encoded.length > limits.link) return null;
     const value = JSON.parse(fromBase64Url(encoded));
     if (value?.v !== 1 || !languages.some((language) => language.code === value.l)) return null;
     if (!accents.some(([, hex]) => hex === value.a)) return null;
     if (!isText(value.c, limits.text) || !isText(value.r, limits.reference) || !/^(\d{4}-\d{2}-\d{2})?$/.test(value.d)) return null;
     if (!Array.isArray(value.i) || value.i.length > limits.items) return null;
     const items = value.i.map((item) => {
-      if (!Array.isArray(item) || !isText(item[0], limits.text) || !isAmount(item[1]) || !isAmount(item[2])) throw new Error('item');
+      if (!Array.isArray(item) || !isText(item[0], limits.text) || !isAmount(item[1], limits.quantity) || !isAmount(item[2], limits.price)) throw new Error('item');
       return { description: item[0], quantity: item[1], unitPrice: item[2] };
     });
     if (!Array.isArray(value.s) || !value.s.every((key) => stressTests.some((test) => test.key === key))) return null;
@@ -186,7 +199,7 @@ ${shown.map((item) => `        new LineItem(${csString(item.description)}, ${Num
 Samples.Invoice(invoice, fonts).Save("invoice.pdf");`;
   const json = JSON.stringify({ ...input, items: shown }, null, 2);
   const javascript = `// Placeholder: no JavaScript call for PDF rendering is documented yet.
-const invoice = ${json.replace(/\n/g, '\n')};${more ? `\n// items: … ${more} more (see the Data tab)` : ''}
+const invoice = ${json};${more ? `\n// items: … ${more} more (see the Data tab)` : ''}
 const pdf = await [SDK CALL](invoice);`;
   const curl = `# Placeholder: no HTTP endpoint for this example is documented yet.
 # invoice.${input.language}.json is the file from the Data tab.

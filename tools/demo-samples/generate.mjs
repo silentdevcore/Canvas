@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nativeTestProjectPaths, withNativeTestSession } from '../native-licensing/test-session.mjs';
-import { defaultState, invoiceInput } from '../../websites/PVAD.Demo/src/try/invoiceModel.js';
+import { defaultState, formatMoney, invoiceInput, totals } from '../../websites/PVAD.Demo/src/try/invoiceModel.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
@@ -93,6 +93,20 @@ function stressCheck(assembly) {
         assert.ok(text.includes(language === 'de' ? 'Catering-Paket 149' : 'Catering package 149'), `${language}: item 149`);
       }
     }
+    // Rounding: the website preview and Program.cs must agree to the cent on awkward quantities and prices.
+    const tricky = { ...defaultState('en'), items: [
+      { description: 'Half units', quantity: 1.5, unitPrice: 0.333 },
+      { description: 'Float edge', quantity: 3, unitPrice: 1.005 },
+      { description: 'Small parts', quantity: 7, unitPrice: 0.07 },
+      { description: 'Rounded price', quantity: 2.25, unitPrice: 19.999 },
+    ] };
+    const trickyInput = invoiceInput(tricky);
+    writeFileSync(join(input, 'invoice.en.json'), JSON.stringify(trickyInput, null, 2));
+    run('dotnet', [assembly, input, join(scratch, 'rounding')], { env: process.env });
+    const roundingText = pdfText(join(scratch, 'rounding', 'invoice.en.pdf'));
+    const expected = totals(trickyInput);
+    for (const [label, cents] of Object.entries(expected))
+      assert.ok(roundingText.includes(formatMoney(cents, trickyInput)), `rounding: ${label} ${formatMoney(cents, trickyInput)} not in the PDF`);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

@@ -4,9 +4,10 @@ import { icon, renderCrumbs, renderTrialCallout } from '../../../shared/siteChro
 import { siteLinks } from '../../../shared/siteLinks.js';
 import {
   accents, arabicFontProblems, codePackage, codeSamples, decodeShare, defaultState, encodeShare, escapeHtml as e,
-  formatDate, formatMoney, formatNumber, invoiceInput, languages, limits, paginate, samplePath, stressTests,
-  switchLanguage, totals,
+  formatDate, formatMoney, formatNumber, invoiceInput, languages, limits, lineCents, paginate, samplePath, stressTests,
+  switchLanguage, toCents, totals,
 } from './invoiceModel.js';
+import { loadManifest } from './common.js';
 
 export const invoiceRoute = 'try/invoice';
 const detailTabs = ['Guide', 'Code', 'Data', 'Limits'];
@@ -30,6 +31,12 @@ export const getWorkspaceState = () => state;
 const sampleFile = (language) => `invoice.${language}.pdf`;
 const fieldId = (name) => `tw-${name}`;
 
+// The date picker shows the browser's date format; the hint shows the format of the document language.
+const dateHint = () => {
+  const formatted = formatDate(state.date, invoiceInput(state));
+  return formatted ? `On the invoice: ${formatted}` : 'No date on the invoice';
+};
+
 function renderItemRow(item, index) {
   const label = index + 1;
   return `
@@ -39,10 +46,10 @@ function renderItemRow(item, index) {
       <div class="tw-item__row">
         <span aria-hidden="true">Qty</span>
         <label class="dm-visually-hidden" for="tw-item-${index}-quantity">Item ${label} quantity</label>
-        <input id="tw-item-${index}-quantity" data-item-field="quantity" type="number" min="0" step="1" inputmode="numeric" value="${e(item.quantity)}">
+        <input id="tw-item-${index}-quantity" data-item-field="quantity" type="number" min="0" max="${limits.quantity}" step="1" inputmode="numeric" value="${e(item.quantity)}">
         <span aria-hidden="true">Unit price</span>
         <label class="dm-visually-hidden" for="tw-item-${index}-price">Item ${label} unit price</label>
-        <input id="tw-item-${index}-price" data-item-field="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${e(item.unitPrice)}">
+        <input id="tw-item-${index}-price" data-item-field="unitPrice" type="number" min="0" max="${limits.price}" step="0.01" inputmode="decimal" value="${e(item.unitPrice)}">
         <button type="button" class="tw-icon-button" data-remove-item="${index}" aria-label="Remove item ${label}"${state.items.length <= 1 ? ' disabled' : ''}>${icon('trash', 16)}</button>
       </div>
     </div>`;
@@ -61,9 +68,12 @@ function renderForm() {
           <label class="tw-field" for="${fieldId('reference')}">Reference
             <input id="${fieldId('reference')}" data-field="reference" value="${e(state.reference)}" maxlength="${limits.reference}" autocomplete="off">
           </label>
-          <label class="tw-field" for="${fieldId('date')}">Date
-            <input id="${fieldId('date')}" data-field="date" type="date" value="${e(state.date)}">
-          </label>
+          <div class="tw-group">
+            <label class="tw-field" for="${fieldId('date')}">Date
+              <input id="${fieldId('date')}" data-field="date" type="date" value="${e(state.date)}" aria-describedby="tw-date-hint">
+            </label>
+            <span class="tw-hint" id="tw-date-hint" data-date-hint>${e(dateHint())}</span>
+          </div>
         </div>
       </section>
       <section class="tw-card" aria-labelledby="tw-items-title">
@@ -112,7 +122,7 @@ function renderPage(input, rows, number, count, { first, last, totalsOnly = fals
   const table = totalsOnly ? '' : `
       <table class="tw-doc__table">
         <thead><tr><th scope="col">${e(input.labels.description)}</th><th scope="col">${e(input.labels.quantity)}</th><th scope="col">${e(input.labels.unitPrice)}</th><th scope="col">${e(input.labels.amount)}</th></tr></thead>
-        <tbody>${rows.map((item) => `<tr><td>${text(item.description)}</td><td>${e(formatNumber(item.quantity, input))}</td><td>${money(Math.round(Number(item.unitPrice) * 100))}</td><td>${money(Math.round(Number(item.quantity) * Math.round(Number(item.unitPrice) * 100)))}</td></tr>`).join('')}</tbody>
+        <tbody>${rows.map((item) => `<tr><td>${text(item.description)}</td><td>${e(formatNumber(item.quantity, input))}</td><td>${money(toCents(item.unitPrice))}</td><td>${money(lineCents(item))}</td></tr>`).join('')}</tbody>
       </table>`;
   const closing = last ? `
       <dl class="tw-doc__totals">
@@ -215,9 +225,10 @@ function renderDetailPanel(tab) {
     <ul class="tw-limits">
       <li><b>Live preview</b> is HTML drawn in your browser. Page breaks are approximate; the sample PDF and the code package show the engine's layout.</li>
       <li><b>Sample file</b> was rendered from the default data when this site was built. Your changes are not in it.</li>
+      <li>Up to ${limits.items} line items; quantity up to ${limits.quantity.toLocaleString('en')}, unit price up to ${limits.price.toLocaleString('en')}. Each line is rounded to whole cents, as in the code package.</li>
       <li>Nothing you type is sent or stored. A share link carries your inputs after the <code>#</code>, which browsers do not send to the server.</li>
       <li>Document languages: English, German and Arabic. Arabic uses Noto Sans Arabic, which covers Arabic letters, digits and a few punctuation marks.</li>
-      <li>In the Arabic PDF, copying or searching text currently returns the letters in reverse order.</li>
+      <li>In the Arabic PDF, letter pairs drawn as one ligature, such as lam-alef, are copied as a single character (ﻻ instead of لا).</li>
       <li>JavaScript and curl show placeholders in [SQUARE BRACKETS]; only the C# code package is runnable today.</li>
       ${sample ? `<li>Check the sample file: SHA-256 <code class="tw-hash">${e(sample.sha256)}</code>, ${sample.pages} ${sample.pages === 1 ? 'page' : 'pages'}, PVADE ${e(manifest.engine.version)}.</li>` : ''}
     </ul>`;
@@ -281,6 +292,8 @@ function refresh({ form = false, focus = null } = {}) {
   $('[data-tw-result]').innerHTML = renderResult();
   $('[data-tw-panel]').innerHTML = renderDetailPanel(ui.tab);
   $('[data-tw-progress]').innerHTML = renderProgress();
+  const hint = $('[data-date-hint]');
+  if (hint) hint.textContent = dateHint();
   if (focus) $(focus)?.focus();
 }
 
@@ -312,7 +325,8 @@ function onInput(event) {
   if (row && target.dataset.itemField) {
     const index = Number(row.dataset.item);
     const field = target.dataset.itemField;
-    const value = field === 'description' ? target.value : Math.max(0, Number(target.value) || 0);
+    const max = field === 'quantity' ? limits.quantity : limits.price;
+    const value = field === 'description' ? target.value : Math.min(max, Math.max(0, Number(target.value) || 0));
     update({ items: state.items.map((item, position) => (position === index ? { ...item, [field]: value } : item)), edited: true });
   }
 }
@@ -332,8 +346,15 @@ async function copyText(text) {
 }
 
 async function share() {
-  const link = `${window.location.origin}${window.location.pathname}#${invoiceRoute}?s=${encodeShare(state)}`;
+  const encoded = encodeShare(state);
   const fallback = $('[data-share-fallback]');
+  if (encoded.length > limits.link) {
+    // A link this long would not open again (decodeShare) and many apps cut it off.
+    fallback.hidden = true;
+    setStatus('Too much data for a share link. Download the data in the Data tab instead.');
+    return;
+  }
+  const link = `${window.location.origin}${window.location.pathname}#${invoiceRoute}?s=${encoded}`;
   if (await copyText(link)) {
     fallback.hidden = true;
     setStatus('Share link copied. It contains your inputs; nothing is stored on a server.');
@@ -446,12 +467,11 @@ export function bindInvoiceWorkspace() {
   root.addEventListener('click', onClick, options);
   root.addEventListener('keydown', onKeydown, options);
   root.addEventListener('submit', (event) => event.preventDefault(), options);
-  if (!manifest) {
-    fetch(`${samplePath}manifest.json`).then((response) => (response.ok ? response.json() : null)).then((value) => {
-      manifest = value;
-      if (manifest && ui.tab === 'Limits') $('[data-tw-panel]').innerHTML = renderDetailPanel('Limits');
-    }).catch(() => {});
-  }
+  const { signal } = controller;
+  loadManifest().then((value) => {
+    manifest = value;
+    if (manifest && ui.tab === 'Limits' && !signal.aborted) $('[data-tw-panel]').innerHTML = renderDetailPanel('Limits');
+  });
 }
 
 export function unbindInvoiceWorkspace() {

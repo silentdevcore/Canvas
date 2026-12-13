@@ -80,7 +80,8 @@ Geprüft am Code und mit einem Probe-Build im Scratchpad (keine Änderung am Rep
 
 ### Befund für später
 
-- [ ] Engine: Arabischer Text wird in Anzeigereihenfolge gespeichert. Kopieren/Suchen im PDF liefert ihn rückwärts (`pdftotext`: „ةروتاف“ statt „فاتورة“). Betrifft Barrierefreiheit und Textsuche im Viewer. Engine-Änderung nur nach Freigabe.
+- [x] Engine: Arabischer Text wird in Anzeigereihenfolge gespeichert. Kopieren/Suchen im PDF liefert ihn rückwärts (`pdftotext`: „ةروتاف“ statt „فاتورة“). Betrifft Barrierefreiheit und Textsuche im Viewer. Engine-Änderung nur nach Freigabe.
+  Behoben 2026-12-13 nach Freigabe, siehe `checklists/Try-PVADE-Fertigstellung.md`, C.
 - [ ] Code-Paket: echte Paket-ID/Version eintragen, sobald dokumentiert.
 
 ## Schritt 4 – Rechnungs-Arbeitsbereich (2026-12-13)

@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Runtime;
 using PVAD.Pdf;
@@ -70,6 +71,42 @@ public sealed class RtlMixedTextShapingTests
             Assert.Equal(expected, font.Shape(text));
             Assert.Equal(expectedWidth, font.MeasureWidth(text, 12), 6);
         });
+    }
+
+    // PDF readers rebuild right-to-left text from glyphs in visual order: pdf.js and Poppler reverse the extracted
+    // characters, PDFKit reverses whole glyphs. Both must give the logical text (ligatures as presentation forms).
+    [Theory]
+    [InlineData("مرحبا بكم في مستند الاختبار")]
+    [InlineData("لا سلام لأن إلى")]
+    [InlineData("مُحَمَّد")]
+    [InlineData("بِسْمِ اللَّهِ")]
+    public void RightToLeftGlyphTextsReadBackInLogicalOrder(string text)
+    {
+        var glyphs = Font().Shape(text);
+        var byGlyph = string.Concat(glyphs.Reverse().Select(glyph => glyph.Unicode));
+        var byCharacter = new string(string.Concat(glyphs.Select(glyph => glyph.Unicode)).Reverse().ToArray());
+        Assert.Equal(text.Normalize(NormalizationForm.FormKC), byGlyph.Normalize(NormalizationForm.FormKC));
+        Assert.Equal(text.Normalize(NormalizationForm.FormKC), byCharacter.Normalize(NormalizationForm.FormKC));
+        Assert.All(glyphs, glyph => Assert.True(glyph.Unicode.Length <= 1, $"glyph {glyph.Id} maps to several characters"));
+    }
+
+    [Fact]
+    public void VowelMarksMapToThemselvesAndLigaturesToOneForm()
+    {
+        var glyphs = Font().Shape("لَا مُحَمَّد");
+        Assert.Contains(glyphs, glyph => glyph.Unicode == "\uFEFB");
+        Assert.Equal("لَا مُحَمَّد".Normalize(NormalizationForm.FormKC).Order(),
+            string.Concat(glyphs.Select(glyph => glyph.Unicode)).Normalize(NormalizationForm.FormKC).Order());
+        // The plain letter must not inherit a vowel mark from an earlier cluster.
+        Assert.DoesNotContain(glyphs, glyph => glyph.Unicode.Length > 1);
+    }
+
+    [Fact]
+    public void LeftToRightClustersKeepTheirText()
+    {
+        Assert.Equal("BR-2026", string.Concat(Font().Shape("BR-2026").Select(glyph => glyph.Unicode)));
+        Assert.Equal("ab", PdfEmbeddedFont.SingleCharacterForm("ab"));
+        Assert.Equal("\uFEFB", PdfEmbeddedFont.SingleCharacterForm("\u0644\u0627"));
     }
 
     private static PdfEmbeddedFont Font()

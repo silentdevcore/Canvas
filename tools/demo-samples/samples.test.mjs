@@ -75,6 +75,20 @@ test('Latin samples contain their headings and notice', { skip: poppler }, () =>
   }
 });
 
+// Engine fix (checklists/Try-PVADE-Fertigstellung.md, C): Arabic is extracted in logical order. Poppler reversed it
+// while the engine wrapped shaped text in /ActualText; lam-alef comes back as the presentation form U+FEFB.
+test('Arabic sample reads in logical order when copied or searched', { skip: poppler }, () => {
+  const data = input('invoice.ar.json');
+  // Poppler wraps neutral runs in invisible direction marks and moves the spaces next to "-" and "،"; compare the
+  // letter order without them (pdf.js returns the line exactly).
+  const plain = value => value.replace(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').normalize('NFKC');
+  const text = plain(pdfText(join(publishedDirectory, 'invoice.ar.pdf')));
+  // labels.due contains the lam-alef ligature ("الاستحقاق").
+  for (const value of [data.labels.title, data.labels.number, data.labels.due, data.seller.name, data.sampleNotice])
+    assert.ok(text.includes(plain(value)), `invoice.ar.pdf: ${value}`);
+  assert.ok(!text.includes([...data.labels.title].reverse().join('')), 'invoice.ar.pdf: title is reversed');
+});
+
 test('code package contains the program, project template and every input', { skip: unzip }, () => {
   const entries = execFileSync('unzip', ['-Z1', join(publishedDirectory, manifest.codePackage.file)], { encoding: 'utf8' })
     .trim().split('\n').sort();

@@ -98,12 +98,17 @@ test('a PDF that cannot be loaded shows a download instead of an empty viewer', 
   await expect(page.locator('[data-pdf-fallback]').getByRole('link', { name: 'Download the PDF' })).toHaveAttribute('href', '/examples/try/form.pdf');
 });
 
-test('phone: the viewer fits the screen and the view buttons switch panes', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'chromium-mobile', 'phone layout only');
+test('phone: the viewer fits the screen and the view buttons switch panes', async ({ page }) => {
+  test.skip(!isPhone(page), 'phone layout only');
   await open(page, '#try/report');
   await pdfReady(page);
   await expect(page.getByRole('group', { name: 'Show' }).getByRole('button', { name: 'Result' })).toHaveAttribute('aria-pressed', 'true');
   await show(page, 'Input');
   await expect(page.getByRole('radio', { name: /^Grouped by region/ })).toBeVisible();
   await noOverflow(page);
+  // A PDF that loads while its pane is hidden still fits the width once the pane is shown (was "-5%" in WebKit).
+  await page.getByRole('radio', { name: /^Long/ }).check();
+  await show(page, 'Result');
+  await pdfReady(page);
+  await expect(page.locator('[data-pdf-scale]')).toHaveText(/^[1-9]\d{1,2}%$/);
 });

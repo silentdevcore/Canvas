@@ -118,7 +118,6 @@ function renderPanel(tab) {
       <li>The viewer is pdf.js running in your browser, the library the PVADE Designer uses. Files are not uploaded.</li>
       <li>“Download filled PDF” is saved by pdf.js. The original sample file is unchanged.</li>
       <li>Search finds page text. Values typed into form fields are listed under “Form data” instead.</li>
-      <li>In the Arabic invoice, search does not find Arabic words yet: the text is stored in display order.</li>
       ${sample ? `<li>Check the file: SHA-256 <code class="tw-hash">${e(sample.sha256)}</code>, ${sample.pages} ${sample.pages === 1 ? 'page' : 'pages'}, PVADE ${e(manifest.engine.version)}.</li>` : ''}
     </ul>`;
 }

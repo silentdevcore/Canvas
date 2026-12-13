@@ -80,12 +80,12 @@ nur farblich erkennbar (jetzt unterstrichen).
 
 ## Bekannte Grenzen (bewusst, mit Nutzer abgestimmt oder offen)
 
-- Engine: Arabischer Text liegt in Anzeigereihenfolge im PDF; Kopieren/Suchen liefert ihn rückwärts. Engine-Änderung nur nach Freigabe.
+- Engine: Arabische Ligaturen (Lam-Alif) werden beim Kopieren als ein Zeichen geliefert (ﻻ statt لا); Suche in pdf.js findet sie. Der frühere Fehler (Text rückwärts) ist behoben (Fertigstellung, C).
 - Code-Paket: echte Paket-ID/Version fehlen (Platzhalter), bis sie dokumentiert sind.
-- Datumsfeld zeigt das Format der Browser-Sprache; die Vorschau das der Dokumentsprache.
+- Datumsfeld zeigt das Format der Browser-Sprache; darunter steht seit dem Feinschliff das Datum im Format der Dokumentsprache („On the invoice: …“).
 - Live-Vorschau ist HTML; Seitenumbrüche nur näherungsweise (so gekennzeichnet).
-- Bericht/Viewer brauchen bei langsamer Verbindung ca. 5 s bis zur ersten Seite (pdf.js + PDF mit eingebetteten Schriften).
-- Nur Chromium geprüft; keine Aussage zu Firefox oder WebKit.
+- Bericht/Viewer brauchen bei langsamer Verbindung ca. 4–5 s bis zur ersten Seite (pdf.js + PDF mit eingebetteten Schriften); nach dem Feinschliff 3,9 s per Klick von der Startseite, Datensatzwechsel 1,4 s (Messung in `checklists/Try-PVADE-Fertigstellung.md`, B).
+- Chromium und WebKit (Desktop Safari, iPhone 13) geprüft; Firefox nicht, weil der Playwright-Firefox auf dem Prüfrechner nicht startet (siehe Fertigstellung, B).
 
 ## Offene Entscheidungen für den Nutzer
 

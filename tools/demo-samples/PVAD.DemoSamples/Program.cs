@@ -143,7 +143,8 @@ static class Samples
                 top += 12;
             }
             var baseline = top + 14;
-            var amount = item.Quantity * item.UnitPrice;
+            // Each line is rounded to cents, like the live preview on the website.
+            var amount = Math.Round(item.Quantity * item.UnitPrice, 2, MidpointRounding.AwayFromZero);
             subtotal += amount;
             for (var index = 0; index < lines.Count; index++) writer.Text(lines[index], columns[0] + 8, baseline + index * 13, 10);
             writer.Text(Number(item.Quantity), columns[1] + 30, baseline, 10, end: true);

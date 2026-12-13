@@ -1,0 +1,14 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "pdf-arabic-text-extraction-order",
+  "impact": "patch",
+  "components": [
+    "generator",
+    "demo"
+  ],
+  "category": "fixed",
+  "summary": "Arabic text in generated PDFs is now copied and found by search in reading order in common PDF readers; vowel marks stay with their letters, and lam-alef ligatures are copied as one character.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}
