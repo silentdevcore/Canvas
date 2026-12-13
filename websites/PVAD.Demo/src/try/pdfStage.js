@@ -30,10 +30,34 @@ export function preloadPdfViewer() {
   loadLibraries().catch(() => {});
 }
 
-export function renderPdfStage({ label, file, href }) {
+/**
+ * Counts how often `query` occurs in the text pdf.js extracts from a PDF (case-insensitive, NFKC). Independent of
+ * PVADE: the redaction demo uses it to show that removed text cannot be found any more.
+ */
+export async function countMatches(url, query) {
+  const needle = query.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!needle) return 0;
+  const { pdfjs, worker } = await loadLibraries();
+  const data = await (await fetch(url)).arrayBuffer();
+  const document = await pdfjs.getDocument({ data, worker, isEvalSupported: false }).promise;
+  try {
+    let count = 0;
+    for (let number = 1; number <= document.numPages; number += 1) {
+      const content = await (await document.getPage(number)).getTextContent();
+      const text = content.items.map((item) => `${item.str}${item.hasEOL ? ' ' : ''}`).join('')
+        .normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
+      for (let at = text.indexOf(needle); at >= 0; at = text.indexOf(needle, at + needle.length)) count += 1;
+    }
+    return count;
+  } finally {
+    document.destroy();
+  }
+}
+
+export function renderPdfStage({ label, file, href, badge = 'Sample file' }) {
   return `
     <div class="tw-toolbar tw-pdf-toolbar" data-pdf-toolbar>
-      <span class="tw-badge tw-badge--sample">Sample file</span><b class="tw-pdf-file">${e(file)}</b>
+      <span class="tw-badge tw-badge--sample">${e(badge)}</span><b class="tw-pdf-file">${e(file)}</b>
       <span class="tw-toolbar__zoom">
         <button type="button" class="tw-icon-button" data-pdf-page="-1" aria-label="Previous page" disabled>${icon('arrowLeft', 16)}</button>
         <label class="tw-pdf-page"><span class="dm-visually-hidden">Page</span><input data-pdf-page-input inputmode="numeric" value="1" aria-describedby="tw-pdf-pages" disabled></label>
@@ -62,7 +86,7 @@ export function renderPdfStage({ label, file, href }) {
  * Opens a PDF in the stage rendered by renderPdfStage. Returns a controller; call destroy() before re-rendering.
  * @param {HTMLElement} root element that contains the stage
  */
-export async function mountPdfStage(root, url, { forms = false, onChange = () => {} } = {}) {
+export async function mountPdfStage(root, url, { forms = false, onChange = () => {}, outlines = [] } = {}) {
   const $ = (selector) => root.querySelector(selector);
   const controller = { document: null, destroyed: false, abort: new AbortController() };
   const { signal } = controller.abort;
@@ -154,6 +178,24 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
         if (!control.hasAttribute('aria-label')) control.setAttribute('aria-label', section.title);
       });
     });
+  });
+  // Dashed outlines (PDF points from the bottom left), e.g. the regions a redaction removes. Drawn over the page,
+  // not into the PDF, and redrawn whenever pdf.js renders the page at another scale.
+  eventBus.on('pagerendered', ({ pageNumber, source }) => {
+    const page = source?.div;
+    if (!page || !outlines.length) return;
+    page.querySelectorAll('.tw-pdf-outline').forEach((element) => element.remove());
+    const { scale, viewBox } = source.viewport;
+    const pageHeight = viewBox[3] - viewBox[1];
+    for (const outline of outlines.filter((item) => item.page === pageNumber)) {
+      const box = Object.assign(window.document.createElement('span'), { className: 'tw-pdf-outline' });
+      box.setAttribute('aria-hidden', 'true');
+      Object.assign(box.style, {
+        left: `${outline.x * scale}px`, top: `${(pageHeight - outline.y - outline.height) * scale}px`,
+        width: `${outline.width * scale}px`, height: `${outline.height * scale}px`,
+      });
+      page.append(box);
+    }
   });
   eventBus.on('pagechanging', update);
   eventBus.on('scalechanging', update);

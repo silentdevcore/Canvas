@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "pdf-signature-appearance-text",
+  "impact": "patch",
+  "components": ["importer"],
+  "category": "fixed",
+  "summary": "Visible signature fields now show their title, signer and signing time; the text was previously drawn in the background colour and could not be seen.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

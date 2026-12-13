@@ -633,6 +633,11 @@ public sealed class PdfPadesSigningServiceTests
         Assert.Contains("PVAD approval", widget.AppearanceContent, StringComparison.Ordinal);
         Assert.Contains("PVAD PDF Signing Test", widget.AppearanceContent, StringComparison.Ordinal);
         Assert.Contains("Approved for release", widget.AppearanceContent, StringComparison.Ordinal);
+        var textStart = widget.AppearanceContent.IndexOf("BT", StringComparison.Ordinal);
+        var textColor = widget.AppearanceContent.IndexOf("0.07 0.09 0.15 rg", textStart, StringComparison.Ordinal);
+        var firstText = widget.AppearanceContent.IndexOf(") Tj", textStart, StringComparison.Ordinal);
+        Assert.True(textStart >= 0 && textColor > textStart && textColor < firstText,
+            "The appearance text must set a dark fill colour after the light background.");
 
         await using var stream = new MemoryStream(result.Bytes);
         var signature = Assert.Single((await new PdfTrustInspector().InspectAsync(stream)).Signatures);

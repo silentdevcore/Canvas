@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "docx-wrapped-paragraph-height",
+  "impact": "patch",
+  "components": ["importer"],
+  "category": "fixed",
+  "summary": "Word documents converted to PDF no longer place the next paragraph on top of a paragraph that wraps over several lines.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

@@ -17,12 +17,15 @@ import {
 } from './try/viewerWorkspace.js';
 import { bindStartPage, legacyRoutes, renderStartPage, viewExamples } from './try/startPage.js';
 import { preloadPdfViewer } from './try/pdfStage.js';
+import { taskDemos } from './try/taskDemos.js';
 
 // Try PVADE demos (checklists/Try-PVADE-Redesign.md, steps 4–5). Options follow the route after "?".
 const workspaces = [
   { route: invoiceRoute, title: 'Create an invoice', load: loadWorkspaceState, render: renderInvoiceWorkspace, bind: bindInvoiceWorkspace, unbind: unbindInvoiceWorkspace },
   { route: reportRoute, title: 'Multi-page report', load: loadReportState, render: renderReportWorkspace, bind: bindReportWorkspace, unbind: unbindReportWorkspace },
   { route: viewerRoute, title: 'PDF viewer', load: loadViewerState, render: renderViewerWorkspace, bind: bindViewerWorkspace, unbind: unbindViewerWorkspace },
+  // Wave 2: PDF task demos (checklists/Try-PVADE-Alle-Produktbereiche.md, E3).
+  ...taskDemos,
 ];
 
 initializeBrowserTelemetry({ application: 'demo' });
@@ -97,7 +100,7 @@ mount();
 initializeStorageNotice();
 
 // Pointer or focus on a link to a PDF demo starts loading pdf.js, so the viewer is ready sooner after the click.
-const pdfDemoLink = 'a[href*="#try/report"], a[href*="#try/viewer"], a[href*="#demo/master-detail-report"], a[href*="#demo/chart-report"], a[href*="#demo/pdf-viewer-annotations-forms"]';
+const pdfDemoLink = 'a[href*="#try/report"], a[href*="#try/viewer"], a[href*="#try/einvoice"], a[href*="#try/redact"], a[href*="#try/sign"], a[href*="#try/pdfa"], a[href*="#try/convert"], a[href*="#demo/master-detail-report"], a[href*="#demo/chart-report"], a[href*="#demo/pdf-viewer-annotations-forms"]';
 const preloadOnIntent = (event) => {
   if (!event.target.closest?.(pdfDemoLink)) return;
   preloadPdfViewer();

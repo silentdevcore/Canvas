@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using A = DocumentFormat.OpenXml.Drawing;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using P = DocumentFormat.OpenXml.Presentation;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -193,7 +194,24 @@ public sealed class FileImporterFacadeTests
         return data.ToArray();
     }
 
-    private static byte[] MakeMinimalDocx(string text)
+    [Fact]
+    public async Task DocxImporter_GivesWrappedParagraphsRoomForAllLines()
+    {
+        var longText = string.Join(' ', Enumerable.Repeat("This paragraph wraps across several lines.", 12));
+        await using var stream = new MemoryStream(MakeDocx(longText, "Next paragraph"));
+
+        var design = await new DocxFileImporter().ImportAsync(stream, "wrapped.docx");
+
+        var first = design.Pages[0].Elements[0];
+        var second = design.Pages[0].Elements[1];
+        Assert.Equal("Next paragraph", second.Content);
+        Assert.True(first.Height > 3 * 16 * 1.4, $"Wrapped paragraph height {first.Height} is too small.");
+        Assert.True(second.Y >= first.Y + first.Height, "The next paragraph must start below the wrapped one.");
+    }
+
+    private static byte[] MakeMinimalDocx(string text) => MakeDocx(text);
+
+    private static byte[] MakeDocx(params string[] paragraphs)
     {
         using var stream = new MemoryStream();
         using (var doc = WordprocessingDocument.Create(
@@ -204,10 +222,10 @@ public sealed class FileImporterFacadeTests
             var mainPart = doc.AddMainDocumentPart();
             mainPart.Document = new Document(
                 new Body(
-                    new Paragraph(new Run(new Text(text))),
-                    new SectionProperties(
+                    paragraphs.Select(text => (OpenXmlElement)new Paragraph(new Run(new Text(text))))
+                        .Append(new SectionProperties(
                         new PageSize { Width = 11900U, Height = 16840U },
-                        new PageMargin { Top = 720, Right = 720U, Bottom = 720, Left = 720U })));
+                        new PageMargin { Top = 720, Right = 720U, Bottom = 720, Left = 720U }))));
         }
 
         return stream.ToArray();

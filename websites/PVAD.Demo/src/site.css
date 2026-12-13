@@ -356,3 +356,32 @@
   .ts-dev { padding: 24px 20px; }
   .ts-dev__files span { flex-basis: 100%; margin-left: 26px; }
 }
+
+/* PDF task demos, wave 2 (checklists/Try-PVADE-Alle-Produktbereiche.md, E3). States carry an icon and words too. */
+.tw-badge--label { color: #1e3a8a; background: #e0e7ff; }
+.tw-badge--beta { color: #78350f; background: #fef3c7; }
+.tw-badge--bad { color: #7f1d1d; background: #fee2e2; }
+.tw-badge--ok { color: #14532d; background: #dcfce7; }
+.tw-badge--neutral { color: #334155; background: #eef2f7; }
+.tw-task-view { max-width: 420px; }
+.tw-report { gap: 12px; }
+.tw-report__head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.tw-report__head h2 { margin: 0; }
+.tw-report__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: #0f172a; }
+.tw-report__row { display: flex; gap: 10px; align-items: flex-start; }
+.tw-report__row > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.tw-report__row small { color: #475569; font-size: 12px; }
+.tw-report__icon { display: grid; flex-shrink: 0; place-items: center; width: 22px; height: 22px; border-radius: 6px; }
+.tw-report__row--ok .tw-report__icon { color: #14532d; background: #dcfce7; }
+.tw-report__row--bad .tw-report__icon { color: #7f1d1d; background: #fee2e2; }
+.tw-report__row--warn .tw-report__icon { color: #78350f; background: #fef3c7; }
+.tw-report__row--info .tw-report__icon { color: #1e3a8a; background: #e0e7ff; }
+.tw-report__more { font-size: 13px; color: #334155; }
+.tw-report__more summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.tw-report__more ul { display: grid; gap: 6px; margin: 6px 0 0; padding-inline-start: 18px; overflow-wrap: anywhere; }
+.tw-facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; font-size: 13px; }
+.tw-facts dt { color: #475569; }
+.tw-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+/* Redaction regions drawn over the original page; not part of the PDF. */
+.tw-pdf-outline { position: absolute; z-index: 3; box-sizing: border-box; border: 2px dashed #c2410c; background: rgb(255 237 213 / .35); pointer-events: none; }
+.tw-source-image { display: block; max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; }

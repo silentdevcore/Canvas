@@ -15,7 +15,7 @@ export const viewExamples = publicDemos.filter((demo) => !legacyRoutes[demo.id])
 const viewTasks = { 'provider-migration-examples': 'Compare a migration', 'spreadsheet-import-export': 'Spreadsheet' };
 const viewIcons = { 'provider-migration-examples': 'repeat', 'spreadsheet-import-export': 'grid' };
 
-export const tasks = ['Create a PDF', 'Check a PDF', 'Compare a migration', 'Spreadsheet'];
+export const tasks = ['Create a PDF', 'Check a PDF', 'Secure a PDF', 'Compare a migration', 'Spreadsheet'];
 
 export const examples = [
   {
@@ -36,6 +36,37 @@ export const examples = [
     downloads: 'Sample PDFs · Filled PDF', image: 'form.png', alt: 'First page of the sample request form',
     terms: 'viewer form fields fill search zoom pages pdf.js check box download filled',
   },
+  // Wave 2 (checklists/Try-PVADE-Alle-Produktbereiche.md, E2-8): PDF tasks with files and reports made at build time.
+  {
+    id: 'einvoice', interactive: true, task: 'Create a PDF', title: 'Create an e-invoice', href: '#try/einvoice',
+    text: 'The sample invoice as Factur-X: the PDF, the XML inside it and the structure report.',
+    downloads: 'Sample PDF · XML · Code package', image: 'einvoice.facturx.png', alt: 'First page of the sample e-invoice',
+    terms: 'e-invoice einvoice factur-x zugferd xml en 16931 pdf/a-3 structure check',
+  },
+  {
+    id: 'convert', interactive: true, task: 'Create a PDF', title: 'Convert to PDF', href: '#try/convert',
+    text: 'Turn a supplied Markdown, Word or image file into PDF and compare it with the source.',
+    downloads: 'Source file · PDF', image: 'release-checklist.png', alt: 'First page of the converted Markdown file',
+    terms: 'convert markdown md word docx image png picture import file to pdf api',
+  },
+  {
+    id: 'redact', interactive: true, task: 'Secure a PDF', title: 'Redact a PDF', href: '#try/redact',
+    text: 'Choose what to remove, compare with the original, then search the result to see the text is gone.',
+    downloads: 'Sample PDFs · Reports · Code package', image: 'invoice.redacted.names-amounts.png', alt: 'First page of the redacted sample invoice',
+    terms: 'redact redaction remove names amounts privacy gdpr search',
+  },
+  {
+    id: 'sign', interactive: true, task: 'Secure a PDF', title: 'Sign a PDF', href: '#try/sign',
+    text: 'A signed sample and a copy changed after signing. Read both check reports.',
+    downloads: 'Sample PDFs · Reports · Code package', image: 'invoice.signed.png', alt: 'First page of the signed sample invoice',
+    terms: 'sign signature pades certificate validate tamper changed integrity',
+  },
+  {
+    id: 'pdfa', interactive: true, task: 'Check a PDF', title: 'Make and check PDF/A', href: '#try/pdfa',
+    text: 'Turn the invoice into PDF/A-3b, or check one of the supplied PDFs.',
+    downloads: 'Sample PDFs · Reports · Code package', image: 'invoice.pdfa-3b.png', alt: 'First page of the PDF/A sample invoice',
+    terms: 'pdf/a pdfa archive 3b 2b validate preflight convert output intent',
+  },
   ...viewExamples.map((demo) => ({
     id: demo.id, interactive: false, task: viewTasks[demo.id] ?? 'Create a PDF', title: demo.title, href: `#demo/${demo.id}`,
     text: demo.text, downloads: 'Example files', icon: viewIcons[demo.id] ?? 'file',
@@ -43,13 +74,13 @@ export const examples = [
   })),
 ];
 
-// D7: only decided demos, without dates and without links.
+// D7: only decided demos, without dates and without links. Wave 3 (decisions W5–W8).
 export const comingNext = [
-  ['file', 'Create an e-invoice', 'Turn the invoice into an e-invoice and check it right away.'],
-  ['eye', 'Redact a PDF', 'Remove names and amounts for real, then search to confirm they are gone.'],
-  ['mail', 'Mail merge', 'One template and a small CSV file make ten PDFs.'],
-  ['check', 'Check PDF/A', 'Check a supplied PDF and read the report.'],
-  ['repeat', 'Convert to PDF', 'Turn supplied Word, HTML and image files into PDF.'],
+  ['grid', 'Spreadsheet results', 'A workbook calculated by PVADE, shown as PDF, image and XLSX.'],
+  ['repeat', 'Migration before and after', 'Short code and report examples, converted to PVADE when the page is built.'],
+  ['upload', 'Import a PDF into a design', 'See which elements PVADE recognises in a supplied PDF, misses included.'],
+  ['layout', 'Open in the Designer', 'A finished template to open in the Designer with a free trial.'],
+  ['mail', 'Mail merge pattern', 'Code that makes one PDF per row of a small CSV file.'],
 ];
 
 // Contents of pvade-demo-samples-code.zip (tools/demo-samples/generate.mjs); a test keeps this list in step.

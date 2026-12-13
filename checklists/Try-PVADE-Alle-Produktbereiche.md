@@ -69,7 +69,7 @@ axe-Tests, Doku-Pflege für betroffene Aufgaben.
 
 - [x] E1 Machbarkeit Welle 2 (2026-12-13, Ergebnis unten): Lizenz-Grants der Testsitzung für Importer (`pdf.signature.sign`,
   `import.*`, Schwärzen), E-Rechnungs-PDF, Schwärzen + Textbeleg, Signatur + Prüfung, PDF/A-3b mit Preflight.
-- [ ] E2 Entwurf (Tafeln wie im Design-Artefakt der Version 1) zur Freigabe.
+- [x] E2 Entwurf (Tafeln wie im Design-Artefakt der Version 1) – freigegeben 2026-12-13 („ja, Freigabe für E2-1 bis E2-8 wie empfohlen“).
 - [ ] E3 Bau Welle 2, je Demo ein Teilschritt mit Tests.
 - [ ] E4 Gesamtprüfung Welle 2, Re-Review-Handoff.
 - [ ] E5 Welle 3 (Machbarkeit, Entwurf, Bau) entsprechend W6–W8.
@@ -124,3 +124,99 @@ Nachprüfung W9 (2026-12-13): Probe erneut – eingebettete Schriften: 2 Element
 liefert „Customer letter“ und „Amount due: 1,341.00 EUR“, Seitenbild korrekt. Läufe: Importer 735, FileImporter 29,
 API 1482 bestanden / dieselben 4 umgebungsbedingten Fehler wie ohne Änderung. Hinweis für E2: Die Schwärzung entfernt
 Inhalte ohne sichtbaren Balken; ob die Demo einen Balken zeigt, ist eine Entwurfsfrage (die API hat dafür keine Option).
+
+## E2 – Entwurf Welle 2 (2026-12-13, zur Freigabe)
+
+Tafeln im Design-Artefakt der Version 1 („PVADE Try – Demo-Neugestaltung“), Zeile „Welle 2 – Entwurf E2“: Entscheidungen,
+Startseite (Beispiele + Coming next), E-Rechnung erstellen, Schwärzen (Desktop + Telefon), Signatur, PDF/A erzeugen und
+prüfen, In PDF umwandeln. Kopf und Fuß wie Version 1; nur synthetische Daten; Zahlen in Prüfberichten sind Entwurfswerte,
+die gebaute Seite zeigt die echten Berichte.
+
+Entscheidungen (freigegeben 2026-12-13: „ja, Freigabe für E2-1 bis E2-8 wie empfohlen“):
+- [x] **E2-1 Aufgaben-Filter.** → **wie empfohlen**. Neue Aufgabe „Secure a PDF“ (Schwärzen, Signatur); E-Rechnung und Umwandeln unter
+  „Create a PDF“, PDF/A unter „Check a PDF“ (empfohlen) / alles unter den bestehenden Aufgaben.
+- [x] **E2-2 Schwärzungsbalken.** → **wie empfohlen**. Zeigen, was die Engine liefert: Inhalt entfernt, kein Balken; Vorher-Ansicht umrandet
+  die Bereiche gestrichelt; Limits sagt es (empfohlen) / Balken nur in die Musterdatei zeichnen (API kann das nicht –
+  irreführend) / Engine-Option für Balken (Engine-Änderung, eigene Freigabe, später).
+- [x] **E2-3 Beleg beim Schwärzen.** → **wie empfohlen**. Drei vorgerechnete Varianten (Namen, Beträge, beides); Prüfbericht der Engine plus
+  Suche im geschwärzten PDF im Browser (pdf.js) (empfohlen) / zusätzlich Poppler-Textauszug beim Bauen.
+- [x] **E2-4 Geänderte Kopie bei der Signatur.** → **wie empfohlen**. Betrag nach dem Signieren als inkrementelle Aktualisierung ändern; wenn
+  die Prüfung das in E3 nicht sauber meldet, Rückfall auf geändertes Byte wie E1 (empfohlen) / nur geändertes Byte.
+- [x] **E2-5 PDF/A.** → **wie empfohlen**. Eine Demo mit zwei Reitern „Make PDF/A“ und „Check a PDF“ (drei mitgelieferte Dateien: gültig,
+  normale PDF, absichtlich fehlerhaft; welche Regel verletzt wird, legt E3 fest) (empfohlen) / zwei Karten.
+- [x] **E2-6 E-Rechnung.** → **wie empfohlen**. Feste Daten der Leitdemo, ein Profil (Factur-X 1.09.2 EN 16931 wie in E1), Ansichten PDF / XML /
+  Strukturbericht (empfohlen) / weitere Profile, soweit die Engine sie erzeugt (in E3 zu prüfen).
+- [x] **E2-7 In PDF umwandeln.** → **wie empfohlen**. Drei mitgelieferte Dateien (DOCX, Markdown, Bild mit „Beta“), Quelle und PDF
+  nebeneinander, Code mit `[API ENDPOINT]` / `[SDK CALL]`; „HTML“ aus allen Texten (empfohlen) / Bild erst nach Beta.
+- [x] **E2-8 Startseite.** → **wie empfohlen**. Acht interaktive Karten; „Coming next“ nur noch Welle 3 (Spreadsheet, Migration, Import,
+  Designer); Serienbrief als Code-Muster unter „Integrate it“ (W5) (empfohlen).
+
+Kennzeichnungen im Entwurf (W3, W4-neu): „Structure checked – conformance not evaluated“, „Signed with a demo certificate –
+not trusted“, „PVADE preflight – no independent validator“, „PVADE structural validator – PDF/A-2b/3b only, no independent
+validator“, „Beta“ (Bildumwandlung). Platzhalter im Entwurf: `[VERSION]`, `[SDK CALL]`, `[API ENDPOINT]`, `[AUTH HEADER]`,
+`[FINDING n]`.
+
+## E3 – Bau Welle 2 (ab 2026-12-13)
+
+Aufbau der Musterdateien (`tools/demo-samples`):
+- `PVAD.DemoTasks` (Code-Paket, nur öffentliche API): E-Rechnung (Factur-X 1.09.2 EN 16931 aus `input/invoice.en.json`),
+  drei Schwärzungsvarianten von `invoice.en.pdf`, Signatur mit dem Demo-Zertifikat `tasks-input/demo-certificate.pfx`
+  (selbst ausgestellt, Passwort `demo`, vertraut niemand), PDF/A-3b per `PdfA2bConverter`, je ein JSON-Bericht.
+- `PVAD.DemoFixtures` (nur Build, nicht im Paket): Gegenbeispiele für die Prüfungen und Umwandlungen über
+  `DesignJsonMapper` (wie die API; kein SDK-Aufruf → Platzhalter im Code-Tab).
+- Beide Läufe zweimal ausgeführt: alle Ausgaben byte-gleich (Voraussetzung für `generate.mjs --check`).
+
+Befunde E3 (am echten Lauf, gegengeprüft mit Poppler):
+- Schwärzen: Bereiche müssen gezeichnete Formen ganz einschließen (sonst sperrt die Vorprüfung mit PVADPDFREDACT210).
+  Der Gesamtbetrag liegt auf einem Band → der Bereich umfasst die ganze Summenzeile (auch „Total due“). Variante
+  „Beträge“ entfernt auch die Einzelpreise (sonst ließen sich die Beträge aus Menge × Preis zurückrechnen).
+- Signatur, E2-4: Eine inkrementelle Änderung des Gesamtbetrags nach dem Signieren meldet die Prüfung nur als Info
+  (PVADPDFTRUST111 „later incremental revisions exist“); der Status bleibt „Indeterminate“ wie bei der unveränderten
+  Datei. → Freigegebener Rückfall: ein Byte im signierten Teil (Dokumenttitel) geändert → „Invalid“
+  (PVADPDFTRUST105), Poppler: „Digest Mismatch“. Möglicher Engine-Ausbau, nicht Teil dieser Arbeit (W12).
+- PDF/A prüfen: gültig (PDF/A-3b, „Valid“), normale PDF („NotApplicable“), Output Intent entfernt („Invalid“,
+  PVADPDFTRUST313).
+- Umwandeln, Bild: `ImageFileImporter` (SDK) legt das Bild nur auf eine A4-Seite; Texterkennung gibt es nur im
+  API-Dienst `ImageConversionController` (dessen Tests in dieser Umgebung scheitern) → offene Entscheidung W10.
+- Umwandeln, DOCX: **Engine-Fehler** in `DocxFileImporter`: jeder Absatz bekommt die Höhe einer Zeile
+  (`lineH = fontSize * 1.4 + 2`), umbrochene Absätze überlappen den folgenden Inhalt → offene Entscheidung W11.
+- Markdown → PDF: korrekt (Überschriften, Liste, Tabelle).
+- Signatur, sichtbares Feld: **Engine-Fehler** in `PdfPadesSigningService.CreateAppearance`: der Text (Titel,
+  Unterzeichner, Zeit) wird in der Hintergrundfarbe gezeichnet (`0.98 0.98 0.97 rg`, danach keine Textfarbe) und ist
+  unsichtbar; in pdf.js und Poppler gleich → offene Entscheidung W13.
+
+Stand E3 (2026-12-13, nicht committet):
+- [x] Musterdateien + Berichte + Code-Paket `pvade-demo-pdf-tasks-code.zip`, `generate.mjs --check` (21 Dateien) bestanden.
+- [x] Frontend: `src/try/taskWorkspace.js` (gemeinsamer Arbeitsbereich), `src/try/taskDemos.js` (5 Demos), Routen
+  `#try/einvoice|redact|sign|pdfa|convert`, `pdfStage.js` (`countMatches`, Bereichsrahmen), Startseite (E2-8).
+- [x] Unit-Tests: 32 bestanden (neu `tests/task-demos.test.js`, Startseiten-Test auf E2-8 angepasst).
+- [x] Chromium-Durchlauf aller Seiten (Desktop + Telefon): keine Konsolenfehler; Suche „Original 1 / Redacted 0“.
+- [x] Nach W10/W11/W13: Umwandeln (DOCX, Bild) und Signaturfeld nachgezogen (2026-12-13):
+  - W13: `PdfPadesSigningService.CreateAppearance` setzt nach `BT` die Textfarbe `0.07 0.09 0.15 rg`; Test in
+    `PdfPadesSigningServiceTests.Sign_ShouldCreateVisibleWidgetAppearanceOnRequestedPage`. Demo-Signaturfeld auf
+    X=297, Breite 250 verbreitert, weil der lange Name des Demo-Zertifikats sonst über den Rand läuft (die Engine
+    kürzt/umbricht Zeilen im Signaturfeld nicht – nur zur Kenntnis, W14).
+  - W11: `DocxFileImporter` schätzt die Absatzhöhe aus dem Zeilenumbruch (wie `MarkdownFileImporter`); Test
+    `DocxImporter_GivesWrappedParagraphsRoomForAllLines`.
+  - W10: synthetisches Balkendiagramm `fixtures-input/quarterly-chart.png` (ohne Text) → `quarterly-chart.on-page.pdf`
+    (eigener Name, weil das PDF-Vorschaubild sonst die Quelldatei überschreibt). Option „Image placed on a page – no
+    text recognition“, ohne Beta; Bericht „No text in this PDF“.
+  - Release-Fragmente: `pdf-signature-appearance-text`, `docx-wrapped-paragraph-height`, `try-pvade-pdf-task-demos`.
+  - Prüfungen: `generate.mjs --check` (22 Dateien), Importer 735/735, FileImporter 30/30, Demo-Unit 33/33,
+    `pvad-version.mjs check`, `pvad-docs.mjs check` bestanden. Export.Tests: 1 vorbestehender Fehler
+    (`Word_Export_DoesNotThrow_WhenPagesAndElementsAreNull`, `DesignDataLanguage.ForLanguage` bei `Pages = null`),
+    unabhängig von dieser Arbeit.
+- [x] e2e (Chromium + WebKit, Desktop + Telefon) und axe: neue Spec `pvad-designer/e2e/try-pdf-tasks.spec.ts` (in
+  `playwright.sites.config.ts` aufgenommen), Startseiten-Test auf zehn Beispiele angepasst; 126 bestanden, 6 übersprungen
+  (vorhandene Skips), 0 Fehler. Firefox lokal nicht installiert. Doku-Prüfung und Release-Fragmente erledigt.
+- [ ] E4-Gesamtprüfung und Übergabe.
+
+Entscheidungen aus E3 (freigegeben 2026-12-13: „ja, Freigabe für W10, W11 und W13 wie empfohlen“):
+- [x] **W10 Bild → PDF.** → **wie empfohlen**. Bildbeispiel ohne Texterkennung als „Image placed on a page“, ohne Beta-Kennzeichen
+  (empfohlen) / Bildbeispiel weglassen, bis Texterkennung beim Bauen läuft.
+- [x] **W11 DOCX-Absatzhöhe.** → **wie empfohlen**. Engine-Fehler beheben: Absatzhöhe aus dem Zeilenumbruch berechnen, mit Test; danach
+  DOCX-Beispiel (empfohlen) / DOCX-Beispiel weglassen.
+- [x] **W13 Signaturfeld.** → **wie empfohlen**. Engine-Fehler beheben: Textfarbe im Signaturfeld setzen, mit Test (empfohlen) /
+  unsichtbares Feld in der Demo vermeiden (Signatur ohne sichtbares Feld).
+- W12 (nur zur Kenntnis): Änderungen in späteren Revisionen nach dem Signieren meldet die Prüfung nur als Info. Ein
+  Ausbau (Änderungsanalyse in die Prüfung) wäre eine eigene Engine-Aufgabe.

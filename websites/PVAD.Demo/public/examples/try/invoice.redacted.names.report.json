@@ -1,0 +1,16 @@
+{
+  "regions": [
+    {
+      "page": 1,
+      "x": 46,
+      "y": 574,
+      "width": 132,
+      "height": 74
+    }
+  ],
+  "removedElements": 5,
+  "passed": true,
+  "residualCoveredElementCount": 0,
+  "residualExtractableMatches": 0,
+  "findings": []
+}

@@ -1,0 +1,10 @@
+{
+  "source": "release-checklist.md",
+  "pages": 1,
+  "elements": 6,
+  "elementTypes": {
+    "optionlist": 1,
+    "table": 1,
+    "text": 4
+  }
+}

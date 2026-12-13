@@ -30,17 +30,21 @@ test('Demo uses the shared header and footer with "Demos" as the current area (d
   assert.doesNotMatch(html, /pvad-brand__mark|>Live demo<|pvad-site-header/);
 });
 
-test('start page: approved structure, five examples, no e-invoice card, "Coming next" without links (D1, D2, D7)', () => {
+test('start page: approved structure, ten examples, wave 2 cards, "Coming next" only wave 3 and without links (D1, D2, D7, E2-8)', () => {
   const html = renderFor('');
   assert.match(html, /<h1 id="tw-title" tabindex="-1">Pick an example, change the data and check the result\.<\/h1>/);
   assert.match(html, /href="#try\/invoice">Start with an invoice/);
   assert.deepEqual(examples.map((example) => example.title),
-    ['Create an invoice', 'Multi-page report', 'Check and fill a PDF', 'Spreadsheet import/export', 'Provider migration examples']);
-  assert.deepEqual(examples.map((example) => example.interactive), [true, true, true, false, false]);
+    ['Create an invoice', 'Multi-page report', 'Check and fill a PDF', 'Create an e-invoice', 'Convert to PDF', 'Redact a PDF',
+      'Sign a PDF', 'Make and check PDF/A', 'Spreadsheet import/export', 'Provider migration examples']);
+  assert.deepEqual(examples.map((example) => example.interactive), [true, true, true, true, true, true, true, true, false, false]);
+  assert.deepEqual(examples.filter((example) => example.task === 'Secure a PDF').map((example) => example.id), ['redact', 'sign']);
   assert.ok(examples.every((example) => tasks.includes(example.task)));
   assert.doesNotMatch(html, /Check an e-invoice|undefined/);
   const next = html.slice(html.indexOf('id="ts-next-title"'), html.indexOf('id="developers"'));
-  assert.equal(comingNext.length, 5);
+  assert.deepEqual(comingNext.map(([, title]) => title),
+    ['Spreadsheet results', 'Migration before and after', 'Import a PDF into a design', 'Open in the Designer', 'Mail merge pattern']);
+  assert.doesNotMatch(next, /Create an e-invoice|Redact a PDF|Check PDF\/A|Convert to PDF|HTML/);
   assert.doesNotMatch(next, /<a |20\d\d/);
   for (const example of examples) {
     if (!example.image) continue;

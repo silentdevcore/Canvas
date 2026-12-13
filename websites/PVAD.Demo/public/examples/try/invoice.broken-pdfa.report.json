@@ -1,0 +1,17 @@
+{
+  "pdfA": {
+    "standard": "PDF/A",
+    "profile": "PDF/A-3b",
+    "isClaimed": true,
+    "status": "Invalid",
+    "evidence": "XMP identification, catalog OutputIntent, ICC header, encryption, font embedding, actions, annotations, and profile-specific embedded-file rules",
+    "validator": "PVAD PDF/A-2b/3b structural validator 1.3"
+  },
+  "diagnostics": [
+    {
+      "code": "PVADPDFTRUST313",
+      "severity": "Error",
+      "message": "A valid RGB PDF/A output intent with an ICC profile was not found."
+    }
+  ]
+}

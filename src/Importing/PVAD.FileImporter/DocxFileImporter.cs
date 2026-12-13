@@ -187,7 +187,9 @@ public sealed class DocxFileImporter : IFileImporter
 
         y += spaceBefore * TwipToPvad;
 
-        double lineH = fontSize * 1.4 + 2;
+        // Wrapped paragraphs need the height of every line, otherwise the next element overlaps
+        // them in the generated PDF (the renderer does not clip text boxes).
+        double lineH = EstimateParagraphHeight(text, fontSize, width, bold);
         string? styleName = pPr?.ParagraphStyleId?.Val?.Value;
 
         result.Add(new ElementDto
@@ -213,6 +215,20 @@ public sealed class DocxFileImporter : IFileImporter
 
         y += lineH + spaceAfter * TwipToPvad;
         return result;
+    }
+
+    // Rough proportional-font estimate, matching MarkdownFileImporter: average character width as a
+    // fraction of the font size; bold text runs a little wider.
+    private static double EstimateParagraphHeight(string text, double fontSize, double width, bool bold)
+    {
+        double charWidth = Math.Max(1, fontSize * (bold ? 0.56 : 0.52));
+        double charsPerLine = Math.Max(1, width / charWidth);
+        int lines = 0;
+        foreach (var segment in text.Split('\n'))
+        {
+            lines += Math.Max(1, (int)Math.Ceiling(segment.Length / charsPerLine));
+        }
+        return Math.Max(1, lines) * (fontSize * 1.4) + 2;
     }
 
     // ── Table ─────────────────────────────────────────────────────────────────

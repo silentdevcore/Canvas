@@ -4,7 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 // Try PVADE start page (checklists/Try-PVADE-Redesign.md, step 6) with the shared header and footer (decision M of
 // checklists/Docs-Demo-Redesign.md) and only public demos without internal project status (decision L).
 const demo = 'http://127.0.0.1:5295/';
-const titles = ['Create an invoice', 'Multi-page report', 'Check and fill a PDF', 'Spreadsheet import/export', 'Provider migration examples'];
+const titles = ['Create an invoice', 'Multi-page report', 'Check and fill a PDF', 'Create an e-invoice', 'Convert to PDF', 'Redact a PDF',
+  'Sign a PDF', 'Make and check PDF/A', 'Spreadsheet import/export', 'Provider migration examples'];
 
 async function open(page: Page, hash = '') {
   await page.goto(`${demo}${hash}`);
@@ -28,13 +29,13 @@ test('shared header and footer, "Demos" current, approved logo, all legal pages 
   await noOverflow(page);
 });
 
-test('start page: promise, three ways in, five examples, "Coming next" without links, no internal status', async ({ page, request }) => {
+test('start page: promise, three ways in, ten examples, "Coming next" without links, no internal status', async ({ page, request }) => {
   await open(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick an example, change the data and check the result.');
   await expect(page.getByText('Sample file · made with PVADE when this page was built')).toBeVisible();
   await expect(page.locator('.ts-path strong')).toHaveText(['See the result', 'Edit it yourself', 'Integrate it']);
   await expect(cards(page).locator('h3')).toHaveText(titles);
-  await expect(cards(page).locator('.ts-mode')).toHaveText(['Interactive', 'Interactive', 'Interactive', 'View example', 'View example']);
+  await expect(cards(page).locator('.ts-mode')).toHaveText([...Array(8).fill('Interactive'), 'View example', 'View example']);
   for (const image of await cards(page).locator('img').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src)))
     expect((await request.get(image)).status(), image).toBe(200);
   const next = page.getByRole('region', { name: 'Coming next' });
@@ -49,17 +50,17 @@ test('start page: promise, three ways in, five examples, "Coming next" without l
 test('task filter and search narrow the examples and explain an empty result', async ({ page }) => {
   await open(page);
   const chips = page.getByRole('group', { name: 'Filter by task' });
-  await expect(chips.getByRole('button')).toHaveText(['All 5', 'Create a PDF 2', 'Check a PDF 1', 'Compare a migration 1', 'Spreadsheet 1']);
+  await expect(chips.getByRole('button')).toHaveText(['All 10', 'Create a PDF 4', 'Check a PDF 2', 'Secure a PDF 2', 'Compare a migration 1', 'Spreadsheet 1']);
   await chips.getByRole('button', { name: /Create a PDF/ }).click();
   await expect(chips.getByRole('button', { name: /Create a PDF/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards(page).locator('h3')).toHaveText(['Create an invoice', 'Multi-page report']);
+  await expect(cards(page).locator('h3')).toHaveText(['Create an invoice', 'Multi-page report', 'Create an e-invoice', 'Convert to PDF']);
   await search(page).fill('arabic');
   await expect(cards(page).locator('h3')).toHaveText(['Create an invoice']);
   await search(page).fill('nothing like this');
   await expect(cards(page)).toHaveCount(0);
   await expect(page.getByText('No example matches this search.')).toBeVisible();
   await page.getByRole('button', { name: 'Show all examples' }).click();
-  await expect(cards(page)).toHaveCount(5);
+  await expect(cards(page)).toHaveCount(10);
   await expect(search(page)).toBeFocused();
   await expect(chips.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
 });
