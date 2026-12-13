@@ -5,12 +5,14 @@ import { demoRoute, demoRoutes } from '../../shared/demoRoutes.js';
 import { publicDemos } from '../src/demoData.js';
 import { viewExamples } from '../src/try/startPage.js';
 import { viewerFiles } from '../src/try/viewerWorkspace.js';
+import { taskDemos } from '../src/try/taskDemos.js';
 import report from '../../../tools/demo-samples/input/report.json' with { type: 'json' };
 
 // Company and Documentation link to the Demo site (checklists/Try-PVADE-Redesign.md, after step 7). Every address they
 // use must open a real demo, never the not-found page or a redirect.
 function isDemoAddress(hash) {
   if (hash === '#try/invoice' || hash === '#try/viewer') return true;
+  if (taskDemos.some((demo) => hash === `#${demo.route}`)) return true;
   const viewer = hash.match(/^#try\/viewer\?f=(\w+)$/);
   if (viewer) return Object.hasOwn(viewerFiles, viewer[1]);
   const reportRoute = hash.match(/^#try\/report\?d=(\w+)&s=(\w+)$/);

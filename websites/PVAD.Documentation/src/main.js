@@ -167,6 +167,7 @@ const editorDocs = [
       { label: 'PDF Trust roadmap', href: '#pdf-trust-details' },
       { label: 'Download external PDF/A evidence', href: '/downloads/pdf-trust/external/' },
       { label: 'PDF encryption documentation', href: '#pdf-trust-details' },
+      { label: 'PDF/A demo', href: `${siteLinks.demo}#try/pdfa` },
     ],
     examples: [
       {
@@ -621,6 +622,8 @@ POST /api/pvad/v1/jobs/{jobId}/cancel`,
       { label: 'Migration examples', href: '../../docs/guides/PVAD.Pdf-Trust-Migration-Examples.md' },
       { label: 'Existing PDF boundaries', href: '../../docs/architecture/existing-pdf-boundaries.md' },
       { label: 'Download synthetic evidence', href: '/downloads/pdf-trust/' },
+      { label: 'Redaction demo', href: `${siteLinks.demo}#try/redact` },
+      { label: 'Signature demo', href: `${siteLinks.demo}#try/sign` },
     ],
     images: [
       {
@@ -722,6 +725,7 @@ notApplicable  The property does not apply to this document.`,
       { label: 'PDF Trust workflow', href: '#pdf-trust-details' },
       { label: 'PDF/A compliance', href: '#pdf-a-compliance-details' },
       { label: 'Provider coverage', href: '../../docs/guides/PVAD.Unified-Migration-Provider-Coverage.md' },
+      { label: 'E-invoice demo', href: `${siteLinks.demo}#try/einvoice` },
     ],
     examples: [
       {
@@ -839,6 +843,7 @@ notEvaluated consistency is not agreement.
     related: [
       { label: 'Importer product page', href: companyPage('products/importer') },
       { label: 'PVAD.Importer', href: '#api-reference' },
+      { label: 'Convert to PDF demo', href: `${siteLinks.demo}#try/convert` },
     ],
     examples: [
       {

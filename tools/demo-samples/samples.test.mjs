@@ -100,8 +100,10 @@ test('code package contains the program, project template and every input', { sk
 });
 
 test('no stray files in the published folder', () => {
-  const expected = new Set(['manifest.json', manifest.codePackage.file,
-    ...manifest.samples.flatMap(sample => [sample.file, sample.thumbnail])]);
+  // Wave 2 PDF tasks (PVAD.DemoTasks, PVAD.DemoFixtures): sample, report, thumbnail, e-invoice XML, supplied source.
+  const tasks = manifest.tasks.samples.flatMap(sample => [sample.file, sample.report, sample.thumbnail, sample.attachment, sample.source]);
+  const expected = new Set(['manifest.json', manifest.codePackage.file, manifest.tasks.codePackage.file,
+    ...manifest.samples.flatMap(sample => [sample.file, sample.thumbnail]), ...tasks.filter(Boolean)]);
   assert.deepEqual(readdirSync(publishedDirectory).filter(name => !expected.has(name)), []);
   assert.ok(existsSync(publishedDirectory));
 });

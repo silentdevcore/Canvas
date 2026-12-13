@@ -70,8 +70,8 @@ axe-Tests, Doku-Pflege für betroffene Aufgaben.
 - [x] E1 Machbarkeit Welle 2 (2026-12-13, Ergebnis unten): Lizenz-Grants der Testsitzung für Importer (`pdf.signature.sign`,
   `import.*`, Schwärzen), E-Rechnungs-PDF, Schwärzen + Textbeleg, Signatur + Prüfung, PDF/A-3b mit Preflight.
 - [x] E2 Entwurf (Tafeln wie im Design-Artefakt der Version 1) – freigegeben 2026-12-13 („ja, Freigabe für E2-1 bis E2-8 wie empfohlen“).
-- [ ] E3 Bau Welle 2, je Demo ein Teilschritt mit Tests.
-- [ ] E4 Gesamtprüfung Welle 2, Re-Review-Handoff.
+- [x] E3 Bau Welle 2, je Demo ein Teilschritt mit Tests (committet 13c1316b).
+- [x] E4 Gesamtprüfung Welle 2, Re-Review-Handoff (2026-12-13).
 - [ ] E5 Welle 3 (Machbarkeit, Entwurf, Bau) entsprechend W6–W8.
 
 ## Offene Punkte außerhalb dieses Konzepts
@@ -209,7 +209,13 @@ Stand E3 (2026-12-13, nicht committet):
 - [x] e2e (Chromium + WebKit, Desktop + Telefon) und axe: neue Spec `pvad-designer/e2e/try-pdf-tasks.spec.ts` (in
   `playwright.sites.config.ts` aufgenommen), Startseiten-Test auf zehn Beispiele angepasst; 126 bestanden, 6 übersprungen
   (vorhandene Skips), 0 Fehler. Firefox lokal nicht installiert. Doku-Prüfung und Release-Fragmente erledigt.
-- [ ] E4-Gesamtprüfung und Übergabe.
+- [x] E4-Gesamtprüfung und Übergabe (2026-12-13): Handoff `checklists/Try-PVADE-Welle2-Review-Handoff.md`. Nacharbeiten:
+  `samples.test.mjs` kennt die neuen Dateien (sonst CI rot), Hash-Prüfung für XML und Quellen,
+  Doku-Links zu den fünf Demos (PDF/A, PDF Trust, Electronic invoicing, Importer) mit Doku-Pflege (28 Aufgaben, neuer
+  Nachweis), `demo-links.test.js` kennt die neuen Adressen. Repo-Browser-Suite 93 bestanden, 0 Fehler.
+- [x] Demo-Zertifikat (2026-12-13, „ja, Zertifikat entfernen, Commit umschreiben und E4 committen“): `.pfx` entfernt und
+  aus dem ungepushten Commit getilgt; Zertifikat wird bei jedem Lauf nur im Speicher erzeugt; `--check` vergleicht die
+  zwei signierten PDFs über Seitenzahl, Text und Bericht.
 
 Entscheidungen aus E3 (freigegeben 2026-12-13: „ja, Freigabe für W10, W11 und W13 wie empfohlen“):
 - [x] **W10 Bild → PDF.** → **wie empfohlen**. Bildbeispiel ohne Texterkennung als „Image placed on a page“, ohne Beta-Kennzeichen
