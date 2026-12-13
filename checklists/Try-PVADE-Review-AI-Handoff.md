@@ -89,8 +89,11 @@ nur farblich erkennbar (jetzt unterstrichen).
 
 ## Offene Entscheidungen für den Nutzer
 
-- [ ] CI führt weder `npm --prefix websites/PVAD.Demo test` noch `tools/demo-samples/samples.test.mjs` noch die Sites-Browser-Suite
-  aus (vorbestehend). Aufnehmen? (`generate.mjs --check` braucht .NET und eine native Testsitzung und bleibt lokal.)
+- [x] Demo-Unit-Tests und `tools/demo-samples/samples.test.mjs` laufen in CI (2026-12-13, Nutzerauftrag): Schritt
+  „Test Demo and its sample files“ im Job `frontend` von `.github/workflows/ci.yml`, mit Poppler/unzip; ein übersprungener
+  Test lässt den Schritt fehlschlagen. Doku-Pflege: drei Aufgaben (`migrate-documentation-map`, `INV-08`, `INV-09`) mit
+  neuem Nachweis, alte Nachweise unverändert. `generate.mjs --check` (braucht .NET und native Testsitzung) und die
+  Sites-Browser-Suite bleiben lokal.
 - [ ] Doku (`websites/PVAD.Documentation/src/main.js`) und Company direkt auf die neuen Adressen umstellen statt Weiterleitung
   (Doku-Änderung braucht Doku-Pflege nach Skill).
 - [ ] Commit der Schritte 3–7 (nur auf Auftrag).

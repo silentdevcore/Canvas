@@ -181,3 +181,16 @@ Handoff: `checklists/Try-PVADE-Review-AI-Handoff.md` (Umfang, Prüfschwerpunkte,
 - Prüfungen: Browser 77 bestanden, Demo-Unit 23, Musterdateien 9 (`--check` byte-gleich), Doku-Prüfung 154,
   Company 93, Documentation 79, Shared 41, Build ok, `git diff --check` sauber.
 
+## Nach Schritt 7 – Tests in CI (2026-12-13)
+
+Auftrag: „ja, nimm die Demo- und Musterdatei-Tests in die CI auf“.
+
+- [x] `.github/workflows/ci.yml`, Job `frontend`, neuer Schritt „Test Demo and its sample files“ nach den Website-Tests:
+  installiert `poppler-utils` und `unzip`, führt `npm --prefix websites/PVAD.Demo test` und
+  `tools/demo-samples/samples.test.mjs` aus; wird ein Test übersprungen (fehlendes Werkzeug), schlägt der Schritt fehl.
+- [x] Lokal nachgestellt mit `bash -eo pipefail`: mit Poppler grün, ohne Poppler rot („skip detected“). YAML mit js-yaml geparst.
+- [x] Doku-Pflege: `ci.yml` steht im Umfang von `migrate-documentation-map`, `INV-08`, `INV-09`. Inhaltlich keine Doku betroffen
+  (der Doku-Schritt ist unverändert); neuer Nachweis mit Befehlen, Datum, Umgebung und Umfang, alte Nachweise erhalten.
+- Bleibt lokal: `generate.mjs --check` (braucht .NET-SDK und native Testsitzung) und die Sites-Browser-Suite.
+- Prüfungen: Konfigurations-/Workflow-Tests 213, Doku-Prüfung 154, Abhängigkeitsprüfung gültig (vorbestehend 1 Blocker).
+

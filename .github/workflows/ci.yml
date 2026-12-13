@@ -442,6 +442,19 @@ jobs:
           npm --prefix websites/PVAD.Account run type-check
           npm --prefix websites/PVAD.Company test
           npm --prefix websites/PVAD.Documentation test
+      # Try PVADE (checklists/Try-PVADE-Redesign.md): the published sample PDFs must still match their inputs,
+      # Program.cs and the code package. Poppler and unzip make every check run; a skipped check fails the step.
+      # Re-rendering (generate.mjs --check) needs .NET and a native test session and stays a local step.
+      - name: Test Demo and its sample files
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils unzip
+          npm --prefix websites/PVAD.Demo test
+          node --test --test-reporter=tap tools/demo-samples/samples.test.mjs | tee "$RUNNER_TEMP/samples.tap"
+          if grep -q '# SKIP' "$RUNNER_TEMP/samples.tap"; then
+            echo "::error::A sample file check was skipped; Poppler or unzip is missing."
+            exit 1
+          fi
       - name: Build PVADE websites
         run: |
           for site in PVAD.Account PVAD.Company PVAD.Demo PVAD.Documentation; do
