@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "try-pvade-wave3-demos",
+  "impact": "minor",
+  "components": ["demo"],
+  "category": "added",
+  "summary": "Try PVADE adds examples for spreadsheet results, code and report migration, importing a PDF into a design and opening a template in the Designer, plus a mail merge code package; the former spreadsheet and migration example pages now open these demos.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

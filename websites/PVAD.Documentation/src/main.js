@@ -112,6 +112,7 @@ const editorDocs = [
       { label: 'Live designer', href: siteLinks.designer },
       { label: 'Designer product page', href: companyPage('products/designer') },
       { label: 'Master-detail demo', href: `${siteLinks.demo}#try/report?d=grouped&s=short` },
+      { label: 'Designer template demo', href: `${siteLinks.demo}#try/designer` },
     ],
   },
   {
@@ -824,7 +825,7 @@ notEvaluated consistency is not agreement.
     tasks: ['Import workbook data', 'Inspect mapped sheets', 'Plan formula handling', 'Connect workbook data to document output'],
     related: [
       { label: 'Spreadsheet product page', href: companyPage('products/spreadsheet') },
-      { label: 'Spreadsheet demo', href: `${siteLinks.demo}#demo/spreadsheet-import-export` },
+      { label: 'Spreadsheet demo', href: `${siteLinks.demo}#try/spreadsheet` },
       { label: 'Migration guide', href: '#spreadsheet-code-migration' },
     ],
   },
@@ -844,6 +845,7 @@ notEvaluated consistency is not agreement.
       { label: 'Importer product page', href: companyPage('products/importer') },
       { label: 'PVAD.Importer', href: '#api-reference' },
       { label: 'Convert to PDF demo', href: `${siteLinks.demo}#try/convert` },
+      { label: 'PDF import demo', href: `${siteLinks.demo}#try/import` },
     ],
     examples: [
       {
@@ -3473,7 +3475,8 @@ const trackGuides = {
     tasks: ['Choose code or designer migration', 'Review converted output and diagnostics', 'Open report output in PVADE Designer when available'],
     related: [
       { label: 'Migration product page', href: companyPage('products/migration') },
-      { label: 'Provider migration demo', href: `${siteLinks.demo}#demo/provider-migration-examples` },
+      { label: 'Code migration demo', href: `${siteLinks.demo}#try/migrate-code` },
+      { label: 'Report migration demo', href: `${siteLinks.demo}#try/migrate-report` },
       { label: 'Report Designer migration', href: `${siteLinks.designer}pdf/migrations/designer` },
     ],
   },

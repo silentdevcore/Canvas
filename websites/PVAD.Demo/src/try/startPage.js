@@ -4,6 +4,7 @@ import { publicDemos } from '../demoData.js';
 import { icon, renderCrumbs, renderTrialCallout } from '../../../shared/siteChrome.js';
 import { siteLinks } from '../../../shared/siteLinks.js';
 import { demoRoutes } from '../../../shared/demoRoutes.js';
+import { codeBlock, loadManifest } from './common.js';
 import { codePackage, samplePath } from './invoiceModel.js';
 
 // Old gallery links (#demo/<id>) lead to the demo that replaced them (shared with Company and Documentation).
@@ -12,10 +13,8 @@ export const legacyRoutes = Object.fromEntries(Object.entries(demoRoutes).filter
 // Public demos without a hands-on workspace stay reachable as "View example" pages under their old address.
 export const viewExamples = publicDemos.filter((demo) => !legacyRoutes[demo.id]);
 
-const viewTasks = { 'provider-migration-examples': 'Compare a migration', 'spreadsheet-import-export': 'Spreadsheet' };
-const viewIcons = { 'provider-migration-examples': 'repeat', 'spreadsheet-import-export': 'grid' };
-
-export const tasks = ['Create a PDF', 'Check a PDF', 'Secure a PDF', 'Compare a migration', 'Spreadsheet'];
+// E5-2-1: six task filters; wave 3 adds Spreadsheets, Migrate to PVADE and Edit a design.
+export const tasks = ['Create a PDF', 'Check a PDF', 'Secure a PDF', 'Spreadsheets', 'Migrate to PVADE', 'Edit a design'];
 
 export const examples = [
   {
@@ -67,20 +66,52 @@ export const examples = [
     downloads: 'Sample PDFs · Reports · Code package', image: 'invoice.pdfa-3b.png', alt: 'First page of the PDF/A sample invoice',
     terms: 'pdf/a pdfa archive 3b 2b validate preflight convert output intent',
   },
+  // Wave 3 (checklists/Try-PVADE-Alle-Produktbereiche.md, E5-2): spreadsheet, migration, import and Designer.
+  {
+    id: 'spreadsheet', interactive: true, task: 'Spreadsheets', title: 'Spreadsheet results', href: '#try/spreadsheet',
+    text: 'Switch between sheet, PDF and image of a calculated workbook, and show its formulas.',
+    downloads: 'XLSX · PDF · Image · Workbook JSON', image: 'budget.png', alt: 'The quarterly budget sheet as PDF',
+    terms: 'spreadsheet excel xlsx workbook formula sum calculate budget sheet json',
+  },
+  {
+    id: 'migrate-code', interactive: true, task: 'Migrate to PVADE', title: 'Migrate code', href: '#try/migrate-code',
+    text: 'iText 7 and Aspose.Cells examples before and after the PVADE migration, with its report.',
+    downloads: 'Converted code · Report', icon: 'repeat',
+    terms: 'migration migrate convert code itext aspose cells c# roslyn diagnostics provider',
+  },
+  {
+    id: 'migrate-report', interactive: true, task: 'Migrate to PVADE', title: 'Migrate a report design', href: '#try/migrate-report',
+    text: 'A JasperReports file as PVADE design and PDF; data fields become placeholders.',
+    downloads: 'Design · PDF · Source', image: 'booking-summary.png', alt: 'The converted booking summary with its placeholders',
+    terms: 'migration migrate report designer jasperreports jrxml layout bands placeholders',
+  },
+  {
+    id: 'import', interactive: true, task: 'Edit a design', title: 'Import a PDF into a design', href: '#try/import',
+    text: 'Detected boxes over the original invoice, and the page drawn again from the design.',
+    downloads: 'Design · PDF', image: 'invoice.imported.png', alt: 'The sample invoice drawn again from the imported design',
+    terms: 'import pdf design recognise recognition boxes edit designer convert',
+  },
+  {
+    id: 'designer', interactive: true, task: 'Edit a design', title: 'Open a template in the Designer', href: '#try/designer',
+    text: 'Download the invoice as a Designer project and open it with a free trial.',
+    downloads: 'Template · Preview PDF', image: 'invoice-template.png', alt: 'The invoice template',
+    terms: 'designer template pvadp project edit layout trial',
+  },
   ...viewExamples.map((demo) => ({
-    id: demo.id, interactive: false, task: viewTasks[demo.id] ?? 'Create a PDF', title: demo.title, href: `#demo/${demo.id}`,
-    text: demo.text, downloads: 'Example files', icon: viewIcons[demo.id] ?? 'file',
+    id: demo.id, interactive: false, task: 'Create a PDF', title: demo.title, href: `#demo/${demo.id}`,
+    text: demo.text, downloads: 'Example files', icon: 'file',
     terms: `${demo.area} ${demo.category} ${demo.tags.join(' ')} json javascript`,
   })),
 ];
 
-// D7: only decided demos, without dates and without links. Wave 3 (decisions W5–W8).
-export const comingNext = [
-  ['grid', 'Spreadsheet results', 'A workbook calculated by PVADE, shown as PDF, image and XLSX.'],
-  ['repeat', 'Migration before and after', 'Short code and report examples, converted to PVADE when the page is built.'],
-  ['upload', 'Import a PDF into a design', 'See which elements PVADE recognises in a supplied PDF, misses included.'],
-  ['layout', 'Open in the Designer', 'A finished template to open in the Designer with a free trial.'],
-  ['mail', 'Mail merge pattern', 'Code that makes one PDF per row of a small CSV file.'],
+// E5-2-8, W5: the mail merge pattern under "Integrate it" (tools/demo-samples/PVAD.DemoMailMerge).
+export const mailMergePackage = `${samplePath}pvade-demo-mail-merge.zip`;
+export const mailMergeFiles = [
+  ['code', 'Program.cs', 'reads the CSV and writes one letter per row'],
+  ['file', 'PVAD.DemoMailMerge.csproj', 'the project file'],
+  ['grid', 'letters.csv', 'ten rows of fictitious recipients'],
+  ['file', 'output/letter-01.pdf … letter-10.pdf', 'the letters it made when this page was built'],
+  ['book', 'README.md', 'how to run it'],
 ];
 
 // Contents of pvade-demo-samples-code.zip (tools/demo-samples/generate.mjs); a test keeps this list in step.
@@ -94,7 +125,7 @@ export const packageFiles = [
 const paths = [
   ['eye', 'See the result', 'Open a sample PDF in the viewer. Nothing to set up.', '#try/viewer?f=invoice'],
   ['edit', 'Edit it yourself', 'Change data, language or length and watch the preview update.', '#try/invoice'],
-  ['code', 'Integrate it', 'See the C# that made the sample PDFs and download it as a package.', '#developers'],
+  ['code', 'Integrate it', 'See the C# behind the samples, including a mail merge pattern, and download it.', '#developers'],
 ];
 
 function renderCard(example) {
@@ -172,16 +203,6 @@ export function renderStartPage() {
         </div>
       </section>
 
-      <section class="ts-section ts-section--tight" aria-labelledby="ts-next-title">
-        <div class="co-container">
-          <h2 id="ts-next-title">Coming next</h2>
-          <p class="ts-section__lede">Examples we are building next. They appear here when they work.</p>
-          <ul class="ts-next">
-            ${comingNext.map(([name, title, text]) => `<li><strong>${icon(name, 16)} ${title}</strong><span>${text}</span></li>`).join('')}
-          </ul>
-        </div>
-      </section>
-
       <section class="ts-section ts-section--tight" id="developers" aria-labelledby="ts-dev-title" tabindex="-1">
         <div class="co-container">
           <div class="ts-dev">
@@ -196,6 +217,21 @@ export function renderStartPage() {
             </div>
             <ul class="ts-dev__files" aria-label="Contents of the code package">
               ${packageFiles.map(([name, file, text]) => `<li>${icon(name, 16)}<code>${file}</code><span>${text}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="ts-dev ts-dev--merge" id="mail-merge">
+            <div class="ts-dev__text">
+              <p class="ts-kicker">Pattern</p>
+              <h3>Mail merge: one PDF per row</h3>
+              <p>A short program reads ten rows from a CSV file and writes one letter for each. The package holds the program, the CSV and the ten letters it made when this page was built.</p>
+              <div data-mail-merge-code></div>
+              <div class="co-actions">
+                <a class="co-button co-button--primary" href="${mailMergePackage}" download>${icon('package', 16)} Download the mail merge package</a>
+                <a class="ts-dev__link" href="${samplePath}letter-01.pdf" target="_blank" rel="noopener">Open letter 1 of 10 ${icon('external', 15)}</a>
+              </div>
+            </div>
+            <ul class="ts-dev__files" aria-label="Contents of the mail merge package">
+              ${mailMergeFiles.map(([name, file, text]) => `<li>${icon(name, 16)}<code>${file}</code><span>${text}</span></li>`).join('')}
             </ul>
           </div>
         </div>
@@ -219,6 +255,13 @@ function applyFilters(root) {
 }
 
 export function bindStartPage(root = document) {
+  const mergeCode = root.querySelector('[data-mail-merge-code]');
+  if (mergeCode) {
+    loadManifest().then((manifest) => {
+      const excerpt = manifest?.wave3?.mailMerge?.excerpt;
+      if (excerpt && mergeCode.isConnected) mergeCode.innerHTML = codeBlock(excerpt);
+    });
+  }
   const chips = Array.from(root.querySelectorAll('.ts-chips [data-task]'));
   const search = root.querySelector('[data-example-search]');
   if (!search) return;

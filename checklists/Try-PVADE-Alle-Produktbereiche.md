@@ -226,3 +226,125 @@ Entscheidungen aus E3 (freigegeben 2026-12-13: „ja, Freigabe für W10, W11 und
   unsichtbares Feld in der Demo vermeiden (Signatur ohne sichtbares Feld).
 - W12 (nur zur Kenntnis): Änderungen in späteren Revisionen nach dem Signieren meldet die Prüfung nur als Info. Ein
   Ausbau (Änderungsanalyse in die Prüfung) wäre eine eigene Engine-Aufgabe.
+
+## E5-1 – Machbarkeit Welle 3 (2026-12-13)
+
+Auftrag: „ja, mach weiter mit E5 für Welle 3“. Probe: `artifacts/try-wave3-probe/` (git-ignoriert, nicht Teil des
+Produkts), synthetische native Testsitzung (Lizenzen `integrated`, `migration-code`, `migration-report` der Sitzung),
+nur selbst erstellte synthetische Eingaben. Gegenprüfung mit Poppler und Sichtprüfung.
+
+| Demo | Ergebnis der Engine | Gegenprüfung | Befund |
+| --- | --- | --- | --- |
+| Spreadsheet-Ergebnisse (W6) | `PvadWorkbook` → `SpreadsheetCalculator` (8 Formeln) → XLSX, PDF (`SpreadsheetToDesignConverter` + `DesignJsonMapper`), PNG (`ImageDocumentExporter`), Workbook-JSON | `pdftotext`: Summen stimmen (1200+900+1500+800 = 4400; gesamt 8900); PNG sauber | machbar. **Engine-Befund W16:** `ToXlsx(recalculate: true)` schreibt Formeln ohne gespeicherte Werte (`<f>` ohne `<v>`), obwohl die Doku „fresh cached values“ verspricht – Programme, die nur gespeicherte Werte lesen, sehen leere Summen; Excel rechnet beim Öffnen neu. |
+| Migration Code (W7) | iText 7 → PVADE und Aspose.Cells → PVADE (beide auf der Company-Seite genannt), mit Diagnosen des Umsetzers | Sichtprüfung des Codes | Aspose.Cells: plausibel, nutzt vorhandene API (`AddSheet`, `Cell().Value/Formula`, `Save`). **Engine-Befund W15 (iText 7):** in einer Methode fehlt `var page = document.AddPage();` und `document.Save(path);` landet hinter der Klasse (kompiliert nicht); auch als Top-Level-Code werden alle Absätze an dieselbe Stelle (40, 40) gezeichnet – die Zeilen überlagern sich. Tabellen meldet der Umsetzer ehrlich als „manual migration“. |
+| Migration Berichts-Designer (W7) | eigene `.jrxml` (JasperReports, auf der Company-Seite genannt) → Design (5 Elemente, Diagnosen je Element) → PDF | `pdftotext`, Sichtprüfung | machbar; Datenfelder werden Platzhalter `{{item}}`/`{{amount}}` (Layout übernommen, Daten getrennt) – so beschriften. |
+| Import PDF → Design (W7) | `PdfFileImporter` auf `invoice.en.pdf`: 42 Texte, 4 Rechtecke, 1 Form → neu gerendertes PDF | Seitenvergleich Original/Import | machbar, aber **Befund W17:** erkannte Textboxen sind zu schmal; im neu gerenderten PDF brechen Zeilen um und überlagern sich („Invoice date“, „10115 Berlin“, Beträge, Kundenname). Laut W7 sollen Fehltreffer sichtbar sein. |
+| Designer-Übergabe (W8) | Design → `.pvadp` (`PvadProjectArchive.WritePdf`, deterministisch) → zurückgelesen | Designer öffnet `.pvadp` (`CreatePage`, Projekt öffnen) | machbar: Vorlage + Vorschaubild herunterladen, Testzugang starten, im Designer öffnen. Keine anonyme Sitzung (wie bekannt). |
+| Serienbrief (W5) | Generator wie die Rechnungs-Demo, Schleife über CSV-Zeilen | – | machbar (Code-Muster, kein eigenes Merkmal). |
+
+Lizenz: Migration läuft nur mit eigener Migrationslizenz; beim Bauen über die synthetischen Sitzungslizenzen. Ein
+Code-Paket für Migrationen bräuchte eine Migrationslizenz des Nutzers → nur Vorher/Nachher-Code und Diagnosen zeigen,
+Aufrufe mit `[SDK CALL]`/`[API ENDPOINT]`.
+
+Entscheidungen aus E5-1 (freigegeben 2026-12-13: „ja, Freigabe für W15, W16 und W17 wie empfohlen“):
+- [x] **W15 iText-7-Umsetzer.** → **wie empfohlen**. Engine-Fehler beheben (fehlende Seite in Methoden, `Save` hinter der Klasse, Absätze
+  untereinander statt übereinander), mit Tests; danach iText 7 in der Demo (empfohlen) / Code-Migration in der Demo nur
+  mit Aspose.Cells, iText 7 später.
+- [x] **W16 XLSX ohne gespeicherte Werte.** → **wie empfohlen**. Engine-Fehler beheben (berechnete Werte in die Datei schreiben, wie
+  dokumentiert), mit Test (empfohlen) / XLSX so veröffentlichen mit Hinweis „Excel berechnet beim Öffnen“.
+- [x] **W17 Import-Genauigkeit.** → **wie empfohlen**. Import-Demo zeigt Original und erkannte Boxen übereinander plus das neu gerenderte PDF,
+  gekennzeichnet „Recognition preview – text boxes can be too narrow“; Engine-Verbesserung als eigene Aufgabe später
+  (empfohlen) / erst Engine verbessern, Import-Demo danach / Import-Demo zurückstellen.
+
+Umsetzung W15/W16 (2026-12-13, uncommittet):
+- [x] W16: `ExcelWorkbookExporter` speichert mit `SaveOptions.EvaluateFormulasBeforeSaving = recalculate`; Test
+  `Recalculated_export_stores_formula_results_in_the_file` (prüft `<v>` direkt im XLSX, schlägt ohne Fix fehl).
+  Probe: `F2…F5` tragen jetzt 4400/2850/1650/8900. Spreadsheet-, Export- (Spreadsheet) und API-Tests (Spreadsheet) grün.
+- [x] W15: `IText7Migration` setzt Absätze untereinander (`CANMIGITEXT019`, geschätzte Zeilenhöhe) und legt in Methoden
+  `AddPage()` nach der Dokument-Deklaration und `Save(...)` ans Blockende (vor `return`). Drei bestehende Tests, die das
+  Überlagern festschrieben, angepasst; neuer Test für Methoden. iText7 23/23, Migration.Pdf 104/104, Licensing 241/241,
+  API (Migration) 167 + 4 übersprungen; `checklists/Code-Migration-iText7.md` ergänzt. `CANMIGITEXT019` bewusst nicht im
+  historischen Register `legacy-migration-diagnostics.json` (fest 432 Einträge).
+- [x] Release-Fragmente `itext7-migration-paragraph-flow`, `xlsx-export-cached-formula-values`.
+- [x] E5-2 Entwurf Welle 3 (Tafeln im Design-Artefakt), 2026-12-14: Reihe „Welle 3 – Entwurf E5-2“ (W3Plan, W3Start,
+  W3Sheet, W3Migrate, W3Report, W3Import, W3Designer, W3Phone); Bilder sind echte Probe-Ausgaben nach W15/W16.
+
+## E5-2 – Entscheidungen Welle 3 (freigegeben 2026-12-14: „ja, Freigabe für E5-2-1 bis E5-2-8 wie empfohlen“)
+
+- [x] **E5-2-1 Aufgaben-Filter.** → **wie empfohlen**. 13 interaktive Karten, sechs Filter: Create a PDF, Check a PDF, Secure a PDF,
+  Spreadsheets, Migrate to PVADE (Code und Bericht), neu Edit a design (Import, Designer) (empfohlen) / Filternamen
+  behalten, Import und Designer unter „Create a PDF“.
+- [x] **E5-2-2 Spreadsheet-Ergebnisse.** → **wie empfohlen**. Drei vorgerechnete Arbeitsmappen (Quartalsbudget geprüft; Preisliste mit MwSt.
+  und lange Liste in E5-3 prüfen, sonst weglassen); Reiter Sheet/PDF/Image/XLSX/Workbook JSON; Schalter „Show formulas“
+  (empfohlen) / nur das Quartalsbudget.
+- [x] **E5-2-3 Zahlenformat.** → **wie empfohlen**. Zahlenformat in den Beispieldaten setzen, wenn PDF und PNG es umsetzen (E5-3 prüfen)
+  (empfohlen) / unformatiert wie in der Probe.
+- [x] **E5-2-4 Code-Migration.** → **wie empfohlen**. Eine Demo mit Auswahl iText 7 / Aspose.Cells, Vorher/Nachher, Hinweise wörtlich mit ID,
+  Warnung CANMIGITEXT005 (Tabelle) bleibt sichtbar; Kennzeichnung „PVADE migration report – review the code before use“
+  (empfohlen) / nur Aspose.Cells.
+- [x] **E5-2-5 Berichts-Migration.** → **wie empfohlen**. JasperReports (.jrxml, synthetisch) → Design → PDF mit Platzhaltern
+  `{{item}}`/`{{amount}}`, Kennzeichnung „Layout migrated – data fields become placeholders“ (empfohlen) / zusätzlich mit
+  Beispieldaten füllen, falls die Engine das sauber kann.
+- [x] **E5-2-6 PDF importieren.** → **wie empfohlen**. Wie W17: Ansichten „Detected boxes“, „Re-rendered“, „Side by side“; Zählung 42/4/1;
+  Kennzeichnung „Recognition preview – text boxes can be too narrow“; Download Design-JSON (empfohlen) / nur „Side by side“.
+- [x] **E5-2-7 Im Designer öffnen.** → **wie empfohlen**. `.pvadp` + Vorschaubild; „Open in the Designer“ führt zum Testzugang, dort
+  „Open project“ (empfohlen) / direkter Link mit Vorlage, falls der Designer einen Vorlagen-Parameter hat (E5-3 prüfen).
+- [x] **E5-2-8 Startseite und Serienbrief.** → **wie empfohlen**. „Coming next“ entfällt; die zwei „View example“-Seiten werden ersetzt, alte
+  Adressen leiten weiter; Serienbrief unter „Integrate it“ (zehn CSV-Zeilen → Zip mit zehn PDFs + Program.cs + CSV)
+  (empfohlen) / „View example“-Seiten zusätzlich behalten.
+- [x] E5-3 Bau Welle 3 nach Freigabe (siehe unten).
+
+## E5-3 – Bau Welle 3 (2026-12-14, uncommittet)
+
+Erzeugung (`tools/demo-samples`):
+- [x] `PVAD.DemoWave3` (nur Build, Engine-Projekte) schreibt Budget (XLSX/PDF/PNG/Workbook-JSON/Bericht), Code-Migration iText 7 und
+  Aspose.Cells (vorher/nachher/Bericht mit Diagnosen wörtlich), JasperReports → Design → PDF mit Platzhaltern, Import
+  `invoice.en.pdf` (42 Texte, 4 Rechtecke, 1 Form) und Designer-Vorlage `invoice-template.pvadp`. Feste IDs, `InvariantCulture`.
+- [x] `PVAD.DemoMailMerge` (öffentliche API): `letters.csv` (zehn erfundene Zeilen) → `letter-01..10.pdf`; Paket
+  `pvade-demo-mail-merge.zip` mit Program.cs, csproj, CSV, zehn PDFs, README.
+- [x] `generate.mjs`: Abschnitt `wave3` im Manifest (Hashes, XLSX über `xlsxDigest`, da Paket-IDs zufällig), `--check` vergleicht
+  Welle 3 und Serienbrief; Ausschnitte mit gemeinsamer Einrückung. `--check`: „Samples match a fresh render (29 files)“.
+- [x] E5-2-2/E5-2-3 geprüft: Preisliste mit MwSt. und lange Liste **weggelassen** (Befunde W18/W19), Budget **unformatiert**.
+- [x] E5-2-7 geprüft: Der Designer hat keinen Vorlagen-Parameter → Link „Open the Designer“ (neuer Tab) plus „Start free trial“.
+
+Oberfläche (`websites/PVAD.Demo`):
+- [x] Neue Demos `#try/spreadsheet`, `#try/migrate-code`, `#try/migrate-report`, `#try/import`, `#try/designer`
+  (`src/try/wave3Demos.js`); `createTaskWorkspace` um eigene Bühne erweitert; Umrisse im PDF nach Art (Text/Form).
+- [x] Startseite: 13 interaktive Karten, sechs Filter, „Coming next“ entfernt; `#demo/spreadsheet-import-export` →
+  `#try/spreadsheet`, `#demo/provider-migration-examples` → `#try/migrate-code`; Serienbrief-Block unter „Integrate it“.
+- [x] Docs-Links auf die neuen Demos (`websites/PVAD.Documentation/src/main.js`).
+
+Prüfungen:
+- [x] Demo `npm test` 41/41, Documentation `npm test` 79/79, `samples.test.mjs` 12/12.
+- [x] e2e `demo-redesign.spec.ts` angepasst, neu `try-wave3.spec.ts`; Chromium + WebKit, Desktop + Telefon: 66 bestanden
+  (2 nur Telefon übersprungen); `playwright.sites.config.ts` (Chromium): 107 bestanden, 5 übersprungen; axe ohne Verstöße.
+- [x] Release-Fragment `try-pvade-wave3-demos.json`; `pvad-version check` bereit.
+- [x] Doku-Pflege: Inventar/Zuordnung neu (nur Zeilen/Digests), Nachweise für 28 Aufgaben (Docs `main.js`); `pvad-docs check` 172/172.
+- [x] Produktions-Builds Demo und Documentation; Former-Name-Guard, Speicher-Katalog, Abhängigkeits-Compliance ok;
+  Markdown-Pfad-Audit nur mit den zwei bekannten Altfundstellen.
+- [x] Preisliste nach W18 nachgezogen (siehe unten); Budget mit `#,##0`.
+- [x] Lokal committet nach Auftrag 2026-12-14 („ja, committe Welle 3 mit W15, W16 und W18“); kein Push.
+
+Engine-Befunde aus E5-3 (nicht behoben, Freigabe nötig):
+- **W18 Zahlen in PDF/PNG aus Tabellen.** `SpreadsheetToDesignConverter.ValueToString` ignoriert `NumberFormat` und nutzt die aktuelle
+  Kultur (`value.ToString()`): „330.21999999999997“ statt „330.22“, auf deutschem System „159,6“. Der Bild-Export ignoriert
+  Spaltenbreiten, umbrechender Text überlagert sich. Vorschlag: invariante Formatierung plus einfache Excel-Formate
+  (`0`, `0.00`, `#,##0.00`, Prozent) im Umsetzer; Spaltenbreite im Bild-Export beachten. Danach Preisliste mit MwSt. nachziehen.
+- **W19 Lange Tabellen.** Der Umsetzer legt das ganze Blatt als eine Tabelle auf eine Seite; Zeilen jenseits der Seite (ab Zeile 36
+  von 120, samt Summe) fehlen im PDF. Vorschlag: Seitenumbruch mit Wiederholung der Kopfzeile – größere Änderung, eigene Aufgabe.
+
+
+Entscheidung (2026-12-14: „ja, Freigabe für W18 wie empfohlen, W19 als eigene Aufgabe“):
+- [x] **W18** → **wie empfohlen**, umgesetzt (uncommittet):
+  - `SpreadsheetCellText` (intern): Zahlen kulturunabhängig, ohne Format wie „General“ (15 signifikante Stellen),
+    einfache Formate `0`, `0.00`, `#,##0`, `#,##0.00`, Prozent, Text davor/danach; nur der erste Abschnitt; Datumsformate
+    weiter als Rohwert. `SpreadsheetToDesignConverter` nutzt es.
+  - `ImageDocumentExporter`: Tabellenspalten nach `ColumnWidths` statt gleich breit.
+  - Tests: 15 Format-Fälle unter `de-DE`, JSON-Werte, Spaltenbreite im Bild. Spreadsheet-Tests 15/15, API-Spreadsheet 17/17;
+    Export-Tests 237/238 – der eine Fehler `Word_Export_DoesNotThrow_WhenPagesAndElementsAreNull` liegt in unverändertem
+    Code (`DesignDataLanguage.ForLanguage`) und bestand schon vorher.
+  - Release-Fragment `spreadsheet-render-number-formats`.
+  - Demo: Preisliste mit MwSt. (zweite Arbeitsmappe, 330.22 / 2,068.22), Budget mit Tausendertrennern, Bericht und Grenzen
+    angepasst; e2e Welle 3 32/32; `--check` 30 Dateien.
+- [ ] **W19** als eigene Aufgabe: Seitenumbruch mit wiederholter Kopfzeile im Umsetzer; danach die lange Liste als dritte
+  Arbeitsmappe (E5-2-2) ergänzen.

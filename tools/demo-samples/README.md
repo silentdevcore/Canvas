@@ -4,6 +4,11 @@ Generates the real sample PDFs used by "Try PVADE" (`websites/PVAD.Demo/public/e
 
 - `PVAD.DemoSamples/` – console program using the public `PVAD.Pdf` API. It is also the downloadable code package.
 - `input/` – the sample data (fictitious). The same files ship in the code package.
+- `PVAD.DemoTasks/`, `PVAD.DemoFixtures/` – PDF task demos (wave 2): code package and build-only fixtures.
+- `PVAD.DemoWave3/` with `wave3-input/` – build-only: spreadsheet results, code and report migration, PDF import and the
+  Designer template (wave 3). Uses engine projects directly; not part of any code package.
+- `PVAD.DemoMailMerge/` with `mail-merge-input/letters.csv` – mail merge pattern (public API), shipped as
+  `pvade-demo-mail-merge.zip` with the ten letters it made.
 - `package/` – project file template and README for the code package (package ID and version are placeholders).
 - `generate.mjs` – builds the program in a synthetic native test session (`tools/native-licensing/test-session.mjs`),
   renders the PDFs, creates first-page thumbnails (`pdftoppm`), the code package (`zip`) and `manifest.json`.
@@ -17,4 +22,4 @@ node --test tools/demo-samples/samples.test.mjs
 
 Requires the .NET SDK from `global.json`, Poppler (`pdftoppm`, `pdfinfo`, `pdftotext`) and `zip`.
 The synthetic test license only renders these samples; packing and publishing stay blocked by `Directory.Build.targets`.
-Regenerate whenever `input/` or `Program.cs` changes – the test fails otherwise.
+Regenerate whenever an input folder or a `Program.cs` changes – the test fails otherwise.

@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { pdfText, publishedDirectory, samples, sha256 } from './generate.mjs';
+import { mailMergeInput, mailMergeLetters, pdfText, publishedDirectory, samples, sha256, wave3InputDirectory, wave3Samples, xlsxDigest } from './generate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const manifest = JSON.parse(readFileSync(join(publishedDirectory, 'manifest.json'), 'utf8'));
@@ -102,10 +102,39 @@ test('code package contains the program, project template and every input', { sk
 test('no stray files in the published folder', () => {
   // Wave 2 PDF tasks (PVAD.DemoTasks, PVAD.DemoFixtures): sample, report, thumbnail, e-invoice XML, supplied source.
   const tasks = manifest.tasks.samples.flatMap(sample => [sample.file, sample.report, sample.thumbnail, sample.attachment, sample.source]);
+  // Wave 3 (PVAD.DemoWave3, PVAD.DemoMailMerge): sample, report, further files, thumbnail, supplied source, mail merge.
+  const wave3 = manifest.wave3.samples.flatMap(sample => [sample.file, sample.report, sample.thumbnail, sample.source, ...Object.keys(sample.fileDigests)]);
+  const merge = manifest.wave3.mailMerge;
   const expected = new Set(['manifest.json', manifest.codePackage.file, manifest.tasks.codePackage.file,
-    ...manifest.samples.flatMap(sample => [sample.file, sample.thumbnail]), ...tasks.filter(Boolean)]);
+    ...manifest.samples.flatMap(sample => [sample.file, sample.thumbnail]), ...tasks.filter(Boolean), ...wave3.filter(Boolean),
+    merge.sample, merge.thumbnail, merge.codePackage.file]);
   assert.deepEqual(readdirSync(publishedDirectory).filter(name => !expected.has(name)), []);
   assert.ok(existsSync(publishedDirectory));
+});
+
+test('wave 3 was generated from the current inputs and programs', () => {
+  const names = readdirSync(wave3InputDirectory).sort();
+  assert.deepEqual(Object.keys(manifest.wave3.inputs), names, 'Wave 3 input files were added or removed: run generate.mjs');
+  for (const name of names) assert.equal(sha256(join(wave3InputDirectory, name)), manifest.wave3.inputs[name], `${name} changed: run generate.mjs`);
+  assert.equal(sha256(join(here, 'PVAD.DemoWave3/Program.cs')), manifest.wave3.program, 'PVAD.DemoWave3/Program.cs changed: run generate.mjs');
+  assert.equal(sha256(join(here, 'PVAD.DemoMailMerge/Program.cs')), manifest.wave3.mailMerge.program, 'PVAD.DemoMailMerge/Program.cs changed: run generate.mjs');
+  assert.equal(sha256(mailMergeInput), manifest.wave3.mailMerge.input, 'letters.csv changed: run generate.mjs');
+  assert.deepEqual(manifest.wave3.samples.map(sample => sample.id), wave3Samples.map(sample => sample.id));
+  for (const sample of manifest.wave3.samples) {
+    assert.equal(sha256(join(publishedDirectory, sample.file)), sample.sha256, sample.file);
+    for (const [name, digest] of Object.entries(sample.fileDigests))
+      assert.equal(name.endsWith('.xlsx') ? (unzip ? digest : xlsxDigest(join(publishedDirectory, name))) : sha256(join(publishedDirectory, name)), digest, name);
+  }
+});
+
+test('mail merge package holds the program, project template, CSV and ten letters', { skip: unzip }, () => {
+  const entries = execFileSync('unzip', ['-Z1', join(publishedDirectory, manifest.wave3.mailMerge.codePackage.file)], { encoding: 'utf8' })
+    .trim().split('\n').sort();
+  assert.deepEqual(entries, ['pvade-demo-mail-merge/PVAD.DemoMailMerge.csproj', 'pvade-demo-mail-merge/Program.cs', 'pvade-demo-mail-merge/README.md',
+    'pvade-demo-mail-merge/letters.csv', ...Array.from({ length: mailMergeLetters }, (_, index) => `pvade-demo-mail-merge/output/letter-${String(index + 1).padStart(2, '0')}.pdf`)].sort());
+  const project = execFileSync('unzip', ['-p', join(publishedDirectory, manifest.wave3.mailMerge.codePackage.file),
+    'pvade-demo-mail-merge/PVAD.DemoMailMerge.csproj'], { encoding: 'utf8' });
+  assert.ok(project.includes('[PACKAGE ID]') && project.includes('[VERSION]'), 'Package ID and version stay placeholders.');
 });
 
 test('form fields carry their visible label as accessible name (/TU), not the technical field name', () => {

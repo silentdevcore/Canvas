@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "itext7-migration-paragraph-flow",
+  "impact": "patch",
+  "components": ["migration"],
+  "category": "fixed",
+  "summary": "iText 7 code migration now places consecutive paragraphs one below the other and keeps page creation and saving inside the method that declared the document.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

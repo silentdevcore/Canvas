@@ -5,7 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
 // checklists/Docs-Demo-Redesign.md) and only public demos without internal project status (decision L).
 const demo = 'http://127.0.0.1:5295/';
 const titles = ['Create an invoice', 'Multi-page report', 'Check and fill a PDF', 'Create an e-invoice', 'Convert to PDF', 'Redact a PDF',
-  'Sign a PDF', 'Make and check PDF/A', 'Spreadsheet import/export', 'Provider migration examples'];
+  'Sign a PDF', 'Make and check PDF/A', 'Spreadsheet results', 'Migrate code', 'Migrate a report design', 'Import a PDF into a design',
+  'Open a template in the Designer'];
 
 async function open(page: Page, hash = '') {
   await page.goto(`${demo}${hash}`);
@@ -29,18 +30,16 @@ test('shared header and footer, "Demos" current, approved logo, all legal pages 
   await noOverflow(page);
 });
 
-test('start page: promise, three ways in, ten examples, "Coming next" without links, no internal status', async ({ page, request }) => {
+test('start page: promise, three ways in, 13 interactive examples, no "Coming next", no internal status (E5-2-1, E5-2-8)', async ({ page, request }) => {
   await open(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick an example, change the data and check the result.');
   await expect(page.getByText('Sample file · made with PVADE when this page was built')).toBeVisible();
   await expect(page.locator('.ts-path strong')).toHaveText(['See the result', 'Edit it yourself', 'Integrate it']);
   await expect(cards(page).locator('h3')).toHaveText(titles);
-  await expect(cards(page).locator('.ts-mode')).toHaveText([...Array(8).fill('Interactive'), 'View example', 'View example']);
+  await expect(cards(page).locator('.ts-mode')).toHaveText(Array(13).fill('Interactive'));
   for (const image of await cards(page).locator('img').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src)))
     expect((await request.get(image)).status(), image).toBe(200);
-  const next = page.getByRole('region', { name: 'Coming next' });
-  await expect(next.getByRole('listitem')).toHaveCount(5);
-  await expect(next.getByRole('link')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Coming next' })).toHaveCount(0);
   for (const hidden of ['File importer flow', 'Rich text / table report', 'Check an e-invoice', 'Status model', 'Demo status'])
     await expect(page.getByText(hidden, { exact: true })).toHaveCount(0);
   await expect(page.getByText(/planned/i)).toHaveCount(0);
@@ -50,7 +49,7 @@ test('start page: promise, three ways in, ten examples, "Coming next" without li
 test('task filter and search narrow the examples and explain an empty result', async ({ page }) => {
   await open(page);
   const chips = page.getByRole('group', { name: 'Filter by task' });
-  await expect(chips.getByRole('button')).toHaveText(['All 10', 'Create a PDF 4', 'Check a PDF 2', 'Secure a PDF 2', 'Compare a migration 1', 'Spreadsheet 1']);
+  await expect(chips.getByRole('button')).toHaveText(['All 13', 'Create a PDF 4', 'Check a PDF 2', 'Secure a PDF 2', 'Spreadsheets 1', 'Migrate to PVADE 2', 'Edit a design 2']);
   await chips.getByRole('button', { name: /Create a PDF/ }).click();
   await expect(chips.getByRole('button', { name: /Create a PDF/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(cards(page).locator('h3')).toHaveText(['Create an invoice', 'Multi-page report', 'Create an e-invoice', 'Convert to PDF']);
@@ -60,7 +59,7 @@ test('task filter and search narrow the examples and explain an empty result', a
   await expect(cards(page)).toHaveCount(0);
   await expect(page.getByText('No example matches this search.')).toBeVisible();
   await page.getByRole('button', { name: 'Show all examples' }).click();
-  await expect(cards(page)).toHaveCount(10);
+  await expect(cards(page)).toHaveCount(13);
   await expect(search(page)).toBeFocused();
   await expect(chips.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
 });
@@ -89,6 +88,8 @@ test('old gallery links open the demo that replaced them; back returns to the pa
     'master-detail-report': /#try\/report\?d=grouped&s=short$/,
     'chart-report': /#try\/report\?d=chart&s=short$/,
     'pdf-viewer-annotations-forms': /#try\/viewer$/,
+    'spreadsheet-import-export': /#try\/spreadsheet$/,
+    'provider-migration-examples': /#try\/migrate-code$/,
   };
   for (const [id, target] of Object.entries(moved)) {
     await page.goto(`${demo}#demo/${id}`);
@@ -102,27 +103,18 @@ test('old gallery links open the demo that replaced them; back returns to the pa
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick an example, change the data and check the result.');
 });
 
-test('a "View example" page: tabs with arrow keys, working files and links, focus on its title', async ({ page, request }) => {
+test('"Integrate it" shows the mail merge pattern; its package downloads and letter 1 opens (E5-2-8)', async ({ page, request }) => {
   await open(page);
-  await page.getByRole('link', { name: 'View example: Spreadsheet import/export' }).click();
-  await expect(page).toHaveURL(/#demo\/spreadsheet-import-export$/);
-  await expect(page).toHaveTitle('Spreadsheet import/export | Try PVADE');
-  await expect(page.locator('#tw-title')).toBeFocused();
-  await expect(page.getByText(/not connected to the live runtime/)).toBeVisible();
-  const tabs = page.getByRole('tablist', { name: 'Demo detail views' });
-  await expect(page.getByRole('tabpanel', { name: 'Preview' }).getByRole('columnheader', { name: 'Revenue' })).toBeVisible();
-  await tabs.getByRole('tab', { name: 'Preview' }).focus();
-  await page.keyboard.press('End');
-  await expect(tabs.getByRole('tab', { name: 'Data' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel', { name: 'Data' })).toContainText('Illustrative demo descriptor');
-  for (const name of ['input.json', 'output.json', 'source.js']) {
-    const href = await page.getByRole('link', { name, exact: true }).getAttribute('href');
-    expect((await request.get(new URL(href!, demo).href)).status(), name).toBe(200);
-  }
-  await page.goto(`${demo}#demo/provider-migration-examples`);
-  await expect(page.getByRole('link', { name: 'Read the guide' })).toHaveAttribute('href', 'http://127.0.0.1:5296/#migration');
-  await page.getByRole('link', { name: 'All examples' }).click();
-  await expect(page.locator('#examples')).toBeFocused();
+  const merge = page.locator('#mail-merge');
+  await expect(merge.getByRole('heading', { name: 'Mail merge: one PDF per row' })).toBeVisible();
+  await expect(merge.locator('[data-mail-merge-code]')).toContainText('Letters.Read(args[0])');
+  await expect(page.getByRole('list', { name: 'Contents of the mail merge package' }).locator('code').first()).toHaveText('Program.cs');
+  const href = await merge.getByRole('link', { name: 'Download the mail merge package' }).getAttribute('href');
+  const response = await request.get(new URL(href!, demo).href);
+  expect(response.status()).toBe(200);
+  expect((await response.body()).subarray(0, 2).toString()).toBe('PK');
+  const letter = await request.get(new URL('/examples/try/letter-01.pdf', demo).href);
+  expect((await letter.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
 test('a planned demo or an unknown demo ends on the not-found page', async ({ page }) => {
@@ -144,13 +136,13 @@ test('phone: menu covers the page with focus kept in it; task chips scroll sidew
   await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
   const row = page.locator('.ts-chips');
   expect(await row.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-  await row.getByRole('button', { name: /Spreadsheet/ }).click();
+  await row.getByRole('button', { name: /Spreadsheets/ }).click();
   await expect(cards(page)).toHaveCount(1);
 });
 
-test('no WCAG 2.1 A/AA violations on the start page, a "View example" page and every demo (step 7)', async ({ page }) => {
+test('no WCAG 2.1 A/AA violations on the start page and every demo (step 7)', async ({ page }) => {
   await open(page);
-  for (const hash of ['', '#demo/spreadsheet-import-export', '#try/invoice', '#try/report?d=chart&s=long', '#try/viewer', '#demo/missing']) {
+  for (const hash of ['', '#try/invoice', '#try/report?d=chart&s=long', '#try/viewer', '#demo/missing']) {
     await page.goto(`${demo}${hash}`);
     await expect(page.locator('h1').first()).toBeVisible();
     if (/report|viewer/.test(hash)) await expect(page.locator('.pdfViewer .page canvas').first()).toBeVisible({ timeout: 20_000 });

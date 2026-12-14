@@ -1,4 +1,3 @@
-using System.Text.Json;
 using PVAD.Core.Contracts;
 using PVAD.Licensing;
 
@@ -7,7 +6,8 @@ namespace PVAD.Infrastructure.Spreadsheet;
 /// <summary>
 /// Bridges the Spreadsheet SDK into the document model: maps a worksheet to a PVAD <c>table</c>
 /// <see cref="ElementDto"/> inside a <see cref="DesignExportDto"/>, so a sheet can be embedded in a
-/// PDF/Word/HTML document via the existing exporters. Uses each cell's (computed) value as the cell text.
+/// PDF/Word/HTML document via the existing exporters. Uses each cell's (computed) value as the cell text, formatted
+/// with the cell's number format independent of the machine's culture (<see cref="SpreadsheetCellText"/>).
 /// </summary>
 public sealed class SpreadsheetToDesignConverter
 {
@@ -37,7 +37,7 @@ public sealed class SpreadsheetToDesignConverter
         var cellStyles = new List<CellStyleDto>();
         foreach (var c in sheet.Cells)
         {
-            if (c.Row < rows && c.Col < cols) cellData[c.Row][c.Col] = ValueToString(c.Value);
+            if (c.Row < rows && c.Col < cols) cellData[c.Row][c.Col] = SpreadsheetCellText.Format(c.Value, c.NumberFormat);
             if (c.Style is not null)
             {
                 c.Style.Row = c.Row;
@@ -84,16 +84,4 @@ public sealed class SpreadsheetToDesignConverter
             PageSettings = new PageSettingsDto { Width = 595, Height = 842, Orientation = "portrait" },
         };
     }
-
-    private static string ValueToString(object? value) => value switch
-    {
-        null => "",
-        JsonElement je => je.ValueKind switch
-        {
-            JsonValueKind.Null or JsonValueKind.Undefined => "",
-            JsonValueKind.String => je.GetString() ?? "",
-            _ => je.ToString(),
-        },
-        _ => value.ToString() ?? "",
-    };
 }

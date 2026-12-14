@@ -179,7 +179,8 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
       });
     });
   });
-  // Dashed outlines (PDF points from the bottom left), e.g. the regions a redaction removes. Drawn over the page,
+  // Dashed outlines (PDF points from the bottom left), e.g. the regions a redaction removes; an optional kind (text,
+  // shape) draws the thin boxes of the PDF import instead. Drawn over the page,
   // not into the PDF, and redrawn whenever pdf.js renders the page at another scale.
   eventBus.on('pagerendered', ({ pageNumber, source }) => {
     const page = source?.div;
@@ -188,7 +189,7 @@ export async function mountPdfStage(root, url, { forms = false, onChange = () =>
     const { scale, viewBox } = source.viewport;
     const pageHeight = viewBox[3] - viewBox[1];
     for (const outline of outlines.filter((item) => item.page === pageNumber)) {
-      const box = Object.assign(window.document.createElement('span'), { className: 'tw-pdf-outline' });
+      const box = Object.assign(window.document.createElement('span'), { className: `tw-pdf-outline${outline.kind ? ` tw-pdf-outline--${outline.kind}` : ''}` });
       box.setAttribute('aria-hidden', 'true');
       Object.assign(box.style, {
         left: `${outline.x * scale}px`, top: `${(pageHeight - outline.y - outline.height) * scale}px`,

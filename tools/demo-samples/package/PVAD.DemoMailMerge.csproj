@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Replace [PACKAGE ID] and [VERSION] with the values from the PVADE installation guide.
+       The program uses PVADE document generation (one PDF letter per CSV row). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="[PACKAGE ID]" Version="[VERSION]" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Liberation Sans (.ttf) is expected in a fonts folder next to this file. -->
+    <Content Include="fonts/*.ttf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

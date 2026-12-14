@@ -1,0 +1,17 @@
+{
+  "source": "budget.aspose-cells.cs",
+  "provider": "Aspose.Cells",
+  "target": "PVADE Spreadsheet",
+  "diagnostics": [
+    {
+      "id": "CANMIGASPC011",
+      "severity": "Info",
+      "message": "Aspose Workbook auto-creates a default worksheet; in PVAD call wb.AddSheet(...) explicitly (Worksheets[0] is mapped to AddSheet(\"Sheet1\"))."
+    },
+    {
+      "id": "CANMIGASPC024",
+      "severity": "Warning",
+      "message": "Aspose Save(stream/SaveFormat) → PVAD Save(string path): pass a file path."
+    }
+  ]
+}

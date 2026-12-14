@@ -74,6 +74,9 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
         private readonly Dictionary<string, ITextDocumentInfo> _documentInfoByVariable;
         private readonly HashSet<string> _pdfCanvasVariables;
         private readonly HashSet<string> _removablePdfCanvasVariables;
+        // Top position of the next flowing paragraph per layout document: iText places paragraphs one below the other.
+        private readonly Dictionary<string, double> _nextParagraphTop = new(StringComparer.Ordinal);
+        private bool _paragraphFlowReported;
 
         public IText7SyntaxRewriter(CompilationUnitSyntax root)
         {
@@ -110,7 +113,8 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 }
             }
 
-            foreach (var (documentVariableName, documentInfo) in _documentInfoByVariable)
+            // Documents declared inside a method or other block get their page and Save(...) in that block (VisitBlock).
+            foreach (var (documentVariableName, documentInfo) in _documentInfoByVariable.Where(entry => insertedPages.Contains(entry.Key)))
             {
                 members.Add(SyntaxFactory.GlobalStatement(CreateSaveStatement(documentVariableName, documentInfo.SaveTarget)));
                 _diagnostics.Add(Info("CANMIGITEXT007", "iText7 PdfWriter target was migrated to PVAD document.Save(...)."));
@@ -122,7 +126,36 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
         public override SyntaxNode? VisitBlock(BlockSyntax node)
         {
             var visited = (BlockSyntax)base.VisitBlock(node)!;
-            return visited.WithStatements(RewriteSeparatedPdfCanvasTextState(visited.Statements));
+            var statements = RewriteSeparatedPdfCanvasTextState(visited.Statements);
+            var result = new List<StatementSyntax>();
+            var declared = new List<string>();
+            foreach (var statement in statements)
+            {
+                result.Add(statement);
+                if (statement is LocalDeclarationStatementSyntax localDeclaration
+                    && TryGetOnlyVariableName(localDeclaration, out var variableName)
+                    && _documentInfoByVariable.TryGetValue(variableName, out var documentInfo)
+                    && !declared.Contains(variableName))
+                {
+                    declared.Add(variableName);
+                    result.Add(CreatePageDeclaration(variableName, documentInfo));
+                }
+            }
+
+            if (declared.Count == 0)
+            {
+                return visited.WithStatements(statements);
+            }
+
+            // Save where the iText document was disposed: at the end of the declaring block, before a final return.
+            var insertAt = result.Count > 0 && result[^1] is ReturnStatementSyntax ? result.Count - 1 : result.Count;
+            foreach (var variableName in declared)
+            {
+                result.Insert(insertAt++, CreateSaveStatement(variableName, _documentInfoByVariable[variableName].SaveTarget));
+                _diagnostics.Add(Info("CANMIGITEXT007", "iText7 PdfWriter target was migrated to PVAD document.Save(...)."));
+            }
+
+            return visited.WithStatements(SyntaxFactory.List(result));
         }
 
         public override SyntaxNode? VisitGlobalStatement(GlobalStatementSyntax node)
@@ -333,6 +366,18 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
             if (hasFontSize)
                 _diagnostics.Add(Info("CANMIGITEXT018", "Paragraph.SetFontSize(N) mapped to DrawTextFromTop fontSize argument."));
 
+            var documentName = documentIdentifier.Identifier.ValueText;
+            var top = _nextParagraphTop.TryGetValue(documentName, out var next) ? next : 40;
+            var fontSize = fontSizeExpression is LiteralExpressionSyntax { Token.Value: var value } && value is IConvertible
+                ? Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture)
+                : 12;
+            _nextParagraphTop[documentName] = top + Math.Ceiling(fontSize * 1.2 + 8);
+            if (top > 40 && !_paragraphFlowReported)
+            {
+                _paragraphFlowReported = true;
+                _diagnostics.Add(Info("CANMIGITEXT019", "Consecutive iText7 paragraphs are placed one below the other with an estimated line height; check spacing, margins and page breaks."));
+            }
+
             migrated = SyntaxFactory.InvocationExpression(
                 SyntaxFactory.MemberAccessExpression(
                     SyntaxKind.SimpleMemberAccessExpression,
@@ -342,7 +387,7 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 {
                     SyntaxFactory.Argument(textExpression),
                     SyntaxFactory.Argument(SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(40))),
-                    SyntaxFactory.Argument(SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(40))),
+                    SyntaxFactory.Argument(SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal((int)top))),
                     SyntaxFactory.Argument(fontSizeExpression)
                 })));
             return true;

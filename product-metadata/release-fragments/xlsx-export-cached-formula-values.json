@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "xlsx-export-cached-formula-values",
+  "impact": "patch",
+  "components": ["spreadsheet"],
+  "category": "fixed",
+  "summary": "XLSX exports with recalculation now store the calculated formula results in the file, so readers that do not recalculate show the totals.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

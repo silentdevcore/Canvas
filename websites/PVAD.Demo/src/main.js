@@ -18,6 +18,7 @@ import {
 import { bindStartPage, legacyRoutes, renderStartPage, viewExamples } from './try/startPage.js';
 import { preloadPdfViewer } from './try/pdfStage.js';
 import { taskDemos } from './try/taskDemos.js';
+import { wave3Demos } from './try/wave3Demos.js';
 
 // Try PVADE demos (checklists/Try-PVADE-Redesign.md, steps 4–5). Options follow the route after "?".
 const workspaces = [
@@ -26,6 +27,7 @@ const workspaces = [
   { route: viewerRoute, title: 'PDF viewer', load: loadViewerState, render: renderViewerWorkspace, bind: bindViewerWorkspace, unbind: unbindViewerWorkspace },
   // Wave 2: PDF task demos (checklists/Try-PVADE-Alle-Produktbereiche.md, E3).
   ...taskDemos,
+  ...wave3Demos,
 ];
 
 initializeBrowserTelemetry({ application: 'demo' });

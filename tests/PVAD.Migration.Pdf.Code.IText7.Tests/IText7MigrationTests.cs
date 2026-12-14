@@ -136,7 +136,7 @@ public sealed class IText7MigrationTests
             var page = document.AddPage(PdfPagePreset.Letter, false);
             page.DrawTextFromTop("Invoice", 40, 40, 12);
             page.DrawText("INV-1001", 430, 720, 12);
-            page.DrawTextFromTop("Customer", 40, 40, 12);
+            page.DrawTextFromTop("Customer", 40, 63, 12);
             document.Add(new Table(3));
             document.Save(outputStream);
             """;
@@ -548,8 +548,8 @@ public sealed class IText7MigrationTests
             var document = new PdfDocument();
             var page = document.AddPage();
             page.DrawTextFromTop("Invoice", 40, 40, 18);
-            page.DrawTextFromTop("Details", 40, 40, 10);
-            page.DrawTextFromTop("Footer", 40, 40, 12);
+            page.DrawTextFromTop("Details", 40, 70, 10);
+            page.DrawTextFromTop("Footer", 40, 90, 12);
             document.Save(path);
             """;
         var sut = new IText7Migration();
@@ -621,7 +621,7 @@ public sealed class IText7MigrationTests
             var document = new PdfDocument();
             var page = document.AddPage(PdfPagePreset.A4, false);
             page.DrawTextFromTop("Invoice #2024", 40, 40, 18);
-            page.DrawTextFromTop("Thank you for your order.", 40, 40, 12);
+            page.DrawTextFromTop("Thank you for your order.", 40, 70, 12);
             page.DrawText("Total: $150.00", 400, 100, 12);
             page.DrawLine(72, 700, 524, 700, 1);
             page.DrawText("Item Details", 80, 620, 12);
@@ -636,5 +636,51 @@ public sealed class IText7MigrationTests
         Assert.Contains(result.Diagnostics, d => d.Id == "CANMIGITEXT016");
         Assert.Contains(result.Diagnostics, d => d.Id == "CANMIGITEXT017");
         Assert.Contains(result.Diagnostics, d => d.Id == "CANMIGITEXT018");
+    }
+
+    [Fact]
+    public void Migrate_ShouldKeepPageAndSaveInsideTheDeclaringMethod()
+    {
+        var source = """
+            using iText.Kernel.Pdf;
+            using iText.Layout;
+            using iText.Layout.Element;
+
+            public static class Letter
+            {
+                public static string Write(string path)
+                {
+                    using var writer = new PdfWriter(path);
+                    using var pdf = new PdfDocument(writer);
+                    using var document = new Document(pdf);
+                    document.Add(new Paragraph("Order confirmation").SetFontSize(18));
+                    document.Add(new Paragraph("Thank you for your order."));
+                    return path;
+                }
+            }
+            """;
+        var expected = """
+            using PVAD.Pdf;
+
+            public static class Letter
+            {
+                public static string Write(string path)
+                {
+                    var document = new PdfDocument();
+                    var page = document.AddPage();
+                    page.DrawTextFromTop("Order confirmation", 40, 40, 18);
+                    page.DrawTextFromTop("Thank you for your order.", 40, 70, 12);
+                    document.Save(path);
+                    return path;
+                }
+            }
+            """;
+
+        var result = new IText7Migration().Migrate(source);
+
+        Assert.Equal(expected, result.MigratedCode);
+        Assert.Empty(Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(result.MigratedCode).GetDiagnostics());
+        Assert.Contains(result.Diagnostics, diagnostic => diagnostic.Id == "CANMIGITEXT019");
+        Assert.Single(result.Diagnostics, diagnostic => diagnostic.Id == "CANMIGITEXT007");
     }
 }

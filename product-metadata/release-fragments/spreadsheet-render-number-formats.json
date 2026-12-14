@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "spreadsheet-render-number-formats",
+  "impact": "patch",
+  "components": ["spreadsheet"],
+  "category": "fixed",
+  "summary": "Sheets rendered as PDF or image now show numbers the same on every machine and apply simple number formats such as decimals, thousands separators and percentages; images also keep the column widths. Dates and other formats still show the plain value.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

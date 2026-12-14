@@ -35,7 +35,9 @@ export const labelBadge = (text, kind = 'label') => `<span class="tw-badge tw-ba
  *   id, route, title, crumb, lede, steps [[key, text]], options [{ value, group?, label, text, file, report, badge? }],
  *   optionLegend, label (honest label of the check, W3), renderReport(report, option), excerpt (name in the manifest)
  *   or code(option), guide(option), data(option, report), limits [html], extraInput?(state), bindExtra?(root, ctx),
- *   viewToggle? { name, options: [[value, label]] }, stageFile?(state, option), outlines?(state, report), downloads(option)
+ *   viewToggle? { name, options: [[value, label]] }, stageFile?(state, option), outlines?(state, report), downloads(option),
+ *   customStage?(state, option) – when it returns true the result shows renderStage(state, option, report) instead of the
+ *   PDF viewer (wave 3: sheet, code, boxes over a page), sampleText?(option) – the line under the sample file name
  */
 export function createTaskWorkspace(demo) {
   let state = { option: demo.options[0].value, view: demo.viewToggle?.options[0][0] };
@@ -83,11 +85,15 @@ export function createTaskWorkspace(demo) {
     </div>`;
   }
 
+  const custom = () => Boolean(demo.customStage?.(state, option()));
+
   function renderResult() {
     const file = stageFile();
     return `
       ${renderViewToggle()}
-      ${renderPdfStage({ label: `${demo.title}: ${file}`, file, href: `${samplePath}${file}` })}
+      ${custom()
+        ? '<div class="tw-card tw-custom-stage" data-task-stage><p class="tw-muted" role="status">Loading…</p></div>'
+        : renderPdfStage({ label: `${demo.title}: ${file}`, file, href: `${samplePath}${file}` })}
       <section class="tw-card tw-report" aria-labelledby="tw-report-title">
         <div class="tw-report__head"><h2 id="tw-report-title">${e(demo.reportTitle ?? 'Check report')}</h2>${labelBadge(demo.label)}</div>
         <div data-task-report><p class="tw-muted" role="status">Loading the report…</p></div>
@@ -95,7 +101,7 @@ export function createTaskWorkspace(demo) {
       <div class="tw-sample">
         <div class="tw-sample__text">
           <span>${labelBadge('Sample file', 'sample')} <b>${e(option().file)}</b></span>
-          <span class="tw-muted">Made with PVADE when this site was built. Nothing on this page is processed on a server.</span>
+          <span class="tw-muted">${demo.sampleText?.(option()) ?? 'Made with PVADE when this site was built. Nothing on this page is processed on a server.'}</span>
         </div>
         ${demo.downloads(option())}
       </div>`;
@@ -112,11 +118,12 @@ export function createTaskWorkspace(demo) {
         : `<p class="tw-muted" role="status">The code could not be loaded here. It is in <code>Program.cs</code> in the <a href="${tasksPackage}" download>code package</a>.</p>`;
     }
     if (tab === 'Data') return demo.data(option(), state);
-    const sample = manifest?.tasks?.samples?.find((item) => item.file === option().file);
+    const sample = [...(manifest?.tasks?.samples ?? []), ...(manifest?.wave3?.samples ?? [])].find((item) => item.file === option().file);
+    const pages = sample?.pages ? `, ${sample.pages} page${sample.pages === 1 ? '' : 's'}` : '';
     return `
       <ul class="tw-limits">
         ${demo.limits.map((item) => `<li>${item}</li>`).join('')}
-        ${sample ? `<li>Check the file: SHA-256 <code class="tw-hash">${e(sample.sha256)}</code>, ${sample.pages} page${sample.pages === 1 ? '' : 's'}, PVADE ${e(manifest.engine.version)}.</li>` : ''}
+        ${sample ? `<li>Check the file: SHA-256 <code class="tw-hash">${e(sample.sha256)}</code>${pages}, PVADE ${e(manifest.engine.version)}.</li>` : ''}
       </ul>`;
   }
 
@@ -171,6 +178,14 @@ export function createTaskWorkspace(demo) {
     result.innerHTML = renderResult();
     const report = await showReport(mine);
     if (mine !== generation) return;
+    if (custom()) {
+      const host = result.querySelector('[data-task-stage]');
+      if (host) host.innerHTML = report
+        ? demo.renderStage(state, option(), report)
+        : `<p class="tw-muted" role="status">This view could not be loaded. Download the files below.</p>`;
+      if (report) demo.afterStage?.(host, state, option(), report);
+      return;
+    }
     const opened = await mountPdfStage(result, `${samplePath}${stageFile()}`, {
       outlines: demo.outlines?.(state, report) ?? [],
       onChange: (change) => { if (change.type === 'found') progress('search'); },

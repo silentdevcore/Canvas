@@ -373,6 +373,52 @@ public sealed class SpreadsheetRoundTripTests
         Assert.Equal(140d, table.ColumnWidths![0]); // 20 char-units → points
     }
 
+    // W18: cell text in PDF/PNG uses the number format and never the machine's culture.
+    [Theory]
+    [InlineData(330.21999999999997, null, "330.22")]
+    [InlineData(159.6, null, "159.6")]
+    [InlineData(1200d, "0", "1200")]
+    [InlineData(1234.5, "0.00", "1234.50")]
+    [InlineData(1234567.891, "#,##0.00", "1,234,567.89")]
+    [InlineData(1234567.891, "#,##0", "1,234,568")]
+    [InlineData(0.19, "0%", "19%")]
+    [InlineData(0.075, "0.0%", "7.5%")]
+    [InlineData(-42.5, "#,##0.00", "-42.50")]
+    [InlineData(-0.001, "0.00", "0.00")]
+    [InlineData(1500d, "\"€ \"#,##0.00", "€ 1,500.00")]
+    [InlineData(12.5, "0.00 \"kg\"", "12.50 kg")]
+    [InlineData(12.5, "#,##0.00;[Red]-#,##0.00", "12.50")]
+    [InlineData(12.5, "General", "12.5")]
+    [InlineData(45000d, "dd.MM.yyyy", "45000")] // dates are not formatted yet: shown like "General"
+    public void ToDesign_FormatsNumbers_WithNumberFormat_IndependentOfCulture(double value, string? format, string expected)
+    {
+        var previous = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+        try
+        {
+            var wb = new SpreadsheetDto
+            {
+                Sheets = [new SheetDto { Name = "S", Cells = [new CellDto { Row = 0, Col = 0, Type = "number", Value = value, NumberFormat = format }] }],
+            };
+            var table = new SpreadsheetToDesignConverter().Convert(wb).Pages[0].Elements[0];
+            Assert.Equal(expected, table.CellData![0][0]);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
+    }
+
+    [Fact]
+    public void ToDesign_FormatsJsonNumbers_AndKeepsText()
+    {
+        var wb = System.Text.Json.JsonSerializer.Deserialize<SpreadsheetDto>(
+            """{"sheets":[{"name":"S","cells":[{"row":0,"col":0,"type":"number","value":0.1234,"numberFormat":"0.0%"},{"row":0,"col":1,"type":"text","value":"0.5"},{"row":0,"col":2,"type":"number","value":7}]}]}""",
+            new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))!;
+        var table = new SpreadsheetToDesignConverter().Convert(wb).Pages[0].Elements[0];
+        Assert.Equal(["12.3%", "0.5", "7"], table.CellData![0]);
+    }
+
     [Theory]
     [InlineData(0, "A")]
     [InlineData(25, "Z")]

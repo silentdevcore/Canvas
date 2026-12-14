@@ -55,10 +55,39 @@ export const taskSamples = [
   { id: 'convert-image', file: 'quarterly-chart.on-page.pdf', report: 'quarterly-chart.on-page.report.json', demo: 'convert', source: 'quarterly-chart.png', fixture: true },
 ];
 
+// Wave 3 (checklists/Try-PVADE-Alle-Produktbereiche.md, W5–W8, E5-2): PVAD.DemoWave3 is build-only and uses the
+// spreadsheet, migration, import and project APIs; PVAD.DemoMailMerge is the mail merge code package (public API only).
+const wave3Project = 'tools/demo-samples/PVAD.DemoWave3/PVAD.DemoWave3.csproj';
+const mailMergeProject = 'tools/demo-samples/PVAD.DemoMailMerge/PVAD.DemoMailMerge.csproj';
+const wave3Program = join(here, 'PVAD.DemoWave3/Program.cs');
+const mailMergeProgram = join(here, 'PVAD.DemoMailMerge/Program.cs');
+export const wave3InputDirectory = join(here, 'wave3-input');
+export const mailMergeInput = join(here, 'mail-merge-input/letters.csv');
+export const mailMergeLetters = 10;
+export const wave3Samples = [
+  { id: 'spreadsheet-budget', demo: 'spreadsheet', variant: 'budget', file: 'budget.pdf', report: 'budget.report.json',
+    files: ['budget.xlsx', 'budget.image.png', 'budget.workbook.json'] },
+  { id: 'spreadsheet-price-list', demo: 'spreadsheet', variant: 'price-list', file: 'price-list.pdf', report: 'price-list.report.json',
+    files: ['price-list.xlsx', 'price-list.image.png', 'price-list.workbook.json'] },
+  { id: 'migrate-itext7', demo: 'migrate-code', variant: 'itext7', file: 'itext7.after.cs', report: 'itext7.migration.json', files: ['itext7.before.cs'] },
+  { id: 'migrate-aspose-cells', demo: 'migrate-code', variant: 'aspose-cells', file: 'aspose-cells.after.cs', report: 'aspose-cells.migration.json', files: ['aspose-cells.before.cs'] },
+  { id: 'migrate-report', demo: 'migrate-report', variant: 'jasperreports', file: 'booking-summary.pdf', report: 'booking-summary.report.json',
+    files: ['booking-summary.design.json'], source: 'booking-summary.jrxml' },
+  { id: 'import-pdf', demo: 'import', variant: 'invoice', file: 'invoice.imported.pdf', report: 'invoice.imported.report.json', files: ['invoice.imported.design.json'] },
+  { id: 'designer-template', demo: 'designer', variant: 'invoice', file: 'invoice-template.pdf', report: 'invoice-template.report.json', files: ['invoice-template.pvadp'],
+    source: 'invoice-template.design.json' },
+];
+const mailMergePackageName = 'pvade-demo-mail-merge.zip';
+export const mailMergeSample = 'letter-01.pdf';
+
 /** Code between `// demo-excerpt:<name>` and `// end-excerpt` in Program.cs, shown on the demo pages. */
 export function programExcerpts(source = readFileSync(join(here, 'PVAD.DemoSamples/Program.cs'), 'utf8')) {
   return Object.fromEntries([...source.matchAll(/^[ \t]*\/\/ demo-excerpt:(\w+)\n([\s\S]*?)^[ \t]*\/\/ end-excerpt$/gm)]
-    .map(([, name, body]) => [name, body.replace(/^ {4}/gm, '').trimEnd()]));
+    .map(([, name, body]) => {
+      // Remove the common indentation (methods are indented by four spaces, top-level statements are not).
+      const indent = Math.min(...body.split('\n').filter(line => line.trim()).map(line => line.match(/^ */)[0].length));
+      return [name, body.replace(new RegExp(`^ {${indent}}`, 'gm'), '').trimEnd()];
+    }));
 }
 const packageName = 'pvade-demo-samples-code.zip';
 const tasksPackageName = 'pvade-demo-pdf-tasks-code.zip';
@@ -115,6 +144,28 @@ function buildTasksPackage(directory) {
   }
 }
 
+/** The mail merge package: program, project template, README, the CSV and the ten letters it made. */
+function buildMailMergePackage(directory, letters) {
+  const staging = mkdtempSync(join(tmpdir(), 'pvade-demo-mail-merge-'));
+  try {
+    const target = join(staging, 'pvade-demo-mail-merge');
+    mkdirSync(join(target, 'output'), { recursive: true });
+    cpSync(mailMergeProgram, join(target, 'Program.cs'));
+    cpSync(join(here, 'package/PVAD.DemoMailMerge.csproj'), join(target, 'PVAD.DemoMailMerge.csproj'));
+    cpSync(join(here, 'package/README.mail-merge.md'), join(target, 'README.md'));
+    cpSync(mailMergeInput, join(target, 'letters.csv'));
+    for (const name of readdirSync(letters).sort()) cpSync(join(letters, name), join(target, 'output', name));
+    zipFolder(staging, 'pvade-demo-mail-merge', join(directory, mailMergePackageName));
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
+  }
+}
+
+/** XLSX files carry random package ids; compare the workbook parts instead of the bytes. */
+export const xlsxDigest = path => createHash('sha256')
+  .update(run('unzip', ['-p', path, 'xl/workbook.xml', 'xl/worksheets/*.xml', 'xl/sharedStrings.xml', 'xl/styles.xml'])).digest('hex');
+const digest = name => (name.endsWith('.xlsx') ? xlsxDigest : sha256);
+
 const listFiles = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry =>
   entry.isDirectory() ? listFiles(join(directory, entry.name)) : [join(directory, entry.name)]);
 
@@ -162,6 +213,15 @@ function stressCheck(assembly) {
 
 export async function generate(outputDirectory) {
   mkdirSync(outputDirectory, { recursive: true });
+  const letters = mkdtempSync(join(tmpdir(), 'pvade-demo-letters-'));
+  try {
+    return await render(outputDirectory, letters);
+  } finally {
+    rmSync(letters, { recursive: true, force: true });
+  }
+}
+
+async function render(outputDirectory, letters) {
   await withNativeTestSession(async () => {
     run('dotnet', ['build', project, '-c', 'Release', '-nologo', '-v', 'quiet'], { env: process.env });
     const { assembly } = nativeTestProjectPaths(project, 'Release');
@@ -177,6 +237,10 @@ export async function generate(outputDirectory) {
     } finally {
       rmSync(tasksInput, { recursive: true, force: true });
     }
+    for (const [name, args] of [[wave3Project, [outputDirectory, wave3InputDirectory]], [mailMergeProject, [mailMergeInput, letters]]]) {
+      run('dotnet', ['build', name, '-c', 'Release', '-nologo', '-v', 'quiet'], { env: process.env });
+      run('dotnet', [nativeTestProjectPaths(name, 'Release').assembly, ...args], { env: process.env });
+    }
   });
   for (const sample of samples) {
     const pdf = join(outputDirectory, sample.file);
@@ -191,8 +255,21 @@ export async function generate(outputDirectory) {
     run('pdftoppm', ['-png', '-singlefile', '-f', '1', '-l', '1', '-scale-to-x', '640', '-scale-to-y', '-1', pdf, pdf.replace(/\.pdf$/, '')]);
   }
   for (const sample of taskSamples.filter(item => item.source)) cpSync(join(fixturesInputDirectory, sample.source), join(outputDirectory, sample.source));
+  const letterFiles = readdirSync(letters).sort();
+  assert.equal(letterFiles.length, mailMergeLetters, `Expected ${mailMergeLetters} letters, got ${letterFiles.length}.`);
+  cpSync(join(letters, mailMergeSample), join(outputDirectory, mailMergeSample));
+  for (const pdf of [...wave3Samples.filter(item => item.file.endsWith('.pdf')).map(item => item.file), mailMergeSample]) {
+    const path = join(outputDirectory, pdf);
+    assert.ok(existsSync(path), `${pdf} was not generated.`);
+    run('pdftoppm', ['-png', '-singlefile', '-f', '1', '-l', '1', '-scale-to-x', '640', '-scale-to-y', '-1', path, path.replace(/\.pdf$/, '')]);
+  }
+  for (const sample of wave3Samples) {
+    for (const name of [sample.file, sample.report, ...sample.files]) assert.ok(existsSync(join(outputDirectory, name)), `${name} was not generated.`);
+    if (sample.source) cpSync(join(wave3InputDirectory, sample.source), join(outputDirectory, sample.source));
+  }
   buildPackage(outputDirectory);
   buildTasksPackage(outputDirectory);
+  buildMailMergePackage(outputDirectory, letters);
   const version = readFileSync(join(root, 'VERSION'), 'utf8').trim();
   const manifest = {
     schemaVersion: 1,
@@ -223,6 +300,26 @@ export async function generate(outputDirectory) {
           ...(sample.source ? { sourceSha256: sha256(join(outputDirectory, sample.source)) } : {}) };
       }),
       codePackage: { file: tasksPackageName, sha256: sha256(join(outputDirectory, tasksPackageName)) },
+    },
+    wave3: {
+      inputs: Object.fromEntries(readdirSync(wave3InputDirectory).sort().map(name => [name, sha256(join(wave3InputDirectory, name))])),
+      program: sha256(wave3Program),
+      excerpts: programExcerpts(readFileSync(wave3Program, 'utf8')),
+      samples: wave3Samples.map(sample => {
+        const path = join(outputDirectory, sample.file);
+        const pdf = sample.file.endsWith('.pdf');
+        return { ...sample, sha256: sha256(path), bytes: readFileSync(path).length,
+          ...(pdf ? { pages: pageCount(path), thumbnail: sample.file.replace(/\.pdf$/, '.png') } : {}),
+          reportSha256: sha256(join(outputDirectory, sample.report)),
+          fileDigests: Object.fromEntries(sample.files.map(name => [name, digest(name)(join(outputDirectory, name))])),
+          ...(sample.source ? { sourceSha256: sha256(join(outputDirectory, sample.source)) } : {}) };
+      }),
+      mailMerge: {
+        input: sha256(mailMergeInput), program: sha256(mailMergeProgram), letters: mailMergeLetters,
+        excerpt: programExcerpts(readFileSync(mailMergeProgram, 'utf8')).mailmerge,
+        sample: mailMergeSample, sampleSha256: sha256(join(outputDirectory, mailMergeSample)), thumbnail: mailMergeSample.replace(/\.pdf$/, '.png'),
+        codePackage: { file: mailMergePackageName, sha256: sha256(join(outputDirectory, mailMergePackageName)) },
+      },
     },
   };
   writeFileSync(join(outputDirectory, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
@@ -257,7 +354,16 @@ async function check() {
       if (sample.attachment) assert.equal(sample.attachmentSha256, sha256(join(publishedDirectory, sample.attachment)), `${sample.attachment} differs.`);
     }
     assert.equal(fresh.tasks.codePackage.sha256, sha256(join(publishedDirectory, tasksPackageName)), 'Tasks code package differs.');
-    console.log(`Samples match a fresh render (${fresh.samples.length + fresh.tasks.samples.length} files).`);
+    assert.deepEqual(fresh.wave3.inputs, published.wave3.inputs, 'Wave 3 inputs changed since the samples were generated.');
+    assert.equal(fresh.wave3.program, published.wave3.program, 'PVAD.DemoWave3/Program.cs changed since the samples were generated.');
+    for (const sample of fresh.wave3.samples) {
+      assert.equal(sample.sha256, sha256(join(publishedDirectory, sample.file)), `${sample.file}: bytes differ.`);
+      assert.equal(sample.reportSha256, sha256(join(publishedDirectory, sample.report)), `${sample.report} differs.`);
+      for (const [name, value] of Object.entries(sample.fileDigests)) assert.equal(value, digest(name)(join(publishedDirectory, name)), `${name} differs.`);
+    }
+    for (const key of ['input', 'program', 'sampleSha256']) assert.equal(fresh.wave3.mailMerge[key], published.wave3.mailMerge[key], `Mail merge ${key} differs.`);
+    assert.equal(fresh.wave3.mailMerge.codePackage.sha256, sha256(join(publishedDirectory, mailMergePackageName)), 'Mail merge package differs.');
+    console.log(`Samples match a fresh render (${fresh.samples.length + fresh.tasks.samples.length + fresh.wave3.samples.length + 1} files).`);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

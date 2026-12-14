@@ -3,7 +3,7 @@
   "generator": "tools/demo-samples/generate.mjs",
   "engine": {
     "version": "1.1.0",
-    "commit": "2b21a57d221d2e5774872a37a0220cdc6c70cde2"
+    "commit": "5cafacd4120fc58faf9e5f8b8d1abaeec3756c3e"
   },
   "license": "Synthetic test session; used only to render these samples.",
   "inputs": {
@@ -331,6 +331,168 @@
     "codePackage": {
       "file": "pvade-demo-pdf-tasks-code.zip",
       "sha256": "5c87ef512c750cfc17f3adb1a94f3d0e10bc893530811244c6c55f16aad2707f"
+    }
+  },
+  "wave3": {
+    "inputs": {
+      "booking-summary.jrxml": "8d6c71e699fdec9619aa5b06f3c75c48002fe7bfdc4ef42aa11afe1ef07cf5b7",
+      "budget.aspose-cells.cs": "78e09604fa61e2d96c439836db21ab4f89f00a05425711e17aaac767c46230aa",
+      "invoice-template.design.json": "7b365b6e42d17e18bd690b7221f51a24d7ca6359b43f79b823889cb2fe02da61",
+      "order-confirmation.itext7.cs": "9d9536d55dd8eaf59cbb78d3df3b91cd002d7d925ce4e9dd4cd3e7f91076b4a2"
+    },
+    "program": "83cb7dd1f4ac644210942b27b9768e07b40538c13aa92bb0cc015cc4d494a85e",
+    "excerpts": {
+      "budget": "public static PvadWorkbook Budget()\n{\n    var workbook = new PvadWorkbook(\"Quarterly budget\");\n    var sheet = workbook.AddSheet(\"Budget\");\n    sheet.Column(0).Width(12);\n    Header(sheet, \"Item\", \"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Total\");\n    const string amount = \"#,##0\";\n    (string Item, int[] Amounts)[] rows = [(\"Venue\", [1200, 900, 1500, 800]), (\"Catering\", [640, 720, 580, 910]), (\"Travel\", [300, 450, 380, 520])];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        for (var col = 0; col < 4; col++) sheet.Cell(row + 1, col + 1).Value(rows[row].Amounts[col]).NumberFormat(amount);\n        sheet.Cell(row + 1, 5).Formula($\"=SUM(B{row + 2}:E{row + 2})\").NumberFormat(amount);\n    }\n    sheet.Cell(4, 0).Value(\"Total\").Style(style => style.Bold());\n    for (var col = 1; col <= 5; col++)\n        sheet.Cell(4, col).Formula($\"=SUM({Column(col)}2:{Column(col)}4)\").NumberFormat(amount).Style(style => style.Bold());\n    return workbook;\n}",
+      "pricelist": "public static PvadWorkbook PriceList()\n{\n    var workbook = new PvadWorkbook(\"Price list with VAT\");\n    var sheet = workbook.AddSheet(\"Prices\");\n    sheet.Column(0).Width(20);\n    sheet.Column(1).Width(6);\n    for (var col = 2; col <= 5; col++) sheet.Column(col).Width(10);\n    Header(sheet, \"Item\", \"Qty\", \"Unit price\", \"Net\", \"VAT 19 %\", \"Gross\");\n    (string Item, int Quantity, double Price)[] rows = [(\"Conference room\", 1, 840), (\"Catering package\", 24, 19), (\"Service and setup\", 1, 180),\n        (\"Projector\", 2, 65), (\"Name badges\", 40, 1.5), (\"Parking\", 6, 12)];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        var at = row + 2;\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        sheet.Cell(row + 1, 1).Value(rows[row].Quantity);\n        sheet.Cell(row + 1, 2).Value(rows[row].Price).NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 3).Formula($\"=B{at}*C{at}\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 4).Formula($\"=ROUND(D{at}*0.19,2)\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 5).Formula($\"=D{at}+E{at}\").NumberFormat(\"#,##0.00\");\n    }\n    var total = rows.Length + 1;\n    sheet.Cell(total, 0).Value(\"Total\").Style(style => style.Bold());\n    foreach (var col in new[] { 3, 4, 5 })\n        sheet.Cell(total, col).Formula($\"=SUM({Column(col)}2:{Column(col)}{total})\").NumberFormat(\"#,##0.00\").Style(style => style.Bold());\n    return workbook;\n}"
+    },
+    "samples": [
+      {
+        "id": "spreadsheet-budget",
+        "demo": "spreadsheet",
+        "variant": "budget",
+        "file": "budget.pdf",
+        "report": "budget.report.json",
+        "files": [
+          "budget.xlsx",
+          "budget.image.png",
+          "budget.workbook.json"
+        ],
+        "sha256": "a30d965b05108bfb2238fc354ea1ec2dc70a495c696e93dba98bce448d541f03",
+        "bytes": 181633,
+        "pages": 1,
+        "thumbnail": "budget.png",
+        "reportSha256": "7a09005d756c85ddf46fc2d4d9cbe384235f88df5b62c9206b97943c000c1a41",
+        "fileDigests": {
+          "budget.xlsx": "946ae6c9db43c5197a9d8732a0136c827b3568591789ac4fad2d951ff4dbd2c4",
+          "budget.image.png": "c722245c92245cab62099dbb692bfa751354a64358a40cd3cfaf8ccd7c548c81",
+          "budget.workbook.json": "039dc33d77c41d7dac10d8fd43bbe7a38d79e005972220acce6f9c3a33ba4d3d"
+        }
+      },
+      {
+        "id": "spreadsheet-price-list",
+        "demo": "spreadsheet",
+        "variant": "price-list",
+        "file": "price-list.pdf",
+        "report": "price-list.report.json",
+        "files": [
+          "price-list.xlsx",
+          "price-list.image.png",
+          "price-list.workbook.json"
+        ],
+        "sha256": "62688bae3c63360326ad74ae1b7ad98f7dc2d842f2576dc7a99e4a3c031da586",
+        "bytes": 182652,
+        "pages": 1,
+        "thumbnail": "price-list.png",
+        "reportSha256": "9aec2a57386df603e2fed54c1d09147d8abab4b678bb874081e35a162d6db53f",
+        "fileDigests": {
+          "price-list.xlsx": "28c888b6fa9195f7bcfeddec01ec33f95fcdb004ba7734c95e4c89da0f2fb5c7",
+          "price-list.image.png": "c5408fc6ab604678569c91d5e463503ea6a16fbf9b64cf41dd24fdc696cf7102",
+          "price-list.workbook.json": "9cf363f8529936835fb06c65948a2b4c8d8ff497e06e04f4bf5923359363cd2e"
+        }
+      },
+      {
+        "id": "migrate-itext7",
+        "demo": "migrate-code",
+        "variant": "itext7",
+        "file": "itext7.after.cs",
+        "report": "itext7.migration.json",
+        "files": [
+          "itext7.before.cs"
+        ],
+        "sha256": "f2652b65875ff547a8bde52ed6dcd9081b59a281a1589189d5f3fba5bfe5203e",
+        "bytes": 641,
+        "reportSha256": "a7371ab6d213fbccd3b0a0722e84c13cdc0fca05713857ca7055976a0df70771",
+        "fileDigests": {
+          "itext7.before.cs": "9d9536d55dd8eaf59cbb78d3df3b91cd002d7d925ce4e9dd4cd3e7f91076b4a2"
+        }
+      },
+      {
+        "id": "migrate-aspose-cells",
+        "demo": "migrate-code",
+        "variant": "aspose-cells",
+        "file": "aspose-cells.after.cs",
+        "report": "aspose-cells.migration.json",
+        "files": [
+          "aspose-cells.before.cs"
+        ],
+        "sha256": "e9695bad0c90536280d94c72bac046e8922e01b6e08c0d35487e7caaf4513f21",
+        "bytes": 608,
+        "reportSha256": "dd801cb001cb2a236a4b7333fad9df425a0e00e327829a754ef1e4a2a27e1f68",
+        "fileDigests": {
+          "aspose-cells.before.cs": "78e09604fa61e2d96c439836db21ab4f89f00a05425711e17aaac767c46230aa"
+        }
+      },
+      {
+        "id": "migrate-report",
+        "demo": "migrate-report",
+        "variant": "jasperreports",
+        "file": "booking-summary.pdf",
+        "report": "booking-summary.report.json",
+        "files": [
+          "booking-summary.design.json"
+        ],
+        "source": "booking-summary.jrxml",
+        "sha256": "c2cad3a21ad778d11c956c37654ecefeedf5282732a91a69d42198f6fd4ce02c",
+        "bytes": 180573,
+        "pages": 1,
+        "thumbnail": "booking-summary.png",
+        "reportSha256": "75e03ac40ecc21be4451e7ed1c5f6df581038b2db756f0fa3af73567755e2e59",
+        "fileDigests": {
+          "booking-summary.design.json": "92f0184258804de5c0447dab8bec936d94f05b5bfce8af183bd50f694be71149"
+        },
+        "sourceSha256": "8d6c71e699fdec9619aa5b06f3c75c48002fe7bfdc4ef42aa11afe1ef07cf5b7"
+      },
+      {
+        "id": "import-pdf",
+        "demo": "import",
+        "variant": "invoice",
+        "file": "invoice.imported.pdf",
+        "report": "invoice.imported.report.json",
+        "files": [
+          "invoice.imported.design.json"
+        ],
+        "sha256": "e17857b711b6d6ff43299398b0c8abe9d72502e0cc8fbf5296fee907af925894",
+        "bytes": 183124,
+        "pages": 1,
+        "thumbnail": "invoice.imported.png",
+        "reportSha256": "3f474109f7d864a97612c1a831c7b40c8306f2097ed2a1596c1faed0f3e84544",
+        "fileDigests": {
+          "invoice.imported.design.json": "73e1c1cd61b70066f74a3191198f001af6be70b3fcf6eefe9687598400da7725"
+        }
+      },
+      {
+        "id": "designer-template",
+        "demo": "designer",
+        "variant": "invoice",
+        "file": "invoice-template.pdf",
+        "report": "invoice-template.report.json",
+        "files": [
+          "invoice-template.pvadp"
+        ],
+        "source": "invoice-template.design.json",
+        "sha256": "f970eccad51d7168fc558e805029a2d1813cde82c995b49f195b83658cc90e1f",
+        "bytes": 183071,
+        "pages": 1,
+        "thumbnail": "invoice-template.png",
+        "reportSha256": "fea9b09e40680d20e77faba5478f65b5f3a07988b87382f8547dc73b24425b7e",
+        "fileDigests": {
+          "invoice-template.pvadp": "8b6226955f600dca54ef49a5fff040f37000cedfca6ccf594deb929aa85448dd"
+        },
+        "sourceSha256": "7b365b6e42d17e18bd690b7221f51a24d7ca6359b43f79b823889cb2fe02da61"
+      }
+    ],
+    "mailMerge": {
+      "input": "c9de45924a0a7c875cc265aa47c80849d10319de9624610a2c3f7acf295480a7",
+      "program": "ae5aa5413050733515c53436c2afae89e9f8233a34f4dfc46b6005ad63ace644",
+      "letters": 10,
+      "excerpt": "var rows = Letters.Read(args[0]).ToList();\nforeach (var row in rows)\n{\n    var file = $\"letter-{row.Number:00}.pdf\";\n    Letters.Render(row, rows.Count, fonts).Save(Path.Combine(output, file), Letters.SaveOptions);\n    Console.WriteLine(file);\n}",
+      "sample": "letter-01.pdf",
+      "sampleSha256": "177162d70c38c6c8d53a5e066fbe10d636359ada9f516f6b1203259d2d7d43bd",
+      "thumbnail": "letter-01.png",
+      "codePackage": {
+        "file": "pvade-demo-mail-merge.zip",
+        "sha256": "ee98d5f8a887992a9d56d062d3276fb12c08df9dd4c85ca412c4bcb9c864c764"
+      }
     }
   }
 }

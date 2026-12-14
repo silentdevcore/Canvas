@@ -258,6 +258,20 @@ public sealed class ImageDocumentExporter : DocumentExporter
             canvas.Restore();
     }
 
+    /// <summary>Left edges of the columns plus the right edge (W18): the table's column widths scaled to the element
+    /// width, the same proportions the PDF uses; equal columns when no widths are given.</summary>
+    internal static float[] ColumnOffsets(double[]? widths, int cols, float x, float w)
+    {
+        var edges = new float[cols + 1];
+        var usable = widths is { Length: > 0 } && widths.Length >= cols && widths.Take(cols).All(v => v > 0 && double.IsFinite(v));
+        var total = usable ? widths!.Take(cols).Sum() : cols;
+        edges[0] = x;
+        for (var c = 0; c < cols; c++)
+            edges[c + 1] = edges[c] + (float)((usable ? widths![c] : 1d) / total * w);
+        edges[cols] = x + w;
+        return edges;
+    }
+
     private static void DrawTable(SKCanvas canvas, ElementDto el, float x, float y, float w, float h, float scale)
     {
         var s        = el.Style ?? [];
@@ -268,7 +282,7 @@ public sealed class ImageDocumentExporter : DocumentExporter
         var rows          = cellData.Length;
         var matrixHeaders = RdlMatrixHeaders(s);
         var visualRows    = rows + matrixHeaders.Count;
-        var cellW         = w / cols;
+        var columnX       = ColumnOffsets(el.ColumnWidths, cols, x, w);
         var cellH         = h / Math.Max(visualRows, 1);
         var bw            = (float)s.GetNum("borderWidth", 1);
         var bc            = ParseColor(s.GetStr("borderColor", "#000000"));
@@ -308,8 +322,9 @@ public sealed class ImageDocumentExporter : DocumentExporter
             var row = cellData[r] ?? [];
             for (int c = 0; c < cols; c++)
             {
-                var cx   = x + c * cellW;
-                var cy   = y + (r + matrixHeaders.Count) * cellH;
+                var cx    = columnX[c];
+                var cellW = columnX[c + 1] - cx;
+                var cy    = y + (r + matrixHeaders.Count) * cellH;
                 var cell = row.Length > c ? row[c] : "";
                 var isHdr = hasHdr && r == 0;
                 cellStyles.TryGetValue((r, c), out var cstyle);

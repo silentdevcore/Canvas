@@ -327,14 +327,12 @@
 .ts-card__action:focus-visible, .ts-path:focus-visible, .ts-dev a:focus-visible, .dm-back:focus-visible { outline: 3px solid var(--co-orange); outline-offset: 2px; }
 .dm-empty p { margin: 0 0 12px; }
 .dm-empty[hidden] { display: none; }
-.ts-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.ts-next li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #fff; border: 1px dashed #94a3b8; border-radius: 12px; }
-.ts-next strong { display: inline-flex; gap: 8px; align-items: center; color: var(--co-ink); font-size: 15px; }
-.ts-next strong .co-icon { color: var(--co-navy); }
-.ts-next span { color: var(--co-muted); font-size: 13px; line-height: 1.45; }
 .ts-dev { display: flex; flex-wrap: wrap; gap: 32px; padding: 32px; color: #fff; background: var(--co-navy); border-radius: 18px; }
 .ts-dev__text { display: flex; flex: 1 1 360px; flex-direction: column; gap: 12px; }
 .ts-dev h2 { margin: 0; color: #fff; font-size: 26px; }
+.ts-dev h3 { margin: 0; color: #fff; font-size: 20px; }
+.ts-dev--merge { margin-top: 16px; }
+.ts-dev .tw-code { max-height: 260px; }
 .ts-dev p:not(.ts-kicker) { margin: 0; color: #dbe4ee; font-size: 15px; line-height: 1.55; }
 .ts-dev .co-actions { align-items: center; }
 .ts-dev .co-button--primary { display: inline-flex; gap: 8px; align-items: center; color: var(--co-navy); background: var(--co-orange); border-color: var(--co-orange); }
@@ -385,3 +383,33 @@
 /* Redaction regions drawn over the original page; not part of the PDF. */
 .tw-pdf-outline { position: absolute; z-index: 3; box-sizing: border-box; border: 2px dashed #c2410c; background: rgb(255 237 213 / .35); pointer-events: none; }
 .tw-source-image { display: block; max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; }
+
+/* Wave 3 (checklists/Try-PVADE-Alle-Produktbereiche.md, E5-2): sheet, code before/after, import boxes, Designer handoff. */
+.tw-custom-stage { gap: 12px; min-width: 0; }
+.tw-stage-image { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; }
+.tw-sheet { max-width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+.tw-sheet table { border-collapse: collapse; min-width: 100%; font-size: 13px; }
+.tw-sheet th { padding: 4px 6px; color: #475569; background: #eef2f7; border: 1px solid #e2e8f0; font-weight: 600; }
+.tw-sheet td { padding: 6px 7px; border: 1px solid #e2e8f0; white-space: nowrap; }
+.tw-sheet tr:first-child + tr td, .tw-sheet tr:last-child td { font-weight: 700; }
+.tw-sheet__number { text-align: right; font-variant-numeric: tabular-nums; }
+.tw-sheet__formula { background: #fff7ed; }
+.tw-sheet__formula code { color: #1e3a8a; font-size: 11px; letter-spacing: -.02em; }
+.tw-compare { display: grid; gap: 14px; }
+.tw-compare figure, .tw-side figure { display: grid; gap: 8px; margin: 0; min-width: 0; }
+.tw-compare figcaption, .tw-side figcaption { font-size: 13px; font-weight: 600; color: #334155; }
+.tw-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tw-side img { display: block; width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; }
+.tw-boxes { position: relative; }
+.tw-box { position: absolute; box-sizing: border-box; pointer-events: none; }
+.tw-legend .tw-box { position: static; display: inline-block; width: 14px; height: 10px; }
+.tw-box--text, .tw-pdf-outline--text { border: 1px solid #c2410c; background: rgb(194 65 12 / .08); }
+.tw-box--shape, .tw-pdf-outline--shape { border: 1px solid #2563eb; background: rgb(37 99 235 / .08); }
+.tw-pdf-outline--text, .tw-pdf-outline--shape { border-style: solid; border-width: 1px; }
+.tw-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: #334155; }
+.tw-legend li { display: flex; gap: 8px; align-items: center; }
+.tw-flow { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: #334155; }
+.tw-flow li { display: flex; gap: 10px; align-items: flex-start; }
+.tw-flow li > svg { flex-shrink: 0; margin-top: 2px; color: var(--co-navy); }
+.tw-flow b { display: block; color: #0f172a; }
+.tw-actions { display: flex; flex-wrap: wrap; gap: 8px; }

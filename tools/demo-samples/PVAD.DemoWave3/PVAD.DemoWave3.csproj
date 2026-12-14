@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build-only helper for the Try PVADE site (wave 3); not part of any code package. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NoWarn>$(NoWarn);PVAD0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Infrastructure/PVAD.Infrastructure.Spreadsheet/PVAD.Infrastructure.Spreadsheet.csproj" />
+    <ProjectReference Include="../../../src/Infrastructure/PVAD.Infrastructure.Converters/PVAD.Infrastructure.Converters.csproj" />
+    <ProjectReference Include="../../../src/Importing/PVAD.FileImporter/PVAD.FileImporter.csproj" />
+    <ProjectReference Include="../../../src/Migrations/PDF/PVAD.Migration.Pdf.Code.IText7/PVAD.Migration.Pdf.Code.IText7.csproj" />
+    <ProjectReference Include="../../../src/Migrations/Spreadsheet/PVAD.Migration.Spreadsheet.Code.Aspose/PVAD.Migration.Spreadsheet.Code.Aspose.csproj" />
+    <ProjectReference Include="../../../src/Migrations/Report/PVAD.Migration.Report.Designer.JasperReports/PVAD.Migration.Report.Designer.JasperReports.csproj" />
+    <ProjectReference Include="../../../PVAD.WebApi/PVAD.WebApi.csproj" />
+    <Content Include="../../../assets/fonts/liberation/*.ttf" Link="fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

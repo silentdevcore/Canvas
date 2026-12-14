@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.0",
+  "id": "budget",
+  "name": "Quarterly budget",
+  "sheets": [
+    {
+      "id": "budget-sheet-1",
+      "name": "Budget",
+      "rowCount": 100,
+      "colCount": 26,
+      "columns": [
+        {
+          "index": 0,
+          "width": 12,
+          "hidden": false,
+          "outlineLevel": 0
+        }
+      ],
+      "rows": [],
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "text",
+          "value": "Item",
+          "style": {
+            "row": 0,
+            "col": 0,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "text",
+          "value": "Q1",
+          "style": {
+            "row": 0,
+            "col": 1,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "type": "text",
+          "value": "Q2",
+          "style": {
+            "row": 0,
+            "col": 2,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "type": "text",
+          "value": "Q3",
+          "style": {
+            "row": 0,
+            "col": 3,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "type": "text",
+          "value": "Q4",
+          "style": {
+            "row": 0,
+            "col": 4,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "type": "text",
+          "value": "Total",
+          "style": {
+            "row": 0,
+            "col": 5,
+            "bold": true
+          }
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "type": "text",
+          "value": "Venue"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "type": "number",
+          "value": 1200,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "type": "number",
+          "value": 900,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "type": "number",
+          "value": 1500,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "type": "number",
+          "value": 800,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "type": "formula",
+          "value": 4400,
+          "formula": "=SUM(B2:E2)",
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "type": "text",
+          "value": "Catering"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "type": "number",
+          "value": 640,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "type": "number",
+          "value": 720,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "type": "number",
+          "value": 580,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "type": "number",
+          "value": 910,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "type": "formula",
+          "value": 2850,
+          "formula": "=SUM(B3:E3)",
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "type": "text",
+          "value": "Travel"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "type": "number",
+          "value": 300,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "type": "number",
+          "value": 450,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "type": "number",
+          "value": 380,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "type": "number",
+          "value": 520,
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "type": "formula",
+          "value": 1650,
+          "formula": "=SUM(B4:E4)",
+          "numberFormat": "#,##0"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "type": "text",
+          "value": "Total",
+          "style": {
+            "row": 4,
+            "col": 0,
+            "bold": true
+          }
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "type": "formula",
+          "value": 2140,
+          "formula": "=SUM(B2:B4)",
+          "numberFormat": "#,##0",
+          "style": {
+            "row": 4,
+            "col": 1,
+            "bold": true
+          }
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "type": "formula",
+          "value": 2070,
+          "formula": "=SUM(C2:C4)",
+          "numberFormat": "#,##0",
+          "style": {
+            "row": 4,
+            "col": 2,
+            "bold": true
+          }
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "type": "formula",
+          "value": 2460,
+          "formula": "=SUM(D2:D4)",
+          "numberFormat": "#,##0",
+          "style": {
+            "row": 4,
+            "col": 3,
+            "bold": true
+          }
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "type": "formula",
+          "value": 2230,
+          "formula": "=SUM(E2:E4)",
+          "numberFormat": "#,##0",
+          "style": {
+            "row": 4,
+            "col": 4,
+            "bold": true
+          }
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "type": "formula",
+          "value": 8900,
+          "formula": "=SUM(F2:F4)",
+          "numberFormat": "#,##0",
+          "style": {
+            "row": 4,
+            "col": 5,
+            "bold": true
+          }
+        }
+      ],
+      "merges": [],
+      "frozenRows": 0,
+      "frozenCols": 0,
+      "conditionalFormats": [],
+      "dataValidations": [],
+      "images": []
+    }
+  ],
+  "definedNames": []
+}

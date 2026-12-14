@@ -8,15 +8,15 @@ import { escapeHtml as e, samplePath } from './invoiceModel.js';
 import { countMatches } from './pdfStage.js';
 import { createTaskWorkspace, labelBadge, reportRow, tasksPackage } from './taskWorkspace.js';
 
-const download = (file, label, primary = false, progress = 'download') =>
+export const download = (file, label, primary = false, progress = 'download') =>
   `<a class="co-button ${primary ? 'co-button--primary' : 'co-button--outline'} co-button--small" href="${samplePath}${file}" download data-progress="${progress}">${icon('download', 16)} ${e(label)}</a>`;
 const packageLink = `<a class="co-button co-button--outline co-button--small" href="${tasksPackage}" download data-progress="download">${icon('package', 16)} Code package</a>`;
-const docLink = (text) => `<a class="tw-doc-link" href="${siteLinks.documentation}">${icon('book', 15)} ${e(text)}</a>`;
+export const docLink = (text) => `<a class="tw-doc-link" href="${siteLinks.documentation}">${icon('book', 15)} ${e(text)}</a>`;
 const status = (value) => ({ Valid: 'ok', Invalid: 'bad', Indeterminate: 'warn', NotApplicable: 'info' }[value] ?? 'info');
 const statusText = { Valid: 'Valid', Invalid: 'Invalid', Indeterminate: 'Indeterminate', NotApplicable: 'Not applicable' };
 
 /** A text file shown in a code block once it has loaded (Data tabs). */
-function fileBlock(name) {
+export function fileBlock(name) {
   const id = `tw-file-${name.replace(/[^a-z0-9]/gi, '-')}`;
   fetch(`${samplePath}${name}`).then((response) => (response.ok ? response.text() : Promise.reject()))
     .then((text) => { const host = document.getElementById(id); if (host) host.outerHTML = codeBlock(text); })
@@ -24,7 +24,7 @@ function fileBlock(name) {
   return `<div id="${id}"><p class="tw-muted" role="status">Loading ${e(name)}…</p></div>`;
 }
 
-const diagnostics = (items = []) => items.length
+export const diagnostics = (items = []) => items.length
   ? `<details class="tw-report__more"><summary>PVADE messages (${items.length})</summary><ul>${items.map((item) => `<li><code>${e(item.code)}</code> ${e(item.message)}</li>`).join('')}</ul></details>`
   : '';
 

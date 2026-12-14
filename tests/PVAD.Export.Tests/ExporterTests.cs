@@ -1186,6 +1186,42 @@ public class ExporterTests
         Assert.False(baseline.AsSpan().SequenceEqual(withStyles));
     }
 
+    // W18: the image uses the table's column widths, like the PDF, instead of equal columns.
+    [Fact]
+    public void Png_Export_Table_UsesColumnWidths()
+    {
+        var design = new DesignExportDto
+        {
+            Id = "widths", Name = "Widths",
+            Pages =
+            [
+                new PageDto
+                {
+                    Id = "p1",
+                    Elements =
+                    [
+                        new ElementDto
+                        {
+                            Id = "t", Type = "table", X = 20, Y = 20, Width = 400, Height = 40,
+                            CellData = [["", ""]], ColumnWidths = [300, 100],
+                            Style = new() { ["borderWidth"] = 1, ["borderColor"] = "#ff0000" },
+                        },
+                    ],
+                },
+            ],
+        };
+        using var bitmap = SkiaSharp.SKBitmap.Decode(new ImageDocumentExporter().Export(design));
+        var scale = bitmap.Width / 595f;
+        var row = (int)(40 * scale);
+        var red = Enumerable.Range(0, bitmap.Width).Where(px => { var c = bitmap.GetPixel(px, row); return c.Red > 200 && c.Green < 80 && c.Blue < 80; }).ToList();
+        Assert.NotEmpty(red);
+        var left = red.Min() / scale;
+        var right = red.Max() / scale;
+        var inner = red.Where(px => px / scale > left + 5 && px / scale < right - 5).Select(px => px / scale).ToList();
+        Assert.NotEmpty(inner);
+        Assert.InRange(inner.Average(), 315f, 325f); // 20 + 300; equal columns would put it at 220
+    }
+
     [Fact]
     public void NativePdf_Export_WithRdlMatrixHeaders_ProducesValidPdf()
     {
