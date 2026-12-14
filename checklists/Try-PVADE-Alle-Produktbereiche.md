@@ -346,5 +346,18 @@ Entscheidung (2026-12-14: „ja, Freigabe für W18 wie empfohlen, W19 als eigene
   - Release-Fragment `spreadsheet-render-number-formats`.
   - Demo: Preisliste mit MwSt. (zweite Arbeitsmappe, 330.22 / 2,068.22), Budget mit Tausendertrennern, Bericht und Grenzen
     angepasst; e2e Welle 3 32/32; `--check` 30 Dateien.
-- [ ] **W19** als eigene Aufgabe: Seitenumbruch mit wiederholter Kopfzeile im Umsetzer; danach die lange Liste als dritte
-  Arbeitsmappe (E5-2-2) ergänzen.
+- [x] **W19** als eigene Aufgabe („ja, mach weiter mit W19“, 2026-12-14), umgesetzt und lokal committet nach Auftrag
+  („ja, Zip ist ok, committe W19 mit der langen Liste“; kein Push):
+  - `SpreadsheetToDesignConverter`: Blätter länger als eine A4-Seite (36 Zeilen à 22 pt) gehen auf weiteren Seiten weiter,
+    eine Tabelle je Seite; Titelzeilen (eingefrorene Zeilen, sonst bei Gitternetz die Kopfzeile) wiederholen sich; manuelle
+    Zeilenumbrüche (`RowPageBreaks`, Umbruch nach der Zeile) werden beachtet; Zellstile werden je Seite umadressiert.
+    Einseitige Blätter bleiben unverändert (gleiche IDs und Ausgabe).
+  - Folge (vom Nutzer bestätigt: „Zip ist ok“): `png`/`jpeg` über `/api/spreadsheet/render` liefern bei mehrseitigen Blättern ein Zip mit einem Bild je Seite
+    (bestehendes Verhalten für mehrseitige Dokumente); vorher ein abgeschnittenes Einzelbild. Im Controller-Kommentar und im
+    Release-Fragment `spreadsheet-render-long-sheets` genannt.
+  - Nicht enthalten: Querformat/Papiergröße aus `PageSetup`, Aufteilen breiter Blätter auf Seiten.
+  - Tests: drei neue Umsetzer-Tests (120 Zeilen → 4 Seiten mit Kopfzeile und allen Zeilen, PDF-Seitenzahl, manuelle Umbrüche,
+    eingefrorene Zeilen). Spreadsheet 15/15, API-Spreadsheet 17/17, Export 240/241 (bekannter Word-Fehler).
+  - Demo: dritte Arbeitsmappe „Long order list“ (120 Zeilen, 4 PDF-Seiten, Summe 6,327.00); Blatt zeigt die ersten 30 Zeilen
+    mit Hinweis, Bild Seite 1; Bericht nennt Zeilen und Seiten. `--check` 31 Dateien, Demo-Tests 43/43, e2e 74/74
+    (2 nur Telefon übersprungen), `pvad-docs check` 174/174.

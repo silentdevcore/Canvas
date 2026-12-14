@@ -69,6 +69,8 @@ export const wave3Samples = [
     files: ['budget.xlsx', 'budget.image.png', 'budget.workbook.json'] },
   { id: 'spreadsheet-price-list', demo: 'spreadsheet', variant: 'price-list', file: 'price-list.pdf', report: 'price-list.report.json',
     files: ['price-list.xlsx', 'price-list.image.png', 'price-list.workbook.json'] },
+  { id: 'spreadsheet-order-lines', demo: 'spreadsheet', variant: 'order-lines', file: 'order-lines.pdf', report: 'order-lines.report.json',
+    files: ['order-lines.xlsx', 'order-lines.image.png', 'order-lines.workbook.json'] },
   { id: 'migrate-itext7', demo: 'migrate-code', variant: 'itext7', file: 'itext7.after.cs', report: 'itext7.migration.json', files: ['itext7.before.cs'] },
   { id: 'migrate-aspose-cells', demo: 'migrate-code', variant: 'aspose-cells', file: 'aspose-cells.after.cs', report: 'aspose-cells.migration.json', files: ['aspose-cells.before.cs'] },
   { id: 'migrate-report', demo: 'migrate-report', variant: 'jasperreports', file: 'booking-summary.pdf', report: 'booking-summary.report.json',

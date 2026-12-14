@@ -123,7 +123,8 @@ public class SpreadsheetController : ControllerBase
     }
 
     /// <summary>Renders a worksheet to a document: <c>pdf</c> (PVAD.Pdf), or <c>html</c>/<c>png</c>/<c>jpeg</c>
-    /// via the standard exporters. The sheet is mapped to a gridlined table.</summary>
+    /// via the standard exporters. The sheet is mapped to a gridlined table; a sheet longer than one A4 page continues on
+    /// further pages with the header row repeated, so <c>png</c>/<c>jpeg</c> then return a zip with one image per page.</summary>
     [HttpPost("render")]
     [ProducesResponseType(200)]
     [ProducesResponseType(400)]

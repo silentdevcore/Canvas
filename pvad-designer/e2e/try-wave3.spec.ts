@@ -68,6 +68,18 @@ test('spreadsheet: the price list shows two decimals and thousands separators (W
   await noOverflow(page);
 });
 
+test('spreadsheet: the long order list runs over four PDF pages with the header on each (W19)', async ({ page }) => {
+  await open(page, '#try/spreadsheet?o=order-lines');
+  await show(page, 'Result');
+  await expect(page.getByText('Rows 1–30 of 122. The PDF shows every row.')).toBeVisible();
+  await expect(report(page)).toContainText('122 rows on 4 PDF pages');
+  await expect(report(page)).toContainText('Amount 6,327.00');
+  await view(page, 'PDF');
+  await pdfReady(page);
+  await expect.poll(() => page.locator('.pdfViewer .page').count()).toBe(4);
+  await noOverflow(page);
+});
+
 test('code migration: label, before/after views, warnings first and the Aspose.Cells example (E5-2-4)', async ({ page, request }) => {
   await open(page, '#try/migrate-code');
   await show(page, 'Result');

@@ -60,6 +60,17 @@ test('the spreadsheet report holds the totals the page shows, and the sheet can 
   assert.match(renderSheet(report, false), />8,900</);
 });
 
+test('the long order list runs over four PDF pages with every line and the total (W19)', () => {
+  const report = json('order-lines.report.json');
+  assert.equal(report.rows, 122);
+  assert.equal(report.pages, 4);
+  assert.deepEqual(report.totals.at(-1), { cell: 'D122', formula: '=SUM(D2:D121)', value: '6,327.00' });
+  assert.equal(report.grid.length, 30);
+  assert.match(renderSheet(report, false), /Rows 1–30 of 122\. The PDF shows every row\./);
+  assert.match(renderSheet(report, false), /<table data-partial>/);
+  assert.doesNotMatch(renderSheet(json('budget.report.json'), false), /data-partial|Rows 1–/);
+});
+
 test('the price list shows two decimals and thousands separators in sheet, PDF and image (W18)', () => {
   const report = json('price-list.report.json');
   const last = report.grid[report.rows - 1];

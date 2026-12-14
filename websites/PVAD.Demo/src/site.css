@@ -391,7 +391,7 @@
 .tw-sheet table { border-collapse: collapse; min-width: 100%; font-size: 13px; }
 .tw-sheet th { padding: 4px 6px; color: #475569; background: #eef2f7; border: 1px solid #e2e8f0; font-weight: 600; }
 .tw-sheet td { padding: 6px 7px; border: 1px solid #e2e8f0; white-space: nowrap; }
-.tw-sheet tr:first-child + tr td, .tw-sheet tr:last-child td { font-weight: 700; }
+.tw-sheet tr:first-child + tr td, .tw-sheet table:not([data-partial]) tr:last-child td { font-weight: 700; }
 .tw-sheet__number { text-align: right; font-variant-numeric: tabular-nums; }
 .tw-sheet__formula { background: #fff7ed; }
 .tw-sheet__formula code { color: #1e3a8a; font-size: 11px; letter-spacing: -.02em; }

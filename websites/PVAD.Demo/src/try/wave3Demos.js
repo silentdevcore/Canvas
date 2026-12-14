@@ -27,8 +27,9 @@ export function renderSheet(report, formulas = showFormulas) {
   }).join('')}</tr>`).join('');
   return `
     <div class="tw-sheet" tabindex="0" role="region" aria-label="Sheet ${e(report.sheet)}">
-      <table><caption class="dm-visually-hidden">${e(report.name)}, sheet ${e(report.sheet)}${formulas ? ', formulas shown' : ''}</caption>${head}${rows}</table>
+      <table${report.rows > report.grid.length ? ' data-partial' : ''}><caption class="dm-visually-hidden">${e(report.name)}, sheet ${e(report.sheet)}${formulas ? ', formulas shown' : ''}</caption>${head}${rows}</table>
     </div>
+    ${report.rows > report.grid.length ? `<p class="tw-muted">Rows 1–${report.grid.length} of ${report.rows}. The PDF shows every row.</p>` : ''}
     <p class="tw-muted">Shaded cells hold formulas. ${formulas ? 'Switch off “Show formulas” to see the calculated values.' : 'Switch on “Show formulas” to see how they are calculated.'}</p>`;
 }
 
@@ -39,6 +40,7 @@ export const spreadsheetDemo = createTaskWorkspace({
   options: [
     { value: 'budget', label: 'Quarterly budget', text: 'Four quarters with row and column totals, thousands separators', file: 'budget.pdf', report: 'budget.report.json', excerpt: 'budget', name: 'Quarterly budget' },
     { value: 'price-list', label: 'Price list with VAT', text: 'Net, 19 % VAT and gross with two decimals', file: 'price-list.pdf', report: 'price-list.report.json', excerpt: 'pricelist', name: 'Price list with VAT' },
+    { value: 'order-lines', label: 'Long order list', text: '120 lines over several PDF pages, header on every page', file: 'order-lines.pdf', report: 'order-lines.report.json', excerpt: 'orderlines', name: 'Long order list' },
   ],
   viewToggle: { label: 'Show', options: [['sheet', 'Sheet'], ['pdf', 'PDF'], ['image', 'Image']] },
   customStage: (state) => state.view !== 'pdf',
@@ -62,13 +64,15 @@ export const spreadsheetDemo = createTaskWorkspace({
     }, { signal });
   },
   renderReport: (report) => {
-    const last = report.grid[report.rows - 1] ?? [];
-    const totals = report.grid[0].map((title, col) => [title.text, last[col]]).filter(([, cell]) => cell?.formula);
+    const totals = report.totals.filter((item) => item.cell.slice(1) === String(report.rows))
+      .map((item) => [report.grid[0][item.cell.charCodeAt(0) - 65]?.text ?? item.cell, item.value]);
+    const format = report.grid.flat().find((cell) => cell.format)?.format ?? '';
     return `
       <ul class="tw-report__list">
-        ${reportRow('ok', `${report.formulas} formulas calculated`, `${totals.map(([title, cell]) => `${e(title)} ${e(cell.text)}`).join(' · ')}.`)}
+        ${reportRow('ok', `${report.formulas} formulas calculated`, `${totals.map(([title, value]) => `${e(title)} ${e(value)}`).join(' · ')}.`)}
         ${reportRow('ok', 'XLSX keeps the calculated values', 'Programs that do not recalculate on opening show the same totals.')}
-        ${reportRow('ok', 'Number formats applied', `Sheet, PDF and image show <code>${e(last.find((cell) => cell.format)?.format ?? '')}</code> the same way.`)}
+        ${reportRow('ok', 'Number formats applied', `Sheet, PDF and image show <code>${e(format)}</code> the same way.`)}
+        ${report.pages > 1 ? reportRow('ok', `${report.rows} rows on ${report.pages} PDF pages`, 'The header row repeats on every page; the image shows page 1.') : ''}
       </ul>`;
   },
   code: (option, manifest) => {
@@ -86,8 +90,9 @@ export const spreadsheetDemo = createTaskWorkspace({
   data: (option) => `<p class="tw-muted">The workbook as Workbook JSON, the format the PVADE spreadsheet API reads and writes.</p>${fileBlock(`${option.value}.workbook.json`)}`,
   limits: [
     'PDF and image apply simple number formats (decimals, thousands separators, percent); dates and other formats show the plain value.',
-    'A sheet longer than one page is cut off in the PDF; these examples fit one page.',
-    'Two prepared workbooks; nothing is calculated in your browser and there is no upload.',
+    'A long sheet continues on further A4 portrait pages with the header row repeated; wide sheets are not split across pages.',
+    'The image shows the first page. The sheet on this page shows the first 30 rows.',
+    'Three prepared workbooks; nothing is calculated in your browser and there is no upload.',
   ],
   sampleText: () => 'Made with PVADE when this site was built: XLSX, PDF, image and Workbook JSON from the same workbook.',
   downloads: (option) => `${download(`${option.value}.xlsx`, 'Download XLSX', true)}${download(option.file, 'PDF')}${download(`${option.value}.image.png`, 'Image')}${download(`${option.value}.workbook.json`, 'Workbook JSON')}`,

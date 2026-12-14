@@ -340,10 +340,11 @@
       "invoice-template.design.json": "7b365b6e42d17e18bd690b7221f51a24d7ca6359b43f79b823889cb2fe02da61",
       "order-confirmation.itext7.cs": "9d9536d55dd8eaf59cbb78d3df3b91cd002d7d925ce4e9dd4cd3e7f91076b4a2"
     },
-    "program": "83cb7dd1f4ac644210942b27b9768e07b40538c13aa92bb0cc015cc4d494a85e",
+    "program": "cad072c1534f5ae78e4667d4717f35cb2613c6cdf65c1f3953c68319c318bafd",
     "excerpts": {
       "budget": "public static PvadWorkbook Budget()\n{\n    var workbook = new PvadWorkbook(\"Quarterly budget\");\n    var sheet = workbook.AddSheet(\"Budget\");\n    sheet.Column(0).Width(12);\n    Header(sheet, \"Item\", \"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Total\");\n    const string amount = \"#,##0\";\n    (string Item, int[] Amounts)[] rows = [(\"Venue\", [1200, 900, 1500, 800]), (\"Catering\", [640, 720, 580, 910]), (\"Travel\", [300, 450, 380, 520])];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        for (var col = 0; col < 4; col++) sheet.Cell(row + 1, col + 1).Value(rows[row].Amounts[col]).NumberFormat(amount);\n        sheet.Cell(row + 1, 5).Formula($\"=SUM(B{row + 2}:E{row + 2})\").NumberFormat(amount);\n    }\n    sheet.Cell(4, 0).Value(\"Total\").Style(style => style.Bold());\n    for (var col = 1; col <= 5; col++)\n        sheet.Cell(4, col).Formula($\"=SUM({Column(col)}2:{Column(col)}4)\").NumberFormat(amount).Style(style => style.Bold());\n    return workbook;\n}",
-      "pricelist": "public static PvadWorkbook PriceList()\n{\n    var workbook = new PvadWorkbook(\"Price list with VAT\");\n    var sheet = workbook.AddSheet(\"Prices\");\n    sheet.Column(0).Width(20);\n    sheet.Column(1).Width(6);\n    for (var col = 2; col <= 5; col++) sheet.Column(col).Width(10);\n    Header(sheet, \"Item\", \"Qty\", \"Unit price\", \"Net\", \"VAT 19 %\", \"Gross\");\n    (string Item, int Quantity, double Price)[] rows = [(\"Conference room\", 1, 840), (\"Catering package\", 24, 19), (\"Service and setup\", 1, 180),\n        (\"Projector\", 2, 65), (\"Name badges\", 40, 1.5), (\"Parking\", 6, 12)];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        var at = row + 2;\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        sheet.Cell(row + 1, 1).Value(rows[row].Quantity);\n        sheet.Cell(row + 1, 2).Value(rows[row].Price).NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 3).Formula($\"=B{at}*C{at}\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 4).Formula($\"=ROUND(D{at}*0.19,2)\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 5).Formula($\"=D{at}+E{at}\").NumberFormat(\"#,##0.00\");\n    }\n    var total = rows.Length + 1;\n    sheet.Cell(total, 0).Value(\"Total\").Style(style => style.Bold());\n    foreach (var col in new[] { 3, 4, 5 })\n        sheet.Cell(total, col).Formula($\"=SUM({Column(col)}2:{Column(col)}{total})\").NumberFormat(\"#,##0.00\").Style(style => style.Bold());\n    return workbook;\n}"
+      "pricelist": "public static PvadWorkbook PriceList()\n{\n    var workbook = new PvadWorkbook(\"Price list with VAT\");\n    var sheet = workbook.AddSheet(\"Prices\");\n    sheet.Column(0).Width(20);\n    sheet.Column(1).Width(6);\n    for (var col = 2; col <= 5; col++) sheet.Column(col).Width(10);\n    Header(sheet, \"Item\", \"Qty\", \"Unit price\", \"Net\", \"VAT 19 %\", \"Gross\");\n    (string Item, int Quantity, double Price)[] rows = [(\"Conference room\", 1, 840), (\"Catering package\", 24, 19), (\"Service and setup\", 1, 180),\n        (\"Projector\", 2, 65), (\"Name badges\", 40, 1.5), (\"Parking\", 6, 12)];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        var at = row + 2;\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        sheet.Cell(row + 1, 1).Value(rows[row].Quantity);\n        sheet.Cell(row + 1, 2).Value(rows[row].Price).NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 3).Formula($\"=B{at}*C{at}\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 4).Formula($\"=ROUND(D{at}*0.19,2)\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 5).Formula($\"=D{at}+E{at}\").NumberFormat(\"#,##0.00\");\n    }\n    var total = rows.Length + 1;\n    sheet.Cell(total, 0).Value(\"Total\").Style(style => style.Bold());\n    foreach (var col in new[] { 3, 4, 5 })\n        sheet.Cell(total, col).Formula($\"=SUM({Column(col)}2:{Column(col)}{total})\").NumberFormat(\"#,##0.00\").Style(style => style.Bold());\n    return workbook;\n}",
+      "orderlines": "public static PvadWorkbook OrderLines()\n{\n    var workbook = new PvadWorkbook(\"Order lines\");\n    var sheet = workbook.AddSheet(\"Lines\");\n    sheet.Column(0).Width(10);\n    sheet.Column(1).Width(8);\n    sheet.Column(2).Width(10);\n    sheet.Column(3).Width(12);\n    Header(sheet, \"Item\", \"Qty\", \"Unit price\", \"Amount\");\n    const int lines = 120;\n    for (var line = 1; line <= lines; line++)\n    {\n        var at = line + 1;\n        sheet.Cell(line, 0).Value($\"A-{line:000}\");\n        sheet.Cell(line, 1).Value(line % 7 + 1);\n        sheet.Cell(line, 2).Value(4.5 + line % 9 * 2.25).NumberFormat(\"#,##0.00\");\n        sheet.Cell(line, 3).Formula($\"=B{at}*C{at}\").NumberFormat(\"#,##0.00\");\n    }\n    sheet.Cell(lines + 1, 0).Value(\"Total\").Style(style => style.Bold());\n    sheet.Cell(lines + 1, 3).Formula($\"=SUM(D2:D{lines + 1})\").NumberFormat(\"#,##0.00\").Style(style => style.Bold());\n    return workbook;\n}"
     },
     "samples": [
       {
@@ -361,7 +362,7 @@
         "bytes": 181633,
         "pages": 1,
         "thumbnail": "budget.png",
-        "reportSha256": "7a09005d756c85ddf46fc2d4d9cbe384235f88df5b62c9206b97943c000c1a41",
+        "reportSha256": "ce443078733e4c8ed80ac07e2d5d1f755aa1ef7ab7539a1546fa47fb051358bd",
         "fileDigests": {
           "budget.xlsx": "946ae6c9db43c5197a9d8732a0136c827b3568591789ac4fad2d951ff4dbd2c4",
           "budget.image.png": "c722245c92245cab62099dbb692bfa751354a64358a40cd3cfaf8ccd7c548c81",
@@ -383,11 +384,33 @@
         "bytes": 182652,
         "pages": 1,
         "thumbnail": "price-list.png",
-        "reportSha256": "9aec2a57386df603e2fed54c1d09147d8abab4b678bb874081e35a162d6db53f",
+        "reportSha256": "31696e7141da3445f53e55817bdb9433cc0125902fc175b8ee04a4446f8e6146",
         "fileDigests": {
           "price-list.xlsx": "28c888b6fa9195f7bcfeddec01ec33f95fcdb004ba7734c95e4c89da0f2fb5c7",
           "price-list.image.png": "c5408fc6ab604678569c91d5e463503ea6a16fbf9b64cf41dd24fdc696cf7102",
           "price-list.workbook.json": "9cf363f8529936835fb06c65948a2b4c8d8ff497e06e04f4bf5923359363cd2e"
+        }
+      },
+      {
+        "id": "spreadsheet-order-lines",
+        "demo": "spreadsheet",
+        "variant": "order-lines",
+        "file": "order-lines.pdf",
+        "report": "order-lines.report.json",
+        "files": [
+          "order-lines.xlsx",
+          "order-lines.image.png",
+          "order-lines.workbook.json"
+        ],
+        "sha256": "300c8951d1553628e7df56ebebef73fa070190f345959b84262894212001870e",
+        "bytes": 191379,
+        "pages": 4,
+        "thumbnail": "order-lines.png",
+        "reportSha256": "01fdf154c14808fc5c278840816d7632acdb96b2c8f0bcc2553c022ec69f3b88",
+        "fileDigests": {
+          "order-lines.xlsx": "020a5a167529ddf03678c9e8ca15265393469c103178e6cc56ac8eabff1fc25c",
+          "order-lines.image.png": "a350fabf0fa5c6e2fd2d69283c6ca38730128eb16558169002e94c6cf7c8d259",
+          "order-lines.workbook.json": "47116ca24bf94ea6f63c02e8096da6ae334c389ac42556dc74f9d9ed28821d41"
         }
       },
       {

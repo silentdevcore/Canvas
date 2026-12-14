@@ -62,10 +62,9 @@ byte[] Pdf(DesignExportDto source, string title)
 object Diagnostic(string id, object severity, string message) => new { id, severity = severity.ToString(), message };
 
 // 1 Spreadsheets (W6, E5-2-2, E5-2-3): build, calculate, write XLSX with stored results, PDF, image and Workbook JSON.
-// Number formats show in the PDF and the image since W18. Left out under E5-2-2 until finding W19 is fixed: a long
-// list (the PDF keeps only the rows that fit the first page).
+// Number formats show in the PDF and the image since W18; a long sheet continues on further pages since W19.
 UseLicense("integrated");
-foreach (var (id, workbook) in new[] { ("budget", Workbooks.Budget()), ("price-list", Workbooks.PriceList()) })
+foreach (var (id, workbook) in new[] { ("budget", Workbooks.Budget()), ("price-list", Workbooks.PriceList()), ("order-lines", Workbooks.OrderLines()) })
 {
     // Fixed ids instead of random ones, so the files are the same on every run.
     workbook.ToWorkbook().Id = id;
@@ -75,14 +74,16 @@ foreach (var (id, workbook) in new[] { ("budget", Workbooks.Budget()), ("price-l
     var page = new SpreadsheetToDesignConverter().Convert(calculated, 0, gridlines: true);
     var pdf = Pdf(page, workbook.Name);
     Save($"{id}.pdf", pdf);
-    Save($"{id}.image.png", new ImageDocumentExporter().Export(page));
+    // The image shows the first page (more pages would make a zip of images).
+    Save($"{id}.image.png", new ImageDocumentExporter().Export(new DesignExportDto { Id = page.Id, Name = page.Name, Pages = [page.Pages[0]], PageSettings = page.PageSettings }));
     Json($"{id}.workbook.json", workbook.ToWorkbook(), design);
     var sheet = calculated.Sheets[0];
     var cells = sheet.Cells.ToDictionary(cell => (cell.Row, cell.Col));
     var rows = sheet.Cells.Max(cell => cell.Row) + 1;
     var cols = sheet.Cells.Max(cell => cell.Col) + 1;
     // The text the PDF and the image show for a cell, number format applied (W18).
-    var shown = page.Pages[0].Elements[0].CellData!;
+    // Later pages repeat the header row (W19); skip it to get each sheet row once.
+    var shown = page.Pages.SelectMany((p, index) => p.Elements[0].CellData!.Skip(index == 0 ? 0 : 1)).ToArray();
     string Shown(CellDto? cell) => cell is null ? "" : shown[cell.Row][cell.Col];
     Json($"{id}.report.json", new
     {
@@ -90,6 +91,7 @@ foreach (var (id, workbook) in new[] { ("budget", Workbooks.Budget()), ("price-l
         sheet = sheet.Name,
         rows,
         columns = cols,
+        pages = page.Pages.Count,
         formulas = sheet.Cells.Count(cell => cell.Formula is not null),
         // The first 30 rows as the website shows them: the calculated value and the formula of each cell.
         grid = Enumerable.Range(0, Math.Min(rows, 30)).Select(row => Enumerable.Range(0, cols).Select(col =>
@@ -231,6 +233,31 @@ static class Workbooks
         sheet.Cell(total, 0).Value("Total").Style(style => style.Bold());
         foreach (var col in new[] { 3, 4, 5 })
             sheet.Cell(total, col).Formula($"=SUM({Column(col)}2:{Column(col)}{total})").NumberFormat("#,##0.00").Style(style => style.Bold());
+        return workbook;
+    }
+    // end-excerpt
+
+    // demo-excerpt:orderlines
+    public static PvadWorkbook OrderLines()
+    {
+        var workbook = new PvadWorkbook("Order lines");
+        var sheet = workbook.AddSheet("Lines");
+        sheet.Column(0).Width(10);
+        sheet.Column(1).Width(8);
+        sheet.Column(2).Width(10);
+        sheet.Column(3).Width(12);
+        Header(sheet, "Item", "Qty", "Unit price", "Amount");
+        const int lines = 120;
+        for (var line = 1; line <= lines; line++)
+        {
+            var at = line + 1;
+            sheet.Cell(line, 0).Value($"A-{line:000}");
+            sheet.Cell(line, 1).Value(line % 7 + 1);
+            sheet.Cell(line, 2).Value(4.5 + line % 9 * 2.25).NumberFormat("#,##0.00");
+            sheet.Cell(line, 3).Formula($"=B{at}*C{at}").NumberFormat("#,##0.00");
+        }
+        sheet.Cell(lines + 1, 0).Value("Total").Style(style => style.Bold());
+        sheet.Cell(lines + 1, 3).Formula($"=SUM(D2:D{lines + 1})").NumberFormat("#,##0.00").Style(style => style.Bold());
         return workbook;
     }
     // end-excerpt

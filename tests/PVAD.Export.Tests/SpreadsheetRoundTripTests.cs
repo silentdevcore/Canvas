@@ -419,6 +419,71 @@ public sealed class SpreadsheetRoundTripTests
         Assert.Equal(["12.3%", "0.5", "7"], table.CellData![0]);
     }
 
+    // W19: a long sheet continues on further pages with the header row repeated; nothing is cut off.
+    private static SpreadsheetDto LongSheet(int dataRows, Action<SheetDto>? configure = null)
+    {
+        var sheet = new SheetDto { Name = "Long" };
+        sheet.Cells.Add(new CellDto { Row = 0, Col = 0, Type = "text", Value = "No.", Style = new CellStyleDto { Bold = true } });
+        sheet.Cells.Add(new CellDto { Row = 0, Col = 1, Type = "text", Value = "Amount" });
+        for (var row = 1; row <= dataRows; row++)
+        {
+            sheet.Cells.Add(new CellDto { Row = row, Col = 0, Type = "number", Value = (double)row });
+            sheet.Cells.Add(new CellDto { Row = row, Col = 1, Type = "number", Value = row * 1.5, NumberFormat = "0.00",
+                Style = row == dataRows ? new CellStyleDto { Bold = true } : null });
+        }
+        configure?.Invoke(sheet);
+        return new SpreadsheetDto { Sheets = [sheet] };
+    }
+
+    [Fact]
+    public void ToDesign_LongSheet_ContinuesOnFurtherPages_WithHeaderRepeated()
+    {
+        var design = new SpreadsheetToDesignConverter().Convert(LongSheet(120), 0, gridlines: true);
+
+        Assert.Equal(4, design.Pages.Count); // 121 rows: 36, 36, 36 and 17 rows per page, each with the header
+        Assert.Equal(["p1", "p2", "p3", "p4"], design.Pages.Select(page => page.Id));
+        var tables = design.Pages.Select(page => Assert.Single(page.Elements)).ToList();
+        Assert.Equal("sheet-table", tables[0].Id);
+        Assert.Equal("sheet-table-2", tables[1].Id);
+        Assert.All(tables, table =>
+        {
+            Assert.Equal("No.", table.CellData![0][0]);
+            Assert.True(table.HeaderRow);
+            Assert.True(table.CellData.Length <= 36);
+            Assert.Equal(table.CellData.Length * 22d, table.Height);
+            Assert.Contains(table.CellStyles!, style => style.Row == 0 && style.Col == 0 && style.Bold == true);
+        });
+        var data = tables.SelectMany(table => table.CellData!.Skip(1)).Select(row => row[0]).ToList();
+        Assert.Equal(Enumerable.Range(1, 120).Select(value => value.ToString()), data);
+        var last = tables[^1];
+        Assert.Equal(["120", "180.00"], last.CellData![^1]);
+        Assert.Contains(last.CellStyles!, style => style.Row == last.CellData.Length - 1 && style.Col == 1 && style.Bold == true);
+    }
+
+    [Fact]
+    public void ToDesign_ShortSheet_StaysOnePage_AndManualBreaksAndFrozenRowsApply()
+    {
+        Assert.Single(new SpreadsheetToDesignConverter().Convert(LongSheet(35), 0, gridlines: true).Pages);
+
+        var broken = new SpreadsheetToDesignConverter().Convert(LongSheet(20, sheet => sheet.PageSetup = new PageSetupDto { RowPageBreaks = [10] }), 0, gridlines: true);
+        Assert.Equal(2, broken.Pages.Count);
+        Assert.Equal("10", broken.Pages[0].Elements[0].CellData![^1][0]);
+        Assert.Equal(["No.", "11"], broken.Pages[1].Elements[0].CellData!.Take(2).Select(row => row[0]));
+
+        var frozen = new SpreadsheetToDesignConverter().Convert(LongSheet(80, sheet => sheet.FrozenRows = 2));
+        Assert.Equal(3, frozen.Pages.Count);
+        Assert.All(frozen.Pages, page => Assert.Equal(["No.", "1"], page.Elements[0].CellData!.Take(2).Select(row => row[0])));
+        Assert.Null(frozen.Pages[1].Elements[0].HeaderRow);
+    }
+
+    [Fact]
+    public void ToDesign_LongSheet_RendersEveryRowInThePdf()
+    {
+        var design = new SpreadsheetToDesignConverter().Convert(LongSheet(120), 0, gridlines: true);
+        var bytes = PVAD.WebApi.Infrastructure.DesignJsonMapper.MapToPdfDocument(design).ToBytes();
+        Assert.Equal(4, System.Text.RegularExpressions.Regex.Matches(System.Text.Encoding.Latin1.GetString(bytes), @"/Type\s*/Page\b").Count);
+    }
+
     [Theory]
     [InlineData(0, "A")]
     [InlineData(25, "Z")]
