@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "try-pvade-dark-mode-fields",
+  "impact": "patch",
+  "components": ["demo"],
+  "category": "fixed",
+  "summary": "Try PVADE keeps its search and input fields light with readable text when the device uses dark mode.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

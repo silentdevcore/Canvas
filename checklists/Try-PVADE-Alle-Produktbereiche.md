@@ -325,6 +325,11 @@ Prüfungen:
 - [x] Preisliste nach W18 nachgezogen (siehe unten); Budget mit `#,##0`.
 - [x] Lokal committet nach Auftrag 2026-12-14 („ja, committe Welle 3 mit W15, W16 und W18“); kein Push.
 
+Nachtrag 2026-12-14 (Nutzerhinweis „Die Suche Input-Field ist schwarz aber der Text auch schwarz“):
+- [x] Ursache: das nachgeladene pdf.js-CSS setzt `color-scheme: light dark` auf `:root`; im Dunkelmodus wurden Felder dunkel,
+  der Text blieb dunkel. `html:root { color-scheme: light; }` in `site.css`, PDF-Suche und Seitenfeld mit weißem Hintergrund;
+  e2e-Test im Dunkelmodus; Release-Fragment `try-pvade-dark-mode-fields`. Lokal committet nach Auftrag („ja, committe den Dunkelmodus-Fix“); kein Push.
+
 Engine-Befunde aus E5-3 (nicht behoben, Freigabe nötig):
 - **W18 Zahlen in PDF/PNG aus Tabellen.** `SpreadsheetToDesignConverter.ValueToString` ignoriert `NumberFormat` und nutzt die aktuelle
   Kultur (`value.ToString()`): „330.21999999999997“ statt „330.22“, auf deutschem System „159,6“. Der Bild-Export ignoriert

@@ -147,3 +147,15 @@ test('no WCAG 2.1 A/AA violations on the wave 3 demos', async ({ page }) => {
     expect(results.violations, `${hash}: ${results.violations.map((item) => `${item.id} (${item.nodes.length})`).join(', ')}`).toEqual([]);
   }
 });
+
+test('dark mode: the PDF search and other fields stay light with dark text', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(page, '#try/import');
+  await show(page, 'Result');
+  await pdfReady(page);
+  const colours = await page.locator('#tw-pdf-query').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return [style.colorScheme, style.backgroundColor, style.color];
+  });
+  expect(colours).toEqual(['light', 'rgb(255, 255, 255)', 'rgb(15, 23, 42)']);
+});

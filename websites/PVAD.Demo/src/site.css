@@ -2,6 +2,9 @@
 @import '../../shared/styles/site-chrome.css';
 
 /* Try PVADE (checklists/Try-PVADE-Redesign.md). Header, footer, page head and buttons: site-chrome.css. */
+/* The site is light only. The lazily loaded pdf.js stylesheet sets `color-scheme: light dark` on :root, which made form
+   fields dark with dark text in dark mode; this more specific rule keeps every field light. */
+html:root { color-scheme: light; }
 .pvad-site--demo { color: var(--co-ink); background: #fff; }
 .dm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dm-filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -248,9 +251,9 @@
 .tw-checklist .co-icon { flex-shrink: 0; margin-top: 3px; color: #15803d; }
 .tw-pdf-toolbar { row-gap: 10px; }
 .tw-pdf-file { font-size: 14px; overflow-wrap: anywhere; }
-.tw-pdf-page input { width: 46px; min-height: 36px; padding: 0 6px; text-align: center; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; font-size: 13px; }
+.tw-pdf-page input { width: 46px; min-height: 36px; padding: 0 6px; text-align: center; color: #0f172a; background: #fff; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; font-size: 13px; }
 .tw-pdf-search { display: flex; flex: 1 1 100%; gap: 6px; align-items: center; color: #64748b; }
-.tw-pdf-search input { flex: 1; min-width: 0; min-height: 36px; padding: 0 10px; color: #0f172a; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; font-size: 14px; }
+.tw-pdf-search input { flex: 1; min-width: 0; min-height: 36px; padding: 0 10px; color: #0f172a; background: #fff; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; font-size: 14px; }
 .tw-pdf-search input:focus-visible, .tw-pdf-page input:focus-visible { border-color: var(--co-navy); outline: 3px solid rgb(6 45 85 / .18); }
 .tw-pdf-search [data-pdf-matches] { min-width: 64px; }
 .tw-flip .co-icon { transform: rotate(180deg); }
