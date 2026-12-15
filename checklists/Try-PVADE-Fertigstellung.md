@@ -17,10 +17,12 @@ Grundlage: `checklists/Try-PVADE-Redesign.md` (Version 1, Commits `5e857ead`, `0
 - [x] B Feinschliff: Datumsfeld im Format der Dokumentsprache; Prüfung in Firefox und WebKit; pdf.js früher laden.
   Offen: Firefox (siehe unten).
 - [x] C Engine: arabischer Text in logischer Reihenfolge im PDF (Kopieren/Suchen), mit Engine-Tests; Musterdateien neu erzeugen.
-- [ ] D Konzept „Demo für alle Produktbereiche“ (Entwurf 2026-12-13: `checklists/Try-PVADE-Alle-Produktbereiche.md`, W1–W8 zur Freigabe): Welle 2, Spreadsheet, Migration, Import, Designer, Signatur, weitere –
+- [x] D Konzept „Demo für alle Produktbereiche“ (Entwurf 2026-12-13: `checklists/Try-PVADE-Alle-Produktbereiche.md`, W1–W8 zur Freigabe): Welle 2, Spreadsheet, Migration, Import, Designer, Signatur, weitere –
   je Demo Machbarkeit, echte Ergebnisse, Entscheidungen zur Freigabe.
-- [ ] E Nach Freigabe: Bau der freigegebenen Demos in Wellen.
-- [ ] F Gesamtprüfung und Push-Entscheidung.
+- [x] E Nach Freigabe: Bau der freigegebenen Demos in Wellen (Welle 2: 13c1316b/5cafacd4; Welle 3: f903fdc9/d93a1487/7f1776e7).
+- [x] F Gesamtprüfung (2026-12-15, „ja, mach weiter mit der Gesamtprüfung“): Ergebnisse und Befunde F-1…F-3 in
+  `checklists/Try-PVADE-Welle3-Review-Handoff.md`.
+- [ ] Push-Entscheidung (Nutzer: „Noch nicht“, Stand 2026-12-15).
 
 ## A – Re-Review (erledigt, nicht committet)
 

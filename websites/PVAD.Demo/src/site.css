@@ -365,6 +365,9 @@ html:root { color-scheme: light; }
 .tw-badge--ok { color: #14532d; background: #dcfce7; }
 .tw-badge--neutral { color: #334155; background: #eef2f7; }
 .tw-task-view { max-width: 420px; }
+/* F: labels such as "Before and after" stay on one line; longer labels take more room. */
+.tw-task-view button { flex: 1 1 auto; white-space: nowrap; }
+@media (max-width: 400px) { .tw-task-view button { padding: 0 5px; font-size: 12px; } }
 .tw-report { gap: 12px; }
 .tw-report__head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .tw-report__head h2 { margin: 0; }
@@ -401,6 +404,8 @@ html:root { color-scheme: light; }
 .tw-compare { display: grid; gap: 14px; }
 .tw-compare figure, .tw-side figure { display: grid; gap: 8px; margin: 0; min-width: 0; }
 .tw-compare figcaption, .tw-side figcaption { font-size: 13px; font-weight: 600; color: #334155; }
+/* F: compared code keeps its line breaks and indentation and scrolls sideways instead of wrapping. */
+.tw-compare .tw-code { white-space: pre; overflow-wrap: normal; }
 .tw-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .tw-side img { display: block; width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; }
 .tw-boxes { position: relative; }

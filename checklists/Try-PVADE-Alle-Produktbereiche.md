@@ -72,11 +72,12 @@ axe-Tests, Doku-Pflege für betroffene Aufgaben.
 - [x] E2 Entwurf (Tafeln wie im Design-Artefakt der Version 1) – freigegeben 2026-12-13 („ja, Freigabe für E2-1 bis E2-8 wie empfohlen“).
 - [x] E3 Bau Welle 2, je Demo ein Teilschritt mit Tests (committet 13c1316b).
 - [x] E4 Gesamtprüfung Welle 2, Re-Review-Handoff (2026-12-13).
-- [ ] E5 Welle 3 (Machbarkeit, Entwurf, Bau) entsprechend W6–W8.
+- [x] E5 Welle 3 (Machbarkeit, Entwurf, Bau) entsprechend W6–W8 (E5-1 bis E5-3, W15–W19 unten).
+- [x] F Gesamtprüfung aller drei Wellen (2026-12-15): `checklists/Try-PVADE-Welle3-Review-Handoff.md`.
 
 ## Offene Punkte außerhalb dieses Konzepts
 
-- Release-Fragment für die Try-PVADE-Seite selbst (vor dem Push).
+- [x] Release-Fragment für die Try-PVADE-Seite selbst: `try-pvade-interactive-examples` (F-3, 2026-12-15).
 - Firefox-Prüfung (startet auf dem Prüfrechner nicht; Vorschlag: CI unter Linux).
 
 ## E1 – Machbarkeit Welle 2 (2026-12-13)

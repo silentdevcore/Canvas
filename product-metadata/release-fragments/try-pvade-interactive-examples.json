@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "try-pvade-interactive-examples",
+  "impact": "minor",
+  "components": ["demo"],
+  "category": "added",
+  "summary": "Try PVADE becomes interactive: edit an invoice in English, German or Arabic with live preview, compare report variants and check and fill a PDF in the viewer, each with real PVADE PDFs, code and limits; old example links forward.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}
