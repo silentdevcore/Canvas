@@ -1,9 +1,11 @@
 {
   "id": "local-image-import-comparison",
   "impact": "none",
-  "components": ["designer"],
+  "components": [
+    "designer"
+  ],
   "category": "improved",
-  "summary": "Add a local comparison utility for the original-image embedding and Tesseract OCR.",
+  "summary": "Remove the temporary local image import comparison experiment after testing.",
   "breaking": false,
-  "reason": "Development-only HTML entry with a production guard; no production build, navigation or importer behavior changes."
+  "reason": "Development-only experiment removed at the owner request; shipped Designer functionality and APIs are unchanged."
 }
