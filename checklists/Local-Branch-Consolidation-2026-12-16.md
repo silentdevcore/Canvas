@@ -86,3 +86,19 @@ Das Demo-Manifest identifiziert weiterhin den sauberen Quellencommit `773fc354`,
 aus dem seine Dateien erzeugt wurden. Es behauptet nicht, die späteren lokalen
 Merge-Commits abzubilden. Bei Änderungen an Demo-/Engine-Quellen erneut generieren;
 keinen selbstreferenziellen Commit-Hash erfinden.
+
+
+## Abschluss
+
+- Alle sieben oben aufgeführten Arbeitsbranch-Refs lokal gelöscht, nachdem für
+  jeden `git merge-base --is-ancestor <branch> develop` erfolgreich war.
+- Vier abgeschlossene Worktrees entfernt. Haupt-Checkout steht auf `develop`;
+  separater detached CI-Vertrags-Worktree erhalten.
+- `main`, Archiv- und Negativtest-Branch sowie sämtliche Remote-Refs unverändert.
+  Kein Push. Der letzte Feature-Branch hatte einen unveränderten Remote-Upstream;
+  nach erneuter lokaler Ancestor-Prüfung wurde nur dessen lokale Tracking-Zuordnung
+  entfernt und die normale `git branch -d`-Prüfung erfolgreich ausgeführt.
+- Dokumentationscheck auch im Haupt-Checkout: 176 bestanden. Versionsprüfung und
+  validate-change gegen origin/develop erfolgreich (27 Release-Fragmente).
+- Sicherungen einschließlich Commit-Tips stehen privat unter dem oben angegebenen
+  Archivpfad. Keine uncommitteten Änderungen verworfen.
