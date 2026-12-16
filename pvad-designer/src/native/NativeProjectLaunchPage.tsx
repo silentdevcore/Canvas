@@ -129,7 +129,7 @@ export default function NativeProjectLaunchPage() {
         <input ref={input} type="file" hidden accept=".pvadp,.pvads" onChange={event => {
           const file = event.target.files?.[0]; event.target.value = '';
           if (!file) return;
-          const handles = [{ kind: 'file' as const, name: file.name, getFile: async () => file }];
+          const handles = [{ kind: 'file' as const, name: file.name, size: file.size, getFile: async () => file }];
           // A waiting project is replaced only by a valid new file; cancelling the dialog fires no change and keeps it.
           if (nativeProjectInbox.getSnapshot().name) nativeProjectInbox.replace(handles);
           else nativeProjectInbox.enqueue(handles);

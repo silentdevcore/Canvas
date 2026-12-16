@@ -118,3 +118,17 @@ test('replace swaps a waiting file only for a valid single file and keeps it oth
   expect(inbox.getSnapshot()).toEqual({ name: 'second.PVADS', error: 'busy' });
   expect(getFile).not.toHaveBeenCalled();
 });
+
+test('a known empty or oversized size is refused before replacing; unknown sizes are checked when read', async () => {
+  const inbox = new NativeProjectInbox(() => 0);
+  inbox.enqueue([{ kind: 'file', name: 'waiting.pvadp', getFile: async () => new File(['synthetic'], 'waiting.pvadp') }]);
+  inbox.replace([{ kind: 'file', name: 'empty.pvadp', size: 0, getFile: jest.fn() }]);
+  expect(inbox.getSnapshot()).toEqual({ name: 'waiting.pvadp', error: 'tooLarge' });
+  inbox.replace([{ kind: 'file', name: 'big.pvads', size: nativePackageLimit + 1, getFile: jest.fn() }]);
+  expect(inbox.getSnapshot()).toEqual({ name: 'waiting.pvadp', error: 'tooLarge' });
+  expect((await inbox.read()).name).toBe('waiting.pvadp');
+  // A PWA launch handle has no size; read() still refuses an empty file.
+  const fresh = new NativeProjectInbox(() => 0);
+  fresh.enqueue([{ kind: 'file', name: 'empty.pvadp', getFile: async () => new File([], 'empty.pvadp') }]);
+  await expect(fresh.read()).rejects.toMatchObject({ reason: 'tooLarge' });
+});

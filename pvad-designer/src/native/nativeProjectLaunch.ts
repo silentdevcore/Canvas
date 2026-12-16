@@ -2,7 +2,8 @@ import type { DesignerUser } from '@/auth/designerAuth';
 import { designerPermissions, hasAnyDesignerPermission } from '@/auth/designerPermissions';
 
 export type NativeProjectKind = 'pdf' | 'spreadsheet';
-export interface NativeFileHandle { kind: 'file'; name: string; getFile(): Promise<File>; }
+/** `size` is known for a file the user picked in the page; launch handles from the PWA learn it only in read(). */
+export interface NativeFileHandle { kind: 'file'; name: string; size?: number; getFile(): Promise<File>; }
 export type NativeLaunchError = 'unsupported' | 'multiple' | 'expired' | 'tooLarge' | 'busy' | 'accountChanged';
 export class NativeProjectError extends Error {
   constructor(readonly reason: NativeLaunchError) { super(reason); }
@@ -41,6 +42,8 @@ export class NativeProjectInbox {
       const handle = handles[0];
       if (handle.kind !== 'file' || typeof handle.getFile !== 'function') throw new NativeProjectError('unsupported');
       nativeProjectKind(handle.name);
+      // A known empty or oversized file is refused before it can displace the waiting project.
+      if (handle.size !== undefined && (handle.size <= 0 || handle.size > nativePackageLimit)) throw new NativeProjectError('tooLarge');
       this.pending = { handle, expiresAt: this.now() + lifetime };
       this.emit(handle.name, null);
     } catch (error) {

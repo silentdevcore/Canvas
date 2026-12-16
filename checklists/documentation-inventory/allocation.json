@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "aa03cda50a2e7e7379794e696e17a08b18c750d55cb1981f54db69dfb03d93d5",
+  "inventorySourceDigest": "97ea124444d68cee586e372b71d88a798028f6109c281ccd5f290d6ceeacbaf2",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -16730,6 +16730,38 @@
     },
     {
       "id": "dd-results-hero",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-title",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-sdk",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-sdk-title",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-docker",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-docker-title",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-cloud",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "get-started-cloud-title",
       "action": "retain-existing-public-id-and-container"
     },
     {

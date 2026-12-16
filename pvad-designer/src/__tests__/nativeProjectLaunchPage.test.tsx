@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import NativeProjectLaunchPage from '@/native/NativeProjectLaunchPage';
 import { currentDesignerUser, type DesignerUser } from '@/auth/designerAuth';
-import { nativeProjectInbox, clearNativeProjects, takeNativeProject } from '@/native/nativeProjectLaunch';
+import { nativeProjectInbox, clearNativeProjects, nativePackageLimit, takeNativeProject } from '@/native/nativeProjectLaunch';
 import { designerPermissions } from '@/auth/designerPermissions';
 import labels from '@/locales/en/nativeProject.json';
 
@@ -143,3 +143,39 @@ test.each([['offer.pvadp', 'PVADP', labels.kindPdf], ['offer.pvads', 'PVADS', la
     expect(container.querySelector('.native-project__file-text')?.textContent).toContain(kindText);
     expect(container.textContent).not.toMatch(/\bXLS\b|desktop app/i);
   });
+
+// Follow-up review P2: an empty or oversized replacement must not displace the waiting project.
+const sized = (name: string, size: number) => {
+  const file = new File(size > 0 ? ['synthetic'] : [], name);
+  Object.defineProperty(file, 'size', { value: size });
+  return file;
+};
+
+test.each([['empty.pvadp', 0], ['too-large.pvads', nativePackageLimit + 1]])(
+  'a %s replacement is refused and exactly the waiting project still opens', async (name, size) => {
+    auth.mockResolvedValue(user);
+    const waiting = new File(['synthetic'], 'waiting.pvadp'), read = jest.fn(async () => waiting);
+    nativeProjectInbox.enqueue([{ kind: 'file', name: waiting.name, getFile: read }]);
+    await render();
+    await pick(sized(name, size));
+    expect(nativeProjectInbox.getSnapshot()).toEqual({ name: 'waiting.pvadp', error: 'tooLarge' });
+    expect(container.querySelector('.native-project-name')?.textContent).toBe('waiting.pvadp');
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe(labels.tooLarge);
+    // The refused replacement does not block opening the waiting project.
+    await act(async () => { button(labels.open).click(); });
+    expect(read).toHaveBeenCalledTimes(1);
+    const url = new URL(navigate.mock.calls[0][0], 'https://designer.example.test');
+    expect(url.pathname).toBe('/pdf/create');
+    expect(takeNativeProject(url.searchParams.get('nativeLaunch')!, user, 'pdf')).toBe(waiting);
+  });
+
+test('a replacement of exactly 25 MiB is accepted and clears the earlier error', async () => {
+  auth.mockResolvedValue(user);
+  nativeProjectInbox.enqueue([{ kind: 'file', name: 'waiting.pvadp', getFile: jest.fn() }]);
+  await render();
+  await pick(sized('empty.pvadp', 0));
+  expect(nativeProjectInbox.getSnapshot().error).toBe('tooLarge');
+  await pick(sized('limit.pvads', nativePackageLimit));
+  expect(nativeProjectInbox.getSnapshot()).toEqual({ name: 'limit.pvads', error: null });
+  expect(container.querySelector('[role="alert"]')).toBeNull();
+});

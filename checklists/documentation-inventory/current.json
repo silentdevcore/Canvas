@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "aa03cda50a2e7e7379794e696e17a08b18c750d55cb1981f54db69dfb03d93d5",
+  "sourceDigest": "97ea124444d68cee586e372b71d88a798028f6109c281ccd5f290d6ceeacbaf2",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -1074,7 +1074,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "adb58afc282e4d2612eda3adc00262634a18bccd72f6979f38b36cd06fa02417"
+      "sha256": "f8e8b9c6a2bb58c3dda417beb699ec173ea5027498a06c563b98ca22c42f2ea7"
     },
     {
       "path": "websites/shared/demoRoutes.js",
@@ -12391,7 +12391,7 @@
       },
       {
         "id": "co-main",
-        "title": "Use the Editor",
+        "title": "Get started with PVADE",
         "kind": "main",
         "proposedDisposition": "keep-public-handbook-content"
       },
@@ -12405,6 +12405,54 @@
         "id": "dd-results-hero",
         "title": "",
         "kind": "ul",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started",
+        "title": "Get started with PVADE",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-title",
+        "title": "",
+        "kind": "h2",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-sdk",
+        "title": "From a checkout to offer.pdf",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-sdk-title",
+        "title": "",
+        "kind": "h3",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-docker",
+        "title": "Run the API and check that it is ready",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-docker-title",
+        "title": "",
+        "kind": "h3",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-cloud",
+        "title": "What changes with PVADE Cloud",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "get-started-cloud-title",
+        "title": "",
+        "kind": "h3",
         "proposedDisposition": "keep-public-handbook-content"
       },
       {
@@ -13786,6 +13834,22 @@
         "label": "PVADE Designer 1.0.0"
       },
       {
+        "target": "get-started-sdk",
+        "label": "Create the first PDF"
+      },
+      {
+        "target": "get-started-docker",
+        "label": "Run the API"
+      },
+      {
+        "target": "get-started-cloud",
+        "label": "What is planned"
+      },
+      {
+        "target": "api-reference",
+        "label": "API reference"
+      },
+      {
         "target": "editor-path",
         "label": "Editor path\n          Use the Editor\n          Design templates, inspect elements, preview output, and move between visual workflows and generated JSON."
       },
@@ -14104,6 +14168,22 @@
       {
         "target": "spreadsheet-code-migration",
         "label": "Spreadsheet migration guide"
+      },
+      {
+        "target": "get-started",
+        "label": "Get started"
+      },
+      {
+        "target": "get-started-sdk",
+        "label": ".NET SDK"
+      },
+      {
+        "target": "get-started-docker",
+        "label": "Docker on your servers"
+      },
+      {
+        "target": "get-started-cloud",
+        "label": "PVADE Cloud (planned)"
       },
       {
         "target": "overview",
@@ -14924,6 +15004,42 @@
         "check": "local-anchor-inventory"
       },
       {
+        "label": "Create the first PDF",
+        "target": "#get-started-sdk",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "Run the API",
+        "target": "#get-started-docker",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "What is planned",
+        "target": "#get-started-cloud",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "Project files",
+        "target": "docs/native-designer-project-formats.md",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Complete example with checks",
+        "target": "docs/examples/first-pdf/README.md",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "API reference",
+        "target": "#api-reference",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
         "label": "Editor path\n          Use the Editor\n          Design templates, inspect elements, preview output, and move between visual workflows and generated JSON.",
         "target": "#editor-path",
         "configuredSite": null,
@@ -14946,12 +15062,6 @@
         "target": "#api-reference",
         "configuredSite": null,
         "check": "local-anchor-inventory"
-      },
-      {
-        "label": "Complete native PDF example: prerequisites, source, execution and output checks (English)",
-        "target": "docs/examples/first-pdf/README.md",
-        "configuredSite": null,
-        "check": "link-recorded-no-network-check"
       },
       {
         "label": "Release notes",
@@ -16398,6 +16508,30 @@
         "target": "/downloads/pdf-trust/pades/negative/expired-root-current.crl",
         "configuredSite": null,
         "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Get started",
+        "target": "#get-started",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": ".NET SDK",
+        "target": "#get-started-sdk",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "Docker on your servers",
+        "target": "#get-started-docker",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "PVADE Cloud (planned)",
+        "target": "#get-started-cloud",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
       },
       {
         "label": "Overview",

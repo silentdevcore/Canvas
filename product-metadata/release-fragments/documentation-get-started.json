@@ -1,0 +1,15 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "documentation-get-started",
+  "impact": "patch",
+  "components": [
+    "documentation"
+  ],
+  "category": "added",
+  "summary": "The Documentation starts with Get started: three paths (.NET SDK, Docker on your own servers, PVADE Cloud as planned) with a flow of where processing runs, the same synthetic offer example and copyable commands. It states that a native PDF license is needed and that the NuGet package is not published yet.",
+  "featureIds": [],
+  "documentation": [
+    "/#get-started"
+  ],
+  "breaking": false
+}

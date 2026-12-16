@@ -4377,6 +4377,10 @@ function renderPageToc() {
       title: 'Start',
       chapter: 'start',
       links: [
+        ['Get started', '#get-started'],
+        ['.NET SDK', '#get-started-sdk'],
+        ['Docker on your servers', '#get-started-docker'],
+        ['PVADE Cloud (planned)', '#get-started-cloud'],
         ['Overview', '#overview'],
         ['Quickstarts', '#quickstarts'],
       ],
@@ -4631,6 +4635,131 @@ function slug(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+// Get started (decisions G1–G5, checklists/Get-Started-Page.md). Every command and fact is taken from
+// docs/examples/first-pdf, deploy/api/README.md and deploy/api/docker-compose.api.yml; PVADE Cloud is planned.
+const getStartedCommands = {
+  sdk: 'dotnet run --project docs/examples/first-pdf/FirstPdf.csproj -- native-license.json offer.pdf',
+  docker: 'node tools/configuration/pvad-compose.mjs -f deploy/api/docker-compose.api.yml up --build',
+  health: 'curl http://127.0.0.1:5087/health/ready',
+};
+
+function renderCommand(command) {
+  return `<div class="gs-command"><code>${escapeHtml(command)}</code><button type="button" class="dd-copy gs-command__copy" data-copy-text="${escapeHtml(command)}">${icon('copy', 14)} <span>Copy</span></button></div>`;
+}
+
+function renderGetStartedFlow(kind) {
+  // Shapes, not colour alone: dashed frame = where it runs, filled box = PVADE, folded corner = output file.
+  const flows = {
+    sdk: {
+      caption: 'The SDK runs inside your application. Nothing leaves your process.',
+      steps: '<div class="gs-flow__frame"><span>Your .NET app · one process</span><b class="gs-flow__system">PVADE SDK</b></div><span class="gs-flow__arrow">↓</span><b class="gs-flow__file">offer.pdf</b>',
+    },
+    docker: {
+      caption: 'Your app calls the API over HTTP. The API and its database run on your servers.',
+      steps: '<b class="gs-flow__box">Your app</b><span class="gs-flow__arrow">↓</span><div class="gs-flow__frame"><span>Your infrastructure</span><b class="gs-flow__system">PVADE Web API</b><small>↕ PostgreSQL</small></div><span class="gs-flow__arrow">↓</span><b class="gs-flow__file">offer.pdf</b>',
+    },
+    cloud: {
+      caption: 'Planned: PVADE runs the API for you. Not available yet.',
+      steps: '<b class="gs-flow__box">Your app</b><span class="gs-flow__arrow">↓</span><div class="gs-flow__frame gs-flow__frame--planned"><span>Run by PVADE · planned</span><b class="gs-flow__box">Hosted API</b></div><span class="gs-flow__arrow">↓</span><b class="gs-flow__file gs-flow__file--planned">Result</b>',
+    },
+  };
+  const flow = flows[kind];
+  return `<figure class="gs-flow${kind === 'cloud' ? ' gs-flow--planned' : ''}"><div class="gs-flow__steps" aria-hidden="true">${flow.steps}</div><figcaption>${flow.caption}</figcaption></figure>`;
+}
+
+function renderGetStarted() {
+  const step = (number, title, body) => `<li class="gs-step"><span class="gs-step__number" aria-hidden="true">${number}</span><div><h4>${title}</h4>${body}</div></li>`;
+  return `
+          <section class="pvad-doc-section gs" id="get-started" data-chapter="start" aria-labelledby="get-started-title">
+            <p class="pvad-kicker">Get started</p>
+            <h2 class="pvad-heading" id="get-started-title">Get started with PVADE</h2>
+            <p class="gs__lead">Building a .NET application? Use the SDK. Calling PVADE from any language on your own servers? Run the API with Docker. Both create the same synthetic offer PDF.</p>
+            <div class="gs-license" role="note">${icon('lock', 20)}<p><strong>Both working paths need a native license with the PDF product.</strong> Without it the SDK and the API create no PDF. Licenses are managed in your PVADE account.</p></div>
+            <div class="gs-paths">
+              <article class="gs-path">
+                <h3><span class="gs-path__icon" aria-hidden="true">.NET</span>.NET SDK</h3>
+                ${renderGetStartedFlow('sdk')}
+                <dl>
+                  <dt>For</dt><dd>.NET 10 developers</dd>
+                  <dt>Runs</dt><dd>In your app, on your machine or server</dd>
+                  <dt>Result</dt><dd>PDF bytes in your code</dd>
+                  <dt>Package</dt><dd><span class="gs-badge gs-badge--open">Not yet on NuGet</span> Use the repository example.</dd>
+                </dl>
+                <a class="pvad-button pvad-button--primary" href="#get-started-sdk">Create the first PDF</a>
+              </article>
+              <article class="gs-path">
+                <h3><span class="gs-path__icon" aria-hidden="true">${icon('server', 20)}</span>Docker on your servers</h3>
+                ${renderGetStartedFlow('docker')}
+                <dl>
+                  <dt>For</dt><dd>Any language, your own operations team</dd>
+                  <dt>Runs</dt><dd>In Docker on your servers</dd>
+                  <dt>Result</dt><dd>PDF over REST</dd>
+                  <dt>Image</dt><dd>Built locally from the repository</dd>
+                </dl>
+                <a class="pvad-button pvad-button--secondary" href="#get-started-docker">Run the API</a>
+              </article>
+              <article class="gs-path gs-path--planned">
+                <h3><span class="gs-path__icon" aria-hidden="true">${icon('cloud', 20)}</span>PVADE Cloud <span class="gs-badge gs-badge--planned">Planned</span></h3>
+                ${renderGetStartedFlow('cloud')}
+                <dl>
+                  <dt>For</dt><dd>Teams that do not want to run servers</dd>
+                  <dt>Runs</dt><dd>At PVADE. Provider and region not chosen</dd>
+                  <dt>Today</dt><dd>No endpoint, no sign-up</dd>
+                </dl>
+                <a class="gs-path__more" href="#get-started-cloud">What is planned</a>
+              </article>
+            </div>
+            <div class="gs-compare" tabindex="0" role="region" aria-label="Comparison of the three paths">
+              <table>
+                <caption>SDK or API: the same offer PDF, three ways</caption>
+                <thead><tr><td></td><th scope="col">.NET SDK</th><th scope="col">Docker API</th><th scope="col">PVADE Cloud · planned</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Who runs it</th><td>Your application</td><td>Your operations team</td><td>PVADE</td></tr>
+                  <tr><th scope="row">Where data is processed</th><td>In your process</td><td>On your servers</td><td>Region not chosen yet</td></tr>
+                  <tr><th scope="row">You need</th><td>.NET 10 SDK, native license</td><td>Docker, PostgreSQL volume, native license</td><td>Nothing yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <section class="gs-detail" id="get-started-sdk" aria-labelledby="get-started-sdk-title">
+              <p class="pvad-kicker">Path 1 · .NET SDK</p>
+              <h3 id="get-started-sdk-title">From a checkout to offer.pdf</h3>
+              <p>The package is not published on NuGet yet, so this path uses the example in the repository. When a package is released, it replaces the project reference.</p>
+              <ol class="gs-steps">
+                ${step(1, 'Prepare', '<p>.NET 10 SDK, a repository checkout and your native license file, here <code>native-license.json</code>.</p>')}
+                ${step(2, 'Read the code', `<p><code>docs/examples/first-pdf/FirstPdfExample.cs</code></p><pre class="gs-code" tabindex="0" aria-label="FirstPdfExample.cs"><code>var document = Pdf.CreateDocument();
+document.Info.Title = "Synthetic offer";
+var page = document.AddPage();
+page.DrawText("Offer DEMO-001", x: 40, y: 800, fontSize: 18);
+page.DrawText("Synthetic customer - Total EUR 125.00", x: 40, y: 760, fontSize: 12);
+var bytes = document.ToBytes();</code></pre>`)}
+                ${step(3, 'Run it from the repository root', `${renderCommand(getStartedCommands.sdk)}<p>Expected output: <samp>Created a synthetic PDF. Inspect the result before using it as a template.</samp> An existing <code>offer.pdf</code> is never overwritten.</p>`)}
+              </ol>
+              <div class="gs-result">
+                <div class="gs-result__page" aria-hidden="true"><strong>Offer DEMO-001</strong><span>Synthetic customer – Total EUR 125.00</span></div>
+                <p><strong>Result: offer.pdf</strong>, one A4 page. This is the output export. To keep editing a document, save it as an editable project file: <code>.pvadp</code> for PDF, <code>.pvads</code> for spreadsheets. <a href="docs/native-designer-project-formats.md">Project files</a> · <a href="docs/examples/first-pdf/README.md">Complete example with checks</a></p>
+              </div>
+            </section>
+
+            <section class="gs-detail" id="get-started-docker" aria-labelledby="get-started-docker-title">
+              <p class="pvad-kicker">Path 2 · Docker on your servers</p>
+              <h3 id="get-started-docker-title">Run the API and check that it is ready</h3>
+              <ol class="gs-steps">
+                ${step(1, 'Prepare', '<p>Docker with Compose, Node.js, a repository checkout, the license public key and your native license. The image is built locally; there is no public registry image.</p>')}
+                ${step(2, 'Build and start', `<p>Starts PostgreSQL and the Web API. Data is kept in the volume <code>pvad-api-data</code>.</p>${renderCommand(getStartedCommands.docker)}`)}
+                ${step(3, 'First call', `${renderCommand(getStartedCommands.health)}<p>Then create the offer PDF over REST: see the <a href="#api-reference">API reference</a>.</p>`)}
+              </ol>
+              <div class="gs-operate"><strong>You operate it.</strong> Put HTTPS in front of port 5087, install updates, back up the database and the data volume, and keep license files read-only. Licenses, the MCP profile and upgrades are described in <code>deploy/api/README.md</code> in the repository.</div>
+            </section>
+
+            <section class="gs-detail" id="get-started-cloud" aria-labelledby="get-started-cloud-title">
+              <p class="pvad-kicker gs-kicker--planned">Path 3 · PVADE Cloud · Planned</p>
+              <h3 id="get-started-cloud-title">What changes with PVADE Cloud</h3>
+              <p>PVADE would run the API, updates and backups for you; your app would call it like the Docker API. Provider, region and release date are not decided, so there is no endpoint and no sign-up yet. Running the Docker API on a cloud server you rent is path 2, not PVADE Cloud.</p>
+            </section>
+          </section>`;
+}
+
 // PDF Trust files chapter (decisions T1–T5, checklists/PDF-Trust-Downloads-Redesign.md). Data: src/pdfTrustCatalog.json,
 // generated with the static fallback pages by pdfTrustPages.js (npm run pdf-trust:pages).
 function renderTestFileResult(result) {
@@ -4802,6 +4931,8 @@ document.querySelector('#app').innerHTML = `
             ${renderDocSearch('hero')}
           </header>
 
+          ${renderGetStarted()}
+
           <section class="pvad-doc-hero-grid" aria-label="Documentation entry points" data-chapter="start">
             ${renderEntryPoints(docEntryPoints)}
           </section>
@@ -4820,7 +4951,6 @@ document.querySelector('#app').innerHTML = `
           <section class="pvad-doc-section" id="quickstarts" data-chapter="start">
             <p class="pvad-kicker">Quickstarts</p>
             <h2 class="pvad-heading">Start with the path closest to your task</h2>
-            <p><a href="docs/examples/first-pdf/README.md">Complete native PDF example: prerequisites, source, execution and output checks (English)</a></p>
             <div class="pvad-doc-quickstart-grid">
               ${renderQuickstarts(quickstarts)}
             </div>
