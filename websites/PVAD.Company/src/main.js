@@ -11,6 +11,7 @@ import { demoRoute } from '../../shared/demoRoutes.js';
 import { consumeSignedInSignal } from '../../shared/signedInSignal.js';
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
 import { bindStatusPage, renderStatusPage } from '../../shared/statusPages.ts';
+import { renderSecurityPage } from './securityPage.js';
 import {
   loadPublishedLegalDocument,
   loadPublishedLegalHistory,
@@ -80,6 +81,16 @@ const companyRoutes = {
     section: 'support',
     title: 'Support | PVADE',
     description: 'Find support paths through PVADE documentation, demos, provider parity planning, and migration guidance.',
+  },
+  '/security': {
+    section: 'security',
+    title: 'Security and hosting | PVADE',
+    description: 'How PVADE handles your documents, accounts and browser storage, where it runs, and how to report a security problem.',
+  },
+  '/security.html': {
+    section: 'security',
+    title: 'Security and hosting | PVADE',
+    description: 'How PVADE handles your documents, accounts and browser storage, where it runs, and how to report a security problem.',
   },
   '/contact': {
     section: 'contact',
@@ -1024,8 +1035,8 @@ function renderSupportPage() {
           </div>
           <div class="co-side-box">
             <h3>Security and hosting</h3>
-            <p>Notes on security and self-hosting for the demos.</p>
-            <a href="${siteLinks.demo}SECURITY_AND_HOSTING.md">${icon('shield', 16)} Security notes</a>
+            <p>How PVADE handles documents, accounts and browser storage, and how to report a security problem.</p>
+            <a href="${companyPage('security')}">${icon('shield', 16)} Security and hosting</a>
           </div>
         </aside>
       </div>
@@ -1201,6 +1212,8 @@ function renderMainContent() {
       return renderSupportPage();
     case 'contact':
       return renderContactPage();
+    case 'security':
+      return renderSecurityPage({ contactEmail: companyContactEmail, contactHref: contactMail('PVADE security report') });
     case 'terms':
       return renderLegalPage('terms');
     case 'privacy':
@@ -1223,11 +1236,24 @@ function renderMainContent() {
 if (!routeExists) {
   document.querySelector('#app').innerHTML = renderStatusPage('notFound', {
     product: 'PVADE Company',
+    title: 'We can’t find that page',
+    message: 'The address may be wrong, or the page has moved. These links lead to the most visited places.',
+    primaryLabel: 'Go to the homepage',
     homeHref: siteLinks.company,
     supportHref: companyPage('support'),
-    secondaryHref: companyPage('products'),
-    secondaryLabel: 'View products',
+    secondaryHref: companyPage('support'),
+    secondaryLabel: 'Contact support',
+    header: renderSiteHeader({ signedIn: isSignedIn() }),
+    footer: renderSiteFooter(),
+    links: [
+      { title: 'Products', text: 'PDF documents, spreadsheets and tools', href: companyPage('products') },
+      { title: 'Documentation', text: 'Guides, API reference, migration', href: siteLinks.documentation },
+      { title: 'Try PVADE', text: 'Interactive demos in the browser', href: siteLinks.demo },
+      { title: 'Pricing', text: '30-day trial, plans for teams', href: companyPage('pricing') },
+    ],
+    allowedOrigins: [siteLinks.documentation, siteLinks.demo].map((href) => new URL(href).origin).join(','),
   });
+  bindSiteHeader();
   bindStatusPage();
 } else {
   document.querySelector('#app').innerHTML = `

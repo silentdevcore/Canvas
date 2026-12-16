@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FiFolder, FiLogIn, FiRefreshCw, FiX } from 'react-icons/fi';
 import { currentDesignerUser, type DesignerUser } from '@/auth/designerAuth';
 import { canImportNativeProject, nativeProjectInbox, nativeProjectKind, NativeProjectError, stageNativeProject } from './nativeProjectLaunch';
+import BrandLogo from '@/components/Brand/BrandLogo';
 import './native-project.css';
 
 export default function NativeProjectLaunchPage() {
@@ -62,25 +63,72 @@ export default function NativeProjectLaunchPage() {
     } finally { busyRef.current = false; if (alive.current) setBusy(false); }
   };
 
-  return <main className="designer-auth-state native-project-launch">
-    <section aria-busy={busy}>
-      <p className="designer-auth-kicker">PVADE</p>
-      <h1>{t('title')}</h1>
-      <p className="native-project-name">{inbox.name ?? t('noFile')}</p>
-      {user ? <p>{user.displayName} · {user.organizations.find(org => org.id === user.activeOrganizationId)?.name ?? ''}</p>
-        : <p>{t('requiresSignIn')}</p>}
-      {(message || inbox.error) && <p role="alert">{message || t(inbox.error!)}</p>}
-      <div className="native-project-actions">
-        {!user && <a href="/pdf/template" target="_blank" rel="noopener noreferrer"><FiLogIn aria-hidden="true" />{t('login')}</a>}
-        <button type="button" disabled={busy} onClick={() => { void refresh(); }}><FiRefreshCw aria-hidden="true" />{t('refresh')}</button>
-        <button type="button" disabled={busy || Boolean(inbox.name)} onClick={() => input.current?.click()}><FiFolder aria-hidden="true" />{t('choose')}</button>
-        <button type="button" disabled={busy || !inbox.name || !user} onClick={() => { void open(); }}><FiFolder aria-hidden="true" />{t('open')}</button>
-        <button type="button" disabled={busy || !inbox.name} onClick={nativeProjectInbox.clear}><FiX aria-hidden="true" />{t('discard')}</button>
-      </div>
-      <input ref={input} type="file" hidden accept=".pvadp,.pvads" onChange={event => {
-        const file = event.target.files?.[0]; event.target.value = '';
-        if (file) nativeProjectInbox.enqueue([{ kind: 'file', name: file.name, getFile: async () => file }]);
-      }} />
-    </section>
-  </main>;
+  const kind = (() => {
+    try { return inbox.name ? nativeProjectKind(inbox.name) : null; } catch { return null; }
+  })();
+  const organization = user?.organizations.find(org => org.id === user.activeOrganizationId)?.name ?? '';
+  const chooseAnother = () => { nativeProjectInbox.clear(); input.current?.click(); };
+
+  // Decision S7: one primary action per state, the file as a card, the target organization visible.
+  return <div className="pvad-status-shell designer-status-shell native-project-shell">
+    <header className="pdf-nav ah-bar designer-status-bar">
+      <span className="pdf-logo"><BrandLogo responsive decorative /><strong>Designer</strong></span>
+    </header>
+    <main className="native-project">
+      <section className="native-project__card" aria-busy={busy} aria-labelledby="native-project-title">
+        <div className="native-project__intro">
+          <h1 id="native-project-title">{t('title')}</h1>
+          <p>{user ? t('leadSignedIn') : t('leadSignedOut')}</p>
+        </div>
+        {inbox.name ? (
+          <div className="native-project__file">
+            <span className={`native-project__type is-${kind ?? 'unknown'}`} aria-hidden="true">
+              {kind === 'spreadsheet' ? 'XLS' : 'PDF'}
+            </span>
+            <span className="native-project__file-text">
+              <strong className="native-project-name">{inbox.name}</strong>
+              {kind && <span>{t(kind === 'pdf' ? 'kindPdf' : 'kindSpreadsheet')}</span>}
+            </span>
+            <button type="button" className="native-project__discard" disabled={busy} onClick={nativeProjectInbox.clear}>
+              <FiX aria-hidden="true" />{t('discard')}
+            </button>
+          </div>
+        ) : (
+          <p className="native-project__empty native-project-name">{t('noFile')}</p>
+        )}
+        {user && <p className="native-project__target">{t('openFor', { user: user.displayName, organization })}</p>}
+        {(message || inbox.error) && <p className="native-project__alert" role="alert">{message || t(inbox.error!)}</p>}
+        {!user ? (
+          <>
+            <a className="pvad-button pvad-button--primary" href="/pdf/template" target="_blank" rel="noopener noreferrer">
+              <FiLogIn aria-hidden="true" />{t('login')}
+            </a>
+            <p className="native-project__secondary">
+              {t('alreadySignedIn')}{' '}
+              <button type="button" className="native-project__link" disabled={busy} onClick={() => { void refresh(); }}>
+                <FiRefreshCw aria-hidden="true" />{t('refresh')}
+              </button>
+            </p>
+          </>
+        ) : inbox.name ? (
+          <>
+            <button type="button" className="pvad-button pvad-button--primary" disabled={busy} onClick={() => { void open(); }}>
+              <FiFolder aria-hidden="true" />{t('open')}
+            </button>
+            <p className="native-project__secondary">
+              <button type="button" className="native-project__link" disabled={busy} onClick={chooseAnother}>{t('chooseAnother')}</button>
+            </p>
+          </>
+        ) : (
+          <button type="button" className="pvad-button pvad-button--primary" disabled={busy} onClick={() => input.current?.click()}>
+            <FiFolder aria-hidden="true" />{t('choose')}
+          </button>
+        )}
+        <input ref={input} type="file" hidden accept=".pvadp,.pvads" onChange={event => {
+          const file = event.target.files?.[0]; event.target.value = '';
+          if (file) nativeProjectInbox.enqueue([{ kind: 'file', name: file.name, getFile: async () => file }]);
+        }} />
+      </section>
+    </main>
+  </div>;
 }

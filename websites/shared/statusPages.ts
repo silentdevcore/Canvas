@@ -36,6 +36,29 @@ export interface PvadStatusPageOptions {
   subscriptionHref?: string;
   supportHref?: string;
   allowedOrigins?: string;
+  /** Trusted markup of the site's own header (e.g. `renderSiteHeader()`); never customer input. */
+  header?: string;
+  /** Trusted markup of the site's own footer (e.g. `renderSiteFooter()`); never customer input. */
+  footer?: string;
+  /** Popular destinations shown beside the message ("Popular pages"). */
+  links?: ReadonlyArray<{ title: string; text?: string; href: string }>;
+  /** Trusted logo markup for the slim default header, e.g. `pvadeLogo()` from brandLogo.js. */
+  logo?: string;
+  /** Legal links for the slim default footer, so every page keeps them reachable. */
+  legalLinks?: ReadonlyArray<{ label: string; href: string }>;
+}
+
+export type PvadStatusCategory =
+  | 'signIn' | 'access' | 'subscription' | 'page' | 'request' | 'service' | 'connection' | 'app';
+/** Who can act: wait (nothing to do), fix (the person can solve it), stop (a fault or a block). */
+export type PvadStatusTone = 'wait' | 'fix' | 'stop';
+
+export interface PvadStatusPresentation {
+  category: PvadStatusCategory;
+  categoryLabel: string;
+  tone: PvadStatusTone;
+  /** Stroke paths of a 24 × 24 icon, drawn with `fill="none" stroke="currentColor"`. */
+  icon: readonly string[];
 }
 
 export interface PvadStatusPageModel extends PvadStatusDefinition {
@@ -195,6 +218,77 @@ const STATUS_DEFINITIONS: Readonly<Record<PvadStatusKey, PvadStatusDefinition>> 
   },
 });
 
+const CATEGORY_LABELS: Readonly<Record<PvadStatusCategory, string>> = Object.freeze({
+  signIn: 'Sign-in',
+  access: 'Access',
+  subscription: 'Subscription',
+  page: 'Page',
+  request: 'Request',
+  service: 'Service',
+  connection: 'Connection',
+  app: 'Application',
+});
+
+const ICONS = Object.freeze({
+  search: ['M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z', 'M20 20l-4.35-4.35'],
+  lock: ['M5 11h14v10H5z', 'M8 11V7a4 4 0 0 1 8 0v4'],
+  clock: ['M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z', 'M12 7v5l3 2'],
+  alert: ['M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', 'M12 9v4', 'M12 17h.01'],
+  wrench: ['M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z'],
+  offline: ['M2 2l20 20', 'M8.5 16.4a5 5 0 0 1 7 0', 'M5 12.5a10 10 0 0 1 4.2-2.3', 'M19 12.5a10 10 0 0 0-2.6-1.7', 'M1.5 9a15 15 0 0 1 4.6-2.8', 'M10.7 5.1A15 15 0 0 1 22.5 9', 'M12 20h.01'],
+  refresh: ['M21 4v6h-6', 'M20.5 15a9 9 0 1 1-2.1-9.4L21 10'],
+});
+
+const CATEGORY_ICONS: Readonly<Record<PvadStatusCategory, readonly string[]>> = Object.freeze({
+  signIn: ICONS.lock, access: ICONS.lock, subscription: ICONS.clock, page: ICONS.search,
+  request: ICONS.alert, service: ICONS.alert, connection: ICONS.offline, app: ICONS.refresh,
+});
+
+const STATUS_PRESENTATION: Readonly<Record<PvadStatusKey, { category: PvadStatusCategory; tone: PvadStatusTone; icon?: readonly string[] }>> = Object.freeze({
+  badRequest: { category: 'page', tone: 'fix' },
+  unauthenticated: { category: 'signIn', tone: 'fix' },
+  sessionExpired: { category: 'signIn', tone: 'fix', icon: ICONS.clock },
+  forbidden: { category: 'access', tone: 'fix' },
+  entitlementDenied: { category: 'subscription', tone: 'fix', icon: ICONS.lock },
+  suspended: { category: 'access', tone: 'stop' },
+  trialExpired: { category: 'subscription', tone: 'fix' },
+  notFound: { category: 'page', tone: 'wait' },
+  conflict: { category: 'request', tone: 'fix', icon: ICONS.refresh },
+  expiredLink: { category: 'page', tone: 'fix', icon: ICONS.clock },
+  fileTooLarge: { category: 'request', tone: 'fix' },
+  rateLimited: { category: 'request', tone: 'fix', icon: ICONS.clock },
+  requestTimeout: { category: 'request', tone: 'stop', icon: ICONS.clock },
+  unexpected: { category: 'service', tone: 'stop' },
+  upstreamUnavailable: { category: 'service', tone: 'stop' },
+  unavailable: { category: 'service', tone: 'stop' },
+  maintenance: { category: 'service', tone: 'stop', icon: ICONS.wrench },
+  timeout: { category: 'request', tone: 'stop', icon: ICONS.clock },
+  offline: { category: 'connection', tone: 'stop' },
+  incompatibleVersion: { category: 'app', tone: 'fix' },
+  unsupportedBrowser: { category: 'app', tone: 'fix', icon: ICONS.alert },
+});
+
+/** Category, tone and icon shared by the Designer and the websites, so every status page reads the same way. */
+export function getStatusPresentation(statusKey: PvadStatusKey): PvadStatusPresentation {
+  getStatusDefinition(statusKey);
+  const entry = STATUS_PRESENTATION[statusKey];
+  return {
+    category: entry.category,
+    categoryLabel: CATEGORY_LABELS[entry.category],
+    tone: entry.tone,
+    icon: entry.icon ?? CATEGORY_ICONS[entry.category],
+  };
+}
+
+/** Eyebrow line above the title, e.g. "Page · 404"; statuses without an HTTP code show the category only. */
+export function statusEyebrow(categoryLabel: string, httpStatus: number | null) {
+  return httpStatus ? `${categoryLabel} · ${httpStatus}` : categoryLabel;
+}
+
+function renderStatusIcon(paths: readonly string[]) {
+  return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">${paths.map((d) => `<path d="${d}"></path>`).join('')}</svg>`;
+}
+
 const ACTION_LABELS = Object.freeze({
   back: 'Go back',
   home: 'Go home',
@@ -276,29 +370,53 @@ export function renderStatusPage(statusKey: PvadStatusKey, options: PvadStatusPa
   };
   const diagnosticParts = [displayDiagnosticCode(options.diagnosticCode), options.correlationId].filter(Boolean);
   const allowedOrigins = (options.allowedOrigins || '').split(',').map(value => value.trim()).filter(Boolean);
-  const statusLabel = definition.httpStatus ? String(definition.httpStatus) : 'PVADE';
+  const presentation = getStatusPresentation(statusKey);
+  const eyebrow = statusEyebrow(presentation.categoryLabel, definition.httpStatus);
   const title = displaySystemMessage(options.title || definition.title);
   const message = displaySystemMessage(options.message || definition.message);
+  const link = (href: string) => escapeHtml(safeHref(href, '/', allowedOrigins));
+  const productLabel = product.replace(/^PVADE\s+/, '');
+  const header = options.header ?? `
+    <header class="pvad-status-header">
+      <a class="pvad-status-header__brand" href="${link(hrefs.home)}" aria-label="${escapeHtml(product)} home">${options.logo ?? '<span class="pvad-status-header__wordmark">PVADE</span>'}</a>
+      ${productLabel && productLabel !== product ? `<span class="pvad-status-header__divider" aria-hidden="true"></span><span class="pvad-status-header__product">${escapeHtml(productLabel)}</span>` : ''}
+    </header>`;
+  const legal = (options.legalLinks ?? [])
+    .map((item) => `<a href="${link(item.href)}">${escapeHtml(item.label)}</a>`).join('');
+  const footer = options.footer ?? `
+    <footer class="pvad-status-footer">
+      <span>Need help? <a href="${link(options.supportHref || '/support')}">Contact PVADE Support</a></span>
+      ${legal ? `<nav class="pvad-status-footer__legal" aria-label="Legal">${legal}</nav>` : ''}
+    </footer>`;
+  const links = (options.links ?? []).map((item) => `
+          <a class="pvad-status-links__item" href="${link(item.href)}">
+            <span><strong>${escapeHtml(item.title)}</strong>${item.text ? `<span>${escapeHtml(item.text)}</span>` : ''}</span>
+            <span class="pvad-status-links__arrow" aria-hidden="true">→</span>
+          </a>`).join('');
+  const diagnostic = diagnosticParts.join(' / ');
 
   return `
-    <main class="pvad-status-page" data-status-key="${escapeHtml(statusKey)}"${options.correlationId ? ` data-correlation-id="${escapeHtml(options.correlationId)}"` : ''} tabindex="-1">
-      <div class="pvad-status-page__brand" aria-label="${escapeHtml(product)}">
-        <span class="pvad-status-page__mark" aria-hidden="true">PVADE</span>
-        <span>${escapeHtml(product)}</span>
-      </div>
-      <section class="pvad-status-page__content" aria-labelledby="pvad-status-title" aria-live="polite" aria-atomic="true">
-        <p class="pvad-status-page__code">${escapeHtml(statusLabel)}</p>
-        <h1 id="pvad-status-title" tabindex="-1">${escapeHtml(title)}</h1>
-        <p class="pvad-status-page__message">${escapeHtml(message)}</p>
-        ${options.workState ? `<p class="pvad-status-page__work-state">${escapeHtml(options.workState)}</p>` : ''}
-        <div class="pvad-status-page__actions">
-          <a class="pvad-button pvad-button--primary" href="${escapeHtml(safeHref(hrefs[action], '/', allowedOrigins))}" data-status-action="${escapeHtml(action)}">${escapeHtml(options.primaryLabel || ACTION_LABELS[action])}</a>
-          ${options.secondaryHref && options.secondaryLabel ? `<a class="pvad-button pvad-button--secondary" href="${escapeHtml(safeHref(options.secondaryHref, '/', allowedOrigins))}">${escapeHtml(options.secondaryLabel)}</a>` : ''}
-        </div>
-        ${diagnosticParts.length ? `<div class="pvad-status-page__diagnostic"><span>Diagnostic details</span><code>${escapeHtml(diagnosticParts.join(' / '))}</code><button type="button" data-copy-diagnostic="${escapeHtml(diagnosticParts.join(' / '))}">Copy</button></div>` : ''}
-      </section>
-      <footer class="pvad-status-page__footer">Need help? <a href="${escapeHtml(safeHref(options.supportHref || '/support', '/', allowedOrigins))}">Contact PVADE Support</a>.</footer>
-    </main>`;
+    <div class="pvad-status-shell">
+      ${header}
+      <main class="pvad-status-page pvad-status-page--${presentation.tone}" data-status-key="${escapeHtml(statusKey)}"${options.correlationId ? ` data-correlation-id="${escapeHtml(options.correlationId)}"` : ''}>
+        <section class="pvad-status-page__content${links ? ' has-links' : ''}" aria-labelledby="pvad-status-title" aria-live="polite" aria-atomic="true">
+          <div class="pvad-status-page__text">
+            <span class="pvad-status-page__icon" aria-hidden="true">${renderStatusIcon(presentation.icon)}</span>
+            <p class="pvad-status-page__code">${escapeHtml(eyebrow)}</p>
+            <h1 id="pvad-status-title" tabindex="-1">${escapeHtml(title)}</h1>
+            <p class="pvad-status-page__message">${escapeHtml(message)}</p>
+            ${options.workState ? `<p class="pvad-status-page__work-state">${escapeHtml(options.workState)}</p>` : ''}
+            <div class="pvad-status-page__actions">
+              <a class="pvad-button pvad-button--primary" href="${link(hrefs[action])}" data-status-action="${escapeHtml(action)}">${escapeHtml(options.primaryLabel || ACTION_LABELS[action])}</a>
+              ${options.secondaryHref && options.secondaryLabel ? `<a class="pvad-button pvad-button--secondary" href="${link(options.secondaryHref)}">${escapeHtml(options.secondaryLabel)}</a>` : ''}
+            </div>
+            ${diagnostic ? `<details class="pvad-status-page__diagnostic"><summary>Technical details for support</summary><div><code>${escapeHtml(diagnostic)}</code><button type="button" data-copy-diagnostic="${escapeHtml(diagnostic)}">Copy</button></div></details>` : ''}
+          </div>
+          ${links ? `<nav class="pvad-status-links" aria-label="Popular pages">${links}</nav>` : ''}
+        </section>
+      </main>
+      ${footer}
+    </div>`;
 }
 
 export function bindStatusPage(container: Document | Element = document) {

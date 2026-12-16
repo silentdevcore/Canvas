@@ -20,7 +20,8 @@ const CommandPalette = lazy(() => import('@/components/Layout/CommandPalette'));
 type Area = 'home' | 'pdf' | 'spreadsheet' | 'docs';
 
 interface AppHeaderProps {
-  activePage: Area;
+  /** The current area; left out on pages that belong to none (e.g. "page not found"). */
+  activePage?: Area;
   /** The editor workspace: the search shrinks to an icon and the phone area bar is hidden. */
   compact?: boolean;
 }
@@ -115,7 +116,9 @@ const AppHeader: React.FC<AppHeaderProps> = ({ activePage, compact = false }) =>
   return (
     <>
       <header className={`pdf-nav ah-bar${compact ? ' is-compact' : ''}`}>
-        <Link className="pdf-logo" to="/" aria-label={t('nav.logoHome')}>
+        <Link className="pdf-logo" to="/">
+          {/* Name from content, so it contains the visible word (WCAG 2.5.3). */}
+          <span className="sr-only">{t('nav.logoHome')}</span>
           <BrandLogo responsive decorative />
           <strong>Designer</strong>
         </Link>
@@ -135,7 +138,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ activePage, compact = false }) =>
         </nav>
 
         <div className="pdf-nav-actions ah-actions">
-          <button type="button" className="ah-search" onClick={() => setPaletteOpen(true)} aria-label={`${t('nav.search.open')} (${shortcutKey})`} aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}>
+          <button type="button" className="ah-search" onClick={() => setPaletteOpen(true)} aria-label={`${t('nav.search.placeholder')} ${shortcutKey}`} aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}>
             <FiSearch aria-hidden="true" />
             <span className="ah-search-text">{t('nav.search.placeholder')}</span>
             <kbd aria-hidden="true">{shortcutKey}</kbd>

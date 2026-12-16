@@ -190,7 +190,7 @@ export const siteFooterGroups = [
   { title: 'Developers', links: [
     ['Documentation', siteLinks.documentation], ['API reference', `${siteLinks.documentation}#api-reference`],
     ['Migration guides', `${siteLinks.documentation}#migration`], ['Release notes', `${siteLinks.documentation}#release-notes`],
-    ['Security notes', `${siteLinks.demo}SECURITY_AND_HOSTING.md`]] },
+    ['Security and hosting', companyPage('security')]] },
   { title: 'Company', links: [
     ['About', companyPage('about')], ['Support', companyPage('support')], ['Contact sales', companyPage('contact')],
     ['Demos', siteLinks.demo]] },

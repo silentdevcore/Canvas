@@ -244,7 +244,24 @@ test('support: four ways to get help, support e-mail, guides per topic, and sign
   await expect(topics.filter({ hasText: 'Viewer and forms workflows' })).toHaveAttribute('href', /#pdf-viewer-details$/);
   const side = page.getByRole('complementary', { name: 'Customers and preparation' });
   await expect(side.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', /login\?returnUrl=/);
-  await expect(side.getByRole('link', { name: 'Security notes' })).toHaveAttribute('href', /SECURITY_AND_HOSTING\.md$/);
+  await expect(side.getByRole('link', { name: 'Security and hosting' })).toHaveAttribute('href', /\/security\.html$/);
+  await noOverflow(page);
+});
+
+test('security and hosting: one page instead of the raw notes, report by e-mail, open points marked', async ({ page }) => {
+  await open(page, '/security.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How PVADE handles your documents and accounts');
+  await expect(page.locator('.co-security-facts__list li')).toHaveCount(4);
+  const toc = page.getByRole('navigation', { name: 'On this page' });
+  await expect(toc.getByRole('link')).toHaveCount(7);
+  await page.getByRole('link', { name: 'Report a security problem' }).click();
+  await expect(page).toHaveURL(/#report$/);
+  await expect(page.locator('#report').getByRole('link', { name: /support@pvade\.com/ }))
+    .toHaveAttribute('href', 'mailto:support@pvade.com?subject=PVADE%20security%20report');
+  await expect(page.locator('.co-pending')).toHaveCount(4);
+  // Footer groups are collapsed on phones, so the link is checked by its target, not its visibility.
+  await expect(page.locator('footer a[href$="/security.html"]')).toHaveText('Security and hosting');
+  await expect(page.locator('a[href*="SECURITY_AND_HOSTING"]')).toHaveCount(0);
   await noOverflow(page);
 });
 

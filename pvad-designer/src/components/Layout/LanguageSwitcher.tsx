@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/i18n';
+import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/i18n/languages';
 
 const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
   en: 'English',

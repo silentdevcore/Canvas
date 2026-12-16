@@ -41,6 +41,7 @@ export default {
         pricing: resolve(rootDir, 'pricing.html'),
         about: resolve(rootDir, 'about.html'),
         support: resolve(rootDir, 'support.html'),
+        security: resolve(rootDir, 'security.html'),
         contact: resolve(rootDir, 'contact.html'),
         terms: resolve(rootDir, 'terms.html'),
         privacy: resolve(rootDir, 'privacy.html'),

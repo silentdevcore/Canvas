@@ -4,6 +4,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import resourcesToBackend from 'i18next-resources-to-backend';
 import pdfViewerEn from '../locales/en/pdfViewer.json';
 import pdfViewerDe from '../locales/de/pdfViewer.json';
+import { SUPPORTED_LANGUAGES } from './languages';
 
 try {
   localStorage.getItem('pvad_locale');
@@ -11,10 +12,7 @@ try {
   // Browser language detection remains available when storage is blocked.
 }
 
-export const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'ar'] as const;
-export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
-
-export const RTL_LANGUAGES: SupportedLanguage[] = ['ar'];
+export { RTL_LANGUAGES, SUPPORTED_LANGUAGES, type SupportedLanguage } from './languages';
 
 export const NAMESPACES = [
   'common', 'home', 'templates', 'gallery', 'editor', 'create', 'importer',

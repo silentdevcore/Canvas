@@ -3,8 +3,8 @@ import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { bindDetail } from './interactions.js';
 import { renderApp, renderExamplePage } from './renderers.js';
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
-import { siteLinks } from '../../shared/siteLinks.js';
-import { bindSiteHeader } from '../../shared/siteChrome.js';
+import { companyPage, siteLinks } from '../../shared/siteLinks.js';
+import { bindSiteHeader, renderSiteFooter, renderSiteHeader } from '../../shared/siteChrome.js';
 import { bindStatusPage, renderStatusPage } from '../../shared/statusPages.ts';
 import {
   bindInvoiceWorkspace, invoiceRoute, loadWorkspaceState, renderInvoiceWorkspace, unbindInvoiceWorkspace,
@@ -62,12 +62,21 @@ function mount({ fromHashChange = false } = {}) {
       product: 'Try PVADE',
       title: requestedDemo ? 'Example not found' : undefined,
       message: requestedDemo ? 'This example is unavailable or has moved.' : undefined,
+      primaryLabel: 'Go to all demos',
       homeHref: siteLinks.demo,
-      supportHref: siteLinks.demo,
+      supportHref: companyPage('support'),
       secondaryHref: siteLinks.documentation,
       secondaryLabel: 'Open documentation',
-      allowedOrigins: new URL(siteLinks.documentation).origin,
+      header: renderSiteHeader({ active: 'demo' }),
+      footer: renderSiteFooter(),
+      links: [
+        { title: 'All demos', text: 'PDF, spreadsheet and migration examples', href: siteLinks.demo },
+        { title: 'Documentation', text: 'Guides, API reference, migration', href: siteLinks.documentation },
+        { title: 'Products', text: 'What PVADE includes', href: companyPage('products') },
+      ],
+      allowedOrigins: [siteLinks.documentation, siteLinks.company].map((href) => new URL(href).origin).join(','),
     });
+    bindSiteHeader();
     bindStatusPage();
     return;
   }

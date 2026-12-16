@@ -5,5 +5,6 @@
   "unsupported": "Elija un proyecto PVADP o PVADS.", "multiple": "Abra un solo proyecto a la vez.",
   "expired": "Esta transferencia ha caducado. Vuelva a abrir el proyecto.", "tooLarge": "El proyecto no debe estar vacío ni superar los 25 MiB.",
   "busy": "Ya hay un proyecto pendiente. Ábralo o descártelo primero.", "accountChanged": "Su cuenta u organización ha cambiado. Compruebe el acceso y vuelva a intentarlo.",
-  "failed": "No se pudo abrir el proyecto. Compruebe el acceso y vuelva a intentarlo."
+  "failed": "No se pudo abrir el proyecto. Compruebe el acceso y vuelva a intentarlo.",
+  "leadSignedIn": "Transferido desde la aplicación de escritorio. Se abre como un documento nuevo en el Designer.", "leadSignedOut": "Inicie sesión. Después continuará aquí con el mismo proyecto.", "kindPdf": "Proyecto PDF", "kindSpreadsheet": "Proyecto de hoja de cálculo", "openFor": "Se abre para {{user}} en {{organization}}", "alreadySignedIn": "¿Ya ha iniciado sesión?", "chooseAnother": "Elegir otro proyecto"
 }

@@ -710,6 +710,13 @@ function render(): void {
       homeHref: state.user ? '/dashboard' : '/login',
       primaryLabel: state.user ? 'Return to account' : 'Go to sign in',
       supportHref: '/support',
+      logo: pvadeLogo({ className: 'pvad-status-header__logo' }),
+      legalLinks: [
+        { label: tr('legalTerms'), href: companyPage('terms') },
+        { label: tr('legalPrivacy'), href: companyPage('privacy') },
+        { label: tr('legalImprint'), href: companyPage('imprint') },
+      ],
+      allowedOrigins: new URL(siteLinks.company).origin,
     });
     bindStatusPage(app);
     return;

@@ -9,7 +9,9 @@ import {
   redirectToAccount,
   shouldRedirectToAccount,
 } from './designerAuth';
+import { useTranslation } from 'react-i18next';
 import StatusPage from '@/components/StatusPage';
+import BrandLogo from '@/components/Brand/BrandLogo';
 import DesignerDocumentScope from './DesignerDocumentScope';
 import { readDesignerRuntimeConfig, RuntimeConfigurationError } from '@/config/runtimeConfig';
 import type { PvadStatusKey } from '../../../websites/shared/statusPages';
@@ -162,14 +164,52 @@ const DesignerAuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
       />
     );
   }
+  return <DesignerAuthLoading completing={location.pathname === '/auth/callback'} />;
+};
+
+/** Slow sign-in checks offer a retry only after this delay, so fast checks never flash a button (decision S3). */
+export const SLOW_SIGN_IN_MS = 10_000;
+
+/**
+ * Decision S3: the loading state already shows the header frame of the app, so the page does not jump when
+ * the Designer appears. The header placeholders are decorative.
+ */
+export const DesignerAuthLoading: React.FC<{ completing: boolean }> = ({ completing }) => {
+  const { t } = useTranslation('status');
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), SLOW_SIGN_IN_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
-    <main className="designer-auth-state" aria-busy="true">
-      <section>
-        <span className="designer-auth-spinner" aria-hidden="true" />
-        <p className="designer-auth-kicker">PVADE</p>
-        <h1>{location.pathname === '/auth/callback' ? 'Completing sign in' : 'Checking Designer access'}</h1>
-      </section>
-    </main>
+    <div className="designer-loading">
+      <header className="pdf-nav ah-bar designer-status-bar">
+        <span className="pdf-logo">
+          <BrandLogo responsive decorative />
+          <strong>Designer</strong>
+        </span>
+        <span className="designer-status-bar__spacer" />
+        <span className="designer-loading__placeholder is-search" aria-hidden="true" />
+        <span className="designer-loading__placeholder is-icon" aria-hidden="true" />
+        <span className="designer-loading__placeholder is-user" aria-hidden="true" />
+      </header>
+      <main className="designer-loading__main" aria-busy="true">
+        <section className="designer-loading__status" role="status">
+          <span className="designer-loading__spinner" aria-hidden="true" />
+          <h1>{completing ? t('loading.completing') : t('loading.checking')}</h1>
+          <p>{t('loading.wait')}</p>
+        </section>
+      </main>
+      <footer className="designer-loading__footer">
+        {slow && (
+          <p>
+            {t('loading.slow')}{' '}
+            <button type="button" onClick={() => location.reload()}>{t('actions.retry')}</button>
+          </p>
+        )}
+      </footer>
+    </div>
   );
 };
 

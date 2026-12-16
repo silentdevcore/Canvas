@@ -17,6 +17,7 @@ const RequireDesignerPermission: React.FC<React.PropsWithChildren<{
 }) => {
   const { user } = useDesignerAuth();
   const { t } = useTranslation('common');
+  const { t: tStatus } = useTranslation('status');
   const { search } = useLocation();
   const acceptedPermissions = typeof permission === 'string' ? [permission] : permission;
   const denial = designerPermissionDenial(user, acceptedPermissions);
@@ -32,7 +33,10 @@ const RequireDesignerPermission: React.FC<React.PropsWithChildren<{
         <p className="designer-auth-kicker">PVADE</p>
         <h1>{t(`permissions.${prefix}Title`)}</h1>
         <p>{t(`permissions.${prefix}Message`)}</p>
-        <code>{acceptedPermissions.join(' | ')}</code>
+        <details className="designer-auth-details">
+          <summary>{tStatus('technicalDetails')}</summary>
+          <code>{acceptedPermissions.join(' | ')}</code>
+        </details>
       </section>
     </main>
   );

@@ -60,6 +60,7 @@ export function companyPage(path = '') {
     'pricing',
     'about',
     'support',
+    'security',
     'contact',
     'terms',
     'privacy',

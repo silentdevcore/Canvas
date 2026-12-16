@@ -1,0 +1,18 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "status-and-sign-in-pages-redesign",
+  "impact": "patch",
+  "components": [
+    "designer",
+    "account",
+    "admin",
+    "company",
+    "demo",
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Sign-in, loading, error and not-found pages use the new PVADE design in every app: plain explanations, one clear next step, technical details folded away, and helpful links on not-found pages. Opening a local project shows the file and target organization.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

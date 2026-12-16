@@ -29,12 +29,26 @@ afterEach(() => { act(() => root.unmount()); container.remove(); clearNativeProj
 const render = async () => { await act(async () => { root.render(<MemoryRouter><NativeProjectLaunchPage /></MemoryRouter>); }); };
 const button = (text: string) => Array.from(container.querySelectorAll('button')).find(item => item.textContent === text)!;
 
+test('signed-in launch shows one primary action and the organization it opens in', async () => {
+  auth.mockResolvedValue(user);
+  nativeProjectInbox.enqueue([{ kind: 'file', name: 'offer.pvads', getFile: jest.fn() }]);
+  await render();
+  const primary = container.querySelectorAll('.pvad-button--primary');
+  expect(primary).toHaveLength(1);
+  expect(primary[0].textContent).toBe(labels.open);
+  expect(container.querySelector('.native-project__type')?.className).toContain('is-spreadsheet');
+  expect(container.querySelector('.native-project__target')?.textContent).toBe(labels.openFor);
+});
+
 test('anonymous launch keeps file bytes unread and offers a separate sign-in window', async () => {
   auth.mockRejectedValue({ status: 401 });
   const read = jest.fn(); nativeProjectInbox.enqueue([{ kind: 'file', name: 'private.pvadp', getFile: read }]);
   await render();
-  expect(button(labels.open).disabled).toBe(true);
+  // Decision S7: without a session the only primary action is signing in; opening is not offered.
+  expect(button(labels.open)).toBeUndefined();
+  expect(container.querySelector('.native-project-name')?.textContent).toBe('private.pvadp');
   const link = container.querySelector('a')!;
+  expect(link.textContent).toBe(labels.login);
   expect(link.getAttribute('href')).toBe('/pdf/template');
   expect(link.getAttribute('rel')).toContain('noopener');
   expect(read).not.toHaveBeenCalled(); expect(navigate).not.toHaveBeenCalled();

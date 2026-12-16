@@ -1,0 +1,16 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "company-security-and-hosting-page",
+  "impact": "patch",
+  "components": [
+    "company",
+    "demo",
+    "documentation",
+    "account"
+  ],
+  "category": "fixed",
+  "summary": "The footer link to security notes no longer ends on an error page: a new Security and hosting page explains how documents, accounts and browser storage are handled and how to report a security problem.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

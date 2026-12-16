@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import '@/i18n';
-import { RTL_LANGUAGES, type SupportedLanguage } from '@/i18n';
+import { RTL_LANGUAGES, type SupportedLanguage } from '@/i18n/languages';
 
 interface LocaleProviderProps {
   children: React.ReactNode;

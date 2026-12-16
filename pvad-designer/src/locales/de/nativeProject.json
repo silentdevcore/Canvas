@@ -5,5 +5,6 @@
   "unsupported": "Wählen Sie ein PVADP- oder PVADS-Projekt.", "multiple": "Öffnen Sie jeweils nur ein Projekt.",
   "expired": "Diese Dateiübergabe ist abgelaufen. Öffnen Sie das Projekt erneut.", "tooLarge": "Das Projekt darf nicht leer und höchstens 25 MiB groß sein.",
   "busy": "Ein Projekt wartet bereits. Öffnen oder verwerfen Sie es zuerst.", "accountChanged": "Ihr Konto oder Ihre Organisation hat sich geändert. Prüfen Sie den Zugriff und versuchen Sie es erneut.",
-  "failed": "Das Projekt konnte nicht geöffnet werden. Prüfen Sie den Zugriff und versuchen Sie es erneut."
+  "failed": "Das Projekt konnte nicht geöffnet werden. Prüfen Sie den Zugriff und versuchen Sie es erneut.",
+  "leadSignedIn": "Aus der Desktop-App übergeben. Es wird als neues Dokument im Designer geöffnet.", "leadSignedOut": "Melden Sie sich an. Danach geht es hier mit demselben Projekt weiter.", "kindPdf": "PDF-Projekt", "kindSpreadsheet": "Tabellen-Projekt", "openFor": "Öffnet für {{user}} in {{organization}}", "alreadySignedIn": "Schon angemeldet?", "chooseAnother": "Anderes Projekt wählen"
 }

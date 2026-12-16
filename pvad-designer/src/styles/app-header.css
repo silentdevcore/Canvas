@@ -5,13 +5,13 @@
 .ah-areas { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--color-gray-100); }
 .ah-area { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 9px; color: var(--color-gray-600); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .ah-area svg { width: 16px; height: 16px; }
-.ah-area small { color: var(--color-gray-400); font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+.ah-area small { color: var(--color-gray-600); font-size: 10px; font-weight: 700; letter-spacing: .03em; }
 .ah-area:hover { color: var(--color-ink); }
 .ah-area.is-active { background: #fff; color: #9a3412; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .ah-area.is-active svg, .ah-area.is-active small { color: var(--color-primary); }
 
 .ah-actions { margin-inline-start: auto; gap: 8px; }
-.ah-search { display: inline-flex; align-items: center; gap: 8px; width: 260px; height: 38px; padding: 0 10px; border: 1px solid var(--color-gray-200); border-radius: 10px; background: var(--color-gray-50); color: var(--color-gray-400); font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+.ah-search { display: inline-flex; align-items: center; gap: 8px; width: 260px; height: 38px; padding: 0 10px; border: 1px solid var(--color-gray-200); border-radius: 10px; background: var(--color-gray-50); color: var(--color-gray-500); font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
 .ah-search:hover { border-color: var(--color-gray-300); color: var(--color-gray-600); }
 .ah-search svg { width: 15px; height: 15px; flex: none; }
 .ah-search-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -38,6 +38,7 @@
 .um-panel { display: grid; gap: 2px; font-size: 13px; }
 .um-panel hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--color-gray-100); }
 .um-who { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px; }
+.um-avatar[data-initials]::before { content: attr(data-initials); }
 .um-who .um-avatar { width: 38px; height: 38px; font-size: 13px; }
 .um-who strong { display: block; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .um-who small { display: block; overflow: hidden; color: var(--color-gray-500); text-overflow: ellipsis; white-space: nowrap; }

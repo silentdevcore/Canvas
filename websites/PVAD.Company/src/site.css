@@ -404,3 +404,71 @@
   body:has(.pvad-site--company):has(.pvad-storage-notice) { padding-bottom: 0; }
   [data-legal-content] { max-width: none; }
 }
+
+/* Security and hosting page (checklists/Security-Page.md) */
+.co-pending { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #92400e; background: #fef3c7; font-size: 12px; font-weight: 700; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+.co-security-head__row { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-end; }
+.co-security-head__text { flex: 999 1 520px; min-width: 0; }
+.co-security-head__text .co-kicker { margin-top: 20px; }
+.co-security-head__side { flex: 1 1 280px; display: grid; gap: 12px; padding: 20px; border: 1px solid var(--co-line); border-radius: 14px; background: #fff; }
+.co-security-head__side .co-button { white-space: normal; text-align: center; }
+.co-security-head__side p { margin: 0; color: var(--co-muted); font-size: 14px; line-height: 1.55; }
+.co-security-facts { padding: 40px 0 0; }
+.co-security-facts__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.co-security-facts__list li { display: grid; gap: 10px; align-content: start; padding: 22px; border: 1px solid var(--co-line); border-radius: 14px; }
+.co-security-facts__list strong { color: var(--co-ink); font-size: 17px; }
+.co-security-facts__list li > span:last-child { color: var(--co-muted); font-size: 15px; line-height: 1.55; }
+.co-security { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; padding: 40px 0 72px; }
+.co-security__toc { flex: 1 1 220px; position: sticky; top: 88px; padding: 18px; border: 1px solid var(--co-line); border-radius: 14px; background: var(--co-soft); }
+.co-security__toc h2 { margin: 0 0 8px; padding: 0 10px; color: #64748b; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+.co-security__toc ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.co-security__toc a { display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 8px; color: var(--co-navy); font-size: 15px; font-weight: 600; text-decoration: none; }
+.co-security__toc a:hover { background: #eef2f7; }
+.co-security__body { flex: 999 1 560px; min-width: 0; display: grid; gap: 20px; }
+.co-security__body section { scroll-margin-top: 96px; }
+.co-security-card { padding: 28px; border: 1px solid var(--co-line); border-radius: 16px; }
+.co-security-card__head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.co-security-card__head .co-points__icon { flex: none; }
+.co-security-card h2, .co-security-hosting h2, .co-security-docs h2 { margin: 0; color: var(--co-navy); font-size: 24px; letter-spacing: -.01em; }
+.co-security-card > p { margin: 0 0 14px; color: #334155; font-size: 16px; line-height: 1.6; }
+.co-security-card__points { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+.co-security-card__points li { display: flex; gap: 10px; color: #334155; font-size: 15px; line-height: 1.55; }
+.co-security-card .co-more { min-height: 44px; }
+.co-security-card__points .co-icon { flex: none; margin-top: 3px; color: #15803d; }
+.co-security-hosting { padding-top: 12px; }
+.co-security-hosting > p { margin: 8px 0 18px; color: var(--co-muted); font-size: 16px; }
+.co-security-hosting__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.co-security-hosting__option { padding: 26px; border: 1px solid var(--co-line); border-radius: 16px; }
+.co-security-hosting__option--own { background: var(--co-soft); }
+.co-security-hosting__option h3 { margin: 6px 0 14px; color: var(--co-ink); font-size: 20px; }
+.co-security-hosting__option dl { display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 10px 16px; margin: 0; font-size: 15px; line-height: 1.5; }
+.co-security-hosting__option dt { color: var(--co-muted); }
+.co-security-hosting__option dd { margin: 0; color: #334155; }
+.co-security-hosting__option dd a { color: var(--co-navy); font-weight: 700; }
+.co-security-report { display: flex; flex-wrap: wrap; gap: 28px; padding: 34px; border-radius: 20px; color: #fff; background: var(--co-navy); }
+.co-security-report__text { flex: 999 1 380px; min-width: 0; }
+.co-security-report__kicker { margin: 0 0 8px; color: #ffb36b; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.co-security-report h2 { margin: 0 0 12px; color: #fff; font-size: 28px; letter-spacing: -.01em; }
+.co-security-report__text > p:not(.co-security-report__kicker) { margin: 0 0 20px; color: #dbe4ee; font-size: 16px; line-height: 1.6; }
+.co-security-report__mail { color: var(--co-navy); background: #fff; white-space: normal; overflow-wrap: anywhere; }
+.co-security-report__mail:hover { background: #eef2f7; }
+.co-security-report__include { flex: 1 1 280px; padding: 22px; border-radius: 14px; background: var(--co-navy-deep); }
+.co-security-report__include h3 { margin: 0 0 10px; color: #fff; font-size: 16px; }
+.co-security-report__include ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #dbe4ee; font-size: 15px; line-height: 1.5; }
+.co-security-docs ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.co-security-docs a { display: grid; gap: 6px; height: 100%; box-sizing: border-box; padding: 18px 20px; border: 1px solid var(--co-line); border-radius: 12px; text-decoration: none; }
+.co-security-docs a:hover { border-color: var(--co-navy); }
+.co-security-docs strong { display: inline-flex; gap: 6px; align-items: center; color: var(--co-navy); font-size: 16px; }
+.co-security-docs a span { color: var(--co-muted); font-size: 14px; line-height: 1.5; }
+@media (max-width: 860px) {
+  .co-security__toc { position: static; }
+}
+@media (max-width: 560px) {
+  .co-security-card, .co-security-hosting__option { padding: 20px; }
+  .co-security-report { padding: 24px; }
+  .co-security-hosting__option dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .co-security-hosting__option dd { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.co-security) { scroll-behavior: smooth; }
+}

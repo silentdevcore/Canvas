@@ -13,7 +13,7 @@ import { confirmSessionLeave, markSessionLeaving } from '@/components/Editor/ses
 import { notify } from '@/notifications/toast';
 import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { designerAboutUrl, designerCommit, designerVersion } from '@/product/productMetadata';
-import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/i18n';
+import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/i18n/languages';
 
 export const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
   en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', ar: 'العربية',
@@ -240,7 +240,7 @@ const DesignerUserMenu: React.FC<DesignerUserMenuProps> = ({ onOpenSheet, onShow
           setOpen(value => !value);
         }}
       >
-        <span className="um-avatar" aria-hidden="true">{initialsOf(displayName, user.email || '')}</span>
+        <span className="um-avatar" aria-hidden="true" data-initials={initialsOf(displayName, user.email || '')} />
         <span className="designer-user-trigger-copy">{firstName}</span>
         <FiChevronDown className="designer-user-chevron" aria-hidden="true" />
       </button>

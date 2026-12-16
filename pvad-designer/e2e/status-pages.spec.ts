@@ -31,6 +31,13 @@ const applications = [
 ] as const;
 
 async function mockAuthentication(page: Page): Promise<void> {
+  // Registered first so the specific mocks below win: no request reaches a locally running API,
+  // otherwise its 401 for the mocked user sends Account to its sign-in page.
+  await page.route(url => url.pathname.startsWith('/api/'), route => route.fulfill({
+    status: 503,
+    contentType: 'application/json',
+    body: JSON.stringify({ code: 'unavailable' }),
+  }));
   await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({
     status: 200,
     contentType: 'application/json',

@@ -4900,10 +4900,25 @@ if (window.location.pathname !== '/') {
   document.title = 'Page not found | PVADE Documentation';
   document.querySelector('#app').innerHTML = renderStatusPage('notFound', {
     product: 'PVADE Documentation',
+    title: 'We can’t find that page',
+    message: 'The address may be wrong, or the page has moved. These links lead to the most visited chapters.',
+    primaryLabel: 'Go to the documentation',
     homeHref: '/',
     supportHref: companyPage('support'),
-    allowedOrigins: new URL(siteLinks.company).origin,
+    secondaryHref: companyPage('support'),
+    secondaryLabel: 'Contact support',
+    header: renderSiteHeader({ active: 'documentation' }),
+    footer: renderSiteFooter(),
+    links: [
+      { title: 'Overview', text: 'Start page and first steps', href: '/' },
+      { title: 'API reference', text: 'Endpoints, requests and responses', href: '/#api-reference' },
+      { title: 'Migration guides', text: 'Move existing code and reports', href: '/#migration' },
+      { title: 'Try PVADE', text: 'Interactive demos in the browser', href: siteLinks.demo },
+    ],
+    allowedOrigins: [siteLinks.company, siteLinks.demo].map((href) => new URL(href).origin).join(','),
   });
+  initializeStorageNotice();
+  bindSiteHeader();
   bindStatusPage();
 } else {
   mountHandbookGuides(document, handbookManifest, handbookSources, window.location.search);
