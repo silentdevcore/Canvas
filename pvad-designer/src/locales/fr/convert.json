@@ -219,6 +219,10 @@
     "dismiss": "Fermer"
   },
   "images": {
+    "beta": {
+      "title": "Conversion d’images · Bêta",
+      "description": "La conversion d’images est encore en cours d’amélioration. La reconnaissance de texte et la mise en page peuvent manquer de précision. Veuillez vérifier le PDF généré avant de l’utiliser."
+    },
     "dropTitle": "Déposez des images ici",
     "choose": "Choisir des images",
     "camera": "Prendre une photo",

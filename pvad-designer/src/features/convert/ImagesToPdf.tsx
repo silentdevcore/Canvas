@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PDFDocument } from 'pdf-lib';
 import {
-  FiAlertTriangle, FiArrowLeft, FiArrowRight, FiCamera, FiCheck, FiDownload, FiEye, FiImage, FiLayout, FiPlus,
+  FiAlertTriangle, FiArrowLeft, FiArrowRight, FiCamera, FiCheck, FiDownload, FiEye, FiImage, FiInfo, FiLayout, FiPlus,
   FiRotateCw, FiTrash2, FiX,
 } from 'react-icons/fi';
 import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
@@ -209,6 +209,13 @@ const ImagesToPdf: React.FC<{ incoming: IncomingImages | null }> = ({ incoming }
 
   return (
     <div className="cvt-images">
+      <div className="cvt-beta-notice" role="note" aria-label={t('images.beta.title')}>
+        <FiInfo aria-hidden="true" />
+        <div>
+          <strong>{t('images.beta.title')}</strong>
+          <p>{t('images.beta.description')}</p>
+        </div>
+      </div>
       <ol className="imp-steps" aria-label={t('steps.label')}>
         {steps.map((label, index) => (
           <li key={label} className={index === step ? 'is-active' : index < step ? 'is-done' : ''} aria-current={index === step ? 'step' : undefined}>

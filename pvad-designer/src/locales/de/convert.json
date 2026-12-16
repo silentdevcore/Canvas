@@ -219,6 +219,10 @@
     "dismiss": "Schließen"
   },
   "images": {
+    "beta": {
+      "title": "Bildkonvertierung · Beta",
+      "description": "Die Bildkonvertierung wird noch verbessert. Texterkennung und Layout können ungenau sein. Bitte prüfen Sie die erzeugte PDF vor der Verwendung."
+    },
     "dropTitle": "Bilder hier ablegen",
     "choose": "Bilder wählen",
     "camera": "Foto aufnehmen",

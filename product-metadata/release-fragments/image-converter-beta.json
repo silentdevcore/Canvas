@@ -1,0 +1,10 @@
+{
+  "id": "image-converter-beta",
+  "impact": "patch",
+  "components": [
+    "designer"
+  ],
+  "category": "improved",
+  "summary": "Clearly label image-to-PDF conversion as Beta and remind users to review text recognition and layout in generated PDFs.",
+  "breaking": false
+}

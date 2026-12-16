@@ -219,6 +219,10 @@
     "dismiss": "Dismiss"
   },
   "images": {
+    "beta": {
+      "title": "Image conversion · Beta",
+      "description": "Image conversion is still being improved. Text recognition and layout may be inaccurate. Please review the generated PDF before using it."
+    },
     "dropTitle": "Drop images here",
     "choose": "Choose images",
     "camera": "Take a photo",

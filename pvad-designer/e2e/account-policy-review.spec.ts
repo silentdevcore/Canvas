@@ -2735,7 +2735,14 @@ test('Images to PDF: collect, reorder, rotate, text recognition, one merged PDF'
   await page.goto(`${designer}/pdf/convert`);
   const toggle = page.locator('.hub-sidebar-toggle');
   if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
-  await page.getByRole('tab', { name: /Images/ }).click();
+  const imageTab = page.getByRole('tab', { name: /Images/ });
+  await expect(imageTab.locator('.pvad-feature-badge')).toHaveText('Beta');
+  await expect(page.getByRole('tab', { name: /Documents/ }).locator('.pvad-feature-badge')).toHaveCount(0);
+  await imageTab.click();
+  const betaNotice = page.getByRole('note', { name: 'Image conversion · Beta' });
+  await expect(betaNotice).toBeVisible();
+  await expect(betaNotice).toContainText('Text recognition and layout may be inaccurate.');
+  await page.screenshot({ path: test.info().outputPath('images-beta.png'), fullPage: true });
   await expect(page.getByText('Drop images here')).toBeVisible();
   await page.locator('#cvt-panel-images input[type=file][multiple]').setInputFiles([
     { name: 'b-scan.jpg', mimeType: 'image/jpeg', buffer: scan },
@@ -2755,6 +2762,7 @@ test('Images to PDF: collect, reorder, rotate, text recognition, one merged PDF'
 
   await page.getByRole('button', { name: 'Create a PDF with 3 pages' }).click();
   await expect(page.getByRole('heading', { name: /is ready/ })).toBeVisible();
+  await expect(betaNotice).toBeVisible();
   // One OCR request per image, in the chosen order; the rotated PNG is sent redrawn.
   expect(ocrCalls.map(call => call.name)).toEqual(['b-scan.jpg', 'a-photo.jpg', 'c-logo.png']);
   expect(ocrCalls[0].languages).toBe('deu+eng');
@@ -2769,6 +2777,7 @@ test('Images to PDF: collect, reorder, rotate, text recognition, one merged PDF'
   await page.getByRole('radio', { name: 'One PDF per image' }).check();
   await page.getByRole('button', { name: 'Create 3 PDFs' }).click();
   await expect(page.getByRole('heading', { name: '3 PDFs are ready' })).toBeVisible();
+  await expect(betaNotice).toBeVisible();
   expect(ocrCalls).toHaveLength(3);
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download b-scan.pdf' }).click();
