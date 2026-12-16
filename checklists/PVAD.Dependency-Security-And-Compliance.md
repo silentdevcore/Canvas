@@ -118,3 +118,20 @@ for exact toolchain, execution scope, evidence and remaining deployment boundari
 
 - [x] Record the NPOI usage inventory, replacement matrix, recommendation, and approval evidence requirements in `PVAD.NPOI-License-Decision.md`.
 - [x] Record the boundary to customer-facing Legal documents and consent evidence in `PVAD.Legal-Terms-Privacy-And-Consent.md`.
+
+
+## Historical Router experiment — 2026-08-03
+
+The local branch `feature/designer-react-router-7` recorded the following findings
+at commit `91544b0f`. They are retained as historical evidence when closing that
+branch, not as a current advisory assessment or a production security approval:
+
+> Migrate Designer routing to a patched React Router release after compatibility testing; blocked upstream because all stable v7 releases currently resolve to either older High advisories or the new RSC CSRF advisory affecting `>=7.12.0 <8.3.0`.
+>
+> Test the React Router 7 migration against the current npm advisory database and retain v6 when the proposed upgrade increases production severity from Moderate to High.
+>
+> Re-evaluate React Router when a stable release exists outside all published affected ranges; do not bypass the High-severity CI gate for optional RSC functionality.
+
+The Designer now declares React Router 7 in its package manifest. This fact alone
+does not resolve the historical advisory assessment; current dependency security,
+compatibility evidence and production release gates remain separate checks.

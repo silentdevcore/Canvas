@@ -1,0 +1,9 @@
+{
+  "id": "local-branch-consolidation",
+  "impact": "none",
+  "components": ["documentation"],
+  "category": "improved",
+  "summary": "Preserve local branch consolidation decisions and historical dependency review notes.",
+  "breaking": false,
+  "reason": "Internal repository maintenance and historical evidence only; this fragment does not approve dependency security, publish releases or change product behavior."
+}
