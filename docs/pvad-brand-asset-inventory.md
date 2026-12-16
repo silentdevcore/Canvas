@@ -160,8 +160,8 @@ Decision M of `checklists/Docs-Demo-Redesign.md`: the three public websites shar
 the same as on the Company site. Documentation no longer shows its own "Documentation" name next to the
 wordmark (the documentation bar below the header names it), and the Demo text tile is gone; Demo got
 favicon, ICO and Apple touch icon in `websites/PVAD.Demo/public/brand/`. The old shared footer
-(`websites/shared/footer.js`) was removed. `.pvad-brand__mark` stays in `shared/styles/layouts.css` only
-for the legacy static templates in `websites/shared/templates/`.
+(`websites/shared/footer.js`) was removed. The legacy static templates in `websites/shared/templates/` and their
+`.pvad-brand__mark` text tile were removed on 2026-12-16.
 
 Account (2026-12-08) and Admin (2026-12-09) show the PVADᵉ wordmark in their navy sidebar and, on phones, in the
 navy top bar. Current state for all seven surfaces: the table at the top of this file.

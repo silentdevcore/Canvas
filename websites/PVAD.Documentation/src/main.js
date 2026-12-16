@@ -12,6 +12,7 @@ import designerFeatureManifest from '../../../product-metadata/designer-features
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
 import { bindStatusPage, renderStatusPage } from '../../shared/statusPages.ts';
 import { presentRelease } from '../../shared/diagnosticPresentation.ts';
+import pdfTrustCatalog from './pdfTrustCatalog.json';
 
 initializeBrowserTelemetry({ application: 'documentation' });
 
@@ -167,7 +168,7 @@ const editorDocs = [
     related: [
       { label: 'PDF Viewer trust workflow', href: '#pdf-viewer-details' },
       { label: 'PDF Trust roadmap', href: '#pdf-trust-details' },
-      { label: 'Download external PDF/A evidence', href: '/downloads/pdf-trust/external/' },
+      { label: 'Download external PDF/A evidence', href: '#test-files-external' },
       { label: 'PDF encryption documentation', href: '#pdf-trust-details' },
       { label: 'PDF/A demo', href: `${siteLinks.demo}#try/pdfa` },
     ],
@@ -201,7 +202,7 @@ const editorDocs = [
       { label: 'PDF Viewer trust workflow', href: '#pdf-viewer-details' },
       { label: 'PDF Trust roadmap', href: '#pdf-trust-details' },
       { label: 'Accessibility element reference', href: '#element-reference' },
-      { label: 'Download external PDF/UA evidence', href: '/downloads/pdf-trust/external/' },
+      { label: 'Download external PDF/UA evidence', href: '#test-files-external' },
       { label: 'PDF/UA manual evidence template', href: '/downloads/pdf-trust/matterhorn-evidence.template.json' },
     ],
     examples: [
@@ -461,10 +462,10 @@ const editorDocs = [
       { label: 'Viewer demo', href: `${siteLinks.demo}#try/viewer` },
       { label: 'Viewer guide', href: '#pdf-viewer-details' },
       { label: 'PDF Trust roadmap', href: '#pdf-trust-details' },
-      { label: 'Download synthetic PDF Trust corpus', href: '/downloads/pdf-trust/' },
-      { label: 'Download independently validated PAdES corpus', href: '/downloads/pdf-trust/pades/' },
-      { label: 'Download PAdES negative trust corpus', href: '/downloads/pdf-trust/pades/negative/' },
-      { label: 'Download external producer corpus', href: '/downloads/pdf-trust/external/' },
+      { label: 'Download synthetic PDF Trust corpus', href: '#test-files-synthetic' },
+      { label: 'Download independently validated PAdES corpus', href: '#test-files-pades' },
+      { label: 'Download PAdES negative trust corpus', href: '#test-files-negative' },
+      { label: 'Download external producer corpus', href: '#test-files-external' },
     ],
     examples: [
       {
@@ -623,7 +624,7 @@ POST /api/pvad/v1/jobs/{jobId}/cancel`,
       { label: 'Generator examples', href: '../../docs/guides/PVAD.Pdf-Trust-Generator-Examples.md' },
       { label: 'Migration examples', href: '../../docs/guides/PVAD.Pdf-Trust-Migration-Examples.md' },
       { label: 'Existing PDF boundaries', href: '../../docs/architecture/existing-pdf-boundaries.md' },
-      { label: 'Download synthetic evidence', href: '/downloads/pdf-trust/' },
+      { label: 'PDF Trust files', href: '#test-files' },
       { label: 'Redaction demo', href: `${siteLinks.demo}#try/redact` },
       { label: 'Signature demo', href: `${siteLinks.demo}#try/sign` },
     ],
@@ -4408,6 +4409,11 @@ function renderPageToc() {
       ],
     },
     {
+      title: 'PDF Trust files',
+      chapter: 'test-files',
+      links: [['How to use them', '#test-files'], ...pdfTrustCatalog.map((set) => [set.tab, `#${set.id}`])],
+    },
+    {
       title: 'Reference',
       chapter: 'reference',
       links: [
@@ -4441,6 +4447,7 @@ const docChapters = [
   { id: 'code', label: 'Code & SDKs', href: '#code-path' },
   { id: 'migration', label: 'Migration', href: '#migration' },
   { id: 'reference', label: 'API & reference', href: '#api-reference' },
+  { id: 'test-files', label: 'PDF Trust files', href: '#test-files' },
   { id: 'releases', label: 'Release notes', href: '#release-notes' },
 ];
 
@@ -4624,6 +4631,97 @@ function slug(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+// PDF Trust files chapter (decisions T1–T5, checklists/PDF-Trust-Downloads-Redesign.md). Data: src/pdfTrustCatalog.json,
+// generated with the static fallback pages by pdfTrustPages.js (npm run pdf-trust:pages).
+function renderTestFileResult(result) {
+  const value = result.kind === 'code'
+    ? `<code class="dd-file__code dd-tone--${result.tone}">${escapeHtml(result.label)}</code>`
+    : `<span class="dd-badge dd-tone--${result.tone}">${escapeHtml(result.label)}</span>`;
+  return `${value}${result.detail ? `<small>${escapeHtml(result.detail)}</small>` : ''}`;
+}
+
+function renderTestFileRow(row, set) {
+  const password = row.password ? `
+      <span class="dd-file__password">Password <code>${escapeHtml(row.password)}</code>
+        <button type="button" class="dd-copy" data-copy-text="${escapeHtml(row.password)}">${icon('copy', 14)} <span>Copy</span></button>
+      </span>` : '';
+  const chips = set.rows.some((item) => item.reports.length > 1);
+  const reports = chips
+    ? `<span class="dd-file__chips" role="group" aria-label="DSS reports for ${escapeHtml(row.title)}">${row.reports.map((report) => `<a href="${report.href}">${report.label}</a>`).join('')}</span>`
+    : row.reports.map((report) => `<a class="dd-file__link" href="${report.href}">${report.label}${report.size ? ` <small>${report.size}</small>` : ''}</a>`).join('');
+  const check = row.check
+    ? `<span class="dd-file__check"><span class="dd-badge dd-tone--${row.check.tone}">${escapeHtml(row.check.label)}</span><a href="${row.check.href}">Validation evidence</a></span>` : '';
+  return `
+    <li class="dd-file">
+      <div class="dd-file__main"><strong>${escapeHtml(row.title)}</strong><span>${escapeHtml(row.text)}</span>${password}</div>
+      <div class="dd-file__result"><span class="dd-file__label">${escapeHtml(set.resultLabel)}</span>${renderTestFileResult(row.result)}</div>
+      <div class="dd-file__links">
+        <a class="dd-file__link dd-file__link--pdf" href="${row.pdf.href}" download>${icon('download', 16)} ${escapeHtml(row.pdf.label)} <small>PDF, ${row.pdf.size}</small></a>
+        ${reports}${check}
+      </div>
+    </li>`;
+}
+
+function renderTestFilesChapter() {
+  return `
+          <section class="pvad-doc-section dd-files" id="test-files" data-chapter="test-files">
+            <p class="pvad-kicker">Test PDFs</p>
+            <h2 class="pvad-heading">PDF Trust files</h2>
+            <p>Synthetic PDFs with the result PVADE is expected to produce for each. Use them to test your integration and compare results; none of them contains customer documents or production keys.</p>
+            <div class="dd-files__guide">
+              <div class="pvad-card">
+                <h3>How to use them</h3>
+                <ol>
+                  <li>Download a PDF and its expected report.</li>
+                  <li>Check the PDF with your PVADE integration.</li>
+                  <li>Compare the result with the expected report.</li>
+                  <li>Verify downloads with the SHA-256 values in the manifest.</li>
+                </ol>
+              </div>
+              <div class="pvad-card">
+                <h3>What the results mean</h3>
+                <dl>
+                  <div><dt>Invalid</dt><dd>A check failed, for example a broken structure or signature.</dd></div>
+                  <div><dt>Indeterminate</dt><dd>Not enough evidence for a final answer, for example without a trusted certificate.</dd></div>
+                  <div><dt>Passed</dt><dd>The independent validator accepted the file.</dd></div>
+                </dl>
+              </div>
+            </div>
+            ${pdfTrustCatalog.map((set) => `
+            <section class="dd-files__set" id="${set.id}" aria-labelledby="${set.id}-title">
+              <h3 id="${set.id}-title">${escapeHtml(set.tab)} <span class="dd-count">${set.rows.length}</span></h3>
+              <p>${escapeHtml(set.intro)}</p>
+              <div class="dd-files__bar">
+                <p>${icon('shield', 16)}<span>${escapeHtml(set.notice)}</span></p>
+                <a class="pvad-button pvad-button--primary" href="${set.manifest.href}" download>${icon('download', 16)} Manifest with checksums · JSON, ${set.manifest.size}</a>
+              </div>
+              <ul class="dd-files__rows">${set.rows.map((row) => renderTestFileRow(row, set)).join('')}</ul>
+              ${set.trust.length ? `
+              <div class="dd-files__trust" role="note" aria-label="Test certificates for ${escapeHtml(set.tab)}">
+                <strong>${icon('alert', 16)} Test certificates only</strong>
+                <p>Use them in a test trust store to reproduce the results. Never add them to a production trust store.</p>
+                <ul>${set.trust.map((file) => `<li><a href="${file.href}" download>${escapeHtml(file.label)}</a> <small>${escapeHtml(file.kind)}, ${file.size}</small></li>`).join('')}</ul>
+              </div>` : ''}
+              ${set.validator ? `<p class="dd-files__meta">${escapeHtml(set.validator)}</p>` : ''}
+            </section>`).join('')}
+          </section>`;
+}
+
+function initTestFileCopyButtons() {
+  document.querySelectorAll('[data-copy-text]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const label = button.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyText);
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = 'Select and copy';
+      }
+      setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+    });
+  });
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -4680,6 +4778,10 @@ document.querySelector('#app').innerHTML = `
               <div class="dd-nav-group" data-chapter-nav="migration">
                 <strong>Migration</strong>
                 ${renderNavList(migrationGuides)}
+              </div>
+              <div class="dd-nav-group" data-chapter-nav="test-files">
+                <strong>PDF Trust files</strong>
+                ${pdfTrustCatalog.map((set) => `<a href="#${set.id}">${escapeHtml(set.tab)} <span class="dd-count">${set.rows.length}</span></a>`).join('')}
               </div>
               <div class="dd-nav-group" data-chapter-nav="releases">
                 <strong>Product updates</strong>
@@ -4882,6 +4984,7 @@ document.querySelector('#app').innerHTML = `
               ${renderChecklistLinks(checklistLinks)}
             </div>
           </section>
+          ${renderTestFilesChapter()}
           <nav class="dd-pager" aria-label="Chapters" data-chapter-pager></nav>
         </article>
 
@@ -4934,6 +5037,7 @@ if (window.location.pathname !== '/') {
   initReleaseFilters();
   initCodeSdkPlaygrounds();
   initElementJsonPlaygrounds();
+  initTestFileCopyButtons();
 }
 
 function initReleaseFilters() {

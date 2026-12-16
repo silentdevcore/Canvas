@@ -92,6 +92,6 @@ Lokale Vorschau aus dem Arbeitsbaum: Docs 5293, Demo 5294, Company 5292 (Dienste
 
 ## Später
 
-- `websites/shared/templates/*.html` (alte statische Vorlagen) und `.pvad-brand__mark` aufräumen.
+- [x] `websites/shared/templates/*.html` (alte statische Vorlagen) und `.pvad-brand__mark` aufgeräumt (2026-12-16, Branch `feature/remaining-pages-redesign`): Vorlagen gelöscht, ungenutzte Regeln für alten Header, Footer, Wortmarken-Kasten und Hero aus `shared/styles/layouts.css` entfernt.
 - Import-Demo veröffentlichen, sobald fertig; dann Company „Import“ wieder mit „Open demo“ (Test erzwingt Abgleich).
 - Original-E2E für Doku/Demo auf 5174/5175 (`legal-storage-notice.spec.ts`) wurde nicht ausgeführt (fremde Ports).

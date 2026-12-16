@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const source = fs.readFileSync(path.join(root, 'websites/PVAD.Documentation/src/main.js'), 'utf8');
+const catalog = fs.readFileSync(path.join(root, 'websites/PVAD.Documentation/src/pdfTrustCatalog.json'), 'utf8');
 
 for (const [relative, manifestName, heading] of [
   ['pades', 'pades-corpus.json', 'PVADE PAdES Interoperability Corpus'],
@@ -21,7 +22,11 @@ for (const [relative, manifestName, heading] of [
     assert.match(html, /Downloads retain their original filenames and recorded producer identities/);
     const links = [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
     assert.ok(links.includes(manifestName));
-    for (const link of links) assert.ok(fs.existsSync(path.resolve(directory, link)), link);
+    // In-page anchors and the Documentation section links (#pdf-trust-details) point at fragments, not files.
+    for (const link of links) {
+      const target = link.split('#')[0];
+      if (target) assert.ok(fs.existsSync(path.resolve(directory, target)), link);
+    }
 
     const manifest = JSON.parse(fs.readFileSync(path.join(directory, manifestName), 'utf8'));
     function verifyArtifact(artifact) {
@@ -274,7 +279,9 @@ test('PDF Trust documentation publishes all synthetic trust examples and expecte
 
 test('PDF Trust documentation publishes the external producer baseline', () => {
   assert.match(source, /Download external producer corpus/);
-  assert.match(source, /\/downloads\/pdf-trust\/external\//);
+  // The Documentation links the "PDF Trust files" chapter; its data (src/pdfTrustCatalog.json) links the files.
+  assert.match(source, /href: '#test-files-external'/);
+  assert.match(catalog, /"\/downloads\/pdf-trust\/external\/libreoffice-pdfua1\.pdf"/);
   const directory = path.join(root, 'websites/PVAD.Documentation/public/downloads/pdf-trust/external');
   for (const id of [
     'chromium-skia-tagged',
@@ -301,7 +308,8 @@ test('PDF Trust documentation publishes the external producer baseline', () => {
 
 test('PDF Trust documentation publishes independently validated PAdES profiles', () => {
   assert.match(source, /Download independently validated PAdES corpus/);
-  assert.match(source, /\/downloads\/pdf-trust\/pades\//);
+  assert.match(source, /href: '#test-files-pades'/);
+  assert.match(catalog, /"\/downloads\/pdf-trust\/pades\/pxa-pades-b-lta-dss-diagnostic\.xml"/);
   const directory = path.join(root, 'websites/PVAD.Documentation/public/downloads/pdf-trust/pades');
   for (const id of ['pxa-pades-b-t', 'pxa-pades-b-lt', 'pxa-pades-b-lta']) {
     assert.ok(fs.existsSync(path.join(directory, `${id}.pdf`)), `${id}.pdf is missing`);
@@ -320,7 +328,8 @@ test('PDF Trust documentation publishes independently validated PAdES profiles',
 
 test('PDF Trust documentation publishes independently classified PAdES failure cases', () => {
   assert.match(source, /Download PAdES negative trust corpus/);
-  assert.match(source, /\/downloads\/pdf-trust\/pades\/negative\//);
+  assert.match(source, /href: '#test-files-negative'/);
+  assert.match(catalog, /"\/downloads\/pdf-trust\/pades\/negative\/untrusted-root\.cer"/);
   const directory = path.join(root, 'websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative');
   for (const id of [
     'pxa-pades-expired',

@@ -1,0 +1,15 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "pdf-trust-download-pages-redesign",
+  "impact": "patch",
+  "components": [
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "The PDF Trust test files have their own PDF Trust files chapter in the Documentation: all four sets with each file's expected result and size, and the test certificates with a clear warning not to trust them in production.",
+  "featureIds": [],
+  "documentation": [
+    "/#test-files"
+  ],
+  "breaking": false
+}

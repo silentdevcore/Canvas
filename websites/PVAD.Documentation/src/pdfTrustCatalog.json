@@ -1,0 +1,707 @@
+[
+  {
+    "id": "test-files-synthetic",
+    "tab": "Synthetic corpus",
+    "heading": "PVADE PDF Trust Synthetic Corpus",
+    "intro": "Synthetic PDFs with the trust report PVADE is expected to produce for each. Use them to test your integration and compare results.",
+    "notice": "Synthetic files only: no customer documents, production certificates, private keys or operational credentials.",
+    "resultLabel": "Expected result",
+    "manifest": {
+      "href": "/downloads/pdf-trust/corpus.json",
+      "size": "2.1 KB"
+    },
+    "validator": null,
+    "trust": [],
+    "rows": [
+      {
+        "title": "Clean generated document",
+        "text": "Clean generated PDF",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "pdf": {
+          "label": "clean.pdf",
+          "href": "/downloads/pdf-trust/clean.pdf",
+          "size": "903 bytes"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/clean.expected.json",
+            "size": "JSON, 1.0 KB"
+          }
+        ]
+      },
+      {
+        "title": "Malformed structure",
+        "text": "Malformed PDF with an unreferenced object",
+        "password": null,
+        "result": {
+          "label": "Invalid",
+          "tone": "fail",
+          "kind": "badge",
+          "detail": "Structure: invalid"
+        },
+        "pdf": {
+          "label": "malformed.pdf",
+          "href": "/downloads/pdf-trust/malformed.pdf",
+          "size": "981 bytes"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/malformed.expected.json",
+            "size": "JSON, 1.1 KB"
+          }
+        ]
+      },
+      {
+        "title": "AES-256 encryption",
+        "text": "AES-256 encrypted PDF",
+        "password": "synthetic-reader-password",
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "pdf": {
+          "label": "encrypted.pdf",
+          "href": "/downloads/pdf-trust/encrypted.pdf",
+          "size": "1.8 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/encrypted.expected.json",
+            "size": "JSON, 1.1 KB"
+          }
+        ]
+      },
+      {
+        "title": "PAdES B-B signature",
+        "text": "PAdES B-B signed PDF with a synthetic self-signed certificate",
+        "password": null,
+        "result": {
+          "label": "Invalid",
+          "tone": "fail",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "pdf": {
+          "label": "signed.pdf",
+          "href": "/downloads/pdf-trust/signed.pdf",
+          "size": "66 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/signed.expected.json",
+            "size": "JSON, 1.4 KB"
+          }
+        ]
+      },
+      {
+        "title": "PDF/A-2b archival",
+        "text": "Generated PDF/A-2b document",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "pdf": {
+          "label": "archived.pdf",
+          "href": "/downloads/pdf-trust/archived.pdf",
+          "size": "93 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/archived.expected.json",
+            "size": "JSON, 1.2 KB"
+          }
+        ]
+      },
+      {
+        "title": "PDF/UA-1 accessibility",
+        "text": "Generated PDF/UA-1 document",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "pdf": {
+          "label": "accessible.pdf",
+          "href": "/downloads/pdf-trust/accessible.pdf",
+          "size": "3.1 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/accessible.expected.json",
+            "size": "JSON, 1.1 KB"
+          }
+        ]
+      },
+      {
+        "title": "Active-content and attachment risks",
+        "text": "PDF containing synthetic active-content and attachment risks",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "pdf": {
+          "label": "redaction-risk.pdf",
+          "href": "/downloads/pdf-trust/redaction-risk.pdf",
+          "size": "1.3 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/redaction-risk.expected.json",
+            "size": "JSON, 1.1 KB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-files-external",
+    "tab": "External producers",
+    "heading": "PVADE PDF Trust External Producer Corpus",
+    "intro": "Synthetic PDFs made with independent browser and desktop PDF producers, with the report PVADE is expected to produce and the independent check where one exists.",
+    "notice": "Synthetic files only: no third-party document content is included.",
+    "resultLabel": "Expected result",
+    "manifest": {
+      "href": "/downloads/pdf-trust/external/external-corpus.json",
+      "size": "4.7 KB"
+    },
+    "validator": null,
+    "trust": [],
+    "rows": [
+      {
+        "title": "Chromium/Skia tagged text PDF",
+        "text": "Chromium with Skia/PDF 152",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "check": null,
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/external/chromium-skia-tagged.pdf",
+          "size": "42 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/external/chromium-skia-tagged.expected.json",
+            "size": null
+          }
+        ]
+      },
+      {
+        "title": "LibreOffice tagged text and reusable resources PDF",
+        "text": "LibreOffice 26.2.3.2",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "check": null,
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/external/libreoffice-tagged.pdf",
+          "size": "24 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/external/libreoffice-tagged.expected.json",
+            "size": null
+          }
+        ]
+      },
+      {
+        "title": "qpdf AES-256/R6 PDF with Unicode passwords",
+        "text": "qpdf 12.2.0",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "check": {
+          "label": "Passed · qpdf 12.2.0",
+          "tone": "pass",
+          "href": "/downloads/pdf-trust/external/qpdf-aes256-unicode-qpdf.txt"
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/external/qpdf-aes256-unicode.pdf",
+          "size": "44 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/external/qpdf-aes256-unicode.expected.json",
+            "size": null
+          }
+        ]
+      },
+      {
+        "title": "pyHanko PAdES Baseline B-B signed PDF",
+        "text": "pyHanko CLI 0.37.0",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "check": {
+          "label": "Passed · pyHanko 0.37.0",
+          "tone": "pass",
+          "href": "/downloads/pdf-trust/external/pyhanko-pades-bb-validation.txt"
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/external/pyhanko-pades-bb.pdf",
+          "size": "50 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/external/pyhanko-pades-bb.expected.json",
+            "size": null
+          }
+        ]
+      },
+      {
+        "title": "LibreOffice PDF/A-2b document",
+        "text": "LibreOffice 26.2.3.2",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "check": {
+          "label": "Passed · veraPDF CLI 1.31.166",
+          "tone": "pass",
+          "href": "/downloads/pdf-trust/external/libreoffice-pdfa2b-2b-verapdf.xml"
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/external/libreoffice-pdfa2b.pdf",
+          "size": "37 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/external/libreoffice-pdfa2b.expected.json",
+            "size": null
+          }
+        ]
+      },
+      {
+        "title": "LibreOffice PDF/UA-1 document",
+        "text": "LibreOffice 26.2.3.2",
+        "password": null,
+        "result": {
+          "label": "Indeterminate",
+          "tone": "open",
+          "kind": "badge",
+          "detail": "Structure: valid"
+        },
+        "check": {
+          "label": "Passed · veraPDF CLI 1.31.166",
+          "tone": "pass",
+          "href": "/downloads/pdf-trust/external/libreoffice-pdfua1-ua1-verapdf.xml"
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/external/libreoffice-pdfua1.pdf",
+          "size": "29 KB"
+        },
+        "reports": [
+          {
+            "label": "Expected report",
+            "href": "/downloads/pdf-trust/external/libreoffice-pdfua1.expected.json",
+            "size": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-files-pades",
+    "tab": "PAdES profiles",
+    "heading": "PVADE PAdES Interoperability Corpus",
+    "intro": "Signatures that must pass. EU DSS 6.4 classified and validated each synthetic document independently.",
+    "notice": "The included root certificate is test-only. Downloads retain their original filenames and recorded producer identities so the existing validation evidence stays reproducible.",
+    "resultLabel": "Expected indication",
+    "manifest": {
+      "href": "/downloads/pdf-trust/pades/pades-corpus.json",
+      "size": "2.8 KB"
+    },
+    "validator": "EU Digital Signature Services 6.4, policy QES AES/QC AES TL based.",
+    "trust": [
+      {
+        "label": "Trusted test root",
+        "kind": "Certificate",
+        "href": "/downloads/pdf-trust/pades/root-trust-anchor.cer",
+        "size": "874 bytes"
+      },
+      {
+        "label": "Current root revocation list",
+        "kind": "CRL",
+        "href": "/downloads/pdf-trust/pades/root-current.crl",
+        "size": "463 bytes"
+      }
+    ],
+    "rows": [
+      {
+        "title": "PAdES B-T",
+        "text": "Profile PAdES-BASELINE-T",
+        "password": null,
+        "result": {
+          "label": "TOTAL_PASSED",
+          "tone": "pass",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/pxa-pades-b-t.pdf",
+          "size": "66 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-t-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-t-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-t-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "PAdES B-LT",
+        "text": "Profile PAdES-BASELINE-LT",
+        "password": null,
+        "result": {
+          "label": "TOTAL_PASSED",
+          "tone": "pass",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/pxa-pades-b-lt.pdf",
+          "size": "70 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-lt-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-lt-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-lt-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "PAdES B-LTA",
+        "text": "Profile PAdES-BASELINE-LTA",
+        "password": null,
+        "result": {
+          "label": "TOTAL_PASSED",
+          "tone": "pass",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/pxa-pades-b-lta.pdf",
+          "size": "134 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-lta-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-lta-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/pxa-pades-b-lta-dss-diagnostic.xml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-files-negative",
+    "tab": "PAdES negative",
+    "heading": "PVADE PAdES Negative Trust Corpus",
+    "intro": "Signatures that must fail. EU DSS 6.4 classified each synthetic document independently; your result should match the expected sub-indication.",
+    "notice": "These files are intentionally invalid or indeterminate. Downloads retain their original filenames and recorded producer identities so the existing validation evidence stays reproducible.",
+    "resultLabel": "Expected sub-indication",
+    "manifest": {
+      "href": "/downloads/pdf-trust/pades/negative/negative-corpus.json",
+      "size": "7.2 KB"
+    },
+    "validator": "EU Digital Signature Services 6.4, policy QES AES/QC AES TL based. The validator ran with network access disabled and a read-only file system.",
+    "trust": [
+      {
+        "label": "Trusted test root",
+        "kind": "Certificate",
+        "href": "/downloads/pdf-trust/pades/negative/root-trust-anchor.cer",
+        "size": "890 bytes"
+      },
+      {
+        "label": "Current root revocation list",
+        "kind": "CRL",
+        "href": "/downloads/pdf-trust/pades/negative/root-current.crl",
+        "size": "471 bytes"
+      },
+      {
+        "label": "Revoked signer list",
+        "kind": "CRL",
+        "href": "/downloads/pdf-trust/pades/negative/root-signer-revoked.crl",
+        "size": "509 bytes"
+      },
+      {
+        "label": "Untrusted root",
+        "kind": "Certificate",
+        "href": "/downloads/pdf-trust/pades/negative/untrusted-root.cer",
+        "size": "895 bytes"
+      },
+      {
+        "label": "Expired root",
+        "kind": "Certificate",
+        "href": "/downloads/pdf-trust/pades/negative/expired-root.cer",
+        "size": "890 bytes"
+      },
+      {
+        "label": "Expired root revocation list",
+        "kind": "CRL",
+        "href": "/downloads/pdf-trust/pades/negative/expired-root-current.crl",
+        "size": "471 bytes"
+      }
+    ],
+    "rows": [
+      {
+        "title": "Revoked signer",
+        "text": "The signing certificate is revoked, with no proof the signature came first.",
+        "password": null,
+        "result": {
+          "label": "REVOKED_NO_POE",
+          "tone": "fail",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked.pdf",
+          "size": "66 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "Untrusted chain",
+        "text": "Signed under a root that is not trusted.",
+        "password": null,
+        "result": {
+          "label": "NO_CERTIFICATE_CHAIN_FOUND",
+          "tone": "fail",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted.pdf",
+          "size": "66 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "Revocation unavailable",
+        "text": "No revocation information can be reached.",
+        "password": null,
+        "result": {
+          "label": "CERTIFICATE_CHAIN_GENERAL_FAILURE",
+          "tone": "fail",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable.pdf",
+          "size": "66 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "Expired certificate without trusted time",
+        "text": "No trusted time proves the signature predates the expiry.",
+        "password": null,
+        "result": {
+          "label": "OUT_OF_BOUNDS_NOT_REVOKED",
+          "tone": "fail",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/negative/pxa-pades-expired.pdf",
+          "size": "66 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-expired-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-expired-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-expired-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "Corrupted LT evidence",
+        "text": "The embedded validation material was altered.",
+        "password": null,
+        "result": {
+          "label": "CERTIFICATE_CHAIN_GENERAL_FAILURE",
+          "tone": "fail",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt.pdf",
+          "size": "70 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt-dss-diagnostic.xml"
+          }
+        ]
+      },
+      {
+        "title": "Corrupted LTA archive timestamp",
+        "text": "The archive timestamp no longer matches.",
+        "password": null,
+        "result": {
+          "label": "SIG_CRYPTO_FAILURE",
+          "tone": "fail",
+          "kind": "code",
+          "detail": null
+        },
+        "pdf": {
+          "label": "Download PDF",
+          "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta.pdf",
+          "size": "135 KB"
+        },
+        "reports": [
+          {
+            "label": "Simple",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta-dss-simple.xml"
+          },
+          {
+            "label": "Detailed",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta-dss-detailed.xml"
+          },
+          {
+            "label": "Diagnostic",
+            "href": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta-dss-diagnostic.xml"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -27,6 +27,6 @@ Branch: `feature/remaining-pages-redesign`.
 - [x] Release fragment `status-and-sign-in-pages-redesign`.
 
 ## Later
-- Docs pdf-trust download pages and the old `websites/shared/templates` (separate step of the remaining-pages redesign).
-- "Security notes" page replacing the raw `SECURITY_AND_HOSTING.md` link.
+- [x] Docs pdf-trust download pages (checklists/PDF-Trust-Downloads-Redesign.md) and the old `websites/shared/templates` (removed 2026-12-16).
+- [x] "Security and hosting" page replacing the raw `SECURITY_AND_HOSTING.md` link (checklists/Security-Page.md).
 - Admin 404 could adopt the shared icon/eyebrow layout.

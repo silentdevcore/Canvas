@@ -102,8 +102,9 @@ const staticIcons = {
 /**
  * The approved PVADE wordmark, inlined so the fallback needs no other file, script or network request.
  * The SVG namespace URL is dropped: inline SVG in HTML does not need it, and the page stays free of URLs.
+ * Also used by the PDF Trust download pages, which must load nothing else either.
  */
-function staticLogo() {
+export function staticLogo() {
   const svg = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'brand/pvade-farbe-transparent.svg'), 'utf8').trim();
   return svg
     .replace(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, '<svg class="logo" width="1860" height="520"')
