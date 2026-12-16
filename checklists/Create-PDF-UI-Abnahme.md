@@ -1,7 +1,8 @@
 # Create PDF: Abnahme der drei UI-Nacharbeiten
 
 Stand: 2026-12-16. Integrationsworktree auf develop `48ebc511`, uncommittete Änderungen.
-Keine Commits, Pushes oder Merges.
+Historischer UI-Prüfstand vor Commit. Nachtrag: Hauptintegration inzwischen als
+`773fc354` auf `integration/create-pdf-workspace` committed; keine Pushes oder Merges.
 
 ## Umsetzung
 

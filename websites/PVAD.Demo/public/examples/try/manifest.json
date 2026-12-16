@@ -3,8 +3,8 @@
   "generator": "tools/demo-samples/generate.mjs",
   "engine": {
     "version": "2.0.0",
-    "commit": "48ebc5113d9f32ed8a36859cbf03a3cc8a0089fb",
-    "uncommittedChanges": true
+    "commit": "773fc354b4297b308a51f907f382b939937440bf",
+    "uncommittedChanges": false
   },
   "license": "Synthetic test session; used only to render these samples.",
   "inputs": {
@@ -228,7 +228,7 @@
         "demo": "sign",
         "variant": "signed",
         "freshKey": true,
-        "sha256": "9edb9a6c49cb1f7a3aa17f9ea3d565afb2ead8ab803cebb76ec0cf58339f1d9b",
+        "sha256": "b70d633873666be574fed1999775a4b60549a82e5f690d70f573e12f5aebe6e0",
         "bytes": 249998,
         "pages": 1,
         "reportSha256": "a3c529a548b2212e0041f9e10467d99b34ed017fd2ec5dca83983ff9078e1472",
@@ -242,7 +242,7 @@
         "variant": "changed",
         "fixture": true,
         "freshKey": true,
-        "sha256": "91c7a31ea3761595e1f5eaec48a10a718fae8589ad5606c22b352be3fa19ccff",
+        "sha256": "3b293ee69dbf1eab7ec1fbf7bd65d76c3593b2f695d119601360b168b5024fbf",
         "bytes": 249998,
         "pages": 1,
         "reportSha256": "c5decf097c1a00114e92028126284ade1876b4de7ee7eb280c11a26a7aeb21ae",

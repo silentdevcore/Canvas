@@ -1,8 +1,8 @@
 # PR-Entwurf: Create-PDF-Integration auf develop
 
-Stand: 2026-12-16. Lokal vorbereitet; nicht geöffnet, nichts committet oder gepusht.
+Stand: 2026-12-16. Lokal vorbereitet; Hauptintegration `773fc354` auf `integration/create-pdf-workspace` committed. PR nicht geöffnet, nichts gepusht oder gemergt.
 Quelle: Integrations-Worktree `.worktrees/create-pdf-integration` (Basis develop `48ebc511`, VERSION 2.0.0,
-uncommittete Integration). Zahlen und Grenzen: `checklists/Create-PDF-Branch-Review-Fixes.md`,
+Hauptintegration `773fc354`). Zahlen und Grenzen: `checklists/Create-PDF-Branch-Review-Fixes.md`,
 Abschnitt „UI-Nacharbeiten und aktuelle Integrationsabnahme (2026-12-16)“.
 
 ## Titel
@@ -47,7 +47,8 @@ published release entries).
 - [x] SDK example `docs/examples/first-pdf` builds and writes a one-page PDF; `samples/PVAD.Demo` fails (license, see below)
 - [x] Docs: site 80/80, tooling 53/53, `pvad-docs check` 176/176, audit vs develop 367 changes / 1 unmapped (`main.tsx`)
 - [x] `git diff --check` clean; `pvad-version check` 2.0.0; versioning tests 23 + 9 + 8
-- [ ] After commit: `validate-change --base-ref develop`, demo regeneration for final provenance
+- [x] After source commit `773fc354`: regenerated demo samples, fresh render 31 files matched, sample tests 12/12;
+      manifest records source commit `773fc354` with `uncommittedChanges: false`. `validate-change --base-ref develop` passed (23 fragments).
 
 Note: the three UI follow-ups (layer-tree context menu, page insert marker, compact column control) were added in
 the same worktree in parallel (`checklists/Create-PDF-UI-Abnahme.md`); their acceptance is recorded there and
@@ -61,10 +62,11 @@ synthetic HTTP browser coverage; connected coverage exercises the existing real 
   test host is arm64 (an x64 .NET 10.0.16 runtime is not installed); identical on unchanged develop. A real image-to-PDF OCR run is still needed on a
   supported platform (macOS x64 with .NET 10.0.16, or the Linux WebApi container). The improved diagnostic is
   not OCR evidence.
-- **Provenance:** the demo manifest names develop `48ebc511` with `uncommittedChanges: true`. After the
-  integration commit, rerun `node tools/demo-samples/generate.mjs` and its checks so the manifest names that
-  commit with `uncommittedChanges: false`.
-- **After commit:** `node tools/versioning/pvad-version.mjs validate-change --base-ref develop` (only sees commits).
+- **Provenance:** demo samples were regenerated from clean source commit `773fc354`; the manifest records
+  `uncommittedChanges: false`. A separate generated-artifact commit follows that source commit; the manifest
+  intentionally identifies the source used for rendering rather than referring to its own containing commit.
+- **Commit validation:** `node tools/versioning/pvad-version.mjs validate-change --base-ref develop` passed
+  after the source commit (23 fragments); repeat after the generated-artifact commit.
 - **SDK examples:** no REST client SDK examples exist yet (`checklists/SDK-Beispiele-und-Demo.md`, not started);
   `samples/PVAD.Demo` predates native licensing and stops with `PvadLicenseException` (unchanged since `fdc9ac41`).
 - **Data binding:** checking all sample datasets instead of only the active one is a missing Designer feature.

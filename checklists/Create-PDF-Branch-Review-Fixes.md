@@ -468,3 +468,22 @@ bestätigten zuvor 31 Dateien im frischen Render und 21 Sample-/Wave-3-Tests; di
 Zahlen sind hier historische Nachweise. Endgültige Manifest-Provenienz und
 validate-change erst nach separat autorisiertem Commit erneut prüfen.
 Kein Commit, Push oder Merge.
+
+
+## Lokale Commits und Demo-Herkunft (2026-12-16)
+
+- Vollständige Integration inklusive Review-Fixes, UI-Nacharbeiten und bisheriger
+  Abnahmen als `773fc354` auf `integration/create-pdf-workspace` committed.
+  Worktree war danach sauber. Kein Push und kein Merge nach develop.
+- Aus diesem sauberen Quellenstand `node tools/demo-samples/generate.mjs`
+  ausgeführt. Manifest nennt Engine 2.0.0, Quellencommit
+  `773fc354b4297b308a51f907f382b939937440bf`, `uncommittedChanges: false`.
+- Danach `generate.mjs --check`: 31 Dateien stimmen mit frischer Erzeugung überein;
+  `node --test tools/demo-samples/samples.test.mjs`: 12 bestanden, 0 übersprungen.
+- `pvad-version validate-change --base-ref develop` nach Hauptcommit: 23 geänderte
+  Release-Fragmente akzeptiert. Nach Artefakt-Commit erneut ausführen.
+- Nur erzeugte Demo-Dateien und diese Status-/PR-Aktualisierung werden separat
+  committed. Das Manifest bezeichnet bewusst den Quellencommit vor der Erzeugung;
+  kein selbstreferenzieller Commit-Hash und kein weiterer Produktcode geändert.
+- Historische Angaben „uncommittet“ und damalige offene Commit-Prüfungen bleiben als
+  damaliger Prüfstand erhalten. OCR-/SDK-/Beispieldatensatz-Grenzen bleiben offen.
