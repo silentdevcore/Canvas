@@ -1,0 +1,9 @@
+{
+  "id": "local-image-import-comparison",
+  "impact": "none",
+  "components": ["designer"],
+  "category": "improved",
+  "summary": "Add a local comparison utility for the two image recognition importers.",
+  "breaking": false,
+  "reason": "Development-only HTML entry with a production guard; no production build, navigation or importer behavior changes."
+}
