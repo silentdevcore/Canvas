@@ -6,5 +6,5 @@
   "expired": "Ce transfert a expiré. Ouvrez de nouveau le projet.", "tooLarge": "Le projet ne doit pas être vide et ne doit pas dépasser 25 MiB.",
   "busy": "Un projet est déjà en attente. Ouvrez-le ou ignorez-le d'abord.", "accountChanged": "Votre compte ou votre organisation a changé. Vérifiez l'accès et réessayez.",
   "failed": "Le projet n'a pas pu être ouvert. Vérifiez l'accès et réessayez.",
-  "leadSignedIn": "Transmis depuis l’application de bureau. Il s’ouvre comme nouveau document dans le Designer.", "leadSignedOut": "Connectez-vous. Vous reprendrez ici avec le même projet.", "kindPdf": "Projet PDF", "kindSpreadsheet": "Projet de tableur", "openFor": "S’ouvre pour {{user}} dans {{organization}}", "alreadySignedIn": "Déjà connecté ?", "chooseAnother": "Choisir un autre projet"
+  "leadSignedIn": "Il s’ouvre comme nouveau document dans le Designer.", "leadSignedOut": "Connectez-vous. Vous reprendrez ici avec le même projet.", "kindPdf": "Projet PDF modifiable (.pvadp)", "kindSpreadsheet": "Projet de tableur modifiable (.pvads)", "openFor": "S’ouvre pour {{user}} dans {{organization}}", "alreadySignedIn": "Déjà connecté ?", "chooseAnother": "Choisir un autre projet"
 }

@@ -49,7 +49,7 @@ test('anonymous launch keeps file bytes unread and offers a separate sign-in win
   expect(container.querySelector('.native-project-name')?.textContent).toBe('private.pvadp');
   const link = container.querySelector('a')!;
   expect(link.textContent).toBe(labels.login);
-  expect(link.getAttribute('href')).toBe('/pdf/template');
+  expect(link.getAttribute('href')).toBe('/'); // start page: no PDF-only right needed for a PVADS project
   expect(link.getAttribute('rel')).toContain('noopener');
   expect(read).not.toHaveBeenCalled(); expect(navigate).not.toHaveBeenCalled();
 });
@@ -73,3 +73,73 @@ test('account change or insufficient import permission prevents file reads and r
   expect(container.querySelector('[role="alert"]')?.textContent).toBe(labels.accountChanged);
   expect(read).not.toHaveBeenCalled(); expect(navigate).not.toHaveBeenCalled();
 });
+
+// Review P2: "Choose another project" must not lose the waiting PVADP or PVADS project before a valid replacement.
+const pick = async (file: File | null) => {
+  const field = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+  Object.defineProperty(field, 'files', { configurable: true, value: file ? [file] : [] });
+  await act(async () => { field.dispatchEvent(new Event('change', { bubbles: true })); });
+};
+
+test.each(['private.pvadp', 'private.pvads'])('choosing another project and cancelling keeps %s', async (name) => {
+  auth.mockResolvedValue(user);
+  nativeProjectInbox.enqueue([{ kind: 'file', name, getFile: jest.fn() }]);
+  await render();
+  const field = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+  const click = jest.spyOn(field, 'click').mockImplementation(() => {});
+  await act(async () => { button(labels.chooseAnother).click(); });
+  expect(click).toHaveBeenCalledTimes(1);
+  // The dialog was cancelled: browsers fire no change event, and the project is still waiting.
+  expect(nativeProjectInbox.getSnapshot().name).toBe(name);
+  await pick(null);
+  expect(nativeProjectInbox.getSnapshot()).toEqual({ name, error: null });
+  expect(container.querySelector('.native-project-name')?.textContent).toBe(name);
+});
+
+test('a file with the wrong extension does not replace the waiting project', async () => {
+  auth.mockResolvedValue(user);
+  nativeProjectInbox.enqueue([{ kind: 'file', name: 'private.pvadp', getFile: jest.fn() }]);
+  await render();
+  await pick(new File(['synthetic'], 'report.pdf'));
+  expect(nativeProjectInbox.getSnapshot()).toEqual({ name: 'private.pvadp', error: 'unsupported' });
+  expect(container.querySelector('.native-project-name')?.textContent).toBe('private.pvadp');
+});
+
+test('a valid replacement swaps the project and still opens only for the same account and organization', async () => {
+  auth.mockResolvedValue(user);
+  const old = jest.fn();
+  nativeProjectInbox.enqueue([{ kind: 'file', name: 'first.pvadp', getFile: old }]);
+  await render();
+  const replacement = new File(['synthetic'], 'second.pvads');
+  await pick(replacement);
+  expect(nativeProjectInbox.getSnapshot()).toEqual({ name: 'second.pvads', error: null });
+  expect(container.querySelector('.native-project__type')?.className).toContain('is-spreadsheet');
+  auth.mockResolvedValue({ ...user, activeOrganizationId: 'other' });
+  await act(async () => { button(labels.open).click(); });
+  expect(container.querySelector('[role="alert"]')?.textContent).toBe(labels.accountChanged);
+  expect(navigate).not.toHaveBeenCalled();
+  auth.mockResolvedValue(user);
+  await act(async () => { button(labels.open).click(); });
+  const url = new URL(navigate.mock.calls[0][0], 'https://designer.example.test');
+  expect(url.pathname).toBe('/spreadsheet/create');
+  expect(takeNativeProject(url.searchParams.get('nativeLaunch')!, user, 'spreadsheet')).toBe(replacement);
+  expect(old).not.toHaveBeenCalled();
+});
+
+test('discarding stays its own action', async () => {
+  auth.mockResolvedValue(user);
+  nativeProjectInbox.enqueue([{ kind: 'file', name: 'private.pvads', getFile: jest.fn() }]);
+  await render();
+  await act(async () => { button(labels.discard).click(); });
+  expect(nativeProjectInbox.getSnapshot()).toEqual({ name: null, error: null });
+});
+
+test.each([['offer.pvadp', 'PVADP', labels.kindPdf], ['offer.pvads', 'PVADS', labels.kindSpreadsheet]])(
+  'the project card names %s by its product code, not an output format', async (name, code, kindText) => {
+    auth.mockResolvedValue(user);
+    nativeProjectInbox.enqueue([{ kind: 'file', name, getFile: jest.fn() }]);
+    await render();
+    expect(container.querySelector('.native-project__type')?.textContent?.trim()).toBe(code);
+    expect(container.querySelector('.native-project__file-text')?.textContent).toContain(kindText);
+    expect(container.textContent).not.toMatch(/\bXLS\b|desktop app/i);
+  });

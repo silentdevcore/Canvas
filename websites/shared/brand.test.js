@@ -17,7 +17,12 @@ test('current public website sources contain no former product names', () => {
   for (const file of files) {
     const absolute = new URL(file, root);
     assert.ok(fs.lstatSync(absolute).isFile(), file);
-    assert.doesNotMatch(fs.readFileSync(absolute, 'utf8'), /pxa|power[\s_-]*dox|renamed to PVAD/i, file);
+    let text = fs.readFileSync(absolute, 'utf8');
+    // The generated PDF Trust catalog links the published test files, which keep their original filenames
+    // (like everything under public/). Only those download paths are exempt; every other value is checked.
+    if (file === 'websites/PVAD.Documentation/src/pdfTrustCatalog.json')
+      text = text.replace(/"href": "\/downloads\/pdf-trust\/[\w./-]+"/g, '"href": ""');
+    assert.doesNotMatch(text, /pxa|power[\s_-]*dox|renamed to PVAD/i, file);
   }
 });
 

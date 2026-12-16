@@ -67,7 +67,6 @@ export default function NativeProjectLaunchPage() {
     try { return inbox.name ? nativeProjectKind(inbox.name) : null; } catch { return null; }
   })();
   const organization = user?.organizations.find(org => org.id === user.activeOrganizationId)?.name ?? '';
-  const chooseAnother = () => { nativeProjectInbox.clear(); input.current?.click(); };
 
   // Decision S7: one primary action per state, the file as a card, the target organization visible.
   return <div className="pvad-status-shell designer-status-shell native-project-shell">
@@ -82,9 +81,10 @@ export default function NativeProjectLaunchPage() {
         </div>
         {inbox.name ? (
           <div className="native-project__file">
-            <span className={`native-project__type is-${kind ?? 'unknown'}`} aria-hidden="true">
-              {kind === 'spreadsheet' ? 'XLS' : 'PDF'}
-            </span>
+            {/* Product codes, not file types: PDF and XLSX are only output formats. An invalid file gets no badge. */}
+            {kind && <span className={`native-project__type is-${kind}`} aria-hidden="true">
+              {kind === 'spreadsheet' ? 'PVADS' : 'PVADP'}
+            </span>}
             <span className="native-project__file-text">
               <strong className="native-project-name">{inbox.name}</strong>
               {kind && <span>{t(kind === 'pdf' ? 'kindPdf' : 'kindSpreadsheet')}</span>}
@@ -100,7 +100,9 @@ export default function NativeProjectLaunchPage() {
         {(message || inbox.error) && <p className="native-project__alert" role="alert">{message || t(inbox.error!)}</p>}
         {!user ? (
           <>
-            <a className="pvad-button pvad-button--primary" href="/pdf/template" target="_blank" rel="noopener noreferrer">
+            {/* The Designer start page needs no PDF or spreadsheet right, so sign-in works for both project types.
+                A separate tab keeps the waiting file here. */}
+            <a className="pvad-button pvad-button--primary" href="/" target="_blank" rel="noopener noreferrer">
               <FiLogIn aria-hidden="true" />{t('login')}
             </a>
             <p className="native-project__secondary">
@@ -116,7 +118,7 @@ export default function NativeProjectLaunchPage() {
               <FiFolder aria-hidden="true" />{t('open')}
             </button>
             <p className="native-project__secondary">
-              <button type="button" className="native-project__link" disabled={busy} onClick={chooseAnother}>{t('chooseAnother')}</button>
+              <button type="button" className="native-project__link" disabled={busy} onClick={() => input.current?.click()}>{t('chooseAnother')}</button>
             </p>
           </>
         ) : (
@@ -126,7 +128,11 @@ export default function NativeProjectLaunchPage() {
         )}
         <input ref={input} type="file" hidden accept=".pvadp,.pvads" onChange={event => {
           const file = event.target.files?.[0]; event.target.value = '';
-          if (file) nativeProjectInbox.enqueue([{ kind: 'file', name: file.name, getFile: async () => file }]);
+          if (!file) return;
+          const handles = [{ kind: 'file' as const, name: file.name, getFile: async () => file }];
+          // A waiting project is replaced only by a valid new file; cancelling the dialog fires no change and keeps it.
+          if (nativeProjectInbox.getSnapshot().name) nativeProjectInbox.replace(handles);
+          else nativeProjectInbox.enqueue(handles);
         }} />
       </section>
     </main>

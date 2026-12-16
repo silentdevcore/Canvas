@@ -269,11 +269,10 @@ test('unauthenticated Designer handoff sends only the local path to Account', as
   expect(authorizeUrl?.toString()).not.toContain('attacker.example');
 });
 
-for (const [generation, storageKey] of [
-  ['current', 'pvad-status-recovery-v1'],
-  ['legacy', 'pvad-status-recovery-v1'],
-] as const) {
-  test(`recovery navigation reports completed and failed outcomes without route details (${generation} storage)`, async ({ page }) => {
+// One storage key: the former-name key was retired with the PVAD hard cut, so there is no legacy generation to test.
+{
+  const storageKey = 'pvad-status-recovery-v1';
+  test('recovery navigation reports completed and failed outcomes without route details', async ({ page }) => {
     const events: Array<{ type: string; outcome: string; route: string; name?: string }> = [];
     await page.route('**/api/pvad/v1/telemetry/browser', async route => {
       const body = route.request().postDataJSON();
@@ -296,8 +295,7 @@ for (const [generation, storageKey] of [
     await expect(page.locator('[data-status-key="notFound"]')).toBeVisible();
     await expect.poll(() => events.some(event =>
       event.type === 'status_recovery' && event.outcome === 'failed' && event.name === 'retry')).toBe(true);
-    for (const key of ['pvad-status-recovery-v1', 'pvad-status-recovery-v1'])
-      expect(await page.evaluate(value => sessionStorage.getItem(value), key)).toBeNull();
+    expect(await page.evaluate(value => sessionStorage.getItem(value), storageKey)).toBeNull();
 
     const recoveryEvents = events.filter(event => event.type === 'status_recovery');
     expect(recoveryEvents.every(event => ['home', 'retry'].includes(event.name ?? ''))).toBe(true);

@@ -166,7 +166,7 @@ for (const product of productPages) {
       await expect(page.getByRole('link', { name: /Open demo/ })).toHaveCount(0);
       await expect(page.getByText('See it working')).toHaveCount(0);
     } else {
-      await expect(head.getByRole('link', { name: /Open demo/ })).toHaveAttribute('href', /#(?:try\/[a-z]+(?:\?[a-z=&]+)?|demo\/[a-z-]+)$/);
+      await expect(head.getByRole('link', { name: /Open demo/ })).toHaveAttribute('href', /#(?:try\/[a-z-]+(?:\?[a-z=&]+)?|demo\/[a-z-]+)$/);
     }
     const docs = await head.getByRole('link', { name: 'Read docs' }).getAttribute('href');
     expect(docs).not.toMatch(/#(?:spreadsheet|pdf-viewer)$/);
@@ -258,11 +258,25 @@ test('security and hosting: one page instead of the raw notes, report by e-mail,
   await expect(page).toHaveURL(/#report$/);
   await expect(page.locator('#report').getByRole('link', { name: /support@pvade\.com/ }))
     .toHaveAttribute('href', 'mailto:support@pvade.com?subject=PVADE%20security%20report');
-  await expect(page.locator('.co-pending')).toHaveCount(4);
+  await expect(page.locator('.co-pending:not(.co-pending--planned)')).toHaveCount(4);
+  // The hosted service is not available yet (owner decision 2026-12-16).
+  await expect(page.locator('#hosting .co-pending--planned')).toHaveText('Planned');
   // Footer groups are collapsed on phones, so the link is checked by its target, not its visibility.
   await expect(page.locator('footer a[href$="/security.html"]')).toHaveText('Security and hosting');
   await expect(page.locator('a[href*="SECURITY_AND_HOSTING"]')).toHaveCount(0);
   await noOverflow(page);
+});
+
+test('clean aliases with a trailing slash open the page; unknown paths stay a 404', async ({ page }) => {
+  // Hosting accepts /security/ (deploy/websites/route-patterns.env.example); the app must render the same page.
+  for (const path of ['/security', '/security/', '/pricing/']) {
+    await open(page, path);
+    await expect(page).not.toHaveTitle('Page not found | PVADE');
+    await expect(page).toHaveURL(new RegExp(`${path.replace(/\/$/, '')}$`));
+  }
+  await expect(page).toHaveTitle(/Pricing/);
+  await open(page, '/security/unknown');
+  await expect(page).toHaveTitle('Page not found | PVADE');
 });
 
 // Step 5: legal pages, frame only. Texts come from the Legal API (synthetic here); the cases of

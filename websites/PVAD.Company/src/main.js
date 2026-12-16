@@ -504,8 +504,13 @@ function updateRouteMetadata(route) {
   }
 }
 
-const routeExists = Object.hasOwn(companyRoutes, window.location.pathname);
-const currentRoute = routeExists ? companyRoutes[window.location.pathname] : {
+// Hosting accepts a trailing slash on the clean aliases (deploy/websites/route-patterns.env.example), so /security/
+// is the same page as /security. The address is shown without the slash; unknown paths stay a 404.
+const routePath = window.location.pathname.length > 1 ? window.location.pathname.replace(/\/+$/, '') : window.location.pathname;
+const routeExists = Object.hasOwn(companyRoutes, routePath);
+if (routeExists && routePath !== window.location.pathname)
+  history.replaceState(history.state, '', `${routePath}${window.location.search}${window.location.hash}`);
+const currentRoute = routeExists ? companyRoutes[routePath] : {
   ...fallbackRoute,
   section: 'notFound',
   title: 'Page not found | PVADE',
@@ -680,9 +685,9 @@ function renderExamplesSection() {
 }
 
 function renderTeamsSection() {
-  // Statements confirmed for publication by the user (decision C, 2026-12-08).
+  // Statements confirmed for publication by the user (decision C, 2026-12-08); hosted service marked as planned (2026-12-16).
   const points = [
-    ['server', 'Cloud or your servers', 'Use the hosted service or run it on-premises.'],
+    ['server', 'Your servers, cloud planned', 'Run it on-premises. A hosted PVADE Cloud is planned.'],
     ['users', 'Organizations and roles', 'Data is separated per organization; roles control who may do what.'],
     ['terminal', 'SDK, API and CLI', 'Generate documents from .NET, over REST or in build pipelines.'],
     ['shield', 'Checked output', 'Validation for accessible PDFs and e-invoices before delivery.'],

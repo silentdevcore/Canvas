@@ -6,5 +6,5 @@
   "expired": "This file transfer has expired. Open the project again.", "tooLarge": "The project must contain data and be no larger than 25 MiB.",
   "busy": "A project is already waiting. Open or discard it first.", "accountChanged": "Your account or organization changed. Check access and try again.",
   "failed": "The project could not be opened. Check access and try again.",
-  "leadSignedIn": "Handed over from the desktop app. It opens as a new document in the Designer.", "leadSignedOut": "Sign in. You will continue here with the same project.", "kindPdf": "PDF project", "kindSpreadsheet": "Spreadsheet project", "openFor": "Opens for {{user}} in {{organization}}", "alreadySignedIn": "Already signed in?", "chooseAnother": "Choose another project"
+  "leadSignedIn": "It opens as a new document in the Designer.", "leadSignedOut": "Sign in. You will continue here with the same project.", "kindPdf": "Editable PDF project (.pvadp)", "kindSpreadsheet": "Editable spreadsheet project (.pvads)", "openFor": "Opens for {{user}} in {{organization}}", "alreadySignedIn": "Already signed in?", "chooseAnother": "Choose another project"
 }

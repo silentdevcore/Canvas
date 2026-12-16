@@ -30,3 +30,13 @@ Branch: `feature/remaining-pages-redesign`.
 - [x] Docs pdf-trust download pages (checklists/PDF-Trust-Downloads-Redesign.md) and the old `websites/shared/templates` (removed 2026-12-16).
 - [x] "Security and hosting" page replacing the raw `SECURITY_AND_HOSTING.md` link (checklists/Security-Page.md).
 - Admin 404 could adopt the shared icon/eyebrow layout.
+
+## Review handoff (checklists/AI-Handoff-Remaining-Pages-Review.md), worked 2026-12-16
+- [x] P1 docs CI: inventory evaluates the PDF Trust catalog; inventory and allocation regenerated; 30 task source scopes refreshed with evidence recorded after the checks ran. `pvad-docs.mjs check` 189/189.
+- [x] P2 "Choose another project": the inbox replaces a waiting PVADP/PVADS file only with a valid new file; cancel or wrong type keeps it.
+- [x] P3 public claims: "No marketing tracking" with technical telemetry named; 24 hours only for queued files, seven days for kept results; PVADE Cloud marked "Planned" on the security page and the start page (owner decision 2026-12-16).
+- [x] `/security/` and other clean aliases with a trailing slash render the page and show the address without the slash; unknown paths stay 404.
+- [x] Status page shows short instructions from the server (three words or more, not generic, not a repeat of the title); Account actions fall back to "Try again" when the Account address is not configured.
+- [x] Project card shows PVADP/PVADS, no badge for invalid files, neutral lead text in 6 languages; sign-in opens the Designer start page (no PDF-only right needed).
+- [x] Status e2e: duplicate "legacy" storage case removed; run on freshly built servers (12/12).
+- Open: legal review of the security page; real PWA round trip of both archive types (open, export, wrong type, cancel, expiry, account/organization switch).

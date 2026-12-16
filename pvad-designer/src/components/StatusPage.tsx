@@ -48,10 +48,17 @@ const popularLinks: ReadonlyArray<{ key: string; to: string; permission?: Design
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
-/**
- * Decision S4: a server text is shown only when it says more than the title. Short repeats such as
- * "Trial expired" under "Designer subscription expired" give way to the catalog sentence.
- */
+/** Generic server phrases that say nothing the page does not already say. */
+const genericMessages = new Set([
+  'an error occurred', 'an unexpected error occurred', 'internal server error', 'service unavailable',
+  'service temporarily unavailable', 'one or more validation errors occurred', 'the request was invalid',
+  'request failed', 'something went wrong', 'please try again', 'please try again later',
+].map(normalize));
+
+/** Account pages an action leads to; the page offers such an action only when the address is configured. */
+const accountActionPaths: Partial<Record<StatusAction, string>> = {
+  subscription: '/subscription', support: '/support', signIn: '/login', account: '/dashboard',
+};
 function safeAccountPageUrl(path: string): string | null {
   try {
     return accountPageUrl(path);
@@ -60,13 +67,34 @@ function safeAccountPageUrl(path: string): string | null {
   }
 }
 
+/**
+ * Decision S4: a server text is shown only when it says more than the title. Short labels and repeats such as
+ * "Trial expired" under "Designer subscription expired" give way to the catalog sentence; a short instruction
+ * such as "Contact your organization admin." is shown (review handoff, 2026-12-16).
+ */
 export function informativeServerMessage(message: string | undefined, title: string): string | undefined {
   const text = message?.trim();
-  if (!text || text.length < 40) return undefined;
+  if (!text) return undefined;
   const plain = normalize(text);
   const heading = normalize(title);
-  if (!plain || plain === heading || heading.includes(plain)) return undefined;
+  if (!plain || plain === heading || heading.includes(plain) || genericMessages.has(plain)) return undefined;
+  // Fewer than three words is a label ("Forbidden", "Trial expired"), not a message.
+  if (text.split(/\s+/u).filter(word => /[\p{L}\p{N}]/u.test(word)).length < 3) return undefined;
   return text;
+}
+
+/**
+ * The action the page offers: an Account action only when its address resolves, otherwise "Try again",
+ * so a broken runtime configuration never leads to a button that cannot work.
+ */
+export function resolveStatusAction(
+  requested: StatusAction,
+  resolveAccountUrl: (path: string) => string | null,
+): { action: StatusAction; target: string | null } {
+  const path = accountActionPaths[requested];
+  if (!path) return { action: requested, target: null };
+  const target = resolveAccountUrl(path);
+  return target ? { action: requested, target } : { action: 'retry', target: null };
 }
 
 const StatusIcon: React.FC<{ paths: readonly string[] }> = ({ paths }) => (
@@ -97,7 +125,7 @@ const StatusPage: React.FC<StatusPageProps> = ({
     recordStatusPageShown(statusKey, correlationId);
   }, [correlationId, statusKey]);
 
-  const action = primaryAction ?? definition.primaryAction;
+  const { action, target: accountTarget } = resolveStatusAction(primaryAction ?? definition.primaryAction, safeAccountPageUrl);
   const isEnglish = i18n.resolvedLanguage?.startsWith('en') ?? true;
   const renderedTitle = isEnglish && title
     ? title
@@ -127,16 +155,10 @@ const StatusPage: React.FC<StatusPageProps> = ({
         location.reload();
         break;
       case 'subscription':
-        location.assign(accountPageUrl('/subscription'));
-        break;
       case 'support':
-        location.assign(accountPageUrl('/support'));
-        break;
       case 'signIn':
-        location.assign(accountPageUrl('/login'));
-        break;
       case 'account':
-        location.assign(accountPageUrl('/dashboard'));
+        if (accountTarget) location.assign(accountTarget);
         break;
       default:
         location.assign('/');

@@ -6,9 +6,9 @@ import { companyPage, siteLinks } from '../../shared/siteLinks.js';
 const securityLastUpdated = '16 December 2026';
 
 const securityFacts = [
-  { icon: 'server', title: 'Cloud or your own servers', text: 'Use the hosted service or run PVADE on-premises.' },
-  { icon: 'clock', title: 'Temporary files are deleted', text: 'After download, or at the latest after 24 hours.' },
-  { icon: 'eye', title: 'No tracking', text: 'Only storage needed for security, sign-in, language and your settings.' },
+  { icon: 'server', title: 'Your own servers', text: 'Run PVADE on-premises. A hosted PVADE Cloud is planned.' },
+  { icon: 'clock', title: 'Queued files are deleted', text: 'After download, or at the latest after 24 hours. Results you choose to keep: seven days.' },
+  { icon: 'eye', title: 'No marketing tracking', text: 'No analytics or marketing cookies. Only minimized technical telemetry for reliability and security.' },
   { icon: 'lock', title: 'Protected sessions', text: 'Sign-in cookies that scripts cannot read, ending after at most eight hours without activity.' },
 ];
 
@@ -58,6 +58,8 @@ const securityDocuments = [
 ];
 
 const pendingBadge = '<span class="co-pending">Pending</span>';
+// The hosted service is not available yet: no provider or region is chosen (owner decision, 2026-12-16).
+const plannedBadge = '<span class="co-pending co-pending--planned">Planned</span>';
 
 export function renderSecurityPage({ contactEmail, contactHref }) {
   const tocLinks = [
@@ -119,15 +121,15 @@ export function renderSecurityPage({ contactEmail, contactHref }) {
 
         <section class="co-security-hosting" id="hosting" aria-labelledby="hosting-title">
           <h2 id="hosting-title">Cloud or your own servers</h2>
-          <p>Use the hosted service or run PVADE on-premises. Who is responsible for what:</p>
+          <p>Run PVADE on-premises today. A hosted PVADE Cloud is planned; its provider and region are not chosen yet. Who is responsible for what:</p>
           <div class="co-security-hosting__grid">
             <div class="co-security-hosting__option">
-              <p class="co-kicker">PVADE Cloud</p>
-              <h3>We run it for you</h3>
+              <p class="co-kicker">PVADE Cloud ${plannedBadge}</p>
+              <h3>We will run it for you</h3>
               <dl>
-                <dt>Data location</dt><dd>Database, file storage, OCR and monitoring run in the selected PVADE Server region. ${pendingBadge}</dd>
+                <dt>Data location</dt><dd>Database, file storage, OCR and monitoring will run in the selected PVADE Server region. ${pendingBadge}</dd>
                 <dt>Other providers</dt><dd>Mail, backups and external monitoring only after provider, region and contract review.</dd>
-                <dt>Updates</dt><dd>Applied by PVADE, with release notes in every app.</dd>
+                <dt>Updates</dt><dd>Will be applied by PVADE, with release notes in every app.</dd>
               </dl>
             </div>
             <div class="co-security-hosting__option co-security-hosting__option--own">

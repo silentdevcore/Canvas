@@ -37,3 +37,10 @@ test('claims stay within the published texts and open points are marked', () => 
   assert.equal((page.match(/pending: true/g) || []).length, 2);
   assert.match(page, /selected PVADE Server region\. \$\{pendingBadge\}/);
 });
+
+test('the hosted PVADE Cloud is marked as planned until a provider and region are chosen', () => {
+  assert.doesNotMatch(page + main, /Use the hosted service/);
+  assert.match(page, /<p class="co-kicker">PVADE Cloud \$\{plannedBadge\}<\/p>\s*<h3>We will run it for you<\/h3>/);
+  assert.match(page, /A hosted PVADE Cloud is planned; its provider and region are not chosen yet\./);
+  assert.match(main, /A hosted PVADE Cloud is planned\./);
+});

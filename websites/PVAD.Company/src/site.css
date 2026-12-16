@@ -402,6 +402,7 @@
 
 /* Security and hosting page (checklists/Security-Page.md) */
 .co-pending { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #92400e; background: #fef3c7; font-size: 12px; font-weight: 700; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+.co-pending--planned { color: #1e40af; background: #dbeafe; text-transform: none; letter-spacing: 0; }
 .co-security-head__row { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-end; }
 .co-security-head__text { flex: 999 1 520px; min-width: 0; }
 .co-security-head__text .co-kicker { margin-top: 20px; }

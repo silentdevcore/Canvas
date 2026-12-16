@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "08229a074330708739a988665b38d5aa019d2fb4a6b7d4f8b99f183eea321245",
+  "inventorySourceDigest": "aa03cda50a2e7e7379794e696e17a08b18c750d55cb1981f54db69dfb03d93d5",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -17323,6 +17323,42 @@
     {
       "id": "history",
       "action": "preserve-history-or-current-derived-metadata"
+    },
+    {
+      "id": "test-files",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-synthetic",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-synthetic-title",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-external",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-external-title",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-pades",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-pades-title",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-negative",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-negative-title",
+      "action": "retain-existing-public-id-and-container"
     }
   ],
   "publicExamples": [

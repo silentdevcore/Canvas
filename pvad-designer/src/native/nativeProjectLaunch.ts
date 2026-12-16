@@ -28,9 +28,15 @@ export class NativeProjectInbox {
     this.snapshot = { name, error };
     this.listeners.forEach(listener => listener());
   }
-  enqueue(handles: NativeFileHandle[]): void {
+  enqueue(handles: NativeFileHandle[]): void { this.accept(handles, false); }
+  /**
+   * Swaps the waiting project for a file the user picked on purpose ("Choose another project").
+   * The waiting project stays until the new file is valid, so a wrong type or an empty choice loses nothing.
+   */
+  replace(handles: NativeFileHandle[]): void { this.accept(handles, true); }
+  private accept(handles: NativeFileHandle[], replacing: boolean): void {
     try {
-      if (this.pending && this.pending.expiresAt > this.now()) throw new NativeProjectError('busy');
+      if (!replacing && this.pending && this.pending.expiresAt > this.now()) throw new NativeProjectError('busy');
       if (handles.length !== 1) throw new NativeProjectError('multiple');
       const handle = handles[0];
       if (handle.kind !== 'file' || typeof handle.getFile !== 'function') throw new NativeProjectError('unsupported');

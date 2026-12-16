@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "08229a074330708739a988665b38d5aa019d2fb4a6b7d4f8b99f183eea321245",
+  "sourceDigest": "aa03cda50a2e7e7379794e696e17a08b18c750d55cb1981f54db69dfb03d93d5",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -554,7 +554,7 @@
     },
     {
       "path": "tools/documentation/inventory-current.mjs",
-      "sha256": "c4f4966f2cfe1b0231d0f3932c5651a072d593d3c05a2daee065670b7e517097"
+      "sha256": "3049eb110bd946e692ca1041fdf8eecba85a7036258efc4ee43ac8ef2bb9de6b"
     },
     {
       "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
@@ -726,7 +726,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/external/index.html",
-      "sha256": "1ac80ae1dff32e95cb7be0356bc0cc9d0ebe00718cffdfdd61c13427131bbade"
+      "sha256": "b2e2e002b314234731d0be4959451f294186eb9b1bdf3dc7f701d9fff45a163f"
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/external/libreoffice-pdfa2b-2b-verapdf.xml",
@@ -786,7 +786,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/index.html",
-      "sha256": "0ec777b76f5e808301c110410bb299b219687b3658094187d71dbd7813bf4bf6"
+      "sha256": "3e4aa58dae74f5481b08f36955597416d35698c5fc00f9e0e07987fa394f0db7"
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/malformed.expected.json",
@@ -806,7 +806,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/index.html",
-      "sha256": "c5e88ff7429d02744c1625f924cab21940fd1f1399001cbfba91270cbdce90ef"
+      "sha256": "ca1613d5e227b81e5c1e0ad452228c7801cb94df17fce843f9314ee616326f25"
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative/README.md",
@@ -822,7 +822,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative/index.html",
-      "sha256": "77c9b162362d6cc8026e91deb2ad99cc63ac3f1c8e7d0718b052ed6e21cf899b"
+      "sha256": "8c55250afa3d290f694cceefcc328419229ae8615cc43d3541fa8cbf2bbc31eb"
     },
     {
       "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative/negative-corpus.json",
@@ -1074,7 +1074,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "20f5804757a742488fcc90f096dccd6177d846f3f445e58f10835195bc448ee6"
+      "sha256": "adb58afc282e4d2612eda3adc00262634a18bccd72f6979f38b36cd06fa02417"
     },
     {
       "path": "websites/shared/demoRoutes.js",
@@ -1082,7 +1082,7 @@
     },
     {
       "path": "websites/shared/siteLinks.js",
-      "sha256": "8e7ecba47f081b24a8a8c4f5eed4161473b89a1377bebc9d7e343a658e46820a"
+      "sha256": "2f6c860da6b1c49203f3d11b11cbf9221dd76a479f7997fe711e87722cb7c4b5"
     }
   ],
   "designer": {
@@ -6429,7 +6429,7 @@
       "editorSections": [
         {
           "key": "Designer",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6445,7 +6445,7 @@
         },
         {
           "key": "Project Files",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6461,7 +6461,7 @@
         },
         {
           "key": "Templates",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6477,7 +6477,7 @@
         },
         {
           "key": "Page Layout",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6493,7 +6493,7 @@
         },
         {
           "key": "Elements",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6509,7 +6509,7 @@
         },
         {
           "key": "Element Library",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6525,7 +6525,7 @@
         },
         {
           "key": "Localization",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6541,7 +6541,7 @@
         },
         {
           "key": "Data Binding",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6557,7 +6557,7 @@
         },
         {
           "key": "PDF Viewer",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6573,7 +6573,7 @@
         },
         {
           "key": "PDF Trust",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6589,7 +6589,7 @@
         },
         {
           "key": "PDF/A compliance",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6605,7 +6605,7 @@
         },
         {
           "key": "PDF/UA accessibility",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6621,7 +6621,7 @@
         },
         {
           "key": "Spreadsheet",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6637,7 +6637,7 @@
         },
         {
           "key": "Importer",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6653,7 +6653,7 @@
         },
         {
           "key": "Export",
-          "sourceLine": 21,
+          "sourceLine": 22,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6671,7 +6671,7 @@
       "editorDocs": [
         {
           "key": "Designer",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6691,7 +6691,7 @@
         },
         {
           "key": "Project Files",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6734,7 +6734,7 @@
         },
         {
           "key": "PDF/A compliance",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6770,7 +6770,7 @@
         },
         {
           "key": "PDF/UA accessibility",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6806,7 +6806,7 @@
         },
         {
           "key": "Templates",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6826,7 +6826,7 @@
         },
         {
           "key": "Page Layout",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6863,7 +6863,7 @@
         },
         {
           "key": "Elements",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6883,7 +6883,7 @@
         },
         {
           "key": "Element Library",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6903,7 +6903,7 @@
         },
         {
           "key": "Localization",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6939,7 +6939,7 @@
         },
         {
           "key": "Data Binding",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6975,7 +6975,7 @@
         },
         {
           "key": "PDF Viewer",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7053,7 +7053,7 @@
         },
         {
           "key": "PDF Trust",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -7111,7 +7111,7 @@
         },
         {
           "key": "Electronic invoicing",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7189,7 +7189,7 @@
         },
         {
           "key": "Spreadsheet",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7209,7 +7209,7 @@
         },
         {
           "key": "Importer",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7245,7 +7245,7 @@
         },
         {
           "key": "Export",
-          "sourceLine": 99,
+          "sourceLine": 100,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7267,7 +7267,7 @@
       "designerWorkflowSteps": [
         {
           "key": "Create or open a template",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7284,7 +7284,7 @@
         },
         {
           "key": "Add elements",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7301,7 +7301,7 @@
         },
         {
           "key": "Position and resize",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7318,7 +7318,7 @@
         },
         {
           "key": "Edit properties",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7335,7 +7335,7 @@
         },
         {
           "key": "Preview output",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7352,7 +7352,7 @@
         },
         {
           "key": "Export or hand off",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7369,7 +7369,7 @@
         },
         {
           "key": "Open migrated report output",
-          "sourceLine": 977,
+          "sourceLine": 978,
           "status": null,
           "type": null,
           "category": null,
@@ -7388,7 +7388,7 @@
       "designerPanelReference": [
         {
           "key": "row-1",
-          "sourceLine": 1022,
+          "sourceLine": 1023,
           "status": null,
           "type": null,
           "category": null,
@@ -7403,7 +7403,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1022,
+          "sourceLine": 1023,
           "status": null,
           "type": null,
           "category": null,
@@ -7418,7 +7418,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1022,
+          "sourceLine": 1023,
           "status": null,
           "type": null,
           "category": null,
@@ -7433,7 +7433,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1022,
+          "sourceLine": 1023,
           "status": null,
           "type": null,
           "category": null,
@@ -7448,7 +7448,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1022,
+          "sourceLine": 1023,
           "status": null,
           "type": null,
           "category": null,
@@ -7463,7 +7463,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1022,
+          "sourceLine": 1023,
           "status": null,
           "type": null,
           "category": null,
@@ -7480,7 +7480,7 @@
       "elementLibraryGroups": [
         {
           "key": "row-1",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7495,7 +7495,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7510,7 +7510,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7525,7 +7525,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7540,7 +7540,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7555,7 +7555,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7570,7 +7570,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7585,7 +7585,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 1031,
+          "sourceLine": 1032,
           "status": null,
           "type": null,
           "category": null,
@@ -7602,7 +7602,7 @@
       "contentLibraryReference": [
         {
           "key": "row-1",
-          "sourceLine": 1042,
+          "sourceLine": 1043,
           "status": null,
           "type": null,
           "category": null,
@@ -7617,7 +7617,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1042,
+          "sourceLine": 1043,
           "status": null,
           "type": null,
           "category": null,
@@ -7632,7 +7632,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1042,
+          "sourceLine": 1043,
           "status": null,
           "type": null,
           "category": null,
@@ -7647,7 +7647,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1042,
+          "sourceLine": 1043,
           "status": null,
           "type": null,
           "category": null,
@@ -7662,7 +7662,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1042,
+          "sourceLine": 1043,
           "status": null,
           "type": null,
           "category": null,
@@ -7677,7 +7677,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1042,
+          "sourceLine": 1043,
           "status": null,
           "type": null,
           "category": null,
@@ -7694,7 +7694,7 @@
       "commonElementAttributes": [
         {
           "key": "row-1",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7710,7 +7710,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7726,7 +7726,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7742,7 +7742,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7758,7 +7758,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7774,7 +7774,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7790,7 +7790,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7806,7 +7806,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7822,7 +7822,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7838,7 +7838,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7854,7 +7854,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7870,7 +7870,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7886,7 +7886,7 @@
         },
         {
           "key": "row-13",
-          "sourceLine": 1051,
+          "sourceLine": 1052,
           "status": null,
           "type": null,
           "category": null,
@@ -7904,7 +7904,7 @@
       "commonStyleAttributes": [
         {
           "key": "row-1",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -7920,7 +7920,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -7936,7 +7936,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -7952,7 +7952,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -7968,7 +7968,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -7984,7 +7984,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8000,7 +8000,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8016,7 +8016,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8032,7 +8032,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8048,7 +8048,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8064,7 +8064,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8080,7 +8080,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8096,7 +8096,7 @@
         },
         {
           "key": "row-13",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8112,7 +8112,7 @@
         },
         {
           "key": "row-14",
-          "sourceLine": 1064,
+          "sourceLine": 1065,
           "status": null,
           "type": null,
           "category": null,
@@ -8130,7 +8130,7 @@
       "elementReferenceDocs": [
         {
           "key": "Text Block",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "text",
           "category": "Text Elements",
@@ -8154,7 +8154,7 @@
         },
         {
           "key": "Rich Text",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "richtext",
           "category": "Text Elements",
@@ -8178,7 +8178,7 @@
         },
         {
           "key": "Image",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "image",
           "category": "Visual Elements",
@@ -8202,7 +8202,7 @@
         },
         {
           "key": "Table",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "table",
           "category": "Tables and Charts",
@@ -8226,7 +8226,7 @@
         },
         {
           "key": "Chart",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "chart",
           "category": "Visual Elements",
@@ -8250,7 +8250,7 @@
         },
         {
           "key": "Line and Shapes",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "line",
           "category": "Shapes & Layout",
@@ -8274,7 +8274,7 @@
         },
         {
           "key": "Form Fields",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "field",
           "category": "Form Elements",
@@ -8298,7 +8298,7 @@
         },
         {
           "key": "Date",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "date",
           "category": "Text Elements",
@@ -8322,7 +8322,7 @@
         },
         {
           "key": "Page Number",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "pagenumber",
           "category": "Text Elements",
@@ -8346,7 +8346,7 @@
         },
         {
           "key": "Number",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "number",
           "category": "Text Elements",
@@ -8370,7 +8370,7 @@
         },
         {
           "key": "Table of Contents",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "toc",
           "category": "Text Elements",
@@ -8394,7 +8394,7 @@
         },
         {
           "key": "Text Area",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "textarea",
           "category": "Form Elements",
@@ -8418,7 +8418,7 @@
         },
         {
           "key": "Checkbox",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "checkbox",
           "category": "Form Elements",
@@ -8442,7 +8442,7 @@
         },
         {
           "key": "Radio Group",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "radio",
           "category": "Form Elements",
@@ -8466,7 +8466,7 @@
         },
         {
           "key": "Dropdown",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "dropdown",
           "category": "Form Elements",
@@ -8490,7 +8490,7 @@
         },
         {
           "key": "Option List",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "optionlist",
           "category": "Form Elements",
@@ -8514,7 +8514,7 @@
         },
         {
           "key": "Button",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "button",
           "category": "Form Elements",
@@ -8538,7 +8538,7 @@
         },
         {
           "key": "Signature",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "signature",
           "category": "Form Elements",
@@ -8562,7 +8562,7 @@
         },
         {
           "key": "QR Code",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "qrcode",
           "category": "Visual Elements",
@@ -8586,7 +8586,7 @@
         },
         {
           "key": "Barcode",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "barcode",
           "category": "Visual Elements",
@@ -8610,7 +8610,7 @@
         },
         {
           "key": "Shape",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "shape",
           "category": "Shapes & Layout",
@@ -8634,7 +8634,7 @@
         },
         {
           "key": "Rectangle",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "rect",
           "category": "Shapes & Layout",
@@ -8658,7 +8658,7 @@
         },
         {
           "key": "Circle",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "circle",
           "category": "Shapes & Layout",
@@ -8682,7 +8682,7 @@
         },
         {
           "key": "Arrow",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "arrow",
           "category": "Shapes & Layout",
@@ -8706,7 +8706,7 @@
         },
         {
           "key": "Drawing",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "draw",
           "category": "Shapes & Layout",
@@ -8730,7 +8730,7 @@
         },
         {
           "key": "Subsection",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "subsection",
           "category": "Shapes & Layout",
@@ -8754,7 +8754,7 @@
         },
         {
           "key": "Area",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "area",
           "category": "Shapes & Layout",
@@ -8778,7 +8778,7 @@
         },
         {
           "key": "Highlight",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "highlight",
           "category": "Shapes & Layout",
@@ -8802,7 +8802,7 @@
         },
         {
           "key": "Check Mark",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "checkmark",
           "category": "Shapes & Layout",
@@ -8826,7 +8826,7 @@
         },
         {
           "key": "Watermark",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "watermark",
           "category": "Document",
@@ -8850,7 +8850,7 @@
         },
         {
           "key": "Sticky Note",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "note",
           "category": "Document",
@@ -8874,7 +8874,7 @@
         },
         {
           "key": "Link",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Ready",
           "type": "link",
           "category": "Document",
@@ -8898,7 +8898,7 @@
         },
         {
           "key": "Bookmark",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "bookmark",
           "category": "Document",
@@ -8922,7 +8922,7 @@
         },
         {
           "key": "Comment",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "comment",
           "category": "Document",
@@ -8946,7 +8946,7 @@
         },
         {
           "key": "Footnote",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "footnote",
           "category": "Document",
@@ -8970,7 +8970,7 @@
         },
         {
           "key": "Endnote",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "endnote",
           "category": "Document",
@@ -8994,7 +8994,7 @@
         },
         {
           "key": "Content Control",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "contentcontrol",
           "category": "Document",
@@ -9018,7 +9018,7 @@
         },
         {
           "key": "Page Boundary",
-          "sourceLine": 1079,
+          "sourceLine": 1080,
           "status": "Preview",
           "type": "pageboundary",
           "category": "Document",
@@ -9044,7 +9044,7 @@
       "codeSdkExamples": [
         {
           "key": "Text",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9066,7 +9066,7 @@
         },
         {
           "key": "Image",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9088,7 +9088,7 @@
         },
         {
           "key": "Table",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9110,7 +9110,7 @@
         },
         {
           "key": "Chart",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Preview",
           "type": null,
           "category": "PDF SDK",
@@ -9132,7 +9132,7 @@
         },
         {
           "key": "Barcode and QR",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9154,7 +9154,7 @@
         },
         {
           "key": "Form Field",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Preview",
           "type": null,
           "category": "PDF SDK",
@@ -9176,7 +9176,7 @@
         },
         {
           "key": "Line and Shape",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9198,7 +9198,7 @@
         },
         {
           "key": "Watermark",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Preview",
           "type": null,
           "category": "PDF SDK",
@@ -9220,7 +9220,7 @@
         },
         {
           "key": "Document Setup and Save",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9242,7 +9242,7 @@
         },
         {
           "key": "Colors Fonts and Strokes",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9264,7 +9264,7 @@
         },
         {
           "key": "Analysis and Diagnostics",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9286,7 +9286,7 @@
         },
         {
           "key": "Page Settings and Metadata",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9308,7 +9308,7 @@
         },
         {
           "key": "Document Encryption and Protection",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9330,7 +9330,7 @@
         },
         {
           "key": "Localized Template Properties",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9352,7 +9352,7 @@
         },
         {
           "key": "RTL and LTR Text Direction",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9374,7 +9374,7 @@
         },
         {
           "key": "Bound Elements and Repeated Rows",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9396,7 +9396,7 @@
         },
         {
           "key": "Workbook and Cells",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9418,7 +9418,7 @@
         },
         {
           "key": "Cell Styling and Columns",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9440,7 +9440,7 @@
         },
         {
           "key": "Formula and Layout",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9462,7 +9462,7 @@
         },
         {
           "key": "Import Export and Save",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9484,7 +9484,7 @@
         },
         {
           "key": "Validate Calculate and Sort",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9506,7 +9506,7 @@
         },
         {
           "key": "Rows Fill and Design Conversion",
-          "sourceLine": 2233,
+          "sourceLine": 2234,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9530,7 +9530,7 @@
       "pdfSdkSubgroups": [
         {
           "key": "PDF Generator",
-          "sourceLine": 3066,
+          "sourceLine": 3067,
           "status": null,
           "type": null,
           "category": null,
@@ -9555,7 +9555,7 @@
         },
         {
           "key": "PDF Page Content",
-          "sourceLine": 3066,
+          "sourceLine": 3067,
           "status": null,
           "type": null,
           "category": null,
@@ -9628,7 +9628,7 @@
         },
         {
           "key": "PDF Styling",
-          "sourceLine": 3066,
+          "sourceLine": 3067,
           "status": null,
           "type": null,
           "category": null,
@@ -9661,7 +9661,7 @@
         },
         {
           "key": "PDF Analysis / Diagnostics",
-          "sourceLine": 3066,
+          "sourceLine": 3067,
           "status": null,
           "type": null,
           "category": null,
@@ -9688,7 +9688,7 @@
       "spreadsheetSdkSubgroups": [
         {
           "key": "Workbook and Sheet Authoring",
-          "sourceLine": 3088,
+          "sourceLine": 3089,
           "status": null,
           "type": null,
           "category": null,
@@ -9713,7 +9713,7 @@
         },
         {
           "key": "Cells Styles and Columns",
-          "sourceLine": 3088,
+          "sourceLine": 3089,
           "status": null,
           "type": null,
           "category": null,
@@ -9738,7 +9738,7 @@
         },
         {
           "key": "Formulas Layout and Ranges",
-          "sourceLine": 3088,
+          "sourceLine": 3089,
           "status": null,
           "type": null,
           "category": null,
@@ -9763,7 +9763,7 @@
         },
         {
           "key": "Import Export and File IO",
-          "sourceLine": 3088,
+          "sourceLine": 3089,
           "status": null,
           "type": null,
           "category": null,
@@ -9788,7 +9788,7 @@
         },
         {
           "key": "Operations Validation and Calculation",
-          "sourceLine": 3088,
+          "sourceLine": 3089,
           "status": null,
           "type": null,
           "category": null,
@@ -9813,7 +9813,7 @@
         },
         {
           "key": "Data and Design Conversion",
-          "sourceLine": 3088,
+          "sourceLine": 3089,
           "status": null,
           "type": null,
           "category": null,
@@ -9840,7 +9840,7 @@
       "templateSdkSubgroups": [
         {
           "key": "Data Binding and Localization",
-          "sourceLine": 3118,
+          "sourceLine": 3119,
           "status": null,
           "type": null,
           "category": null,
@@ -9899,7 +9899,7 @@
       "codeSdkGroups": [
         {
           "key": "PDF SDK",
-          "sourceLine": 3128,
+          "sourceLine": 3129,
           "status": null,
           "type": null,
           "category": null,
@@ -10005,7 +10005,7 @@
         },
         {
           "key": "Spreadsheet SDK",
-          "sourceLine": 3128,
+          "sourceLine": 3129,
           "status": null,
           "type": null,
           "category": null,
@@ -10071,7 +10071,7 @@
         },
         {
           "key": "Template SDK",
-          "sourceLine": 3128,
+          "sourceLine": 3129,
           "status": null,
           "type": null,
           "category": null,
@@ -10131,7 +10131,7 @@
       "exportSdkDocs": [
         {
           "key": "Word / Export",
-          "sourceLine": 3149,
+          "sourceLine": 3150,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10171,7 +10171,7 @@
         },
         {
           "key": "Converter / Exporter",
-          "sourceLine": 3149,
+          "sourceLine": 3150,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10213,7 +10213,7 @@
       "migrationGuides": [
         {
           "key": "PDF Code Migration",
-          "sourceLine": 3246,
+          "sourceLine": 3247,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -10229,7 +10229,7 @@
         },
         {
           "key": "Nutrient Viewer to Designer Migration",
-          "sourceLine": 3246,
+          "sourceLine": 3247,
           "status": "Beta",
           "type": null,
           "category": null,
@@ -10245,7 +10245,7 @@
         },
         {
           "key": "Report Designer Migration",
-          "sourceLine": 3246,
+          "sourceLine": 3247,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10261,7 +10261,7 @@
         },
         {
           "key": "Spreadsheet Code Migration",
-          "sourceLine": 3246,
+          "sourceLine": 3247,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -10277,7 +10277,7 @@
         },
         {
           "key": "Provider Taxonomy",
-          "sourceLine": 3246,
+          "sourceLine": 3247,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10293,7 +10293,7 @@
         },
         {
           "key": "Migration Diagnostics",
-          "sourceLine": 3246,
+          "sourceLine": 3247,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10311,7 +10311,7 @@
       "migrationWorkflowSteps": [
         {
           "key": "row-1",
-          "sourceLine": 3279,
+          "sourceLine": 3280,
           "status": null,
           "type": null,
           "category": null,
@@ -10326,7 +10326,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3279,
+          "sourceLine": 3280,
           "status": null,
           "type": null,
           "category": null,
@@ -10341,7 +10341,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3279,
+          "sourceLine": 3280,
           "status": null,
           "type": null,
           "category": null,
@@ -10356,7 +10356,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3279,
+          "sourceLine": 3280,
           "status": null,
           "type": null,
           "category": null,
@@ -10371,7 +10371,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3279,
+          "sourceLine": 3280,
           "status": null,
           "type": null,
           "category": null,
@@ -10386,7 +10386,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3279,
+          "sourceLine": 3280,
           "status": null,
           "type": null,
           "category": null,
@@ -10403,7 +10403,7 @@
       "pdfCodeMigrationProviders": [
         {
           "key": "row-1",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10420,7 +10420,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10437,7 +10437,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10454,7 +10454,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10471,7 +10471,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10488,7 +10488,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10505,7 +10505,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10522,7 +10522,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10539,7 +10539,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10556,7 +10556,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10573,7 +10573,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10590,7 +10590,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10607,7 +10607,7 @@
         },
         {
           "key": "row-13",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10624,7 +10624,7 @@
         },
         {
           "key": "row-14",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10641,7 +10641,7 @@
         },
         {
           "key": "row-15",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10658,7 +10658,7 @@
         },
         {
           "key": "row-16",
-          "sourceLine": 3288,
+          "sourceLine": 3289,
           "status": null,
           "type": null,
           "category": null,
@@ -10677,7 +10677,7 @@
       "reportDesignerProviders": [
         {
           "key": "row-1",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10694,7 +10694,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10711,7 +10711,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10728,7 +10728,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10745,7 +10745,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10762,7 +10762,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10779,7 +10779,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10796,7 +10796,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3307,
+          "sourceLine": 3308,
           "status": null,
           "type": null,
           "category": null,
@@ -10815,7 +10815,7 @@
       "spreadsheetCodeMigrationProviders": [
         {
           "key": "row-1",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10832,7 +10832,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10849,7 +10849,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10866,7 +10866,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10883,7 +10883,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10900,7 +10900,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10917,7 +10917,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10934,7 +10934,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3318,
+          "sourceLine": 3319,
           "status": null,
           "type": null,
           "category": null,
@@ -10953,7 +10953,7 @@
       "taxonomyRows": [
         {
           "key": "row-1",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -10969,7 +10969,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -10985,7 +10985,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -11001,7 +11001,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -11017,7 +11017,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -11033,7 +11033,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -11049,7 +11049,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3329,
+          "sourceLine": 3330,
           "status": null,
           "type": null,
           "category": null,
@@ -11067,7 +11067,7 @@
       "migrationApiRows": [
         {
           "key": "row-1",
-          "sourceLine": 3339,
+          "sourceLine": 3340,
           "status": null,
           "type": null,
           "category": null,
@@ -11083,7 +11083,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3339,
+          "sourceLine": 3340,
           "status": null,
           "type": null,
           "category": null,
@@ -11099,7 +11099,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3339,
+          "sourceLine": 3340,
           "status": null,
           "type": null,
           "category": null,
@@ -11115,7 +11115,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3339,
+          "sourceLine": 3340,
           "status": null,
           "type": null,
           "category": null,
@@ -11131,7 +11131,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3339,
+          "sourceLine": 3340,
           "status": null,
           "type": null,
           "category": null,
@@ -11149,7 +11149,7 @@
       "nutrientViewerConfigurationMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11165,7 +11165,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11181,7 +11181,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11197,7 +11197,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11213,7 +11213,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11229,7 +11229,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11245,7 +11245,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11261,7 +11261,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11277,7 +11277,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 3347,
+          "sourceLine": 3348,
           "status": null,
           "type": null,
           "category": null,
@@ -11295,7 +11295,7 @@
       "nutrientCodeMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11311,7 +11311,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11327,7 +11327,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11343,7 +11343,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11359,7 +11359,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11375,7 +11375,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11391,7 +11391,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11407,7 +11407,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11423,7 +11423,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11439,7 +11439,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11455,7 +11455,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11471,7 +11471,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 3359,
+          "sourceLine": 3360,
           "status": null,
           "type": null,
           "category": null,
@@ -11489,7 +11489,7 @@
       "nutrientAnnotationMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11505,7 +11505,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11521,7 +11521,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11537,7 +11537,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11553,7 +11553,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11569,7 +11569,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11585,7 +11585,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3374,
+          "sourceLine": 3375,
           "status": null,
           "type": null,
           "category": null,
@@ -11603,7 +11603,7 @@
       "nutrientFormMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3384,
+          "sourceLine": 3385,
           "status": null,
           "type": null,
           "category": null,
@@ -11619,7 +11619,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3384,
+          "sourceLine": 3385,
           "status": null,
           "type": null,
           "category": null,
@@ -11635,7 +11635,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3384,
+          "sourceLine": 3385,
           "status": null,
           "type": null,
           "category": null,
@@ -11651,7 +11651,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3384,
+          "sourceLine": 3385,
           "status": null,
           "type": null,
           "category": null,
@@ -11667,7 +11667,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3384,
+          "sourceLine": 3385,
           "status": null,
           "type": null,
           "category": null,
@@ -11683,7 +11683,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3384,
+          "sourceLine": 3385,
           "status": null,
           "type": null,
           "category": null,
@@ -11701,7 +11701,7 @@
       "nutrientDiagnosticRows": [
         {
           "key": "row-1",
-          "sourceLine": 3393,
+          "sourceLine": 3394,
           "status": null,
           "type": null,
           "category": null,
@@ -11716,7 +11716,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3393,
+          "sourceLine": 3394,
           "status": null,
           "type": null,
           "category": null,
@@ -11731,7 +11731,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3393,
+          "sourceLine": 3394,
           "status": null,
           "type": null,
           "category": null,
@@ -11746,7 +11746,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3393,
+          "sourceLine": 3394,
           "status": null,
           "type": null,
           "category": null,
@@ -11761,7 +11761,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3393,
+          "sourceLine": 3394,
           "status": null,
           "type": null,
           "category": null,
@@ -11778,7 +11778,7 @@
       "diagnosticRows": [
         {
           "key": "row-1",
-          "sourceLine": 3401,
+          "sourceLine": 3402,
           "status": null,
           "type": null,
           "category": null,
@@ -11793,7 +11793,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3401,
+          "sourceLine": 3402,
           "status": null,
           "type": null,
           "category": null,
@@ -11808,7 +11808,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3401,
+          "sourceLine": 3402,
           "status": null,
           "type": null,
           "category": null,
@@ -11823,7 +11823,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3401,
+          "sourceLine": 3402,
           "status": null,
           "type": null,
           "category": null,
@@ -11838,7 +11838,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3401,
+          "sourceLine": 3402,
           "status": null,
           "type": null,
           "category": null,
@@ -11855,7 +11855,7 @@
       "cookbook": [
         {
           "key": "PDF generation",
-          "sourceLine": 3409,
+          "sourceLine": 3410,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -11873,7 +11873,7 @@
         },
         {
           "key": "Edit PDF",
-          "sourceLine": 3409,
+          "sourceLine": 3410,
           "status": "Planned",
           "type": null,
           "category": null,
@@ -11891,7 +11891,7 @@
         },
         {
           "key": "Forms",
-          "sourceLine": 3409,
+          "sourceLine": 3410,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -11909,7 +11909,7 @@
         },
         {
           "key": "Annotations",
-          "sourceLine": 3409,
+          "sourceLine": 3410,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -11927,7 +11927,7 @@
         },
         {
           "key": "Reports",
-          "sourceLine": 3409,
+          "sourceLine": 3410,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -11945,7 +11945,7 @@
         },
         {
           "key": "Import/export",
-          "sourceLine": 3409,
+          "sourceLine": 3410,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -11965,7 +11965,7 @@
       "trackGuides": [
         {
           "key": "editor",
-          "sourceLine": 3454,
+          "sourceLine": 3455,
           "status": null,
           "type": null,
           "category": null,
@@ -11982,7 +11982,7 @@
         },
         {
           "key": "code",
-          "sourceLine": 3454,
+          "sourceLine": 3455,
           "status": null,
           "type": null,
           "category": null,
@@ -11999,7 +11999,7 @@
         },
         {
           "key": "migration",
-          "sourceLine": 3454,
+          "sourceLine": 3455,
           "status": null,
           "type": null,
           "category": null,
@@ -12018,7 +12018,7 @@
       "docEntryPoints": [
         {
           "key": "Use the Editor",
-          "sourceLine": 3486,
+          "sourceLine": 3487,
           "status": null,
           "type": null,
           "category": null,
@@ -12035,7 +12035,7 @@
         },
         {
           "key": "Integrate with Code",
-          "sourceLine": 3486,
+          "sourceLine": 3487,
           "status": null,
           "type": null,
           "category": null,
@@ -12052,7 +12052,7 @@
         },
         {
           "key": "Migrate to PVADE",
-          "sourceLine": 3486,
+          "sourceLine": 3487,
           "status": null,
           "type": null,
           "category": null,
@@ -12069,7 +12069,7 @@
         },
         {
           "key": "Explore APIs",
-          "sourceLine": 3486,
+          "sourceLine": 3487,
           "status": null,
           "type": null,
           "category": null,
@@ -12088,7 +12088,7 @@
       "demoExamples": [
         {
           "key": "Invoice / Booking Receipt",
-          "sourceLine": 3513,
+          "sourceLine": 3514,
           "status": null,
           "type": null,
           "category": null,
@@ -12107,7 +12107,7 @@
         },
         {
           "key": "Master-detail report",
-          "sourceLine": 3513,
+          "sourceLine": 3514,
           "status": null,
           "type": null,
           "category": null,
@@ -12126,7 +12126,7 @@
         },
         {
           "key": "Chart report",
-          "sourceLine": 3513,
+          "sourceLine": 3514,
           "status": null,
           "type": null,
           "category": null,
@@ -12145,7 +12145,7 @@
         },
         {
           "key": "PDF viewer annotations/forms",
-          "sourceLine": 3513,
+          "sourceLine": 3514,
           "status": null,
           "type": null,
           "category": null,
@@ -12164,7 +12164,7 @@
         },
         {
           "key": "Spreadsheet import/export",
-          "sourceLine": 3513,
+          "sourceLine": 3514,
           "status": null,
           "type": null,
           "category": null,
@@ -12183,7 +12183,7 @@
         },
         {
           "key": "Provider migration examples",
-          "sourceLine": 3513,
+          "sourceLine": 3514,
           "status": null,
           "type": null,
           "category": null,
@@ -12204,7 +12204,7 @@
       "quickstarts": [
         {
           "key": "Editor Quickstart",
-          "sourceLine": 3564,
+          "sourceLine": 3565,
           "status": null,
           "type": null,
           "category": null,
@@ -12221,7 +12221,7 @@
         },
         {
           "key": "Code Quickstart",
-          "sourceLine": 3564,
+          "sourceLine": 3565,
           "status": null,
           "type": null,
           "category": null,
@@ -12238,7 +12238,7 @@
         },
         {
           "key": "Migration Quickstart",
-          "sourceLine": 3564,
+          "sourceLine": 3565,
           "status": null,
           "type": null,
           "category": null,
@@ -12257,7 +12257,7 @@
       "referenceLinks": [
         {
           "key": "DocFX API Reference",
-          "sourceLine": 3585,
+          "sourceLine": 3586,
           "status": "Planned",
           "type": null,
           "category": null,
@@ -12274,7 +12274,7 @@
         },
         {
           "key": "OpenAPI Schema",
-          "sourceLine": 3585,
+          "sourceLine": 3586,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -12291,7 +12291,7 @@
         },
         {
           "key": "C# Cookbook",
-          "sourceLine": 3585,
+          "sourceLine": 3586,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -12310,7 +12310,7 @@
       "checklistLinks": [
         {
           "key": "PVAD.Web-Design-System",
-          "sourceLine": 3606,
+          "sourceLine": 3607,
           "status": null,
           "type": null,
           "category": null,
@@ -12322,7 +12322,7 @@
         },
         {
           "key": "PVAD.Company",
-          "sourceLine": 3606,
+          "sourceLine": 3607,
           "status": null,
           "type": null,
           "category": null,
@@ -12334,7 +12334,7 @@
         },
         {
           "key": "PVAD.Documentation",
-          "sourceLine": 3606,
+          "sourceLine": 3607,
           "status": null,
           "type": null,
           "category": null,
@@ -12346,7 +12346,7 @@
         },
         {
           "key": "PVAD.Demo",
-          "sourceLine": 3606,
+          "sourceLine": 3607,
           "status": null,
           "type": null,
           "category": null,
@@ -12358,7 +12358,7 @@
         },
         {
           "key": "Migration-Namespace-Taxonomy",
-          "sourceLine": 3606,
+          "sourceLine": 3607,
           "status": null,
           "type": null,
           "category": null,
@@ -12370,7 +12370,7 @@
         },
         {
           "key": "PvadPdf-Provider-Feature-Gaps",
-          "sourceLine": 3606,
+          "sourceLine": 3607,
           "status": null,
           "type": null,
           "category": null,
@@ -13294,6 +13294,60 @@
         "title": "Checklists stay as implementation history",
         "kind": "section",
         "proposedDisposition": "preserve-history-or-derived-product-metadata"
+      },
+      {
+        "id": "test-files",
+        "title": "PDF Trust files",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-synthetic",
+        "title": "Synthetic corpus 7",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-synthetic-title",
+        "title": "",
+        "kind": "h3",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-external",
+        "title": "External producers 6",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-external-title",
+        "title": "",
+        "kind": "h3",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-pades",
+        "title": "PAdES profiles 3",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-pades-title",
+        "title": "",
+        "kind": "h3",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-negative",
+        "title": "PAdES negative 6",
+        "kind": "section",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
+        "id": "test-files-negative-title",
+        "title": "",
+        "kind": "h3",
+        "proposedDisposition": "keep-public-handbook-content"
       }
     ],
     "duplicateIds": [],
@@ -13330,6 +13384,10 @@
       {
         "target": "api-reference",
         "label": "API & reference"
+      },
+      {
+        "target": "test-files",
+        "label": "PDF Trust files"
       },
       {
         "target": "release-notes",
@@ -13688,6 +13746,22 @@
         "label": "Migration Diagnostics"
       },
       {
+        "target": "test-files-synthetic",
+        "label": "Synthetic corpus 7"
+      },
+      {
+        "target": "test-files-external",
+        "label": "External producers 6"
+      },
+      {
+        "target": "test-files-pades",
+        "label": "PAdES profiles 3"
+      },
+      {
+        "target": "test-files-negative",
+        "label": "PAdES negative 6"
+      },
+      {
         "target": "release-notes",
         "label": "Overview"
       },
@@ -13752,6 +13826,10 @@
         "label": "PDF Trust roadmap"
       },
       {
+        "target": "test-files-external",
+        "label": "Download external PDF/A evidence"
+      },
+      {
         "target": "pdf-trust-details",
         "label": "PDF encryption documentation"
       },
@@ -13766,6 +13844,10 @@
       {
         "target": "element-reference",
         "label": "Accessibility element reference"
+      },
+      {
+        "target": "test-files-external",
+        "label": "Download external PDF/UA evidence"
       },
       {
         "target": "templates-details",
@@ -13824,6 +13906,22 @@
         "label": "PDF Trust roadmap"
       },
       {
+        "target": "test-files-synthetic",
+        "label": "Download synthetic PDF Trust corpus"
+      },
+      {
+        "target": "test-files-pades",
+        "label": "Download independently validated PAdES corpus"
+      },
+      {
+        "target": "test-files-negative",
+        "label": "Download PAdES negative trust corpus"
+      },
+      {
+        "target": "test-files-external",
+        "label": "Download external producer corpus"
+      },
+      {
         "target": "pdf-viewer-details",
         "label": "PDF Viewer workflow"
       },
@@ -13834,6 +13932,10 @@
       {
         "target": "pdf-ua-accessibility-details",
         "label": "PDF/UA accessibility"
+      },
+      {
+        "target": "test-files",
+        "label": "PDF Trust files"
       },
       {
         "target": "pdf-trust-details",
@@ -14136,6 +14238,26 @@
         "label": "Migration Diagnostics"
       },
       {
+        "target": "test-files",
+        "label": "How to use them"
+      },
+      {
+        "target": "test-files-synthetic",
+        "label": "Synthetic corpus"
+      },
+      {
+        "target": "test-files-external",
+        "label": "External producers"
+      },
+      {
+        "target": "test-files-pades",
+        "label": "PAdES profiles"
+      },
+      {
+        "target": "test-files-negative",
+        "label": "PAdES negative"
+      },
+      {
         "target": "cookbook",
         "label": "Cookbook"
       },
@@ -14198,6 +14320,12 @@
       {
         "label": "API & reference",
         "target": "#api-reference",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "PDF Trust files",
+        "target": "#test-files",
         "configuredSite": null,
         "check": "local-anchor-inventory"
       },
@@ -14736,6 +14864,30 @@
         "check": "local-anchor-inventory"
       },
       {
+        "label": "Synthetic corpus 7",
+        "target": "#test-files-synthetic",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "External producers 6",
+        "target": "#test-files-external",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "PAdES profiles 3",
+        "target": "#test-files-pades",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "PAdES negative 6",
+        "target": "#test-files-negative",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
         "label": "Overview",
         "target": "#release-notes",
         "configuredSite": null,
@@ -14905,9 +15057,9 @@
       },
       {
         "label": "Download external PDF/A evidence",
-        "target": "/downloads/pdf-trust/external/",
+        "target": "#test-files-external",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "PDF encryption documentation",
@@ -14941,9 +15093,9 @@
       },
       {
         "label": "Download external PDF/UA evidence",
-        "target": "/downloads/pdf-trust/external/",
+        "target": "#test-files-external",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "PDF/UA manual evidence template",
@@ -15103,27 +15255,27 @@
       },
       {
         "label": "Download synthetic PDF Trust corpus",
-        "target": "/downloads/pdf-trust/",
+        "target": "#test-files-synthetic",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "Download independently validated PAdES corpus",
-        "target": "/downloads/pdf-trust/pades/",
+        "target": "#test-files-pades",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "Download PAdES negative trust corpus",
-        "target": "/downloads/pdf-trust/pades/negative/",
+        "target": "#test-files-negative",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "Download external producer corpus",
-        "target": "/downloads/pdf-trust/external/",
+        "target": "#test-files-external",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "PDF Viewer workflow",
@@ -15162,10 +15314,10 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Download synthetic evidence",
-        "target": "/downloads/pdf-trust/",
+        "label": "PDF Trust files",
+        "target": "#test-files",
         "configuredSite": null,
-        "check": "link-recorded-no-network-check"
+        "check": "local-anchor-inventory"
       },
       {
         "label": "Redaction demo",
@@ -15780,6 +15932,474 @@
         "check": "link-recorded-no-network-check"
       },
       {
+        "label": "Manifest with checksums · JSON, 2.1 KB",
+        "target": "/downloads/pdf-trust/corpus.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "clean.pdf PDF, 903 bytes",
+        "target": "/downloads/pdf-trust/clean.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.0 KB",
+        "target": "/downloads/pdf-trust/clean.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "malformed.pdf PDF, 981 bytes",
+        "target": "/downloads/pdf-trust/malformed.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.1 KB",
+        "target": "/downloads/pdf-trust/malformed.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "encrypted.pdf PDF, 1.8 KB",
+        "target": "/downloads/pdf-trust/encrypted.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.1 KB",
+        "target": "/downloads/pdf-trust/encrypted.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "signed.pdf PDF, 66 KB",
+        "target": "/downloads/pdf-trust/signed.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.4 KB",
+        "target": "/downloads/pdf-trust/signed.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "archived.pdf PDF, 93 KB",
+        "target": "/downloads/pdf-trust/archived.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.2 KB",
+        "target": "/downloads/pdf-trust/archived.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "accessible.pdf PDF, 3.1 KB",
+        "target": "/downloads/pdf-trust/accessible.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.1 KB",
+        "target": "/downloads/pdf-trust/accessible.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "redaction-risk.pdf PDF, 1.3 KB",
+        "target": "/downloads/pdf-trust/redaction-risk.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report JSON, 1.1 KB",
+        "target": "/downloads/pdf-trust/redaction-risk.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Manifest with checksums · JSON, 4.7 KB",
+        "target": "/downloads/pdf-trust/external/external-corpus.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 42 KB",
+        "target": "/downloads/pdf-trust/external/chromium-skia-tagged.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report",
+        "target": "/downloads/pdf-trust/external/chromium-skia-tagged.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 24 KB",
+        "target": "/downloads/pdf-trust/external/libreoffice-tagged.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report",
+        "target": "/downloads/pdf-trust/external/libreoffice-tagged.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 44 KB",
+        "target": "/downloads/pdf-trust/external/qpdf-aes256-unicode.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report",
+        "target": "/downloads/pdf-trust/external/qpdf-aes256-unicode.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Validation evidence",
+        "target": "/downloads/pdf-trust/external/qpdf-aes256-unicode-qpdf.txt",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 50 KB",
+        "target": "/downloads/pdf-trust/external/pyhanko-pades-bb.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report",
+        "target": "/downloads/pdf-trust/external/pyhanko-pades-bb.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Validation evidence",
+        "target": "/downloads/pdf-trust/external/pyhanko-pades-bb-validation.txt",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 37 KB",
+        "target": "/downloads/pdf-trust/external/libreoffice-pdfa2b.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report",
+        "target": "/downloads/pdf-trust/external/libreoffice-pdfa2b.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Validation evidence",
+        "target": "/downloads/pdf-trust/external/libreoffice-pdfa2b-2b-verapdf.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 29 KB",
+        "target": "/downloads/pdf-trust/external/libreoffice-pdfua1.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expected report",
+        "target": "/downloads/pdf-trust/external/libreoffice-pdfua1.expected.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Validation evidence",
+        "target": "/downloads/pdf-trust/external/libreoffice-pdfua1-ua1-verapdf.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Manifest with checksums · JSON, 2.8 KB",
+        "target": "/downloads/pdf-trust/pades/pades-corpus.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 66 KB",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-t.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-t-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-t-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-t-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 70 KB",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lt.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lt-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lt-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lt-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 134 KB",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lta.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lta-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lta-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/pxa-pades-b-lta-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Trusted test root",
+        "target": "/downloads/pdf-trust/pades/root-trust-anchor.cer",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Current root revocation list",
+        "target": "/downloads/pdf-trust/pades/root-current.crl",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Manifest with checksums · JSON, 7.2 KB",
+        "target": "/downloads/pdf-trust/pades/negative/negative-corpus.json",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 66 KB",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revoked-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 66 KB",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-untrusted-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 66 KB",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-revocation-unavailable-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 66 KB",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-expired.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-expired-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-expired-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-expired-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 70 KB",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lt-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Download PDF PDF, 135 KB",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta.pdf",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Simple",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta-dss-simple.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Detailed",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta-dss-detailed.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Diagnostic",
+        "target": "/downloads/pdf-trust/pades/negative/pxa-pades-tampered-lta-dss-diagnostic.xml",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Trusted test root",
+        "target": "/downloads/pdf-trust/pades/negative/root-trust-anchor.cer",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Current root revocation list",
+        "target": "/downloads/pdf-trust/pades/negative/root-current.crl",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Revoked signer list",
+        "target": "/downloads/pdf-trust/pades/negative/root-signer-revoked.crl",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Untrusted root",
+        "target": "/downloads/pdf-trust/pades/negative/untrusted-root.cer",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expired root",
+        "target": "/downloads/pdf-trust/pades/negative/expired-root.cer",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Expired root revocation list",
+        "target": "/downloads/pdf-trust/pades/negative/expired-root-current.crl",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
         "label": "Overview",
         "target": "#overview",
         "configuredSite": null,
@@ -15978,6 +16598,36 @@
         "check": "local-anchor-inventory"
       },
       {
+        "label": "How to use them",
+        "target": "#test-files",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "Synthetic corpus",
+        "target": "#test-files-synthetic",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "External producers",
+        "target": "#test-files-external",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "PAdES profiles",
+        "target": "#test-files-pades",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
+        "label": "PAdES negative",
+        "target": "#test-files-negative",
+        "configuredSite": null,
+        "check": "local-anchor-inventory"
+      },
+      {
         "label": "Cookbook",
         "target": "#cookbook",
         "configuredSite": null,
@@ -16091,7 +16741,7 @@
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/external/index.html",
-        "sha256": "1ac80ae1dff32e95cb7be0356bc0cc9d0ebe00718cffdfdd61c13427131bbade"
+        "sha256": "b2e2e002b314234731d0be4959451f294186eb9b1bdf3dc7f701d9fff45a163f"
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/external/libreoffice-pdfa2b-2b-verapdf.xml",
@@ -16155,7 +16805,7 @@
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/index.html",
-        "sha256": "0ec777b76f5e808301c110410bb299b219687b3658094187d71dbd7813bf4bf6"
+        "sha256": "3e4aa58dae74f5481b08f36955597416d35698c5fc00f9e0e07987fa394f0db7"
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/malformed.expected.json",
@@ -16171,7 +16821,7 @@
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/index.html",
-        "sha256": "c5e88ff7429d02744c1625f924cab21940fd1f1399001cbfba91270cbdce90ef"
+        "sha256": "ca1613d5e227b81e5c1e0ad452228c7801cb94df17fce843f9314ee616326f25"
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative/expired-root-current.crl",
@@ -16183,7 +16833,7 @@
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative/index.html",
-        "sha256": "77c9b162362d6cc8026e91deb2ad99cc63ac3f1c8e7d0718b052ed6e21cf899b"
+        "sha256": "8c55250afa3d290f694cceefcc328419229ae8615cc43d3541fa8cbf2bbc31eb"
       },
       {
         "path": "websites/PVAD.Documentation/public/downloads/pdf-trust/pades/negative/negative-corpus.json",

@@ -137,7 +137,6 @@ export function consumeStatusRecovery(storage = globalThis.sessionStorage, now =
   try {
     const value = JSON.parse(storage.getItem(STATUS_RECOVERY_STORAGE_KEY) || 'null');
     storage.removeItem(STATUS_RECOVERY_STORAGE_KEY);
-    storage.removeItem('pvad-status-recovery-v1');
     if (!value || !recoveryActions.has(value.action) || !Number.isFinite(value.at) || now - value.at > maxAgeMs)
       return undefined;
     return {

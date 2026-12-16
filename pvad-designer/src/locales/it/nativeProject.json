@@ -6,5 +6,5 @@
   "expired": "Questo trasferimento è scaduto. Apri nuovamente il progetto.", "tooLarge": "Il progetto non deve essere vuoto e non deve superare 25 MiB.",
   "busy": "Un progetto è già in attesa. Aprilo o scartalo prima.", "accountChanged": "Il tuo account o la tua organizzazione è cambiato. Verifica l'accesso e riprova.",
   "failed": "Impossibile aprire il progetto. Verifica l'accesso e riprova.",
-  "leadSignedIn": "Trasferito dall’app desktop. Si apre come nuovo documento nel Designer.", "leadSignedOut": "Accedi. Poi continuerai qui con lo stesso progetto.", "kindPdf": "Progetto PDF", "kindSpreadsheet": "Progetto di foglio di calcolo", "openFor": "Si apre per {{user}} in {{organization}}", "alreadySignedIn": "Hai già effettuato l’accesso?", "chooseAnother": "Scegli un altro progetto"
+  "leadSignedIn": "Si apre come nuovo documento nel Designer.", "leadSignedOut": "Accedi. Poi continuerai qui con lo stesso progetto.", "kindPdf": "Progetto PDF modificabile (.pvadp)", "kindSpreadsheet": "Progetto di foglio di calcolo modificabile (.pvads)", "openFor": "Si apre per {{user}} in {{organization}}", "alreadySignedIn": "Hai già effettuato l’accesso?", "chooseAnother": "Scegli un altro progetto"
 }

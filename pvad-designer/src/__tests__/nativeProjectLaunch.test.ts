@@ -102,3 +102,19 @@ test('unsupported browsers and insecure contexts do not install a launch consume
   expect(installNativeProjectLaunch({ isSecureContext: false, launchQueue: { setConsumer } } as unknown as Window)).toBe(false);
   expect(setConsumer).not.toHaveBeenCalled();
 });
+
+test('replace swaps a waiting file only for a valid single file and keeps it otherwise', () => {
+  const inbox = new NativeProjectInbox(() => 0);
+  const getFile = jest.fn();
+  inbox.enqueue([{ kind: 'file', name: 'first.pvadp', getFile }]);
+  inbox.replace([{ kind: 'file', name: 'notes.txt', getFile }]);
+  expect(inbox.getSnapshot()).toEqual({ name: 'first.pvadp', error: 'unsupported' });
+  inbox.replace([]);
+  expect(inbox.getSnapshot()).toEqual({ name: 'first.pvadp', error: 'multiple' });
+  inbox.replace([{ kind: 'file', name: 'second.PVADS', getFile }]);
+  expect(inbox.getSnapshot()).toEqual({ name: 'second.PVADS', error: null });
+  // A launch from the operating system still never overwrites the waiting file.
+  inbox.enqueue([{ kind: 'file', name: 'third.pvadp', getFile }]);
+  expect(inbox.getSnapshot()).toEqual({ name: 'second.PVADS', error: 'busy' });
+  expect(getFile).not.toHaveBeenCalled();
+});
