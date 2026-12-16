@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/fr/docs.json",
     "pointer": "/articles/ai-codegen",
-    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+    "sha256": "e5fbd8a56090821227d049dfaf1bdc79021fa7709d9ceff238681d66068f8370"
   },
   "handbook": {
     "summary": "L’IA peut aider à rédiger du JSON ou du C#. Vérifiez le résultat comme tout autre modèle.",

@@ -2031,5 +2031,14 @@
     "enter": "Focus mode",
     "exit": "Exit focus",
     "shortcut": "Focus mode: Ctrl/Cmd + Shift + F. Escape exits outside text fields and menus."
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "body": "This document has changes that are not saved yet.",
+    "save": "Save and leave",
+    "saving": "Saving …",
+    "discard": "Discard changes",
+    "cancel": "Stay",
+    "notSaved": "The changes could not be saved. They are still in the editor."
   }
 }

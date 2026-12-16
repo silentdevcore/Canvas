@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/es/docs.json",
     "pointer": "/articles/spreadsheets",
-    "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+    "sha256": "b1636b23187ea4c8dd86d5ac834c22149412e1a38f404784b58749c01c8d3b44"
   },
   "handbook": {
     "summary": "La función existente trabaja con libros y hojas. Su rediseño visual se ha pospuesto por separado.",

@@ -1970,5 +1970,14 @@
     "enter": "Modalità concentrazione",
     "exit": "Esci dalla concentrazione",
     "shortcut": "Modalità concentrazione: Ctrl/Cmd + Maiusc + F. Esc esce fuori dai campi di testo e dai menu."
+  },
+  "leave": {
+    "title": "Uscire senza salvare?",
+    "body": "Questo documento contiene modifiche non ancora salvate.",
+    "save": "Salva ed esci",
+    "saving": "Salvataggio …",
+    "discard": "Scarta le modifiche",
+    "cancel": "Resta",
+    "notSaved": "Non è stato possibile salvare le modifiche. Sono ancora nell’editor."
   }
 }

@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/fr/docs.json",
     "pointer": "/articles/document-ops",
-    "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+    "sha256": "e5fbd8a56090821227d049dfaf1bdc79021fa7709d9ceff238681d66068f8370"
   },
   "handbook": {
     "summary": "Modifiez le contenu ou appliquez une opération adaptée au format et à vos droits.",
@@ -14,7 +14,7 @@
       {
         "title": "Enregistrer et résoudre les conflits",
         "body": "Lorsque l’automatisme est actif, le brouillon visuel est enregistré dans votre compte après environ deux secondes sans modification. Cet état ne concerne pas un fichier de projet téléchargé.",
-        "instructions": "Contrôlez l’état après modification. Si l’automatisme est désactivé, utilisez l’enregistrement manuel et attendez la confirmation.\nUn état hors ligne, en échec ou en conflit ne confirme pas la sauvegarde du travail actuel sur le serveur. Conservez-le avec la sauvegarde locale proposée avant de fermer.\nUn conflit HTTP 409 signale un brouillon serveur plus récent. Le recharger remplace le travail local : sauvegardez-le d’abord ou utilisez Enregistrer comme nouveau.\nL’enregistrement automatique ne publie pas volontairement le document. Conservez au besoin un projet PVADP ; export PDF et sauvegarde locale sont des actions distinctes."
+        "instructions": "Contrôlez l’état après modification. Si l’automatisme est désactivé, utilisez l’enregistrement manuel et attendez la confirmation.\nUn état hors ligne, en échec ou en conflit ne confirme pas la sauvegarde du travail actuel sur le serveur. Conservez-le avec la sauvegarde locale proposée avant de fermer.\nUn conflit HTTP 409 signale un brouillon serveur plus récent. Le recharger remplace le travail local : sauvegardez-le d’abord ou utilisez Enregistrer comme nouveau.\nL’enregistrement automatique ne publie pas volontairement le document. Conservez au besoin un projet PVADP ; export PDF et sauvegarde locale sont des actions distinctes.\nSi vous quittez un document avec des modifications non enregistrées (retour à la galerie, lien dans l’application, bouton Retour du navigateur, déconnexion ou changement d’organisation), choisissez Enregistrer et quitter, Abandonner les modifications ou Rester. Avec l’enregistrement automatique, les modifications en attente sont d’abord enregistrées ; en cas d’échec, la boîte de dialogue conserve l’éditeur et vos modifications."
       },
       {
         "title": "Créer une version et publier",

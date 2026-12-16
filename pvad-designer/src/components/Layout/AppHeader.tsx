@@ -6,6 +6,7 @@ import {
 } from 'react-icons/fi';
 import DesignerUserMenu, { UserMenuPanel } from '@/components/Layout/DesignerUserMenu';
 import ShortcutsDialog from '@/components/Layout/ShortcutsDialog';
+import { KeptCodeSessionGuard } from '@/components/CodeEditor/KeptCodeSessionGuard';
 import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
 import { designerPermissions, hasDesignerPermission } from '@/auth/designerPermissions';
@@ -170,6 +171,8 @@ const AppHeader: React.FC<AppHeaderProps> = ({ activePage, compact = false }) =>
       {paletteOpen && <Suspense fallback={null}><CommandPalette onClose={() => setPaletteOpen(false)} /></Suspense>}
       {shortcutsOpen && <ShortcutsDialog onClose={() => setShortcutsOpen(false)} />}
       {sheetOpen && <UserSheet onClose={() => setSheetOpen(false)} onShowShortcuts={() => setShortcutsOpen(true)} />}
+      {/* Sign-out and organization switch also ask about code kept from code workspaces left earlier. */}
+      <KeptCodeSessionGuard />
     </>
   );
 };

@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-leave-unsaved-changes",
+  "impact": "patch",
+  "components": [
+    "designer"
+  ],
+  "category": "fixed",
+  "summary": "Unsaved Create PDF changes, also code in “With code” (open, hidden or kept from a left workspace), ask to save, discard or stay before in-app links, browser Back, sign-out or an organization switch. Stay changes nothing; a failed save keeps editor, code and session.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

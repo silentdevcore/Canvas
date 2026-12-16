@@ -3586,3 +3586,295 @@ test('Designer brand artwork loads without hiding navigation on PDF and spreadsh
     }
   }
 });
+
+test('Create PDF: leaving with unsaved changes asks Save / Discard / Stay, and a failed save keeps the editor', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  const id = '77777777-7777-7777-7777-777777777777';
+  let design = { template: { id, name: 'Leave guard sample', category: 'invoice', description: '',
+    pages: [{ id: 'page-1', elements: [{ id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: 'Original' }] }],
+    sharedElements: [], data: {} }, pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+  let revision = 1, failNext = false;
+  const saves: string[] = [];
+  const document = () => ({ id, name: 'Leave guard sample', description: '', status: 'Draft', revision, designDocument: design,
+    checksum: 's', schemaVersion: '1.0', designerVersion: '1.1.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] });
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+    if (route.request().method() === 'PUT' && new URL(route.request().url()).pathname.endsWith('/draft')) {
+      if (failNext) { failNext = false; return route.fulfill({ status: 422, json: { title: 'Draft rejected' } }); }
+      const body = route.request().postDataJSON();
+      design = body.designDocument; revision++; saves.push(JSON.stringify(body.designDocument));
+      return route.fulfill({ json: document() });
+    }
+    return route.fulfill({ json: document() });
+  });
+  const open = async () => {
+    await page.goto(`${designer}/pdf/create?templateId=${id}`);
+    await expect(page.locator('.editor-canvas-element[data-element-id="title"]')).toBeVisible();
+  };
+  const edit = (content: string) => page.evaluate(async text => {
+    const { useEditorStore } = await import('/src/store.ts');
+    const state = useEditorStore.getState();
+    const template = state.currentTemplate!;
+    useEditorStore.setState({ currentTemplate: { ...template, pages: [{ ...template.pages[0],
+      elements: template.pages[0].elements.map(element => ({ ...element, content: text })) }] } });
+  }, content);
+  const content = () => page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts');
+    return useEditorStore.getState().currentTemplate?.pages[0].elements[0].content;
+  });
+  const back = page.getByRole('button', { name: 'Back to gallery', exact: true }).first();
+  const dialog = page.getByRole('alertdialog', { name: 'Leave without saving?' });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open();
+  await edit('Unsaved edit');
+
+  // Stay: nothing is lost and nothing is saved.
+  await back.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}`));
+  expect(await content()).toBe('Unsaved edit');
+  expect(saves).toHaveLength(0);
+
+  // Save fails: the editor stays open with the changes and says so; the next try saves and leaves.
+  failNext = true;
+  await back.click();
+  await dialog.getByRole('button', { name: 'Save and leave' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('The changes could not be saved');
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}`));
+  expect(await content()).toBe('Unsaved edit');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-leave-guard-failed.png'), fullPage: false });
+  await dialog.getByRole('button', { name: 'Save and leave' }).click();
+  await expect(page).toHaveURL(/\/template/);
+  expect(saves).toHaveLength(1);
+  expect(saves[0]).toContain('Unsaved edit');
+
+  // A link in the app header is held as well; Discard leaves without saving.
+  await open();
+  expect(await content()).toBe('Unsaved edit');
+  await edit('Thrown away');
+  await page.locator('a[href="/pdf/viewer"]:visible').first().click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Discard changes' }).click();
+  await expect(page).toHaveURL(/\/pdf\/viewer/);
+  expect(saves).toHaveLength(1);
+  await open();
+  expect(await content()).toBe('Unsaved edit');
+});
+
+test('Create PDF: sign-out and organization switch ask before the session changes; Archive stays locked while unsaved', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'Visual editing remains desktop-only.');
+  await fixture(page, true);
+  await page.addInitScript(([user, org]) => localStorage.setItem(`pvad.autosave.v1:${user}:${org}`, 'off'), [owner, organization]);
+  const id = '78787878-7878-7878-7878-787878787878';
+  const otherOrganization = '55555555-5555-5555-5555-555555555555';
+  let design = { template: { id, name: 'Session guard sample', category: 'invoice', description: '',
+    pages: [{ id: 'page-1', elements: [{ id: 'title', type: 'text', x: 40, y: 40, width: 300, height: 40, content: 'Original' }] }],
+    sharedElements: [], data: {} }, pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 };
+  let revision = 1, failSave = false, failSignOut = true;
+  const requests: string[] = [];
+  const document = () => ({ id, name: 'Session guard sample', description: '', status: 'Draft', revision, designDocument: design,
+    checksum: 's', schemaVersion: '1.0', designerVersion: '2.0.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] });
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+    if (route.request().method() === 'PUT' && new URL(route.request().url()).pathname.endsWith('/draft')) {
+      if (failSave) { failSave = false; return route.fulfill({ status: 422, json: { title: 'Draft rejected' } }); }
+      design = route.request().postDataJSON().designDocument; revision++; requests.push('save');
+      return route.fulfill({ json: document() });
+    }
+    return route.fulfill({ json: document() });
+  });
+  const me = { id: owner, username: 'synthetic', email: 'synthetic@example.test', displayName: 'Synthetic account',
+    roles: ['Organization Administrator'], permissions: [...permissions, 'account.licenses.read'], accountCapabilities: capabilities(true),
+    organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }, { id: otherOrganization, name: 'Synthetic Two', slug: 'synthetic-two' }],
+    activeOrganizationId: organization, canReadPersonalNativeLicenses: false, lastLoginAt: null };
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: me }));
+  await page.route('**/api/pvad/v1/auth/logout', route => {
+    requests.push('logout');
+    return failSignOut ? route.fulfill({ status: 503, json: { title: 'Service unavailable' } }) : route.fulfill({ json: {} });
+  });
+  await page.route('**/api/pvad/v1/auth/switch-organization', route => {
+    requests.push('switch');
+    return route.fulfill({ json: { user: { ...me, activeOrganizationId: otherOrganization } } });
+  });
+  const edit = (text: string) => page.evaluate(async value => {
+    const { useEditorStore } = await import('/src/store.ts');
+    const template = useEditorStore.getState().currentTemplate!;
+    useEditorStore.setState({ currentTemplate: { ...template, pages: [{ ...template.pages[0],
+      elements: template.pages[0].elements.map(element => ({ ...element, content: value })) }] } });
+  }, text);
+  const content = () => page.evaluate(async () => {
+    const { useEditorStore } = await import('/src/store.ts');
+    return useEditorStore.getState().currentTemplate?.pages[0].elements[0].content;
+  });
+  const dialog = page.getByRole('alertdialog', { name: 'Leave without saving?' });
+  const accountMenu = () => page.locator('.designer-user-trigger:visible').first().click();
+  const signOut = async () => { await accountMenu(); await page.getByRole('button', { name: 'Sign out' }).click(); };
+  const switchToTwo = async () => {
+    await accountMenu();
+    await page.locator('.um-workspace').click();
+    await page.getByRole('button', { name: /Synthetic Two/ }).click();
+  };
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create?templateId=${id}`);
+  await expect(page.locator('.editor-canvas-element[data-element-id="title"]')).toBeVisible();
+  await edit('Unsaved session edit');
+
+  // The existing lock: archiving needs a saved state, so it cannot drop unsaved changes.
+  await page.getByRole('button', { name: 'Design actions' }).click();
+  await expect(page.getByRole('button', { name: 'Archive', exact: true })).toBeDisabled();
+  await page.keyboard.press('Escape');
+
+  // Stay: neither sign-out nor the switch reaches the server.
+  await signOut();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  await expect(dialog).toHaveCount(0);
+  await switchToTwo();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  expect(requests).toEqual([]);
+  expect(await content()).toBe('Unsaved session edit');
+
+  // A failed save keeps the session and the changes.
+  failSave = true;
+  await switchToTwo();
+  await dialog.getByRole('button', { name: 'Save and leave' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('The changes could not be saved');
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  expect(requests).toEqual([]);
+
+  // Discard, but sign-out fails: the document and its changes stay, the session too.
+  await signOut();
+  await dialog.getByRole('button', { name: 'Discard changes' }).click();
+  await expect.poll(() => requests).toEqual(['logout']);
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}`));
+  expect(await content()).toBe('Unsaved session edit');
+
+  // Save and switch: the switch happens only after the server stored the changes.
+  await switchToTwo();
+  await dialog.getByRole('button', { name: 'Save and leave' }).click();
+  await expect.poll(() => requests).toEqual(['logout', 'save', 'switch']);
+  expect(JSON.stringify(design)).toContain('Unsaved session edit');
+  await page.screenshot({ path: test.info().outputPath('create-pdf-session-guard.png'), fullPage: false });
+});
+
+test('PDF with Code: unsaved code, also hidden or kept from a left workspace, is asked about before sign-out or a switch', async ({ page }) => {
+  test.skip(Boolean(test.info().project.use.isMobile), 'The code workspace is read-only on phones.');
+  await fixture(page, true);
+  const id = '79797979-7979-7979-7979-797979797979';
+  const otherOrganization = '55555555-5555-5555-5555-555555555555';
+  const template = { id, name: 'Code session sample', category: 'invoice', description: '',
+    pages: [{ id: 'page-1', elements: [] }], sharedElements: [], data: {} };
+  const pageSettings = { width: 595, height: 842 };
+  const canonical = { ...template, pageSettings };
+  let codeRevision = 1, codeConflict = false, failSwitch = true;
+  let stored = JSON.stringify(canonical, null, 2);
+  const requests: string[] = [];
+  const workspace = () => ({ id: 'w', templateId: id, revision: codeRevision, baseTemplateRevision: 3, persisted: true,
+    json: { source: stored, checksum: 'x' }, cSharpModel: { source: '', checksum: '' }, cSharpPdf: { source: '', checksum: '' },
+    cSharpBase64: { source: '', checksum: '' }, canonicalDesign: canonical, sourceMap: [], canonicalChecksum: 'x' });
+  await page.route(`**/api/pvad/v1/designer/templates/${id}**`, route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path.endsWith('code-workspace') && route.request().method() === 'PUT') {
+      if (codeConflict) { requests.push('code-409'); return route.fulfill({ status: 409, json: { title: 'Synthetic code conflict' } }); }
+      stored = route.request().postDataJSON().source; codeRevision++; requests.push('code-save');
+      return route.fulfill({ json: workspace() });
+    }
+    if (path.endsWith('code-workspace')) return route.fulfill({ json: workspace() });
+    return route.fulfill({ json: { id, name: template.name, description: '', status: 'Draft', revision: 3,
+      designDocument: { template, pageSettings, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 }, checksum: 's',
+      schemaVersion: '1.0', designerVersion: '2.0.0', publishedVersionId: null, updatedAt: '2026-01-01T00:00:00Z', tags: [] } });
+  });
+  const me = { id: owner, username: 'synthetic', email: 'synthetic@example.test', displayName: 'Synthetic account',
+    roles: ['Organization Administrator'], permissions: [...permissions, 'account.licenses.read'], accountCapabilities: capabilities(true),
+    organizations: [{ id: organization, name: 'Synthetic', slug: 'synthetic' }, { id: otherOrganization, name: 'Synthetic Two', slug: 'synthetic-two' }],
+    activeOrganizationId: organization, canReadPersonalNativeLicenses: false, lastLoginAt: null };
+  await page.route('**/api/pvad/v1/auth/me', route => route.fulfill({ json: me }));
+  // Both stay unavailable: a failed sign-out or switch must keep the session, the page and the code.
+  await page.route('**/api/pvad/v1/auth/logout', route => {
+    requests.push('logout');
+    return route.fulfill({ status: 503, json: { title: 'Service unavailable' } });
+  });
+  await page.route('**/api/pvad/v1/auth/switch-organization', route => {
+    requests.push('switch');
+    if (failSwitch) return route.fulfill({ status: 503, json: { title: 'Service unavailable' } });
+    return route.fulfill({ json: { user: { ...me, activeOrganizationId: otherOrganization } } });
+  });
+  const code = () => page.evaluate(() => (window as any).monaco.editor.getEditors()[0].getValue() as string);
+  // Typed through the editor model, without waiting for the editor's debounce.
+  const type = (suffix: string) => page.evaluate(value => {
+    const editor = (window as any).monaco.editor.getEditors()[0];
+    editor.setValue(editor.getValue() + value);
+  }, suffix);
+  const dialog = page.getByRole('alertdialog', { name: 'Leave without saving?' });
+  const accountMenu = () => page.locator('.designer-user-trigger:visible').first().click();
+  const signOut = async () => { await accountMenu(); await page.getByRole('button', { name: 'Sign out', exact: true }).click(); };
+  const switchToTwo = async () => {
+    await accountMenu();
+    await page.locator('.um-workspace').click();
+    await page.getByRole('button', { name: /Synthetic Two/ }).click();
+  };
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${designer}/pdf/create?templateId=${id}&mode=code`);
+  await expect.poll(() => page.evaluate(() => Boolean((window as any).monaco?.editor.getEditors()[0]))).toBe(true);
+  await expect(page.getByText('Loading the code workspace …')).toHaveCount(0);
+
+  // The reviewed reproduction: the question comes before any sign-out request, even for keystrokes not yet reported.
+  await type('\n ');
+  const outcome = Promise.race([
+    dialog.waitFor({ state: 'visible' }).then(() => 'confirmation'),
+    page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/auth/logout')).then(() => 'logout request'),
+  ]);
+  await signOut();
+  expect(await outcome).toBe('confirmation');
+  await expect(dialog).toContainText('The code in “With code” has changes that are not saved yet.');
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(requests).toEqual([]);
+
+  // A conflicting save (409) keeps the dialog, the session and the code.
+  codeConflict = true;
+  await signOut();
+  await dialog.getByRole('button', { name: 'Save and leave' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('The code could not be saved');
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  expect(requests).toEqual(['code-409']);
+  expect(await code()).toMatch(/\n $/);
+
+  // Discard, but the switch fails: nothing was thrown away, the session and the code stay.
+  await switchToTwo();
+  await dialog.getByRole('button', { name: 'Discard changes' }).click();
+  await expect.poll(() => requests).toEqual(['code-409', 'switch']);
+  await expect(page).toHaveURL(new RegExp(`templateId=${id}.*mode=code`));
+  expect(await code()).toMatch(/\n $/);
+
+  // Hidden behind the Design view, the code workspace still asks; Save stores the code before the sign-out request.
+  codeConflict = false;
+  await page.getByRole('button', { name: 'Back to the design', exact: true }).click();
+  await expect(page).not.toHaveURL(/mode=code/);
+  await signOut();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Save and leave' }).click();
+  await expect.poll(() => requests).toEqual(['code-409', 'switch', 'code-save', 'logout']);
+  expect(stored).toMatch(/\n $/);
+
+  // Code kept from a workspace left for the gallery, whose background save hit a conflict, is asked about too.
+  codeConflict = true;
+  await type('\n  ');
+  await page.getByRole('button', { name: 'Back to gallery', exact: true }).click();
+  await expect(page).not.toHaveURL(new RegExp(`templateId=${id}`));
+  await expect.poll(() => requests.filter(request => request === 'code-409').length).toBe(2);
+  await signOut();
+  await expect(dialog).toContainText('is not saved yet');
+  await dialog.getByRole('button', { name: 'Stay' }).click();
+  expect(requests.at(-1)).toBe('code-409');
+  await switchToTwo();
+  await dialog.getByRole('button', { name: 'Discard code and continue' }).click();
+  await expect.poll(() => requests.at(-1)).toBe('switch');
+  await page.screenshot({ path: test.info().outputPath('code-session-guard.png'), fullPage: false });
+});

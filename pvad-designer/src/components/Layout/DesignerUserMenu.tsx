@@ -9,6 +9,8 @@ import { useDesignerAuth } from '@/auth/DesignerAuthGate';
 import { accountPageUrl, DesignerAuthError, signOutDesigner, switchDesignerOrganization } from '@/auth/designerAuth';
 import { designerPermissions, hasAnyDesignerPermission } from '@/auth/designerPermissions';
 import { clearDesignerTenantState } from '@/auth/designerTenantState';
+import { confirmSessionLeave, markSessionLeaving } from '@/components/Editor/sessionLeave';
+import { notify } from '@/notifications/toast';
 import { useProductExperience } from '@/product/ProductExperienceProvider';
 import { designerAboutUrl, designerCommit, designerVersion } from '@/product/productMetadata';
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/i18n';
@@ -44,6 +46,16 @@ export const UserMenuPanel: React.FC<PanelProps> = ({ withHelp = false, onClose,
   const [view, setView] = useState<'main' | 'language' | 'workspace'>('main');
   const [switchingId, setSwitchingId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  // The menu closes when the person answers the leave dialog; a later error then appears as a notification.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const showError = (message: string) => {
+    if (mounted.current) setError(message);
+    else notify.error(message);
+  };
   const organizations = user.organizations ?? [];
   const activeOrganization = organizations.find(value => value.id === user.activeOrganizationId);
   const displayName = user.displayName || user.email || 'PVADE';
@@ -51,29 +63,43 @@ export const UserMenuPanel: React.FC<PanelProps> = ({ withHelp = false, onClose,
   const showExperimental = hasAnyDesignerPermission(user, [designerPermissions.experimentalFeatures, designerPermissions.featuresManage]);
   const language = (SUPPORTED_LANGUAGES as readonly string[]).includes(i18n.language) ? i18n.language as SupportedLanguage : 'en';
 
+  // Open documents are asked before the session changes: "Stay" changes nothing on the server or in this tab.
   const switchOrganization = async (organizationId: string) => {
     if (organizationId === user.activeOrganizationId || switchingId) return;
     setError('');
     setSwitchingId(organizationId);
+    if (!await confirmSessionLeave()) {
+      if (mounted.current) setSwitchingId(null);
+      return;
+    }
     try {
       await switchDesignerOrganization(organizationId);
+      markSessionLeaving();
       clearDesignerTenantState();
       location.reload();
     } catch (caught) {
-      setError((caught as DesignerAuthError).message || t('nav.user.switchFailed'));
-      setSwitchingId(null);
+      // The session is unchanged, and so is the open document.
+      showError((caught as DesignerAuthError).message || t('nav.user.switchFailed'));
+      if (mounted.current) setSwitchingId(null);
     }
   };
 
   const signOut = async () => {
     if (switchingId) return;
     setError('');
+    setSwitchingId('sign-out');
+    if (!await confirmSessionLeave()) {
+      if (mounted.current) setSwitchingId(null);
+      return;
+    }
     try {
       await signOutDesigner();
+      markSessionLeaving();
       clearDesignerTenantState();
       location.replace(accountPageUrl('/dashboard'));
     } catch (caught) {
-      setError((caught as DesignerAuthError).message || t('nav.user.signOutFailed'));
+      showError((caught as DesignerAuthError).message || t('nav.user.signOutFailed'));
+      if (mounted.current) setSwitchingId(null);
     }
   };
 

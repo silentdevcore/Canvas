@@ -98,16 +98,27 @@ public sealed class EmbeddedTesseractOcrEngine : IOcrEngine
                 result.Add(ReadPage(imagePage, page));
             }
         }
-        catch (DllNotFoundException ex)
-        {
-            throw BuildNativeDependencyException(ex);
-        }
-        catch (TypeInitializationException ex) when (ex.InnerException is DllNotFoundException dllEx)
+        catch (Exception ex) when (FindMissingNativeLibrary(ex) is { } dllEx)
         {
             throw BuildNativeDependencyException(dllEx);
         }
 
         return result;
+    }
+
+    // The Tesseract wrapper loads its native libraries through reflection, so a missing
+    // library can arrive wrapped in TargetInvocationException or TypeInitializationException.
+    internal static DllNotFoundException? FindMissingNativeLibrary(Exception exception)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is DllNotFoundException dllEx)
+                return dllEx;
+            if (current is not (System.Reflection.TargetInvocationException or TypeInitializationException))
+                return null;
+        }
+
+        return null;
     }
 
     private static OcrNativeDependencyMissingException BuildNativeDependencyException(Exception ex)

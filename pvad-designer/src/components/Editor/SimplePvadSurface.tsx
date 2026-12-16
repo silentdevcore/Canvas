@@ -324,12 +324,12 @@ const FONT_FAMILIES = [
   'Courier New', 'Courier', 'Lucida Console', 'Monaco', 'Consolas',
   'Andale Mono', 'Menlo', 'Source Code Pro',
   // Display & Impact
-  'Impact', 'Haettenschweiler', 'Arial Narrow', 'Copperplate', 'Rockwell',
+  'Impact', 'Haettenschweiler', 'Copperplate', 'Rockwell',
   // Google Fonts (loaded via CDN or system fallback)
   'Roboto', 'Roboto Condensed', 'Roboto Mono', 'Roboto Slab',
   'Inter', 'Inter Tight',
   'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Nunito', 'Nunito Sans',
-  'Source Sans Pro', 'Source Serif Pro', 'Source Code Pro',
+  'Source Sans Pro', 'Source Serif Pro',
   'Raleway', 'Ubuntu', 'Oswald', 'Merriweather', 'Playfair Display',
   'Noto Sans', 'Noto Serif', 'Noto Mono',
   'PT Sans', 'PT Serif', 'PT Mono',

@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/en/docs.json",
     "pointer": "/articles/migrations",
-    "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+    "sha256": "2758a74b3460710df850848c2cb43d93f78234cc084a45f1528b0e5e419f667d"
   },
   "handbook": {
     "summary": "Bring in existing code or report definitions with a suitable migration provider and review the result.",

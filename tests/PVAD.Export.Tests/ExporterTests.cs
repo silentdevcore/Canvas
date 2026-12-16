@@ -585,6 +585,24 @@ public class ExporterTests
     }
 
     [Fact]
+    public void Word_Export_ResolvesDataInSharedElementsOnEveryPage()
+    {
+        var design = MinimalDesign();
+        design.Pages.Add(new PageDto { Id = "p2", Elements = [] });
+        design.PageSettings ??= new PageSettingsDto();
+        design.PageSettings.CustomProperties = [new CustomDocumentPropertyDto { Name = "customer", Value = "Alice" }];
+        design.SharedElements = [new ElementDto { Id = "footer", Type = "text", Content = "Customer {{customer}}", X = 40, Y = 780, Width = 200, Height = 20 }];
+
+        var bytes = new WordDocumentExporter().Export(design);
+
+        using var ms = new MemoryStream(bytes);
+        using var doc = WordprocessingDocument.Open(ms, false);
+        var text = string.Concat(doc.MainDocumentPart!.Document!.Body!.Descendants<Text>().Select(t => t.Text));
+        Assert.DoesNotContain("{{customer}}", text);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(text, "Customer Alice").Count);
+    }
+
+    [Fact]
     public void Word_Export_MapsFrontendFontFamily_ToDeterministicWordFallback()
     {
         var design = MinimalDesign();

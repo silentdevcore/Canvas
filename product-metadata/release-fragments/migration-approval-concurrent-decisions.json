@@ -1,0 +1,14 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "migration-approval-concurrent-decisions",
+  "impact": "patch",
+  "components": [
+    "api",
+    "admin"
+  ],
+  "category": "fixed",
+  "summary": "Migration approval requests are decided exactly once; concurrent decisions or withdrawals get a conflict without side effects. At most one open request per framework; older duplicates close on upgrade. A request racing a decision returns that decision instead of a server error.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

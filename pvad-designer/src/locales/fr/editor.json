@@ -1970,5 +1970,14 @@
     "enter": "Mode concentration",
     "exit": "Quitter la concentration",
     "shortcut": "Mode concentration : Ctrl/Cmd + Maj + F. Échap quitte hors des champs de texte et menus."
+  },
+  "leave": {
+    "title": "Quitter sans enregistrer ?",
+    "body": "Ce document contient des modifications qui ne sont pas encore enregistrées.",
+    "save": "Enregistrer et quitter",
+    "saving": "Enregistrement …",
+    "discard": "Abandonner les modifications",
+    "cancel": "Rester",
+    "notSaved": "Les modifications n’ont pas pu être enregistrées. Elles sont toujours dans l’éditeur."
   }
 }

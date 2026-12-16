@@ -23,8 +23,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawTextFromTop("Hello", 40, 40, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawTextFromTop("Hello", 40, 40, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -100,8 +106,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage(PdfPagePreset.A4, true);
-            page.DrawTextFromTop("Landscape", 40, 40, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawTextFromTop("Landscape", 40, 40, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -134,11 +146,17 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage(PdfPagePreset.Letter, false);
-            page.DrawTextFromTop("Invoice", 40, 40, 12);
-            page.DrawText("INV-1001", 430, 720, 12);
-            page.DrawTextFromTop("Customer", 40, 63, 12);
-            document.Add(new Table(3));
-            document.Save(outputStream);
+            try
+            {
+                page.DrawTextFromTop("Invoice", 40, 40, 12);
+                page.DrawText("INV-1001", 430, 720, 12);
+                page.DrawTextFromTop("Customer", 40, 63, 12);
+                document.Add(new Table(3));
+            }
+            finally
+            {
+                document.Save(outputStream);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -180,13 +198,19 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage(PdfPagePreset.A4, true);
-            page.DrawTextFromTop("Invoice", 40, 40, 12);
-            page.DrawText("INV-1001", 430, 520, 12);
-            page.DrawLine(40, 500, 760, 500, 1);
-            page.DrawRectangle(40, 380, 220, 80, 1, true);
-            page.DrawText("Total", 72, 420, 12);
-            document.Add(new Table(3));
-            document.Save(outputStream);
+            try
+            {
+                page.DrawTextFromTop("Invoice", 40, 40, 12);
+                page.DrawText("INV-1001", 430, 520, 12);
+                page.DrawLine(40, 500, 760, 500, 1);
+                page.DrawRectangle(40, 380, 220, 80, 1, true);
+                page.DrawText("Total", 72, 420, 12);
+                document.Add(new Table(3));
+            }
+            finally
+            {
+                document.Save(outputStream);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -221,8 +245,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawText("Positioned", 72, 700, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawText("Positioned", 72, 700, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -275,8 +305,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawLine(40, 700, 555, 700, 1);
-            document.Save(path);
+            try
+            {
+                page.DrawLine(40, 700, 555, 700, 1);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -307,9 +343,15 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawRectangle(40, 620, 200, 80, 1, false);
-            page.DrawRectangle(40, 500, 200, 80, 1, true);
-            document.Save(path);
+            try
+            {
+                page.DrawRectangle(40, 620, 200, 80, 1, false);
+                page.DrawRectangle(40, 500, 200, 80, 1, true);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -363,8 +405,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawText("PVAD text", 72, 700, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawText("PVAD text", 72, 700, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -395,9 +443,15 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawLine(40, 700, 555, 700, 1);
-            page.DrawText("Mixed", 72, 650, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawLine(40, 700, 555, 700, 1);
+                page.DrawText("Mixed", 72, 650, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -431,8 +485,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawText("Separated", 72, 700, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawText("Separated", 72, 700, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -487,8 +547,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawTextFromTop("Hello", 40, 40, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawTextFromTop("Hello", 40, 40, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -516,8 +582,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawTextFromTop("Hello", 40, 40, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawTextFromTop("Hello", 40, 40, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -547,10 +619,16 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawTextFromTop("Invoice", 40, 40, 18);
-            page.DrawTextFromTop("Details", 40, 70, 10);
-            page.DrawTextFromTop("Footer", 40, 90, 12);
-            document.Save(path);
+            try
+            {
+                page.DrawTextFromTop("Invoice", 40, 40, 18);
+                page.DrawTextFromTop("Details", 40, 70, 10);
+                page.DrawTextFromTop("Footer", 40, 90, 12);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -578,8 +656,14 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage();
-            page.DrawTextFromTop("Bold heading", 40, 40, 16);
-            document.Save(path);
+            try
+            {
+                page.DrawTextFromTop("Bold heading", 40, 40, 16);
+            }
+            finally
+            {
+                document.Save(path);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -620,12 +704,18 @@ public sealed class IText7MigrationTests
 
             var document = new PdfDocument();
             var page = document.AddPage(PdfPagePreset.A4, false);
-            page.DrawTextFromTop("Invoice #2024", 40, 40, 18);
-            page.DrawTextFromTop("Thank you for your order.", 40, 70, 12);
-            page.DrawText("Total: $150.00", 400, 100, 12);
-            page.DrawLine(72, 700, 524, 700, 1);
-            page.DrawText("Item Details", 80, 620, 12);
-            document.Save(outputPath);
+            try
+            {
+                page.DrawTextFromTop("Invoice #2024", 40, 40, 18);
+                page.DrawTextFromTop("Thank you for your order.", 40, 70, 12);
+                page.DrawText("Total: $150.00", 400, 100, 12);
+                page.DrawLine(72, 700, 524, 700, 1);
+                page.DrawText("Item Details", 80, 620, 12);
+            }
+            finally
+            {
+                document.Save(outputPath);
+            }
             """;
         var sut = new IText7Migration();
 
@@ -668,10 +758,16 @@ public sealed class IText7MigrationTests
                 {
                     var document = new PdfDocument();
                     var page = document.AddPage();
-                    page.DrawTextFromTop("Order confirmation", 40, 40, 18);
-                    page.DrawTextFromTop("Thank you for your order.", 40, 70, 12);
-                    document.Save(path);
-                    return path;
+                    try
+                    {
+                        page.DrawTextFromTop("Order confirmation", 40, 40, 18);
+                        page.DrawTextFromTop("Thank you for your order.", 40, 70, 12);
+                        return path;
+                    }
+                    finally
+                    {
+                        document.Save(path);
+                    }
                 }
             }
             """;

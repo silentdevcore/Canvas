@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/it/docs.json",
     "pointer": "/articles/quick-start",
-    "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+    "sha256": "a350cb414f0ec6035229341e0cf946538b7b4bb45f7ab15db740762f43d83f61"
   },
   "handbook": {
     "summary": "Crea un documento e conserva un progetto modificabile oltre al PDF finale.",

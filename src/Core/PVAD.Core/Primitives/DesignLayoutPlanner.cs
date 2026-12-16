@@ -69,7 +69,7 @@ public static class DesignLayoutPlanner
             if (!issues.Any(issue => issue.Kind == kind && issue.Path == path && issue.ElementId == element.Id))
                 issues.Add(new DataBindingIssue(language, kind, path, element.Id));
         }
-        foreach (var element in design.Pages.SelectMany(page => page.Elements ?? []).Concat(design.SharedElements ?? []))
+        foreach (var element in (design.Pages ?? []).SelectMany(page => page.Elements ?? []).Concat(design.SharedElements ?? []))
         {
             if (element.Repeat?.DataPath is { Length: > 0 } listPath)
             {
@@ -116,8 +116,11 @@ public static class DesignLayoutPlanner
         {
             var page = allPages[pageIndex];
             var pageElements = page.Elements ?? [];
+            // Shared elements (headers, footers) follow the same data rules as page elements. Every page expands
+            // its own clones, so no state carries from one page to the next.
+            var pageShared = sharedElements.Where(s => !pageElements.Any(e => e.Id == s.Id)).ToList();
             var expanded = ExpandRepeats(pageElements.Where(element => !groupHidden.Contains(element.Id)).ToList(), design)
-                .Concat(sharedElements.Where(s => !pageElements.Any(e => e.Id == s.Id)))
+                .Concat(ExpandRepeats(pageShared, design))
                 .Where(e => e.Hidden != true);
             // An explicit hierarchy owns paint order. Legacy documents retain their existing layout order.
             var visible = page.LayerTree is not null || design.SharedLayerTree is not null

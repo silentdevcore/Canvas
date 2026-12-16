@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "word-export-empty-design",
+  "impact": "patch",
+  "components": [
+    "generator"
+  ],
+  "category": "fixed",
+  "summary": "Word export works again for designs without pages or elements: it produces a document with a single page instead of failing.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

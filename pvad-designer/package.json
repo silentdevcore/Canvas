@@ -17,6 +17,7 @@
     "test:pdf-trust-operations": "node ../tools/visual-parity/pdf-trust-operations.mjs",
     "test:page-layout-parity": "PVAD_VISUAL_PARITY_FIXTURE=test-assets/page-layout/mixed-layout.json node ../tools/visual-parity/run.mjs",
     "test:visual-parity:ci": "PVAD_VISUAL_PARITY_ENFORCE=true node ../tools/visual-parity/run.mjs",
+    "test:time-zones": "node scripts/test-time-zones.mjs",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "lint": "eslint src --ext .ts,.tsx",

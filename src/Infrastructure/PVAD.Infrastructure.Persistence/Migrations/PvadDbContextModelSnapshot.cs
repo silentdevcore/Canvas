@@ -1606,6 +1606,7 @@ namespace PVAD.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("Status")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)");
@@ -1615,6 +1616,11 @@ namespace PVAD.Infrastructure.Persistence.Migrations
                     b.HasIndex("RequestedByUserId");
 
                     b.HasIndex("Status", "RequestedAt");
+
+                    b.HasIndex("OrganizationId", "Capability", "Provider")
+                        .IsUnique()
+                        .HasDatabaseName("UX_migration_approval_requests_open")
+                        .HasFilter("\"Status\" = 'Pending'");
 
                     b.HasIndex("OrganizationId", "Capability", "Provider", "Status");
 

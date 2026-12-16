@@ -91,3 +91,17 @@ vereinbart zurückgestellt. Externe Linkverfügbarkeit, professionelle Übersetz
 und Konformitätsfreigaben sind nicht aus diesen lokalen Checks ableitbar.
 
 Kein Projektcommit, Push, PR oder Publish. Die Änderungen bleiben zur Review bereit.
+
+## Nachtrag 2026-12-15 – Abgleich mit dem aktuellen Stand
+
+Die Aussagen oben gelten für den Stand vom 2026-12-05 und bleiben unverändert. Seitdem gilt:
+
+- Register (`pvad-docs report`): auf dem Feature-Branch 18 verified, 7 review-required, 3 open; im
+  Integrationsentwurf auf `develop` 19 / 8 / 3. Mehrere früher geschlossene Aufgaben stehen wegen geänderter Quellen
+  nach dem Zusammenführen wieder auf review-required; sie werden nur mit neuem fachlichem Review geschlossen.
+- Handbuch: 60 Schritte je Sprache im Integrationsentwurf (Hinweise zur Bildanalyse und zum Verlassen mit
+  ungespeicherten Änderungen kamen hinzu).
+- VERSION ist auf `develop` 2.0.0; veröffentlichte Releasemanifeste wurden nicht geändert.
+- Die fünf offenen Integrations-/Fachaufgaben oben sind weiterhin offen.
+
+Details: `checklists/Create-PDF-Branch-Review-Fixes.md`.

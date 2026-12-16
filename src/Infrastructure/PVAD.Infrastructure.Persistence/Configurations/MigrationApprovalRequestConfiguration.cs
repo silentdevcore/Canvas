@@ -7,6 +7,8 @@ namespace PVAD.Infrastructure.Persistence.Configurations;
 
 internal sealed class MigrationApprovalRequestConfiguration : IEntityTypeConfiguration<MigrationApprovalRequest>
 {
+    internal const string OpenRequestIndexName = "UX_migration_approval_requests_open";
+
     public void Configure(EntityTypeBuilder<MigrationApprovalRequest> builder)
     {
         builder.ToTable("migration_approval_requests", DatabaseSchemas.Administration);
@@ -14,7 +16,8 @@ internal sealed class MigrationApprovalRequestConfiguration : IEntityTypeConfigu
 
         builder.Property(value => value.Capability).HasMaxLength(64).IsRequired();
         builder.Property(value => value.Provider).HasMaxLength(64).IsRequired();
-        builder.Property(value => value.Status).HasConversion<string>().HasMaxLength(32).IsRequired();
+        // A decision or withdrawal only succeeds while the stored status is still the one that was read.
+        builder.Property(value => value.Status).HasConversion<string>().HasMaxLength(32).IsRequired().IsConcurrencyToken();
         builder.Property(value => value.Message).HasMaxLength(2000);
         builder.Property(value => value.DecisionNote).HasMaxLength(2000);
         builder.Property(value => value.RequestedAt).IsRequired();
@@ -31,5 +34,10 @@ internal sealed class MigrationApprovalRequestConfiguration : IEntityTypeConfigu
 
         builder.HasIndex(value => new { value.OrganizationId, value.Capability, value.Provider, value.Status });
         builder.HasIndex(value => new { value.Status, value.RequestedAt });
+        // At most one open request per organization and framework.
+        builder.HasIndex(value => new { value.OrganizationId, value.Capability, value.Provider })
+            .IsUnique()
+            .HasFilter("\"Status\" = 'Pending'")
+            .HasDatabaseName(OpenRequestIndexName);
     }
 }

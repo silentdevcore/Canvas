@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "a1c95fed5d9d4d0af9fd5cacf9c0a960958f35eabaf0f72c4c5903ca0b98e869",
+  "sourceDigest": "20494c5eb8424591cf6336e1948a2d3d4fbffad534af18671c56de0ab85ab3b1",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -38,315 +38,315 @@
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/ar.json",
-      "sha256": "d0da0174efb3cadb3af5b4ca9a3ccaf49727a9a01add2bef90c5f1861e4bfdde"
+      "sha256": "905db62d76be4c39b0bb56d37e6f1e0f7ebd84068f586281a9f8cec9ba0f16de"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/de.json",
-      "sha256": "a239bc19b7992b54f07094aea2619513450de1f3434a14a111ce4e91438d1b6b"
+      "sha256": "898b4af1952adb268b7b6908d61b11013e50b81527e347f359cd42d2a8f52caf"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/en.json",
-      "sha256": "c6aeaafbbbe87ac83b344fa1d121930524427a96db339592b0712748b53fd17d"
+      "sha256": "7f703401438e51fd28b8a6b4f249dab9e63271d2085760778e2bb6dc717adb99"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/es.json",
-      "sha256": "9acf4ae6a9815e5d04a11d51d0e7614c772908672d66dd23e33926cdfb7a78bb"
+      "sha256": "f2c64460c99dcd8f512b6a73cae51decf9448b467b6f75d1339d138083473f18"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/fr.json",
-      "sha256": "73b116df873f5cbde6ea2df3d7d9dcd327a5000ca628524d35b5819eff61a8a7"
+      "sha256": "496a485d19f9f82ffc36b6a4c09cc068c453940f007cc3e0dbc09b78a2108b91"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/it.json",
-      "sha256": "a00275b23f8f216bb3d65a56d61e51d596e5bc6f28d380fa8c75506d9d49e8a6"
+      "sha256": "be4fa9c4a6137294ab0cde36b223e8a13aecec845dcaafb6c5d4748941c0b77d"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/ar.json",
-      "sha256": "efcbc3660d83e8d2dc3fcfe5fb3a64cc96dc4b4f31bf9cfaa11d0f90cbb5b8ee"
+      "sha256": "6d8300ba6cde1810cdf598349516b7bc069e6627246f23d993f47035cb5c4ba1"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/de.json",
-      "sha256": "903a291ca82423b5a99dca92742973b6521c12c8f2950dfa6be8e9661509b017"
+      "sha256": "3698efd2305ba5fd1aaf34d94ac8bddd28ab26503c2aa088a00f6a9e309c2608"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/en.json",
-      "sha256": "253c397aad2224dc381fe9c2a63e0222a34a8353466b3d692c29f0c5ac7dbc31"
+      "sha256": "c900e483ca4be2c0d859f693947496ab888c5250dbf517655955d54891b62f2d"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/es.json",
-      "sha256": "71731f91b97e796b69f8a33eb6984aaefbfbf1c0585fc42585c38d32ae56615f"
+      "sha256": "22ca7c87d4872c943e4025542c7811c6a7e2d11342f935e9ae69d2ceea1dc93d"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/fr.json",
-      "sha256": "ae7474bf504edcd8c3466983906edc32727e445e905b3db64c290a89f6705186"
+      "sha256": "2efd33a05f66542167a00ddb0765535fcd22827736bf13b8cc6ec420a5df1110"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/it.json",
-      "sha256": "875b5f5e5006714e1d3f05e106052daf723cac97fbb718d56e492e17dc54ed4d"
+      "sha256": "709130629558856f70f08055059f149cc53ac1f85d2be61f3d3da9530cd1b60e"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/ar.json",
-      "sha256": "b833bc905d4636a1f227dcce9344a3cdf86c26369463ae210f63a4723c49f9fc"
+      "sha256": "0c497cc03442da49d6330f455dbcdb350ff56646ab9c300656fe67c3b40be07d"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/de.json",
-      "sha256": "76c32119e863e3fb259e2c5c6c8605ad0c19f36fccb0060bb92a4b1f3411e266"
+      "sha256": "f22123023b4ef3fc402479a14c04462810aee77632361742a88ac457dcacd3cd"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/en.json",
-      "sha256": "38019b924f83d59f910a4514e55594f8b0d1c74a68ccb71631de248062e72177"
+      "sha256": "2e46b00dee062002d6395bc9bec02cdb864d0cbddbdee7325a23adea270dc51d"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/es.json",
-      "sha256": "74c691bfcdf9ce79a9e62e6f18e93fa622fe2e4153705eac932c819022a79d81"
+      "sha256": "ab7b2c360f0ac006c2554c6f7bc36ba2d37f08f563eca470e0c1ef5cf13eb2fc"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/fr.json",
-      "sha256": "f8c4fc3b86318dccd9b60f2c73f5c5f3f23569c5ce891c1c7f7fc9b44e1af13e"
+      "sha256": "ca8f8d833792943af63dfae916dd4390fb0d858225e5fc69ec5cb55322002b44"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/it.json",
-      "sha256": "5f8d1ff207fa6492368da1f52a42f30423ac41ecbde695ce29db49a88bb225af"
+      "sha256": "c2bdfaa54691e9bac34038df560bfd2771d60adf077b3773fcc2d9ae5a18d44a"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/ar.json",
-      "sha256": "7849af3f82f1bc88b9a5f82f97a81c807f193604b048f1270b6586d763f66cd0"
+      "sha256": "205b79fd8c159219971fa03e6619bc488df21bc474740e035dedc338d90dfeb5"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/de.json",
-      "sha256": "aea5d876a0f4e2694859d4e263dcf7ebb1e34078f71bd12d1655614936e89615"
+      "sha256": "9d8b2ed818ac0429fcefc42f43962bae29e2f5a84e8090eb5b5d8e10021a6625"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/en.json",
-      "sha256": "a7a8f7f1445ffc3db1c8e5527bb65c7a9b770745d789e74da7cdebdfcc34df24"
+      "sha256": "6aaa8c1d96688c38b41919793643e577b7e397415f32f58cf98b0eee418eac3b"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/es.json",
-      "sha256": "f75cd92cd01556716fd70a17ba1bbcb47edbb2c6b4397713a165491761396e37"
+      "sha256": "edb66f88cc07be895813aa09bfdaec938e8734ed44c40db998128cfa5c10b36c"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/fr.json",
-      "sha256": "c6a5735948749677852cea97d8d8103d7a29733afaa2323810c2ec7c4d77a822"
+      "sha256": "4e12bf6e23a8634bd6903f5a2be2dc5983abd0c6bd0959e08bbffb0f3d527d16"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/it.json",
-      "sha256": "2ae395c9ea55821752b43ff93ab78cf87e23b6cd1b389945beca82f2b4082327"
+      "sha256": "989b3581265f56c853ecb276b5d13a5480b15fc5d3ef91bbc08c3163b375633e"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/ar.json",
-      "sha256": "335ad617f58bf57e3d36f66b209d9dda3a7088e9cfaa6aa8b7a19d392322be75"
+      "sha256": "7131085887f89e12b8734019409b491c35c091954b6cd79b3a13a1f85f839d83"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/de.json",
-      "sha256": "aae703427d6ff8537057fba9fe929b70f922251771cce8734ff647e9f6b6a74d"
+      "sha256": "e23091d3420008fd9ae37ec09a02a3d8a2f7e2770e5547ac37e26137abb1c60f"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/en.json",
-      "sha256": "5aea17e838437397237f711bbdf48af03681d87acbf7a906cadb71b18ec33693"
+      "sha256": "3b1168b60c9caadf2550e865cdacda5888812b6e5389ebe92dce3c424e0d124b"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/es.json",
-      "sha256": "bb68d7931c1c367890e0b49302cd7f9a79c03258c5abbfc7f4748385703f1b9b"
+      "sha256": "0817577d7f3fc21d4f99ddfd700239672c24c8ef96642a3c543bee2a7cf2018b"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/fr.json",
-      "sha256": "9175e78208580923e236ce9e91e7aa1c0f52ea06b009f1606e3e0b7804492775"
+      "sha256": "dddec5f23339a289b80e28152f515ba10a446bade29ce49fefd1aed777879eed"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/it.json",
-      "sha256": "da088989c6e324a0685a47333374348d5d39a96dae04f32f437bf8f8bf6556b1"
+      "sha256": "4dc0856bf601ec0b70deb50066b388c77724c0f4df23d9616469a55965e5aac2"
     },
     {
       "path": "docs/content/topics/designer-workspace/ar.json",
-      "sha256": "4a9d1b197b5b73e964f6f0870b0514a3b1cbd52b02b727ee9799094ff691da19"
+      "sha256": "b85e97ab630276d5ca20839ed4b65c28a8d0aafae91c5117eeff99db09d8b290"
     },
     {
       "path": "docs/content/topics/designer-workspace/de.json",
-      "sha256": "bc06b7735bd5a3352215378a18eca5bc87a1c826d92b9fd61e70cb7954929b55"
+      "sha256": "ad9e42668c250925f979723d5058c6fe87ba25134823a181913f452ad06734e0"
     },
     {
       "path": "docs/content/topics/designer-workspace/en.json",
-      "sha256": "b9b32f0c78fdfbec57d45766a0593019003a51651e788d9ea02a7586b3b29f3d"
+      "sha256": "cd27c4d01dc8d7de3df7c6140afc89003073d3b462e3ffd3fc85069e9302d19c"
     },
     {
       "path": "docs/content/topics/designer-workspace/es.json",
-      "sha256": "8972c4bab0b89b8f57e96ed6445e4bbc004d9a3555c6b5ccfbc5b19e32ab771f"
+      "sha256": "c310ca4db314c8f77284e248fee8d96847a932a36b727c6910e33fdc97831129"
     },
     {
       "path": "docs/content/topics/designer-workspace/fr.json",
-      "sha256": "5f72945d945f1ec60abcabb28c633a8f9b071a9e7e19fec3f8c93362d1475088"
+      "sha256": "a3c8e94b92b26bc49075e3a120d6806b73a5067e04c6b6eb26d2ce8a41f74eb9"
     },
     {
       "path": "docs/content/topics/designer-workspace/it.json",
-      "sha256": "3a6ae74c76c25774112eb18977748378c64310ac0d0f226e626b35fcc9efe360"
+      "sha256": "1808059ed6c44c7e207e25ba3e0825ea780fb5edf0b47e7bada2492f16d782a4"
     },
     {
       "path": "docs/content/topics/docx-workflows/ar.json",
-      "sha256": "111623ed3dd144ca983d95136447e6728b7388223209e1ae687b9c35a2586a07"
+      "sha256": "58d69c2b2dc83d2e1db4fe4939bb2b6a059ace45d82d14f99ff2ba522cd793bd"
     },
     {
       "path": "docs/content/topics/docx-workflows/de.json",
-      "sha256": "3029205d83c6a248ce336076a80aa940f75d437aad636d9b605259874fc23bb8"
+      "sha256": "9edd6404616904bec0e33bd8922433d715ca02b1d77c5a387d37ed637b554a67"
     },
     {
       "path": "docs/content/topics/docx-workflows/en.json",
-      "sha256": "535ebf47509deeedf5979fb20a0e921590e356f2de7baad34ef25d48a520f86d"
+      "sha256": "faa18d18cff5012e1d15ceef1417be1dcb07f0c0d770dcbb789a48790711f936"
     },
     {
       "path": "docs/content/topics/docx-workflows/es.json",
-      "sha256": "3cffa25f6d048f8e325b894cf3d6022889d7f5c844241aa03efed664f26eeefa"
+      "sha256": "504c2fb36eef965475a626ba7699d454f4b3aac5ff2e9ee61556473254d26ba9"
     },
     {
       "path": "docs/content/topics/docx-workflows/fr.json",
-      "sha256": "5b51f93a80e663bd78f4a861c5260969043273ee8df67aa8c297f3ba384054cb"
+      "sha256": "540c9ce4df426ec53bf65cc02d7d74b2440bbd1d5976b1cefb00d63411ee5576"
     },
     {
       "path": "docs/content/topics/docx-workflows/it.json",
-      "sha256": "3e3fd5252a3862ed238b08ed5c388d4b61a275ec240283b90b45e813c17663bc"
+      "sha256": "f8d6d4bec0fa37ef881c5b9202ceb02da4ccda23e5eb99587ba0fee834c183d9"
     },
     {
       "path": "docs/content/topics/first-pdf/ar.json",
-      "sha256": "6c70d9cb7abda79848fadaa28be7ac09c58f1dce823493d37de1ec7e459524a1"
+      "sha256": "8186cd0e71e92ab8a13147926dd8ef213685262562dbebad8d17e73204c367b3"
     },
     {
       "path": "docs/content/topics/first-pdf/de.json",
-      "sha256": "894d81bf17a006711b0667db23c9be7a5b2c3f28a8e0aeeb3b3bcf825a866fe2"
+      "sha256": "29f2e4bd304538cf97ddbafa407697bec6c8e14838579d9265174363944df1f4"
     },
     {
       "path": "docs/content/topics/first-pdf/en.json",
-      "sha256": "775d517efe133d8b212af9e8045b308b2b090416283dc88018ebd97fdbb35617"
+      "sha256": "26404c33ea805a7c0d802786d87122b8078a51bb386a25d0e5e515c1a1919cf4"
     },
     {
       "path": "docs/content/topics/first-pdf/es.json",
-      "sha256": "3a3928eefda3a6bdd4fc165375cd1015ff809722cbe75ac97ae84b3f35761063"
+      "sha256": "fd484eb68d491923de67a047d89767e55a70308bb5841f3013c5270a8c8206fd"
     },
     {
       "path": "docs/content/topics/first-pdf/fr.json",
-      "sha256": "985a13cb31d8e077ba0d2d83980b496bed9f25af234fd6c10e32ba8b6ae5f28f"
+      "sha256": "a5660a940287ce9edf488bbc064562e6442aea16c50d188eeabc90307263aa8d"
     },
     {
       "path": "docs/content/topics/first-pdf/it.json",
-      "sha256": "dfb220d52d75e7cd0f1162a88bbd029e086479db8a04c62c78da09c633433fb9"
+      "sha256": "94cf5e72cebf98c743cbbc54fbe584d0f172eb7599dcb017b107a9fcffb08669"
     },
     {
       "path": "docs/content/topics/formats-account-rights/ar.json",
-      "sha256": "923d81c60f0b899a896ecdab5f085a26ed0c61df78b6fd0b91f94e3d2ff8cd6e"
+      "sha256": "648a55abc1235d98172ec6b73dbcb5e2010c4be8868d2c9cdd2c1249747b9cf5"
     },
     {
       "path": "docs/content/topics/formats-account-rights/de.json",
-      "sha256": "27760da76195c3e0287a16d3df99eeab0f7408d8addcb476813d5506977dd125"
+      "sha256": "da34aa3a32e89cd5c6c02f153d2e229264d2d038190a4891e08e870fad7c4b52"
     },
     {
       "path": "docs/content/topics/formats-account-rights/en.json",
-      "sha256": "6e4422a523ebe6fa5beaa710e04f494f41fc33c899c0c76e8a3d77192374e4f6"
+      "sha256": "a41ca7946fd93589397cbd0ae8d1f0f3046e6514a45c82e71c5ac18bac5e176e"
     },
     {
       "path": "docs/content/topics/formats-account-rights/es.json",
-      "sha256": "47499b88f56ea856b7400de4d27a7d0d64a047dfd1eebf5664c75618a066ef14"
+      "sha256": "17367299b4a47db08b0c9b87e968d892474b3977931d6e24f34dd6d307f4221e"
     },
     {
       "path": "docs/content/topics/formats-account-rights/fr.json",
-      "sha256": "7a8041fa9a2a08466fe2ef9cdeb9b92d342c5b7255a2cd0a2f80a76a802252b7"
+      "sha256": "9ac2eae86180f7f76e9a7aa9179d5eec31149131a6cd2e4e7c23c0682b644ff0"
     },
     {
       "path": "docs/content/topics/formats-account-rights/it.json",
-      "sha256": "7a1e43fc2ee348ee910cde5ed0a056ab1f911492b20b6eb3c047b0880e634f2c"
+      "sha256": "c157f138bfb7e44e196fde542716c27aec01980dc75ba90acb2c7953ff36f6b3"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/ar.json",
-      "sha256": "127d1c81b979f1f48c420bf5a0cdcd0c014df3edf7a1b7d954cfdeecfb3259dc"
+      "sha256": "0c645f6bc4be98c67efae9018b7867b1d8866c12fcd02e6a243c20819aebc7ef"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/de.json",
-      "sha256": "68d5e8b2e69a1c2b2e055e6a9166139406f4f72c4e6a99881eda6c38a07e6edd"
+      "sha256": "11e27e02a16847d2101ebd47374a65771cd0e45fd59e63df0765a3f5a577c6aa"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/en.json",
-      "sha256": "de6bd6a0de15658b81676825bc2b2ced00b4fad74e8b3a6597efecff753d62b2"
+      "sha256": "0dd64a3720c01c07ecaa24eb452911d94a2416c5903f3d8af771ff0b4a0b8e35"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/es.json",
-      "sha256": "fd463b148e86417040aa399e4008a35aa5319a792d601b0284720db6a82c7dda"
+      "sha256": "c64e188a993bb0380e0ff1ea303d493903f822801fab2faa2b0e6c8157624c5a"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/fr.json",
-      "sha256": "b319085d691ff4c9d52c06ed71abef0d14d1bd4c151253dea25152b5d696839c"
+      "sha256": "e6d533b2be991c4fddb27c64bec277c5200a8db232a13480cd3916ffadfd51a0"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/it.json",
-      "sha256": "df0ee3a6e33dafe27de2126cd7796982a6a582f04784dca8ae97310988e218f5"
+      "sha256": "fe96e4e796ab079b217a995d7cadad99c8ba07daa817b4306ba6cfaadb5ffac6"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/ar.json",
-      "sha256": "abb4a4a1bc008d5aaa1f10895e67f1d4d819da363f320a5dbb9211a18c392392"
+      "sha256": "1be5d3dc3f970cd27d1468d2706ee99e26cb6b8fa074bd0d73c6f9c5c5e555f1"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/de.json",
-      "sha256": "450a605b8173879abed80dfa0a91ed8d52e1d9f16b0c134ef40d99c32158ab7a"
+      "sha256": "a9888121ccbb8ac6cc2d03ee0ee1e3728d7e5a2def1dda3a1577de44eb27396d"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/en.json",
-      "sha256": "46b564bd7e1f2a51664bbdbeea1fbc15c9c8f6b69066ac573ca6452ef9a9b7bd"
+      "sha256": "b0b5477235025a6df26e8edeaa62e9899f4d1d6204425edd3e83c4b8fe79c2a2"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/es.json",
-      "sha256": "eac61d65e3acbf870e9ffe75ce0a815f7264c26ba9149e322f6735e17544e421"
+      "sha256": "0a911593bb20c1f527dd0d81b63f0fcb31d0dfa06c40693ab2bb8a94383a435a"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/fr.json",
-      "sha256": "1d73470ed748d4961b4efb5505a44592b48f0784147aa4927a78f6f6ab91fe7a"
+      "sha256": "fc959d906c9e5971f96e08a6fb79571e4eee1316b94d579081f0af96ccc09b81"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/it.json",
-      "sha256": "c829d60d603c2c09799ef9deaf2c83f6000dd8034a27e84237710e23548dc469"
+      "sha256": "2e108be14bdae432262cf58a7fca72e4a13fe45af704caa1eae5fd9c23f824c8"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/ar.json",
-      "sha256": "da47a06871cc46fdbf760de7b1d72a4fda4da631d60ca671e674bbad95adafc5"
+      "sha256": "c2d99334fee9fd166fca09988d36db48d38ea0a6a13c6040b7429fdb03af7b1f"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/de.json",
-      "sha256": "540683c9852d14c8db84f8e9c2cda4dd39cf784f06e5e7c8c10e5b8efff714c0"
+      "sha256": "8faf0f3bce08ff83cf4081f7c34f98ab7a046d7994d99130ed3ee82815b67a70"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/en.json",
-      "sha256": "64beef1f900a13f6b2e7cf022cc8d9bdb91d390dea5b7f0347fb12b77bcacaaa"
+      "sha256": "7575070261b253fda4845f863f1d0ac3d984c84d36a03626240a88c7e13bb0e9"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/es.json",
-      "sha256": "35fa03f8225a92a92bdd7a7b3c0e2b667337d9bb957d43c84263f702eb5f3801"
+      "sha256": "7fd398ecc93bae597115f65a34c54e09524f1a034aba0de96c9f18fc640c6014"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/fr.json",
-      "sha256": "156cfe59de1ba5e485103e707d52007f365ecc281a64e242001b8d929befc5c1"
+      "sha256": "c3bf733da4105d27a7fdc68dc93103f192351049558ac48d4977da24360cae53"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/it.json",
-      "sha256": "f037b3fb76edff39b4a1ad32314eafc67a3c0b2c14eb62731156f6c817abcc61"
+      "sha256": "0531af239ad8f949a2bba8c43d85eaab6f55a090ccc8000b66e26c201999e567"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/ar.json",
-      "sha256": "991f6781ebdfae9c0db0e7eb184e78e1dbbe5ce90843bae58e42f70dc5fa28f7"
+      "sha256": "8f96e155ec245ed6f9d6a1ada2912421279b2dbbc8ef47dfab61010c301d708b"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/de.json",
-      "sha256": "b9fd39e0c0eb9aae6281fc88f89ae89dd36070d08878c72dc12e0a06dbfdd82f"
+      "sha256": "96f411946b8f41b28d366916af3e46aa28128b111ea22750d01e3b957a86cda9"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/en.json",
-      "sha256": "c3efc9ef2a841a3e4f71aa4a556bb6e71925d5cb304818dcd6f2d40760144bbd"
+      "sha256": "326bbd6c2463e15adcc205f49d5199d4d8ff8c145a5ae60bbae80908dd4d3dae"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/es.json",
-      "sha256": "1c555e1e415f5b17624e598f1b113e61f107e5edb6067a9977bb8e08fa59bfd5"
+      "sha256": "36e9e15062999b6b9d1ab461c2d437b4bcd50218497b7643917850df02fe6da6"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/fr.json",
-      "sha256": "42f85331d12023dc838698b9d8e1e3af596a9d5fd955a691aced7f80cb24e47e"
+      "sha256": "6647aa79284c5258d7e7de9e72a5060cca51160d03b0a94ae92f78ca5f0b1a52"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/it.json",
-      "sha256": "8c3134ee49e7ffbecdc82f6df852b07b323601e2963c05bf2c9920030350c51c"
+      "sha256": "31fcc316cebcbabe4f96c791e0cb9f11df8dfe83ae8185e4b723c0ad61702b08"
     },
     {
       "path": "docs/csharp-cookbook.md",
@@ -506,51 +506,51 @@
     },
     {
       "path": "pvad-designer/src/locales/ar/docs.json",
-      "sha256": "d0ede4be86b5945034a3ddd523a609e2c0a2e5fbff073f8d30d06f04154bbe67"
+      "sha256": "e8b3c2347a7f5d995443ed52b9eef4c5a2ff17359100d66784d6673cb1086c09"
     },
     {
       "path": "pvad-designer/src/locales/ar/editor.json",
-      "sha256": "d79a276e26e9345898f776b18139cc632c62b10f08088a1e5c080389e32dd489"
+      "sha256": "19ea6b52ab7b14ca26c967298985ebab52262be1b4ff1229f64984c373d2a6ce"
     },
     {
       "path": "pvad-designer/src/locales/de/docs.json",
-      "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+      "sha256": "eaaeef6e66dc2c3f2c000cfdd65375f2ff6ec87d66858883a7b9d1fef3a30ba6"
     },
     {
       "path": "pvad-designer/src/locales/de/editor.json",
-      "sha256": "8d53e22d3ab20641c26ff6352f42fd7ec02fef2b2bfea2a493d1d0e11c7ccdc7"
+      "sha256": "579a093b3bf513bafad7ff6c68c1a7abd0419902fddf3f241827553909a26782"
     },
     {
       "path": "pvad-designer/src/locales/en/docs.json",
-      "sha256": "42edbb8a90314082213c2fdcd63ecdc807c298b8c748f6e68325b9ab36a4e635"
+      "sha256": "2758a74b3460710df850848c2cb43d93f78234cc084a45f1528b0e5e419f667d"
     },
     {
       "path": "pvad-designer/src/locales/en/editor.json",
-      "sha256": "a2b9b53696898e62689e3c22d2ac48a8e7305ae57a15b697d7911a4b775d72e6"
+      "sha256": "f96f12be1d0f9bf8f1e81ecd8ba924ed53307615d6f30e07b34ac7aff54ce837"
     },
     {
       "path": "pvad-designer/src/locales/es/docs.json",
-      "sha256": "b458031e1d3f496baf6a1eef5854d3a1ca194a61b3f1aeee52ec7156771003ef"
+      "sha256": "b1636b23187ea4c8dd86d5ac834c22149412e1a38f404784b58749c01c8d3b44"
     },
     {
       "path": "pvad-designer/src/locales/es/editor.json",
-      "sha256": "5156d01777b4593fa6d80d02327e047479b0f11b691334e6583445fdda4b29ea"
+      "sha256": "407340140e1b5984a4b8dbd167944a07b1457842295be0b94d8110bdfaabd27a"
     },
     {
       "path": "pvad-designer/src/locales/fr/docs.json",
-      "sha256": "5deef4837e33479eaac3a4df6e07b965fb22f6a2fe9b0d1a769ea5066c156cd8"
+      "sha256": "e5fbd8a56090821227d049dfaf1bdc79021fa7709d9ceff238681d66068f8370"
     },
     {
       "path": "pvad-designer/src/locales/fr/editor.json",
-      "sha256": "044ab331f5144f795af317c4817a0682a0e7fa6ee7bb242379cf69f9ddd7da56"
+      "sha256": "99167e06687865e7bef92ae7e07522461e3a3d78386c83eb4a66677be4d6dc08"
     },
     {
       "path": "pvad-designer/src/locales/it/docs.json",
-      "sha256": "f5809a6fe72cf2abc5d0f349670e9130b557405bb0d523f854e884db67af8496"
+      "sha256": "a350cb414f0ec6035229341e0cf946538b7b4bb45f7ab15db740762f43d83f61"
     },
     {
       "path": "pvad-designer/src/locales/it/editor.json",
-      "sha256": "8525d71b8945b54c017fb13b778201afcf768f4830220021a8bcb04cedd377ae"
+      "sha256": "540f4ecefb20ebbdacbb2fd024ab10a7fdeb3ba68b455cb75b4e620e9998ebcd"
     },
     {
       "path": "tools/documentation/inventory-current.mjs",
@@ -2060,7 +2060,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Entwurf speichern und Konflikte lösen",
                 "bodyCharacters": 188,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2084,7 +2084,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Save drafts and resolve conflicts",
                 "bodyCharacters": 157,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2108,7 +2108,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Enregistrer et résoudre les conflits",
                 "bodyCharacters": 190,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2132,7 +2132,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Guardar borradores y resolver conflictos",
                 "bodyCharacters": 177,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2156,7 +2156,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Salvare bozze e risolvere conflitti",
                 "bodyCharacters": 168,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2180,7 +2180,7 @@
                 "target": "document-ops--guide-1",
                 "title": "حفظ المسودات وحل التعارضات",
                 "bodyCharacters": 131,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -6415,12 +6415,12 @@
       "quick-start-example"
     ],
     "instructionsPerLocale": {
-      "de": 58,
-      "en": 58,
-      "fr": 58,
-      "es": 58,
-      "it": 58,
-      "ar": 58
+      "de": 59,
+      "en": 59,
+      "fr": 59,
+      "es": 59,
+      "it": 59,
+      "ar": 59
     }
   },
   "publicDocumentation": {

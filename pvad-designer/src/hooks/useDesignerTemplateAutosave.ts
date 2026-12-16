@@ -7,6 +7,7 @@ import {
   updateDesignerTemplateDraft,
 } from '@/services/designerTemplateApi';
 import { normalizePageSettings, useEditorStore, type Template } from '@/store';
+import { isSessionLeaving } from '@/components/Editor/sessionLeave';
 
 export type AutosaveState =
   | 'idle'
@@ -30,6 +31,16 @@ export interface AutosaveResult {
   save: () => Promise<void>;
   /** When this session last completed a save; null until then. */
   savedAt: Date | null;
+  /**
+   * Whether leaving now would lose edits: changes not yet stored, or a save conflict/error. A new document nobody has
+   * changed since it was opened is not counted.
+   */
+  hasUnsavedChanges: () => boolean;
+  /**
+   * Saves pending changes before the document is left or replaced. Resolves true only when everything is stored;
+   * false after a conflict, access error, offline or failed save (the changes stay in the editor).
+   */
+  saveBeforeLeaving: () => Promise<boolean>;
 }
 
 const retryDelays = [500, 1000, 2000];
@@ -69,6 +80,8 @@ export function useDesignerTemplateAutosave(enabled = true, automatic = true): A
   const queued = useRef(false);
   const blocked = useRef(false);
   const activeDocumentKey = useRef('');
+  // Unsaved new documents: their state when opened, so an untouched blank document can be left without asking.
+  const openedSerialized = useRef('');
   const mounted = useRef(true);
 
   const snapshot = useMemo<PersistedDesignDocument | null>(() => {
@@ -274,6 +287,7 @@ export function useDesignerTemplateAutosave(enabled = true, automatic = true): A
       if (timer.current) clearTimeout(timer.current);
       activeDocumentKey.current = documentKey;
       savedSerialized.current = currentTemplate?.persistence ? serialized : '';
+      openedSerialized.current = currentTemplate?.persistence ? '' : serialized;
       blocked.current = false;
       conflict.current = false;
       queued.current = false;
@@ -307,6 +321,8 @@ export function useDesignerTemplateAutosave(enabled = true, automatic = true): A
   useEffect(() => {
     mounted.current = true;
     const warn = (event: BeforeUnloadEvent) => {
+      // Sign-out or an organization switch already asked about this document before changing the session.
+      if (isSessionLeaving()) return;
       if (latestSerialized.current !== savedSerialized.current) {
         event.preventDefault();
         event.returnValue = '';
@@ -326,6 +342,23 @@ export function useDesignerTemplateAutosave(enabled = true, automatic = true): A
     if (blocked.current || conflict.current || latestSerialized.current === savedSerialized.current) return;
     await persist();
   }, [persist]);
+
+  const hasUnsavedChanges = useCallback(() => {
+    if (!latestSnapshot.current) return false;
+    if (conflict.current || blocked.current) return true;
+    if (latestSerialized.current === savedSerialized.current) return false;
+    return !(savedSerialized.current === '' && latestSerialized.current === openedSerialized.current);
+  }, []);
+
+  const saveBeforeLeaving = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    await saveFinished.current;
+    if (!hasUnsavedChanges()) return true;
+    if (blocked.current || conflict.current) return false;
+    await persist();
+    await saveFinished.current;
+    return !blocked.current && !conflict.current && latestSerialized.current === savedSerialized.current;
+  }, [hasUnsavedChanges, persist]);
 
   const reloadServer = useCallback(async () => {
     const id = useEditorStore.getState().currentTemplate?.persistence?.id;
@@ -361,5 +394,8 @@ export function useDesignerTemplateAutosave(enabled = true, automatic = true): A
     URL.revokeObjectURL(link.href);
   }, [currentTemplate?.name]);
 
-  return { state, message, reloadServer, saveAsNew, downloadLocal, flush, acknowledgeSaved, save, savedAt };
+  return {
+    state, message, reloadServer, saveAsNew, downloadLocal, flush, acknowledgeSaved, save, savedAt,
+    hasUnsavedChanges, saveBeforeLeaving,
+  };
 }

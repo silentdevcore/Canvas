@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "itext7-migration-early-exits",
+  "impact": "patch",
+  "components": [
+    "migration"
+  ],
+  "category": "fixed",
+  "summary": "iText 7 code migration writes the document when the original did: at an explicit Close() before the code after it, otherwise on every exit of a using block, whatever throws; a plain document where it was closed. Local functions and existing names stay intact; unguardable code is reported.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

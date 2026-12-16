@@ -66,16 +66,22 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
         return root.WithUsings(root.Usings.Insert(0, canvasUsing));
     }
 
+    /// <summary>A local variable in its declaring scope (start of the method, local function or lambda; -1 top level).</summary>
+    private readonly record struct ScopedName(int Scope, string Name);
+
     private sealed class IText7SyntaxRewriter : LocatingCSharpSyntaxRewriter
     {
         private readonly List<MigrationDiagnostic> _diagnostics = new();
-        private readonly Dictionary<string, ExpressionSyntax> _writerTargetByVariable;
-        private readonly Dictionary<string, string> _pdfWriterByVariable;
-        private readonly Dictionary<string, ITextDocumentInfo> _documentInfoByVariable;
+        // Keyed by the declaring scope (method, local function, lambda; -1 for top-level statements) and the variable
+        // name, so equal names in different methods keep their own writer target and paragraph position.
+        private readonly Dictionary<ScopedName, ExpressionSyntax> _writerTargetByVariable;
+        private readonly Dictionary<ScopedName, string> _pdfWriterByVariable;
+        private readonly Dictionary<ScopedName, ITextDocumentInfo> _documentInfoByVariable;
+        private readonly Stack<int> _scopes = new([TopLevelScope]);
         private readonly HashSet<string> _pdfCanvasVariables;
         private readonly HashSet<string> _removablePdfCanvasVariables;
         // Top position of the next flowing paragraph per layout document: iText places paragraphs one below the other.
-        private readonly Dictionary<string, double> _nextParagraphTop = new(StringComparer.Ordinal);
+        private readonly Dictionary<ScopedName, double> _nextParagraphTop = new();
         private bool _paragraphFlowReported;
 
         public IText7SyntaxRewriter(CompilationUnitSyntax root)
@@ -90,36 +96,59 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
 
         public IReadOnlyList<MigrationDiagnostic> Diagnostics => _diagnostics;
 
-        public override SyntaxNode? VisitCompilationUnit(CompilationUnitSyntax node)
+        public override SyntaxNode? Visit(SyntaxNode? node)
         {
-            var visited = (CompilationUnitSyntax)base.VisitCompilationUnit(node)!;
-            var members = new List<MemberDeclarationSyntax>();
-            var insertedPages = new HashSet<string>(StringComparer.Ordinal);
-            var rewrittenMembers = RewriteSeparatedPdfCanvasTextState(visited.Members);
-
-            foreach (var member in rewrittenMembers)
+            if (node is null || !IsScope(node))
             {
-                members.Add(member);
+                return base.Visit(node);
+            }
 
-                if (member is GlobalStatementSyntax
-                    {
-                        Statement: LocalDeclarationStatementSyntax localDeclaration
-                    }
-                    && TryGetOnlyVariableName(localDeclaration, out var variableName)
-                    && _documentInfoByVariable.TryGetValue(variableName, out var documentInfo)
-                    && insertedPages.Add(variableName))
+            _scopes.Push(node.SpanStart);
+            try
+            {
+                return base.Visit(node);
+            }
+            finally
+            {
+                _scopes.Pop();
+            }
+        }
+
+        /// <summary>The document a name refers to here: the innermost enclosing scope that declares it.</summary>
+        private bool TryGetDocument(string variableName, out ScopedName key, out ITextDocumentInfo documentInfo)
+        {
+            foreach (var scope in _scopes)
+            {
+                key = new ScopedName(scope, variableName);
+                if (_documentInfoByVariable.TryGetValue(key, out documentInfo!))
                 {
-                    members.Add(SyntaxFactory.GlobalStatement(CreatePageDeclaration(variableName, documentInfo)));
+                    return true;
                 }
             }
 
-            // Documents declared inside a method or other block get their page and Save(...) in that block (VisitBlock).
-            foreach (var (documentVariableName, documentInfo) in _documentInfoByVariable.Where(entry => insertedPages.Contains(entry.Key)))
+            key = default;
+            documentInfo = null!;
+            return false;
+        }
+
+        private bool DeclaresHere<T>(IReadOnlyDictionary<ScopedName, T> variables, string variableName) =>
+            variables.ContainsKey(new ScopedName(_scopes.Peek(), variableName));
+
+        public override SyntaxNode? VisitCompilationUnit(CompilationUnitSyntax node)
+        {
+            var visited = (CompilationUnitSyntax)base.VisitCompilationUnit(node)!;
+            var rewrittenMembers = RewriteSeparatedPdfCanvasTextState(visited.Members);
+            var statements = WithPageDeclarations(
+                rewrittenMembers.OfType<GlobalStatementSyntax>().Select(member => member.Statement), TopLevelScope, out var declared);
+            if (declared.Count == 0)
             {
-                members.Add(SyntaxFactory.GlobalStatement(CreateSaveStatement(documentVariableName, documentInfo.SaveTarget)));
-                _diagnostics.Add(Info("CANMIGITEXT007", "iText7 PdfWriter target was migrated to PVAD document.Save(...)."));
+                return visited.WithMembers(rewrittenMembers);
             }
 
+            // Top-level statements come before any type declaration, so they can be rebuilt in front of them.
+            statements = ApplyDocumentLifetimes(statements, declared, TopLevelScope, node);
+            var members = statements.Select(statement => (MemberDeclarationSyntax)SyntaxFactory.GlobalStatement(statement))
+                .Concat(rewrittenMembers.Where(member => member is not GlobalStatementSyntax));
             return visited.WithMembers(SyntaxFactory.List(members));
         }
 
@@ -127,14 +156,26 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
         {
             var visited = (BlockSyntax)base.VisitBlock(node)!;
             var statements = RewriteSeparatedPdfCanvasTextState(visited.Statements);
+            var result = WithPageDeclarations(statements, _scopes.Peek(), out var declared);
+            if (declared.Count == 0)
+            {
+                return visited.WithStatements(statements);
+            }
+
+            return visited.WithStatements(SyntaxFactory.List(ApplyDocumentLifetimes(result, declared, _scopes.Peek(), node)));
+        }
+
+        /// <summary>Adds the page right after each document declared directly in these statements.</summary>
+        private List<StatementSyntax> WithPageDeclarations(IEnumerable<StatementSyntax> statements, int scope, out List<string> declared)
+        {
             var result = new List<StatementSyntax>();
-            var declared = new List<string>();
+            declared = new List<string>();
             foreach (var statement in statements)
             {
                 result.Add(statement);
                 if (statement is LocalDeclarationStatementSyntax localDeclaration
                     && TryGetOnlyVariableName(localDeclaration, out var variableName)
-                    && _documentInfoByVariable.TryGetValue(variableName, out var documentInfo)
+                    && _documentInfoByVariable.TryGetValue(new ScopedName(scope, variableName), out var documentInfo)
                     && !declared.Contains(variableName))
                 {
                     declared.Add(variableName);
@@ -142,21 +183,298 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 }
             }
 
-            if (declared.Count == 0)
-            {
-                return visited.WithStatements(statements);
-            }
+            return result;
+        }
 
-            // Save where the iText document was disposed: at the end of the declaring block, before a final return.
-            var insertAt = result.Count > 0 && result[^1] is ReturnStatementSyntax ? result.Count - 1 : result.Count;
+        /// <summary>
+        /// Writes each document when the original wrote it. A using declaration disposed (and wrote) the iText document
+        /// on every exit of its block, whatever made it leave; a plain declaration wrote it at Close().
+        /// </summary>
+        /// <param name="statements">The rewritten statements of the block, with the page declarations.</param>
+        /// <param name="declared">Documents declared directly in these statements.</param>
+        /// <param name="scope">The method, lambda or local function the block belongs to.</param>
+        /// <param name="original">The block or compilation unit before rewriting, to find the names around it.</param>
+        private List<StatementSyntax> ApplyDocumentLifetimes(List<StatementSyntax> statements, List<string> declared, int scope, SyntaxNode original)
+        {
+            var result = statements;
+            var endSaves = new List<string>();
+            var guarded = new List<string>();
             foreach (var variableName in declared)
             {
-                result.Insert(insertAt++, CreateSaveStatement(variableName, _documentInfoByVariable[variableName].SaveTarget));
                 _diagnostics.Add(Info("CANMIGITEXT007", "iText7 PdfWriter target was migrated to PVAD document.Save(...)."));
+                var documentInfo = _documentInfoByVariable[new ScopedName(scope, variableName)];
+                var closeNames = documentInfo.CloseNames;
+                var close = result.FindIndex(statement => IsCloseOf(statement, closeNames));
+                if (documentInfo.IsUsing)
+                {
+                    result = KeepExplicitClose(result, variableName, documentInfo, original);
+                    guarded.Add(variableName);
+                }
+                else if (close >= 0)
+                {
+                    // Written exactly where the original closed it, so an exception before Close() still writes nothing.
+                    result[close] = CreateSaveStatement(variableName, documentInfo.SaveTarget).WithTriviaFrom(result[close]);
+                    _diagnostics.Add(Info("CANMIGITEXT016", "document.Close() became document.Save(...) at the same place."));
+                }
+                else
+                {
+                    endSaves.Add(variableName);
+                    _diagnostics.Add(Warning("CANMIGITEXT022",
+                        $"iText7 document '{variableName}' is neither in a using declaration nor closed, so the original never finished the file; document.Save(...) was added at the end of the block. Review whether the file should be written."));
+                }
             }
 
-            return visited.WithStatements(SyntaxFactory.List(result));
+            if (guarded.Count > 0)
+            {
+                // Like the dispose of the using declaration: every way out of the block saves, also exceptions that no
+                // syntax shows (a division, a property getter, an indexer).
+                var withFinally = TryGuardWithFinally(result, guarded, scope);
+                if (withFinally is not null)
+                {
+                    _diagnostics.Add(Info("CANMIGITEXT021", "iText7 using declaration: document.Save(...) was placed in a finally block, like the dispose, so every exit of the block saves, also an exception."));
+                    return AppendEndSaves(withFinally, endSaves, scope);
+                }
+
+                _diagnostics.Add(Warning("CANMIGITEXT020",
+                    "document.Save(...) could not be placed in a finally block because a local function needs variables declared after the document and is also used before it. Save runs only at the end, so a return or an exception before it leaves the file unwritten; review the exits."));
+            }
+
+            return AppendEndSaves(result, [.. endSaves, .. guarded], scope);
         }
+
+        /// <summary>
+        /// An explicit Close() of a using document finished the file at that point; the later dispose did nothing.
+        /// At the very end of the block the finally block does the same. Anywhere else the close becomes a save that
+        /// runs once, and the finally block saves only when it has not run.
+        /// </summary>
+        private List<StatementSyntax> KeepExplicitClose(List<StatementSyntax> statements, string variableName, ITextDocumentInfo documentInfo, SyntaxNode original)
+        {
+            var closeNames = documentInfo.CloseNames;
+            var closes = statements.SelectMany(statement => statement.DescendantNodesAndSelf())
+                .OfType<ExpressionStatementSyntax>()
+                .Where(statement => IsCloseOf(statement, closeNames))
+                .ToList();
+            if (closes.Count == 0)
+            {
+                return statements;
+            }
+
+            if (closes.Count == 1 && ReferenceEquals(closes[0], statements[^1]))
+            {
+                _diagnostics.Add(Info("CANMIGITEXT016", "document.Close() at the end of the block removed — the finally block saves the document there."));
+                return statements.Take(statements.Count - 1).ToList();
+            }
+
+            // The marker is a new local: its name must be free in the whole declaration space it lands in (CS0136/CS0128).
+            var flag = UniqueName($"{variableName}Saved", [DeclarationSpaceOf(original), .. statements]);
+            documentInfo.SavedFlag = flag;
+            var closeSet = closes.ToHashSet();
+            var result = statements
+                .Select(statement => closeSet.Contains(statement)
+                    ? CreateSaveOnce(variableName, documentInfo).WithTriviaFrom(statement)
+                    : statement.ReplaceNodes(
+                        statement.DescendantNodes().OfType<ExpressionStatementSyntax>().Where(closeSet.Contains),
+                        (original, _) => CreateSaveOnce(variableName, documentInfo).WithTriviaFrom(original)))
+                .ToList();
+            var page = result.FindIndex(statement => IsPageDeclarationOf(statement, variableName));
+            result.Insert(page, SyntaxFactory.ParseStatement($"var {flag} = false;").WithTrailingTrivia(SyntaxFactory.ElasticCarriageReturnLineFeed));
+            _diagnostics.Add(Info("CANMIGITEXT016", "document.Close() became document.Save(...) at the same place, so the file is complete before the code after it; the finally block saves only if that did not run."));
+            return result;
+        }
+
+        /// <summary><c>if (!flag) { flag = true; document.Save(target); }</c>: marks first, so a failing save is not repeated.</summary>
+        private static StatementSyntax CreateSaveOnce(string variableName, ITextDocumentInfo documentInfo) =>
+            SyntaxFactory.IfStatement(
+                SyntaxFactory.PrefixUnaryExpression(SyntaxKind.LogicalNotExpression, SyntaxFactory.IdentifierName(documentInfo.SavedFlag!)),
+                SyntaxFactory.Block(
+                    SyntaxFactory.ParseStatement($"{documentInfo.SavedFlag} = true;"),
+                    CreateSaveStatement(variableName, documentInfo.SaveTarget)));
+
+        /// <summary>The save of the document at the end of its lifetime; conditional when an explicit close may have saved.</summary>
+        private StatementSyntax CreateFinalSave(string variableName, int scope)
+        {
+            var documentInfo = _documentInfoByVariable[new ScopedName(scope, variableName)];
+            var save = CreateSaveStatement(variableName, documentInfo.SaveTarget);
+            return documentInfo.SavedFlag is null
+                ? save
+                : SyntaxFactory.IfStatement(
+                    SyntaxFactory.PrefixUnaryExpression(SyntaxKind.LogicalNotExpression, SyntaxFactory.IdentifierName(documentInfo.SavedFlag)),
+                    save);
+        }
+
+        /// <summary>
+        /// The first free name: none of the identifiers in the nodes. Every identifier token counts, declared ones
+        /// (parameters, locals, also unused or declared later, range variables, local functions) as well as used ones,
+        /// so a generated local can neither clash with a declaration nor hide a field or type the code refers to.
+        /// </summary>
+        private static string UniqueName(string preferred, IEnumerable<SyntaxNode> nodes)
+        {
+            var taken = nodes.SelectMany(node => node.DescendantTokens())
+                .Where(token => token.IsKind(SyntaxKind.IdentifierToken))
+                .Select(token => token.ValueText)
+                .ToHashSet(StringComparer.Ordinal);
+            var name = preferred;
+            for (var suffix = 2; taken.Contains(name); suffix++)
+            {
+                name = preferred + suffix;
+            }
+
+            return name;
+        }
+
+        /// <summary>
+        /// Where a new local of this block is declared, as C# sees it: the whole member around it (method, constructor,
+        /// accessor, initializer; lambdas and local functions inside it share its names), or all top-level statements.
+        /// </summary>
+        private static SyntaxNode DeclarationSpaceOf(SyntaxNode original) =>
+            original.AncestorsAndSelf().FirstOrDefault(node => node is MemberDeclarationSyntax
+                and not BaseTypeDeclarationSyntax and not BaseNamespaceDeclarationSyntax and not GlobalStatementSyntax)
+            ?? original.AncestorsAndSelf().OfType<CompilationUnitSyntax>().FirstOrDefault()
+            ?? original;
+
+        /// <summary>Saves at the end of the statements, before a final return.</summary>
+        private List<StatementSyntax> AppendEndSaves(List<StatementSyntax> statements, IEnumerable<string> variableNames, int scope)
+        {
+            var result = statements.ToList();
+            var insertAt = result.Count > 0 && result[^1] is ReturnStatementSyntax ? result.Count - 1 : result.Count;
+            foreach (var variableName in variableNames)
+            {
+                result.Insert(insertAt++, CreateFinalSave(variableName, scope));
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Wraps the code after each page in try/finally (inner documents first, so they save first like nested
+        /// using declarations). Local functions go inside the try when they use its variables, otherwise after it so
+        /// earlier code still sees them. Returns null when one local function would need both.
+        /// </summary>
+        private List<StatementSyntax>? TryGuardWithFinally(List<StatementSyntax> statements, List<string> documents, int scope)
+        {
+            var result = statements;
+            for (var index = documents.Count - 1; index >= 0; index--)
+            {
+                var variableName = documents[index];
+                var page = result.FindIndex(statement => IsPageDeclarationOf(statement, variableName));
+                var before = result.Take(page + 1).ToList();
+                var body = result.Skip(page + 1).ToList();
+                var functions = body.OfType<LocalFunctionStatementSyntax>().ToList();
+                var code = body.Where(statement => statement is not LocalFunctionStatementSyntax).ToList();
+                if (!TryPlaceLocalFunctions(before, code, functions, out var inside))
+                {
+                    return null;
+                }
+
+                var guarded = SyntaxFactory.TryStatement(
+                    SyntaxFactory.Block(body.Where(statement => statement is not LocalFunctionStatementSyntax function || inside.Contains(function))),
+                    default,
+                    SyntaxFactory.FinallyClause(SyntaxFactory.Block(CreateFinalSave(variableName, scope))));
+                result = [.. before, guarded, .. functions.Where(function => !inside.Contains(function))];
+            }
+
+            return result;
+        }
+
+        private static bool TryPlaceLocalFunctions(
+            List<StatementSyntax> before, List<StatementSyntax> code, List<LocalFunctionStatementSyntax> functions,
+            out HashSet<LocalFunctionStatementSyntax> inside)
+        {
+            var tryVariables = DeclaredNames(code);
+            // Names declared before the document cannot also be block-level variables after it (CS0136).
+            tryVariables.ExceptWith(DeclaredNames(before));
+            var placedInside = functions.Where(function => Uses(function, tryVariables)).ToHashSet();
+            inside = placedInside;
+            // A function calling one that must be inside must be inside too.
+            for (var changed = true; changed;)
+            {
+                var insideNames = placedInside.Select(function => function.Identifier.ValueText).ToHashSet(StringComparer.Ordinal);
+                var added = functions.Where(function => !placedInside.Contains(function) && Uses(function, insideNames)).ToList();
+                placedInside.UnionWith(added);
+                changed = added.Count > 0;
+            }
+
+            // Everything before the try must still see the functions it uses, and must not use the try's variables.
+            var names = functions.ToDictionary(function => function.Identifier.ValueText, StringComparer.Ordinal);
+            var outsideNames = new HashSet<string>(StringComparer.Ordinal);
+            var pending = new Queue<SyntaxNode>(before);
+            var allInside = placedInside.Select(function => function.Identifier.ValueText).ToHashSet(StringComparer.Ordinal);
+            while (pending.Count > 0)
+            {
+                var node = pending.Dequeue();
+                if (Uses(node, tryVariables) || Uses(node, allInside))
+                {
+                    return false;
+                }
+
+                foreach (var name in names.Keys.Where(name => !outsideNames.Contains(name) && Uses(node, new HashSet<string>(StringComparer.Ordinal) { name })))
+                {
+                    outsideNames.Add(name);
+                    pending.Enqueue(names[name]);
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>Names declared by the statements, including nested blocks (a safe over-approximation).</summary>
+        private static HashSet<string> DeclaredNames(IEnumerable<SyntaxNode> nodes) => nodes
+            .SelectMany(node => node.DescendantNodesAndSelf(child => child is not (AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)))
+            .Select(node => node switch
+            {
+                VariableDeclaratorSyntax variable => variable.Identifier.ValueText,
+                SingleVariableDesignationSyntax designation => designation.Identifier.ValueText,
+                ForEachStatementSyntax loop => loop.Identifier.ValueText,
+                CatchDeclarationSyntax { Identifier.ValueText.Length: > 0 } declaration => declaration.Identifier.ValueText,
+                _ => null,
+            })
+            .OfType<string>()
+            .ToHashSet(StringComparer.Ordinal);
+
+        /// <summary>Whether the node refers to one of the names, ignoring member names and its own declarations.</summary>
+        private static bool Uses(SyntaxNode node, IReadOnlySet<string> names)
+        {
+            if (names.Count == 0)
+            {
+                return false;
+            }
+
+            var own = node is LocalFunctionStatementSyntax function
+                ? DeclaredNames([(SyntaxNode?)function.Body ?? function.ExpressionBody!])
+                    .Concat(function.ParameterList.Parameters.Select(parameter => parameter.Identifier.ValueText))
+                    .ToHashSet(StringComparer.Ordinal)
+                : new HashSet<string>(StringComparer.Ordinal);
+            return node.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>().Any(identifier =>
+                names.Contains(identifier.Identifier.ValueText)
+                && !own.Contains(identifier.Identifier.ValueText)
+                && !(identifier.Parent is MemberAccessExpressionSyntax access && access.Name == identifier));
+        }
+
+        /// <summary>Close() of the layout document or of the PdfDocument under it; both finished the file.</summary>
+        private static bool IsCloseOf(StatementSyntax statement, IReadOnlyCollection<string> names) =>
+            statement is ExpressionStatementSyntax
+            {
+                Expression: InvocationExpressionSyntax
+                {
+                    Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Close", Expression: IdentifierNameSyntax owner },
+                    ArgumentList.Arguments.Count: 0,
+                },
+            }
+            && names.Contains(owner.Identifier.ValueText);
+
+        private static bool IsPageDeclarationOf(StatementSyntax statement, string documentVariableName) =>
+            statement is LocalDeclarationStatementSyntax
+            {
+                Declaration.Variables: [{ Initializer.Value: InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "AddPage", Expression: IdentifierNameSyntax owner } } }]
+            }
+            && owner.Identifier.ValueText == documentVariableName;
+
+        private static bool IsScope(SyntaxNode node) =>
+            node is BaseMethodDeclarationSyntax or AccessorDeclarationSyntax or LocalFunctionStatementSyntax or AnonymousFunctionExpressionSyntax;
+
+        private static int ScopeOf(SyntaxNode node) => node.Ancestors().FirstOrDefault(IsScope)?.SpanStart ?? TopLevelScope;
+
+        private const int TopLevelScope = -1;
 
         public override SyntaxNode? VisitGlobalStatement(GlobalStatementSyntax node)
         {
@@ -182,14 +500,10 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 exprStmt.Expression is InvocationExpressionSyntax exprInv &&
                 exprInv.Expression is MemberAccessExpressionSyntax exprMa &&
                 exprMa.Expression is IdentifierNameSyntax docIdent &&
-                _documentInfoByVariable.ContainsKey(docIdent.Identifier.ValueText))
+                _documentInfoByVariable.ContainsKey(new ScopedName(TopLevelScope, docIdent.Identifier.ValueText)))
             {
                 var method = exprMa.Name.Identifier.ValueText;
-                if (method == "Close")
-                {
-                    _diagnostics.Add(Info("CANMIGITEXT016", "document.Close() removed — PVAD.Pdf document does not require explicit closing."));
-                    return null;
-                }
+                // Close() is handled with the document's lifetime (ApplyDocumentLifetimes).
                 if (method == "SetMargins")
                 {
                     _diagnostics.Add(Info("CANMIGITEXT017", "document.SetMargins() removed — configure page margins via PVAD.Pdf page layout options."));
@@ -290,13 +604,13 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 return false;
             }
 
-            if (_writerTargetByVariable.ContainsKey(variableName))
+            if (DeclaresHere(_writerTargetByVariable, variableName))
             {
                 _diagnostics.Add(Info("CANMIGITEXT001", "iText7 PdfWriter construction was folded into PVAD document.Save(...)."));
                 return true;
             }
 
-            if (_pdfWriterByVariable.ContainsKey(variableName))
+            if (DeclaresHere(_pdfWriterByVariable, variableName))
             {
                 _diagnostics.Add(Info("CANMIGITEXT002", "iText7 kernel PdfDocument construction was folded into PVAD PdfDocument."));
                 return true;
@@ -326,7 +640,7 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
             pageVariableName = "page";
 
             if (!TryGetOnlyVariableName(declaration, out var variableName)
-                || !_documentInfoByVariable.TryGetValue(variableName, out var documentInfo))
+                || !_documentInfoByVariable.TryGetValue(new ScopedName(_scopes.Peek(), variableName), out var documentInfo))
             {
                 return false;
             }
@@ -355,7 +669,7 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
             if (invocation.Expression is not MemberAccessExpressionSyntax memberAccess
                 || memberAccess.Name.Identifier.ValueText != "Add"
                 || memberAccess.Expression is not IdentifierNameSyntax documentIdentifier
-                || !_documentInfoByVariable.TryGetValue(documentIdentifier.Identifier.ValueText, out var documentInfo)
+                || !TryGetDocument(documentIdentifier.Identifier.ValueText, out var documentKey, out var documentInfo)
                 || invocation.ArgumentList.Arguments.Count != 1
                 || !TryExtractParagraphInfo(invocation.ArgumentList.Arguments[0].Expression,
                     out var textExpression, out var fontSizeExpression, out var hasFontSize))
@@ -367,11 +681,11 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 _diagnostics.Add(Info("CANMIGITEXT018", "Paragraph.SetFontSize(N) mapped to DrawTextFromTop fontSize argument."));
 
             var documentName = documentIdentifier.Identifier.ValueText;
-            var top = _nextParagraphTop.TryGetValue(documentName, out var next) ? next : 40;
+            var top = _nextParagraphTop.TryGetValue(documentKey, out var next) ? next : 40;
             var fontSize = fontSizeExpression is LiteralExpressionSyntax { Token.Value: var value } && value is IConvertible
                 ? Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture)
                 : 12;
-            _nextParagraphTop[documentName] = top + Math.Ceiling(fontSize * 1.2 + 8);
+            _nextParagraphTop[documentKey] = top + Math.Ceiling(fontSize * 1.2 + 8);
             if (top > 40 && !_paragraphFlowReported)
             {
                 _paragraphFlowReported = true;
@@ -402,7 +716,7 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
             if (invocation.Expression is not MemberAccessExpressionSyntax memberAccess
                 || memberAccess.Name.Identifier.ValueText != "ShowTextAligned"
                 || memberAccess.Expression is not IdentifierNameSyntax documentIdentifier
-                || !_documentInfoByVariable.TryGetValue(documentIdentifier.Identifier.ValueText, out var documentInfo)
+                || !TryGetDocument(documentIdentifier.Identifier.ValueText, out var documentKey, out var documentInfo)
                 || invocation.ArgumentList.Arguments.Count < 4
                 || !TryExtractParagraphInfo(invocation.ArgumentList.Arguments[0].Expression,
                     out var textExpression, out var fontSizeExpression, out var hasFontSize)
@@ -817,9 +1131,9 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
             return expression.ToString().Split('.').Last() is "CENTER" or "RIGHT";
         }
 
-        private static Dictionary<string, ExpressionSyntax> FindWriterTargets(CompilationUnitSyntax root)
+        private static Dictionary<ScopedName, ExpressionSyntax> FindWriterTargets(CompilationUnitSyntax root)
         {
-            var result = new Dictionary<string, ExpressionSyntax>(StringComparer.Ordinal);
+            var result = new Dictionary<ScopedName, ExpressionSyntax>();
 
             foreach (var declaration in root.DescendantNodes().OfType<LocalDeclarationStatementSyntax>())
             {
@@ -831,7 +1145,7 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                     continue;
                 }
 
-                result[variableName] = creation.ArgumentList.Arguments[0].Expression;
+                result[new ScopedName(ScopeOf(declaration), variableName)] = creation.ArgumentList.Arguments[0].Expression;
             }
 
             return result;
@@ -918,11 +1232,11 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 .Any(identifier => identifier.Identifier.ValueText == identifierName);
         }
 
-        private static Dictionary<string, string> FindPdfDocuments(
+        private static Dictionary<ScopedName, string> FindPdfDocuments(
             CompilationUnitSyntax root,
-            IReadOnlyDictionary<string, ExpressionSyntax> writerTargetByVariable)
+            IReadOnlyDictionary<ScopedName, ExpressionSyntax> writerTargetByVariable)
         {
-            var result = new Dictionary<string, string>(StringComparer.Ordinal);
+            var result = new Dictionary<ScopedName, string>();
 
             foreach (var declaration in root.DescendantNodes().OfType<LocalDeclarationStatementSyntax>())
             {
@@ -931,23 +1245,23 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                     || creation.Type.ToString() != "PdfDocument"
                     || creation.ArgumentList?.Arguments.Count != 1
                     || creation.ArgumentList.Arguments[0].Expression is not IdentifierNameSyntax writerIdentifier
-                    || !writerTargetByVariable.ContainsKey(writerIdentifier.Identifier.ValueText))
+                    || !writerTargetByVariable.ContainsKey(new ScopedName(ScopeOf(declaration), writerIdentifier.Identifier.ValueText)))
                 {
                     continue;
                 }
 
-                result[variableName] = writerIdentifier.Identifier.ValueText;
+                result[new ScopedName(ScopeOf(declaration), variableName)] = writerIdentifier.Identifier.ValueText;
             }
 
             return result;
         }
 
-        private static Dictionary<string, ITextDocumentInfo> FindLayoutDocuments(
+        private static Dictionary<ScopedName, ITextDocumentInfo> FindLayoutDocuments(
             CompilationUnitSyntax root,
-            IReadOnlyDictionary<string, string> pdfWriterByVariable,
-            IReadOnlyDictionary<string, ExpressionSyntax> writerTargetByVariable)
+            IReadOnlyDictionary<ScopedName, string> pdfWriterByVariable,
+            IReadOnlyDictionary<ScopedName, ExpressionSyntax> writerTargetByVariable)
         {
-            var result = new Dictionary<string, ITextDocumentInfo>(StringComparer.Ordinal);
+            var result = new Dictionary<ScopedName, ITextDocumentInfo>();
 
             foreach (var declaration in root.DescendantNodes().OfType<LocalDeclarationStatementSyntax>())
             {
@@ -956,8 +1270,8 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                 || creation.Type.ToString() != "Document"
                 || creation.ArgumentList?.Arguments.Count is not (1 or 2)
                 || creation.ArgumentList.Arguments[0].Expression is not IdentifierNameSyntax pdfIdentifier
-                || !pdfWriterByVariable.TryGetValue(pdfIdentifier.Identifier.ValueText, out var writerVariable)
-                || !writerTargetByVariable.TryGetValue(writerVariable, out var saveTarget))
+                || !pdfWriterByVariable.TryGetValue(new ScopedName(ScopeOf(declaration), pdfIdentifier.Identifier.ValueText), out var writerVariable)
+                || !writerTargetByVariable.TryGetValue(new ScopedName(ScopeOf(declaration), writerVariable), out var saveTarget))
             {
                 continue;
             }
@@ -970,11 +1284,28 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
                     continue;
                 }
 
-                result[variableName] = new ITextDocumentInfo("page", saveTarget, pageSize);
+                // The first document of a scope draws on "page"; further documents get their own page variable.
+                var scope = ScopeOf(declaration);
+                var pageVariableName = result.Keys.Any(key => key.Scope == scope && key.Name != variableName)
+                    ? $"{variableName}Page"
+                    : "page";
+                // Disposing the writer or the PdfDocument also finished the file, so a using on any of the three counts.
+                var pdfVariable = pdfIdentifier.Identifier.ValueText;
+                var isUsing = declaration.UsingKeyword.IsKind(SyntaxKind.UsingKeyword)
+                    || IsUsingDeclared(root, scope, pdfVariable)
+                    || IsUsingDeclared(root, scope, writerVariable);
+                result[new ScopedName(scope, variableName)] = new ITextDocumentInfo(
+                    pageVariableName, saveTarget, pageSize, isUsing, [variableName, pdfVariable]);
             }
 
             return result;
         }
+
+        private static bool IsUsingDeclared(CompilationUnitSyntax root, int scope, string variableName) =>
+            root.DescendantNodes().OfType<LocalDeclarationStatementSyntax>().Any(declaration =>
+                declaration.UsingKeyword.IsKind(SyntaxKind.UsingKeyword)
+                && ScopeOf(declaration) == scope
+                && declaration.Declaration.Variables.Any(variable => variable.Identifier.ValueText == variableName));
 
         private static bool TryMapPageSize(ExpressionSyntax expression, out ITextPageSizeInfo? pageSize)
         {
@@ -1090,7 +1421,13 @@ public sealed class IText7Migration : CSharpSourceMigration, IAdmittedCodeMigrat
         private sealed record ITextDocumentInfo(
             string PageVariableName,
             ExpressionSyntax SaveTarget,
-            ITextPageSizeInfo? PageSize);
+            ITextPageSizeInfo? PageSize,
+            bool IsUsing,
+            IReadOnlyCollection<string> CloseNames)
+        {
+            /// <summary>Set when an explicit Close() in the middle of the block saves; the final save then checks it.</summary>
+            public string? SavedFlag { get; set; }
+        }
 
         private sealed record ITextPageSizeInfo(
             string PresetName,

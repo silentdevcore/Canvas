@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/de/docs.json",
     "pointer": "/articles/csharp-examples",
-    "sha256": "635e6547cb9521472b0d4c04aab71487fa7a154c18a70329747b6baaa428a5fb"
+    "sha256": "eaaeef6e66dc2c3f2c000cfdd65375f2ff6ec87d66858883a7b9d1fef3a30ba6"
   },
   "handbook": {
     "summary": "Die Beispiele zeigen typische Abläufe zum Erstellen, Einlesen und Rendern von Designs mit C#.",
