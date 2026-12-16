@@ -959,7 +959,9 @@
       "certificateRecipientDescription": "Nome del destinatario e testo del riconoscimento.", "signatureRowDescription": "Due aree per firme di approvazione.", "certificatePageDescription": "Una pagina completa di certificato del corso.",
       "titleSlideDescription": "Pagina con titolo e sottotitolo della presentazione.", "contentSlideBlockDescription": "Titolo e punti chiave della diapositiva.", "chartSlideBlockDescription": "Titolo e grafico modificabile.", "slideDeckDescription": "Un kit di presentazione riutilizzabile.",
       "reportHeaderDescription": "Titolo e periodo del report.", "kpiSectionDescription": "Tre indicatori di prestazione collegati.", "reportChartDescription": "Grafico di tendenza modificabile per i report.", "reportPageDescription": "Una pagina completa di report dashboard.", "reportKitDescription": "Pagine per report KPI, finanziari e di progetto."
-    }
+    },
+    "pageInsertion": "Inserisci modello di pagina",
+    "insertAtPage": "Inserisci alla posizione {{number}}"
   },
   "statusBar": {
     "pageOfTotal": "Pagina {{current}} di {{total}}",
@@ -1970,5 +1972,14 @@
     "enter": "Modalità concentrazione",
     "exit": "Esci dalla concentrazione",
     "shortcut": "Modalità concentrazione: Ctrl/Cmd + Maiusc + F. Esc esce fuori dai campi di testo e dai menu."
+  },
+  "leave": {
+    "title": "Uscire senza salvare?",
+    "body": "Questo documento contiene modifiche non ancora salvate.",
+    "save": "Salva ed esci",
+    "saving": "Salvataggio …",
+    "discard": "Scarta le modifiche",
+    "cancel": "Resta",
+    "notSaved": "Non è stato possibile salvare le modifiche. Sono ancora nell’editor."
   }
 }

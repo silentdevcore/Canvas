@@ -1,3 +1,4 @@
+import { LayerContextMenu, type LayerMenuItem } from './LayerContextMenu';
 import { LayerGroupActions } from './LayerGroupActions';
 import { type LayerAction } from '@/utils/layerOperations';
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
@@ -46,6 +47,7 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
   const [search, setSearch] = useState('');
   const [renaming, setRenaming] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [context, setContext] = useState<{ key: string; x: number; y: number } | null>(null);
   const cancelRename = useRef(false);
   const container = useRef<HTMLDivElement>(null);
   const { root, invalid } = useMemo(() => {
@@ -61,7 +63,7 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
       catch { invalid = true; return [...elements].reverse().map(leaf); }
       const convert = (nodes: LayerNode[], parentGroup: string | null = null, inheritedLocked = false): TreeNode[] => [...nodes].reverse().map(node => node.kind === 'element'
         ? { ...leaf(byId.get(node.elementId)!), parentGroup, inheritedLocked }
-        : { key: `${prefix}/group/${node.id}`, label: node.name, page, group: node, parentGroup, children: convert(node.children, node.id, inheritedLocked || !!node.locked) });
+        : { key: `${prefix}/group/${node.id}`, label: node.name, page, group: node, parentGroup, inheritedLocked, children: convert(node.children, node.id, inheritedLocked || !!node.locked) });
       return convert(tree);
     };
     const root: TreeNode = { key: 'document', label: name, children: [
@@ -119,7 +121,10 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
   const commitRename = (node: TreeNode) => {
     if (renaming !== node.key) return;
     if (cancelRename.current) { cancelRename.current = false; setRenaming(null); return; }
-    if (node.element && draft.trim()) onUpdate(node.element, node.page, { name: draft.trim() });
+    if (draft.trim()) {
+      if (node.element) onUpdate(node.element, node.page, { name: draft.trim() });
+      else if (node.group) onAction?.(node.page, { type: 'rename', id: node.group.id, name: draft.trim() });
+    }
     setRenaming(null);
   };
   const allNodes: TreeNode[] = [];
@@ -137,7 +142,45 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
     return <Icon />;
   };
   const groupOptions = allNodes.filter(node => node.group && node.page === target?.page).map(node => ({ id: node.group!.id, name: node.label }));
+  const menuNode = context && allNodes.find(node => node.key === context.key);
+  const closeMenu = () => { const key = context?.key; setContext(null); if (key) focus(key); };
+  const openMenu = (node: TreeNode, x: number, y: number) => {
+    if (!onAction || (!node.element && !node.group)) return;
+    focus(node.key);
+    // Right-clicking an already selected leaf keeps the multi-selection.
+    if (node.group || !selected.has(node.element!.id)) select(node);
+    setContext({ key: node.key, x, y });
+  };
+  const menuItems: LayerMenuItem[] = [];
+  if (menuNode && onAction) {
+    const id = menuNode.group?.id ?? menuNode.element!.id;
+    const affected: TreeNode[] = []; const queue = [menuNode];
+    while (queue.length) { const node = queue.pop()!; affected.push(node); queue.push(...(node.children ?? [])); }
+    const locked = !!menuNode.inheritedLocked || affected.some(node => node.group?.locked || node.element?.locked);
+    const hidden = !!(menuNode.group?.hidden || menuNode.element?.hidden);
+    const ownLocked = !!(menuNode.group?.locked || menuNode.element?.locked);
+    const action = (value: LayerAction) => onAction(menuNode.page, value);
+    menuItems.push(
+      { label: t(menuNode.group ? 'layerGroups.rename' : 'layerTree.rename'), disabled: locked, run: () => { cancelRename.current = false; setRenaming(menuNode.key); setDraft(menuNode.label); } },
+      { label: t('layers.duplicate'), run: () => action({ type: 'duplicate', id }) },
+      { label: t('layerGroups.raise'), disabled: locked, run: () => action({ type: 'order', id, direction: 'forward' }) },
+      { label: t('layerGroups.lower'), disabled: locked, run: () => action({ type: 'order', id, direction: 'backward' }) },
+      { label: t(hidden ? 'layers.show' : 'layers.hide'), disabled: locked, run: () => action({ type: 'hidden', id, value: !hidden }) },
+      { label: t(ownLocked ? 'layers.unlock' : 'layers.lock'), disabled: menuNode.inheritedLocked, run: () => action({ type: 'locked', id, value: !ownLocked }) },
+    );
+    if (menuNode.group) menuItems.push({ label: t('layerGroups.ungroup'), disabled: locked, run: () => action({ type: 'ungroup', id }) });
+    else {
+      const peers = allNodes.filter(node => node.element && selected.has(node.element.id));
+      if (peers.length >= 2 && peers.some(node => node.key === menuNode.key)) menuItems.push({
+        label: t('layerGroups.group'),
+        disabled: peers.some(node => node.page !== menuNode.page || node.parentGroup !== menuNode.parentGroup || node.inheritedLocked || node.element?.locked),
+        run: () => action({ type: 'group', ids: peers.map(node => node.element!.id), name: t('layerGroups.defaultName') }),
+      });
+    }
+    menuItems.push({ label: t('contextMenu.delete'), danger: true, disabled: locked, run: () => action({ type: 'delete', id }) });
+  }
   return <div className="editor-layers-panel editor-layer-tree-panel">
+    {context && menuNode && <LayerContextMenu x={context.x} y={context.y} label={menuNode.label} items={menuItems} onClose={closeMenu} />}
     {onAction && <LayerGroupActions ids={[...selected]} target={target ? { id: target.group?.id ?? target.element!.id, group: target.group } : undefined}
       groups={groupOptions} onAction={action => onAction(target ? target.page : currentPage, action)} />}
     <input className="editor-layer-search" aria-label={t('layerTree.search')} placeholder={t('layerTree.search')} value={search}
@@ -159,10 +202,13 @@ export function LayerTreePanel({ storageKey, name, pages, sharedElements, shared
         case 'ArrowRight': event.preventDefault(); if (node.children?.length) { if (closed.has(node.key) && !query) toggle(node.key); else focus(rows[index + 1].node.key); } break;
         case 'ArrowLeft': event.preventDefault(); if (node.children?.length && !closed.has(node.key) && !query) toggle(node.key); else if (row.parent) focus(row.parent); break;
         case 'Enter': case ' ': event.preventDefault(); select(node, event.shiftKey || event.ctrlKey || event.metaKey); if (node.children) toggle(node.key); break;
-        case 'F2': if (node.element) { event.preventDefault(); cancelRename.current = false; setRenaming(node.key); setDraft(node.label); } break;
+        case 'ContextMenu': event.preventDefault(); { const bounds = [...event.currentTarget.querySelectorAll<HTMLElement>('[data-key]')].find(item => item.dataset.key === node.key)?.getBoundingClientRect(); openMenu(node, bounds?.left ?? 0, bounds?.bottom ?? 0); } break;
+        case 'F10': if (event.shiftKey) { event.preventDefault(); const bounds = (event.target as HTMLElement).getBoundingClientRect(); openMenu(node, bounds.left, bounds.bottom); } break;
+        case 'F2': if (node.element || node.group) { event.preventDefault(); cancelRename.current = false; setRenaming(node.key); setDraft(node.label); } break;
       }
     }}>
       {rows.map(({ node, depth, position, size }) => <div key={node.key} role="treeitem" data-key={node.key}
+        onContextMenu={event => { if (!node.element && !node.group || !onAction) return; event.preventDefault(); event.stopPropagation(); openMenu(node, event.clientX, event.clientY); }}
         tabIndex={currentFocus === node.key ? 0 : -1} aria-level={depth} aria-posinset={position} aria-setsize={size}
         aria-label={node.label} aria-expanded={node.children?.length ? Boolean(query) || !closed.has(node.key) : undefined}
         aria-selected={node.group ? selectedGroup === node.group.id : node.element ? selected.has(node.element.id) : undefined}

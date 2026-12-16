@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "spreadsheet-render-long-sheets",
+  "impact": "patch",
+  "components": ["spreadsheet"],
+  "category": "fixed",
+  "summary": "Sheets longer than one page are no longer cut off when rendered: the PDF continues on further A4 pages with the header row (or the frozen rows) repeated and honours manual row page breaks. Image renders of such sheets return a zip with one image per page, as for other multi-page documents.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

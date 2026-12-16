@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/de/docs.json",
     "pointer": "/articles/documentation-map",
-    "sha256": "1fe7f763e10a6564c171cf0dc0bf569ade4a0279af16b579c39129a1da0ead8d"
+    "sha256": "662ae95330ed30f0f70a40f50535fd0eb01b2f68c632ad5f42fc6cda1e39b71d"
   },
   "handbook": {
     "summary": "Finde die passende Quelle für Bedienung, Datenverträge und technische Erweiterungen.",

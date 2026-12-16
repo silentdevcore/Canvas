@@ -80,9 +80,32 @@ public sealed class DesignerMigrationApprovalsController(
             Provider = provider,
             Message = message,
         };
+        var audit = AuditEventFor(approval, userId, "designer.migration-approval.requested");
         dbContext.MigrationApprovalRequests.Add(approval);
-        dbContext.AuditEvents.Add(AuditEventFor(approval, userId, "designer.migration-approval.requested"));
-        await dbContext.SaveChangesAsync(cancellationToken);
+        dbContext.AuditEvents.Add(audit);
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsOpenRequestConflict(exception))
+        {
+            // A colleague asked for the same framework at the same moment: their request is the open one.
+            dbContext.Entry(approval).State = EntityState.Detached;
+            dbContext.Entry(audit).State = EntityState.Detached;
+            // That request may already have been decided or withdrawn by the time we look; the newest one tells.
+            var concurrent = await dbContext.MigrationApprovalRequests.AsNoTracking()
+                .Where(value => value.OrganizationId == organizationId && value.Capability == capability &&
+                    value.Provider == provider)
+                .OrderByDescending(value => value.RequestedAt).ThenByDescending(value => value.Id)
+                .FirstOrDefaultAsync(cancellationToken);
+            // Pending or already decided by an administrator: that is the answer to this request too.
+            if (concurrent?.Status is MigrationApprovalStatus.Pending or MigrationApprovalStatus.Approved
+                or MigrationApprovalStatus.Declined)
+                return Ok(ToResponse(concurrent, userId));
+            // Withdrawn in the meantime: no silent new request, the caller decides whether to ask again.
+            return Problem(statusCode: 409, title: "Request changed at the same time",
+                detail: "A colleague's request for this framework was withdrawn at the same moment. Ask again if it is still needed.");
+        }
         return Ok(ToResponse(approval, userId));
     }
 
@@ -106,9 +129,23 @@ public sealed class DesignerMigrationApprovalsController(
         approval.DecidedAt = DateTimeOffset.UtcNow;
         approval.DecidedByUserId = userId;
         dbContext.AuditEvents.Add(AuditEventFor(approval, userId, "designer.migration-approval.cancelled"));
-        await dbContext.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Problem(statusCode: 409, title: "Request already decided",
+                detail: "The request was decided at the same time. Reload to see the decision.");
+        }
         return Ok(ToResponse(approval, userId));
     }
+
+    private static bool IsOpenRequestConflict(DbUpdateException exception) =>
+        exception.GetBaseException() is Npgsql.PostgresException
+        {
+            SqlState: "23505", ConstraintName: "UX_migration_approval_requests_open",
+        };
 
     internal static AuditEvent AuditEventFor(MigrationApprovalRequest approval, Guid actorUserId, string action) => new()
     {

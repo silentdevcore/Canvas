@@ -148,7 +148,8 @@ interface EditorState {
   markExported: () => void;
   // Page operations
   addPage: () => void;
-  insertPagesAfterCurrent: (pages: Page[]) => void;
+  /** Insert after the active page, or at an explicit zero-based boundary. One undo step. */
+  insertPagesAfterCurrent: (pages: Page[], atIndex?: number) => void;
   deletePage: (index: number) => void;
   duplicatePage: (index: number) => void;
   setCurrentPage: (index: number) => void;
@@ -511,10 +512,12 @@ export const useEditorStore = create<EditorState>()(
           };
         }),
 
-      insertPagesAfterCurrent: (insertedPages) =>
+      insertPagesAfterCurrent: (insertedPages, atIndex) =>
         set((state) => {
           if (!state.currentTemplate || insertedPages.length === 0) return state;
-          const insertionIndex = state.currentPageIndex + 1;
+          const insertionIndex = atIndex === undefined ? state.currentPageIndex + 1
+            : Math.max(0, Math.min(state.currentTemplate.pages.length, Math.trunc(atIndex)));
+          if (!Number.isFinite(insertionIndex)) return state;
           const pages = [
             ...state.currentTemplate.pages.slice(0, insertionIndex),
             ...insertedPages,

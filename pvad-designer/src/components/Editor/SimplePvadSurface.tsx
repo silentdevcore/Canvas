@@ -6,6 +6,7 @@ import { snapRectangle, type SnapIndicator } from '@/utils/smartSnap';
 import { layerCssTransform, transformedBounds, multiply, translate, type Affine } from '@/utils/layerTransform';
 import { layerFlags, leafIds, type LayerAction } from '@/utils/layerOperations';
 import type { LayerNode } from '@/utils/layerTree';
+import { PageTemplateInsertion } from './PageTemplateInsertion';
 import { LayerTreePanel } from './LayerTreePanel';
 import { WorkspaceViewMenu } from './WorkspaceViewMenu';
 import { WorkspaceHistory } from './WorkspaceHistory';
@@ -324,12 +325,12 @@ const FONT_FAMILIES = [
   'Courier New', 'Courier', 'Lucida Console', 'Monaco', 'Consolas',
   'Andale Mono', 'Menlo', 'Source Code Pro',
   // Display & Impact
-  'Impact', 'Haettenschweiler', 'Arial Narrow', 'Copperplate', 'Rockwell',
+  'Impact', 'Haettenschweiler', 'Copperplate', 'Rockwell',
   // Google Fonts (loaded via CDN or system fallback)
   'Roboto', 'Roboto Condensed', 'Roboto Mono', 'Roboto Slab',
   'Inter', 'Inter Tight',
   'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Nunito', 'Nunito Sans',
-  'Source Sans Pro', 'Source Serif Pro', 'Source Code Pro',
+  'Source Sans Pro', 'Source Serif Pro',
   'Raleway', 'Ubuntu', 'Oswald', 'Merriweather', 'Playfair Display',
   'Noto Sans', 'Noto Serif', 'Noto Mono',
   'PT Sans', 'PT Serif', 'PT Mono',
@@ -662,6 +663,13 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
   /** Dashed outline on the page showing where library content will land. */
   const [contentGhost, setContentGhost] = useState<ContentGhost | null>(null);
   const draggedContentRef = useRef<ContentMeta | null>(null);
+  const [draggedPageTemplate, setDraggedPageTemplate] = useState<ContentMeta | null>(null);
+  useEffect(() => {
+    const finish = () => { draggedContentRef.current = null; setDraggedPageTemplate(null); setContentGhost(null); };
+    window.addEventListener('dragend', finish);
+    window.addEventListener('drop', finish);
+    return () => { window.removeEventListener('dragend', finish); window.removeEventListener('drop', finish); };
+  }, []);
   const [expandedGroups, setExpandedGroups] = useState<string[]>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('pvad-designer-element-groups-v1') ?? '[]');
@@ -2404,7 +2412,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
     if (page >= 0 || sharedElements.some(element => element.id === selectRequest.id)) selectOne(selectRequest.id);
   }, [selectRequest?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const insertLibraryContent = (entry: ContentLibraryEntry, options: InsertOptions & { target?: { x: number; y: number } } = { placement: 'auto' }) => {
+  const insertLibraryContent = (entry: ContentLibraryEntry, options: InsertOptions & { target?: { x: number; y: number }; pageIndex?: number } = { placement: 'auto' }) => {
     try {
       if (entry.kind === 'block') {
         const source = options.elements ?? entry.buildElements?.() ?? [];
@@ -2435,7 +2443,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
           pageSettings,
         );
         const accessible = applySuggestedAccessibility(prepared.pages, []);
-        insertPagesAfterCurrent(accessible.pages);
+        insertPagesAfterCurrent(accessible.pages, options.pageIndex);
         if (prepared.scaled) {
           notify.warning(t('contentLibrary.scaled', { percent: Math.round(prepared.scale * 100) }));
         }
@@ -3857,10 +3865,16 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
               </div>
             </>
           ) : (
+            <>
+            {pdfWorkspace && draggedPageTemplate && <PageTemplateInsertion pages={pages} onInsert={index => {
+              insertLibraryContent(draggedPageTemplate.entry, { placement: 'auto', pageIndex: index });
+              setDraggedPageTemplate(null); draggedContentRef.current = null; setContentGhost(null);
+            }} />}
             <ContentLibraryPanel documentMode={documentMode} currentPage={currentPageIndex + 1} pageSettings={pageSettings}
               planPlacement={planContentPlacement} anchorLabel={contentAnchorLabel}
               onInsert={(entry, options) => insertLibraryContent(entry, options)} onGhost={setContentGhost}
-              onDragContent={meta => { draggedContentRef.current = meta; if (!meta) setContentGhost(null); }} />
+              onDragContent={meta => { draggedContentRef.current = meta; setDraggedPageTemplate(meta?.entry.kind === 'pageKit' ? meta : null); if (!meta) setContentGhost(null); }} />
+            </>
           )}
 
           {(!pdfWorkspace || panels.active !== 'layers') && <div className="editor-layer-summary">
@@ -6878,7 +6892,7 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                   updateSelectedElement({ cellStyles: next.length ? next : undefined });
                 };
                 return (
-                  <div className="editor-form-stack">
+                  <div className="editor-form-stack editor-table-settings">
                     <label>
                       <span>{t('elementInspector.table.rows')}</span>
                       <input type="number" min="1" value={rows}
@@ -6958,45 +6972,35 @@ const SimplePvadSurface: React.FC<SimplePvadSurfaceProps> = ({
                       </label>
                     )}
 
-                    <div className="editor-form-group">
-                      <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>{t('elementInspector.table.columnAlignment')}</span>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
-                        {Array.from({ length: cols }).map((_, i) => (
-                          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontSize: 10, color: '#94a3b8', minWidth: 42 }}>{t('elementInspector.table.col', { number: i + 1 })}</span>
-                            <div className="editor-toggle-group">
-                              {(['left', 'center', 'right'] as const).map((align) => (
-                                <button key={align}
-                                  className={`editor-toggle-btn${(colAligns[i] || 'left') === align ? ' active' : ''}`}
-                                  onClick={() => {
-                                    const next = [...colAligns];
-                                    while (next.length <= i) next.push('left');
-                                    next[i] = align;
-                                    updateSelectedElement({ columnAlignments: next });
-                                  }}>
-                                  {align === 'left' ? <FiAlignLeft size={11} /> : align === 'center' ? <FiAlignCenter size={11} /> : <FiAlignRight size={11} />}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="editor-form-group">
-                      <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>{t('elementInspector.table.columnWidths')}</span>
-                      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 4 }}>
-                        {Array.from({ length: cols }).map((_, i) => (
-                          <input key={i} type="number" min="0" placeholder={t('elementInspector.table.widthPlaceholder')} style={{ width: 52 }}
-                            value={colWidths[i] || ''}
-                            onChange={(e) => {
-                              const next = [...colWidths];
-                              while (next.length <= i) next.push(0);
-                              next[i] = Number(e.target.value);
-                              updateSelectedElement({ columnWidths: next });
+                    <div className="editor-table-columns editor-form-group">
+                      <span>{t('elementInspector.table.columnWidths')}</span>
+                      {Array.from({ length: cols }).map((_, i) => {
+                        const column = t('elementInspector.table.col', { number: i + 1 });
+                        return <div key={i} className="editor-table-column-row" role="group" aria-label={column}>
+                          <span>{column}</span>
+                          <input type="number" min="0" placeholder={t('elementInspector.table.widthPlaceholder')}
+                            aria-label={`${column}: ${t('elementInspector.table.columnWidths')}`} value={colWidths[i] || ''}
+                            onChange={e => {
+                              const value = Number(e.target.value);
+                              if (!Number.isFinite(value) || value < 0) return;
+                              const next = [...colWidths]; while (next.length <= i) next.push(0);
+                              next[i] = value; updateSelectedElement({ columnWidths: next });
                             }} />
-                        ))}
-                      </div>
+                          <div className="editor-toggle-group" role="group" aria-label={`${column}: ${t('elementInspector.table.columnAlignment')}`}>
+                            {(['left', 'center', 'right'] as const).map(align => (
+                              <button key={align} type="button" aria-label={t(`elementInspector.typography.align${align.charAt(0).toUpperCase()}${align.slice(1)}`)}
+                                title={t(`elementInspector.typography.align${align.charAt(0).toUpperCase()}${align.slice(1)}`)} aria-pressed={(colAligns[i] || 'left') === align}
+                                className={`editor-toggle-btn${(colAligns[i] || 'left') === align ? ' active' : ''}`}
+                                onClick={() => {
+                                  const next = [...colAligns]; while (next.length <= i) next.push('left');
+                                  next[i] = align; updateSelectedElement({ columnAlignments: next });
+                                }}>
+                                {align === 'left' ? <FiAlignLeft size={11} /> : align === 'center' ? <FiAlignCenter size={11} /> : <FiAlignRight size={11} />}
+                              </button>
+                            ))}
+                          </div>
+                        </div>;
+                      })}
                     </div>
 
                     <div className="editor-form-group">

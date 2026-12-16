@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "238791e773604539753a73d2417ecab470509f14bbcd1173473e2f24845b2ba4",
+  "sourceDigest": "08229a074330708739a988665b38d5aa019d2fb4a6b7d4f8b99f183eea321245",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -38,315 +38,315 @@
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/ar.json",
-      "sha256": "b527f987c4cda48ce108950c4ab10f52300dddb248672421d0c9323e49e2c5f2"
+      "sha256": "a268ff96bd2dc93949575e55096dda369c7029f1b56b6bf1a4deb1580902f76e"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/de.json",
-      "sha256": "b8f6f3315d450a798b997500de4d1ef540abef55a4b822b5f5319c3637253b5e"
+      "sha256": "ab5077c680f5f34cbc71c5b29db3d3f65dbe912f36cee22faf6cdd7436790aa5"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/en.json",
-      "sha256": "64b1a8b96dc2d8274c79f11f2bd43a68f76342607a69e6fef689138b4ff9f7d6"
+      "sha256": "f81b7be121434c716df447ba7b0ba14a8aca09af47ea4caf6ea1298f3b6744ff"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/es.json",
-      "sha256": "ae5fe2d6d134c1b4c996688f401b986b3b59be0e7ec44bc267a81ed157830eb9"
+      "sha256": "25e9334d4df218c218e4b154857bf890b3c0dd63804ca75fbb3fedcb72f73dc4"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/fr.json",
-      "sha256": "975255a699f8b7eece98d998756e6078bb9d2400bb5cc2ee0388b1c4f4ccfe54"
+      "sha256": "67858e951d38c56ecc450895d230ecd74f08105bcc73df36a44ace7ede7b4cb1"
     },
     {
       "path": "docs/content/topics/ai-mcp-walkthrough/it.json",
-      "sha256": "eb8c8045666e5c6f8b209110b07ad42123995c919ccd237775374daaa9263ee7"
+      "sha256": "658ce461de8b14350a5142fd45ae3f2b5c871c53c7a6c835eb6478acf3589c45"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/ar.json",
-      "sha256": "911609153812cb097f40a515069d069a33180385cf18539bd455736471ab6b8b"
+      "sha256": "b8963e485e56f8be8cd7b1dd2b8cbeeb58d99fd160150ceb868b52abd5a344e9"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/de.json",
-      "sha256": "14783bd59f1592e13214d617de65237df1071b0fcec46aa4e863ae6ef8139fc6"
+      "sha256": "f39fcf8c679815e66e60881886a701775e280d5b191944dca4e028a9a1d275a6"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/en.json",
-      "sha256": "a2191be4b978f024c3441ba5a89991abe67372a4835030bfb6e4266e45081628"
+      "sha256": "7cc763874b275fe39ed489a0fa078831d06246403aa799bef3f1264217427af7"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/es.json",
-      "sha256": "f56bd83aa2e7a86caab07c5a7984cdecd7f3e13238bcee6b2eaa2ddc57bb2648"
+      "sha256": "29bcf724e124b8373f8b7cf4b05b38d92bba7bddf77966d3c867e0f289f97502"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/fr.json",
-      "sha256": "b5670917ff8456555b75f4a43a1396dde5aeb1c0cdceeb7adb02b012b194d263"
+      "sha256": "b249d1f8b3cf2b9fc002c76954d1cdf1157320790f16ec6b3255a1330d9034be"
     },
     {
       "path": "docs/content/topics/choose-and-combine-elements/it.json",
-      "sha256": "ab323bc83f97f2377ad76d011d687447ffb8fdef2cffc957ba7769db8bba9bea"
+      "sha256": "31fab8eecd6fa673d3dc8832671c9349e7dd8f244899956257400554eaf6a89d"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/ar.json",
-      "sha256": "3ce4a432d5d17a69044d65ad09f8574e9162342aac2aa171e28393993c910449"
+      "sha256": "a7b1a4b983ce7fc10fe5507237da2a1400aad6478b26ce9024969ca4305f850e"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/de.json",
-      "sha256": "dded527961cfdd8aa44a523899917ed53c6f1ff987549089edf9b7f4f8c16274"
+      "sha256": "3b6b979aff891579f64daf7510537d83d8ab10646961bf70dd7f6b1b27bd706e"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/en.json",
-      "sha256": "831f33e04fc724aefede3dfee894a5bb084bbb3800fa82fe13f6cd231e2701d9"
+      "sha256": "5d7b3dc716864fcceb61ecfdcfb68a29c4ba554913870a4b4d310233932b535a"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/es.json",
-      "sha256": "c0a8e365caf97c2f077efd0affafcae880a4d69c851dbee2c3aa69ed70557e02"
+      "sha256": "23807abda6863f5522a7a64d7433bf4e2907916ae6e5e57374ab0ab19c5ae4c1"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/fr.json",
-      "sha256": "da9ce2745d40d6790d6724c199e324e514da3b09b5a0f750a6bd7e2eb13b0a63"
+      "sha256": "62a0a8fe421ac81dcc3e30199ff0af83498f821df03c35613f6cb2b66eef0e0b"
     },
     {
       "path": "docs/content/topics/code-workspace-workflow/it.json",
-      "sha256": "2108e64795c9a385f8c17ba6f835410ba6868d7c919589d454ae588082952e9a"
+      "sha256": "f72a4050ca6724a05c9f3cb62077662204a0e96d13c5bca44bdafa595d51078e"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/ar.json",
-      "sha256": "0cd7fc4bb127dfd4b5be908ea9879e6b2d0410b95bb5b774644f932661cbda00"
+      "sha256": "c1e86bf7e9fb4cb1fd3cc7a5428c7e665ad068c15c127f9574f34d048925383f"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/de.json",
-      "sha256": "bc8254d37f17d21436f3d134dfb49e903144a753e9eaae968f0477978c4d4bec"
+      "sha256": "b90a7e15dbe15ad4b0c72fb7c7842cf64da93cf970ad1923d88cb3432ffa6da9"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/en.json",
-      "sha256": "e5ddc3df2e36af6ca666240b12811a9ed75cc0318976f014a0d6c5c0474cbfbc"
+      "sha256": "8ebe1009deb0942f58a8d9ec9a849d7bd574eefee66776fd092f343a11665943"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/es.json",
-      "sha256": "64ea8f67c2194f4df4490f7bebeeb01127c2e377be26aa167d31883b20c67a0e"
+      "sha256": "27365d89f8067d9e7437fd8176a11d5f37bbcde988603ec61d7a974eb02c651e"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/fr.json",
-      "sha256": "c90758de6cd18c9d8539aec20d6b013e112ee6e1a6ab5080ae2daf1da274f689"
+      "sha256": "508e94bae5fb2f93adc0eab921c54580acf14e8cda833f2cda41b06865482109"
     },
     {
       "path": "docs/content/topics/complete-csharp-examples/it.json",
-      "sha256": "1e200af3880949d19e8d036c1eae7c43e979912a35cd9dc80ed9447126bd703e"
+      "sha256": "3b3f4336d24808659a0904a3adb6f12cfe2a0ed5a9832108699917c2aa2bc8be"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/ar.json",
-      "sha256": "dfc9af643cb5e9cef0064be8d331913b8545aeba29e9429a3e973b52272b4bf0"
+      "sha256": "aea69bc3a9a160befb7fc52a94213c53b49ba81dc770b7765c210559becc6134"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/de.json",
-      "sha256": "46b8f90c6c752a3583f2bb230a5e3b02019a5ba275165c42a1dc1d816a6f9e08"
+      "sha256": "6cf4b3701187d8afa647c74519d7632eb14333f275d2041c31c81418e76b1247"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/en.json",
-      "sha256": "2497698b19913fd5d0a010b59f59cbca6550e0e527d6b4b73ae16b31f2472d7f"
+      "sha256": "1719fadd5a10ba79a86cf499086bc5df85007dafdeb3664ec8d472a24a244baa"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/es.json",
-      "sha256": "699ac24a88c4d98bb81fd4bea7900d9c5e7ae6c3440aa1d60267517fd7542b33"
+      "sha256": "195901005674a79296262b7709d3f02e6716e55fe6f079ed92c74f0b2dddb313"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/fr.json",
-      "sha256": "5df94e88a09b762f641a03a3a7c383aec0833814c7d38d797a3eb57850c0e773"
+      "sha256": "909de057750010a08efcf16504a36ed717be66ae7942e5c73e3d93f6cc664037"
     },
     {
       "path": "docs/content/topics/data-binding-workflows/it.json",
-      "sha256": "499cb75ba3f28b6af379e6e547b5b81dca8c8aa9a717e3b4039ae3e347c13110"
+      "sha256": "8aede16a8bfc071e995f9211cf67ce44e7b4c8a3d6b88d9ec394de41e15b2431"
     },
     {
       "path": "docs/content/topics/designer-workspace/ar.json",
-      "sha256": "60981b2f4e2decc1481ca5c016681c3310fe77515d4980342331025a11fc5409"
+      "sha256": "ddacec708fba311ff05b4731ef1b7e856e6a76f7de0533bf219ef1c54c0483db"
     },
     {
       "path": "docs/content/topics/designer-workspace/de.json",
-      "sha256": "4aeb9c88df1db51fd4051e986fe4bf9ad6a97cffc4598f9d191dda92c982b046"
+      "sha256": "763f745c3c0e3401b77ca8a07da7e5d74c0f2d063248a232abe6f652ba78f784"
     },
     {
       "path": "docs/content/topics/designer-workspace/en.json",
-      "sha256": "75f3027fd8d575fa4e4f8ef360f2dcd5de25c588803fff8eabaefad8459bd449"
+      "sha256": "1e6a660741e6790016cbe3d10252dd62c8025098a0c1f35da6a5fbdd585d699a"
     },
     {
       "path": "docs/content/topics/designer-workspace/es.json",
-      "sha256": "126d8a024504ae55d4ebd77c6460f26348032242881a6f9d455d01bd1c5bff09"
+      "sha256": "4c1e46e15e0d1950cddd209f7c605fe304c244198898c78885a595fc3d83a357"
     },
     {
       "path": "docs/content/topics/designer-workspace/fr.json",
-      "sha256": "5520975f1439501973c237bdd663517b45c52825c6c6b7caecd34392dc499ebe"
+      "sha256": "2f304b07c2f0792aaaa102da999fa5b9805c1efb953d13fcb39f20b1ad243908"
     },
     {
       "path": "docs/content/topics/designer-workspace/it.json",
-      "sha256": "42d1459c1e6f4b3e06ac8da68054bd2667eee9a49b5e61f6218d93e2565a50b2"
+      "sha256": "b71c06979dcc58a79ee274cc60476fc291a4a86e04272857fcb7307b218558fb"
     },
     {
       "path": "docs/content/topics/docx-workflows/ar.json",
-      "sha256": "43cbde42c54236a3e3d5451ce0e00b54fca17bf8230faba9f532091962d70d81"
+      "sha256": "2afb6de8d98debedeecfaf9428172e0b64fc0ff9db2f81d8bbd370a084e78256"
     },
     {
       "path": "docs/content/topics/docx-workflows/de.json",
-      "sha256": "2e86c4512f444d5bc2506440586b1830fe2a10f827a30c2d66c44b588227a515"
+      "sha256": "039be94638d54ba3ed8e6ef21a53f3159ac02a596be00057b76662f15a8c48c8"
     },
     {
       "path": "docs/content/topics/docx-workflows/en.json",
-      "sha256": "0bec2d1c524df1a9e45dfea9508007880215ff8d7d28f5ab313e260dda530c22"
+      "sha256": "d5d03a5b7c8d6bf1d3db069c8a407d922129e71248f9fc2c5447e26e6ed021e9"
     },
     {
       "path": "docs/content/topics/docx-workflows/es.json",
-      "sha256": "7e8bd51d7cf40af1079720127f0ff12939f919fc7b8194491635e39f84e6a560"
+      "sha256": "0c6fb96a773c08a1c94bd51144b794967a373454e68371caec702bcbcaf8980a"
     },
     {
       "path": "docs/content/topics/docx-workflows/fr.json",
-      "sha256": "e7e7be50ab8a341be789feba7be32271ce8d15e76960e568772bcfc1a7cc5dcc"
+      "sha256": "ed64e36395161dff8e811023aaaebf3c0b4f51d61eae34fc4e3cc68f8245f6f5"
     },
     {
       "path": "docs/content/topics/docx-workflows/it.json",
-      "sha256": "b6f99f1909882146a9e020608cd962437fba02f114b3c19be33c4d3bd7499628"
+      "sha256": "0b7bec4dfe027709e56f284c98494a139a4170c723df6137e6cb9a92e4c80238"
     },
     {
       "path": "docs/content/topics/first-pdf/ar.json",
-      "sha256": "5674ab6f700aa8e492f5ba05d5937c19235c2b70d7f01fc49f74838c4e6ea824"
+      "sha256": "d7def8bfb1a45d9110657ab715a17ad63e3f3e41597837e45cdb266baa743ca7"
     },
     {
       "path": "docs/content/topics/first-pdf/de.json",
-      "sha256": "fda400c1c5029f66057868a4d5ff845b65eebd9d5901a337225b83d22de3b20e"
+      "sha256": "dd51281fa97c3975a672fda865de7beeade0327db7e504f64e9c0ebf64bef8f0"
     },
     {
       "path": "docs/content/topics/first-pdf/en.json",
-      "sha256": "daa20ef78f726530fd7f80ccf1ddc7d26c558cb90dd855b613d3bdf2ab848999"
+      "sha256": "070801cb1b3e7e412e0d29ceac10713d1000187eb9d1e5e76d046142d54e7559"
     },
     {
       "path": "docs/content/topics/first-pdf/es.json",
-      "sha256": "40f86caa983c246cc0990eb130de93a3d02741c45387b72c49e7418124417c5f"
+      "sha256": "18de21c711f5857755cf8f573a4b32fc184487c15cff509cc9db4662872d8ee6"
     },
     {
       "path": "docs/content/topics/first-pdf/fr.json",
-      "sha256": "36f4661f4beff523d6cb616890f2be5764c36f87774104b8169fff4bb5d0ac5b"
+      "sha256": "1d1ef2e48f08ebeec5fbd299497ccc6aa2399d5326013acc3191cb730a1a6941"
     },
     {
       "path": "docs/content/topics/first-pdf/it.json",
-      "sha256": "742a110de96c16797d6b3a24d927b8590c632ef05d647112f0ecbd1235026c7e"
+      "sha256": "686b2b818fdfdacc0fc9b85d11247ee1a309a65486927179a65b72b716d03019"
     },
     {
       "path": "docs/content/topics/formats-account-rights/ar.json",
-      "sha256": "9aee121c5a1a2a1e0a9fc171f9745555baf1da11de7487fafbb70f4ffff270f8"
+      "sha256": "117d2db3e7d7e0a187e555e4c3508998266c49a2aa18fc9a730c6c6049a5afe2"
     },
     {
       "path": "docs/content/topics/formats-account-rights/de.json",
-      "sha256": "150298972cc3f0f1592c2ac57a4b5a407f00afd123d21b6ee6e6d4f67687f5de"
+      "sha256": "8d3d12ce93a7bf30375d38191ef346b494bf107248e48eca7d35d0e8dba61922"
     },
     {
       "path": "docs/content/topics/formats-account-rights/en.json",
-      "sha256": "535f4c462cd98bd6c09be84e09d7dd2119496396ad18e71461e1a90e07b32514"
+      "sha256": "2b0906e370ba9c829f5239bfc093fe89178953b63a7846ff6683956c07700075"
     },
     {
       "path": "docs/content/topics/formats-account-rights/es.json",
-      "sha256": "b972066722ea209e2b45c45bd6016afde6634012abecee45cd26b03dba635993"
+      "sha256": "3ce81a9788e5e39ca0d10401366be9126054e3b90c5554aeb720977a24de579b"
     },
     {
       "path": "docs/content/topics/formats-account-rights/fr.json",
-      "sha256": "0c4d288aa1a13e7bff7487d6f0f767849bf7bb24677a46643d9dc53da0fddc9f"
+      "sha256": "d20daa9c40f2af330867bce5c5184d405ddedbb5abb5e7b0d5a74471c330d894"
     },
     {
       "path": "docs/content/topics/formats-account-rights/it.json",
-      "sha256": "5ff1ba57db61bf2156d3cf9e32207ca8c49d497b2cc804728d7b0c24935356da"
+      "sha256": "bca60bc8f37ec728894dbcda5364ae5e89bdf7db45b0440c6f6513973d23b580"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/ar.json",
-      "sha256": "8be0af125814076147dac42fecf28c72f78577879cd743d080eaaf3996160d2f"
+      "sha256": "3ccad0d177aaa4167d160fc2c50a4970cf8b89e54f78ca5adcd03f0d0702ffff"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/de.json",
-      "sha256": "d2722d45003ecf676b856b3b8aa73c15382538e9b50ecf339a57611da6c6b68c"
+      "sha256": "b1055b0be429f1743d0697423640ce83a63f3b15da48d6474a01fc5f964b68f8"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/en.json",
-      "sha256": "3afa62bdbc3b4507e343aeb45881252eba4f2a4a425bdb13f8298690035cc66c"
+      "sha256": "dfa44b1caaafdc53f6ee13b12939e4b17d9fc36efea3100ccf2da0fbb55ed3f2"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/es.json",
-      "sha256": "2676f43a07b6858d732d599f5cd64b36bf818873e8d3bd0dfdf4df83dd5d7188"
+      "sha256": "0945eef4d1f0535f30563d3a12cebe4bbaf036eec7036cc0f24d4d6988114a9e"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/fr.json",
-      "sha256": "a277bc031bca0cd57c2b76f24edf93ed798d6b5a60b5d1d4cc055b2ca10b8e8c"
+      "sha256": "d01bf136dc069e6a6508abf8b915461c9ec10a0ee10695e56e9c8ffc2168b680"
     },
     {
       "path": "docs/content/topics/migration-approval-and-workflows/it.json",
-      "sha256": "8568804d776fcccf91adb6e17c318138745ec69ef3b5fb8f9995576df95e638f"
+      "sha256": "21a1271062b7b39b86f3219bb04db28b7e089b9874abe1f76fa324d78d612e99"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/ar.json",
-      "sha256": "d597a0a20f58627f6bc24beebf62c848bf1c4a1d0b88aa7ae8352880900c1f5a"
+      "sha256": "78dcb7c977ac2afbe4c1b2df2527f2e3c81f653365750c235f51085be2a55b38"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/de.json",
-      "sha256": "cda75cf116f6a60059715c952858eac0b8ac1eb8d637648051bc945ea0fbc72c"
+      "sha256": "d35f4e4c87aa0fc4392d8eb4862b1b13a36061a51c34019f5123604ebcb6d388"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/en.json",
-      "sha256": "58f2b80d6924f7610e4144d91d0f1d54ce5afe0f4f0ab27423ea78f431ffbccc"
+      "sha256": "08b981f5b6bb7987f674e2c147d03d5af0f95942af2b139a38a6553237932d04"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/es.json",
-      "sha256": "f0353d8d402f059f7de20b795b8448357ca24ad953881abbf8e84ecc496957f2"
+      "sha256": "acbbbaeebee12a313b547434508767a783a1ddebeb3fe190498459c2ece205d5"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/fr.json",
-      "sha256": "f708c95aff7e6fbd620638ccbbeec8a245b65200299c33d2296e7575877c9a2c"
+      "sha256": "e3c49b1407df9cc55fef9ecd57e61ba9e237a55cae4e9e6234286789ec600b46"
     },
     {
       "path": "docs/content/topics/orientation-and-licenses/it.json",
-      "sha256": "f44ff83c594d031c22c06ad00e3e0e5d77590301a0560e5988dd28e9884f3935"
+      "sha256": "87b404f0540a82fce73e89229807258477f465bb57f95ba5323a2e28831a505c"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/ar.json",
-      "sha256": "98ad5d62b1176caf70f08fe27fc78a6f66d9b9b63ea4be9b496bb69180af051a"
+      "sha256": "08b121952b1688c163fc878497ae586e2cc2a8571c7287a4814e6fe7f6da63fa"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/de.json",
-      "sha256": "ac93fbd66d5f5478fe1f507d53534da92151c363cbdcc12db2b162548668995c"
+      "sha256": "faae4b80c3d8b1e406386c18b07272e39d11ab37d96ab42f22b1c0093ba10825"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/en.json",
-      "sha256": "d98406f4e68c889d23cee247051dd062e65092bb61443f1f2d25ace4e44abfbc"
+      "sha256": "10b77c2df25aa5110a452fd633fcc04f0b95e5f789b3ca33d2a0f01f193e3e22"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/es.json",
-      "sha256": "11dc6b6bb2f693f9ed4d632664ce594e1a15fec2c8db56a6140ab0f8ad1e2ce9"
+      "sha256": "5cb9477a581cdcdfbe8d29758a016996ee2aebadf62742622cbc221adc398ccf"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/fr.json",
-      "sha256": "ae77e558ebf17ac9cca19106572c67ba68a4f94d0b82e25f657856d58de3fdbf"
+      "sha256": "09328879c08237077804ab49704748a2dc1f9eef3c5afbf58c3a2613189466a9"
     },
     {
       "path": "docs/content/topics/saving-versions-and-pdf-workflows/it.json",
-      "sha256": "b0608127ee61ef46673cd2c69c5496a139b341d7122f10b5302b4951e55d602a"
+      "sha256": "d040415714d5d7610386f3225e3f7b5e3727d3c769dc63c138c2ea1ca7492dcc"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/ar.json",
-      "sha256": "cfb0225b4b3f79912e0480a25ee3dab271497be17bd4f6d78854dd5e446fc7b7"
+      "sha256": "5c2cd7a84d060d15ac2c25ed9daab1f8fc1c33d1c5458e361037f90f09679f05"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/de.json",
-      "sha256": "7bf2e10718208ca017f34a49df7592fc00c64496821803456e106ad408b169d0"
+      "sha256": "af518e880e01c361c6b704a883dec3e46551da7b00b0a863cea072690e8ba578"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/en.json",
-      "sha256": "38bc821c1d7cacd782ad7cf27ae36007bcf04fba6933fe9ad4c3e07d89d35f54"
+      "sha256": "6b4d7d4883e06d639f2be6de0c9703d72e82dd52d0e8a2a3daa6a6f56685108a"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/es.json",
-      "sha256": "5871d87bb341dcd334dbac6d9ca11a7b2dd19fdda190696a677412599eebfb99"
+      "sha256": "b12a4b1d313c9040099f4aa5461c56ca7bc4f5e0e177b1e50cc41b1ce6d07af7"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/fr.json",
-      "sha256": "c04fd1751eae45aa758137b4de1246306dbc893eb8520c29ba3de45a07ae5ed6"
+      "sha256": "d6299f0ba290ba705d6e7ec3e0d1ef798f3bf16a5241a8b9a96d6897f2343d40"
     },
     {
       "path": "docs/content/topics/spreadsheet-workflows/it.json",
-      "sha256": "7355b95be98bddf6b78d13b848ebdbcefbc348f4bd2a1e97268f5ae0dc11c3ae"
+      "sha256": "741c6200ef5f9b638921ac9abf25f3c764eb4ae8a83e6d32d8f27fd4a310dea4"
     },
     {
       "path": "docs/csharp-cookbook.md",
@@ -506,55 +506,55 @@
     },
     {
       "path": "pvad-designer/src/locales/ar/docs.json",
-      "sha256": "02d4f309f73b1a69bf92b5763153f14f0ea12f5a18485355abc122ce02c2fb44"
+      "sha256": "7c33ccd0ac7427a9bb71738e00641b3210c80751316079f38909bd509e8611e8"
     },
     {
       "path": "pvad-designer/src/locales/ar/editor.json",
-      "sha256": "d79a276e26e9345898f776b18139cc632c62b10f08088a1e5c080389e32dd489"
+      "sha256": "fbd633170824e5e7be0a10d1a03e4777049e6459f140ea6684383cd95558a2a1"
     },
     {
       "path": "pvad-designer/src/locales/de/docs.json",
-      "sha256": "1fe7f763e10a6564c171cf0dc0bf569ade4a0279af16b579c39129a1da0ead8d"
+      "sha256": "662ae95330ed30f0f70a40f50535fd0eb01b2f68c632ad5f42fc6cda1e39b71d"
     },
     {
       "path": "pvad-designer/src/locales/de/editor.json",
-      "sha256": "8d53e22d3ab20641c26ff6352f42fd7ec02fef2b2bfea2a493d1d0e11c7ccdc7"
+      "sha256": "b34308e852924c48eeab136ab3b8702ed6a9cdcc051e5195a86849c3c7835383"
     },
     {
       "path": "pvad-designer/src/locales/en/docs.json",
-      "sha256": "7a4efd1b8e6535329b3277939930dd491fc32b6a7c062499cbfbac4e0d7715d1"
+      "sha256": "1f41f5bf63f8b6ab37e0b5043fa282c50083489ad1eb4c9b4bd4d830335bc833"
     },
     {
       "path": "pvad-designer/src/locales/en/editor.json",
-      "sha256": "a2b9b53696898e62689e3c22d2ac48a8e7305ae57a15b697d7911a4b775d72e6"
+      "sha256": "32dfbbcd69c9fcef93bd046daf3fe11dd2c11702a9e07674f551fc05269f8921"
     },
     {
       "path": "pvad-designer/src/locales/es/docs.json",
-      "sha256": "c14bc50e6812caf1d98c72046ce196d399064fb11ac089f5b7464b5bb06ae0f9"
+      "sha256": "7b8aae2203ec60bcef23b2d03b0f0de6146acb2087a6e8433b3d124b4b487233"
     },
     {
       "path": "pvad-designer/src/locales/es/editor.json",
-      "sha256": "5156d01777b4593fa6d80d02327e047479b0f11b691334e6583445fdda4b29ea"
+      "sha256": "e02d06b8c48a76256b09a2f1cd5514b7bc70a7a2400ccb95cbaa2c573ad08653"
     },
     {
       "path": "pvad-designer/src/locales/fr/docs.json",
-      "sha256": "a7f5dce528bd4ec2c0831cb806b2e3e8b3ad028d042eff759893379cb067f481"
+      "sha256": "03047d31ab69cdcb28359181e3934e19ffcb7ac61bed6980a9f47c36fee6c8b5"
     },
     {
       "path": "pvad-designer/src/locales/fr/editor.json",
-      "sha256": "044ab331f5144f795af317c4817a0682a0e7fa6ee7bb242379cf69f9ddd7da56"
+      "sha256": "7f666ccdced0fc2fcce3772dce5128608463ccb2b63403c2a6e40419de6fb15f"
     },
     {
       "path": "pvad-designer/src/locales/it/docs.json",
-      "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
+      "sha256": "f18842a62f372d21f2b1b8b264738f98d26ca646e82115358449213e398dc20d"
     },
     {
       "path": "pvad-designer/src/locales/it/editor.json",
-      "sha256": "8525d71b8945b54c017fb13b778201afcf768f4830220021a8bcb04cedd377ae"
+      "sha256": "a84c35cb11405caaa959903e8406388da582661c9eecf70ff7c4718d6f5da091"
     },
     {
       "path": "tools/documentation/inventory-current.mjs",
-      "sha256": "43164a70cc4ecf8f49343ce6623bf40f6b655a4ae79e82ad938bd773ae379b99"
+      "sha256": "c4f4966f2cfe1b0231d0f3932c5651a072d593d3c05a2daee065670b7e517097"
     },
     {
       "path": "websites/PVAD.Demo/public/examples/booking-receipt/input.json",
@@ -1074,7 +1074,11 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "92e71e32131c932d921a233fdf3cc83b5a786392085d5c943cf2e35145b442e7"
+      "sha256": "20f5804757a742488fcc90f096dccd6177d846f3f445e58f10835195bc448ee6"
+    },
+    {
+      "path": "websites/shared/demoRoutes.js",
+      "sha256": "eed98313bd26735ea04c6c5911f8055cb228888044e86aa6de75c8cc2aafb851"
     },
     {
       "path": "websites/shared/siteLinks.js",
@@ -1492,7 +1496,7 @@
                 "target": "editor-overview--guide-1",
                 "title": "Ebenen auswählen und ordnen",
                 "bodyCharacters": 233,
-                "instructionCount": 6
+                "instructionCount": 7
               },
               {
                 "target": "editor-overview--guide-2",
@@ -1516,7 +1520,7 @@
                 "target": "editor-overview--guide-1",
                 "title": "Select and order layers",
                 "bodyCharacters": 175,
-                "instructionCount": 6
+                "instructionCount": 7
               },
               {
                 "target": "editor-overview--guide-2",
@@ -1540,7 +1544,7 @@
                 "target": "editor-overview--guide-1",
                 "title": "Sélectionner et ordonner les calques",
                 "bodyCharacters": 205,
-                "instructionCount": 6
+                "instructionCount": 7
               },
               {
                 "target": "editor-overview--guide-2",
@@ -1564,7 +1568,7 @@
                 "target": "editor-overview--guide-1",
                 "title": "Seleccionar y ordenar capas",
                 "bodyCharacters": 206,
-                "instructionCount": 6
+                "instructionCount": 7
               },
               {
                 "target": "editor-overview--guide-2",
@@ -1588,7 +1592,7 @@
                 "target": "editor-overview--guide-1",
                 "title": "Selezionare e ordinare i livelli",
                 "bodyCharacters": 220,
-                "instructionCount": 6
+                "instructionCount": 7
               },
               {
                 "target": "editor-overview--guide-2",
@@ -1612,7 +1616,7 @@
                 "target": "editor-overview--guide-1",
                 "title": "تحديد الطبقات وترتيبها",
                 "bodyCharacters": 162,
-                "instructionCount": 6
+                "instructionCount": 7
               },
               {
                 "target": "editor-overview--guide-2",
@@ -1668,7 +1672,7 @@
               {
                 "target": "elements--guide-2",
                 "title": "Eigenschaften bearbeiten",
-                "bodyCharacters": 176,
+                "bodyCharacters": 488,
                 "instructionCount": 0
               },
               {
@@ -1692,7 +1696,7 @@
               {
                 "target": "elements--guide-2",
                 "title": "Edit properties",
-                "bodyCharacters": 172,
+                "bodyCharacters": 465,
                 "instructionCount": 0
               },
               {
@@ -1716,7 +1720,7 @@
               {
                 "target": "elements--guide-2",
                 "title": "Modifier les propriétés",
-                "bodyCharacters": 166,
+                "bodyCharacters": 515,
                 "instructionCount": 0
               },
               {
@@ -1740,7 +1744,7 @@
               {
                 "target": "elements--guide-2",
                 "title": "Editar propiedades",
-                "bodyCharacters": 161,
+                "bodyCharacters": 481,
                 "instructionCount": 0
               },
               {
@@ -1764,7 +1768,7 @@
               {
                 "target": "elements--guide-2",
                 "title": "Modificare le proprietà",
-                "bodyCharacters": 164,
+                "bodyCharacters": 502,
                 "instructionCount": 0
               },
               {
@@ -1788,7 +1792,7 @@
               {
                 "target": "elements--guide-2",
                 "title": "تعديل الخصائص",
-                "bodyCharacters": 126,
+                "bodyCharacters": 364,
                 "instructionCount": 0
               },
               {
@@ -2056,7 +2060,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Entwurf speichern und Konflikte lösen",
                 "bodyCharacters": 188,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2080,7 +2084,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Save drafts and resolve conflicts",
                 "bodyCharacters": 157,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2104,7 +2108,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Enregistrer et résoudre les conflits",
                 "bodyCharacters": 190,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2128,7 +2132,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Guardar borradores y resolver conflictos",
                 "bodyCharacters": 177,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2152,7 +2156,7 @@
                 "target": "document-ops--guide-1",
                 "title": "Salvare bozze e risolvere conflitti",
                 "bodyCharacters": 168,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -2176,7 +2180,7 @@
                 "target": "document-ops--guide-1",
                 "title": "حفظ المسودات وحل التعارضات",
                 "bodyCharacters": 131,
-                "instructionCount": 4
+                "instructionCount": 5
               },
               {
                 "target": "document-ops--guide-2",
@@ -6411,12 +6415,12 @@
       "quick-start-example"
     ],
     "instructionsPerLocale": {
-      "de": 59,
-      "en": 59,
-      "fr": 59,
-      "es": 59,
-      "it": 59,
-      "ar": 59
+      "de": 61,
+      "en": 61,
+      "fr": 61,
+      "es": 61,
+      "it": 61,
+      "ar": 61
     }
   },
   "publicDocumentation": {
@@ -6425,7 +6429,7 @@
       "editorSections": [
         {
           "key": "Designer",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6441,7 +6445,7 @@
         },
         {
           "key": "Project Files",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6457,7 +6461,7 @@
         },
         {
           "key": "Templates",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6473,7 +6477,7 @@
         },
         {
           "key": "Page Layout",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6489,7 +6493,7 @@
         },
         {
           "key": "Elements",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6505,7 +6509,7 @@
         },
         {
           "key": "Element Library",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6521,7 +6525,7 @@
         },
         {
           "key": "Localization",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6537,7 +6541,7 @@
         },
         {
           "key": "Data Binding",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6553,7 +6557,7 @@
         },
         {
           "key": "PDF Viewer",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6569,7 +6573,7 @@
         },
         {
           "key": "PDF Trust",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6585,7 +6589,7 @@
         },
         {
           "key": "PDF/A compliance",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6601,7 +6605,7 @@
         },
         {
           "key": "PDF/UA accessibility",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6617,7 +6621,7 @@
         },
         {
           "key": "Spreadsheet",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6633,7 +6637,7 @@
         },
         {
           "key": "Importer",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6649,7 +6653,7 @@
         },
         {
           "key": "Export",
-          "sourceLine": 20,
+          "sourceLine": 21,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6667,7 +6671,7 @@
       "editorDocs": [
         {
           "key": "Designer",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6687,7 +6691,7 @@
         },
         {
           "key": "Project Files",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6730,7 +6734,7 @@
         },
         {
           "key": "PDF/A compliance",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6766,7 +6770,7 @@
         },
         {
           "key": "PDF/UA accessibility",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6802,7 +6806,7 @@
         },
         {
           "key": "Templates",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6822,7 +6826,7 @@
         },
         {
           "key": "Page Layout",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6859,7 +6863,7 @@
         },
         {
           "key": "Elements",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -6879,7 +6883,7 @@
         },
         {
           "key": "Element Library",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6899,7 +6903,7 @@
         },
         {
           "key": "Localization",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6935,7 +6939,7 @@
         },
         {
           "key": "Data Binding",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -6971,7 +6975,7 @@
         },
         {
           "key": "PDF Viewer",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7049,7 +7053,7 @@
         },
         {
           "key": "PDF Trust",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -7107,7 +7111,7 @@
         },
         {
           "key": "Electronic invoicing",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7185,7 +7189,7 @@
         },
         {
           "key": "Spreadsheet",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7205,7 +7209,7 @@
         },
         {
           "key": "Importer",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7241,7 +7245,7 @@
         },
         {
           "key": "Export",
-          "sourceLine": 98,
+          "sourceLine": 99,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -7263,7 +7267,7 @@
       "designerWorkflowSteps": [
         {
           "key": "Create or open a template",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7280,7 +7284,7 @@
         },
         {
           "key": "Add elements",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7297,7 +7301,7 @@
         },
         {
           "key": "Position and resize",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7314,7 +7318,7 @@
         },
         {
           "key": "Edit properties",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7331,7 +7335,7 @@
         },
         {
           "key": "Preview output",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7348,7 +7352,7 @@
         },
         {
           "key": "Export or hand off",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7365,7 +7369,7 @@
         },
         {
           "key": "Open migrated report output",
-          "sourceLine": 970,
+          "sourceLine": 977,
           "status": null,
           "type": null,
           "category": null,
@@ -7384,7 +7388,7 @@
       "designerPanelReference": [
         {
           "key": "row-1",
-          "sourceLine": 1015,
+          "sourceLine": 1022,
           "status": null,
           "type": null,
           "category": null,
@@ -7399,7 +7403,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1015,
+          "sourceLine": 1022,
           "status": null,
           "type": null,
           "category": null,
@@ -7414,7 +7418,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1015,
+          "sourceLine": 1022,
           "status": null,
           "type": null,
           "category": null,
@@ -7429,7 +7433,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1015,
+          "sourceLine": 1022,
           "status": null,
           "type": null,
           "category": null,
@@ -7444,7 +7448,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1015,
+          "sourceLine": 1022,
           "status": null,
           "type": null,
           "category": null,
@@ -7459,7 +7463,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1015,
+          "sourceLine": 1022,
           "status": null,
           "type": null,
           "category": null,
@@ -7476,7 +7480,7 @@
       "elementLibraryGroups": [
         {
           "key": "row-1",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7491,7 +7495,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7506,7 +7510,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7521,7 +7525,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7536,7 +7540,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7551,7 +7555,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7566,7 +7570,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7581,7 +7585,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 1024,
+          "sourceLine": 1031,
           "status": null,
           "type": null,
           "category": null,
@@ -7598,7 +7602,7 @@
       "contentLibraryReference": [
         {
           "key": "row-1",
-          "sourceLine": 1035,
+          "sourceLine": 1042,
           "status": null,
           "type": null,
           "category": null,
@@ -7613,7 +7617,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1035,
+          "sourceLine": 1042,
           "status": null,
           "type": null,
           "category": null,
@@ -7628,7 +7632,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1035,
+          "sourceLine": 1042,
           "status": null,
           "type": null,
           "category": null,
@@ -7643,7 +7647,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1035,
+          "sourceLine": 1042,
           "status": null,
           "type": null,
           "category": null,
@@ -7658,7 +7662,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1035,
+          "sourceLine": 1042,
           "status": null,
           "type": null,
           "category": null,
@@ -7673,7 +7677,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1035,
+          "sourceLine": 1042,
           "status": null,
           "type": null,
           "category": null,
@@ -7690,7 +7694,7 @@
       "commonElementAttributes": [
         {
           "key": "row-1",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7706,7 +7710,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7722,7 +7726,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7738,7 +7742,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7754,7 +7758,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7770,7 +7774,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7786,7 +7790,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7802,7 +7806,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7818,7 +7822,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7834,7 +7838,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7850,7 +7854,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7866,7 +7870,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7882,7 +7886,7 @@
         },
         {
           "key": "row-13",
-          "sourceLine": 1044,
+          "sourceLine": 1051,
           "status": null,
           "type": null,
           "category": null,
@@ -7900,7 +7904,7 @@
       "commonStyleAttributes": [
         {
           "key": "row-1",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -7916,7 +7920,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -7932,7 +7936,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -7948,7 +7952,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -7964,7 +7968,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -7980,7 +7984,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -7996,7 +8000,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8012,7 +8016,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8028,7 +8032,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8044,7 +8048,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8060,7 +8064,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8076,7 +8080,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8092,7 +8096,7 @@
         },
         {
           "key": "row-13",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8108,7 +8112,7 @@
         },
         {
           "key": "row-14",
-          "sourceLine": 1057,
+          "sourceLine": 1064,
           "status": null,
           "type": null,
           "category": null,
@@ -8126,7 +8130,7 @@
       "elementReferenceDocs": [
         {
           "key": "Text Block",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "text",
           "category": "Text Elements",
@@ -8150,7 +8154,7 @@
         },
         {
           "key": "Rich Text",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "richtext",
           "category": "Text Elements",
@@ -8174,7 +8178,7 @@
         },
         {
           "key": "Image",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "image",
           "category": "Visual Elements",
@@ -8198,7 +8202,7 @@
         },
         {
           "key": "Table",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "table",
           "category": "Tables and Charts",
@@ -8222,7 +8226,7 @@
         },
         {
           "key": "Chart",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "chart",
           "category": "Visual Elements",
@@ -8246,7 +8250,7 @@
         },
         {
           "key": "Line and Shapes",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "line",
           "category": "Shapes & Layout",
@@ -8270,7 +8274,7 @@
         },
         {
           "key": "Form Fields",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "field",
           "category": "Form Elements",
@@ -8294,7 +8298,7 @@
         },
         {
           "key": "Date",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "date",
           "category": "Text Elements",
@@ -8318,7 +8322,7 @@
         },
         {
           "key": "Page Number",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "pagenumber",
           "category": "Text Elements",
@@ -8342,7 +8346,7 @@
         },
         {
           "key": "Number",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "number",
           "category": "Text Elements",
@@ -8366,7 +8370,7 @@
         },
         {
           "key": "Table of Contents",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "toc",
           "category": "Text Elements",
@@ -8390,7 +8394,7 @@
         },
         {
           "key": "Text Area",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "textarea",
           "category": "Form Elements",
@@ -8414,7 +8418,7 @@
         },
         {
           "key": "Checkbox",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "checkbox",
           "category": "Form Elements",
@@ -8438,7 +8442,7 @@
         },
         {
           "key": "Radio Group",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "radio",
           "category": "Form Elements",
@@ -8462,7 +8466,7 @@
         },
         {
           "key": "Dropdown",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "dropdown",
           "category": "Form Elements",
@@ -8486,7 +8490,7 @@
         },
         {
           "key": "Option List",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "optionlist",
           "category": "Form Elements",
@@ -8510,7 +8514,7 @@
         },
         {
           "key": "Button",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "button",
           "category": "Form Elements",
@@ -8534,7 +8538,7 @@
         },
         {
           "key": "Signature",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "signature",
           "category": "Form Elements",
@@ -8558,7 +8562,7 @@
         },
         {
           "key": "QR Code",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "qrcode",
           "category": "Visual Elements",
@@ -8582,7 +8586,7 @@
         },
         {
           "key": "Barcode",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "barcode",
           "category": "Visual Elements",
@@ -8606,7 +8610,7 @@
         },
         {
           "key": "Shape",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "shape",
           "category": "Shapes & Layout",
@@ -8630,7 +8634,7 @@
         },
         {
           "key": "Rectangle",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "rect",
           "category": "Shapes & Layout",
@@ -8654,7 +8658,7 @@
         },
         {
           "key": "Circle",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "circle",
           "category": "Shapes & Layout",
@@ -8678,7 +8682,7 @@
         },
         {
           "key": "Arrow",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "arrow",
           "category": "Shapes & Layout",
@@ -8702,7 +8706,7 @@
         },
         {
           "key": "Drawing",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "draw",
           "category": "Shapes & Layout",
@@ -8726,7 +8730,7 @@
         },
         {
           "key": "Subsection",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "subsection",
           "category": "Shapes & Layout",
@@ -8750,7 +8754,7 @@
         },
         {
           "key": "Area",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "area",
           "category": "Shapes & Layout",
@@ -8774,7 +8778,7 @@
         },
         {
           "key": "Highlight",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "highlight",
           "category": "Shapes & Layout",
@@ -8798,7 +8802,7 @@
         },
         {
           "key": "Check Mark",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "checkmark",
           "category": "Shapes & Layout",
@@ -8822,7 +8826,7 @@
         },
         {
           "key": "Watermark",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "watermark",
           "category": "Document",
@@ -8846,7 +8850,7 @@
         },
         {
           "key": "Sticky Note",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "note",
           "category": "Document",
@@ -8870,7 +8874,7 @@
         },
         {
           "key": "Link",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Ready",
           "type": "link",
           "category": "Document",
@@ -8894,7 +8898,7 @@
         },
         {
           "key": "Bookmark",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "bookmark",
           "category": "Document",
@@ -8918,7 +8922,7 @@
         },
         {
           "key": "Comment",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "comment",
           "category": "Document",
@@ -8942,7 +8946,7 @@
         },
         {
           "key": "Footnote",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "footnote",
           "category": "Document",
@@ -8966,7 +8970,7 @@
         },
         {
           "key": "Endnote",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "endnote",
           "category": "Document",
@@ -8990,7 +8994,7 @@
         },
         {
           "key": "Content Control",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "contentcontrol",
           "category": "Document",
@@ -9014,7 +9018,7 @@
         },
         {
           "key": "Page Boundary",
-          "sourceLine": 1072,
+          "sourceLine": 1079,
           "status": "Preview",
           "type": "pageboundary",
           "category": "Document",
@@ -9040,7 +9044,7 @@
       "codeSdkExamples": [
         {
           "key": "Text",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9062,7 +9066,7 @@
         },
         {
           "key": "Image",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9084,7 +9088,7 @@
         },
         {
           "key": "Table",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9106,7 +9110,7 @@
         },
         {
           "key": "Chart",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Preview",
           "type": null,
           "category": "PDF SDK",
@@ -9128,7 +9132,7 @@
         },
         {
           "key": "Barcode and QR",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9150,7 +9154,7 @@
         },
         {
           "key": "Form Field",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Preview",
           "type": null,
           "category": "PDF SDK",
@@ -9172,7 +9176,7 @@
         },
         {
           "key": "Line and Shape",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9194,7 +9198,7 @@
         },
         {
           "key": "Watermark",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Preview",
           "type": null,
           "category": "PDF SDK",
@@ -9216,7 +9220,7 @@
         },
         {
           "key": "Document Setup and Save",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9238,7 +9242,7 @@
         },
         {
           "key": "Colors Fonts and Strokes",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9260,7 +9264,7 @@
         },
         {
           "key": "Analysis and Diagnostics",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "PDF SDK",
@@ -9282,7 +9286,7 @@
         },
         {
           "key": "Page Settings and Metadata",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9304,7 +9308,7 @@
         },
         {
           "key": "Document Encryption and Protection",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9326,7 +9330,7 @@
         },
         {
           "key": "Localized Template Properties",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9348,7 +9352,7 @@
         },
         {
           "key": "RTL and LTR Text Direction",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9370,7 +9374,7 @@
         },
         {
           "key": "Bound Elements and Repeated Rows",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Template SDK",
@@ -9392,7 +9396,7 @@
         },
         {
           "key": "Workbook and Cells",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9414,7 +9418,7 @@
         },
         {
           "key": "Cell Styling and Columns",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9436,7 +9440,7 @@
         },
         {
           "key": "Formula and Layout",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9458,7 +9462,7 @@
         },
         {
           "key": "Import Export and Save",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9480,7 +9484,7 @@
         },
         {
           "key": "Validate Calculate and Sort",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9502,7 +9506,7 @@
         },
         {
           "key": "Rows Fill and Design Conversion",
-          "sourceLine": 2226,
+          "sourceLine": 2233,
           "status": "Ready",
           "type": null,
           "category": "Spreadsheet SDK",
@@ -9526,7 +9530,7 @@
       "pdfSdkSubgroups": [
         {
           "key": "PDF Generator",
-          "sourceLine": 3059,
+          "sourceLine": 3066,
           "status": null,
           "type": null,
           "category": null,
@@ -9551,7 +9555,7 @@
         },
         {
           "key": "PDF Page Content",
-          "sourceLine": 3059,
+          "sourceLine": 3066,
           "status": null,
           "type": null,
           "category": null,
@@ -9624,7 +9628,7 @@
         },
         {
           "key": "PDF Styling",
-          "sourceLine": 3059,
+          "sourceLine": 3066,
           "status": null,
           "type": null,
           "category": null,
@@ -9657,7 +9661,7 @@
         },
         {
           "key": "PDF Analysis / Diagnostics",
-          "sourceLine": 3059,
+          "sourceLine": 3066,
           "status": null,
           "type": null,
           "category": null,
@@ -9684,7 +9688,7 @@
       "spreadsheetSdkSubgroups": [
         {
           "key": "Workbook and Sheet Authoring",
-          "sourceLine": 3081,
+          "sourceLine": 3088,
           "status": null,
           "type": null,
           "category": null,
@@ -9709,7 +9713,7 @@
         },
         {
           "key": "Cells Styles and Columns",
-          "sourceLine": 3081,
+          "sourceLine": 3088,
           "status": null,
           "type": null,
           "category": null,
@@ -9734,7 +9738,7 @@
         },
         {
           "key": "Formulas Layout and Ranges",
-          "sourceLine": 3081,
+          "sourceLine": 3088,
           "status": null,
           "type": null,
           "category": null,
@@ -9759,7 +9763,7 @@
         },
         {
           "key": "Import Export and File IO",
-          "sourceLine": 3081,
+          "sourceLine": 3088,
           "status": null,
           "type": null,
           "category": null,
@@ -9784,7 +9788,7 @@
         },
         {
           "key": "Operations Validation and Calculation",
-          "sourceLine": 3081,
+          "sourceLine": 3088,
           "status": null,
           "type": null,
           "category": null,
@@ -9809,7 +9813,7 @@
         },
         {
           "key": "Data and Design Conversion",
-          "sourceLine": 3081,
+          "sourceLine": 3088,
           "status": null,
           "type": null,
           "category": null,
@@ -9836,7 +9840,7 @@
       "templateSdkSubgroups": [
         {
           "key": "Data Binding and Localization",
-          "sourceLine": 3111,
+          "sourceLine": 3118,
           "status": null,
           "type": null,
           "category": null,
@@ -9895,7 +9899,7 @@
       "codeSdkGroups": [
         {
           "key": "PDF SDK",
-          "sourceLine": 3121,
+          "sourceLine": 3128,
           "status": null,
           "type": null,
           "category": null,
@@ -10001,7 +10005,7 @@
         },
         {
           "key": "Spreadsheet SDK",
-          "sourceLine": 3121,
+          "sourceLine": 3128,
           "status": null,
           "type": null,
           "category": null,
@@ -10067,7 +10071,7 @@
         },
         {
           "key": "Template SDK",
-          "sourceLine": 3121,
+          "sourceLine": 3128,
           "status": null,
           "type": null,
           "category": null,
@@ -10127,7 +10131,7 @@
       "exportSdkDocs": [
         {
           "key": "Word / Export",
-          "sourceLine": 3142,
+          "sourceLine": 3149,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10167,7 +10171,7 @@
         },
         {
           "key": "Converter / Exporter",
-          "sourceLine": 3142,
+          "sourceLine": 3149,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10209,7 +10213,7 @@
       "migrationGuides": [
         {
           "key": "PDF Code Migration",
-          "sourceLine": 3239,
+          "sourceLine": 3246,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -10225,7 +10229,7 @@
         },
         {
           "key": "Nutrient Viewer to Designer Migration",
-          "sourceLine": 3239,
+          "sourceLine": 3246,
           "status": "Beta",
           "type": null,
           "category": null,
@@ -10241,7 +10245,7 @@
         },
         {
           "key": "Report Designer Migration",
-          "sourceLine": 3239,
+          "sourceLine": 3246,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10257,7 +10261,7 @@
         },
         {
           "key": "Spreadsheet Code Migration",
-          "sourceLine": 3239,
+          "sourceLine": 3246,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -10273,7 +10277,7 @@
         },
         {
           "key": "Provider Taxonomy",
-          "sourceLine": 3239,
+          "sourceLine": 3246,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10289,7 +10293,7 @@
         },
         {
           "key": "Migration Diagnostics",
-          "sourceLine": 3239,
+          "sourceLine": 3246,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -10307,7 +10311,7 @@
       "migrationWorkflowSteps": [
         {
           "key": "row-1",
-          "sourceLine": 3272,
+          "sourceLine": 3279,
           "status": null,
           "type": null,
           "category": null,
@@ -10322,7 +10326,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3272,
+          "sourceLine": 3279,
           "status": null,
           "type": null,
           "category": null,
@@ -10337,7 +10341,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3272,
+          "sourceLine": 3279,
           "status": null,
           "type": null,
           "category": null,
@@ -10352,7 +10356,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3272,
+          "sourceLine": 3279,
           "status": null,
           "type": null,
           "category": null,
@@ -10367,7 +10371,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3272,
+          "sourceLine": 3279,
           "status": null,
           "type": null,
           "category": null,
@@ -10382,7 +10386,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3272,
+          "sourceLine": 3279,
           "status": null,
           "type": null,
           "category": null,
@@ -10399,7 +10403,7 @@
       "pdfCodeMigrationProviders": [
         {
           "key": "row-1",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10416,7 +10420,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10433,7 +10437,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10450,7 +10454,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10467,7 +10471,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10484,7 +10488,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10501,7 +10505,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10518,7 +10522,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10535,7 +10539,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10552,7 +10556,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10569,7 +10573,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10586,7 +10590,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10603,7 +10607,7 @@
         },
         {
           "key": "row-13",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10620,7 +10624,7 @@
         },
         {
           "key": "row-14",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10637,7 +10641,7 @@
         },
         {
           "key": "row-15",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10654,7 +10658,7 @@
         },
         {
           "key": "row-16",
-          "sourceLine": 3281,
+          "sourceLine": 3288,
           "status": null,
           "type": null,
           "category": null,
@@ -10673,7 +10677,7 @@
       "reportDesignerProviders": [
         {
           "key": "row-1",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10690,7 +10694,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10707,7 +10711,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10724,7 +10728,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10741,7 +10745,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10758,7 +10762,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10775,7 +10779,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10792,7 +10796,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3300,
+          "sourceLine": 3307,
           "status": null,
           "type": null,
           "category": null,
@@ -10811,7 +10815,7 @@
       "spreadsheetCodeMigrationProviders": [
         {
           "key": "row-1",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10828,7 +10832,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10845,7 +10849,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10862,7 +10866,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10879,7 +10883,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10896,7 +10900,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10913,7 +10917,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10930,7 +10934,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3311,
+          "sourceLine": 3318,
           "status": null,
           "type": null,
           "category": null,
@@ -10949,7 +10953,7 @@
       "taxonomyRows": [
         {
           "key": "row-1",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -10965,7 +10969,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -10981,7 +10985,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -10997,7 +11001,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -11013,7 +11017,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -11029,7 +11033,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -11045,7 +11049,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3322,
+          "sourceLine": 3329,
           "status": null,
           "type": null,
           "category": null,
@@ -11063,7 +11067,7 @@
       "migrationApiRows": [
         {
           "key": "row-1",
-          "sourceLine": 3332,
+          "sourceLine": 3339,
           "status": null,
           "type": null,
           "category": null,
@@ -11079,7 +11083,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3332,
+          "sourceLine": 3339,
           "status": null,
           "type": null,
           "category": null,
@@ -11095,7 +11099,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3332,
+          "sourceLine": 3339,
           "status": null,
           "type": null,
           "category": null,
@@ -11111,7 +11115,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3332,
+          "sourceLine": 3339,
           "status": null,
           "type": null,
           "category": null,
@@ -11127,7 +11131,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3332,
+          "sourceLine": 3339,
           "status": null,
           "type": null,
           "category": null,
@@ -11145,7 +11149,7 @@
       "nutrientViewerConfigurationMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11161,7 +11165,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11177,7 +11181,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11193,7 +11197,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11209,7 +11213,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11225,7 +11229,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11241,7 +11245,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11257,7 +11261,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11273,7 +11277,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 3340,
+          "sourceLine": 3347,
           "status": null,
           "type": null,
           "category": null,
@@ -11291,7 +11295,7 @@
       "nutrientCodeMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11307,7 +11311,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11323,7 +11327,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11339,7 +11343,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11355,7 +11359,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11371,7 +11375,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11387,7 +11391,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11403,7 +11407,7 @@
         },
         {
           "key": "row-8",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11419,7 +11423,7 @@
         },
         {
           "key": "row-9",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11435,7 +11439,7 @@
         },
         {
           "key": "row-10",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11451,7 +11455,7 @@
         },
         {
           "key": "row-11",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11467,7 +11471,7 @@
         },
         {
           "key": "row-12",
-          "sourceLine": 3352,
+          "sourceLine": 3359,
           "status": null,
           "type": null,
           "category": null,
@@ -11485,7 +11489,7 @@
       "nutrientAnnotationMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11501,7 +11505,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11517,7 +11521,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11533,7 +11537,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11549,7 +11553,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11565,7 +11569,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11581,7 +11585,7 @@
         },
         {
           "key": "row-7",
-          "sourceLine": 3367,
+          "sourceLine": 3374,
           "status": null,
           "type": null,
           "category": null,
@@ -11599,7 +11603,7 @@
       "nutrientFormMappings": [
         {
           "key": "row-1",
-          "sourceLine": 3377,
+          "sourceLine": 3384,
           "status": null,
           "type": null,
           "category": null,
@@ -11615,7 +11619,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3377,
+          "sourceLine": 3384,
           "status": null,
           "type": null,
           "category": null,
@@ -11631,7 +11635,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3377,
+          "sourceLine": 3384,
           "status": null,
           "type": null,
           "category": null,
@@ -11647,7 +11651,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3377,
+          "sourceLine": 3384,
           "status": null,
           "type": null,
           "category": null,
@@ -11663,7 +11667,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3377,
+          "sourceLine": 3384,
           "status": null,
           "type": null,
           "category": null,
@@ -11679,7 +11683,7 @@
         },
         {
           "key": "row-6",
-          "sourceLine": 3377,
+          "sourceLine": 3384,
           "status": null,
           "type": null,
           "category": null,
@@ -11697,7 +11701,7 @@
       "nutrientDiagnosticRows": [
         {
           "key": "row-1",
-          "sourceLine": 3386,
+          "sourceLine": 3393,
           "status": null,
           "type": null,
           "category": null,
@@ -11712,7 +11716,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3386,
+          "sourceLine": 3393,
           "status": null,
           "type": null,
           "category": null,
@@ -11727,7 +11731,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3386,
+          "sourceLine": 3393,
           "status": null,
           "type": null,
           "category": null,
@@ -11742,7 +11746,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3386,
+          "sourceLine": 3393,
           "status": null,
           "type": null,
           "category": null,
@@ -11757,7 +11761,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3386,
+          "sourceLine": 3393,
           "status": null,
           "type": null,
           "category": null,
@@ -11774,7 +11778,7 @@
       "diagnosticRows": [
         {
           "key": "row-1",
-          "sourceLine": 3394,
+          "sourceLine": 3401,
           "status": null,
           "type": null,
           "category": null,
@@ -11789,7 +11793,7 @@
         },
         {
           "key": "row-2",
-          "sourceLine": 3394,
+          "sourceLine": 3401,
           "status": null,
           "type": null,
           "category": null,
@@ -11804,7 +11808,7 @@
         },
         {
           "key": "row-3",
-          "sourceLine": 3394,
+          "sourceLine": 3401,
           "status": null,
           "type": null,
           "category": null,
@@ -11819,7 +11823,7 @@
         },
         {
           "key": "row-4",
-          "sourceLine": 3394,
+          "sourceLine": 3401,
           "status": null,
           "type": null,
           "category": null,
@@ -11834,7 +11838,7 @@
         },
         {
           "key": "row-5",
-          "sourceLine": 3394,
+          "sourceLine": 3401,
           "status": null,
           "type": null,
           "category": null,
@@ -11851,7 +11855,7 @@
       "cookbook": [
         {
           "key": "PDF generation",
-          "sourceLine": 3402,
+          "sourceLine": 3409,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -11869,7 +11873,7 @@
         },
         {
           "key": "Edit PDF",
-          "sourceLine": 3402,
+          "sourceLine": 3409,
           "status": "Planned",
           "type": null,
           "category": null,
@@ -11887,7 +11891,7 @@
         },
         {
           "key": "Forms",
-          "sourceLine": 3402,
+          "sourceLine": 3409,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -11905,7 +11909,7 @@
         },
         {
           "key": "Annotations",
-          "sourceLine": 3402,
+          "sourceLine": 3409,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -11923,7 +11927,7 @@
         },
         {
           "key": "Reports",
-          "sourceLine": 3402,
+          "sourceLine": 3409,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -11941,7 +11945,7 @@
         },
         {
           "key": "Import/export",
-          "sourceLine": 3402,
+          "sourceLine": 3409,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -11961,7 +11965,7 @@
       "trackGuides": [
         {
           "key": "editor",
-          "sourceLine": 3447,
+          "sourceLine": 3454,
           "status": null,
           "type": null,
           "category": null,
@@ -11978,7 +11982,7 @@
         },
         {
           "key": "code",
-          "sourceLine": 3447,
+          "sourceLine": 3454,
           "status": null,
           "type": null,
           "category": null,
@@ -11995,7 +11999,7 @@
         },
         {
           "key": "migration",
-          "sourceLine": 3447,
+          "sourceLine": 3454,
           "status": null,
           "type": null,
           "category": null,
@@ -12014,7 +12018,7 @@
       "docEntryPoints": [
         {
           "key": "Use the Editor",
-          "sourceLine": 3478,
+          "sourceLine": 3486,
           "status": null,
           "type": null,
           "category": null,
@@ -12031,7 +12035,7 @@
         },
         {
           "key": "Integrate with Code",
-          "sourceLine": 3478,
+          "sourceLine": 3486,
           "status": null,
           "type": null,
           "category": null,
@@ -12048,7 +12052,7 @@
         },
         {
           "key": "Migrate to PVADE",
-          "sourceLine": 3478,
+          "sourceLine": 3486,
           "status": null,
           "type": null,
           "category": null,
@@ -12065,7 +12069,7 @@
         },
         {
           "key": "Explore APIs",
-          "sourceLine": 3478,
+          "sourceLine": 3486,
           "status": null,
           "type": null,
           "category": null,
@@ -12084,7 +12088,7 @@
       "demoExamples": [
         {
           "key": "Invoice / Booking Receipt",
-          "sourceLine": 3505,
+          "sourceLine": 3513,
           "status": null,
           "type": null,
           "category": null,
@@ -12103,7 +12107,7 @@
         },
         {
           "key": "Master-detail report",
-          "sourceLine": 3505,
+          "sourceLine": 3513,
           "status": null,
           "type": null,
           "category": null,
@@ -12122,7 +12126,7 @@
         },
         {
           "key": "Chart report",
-          "sourceLine": 3505,
+          "sourceLine": 3513,
           "status": null,
           "type": null,
           "category": null,
@@ -12141,7 +12145,7 @@
         },
         {
           "key": "PDF viewer annotations/forms",
-          "sourceLine": 3505,
+          "sourceLine": 3513,
           "status": null,
           "type": null,
           "category": null,
@@ -12160,7 +12164,7 @@
         },
         {
           "key": "Spreadsheet import/export",
-          "sourceLine": 3505,
+          "sourceLine": 3513,
           "status": null,
           "type": null,
           "category": null,
@@ -12179,7 +12183,7 @@
         },
         {
           "key": "Provider migration examples",
-          "sourceLine": 3505,
+          "sourceLine": 3513,
           "status": null,
           "type": null,
           "category": null,
@@ -12200,7 +12204,7 @@
       "quickstarts": [
         {
           "key": "Editor Quickstart",
-          "sourceLine": 3556,
+          "sourceLine": 3564,
           "status": null,
           "type": null,
           "category": null,
@@ -12217,7 +12221,7 @@
         },
         {
           "key": "Code Quickstart",
-          "sourceLine": 3556,
+          "sourceLine": 3564,
           "status": null,
           "type": null,
           "category": null,
@@ -12234,7 +12238,7 @@
         },
         {
           "key": "Migration Quickstart",
-          "sourceLine": 3556,
+          "sourceLine": 3564,
           "status": null,
           "type": null,
           "category": null,
@@ -12253,7 +12257,7 @@
       "referenceLinks": [
         {
           "key": "DocFX API Reference",
-          "sourceLine": 3577,
+          "sourceLine": 3585,
           "status": "Planned",
           "type": null,
           "category": null,
@@ -12270,7 +12274,7 @@
         },
         {
           "key": "OpenAPI Schema",
-          "sourceLine": 3577,
+          "sourceLine": 3585,
           "status": "Ready",
           "type": null,
           "category": null,
@@ -12287,7 +12291,7 @@
         },
         {
           "key": "C# Cookbook",
-          "sourceLine": 3577,
+          "sourceLine": 3585,
           "status": "Preview",
           "type": null,
           "category": null,
@@ -12306,7 +12310,7 @@
       "checklistLinks": [
         {
           "key": "PVAD.Web-Design-System",
-          "sourceLine": 3598,
+          "sourceLine": 3606,
           "status": null,
           "type": null,
           "category": null,
@@ -12318,7 +12322,7 @@
         },
         {
           "key": "PVAD.Company",
-          "sourceLine": 3598,
+          "sourceLine": 3606,
           "status": null,
           "type": null,
           "category": null,
@@ -12330,7 +12334,7 @@
         },
         {
           "key": "PVAD.Documentation",
-          "sourceLine": 3598,
+          "sourceLine": 3606,
           "status": null,
           "type": null,
           "category": null,
@@ -12342,7 +12346,7 @@
         },
         {
           "key": "PVAD.Demo",
-          "sourceLine": 3598,
+          "sourceLine": 3606,
           "status": null,
           "type": null,
           "category": null,
@@ -12354,7 +12358,7 @@
         },
         {
           "key": "Migration-Namespace-Taxonomy",
-          "sourceLine": 3598,
+          "sourceLine": 3606,
           "status": null,
           "type": null,
           "category": null,
@@ -12366,7 +12370,7 @@
         },
         {
           "key": "PvadPdf-Provider-Feature-Gaps",
-          "sourceLine": 3598,
+          "sourceLine": 3606,
           "status": null,
           "type": null,
           "category": null,
@@ -14841,7 +14845,7 @@
       },
       {
         "label": "Master-detail demo",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -14859,7 +14863,13 @@
       },
       {
         "label": "Master-detail demo",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Designer template demo",
+        "target": "${siteLinks.demo}#try/designer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -14906,6 +14916,12 @@
         "check": "local-anchor-inventory"
       },
       {
+        "label": "PDF/A demo",
+        "target": "${siteLinks.demo}#try/pdfa",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
         "label": "PDF Viewer trust workflow",
         "target": "#pdf-viewer-details",
         "configuredSite": null,
@@ -14942,8 +14958,8 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Booking receipt demo",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "label": "Invoice demo",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -14991,7 +15007,7 @@
       },
       {
         "label": "Chart report demo",
-        "target": "${siteLinks.demo}#demo/chart-report",
+        "target": "${siteLinks.demo}#try/report?d=chart&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15069,7 +15085,7 @@
       },
       {
         "label": "Viewer demo",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15152,6 +15168,18 @@
         "check": "link-recorded-no-network-check"
       },
       {
+        "label": "Redaction demo",
+        "target": "${siteLinks.demo}#try/redact",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Signature demo",
+        "target": "${siteLinks.demo}#try/sign",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
         "label": "Electronic invoicing guide",
         "target": "../../docs/guides/PVAD.EInvoicing.md",
         "configuredSite": null,
@@ -15176,6 +15204,12 @@
         "check": "link-recorded-no-network-check"
       },
       {
+        "label": "E-invoice demo",
+        "target": "${siteLinks.demo}#try/einvoice",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
         "label": "Spreadsheet product page",
         "target": "${siteLinks.company}products/spreadsheet",
         "configuredSite": "company",
@@ -15183,7 +15217,7 @@
       },
       {
         "label": "Spreadsheet demo",
-        "target": "${siteLinks.demo}#demo/spreadsheet-import-export",
+        "target": "${siteLinks.demo}#try/spreadsheet",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15200,16 +15234,22 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Importer demo",
-        "target": "${siteLinks.demo}#demo/file-importer-flow",
-        "configuredSite": "demo",
-        "check": "link-recorded-no-network-check"
-      },
-      {
         "label": "PVAD.Importer",
         "target": "#api-reference",
         "configuredSite": null,
         "check": "local-anchor-inventory"
+      },
+      {
+        "label": "Convert to PDF demo",
+        "target": "${siteLinks.demo}#try/convert",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "PDF import demo",
+        "target": "${siteLinks.demo}#try/import",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
       },
       {
         "label": "Demo examples",
@@ -15266,8 +15306,8 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Booking receipt demo",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "label": "Invoice demo",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15440,8 +15480,14 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "Provider migration demo",
-        "target": "${siteLinks.demo}#demo/provider-migration-examples",
+        "label": "Code migration demo",
+        "target": "${siteLinks.demo}#try/migrate-code",
+        "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Report migration demo",
+        "target": "${siteLinks.demo}#try/migrate-report",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15519,7 +15565,7 @@
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15531,31 +15577,31 @@
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open related resource",
-        "target": "${siteLinks.demo}#demo/file-importer-flow",
-        "configuredSite": "demo",
+        "target": "${siteLinks.company}products/importer",
+        "configuredSite": "company",
         "check": "link-recorded-no-network-check"
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/booking-receipt",
+        "target": "${siteLinks.demo}#try/invoice",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15585,7 +15631,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/master-detail-report",
+        "target": "${siteLinks.demo}#try/report?d=grouped&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15615,7 +15661,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/chart-report",
+        "target": "${siteLinks.demo}#try/report?d=chart&s=short",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15645,7 +15691,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/pdf-viewer-annotations-forms",
+        "target": "${siteLinks.demo}#try/viewer",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15675,7 +15721,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/spreadsheet-import-export",
+        "target": "${siteLinks.demo}#try/spreadsheet",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },
@@ -15705,7 +15751,7 @@
       },
       {
         "label": "Open demo",
-        "target": "${siteLinks.demo}#demo/provider-migration-examples",
+        "target": "${siteLinks.demo}#try/migrate-code",
         "configuredSite": "demo",
         "check": "link-recorded-no-network-check"
       },

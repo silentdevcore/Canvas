@@ -7,6 +7,7 @@ import {
   bindSiteHeader, icon, platformTools, renderCrumbs, renderSiteFooter, renderSiteHeader, renderTrialCallout, syncOnWideScreens,
 } from '../../shared/siteChrome.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
+import { demoRoute } from '../../shared/demoRoutes.js';
 import { consumeSignedInSignal } from '../../shared/signedInSignal.js';
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
 import { bindStatusPage, renderStatusPage } from '../../shared/statusPages.ts';
@@ -656,7 +657,7 @@ function renderExamplesSection() {
                 <p>${item.text}</p>
                 <p class="co-example__status">${item.status === 'Ready' ? 'Ready to try' : 'Preview'}</p>
                 <div class="co-example__links">
-                  <a href="${siteLinks.demo}#demo/${item.route}">Open demo ${icon('arrow', 14)}</a>
+                  <a href="${siteLinks.demo}${demoRoute(item.route)}">Open demo ${icon('arrow', 14)}</a>
                   <a href="${siteLinks.documentation}#${item.docs}">Read docs</a>
                 </div>
               </div>
@@ -730,7 +731,7 @@ function renderProductsPage() {
                 : product.fit).map((point) => `<li>${icon('check', 16)}<span>${point}</span></li>`).join('')}</ul>
               <div class="co-product-big__links">
                 <a class="co-button co-button--primary co-button--small" href="${productHref(product.slug)}">Explore ${product.brand}</a>
-                <a class="co-more" href="${siteLinks.demo}#demo/${product.demo}">Open demo ${icon('arrow', 14)}</a>
+                <a class="co-more" href="${siteLinks.demo}${demoRoute(product.demo)}">Open demo ${icon('arrow', 14)}</a>
                 <a class="co-more" href="${docsHref(product)}">Read docs</a>
               </div>
             </div>
@@ -787,7 +788,7 @@ function renderProductDetailPage(product) {
           <p class="co-lede">${product.detail}</p>
           <div class="co-actions">
             <a class="co-button co-button--primary" href="${appendCampaignParams(`${siteLinks.account}register`)}">Start free trial</a>
-            ${product.demo ? `<a class="co-button co-button--outline" href="${siteLinks.demo}#demo/${product.demo}">${icon('play', 14)} Open demo</a>` : ''}
+            ${product.demo ? `<a class="co-button co-button--outline" href="${siteLinks.demo}${demoRoute(product.demo)}">${icon('play', 14)} Open demo</a>` : ''}
             <a class="co-button co-button--outline" href="${docsHref(product)}">Read docs</a>
           </div>
         </div>
@@ -833,7 +834,7 @@ function renderProductDetailPage(product) {
             <h2>${product.demoTitle}</h2>
             <p>${product.demoText}</p>
             <div class="co-actions">
-              <a class="co-button co-button--primary" href="${siteLinks.demo}#demo/${product.demo}">Open demo</a>
+              <a class="co-button co-button--primary" href="${siteLinks.demo}${demoRoute(product.demo)}">Open demo</a>
               <a class="co-button co-button--outline" href="${docsHref(product)}">Read the guide</a>
             </div>
           </div>

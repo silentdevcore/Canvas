@@ -1,0 +1,9 @@
+{
+  "source": "project-brief.docx",
+  "pages": 1,
+  "elements": 8,
+  "elementTypes": {
+    "table": 1,
+    "text": 7
+  }
+}

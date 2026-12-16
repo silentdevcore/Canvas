@@ -61,3 +61,17 @@ it('stores one guide edit as one undo step and gives page copies independent gui
   useEditorStore.getState().undo(); useEditorStore.getState().undo();
   expect(useEditorStore.getState().currentTemplate!.pages[0].guides).toBeUndefined();
 });
+
+it.each([0, 1, 2])('inserts a page kit at boundary %i as one undoable operation', index => {
+  const state = useEditorStore.getState();
+  useEditorStore.setState({ currentTemplate: { ...state.currentTemplate!, pages: [...state.currentTemplate!.pages, { id: 'last', elements: [] }] } });
+  useEditorStore.getState().insertPagesAfterCurrent([{ id: 'kit-a', elements: [] }, { id: 'kit-b', elements: [] }], index);
+  const ids = useEditorStore.getState().currentTemplate!.pages.map(page => page.id);
+  expect(ids.slice(index, index + 2)).toEqual(['kit-a', 'kit-b']);
+  expect(useEditorStore.getState().currentPageIndex).toBe(index);
+  expect(useEditorStore.getState().undoStack).toHaveLength(1);
+  useEditorStore.getState().undo();
+  expect(useEditorStore.getState().currentTemplate!.pages.map(page => page.id)).toEqual(['page', 'last']);
+  useEditorStore.getState().redo();
+  expect(useEditorStore.getState().currentTemplate!.pages.map(page => page.id)).toEqual(ids);
+});

@@ -45,6 +45,10 @@ public sealed class PdfTextElement : PdfGraphicsElement
     public bool UsesToUnicodeMap { get; set; }
     public bool IsSubsetFont { get; set; }
     public double FontSize { get; set; }
+    /// <summary>Text state that positions the glyphs (Tc, Tw, Tz as a factor); kept so a rewrite reproduces them.</summary>
+    public double CharacterSpacing { get; set; }
+    public double WordSpacing { get; set; }
+    public double HorizontalScaling { get; set; } = 1;
     public PdfColor FillColor { get; set; }
     public PdfColor StrokeColor { get; set; }
     public IReadOnlyList<PdfTextGlyph> Glyphs { get; set; } = [];

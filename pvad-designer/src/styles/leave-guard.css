@@ -1,0 +1,18 @@
+/* Unsaved changes when leaving a document. */
+.leave-guard {
+  width: min(460px, calc(100vw - 32px)); padding: 20px;
+  border: 1px solid #e7e5e4; border-radius: 14px; background: #fff; color: #1c1917;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 30%); font-size: 14px; line-height: 1.5;
+}
+.leave-guard::backdrop { background: rgb(0 0 0 / 40%); }
+.leave-guard h2 { margin: 0 0 8px; font-size: 18px; }
+.leave-guard p { margin: 0 0 12px; color: #44403c; }
+.leave-guard-error { padding: 8px 10px; border-radius: 10px; background: #fee2e2; color: #7f1d1d; }
+.leave-guard-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.leave-guard-actions button {
+  min-height: 36px; padding: 0 14px; border: 1px solid #d6d3d1; border-radius: 9px; background: #fff; color: #1c1917;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.leave-guard-actions button:disabled { cursor: default; opacity: 0.6; }
+.leave-guard-actions .is-primary { border-color: #1e3a5f; background: #1e3a5f; color: #fff; }
+.leave-guard-actions .is-danger { color: #991b1b; }

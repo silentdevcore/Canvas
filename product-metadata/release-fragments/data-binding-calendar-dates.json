@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "data-binding-calendar-dates",
+  "impact": "patch",
+  "components": [
+    "designer"
+  ],
+  "category": "fixed",
+  "summary": "Dates without a time (for example 2026-03-14) now show the same day in the Designer preview in every time zone, as in the exported document.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

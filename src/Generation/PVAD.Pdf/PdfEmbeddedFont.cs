@@ -107,17 +107,96 @@ public sealed class PdfEmbeddedFont
                 var positions = buffer.GlyphPositions;
                 var boundaries = infos.Select(info => (int)info.Cluster).Append(runText.Length).Distinct().Order().ToArray();
                 var clusterEnds = boundaries.Zip(boundaries.Skip(1)).ToDictionary(pair => pair.First, pair => pair.Second);
+                var texts = GlyphTexts(infos, positions, runText, clusterEnds, levels[run.Start].IsRtl());
                 result.AddRange(infos.Select((info, index) =>
                 {
-                    var start = (int)info.Cluster;
                     var position = positions[index];
                     return new ShapedGlyph((ushort)info.Codepoint, position.XAdvance, position.XOffset,
-                        position.YOffset, runText[start..clusterEnds[start]]);
+                        position.YOffset, texts[index]);
                 }));
             }
         }
         return result;
     }
+
+    /// <summary>
+    /// Text for each glyph's ToUnicode entry, so that extractors that reorder right-to-left glyphs (pdf.js, Poppler,
+    /// PDFKit) all return the logical text. A vowel mark keeps its nominal glyph and maps to itself; the base glyph
+    /// gets the remaining letters. A right-to-left glyph that stands for several letters (lam-alef) maps to the one
+    /// Arabic presentation form with the same compatibility decomposition, because readers reverse a multi-letter
+    /// entry either letter by letter or glyph by glyph and only a single character survives both.
+    /// </summary>
+    private string[] GlyphTexts(HarfBuzzSharp.GlyphInfo[] infos, HarfBuzzSharp.GlyphPosition[] positions, string runText,
+        IReadOnlyDictionary<int, int> clusterEnds, bool rightToLeft)
+    {
+        var texts = new string[infos.Length];
+        foreach (var cluster in Enumerable.Range(0, infos.Length).GroupBy(index => (int)infos[index].Cluster))
+        {
+            var text = runText[cluster.Key..clusterEnds[cluster.Key]];
+            var glyphs = cluster.ToList();
+            if (glyphs.Count == 1)
+            {
+                texts[glyphs[0]] = rightToLeft ? SingleCharacterForm(text) : text;
+                continue;
+            }
+            var unassigned = new List<int>(glyphs);
+            var rest = new StringBuilder();
+            foreach (var codePoint in CodePoints(text))
+            {
+                var character = char.ConvertFromUtf32(codePoint);
+                var match = IsMark(codePoint)
+                    ? unassigned.FirstOrDefault(index => infos[index].Codepoint == GetGlyphId(codePoint), -1) : -1;
+                if (match >= 0)
+                {
+                    texts[match] = character;
+                    unassigned.Remove(match);
+                }
+                else
+                {
+                    rest.Append(character);
+                }
+            }
+            var baseText = rest.ToString();
+            if (unassigned.Count == 0)
+            {
+                // Every glyph was a mark; keep the leftover letters on the widest glyph so no text is lost.
+                var widest = glyphs.MaxBy(index => positions[index].XAdvance);
+                texts[widest] += baseText;
+                continue;
+            }
+            var baseGlyph = unassigned.MaxBy(index => positions[index].XAdvance);
+            foreach (var index in unassigned) texts[index] = string.Empty;
+            texts[baseGlyph] = rightToLeft ? SingleCharacterForm(baseText) : baseText;
+        }
+        return texts;
+    }
+
+    private static IEnumerable<int> CodePoints(string text)
+    {
+        for (var index = 0; index < text.Length; index += char.IsSurrogatePair(text, index) ? 2 : 1)
+            yield return char.ConvertToUtf32(text, index);
+    }
+
+    private static bool IsMark(int codePoint) => CharUnicodeInfo.GetUnicodeCategory(codePoint) is
+        UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark;
+
+    internal static string SingleCharacterForm(string text) =>
+        CodePoints(text).Skip(1).Any() && PresentationForms.Value.TryGetValue(text, out var form) ? form : text;
+
+    // Arabic Presentation Forms-A/-B whose compatibility decomposition has several characters (ligatures such as
+    // U+FEFB lam-alef). The first form per decomposition is the isolated one.
+    private static readonly Lazy<IReadOnlyDictionary<string, string>> PresentationForms = new(() =>
+    {
+        var forms = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var codePoint in Enumerable.Range(0xFB50, 0xFE00 - 0xFB50).Concat(Enumerable.Range(0xFE70, 0xFF00 - 0xFE70)))
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(codePoint) == UnicodeCategory.OtherNotAssigned) continue;
+            var form = char.ConvertFromUtf32(codePoint);
+            var decomposed = form.Normalize(NormalizationForm.FormKC);
+            if (decomposed.Length > 1) forms.TryAdd(decomposed, form);
+        }
+        return forms;
+    });
 
     internal HarfBuzzSharp.Blob CreateShapingBlob()
     {

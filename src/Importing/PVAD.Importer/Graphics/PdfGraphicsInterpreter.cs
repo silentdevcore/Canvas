@@ -345,6 +345,9 @@ public sealed class PdfGraphicsInterpreter
         AddElement(groups, elements, new PdfTextElement(command.Sequence, composed, command, text)
         {
             FontSize = state.FontSize,
+            CharacterSpacing = state.CharacterSpacing,
+            WordSpacing = state.WordSpacing,
+            HorizontalScaling = state.HorizontalScaling,
             FontResourceName = state.CurrentFontResourceName,
             FontName = baseFontName,
             Bold = state.CurrentFont?.Bold ?? IsBold(baseFontName),

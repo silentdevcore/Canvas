@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "create-pdf-workspace-ui-controls",
+  "impact": "patch",
+  "components": [
+    "designer",
+    "documentation"
+  ],
+  "category": "improved",
+  "summary": "Create PDF adds layer context actions, sidebar insertion positions for dragged page templates and compact per-column table width and alignment controls.",
+  "breaking": false,
+  "documentation": []
+}

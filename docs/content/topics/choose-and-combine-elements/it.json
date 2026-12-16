@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/it/docs.json",
     "pointer": "/articles/elements",
-    "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
+    "sha256": "f18842a62f372d21f2b1b8b264738f98d26ca646e82115358449213e398dc20d"
   },
   "handbook": {
     "summary": "Scegli gli elementi secondo lo scopo e verifica proprietà e formati supportati.",
@@ -17,7 +17,7 @@
       },
       {
         "title": "Modificare le proprietà",
-        "body": "Posizione e dimensioni regolano la collocazione. Contenuto, stile e collegamenti dati completano l’elemento. I nomi tecnici type, style e binding restano invariati."
+        "body": "Posizione e dimensioni regolano la collocazione. Contenuto, stile e collegamenti dati completano l’elemento. I nomi tecnici type, style e binding restano invariati.\nPer una tabella, imposta larghezza e allineamento di ogni colonna sulla stessa riga; una larghezza vuota usa il dimensionamento automatico. Trascina un modello di pagina da Contenuti a una posizione di inserimento nella barra laterale per aggiungere le sue pagine prima, tra o dopo quelle esistenti. Annulla rimuove l’intero inserimento."
       },
       {
         "title": "Verificare l’output",

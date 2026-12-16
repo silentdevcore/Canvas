@@ -201,4 +201,68 @@ public sealed class DataBindingLanguageTests
         design.PageSettings!.CustomProperties!.Add(new CustomDocumentPropertyDto { Name = "totals", Value = """{"net":100,"vat":19}""" });
         Assert.Equal("100 + 19", Content(design, "t"));
     }
+    [Fact]
+    public void SharedElementsFollowTheSameDataRulesAsPageElementsOnEveryPage()
+    {
+        var footer = Text("footer", "{{product.name}} / {{product.price | currency:EUR}}");
+        var fallback = Text("fallback", "{{unknown.field}}");
+        fallback.FallbackText = "-";
+        var design = Design("en", Text("body", "{{product.name}}"));
+        design.Pages.Add(new PageDto { Id = "p2", Elements = [Text("body2", "{{subject}}")] });
+        design.SharedElements = [footer, fallback];
+
+        var pages = DesignLayoutPlanner.BuildPages(design);
+
+        Assert.Equal(2, pages.Count);
+        foreach (var page in pages)
+        {
+            Assert.Equal("Consulting / €1,284.50", page.Elements.Single(element => element.Id == "footer").Content);
+            Assert.Equal("-", page.Elements.Single(element => element.Id == "fallback").Content);
+        }
+        // Each page gets its own copy and the caller's design is not changed.
+        Assert.NotSame(pages[0].Elements.Single(e => e.Id == "footer"), pages[1].Elements.Single(e => e.Id == "footer"));
+        Assert.Equal("{{product.name}} / {{product.price | currency:EUR}}", design.SharedElements[0].Content);
+        Assert.Equal(DesignLayoutPlanner.ValidateData(design).Where(issue => issue.ElementId == "fallback").Select(issue => issue.Kind), ["missing"]);
+    }
+
+    [Fact]
+    public void SharedTablesRepeatTheirRowsOncePerPage()
+    {
+        var table = new ElementDto
+        {
+            Id = "lines", Type = "table", Width = 200, Height = 40, HeaderRow = true,
+            CellData = [["Item", "Qty"], ["{{label}}", "{{qty}}"]],
+            Repeat = new RepeatDto { DataPath = "items", RowTemplateMode = true },
+        };
+        var design = Design("de", Text("body", "x"));
+        design.Pages.Add(new PageDto { Id = "p2", Elements = [] });
+        design.SharedElements = [table];
+
+        var pages = DesignLayoutPlanner.BuildPages(design);
+
+        foreach (var page in pages)
+        {
+            var rows = page.Elements.Single(element => element.Id == "lines").CellData!;
+            Assert.Equal(["Item", "Lizenz", "Support"], rows.Select(row => row[0]));
+        }
+    }
+
+    [Fact]
+    public void NullPagesAndElementsArePlannedAsAnEmptyDocument()
+    {
+        var design = Design("en");
+        design.Pages = null!;
+        design.SharedElements = null!;
+        var withOverride = Text("t", "{{product.name}}");
+        withOverride.DataOverrides = new() { ["en"] = new DataOverrideDto { Content = "{{subject}}" } };
+
+        Assert.Single(DesignLayoutPlanner.BuildPages(design));
+        Assert.Empty(DesignLayoutPlanner.ValidateData(design));
+
+        design.SharedElements = [withOverride];
+        Assert.Equal("Angebot", DesignLayoutPlanner.BuildPages(design)[0].Elements.Single().Content);
+
+        design.Pages = [new PageDto { Id = "p1", Elements = null! }];
+        Assert.Equal("Angebot", DesignLayoutPlanner.BuildPages(design)[0].Elements.Single().Content);
+    }
 }

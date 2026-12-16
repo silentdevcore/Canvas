@@ -116,7 +116,7 @@
         {
           "title": "Seleccionar y ordenar capas",
           "body": "Abre Capas junto a la página. El árbol muestra el documento, los elementos compartidos, las páginas y sus elementos o grupos. Vista permite mostrar paneles ocultos o restaurar la disposición predeterminada.",
-          "instructions": "Expande la página o el grupo que necesitas. Busca por nombre para mostrar las ramas coincidentes.\nSelecciona un elemento en el árbol o en la página. La selección en la página revela sus antecesores en el árbol.\nAñade elementos a la selección con Mayús, Ctrl o Cmd en el árbol. Agrupar requiere al menos dos elementos con el mismo padre y ámbito.\nUsa Adelantar o Retrasar para cambiar la superposición. Revisa qué contenidos cubren a otros.\nArrastra una entrada del árbol a un grupo o usa Mover a y Reasignar. El movimiento permanece en la misma página o entre elementos compartidos; un grupo no puede contenerse a sí mismo.\nSoltar sobre un elemento cambia el orden en su rama padre, sin convertirlo en contenedor padre. Superponer Area, Circle, Rectangle, Image o Textbox en la página no crea relaciones de hijos."
+          "instructions": "Expande la página o el grupo que necesitas. Busca por nombre para mostrar las ramas coincidentes.\nSelecciona un elemento en el árbol o en la página. La selección en la página revela sus antecesores en el árbol.\nAñade elementos a la selección con Mayús, Ctrl o Cmd en el árbol. Agrupar requiere al menos dos elementos con el mismo padre y ámbito.\nUsa Adelantar o Retrasar para cambiar la superposición. Revisa qué contenidos cubren a otros.\nArrastra una entrada del árbol a un grupo o usa Mover a y Reasignar. El movimiento permanece en la misma página o entre elementos compartidos; un grupo no puede contenerse a sí mismo.\nSoltar sobre un elemento cambia el orden en su rama padre, sin convertirlo en contenedor padre. Superponer Area, Circle, Rectangle, Image o Textbox en la página no crea relaciones de hijos.\nEn Capas, abre las acciones de un elemento o grupo con el botón derecho o Mayús+F10. Los grupos superiores bloqueados protegen a sus hijos; duplicar sigue disponible. Escape cierra el menú y devuelve el foco al árbol."
         },
         {
           "title": "Grupos, visibilidad y bloqueo",
@@ -139,7 +139,7 @@
         },
         {
           "title": "Editar propiedades",
-          "body": "Posición y tamaño determinan la ubicación. Contenido, estilo y enlaces de datos completan el elemento. Los nombres técnicos type, style y binding no se traducen."
+          "body": "Posición y tamaño determinan la ubicación. Contenido, estilo y enlaces de datos completan el elemento. Los nombres técnicos type, style y binding no se traducen.\nEn una tabla, ajusta el ancho y la alineación de cada columna en la misma fila; un ancho vacío usa el tamaño automático. Arrastra una plantilla de página desde Contenido a una posición de inserción en la barra lateral para añadir sus páginas antes, entre o después de las existentes. Deshacer elimina toda la inserción."
         },
         {
           "title": "Revisar la salida",
@@ -189,7 +189,7 @@
         {
           "title": "Guardar borradores y resolver conflictos",
           "body": "Con el guardado automático activado, el borrador visual se guarda en tu cuenta tras unos dos segundos sin cambios. Ese estado no corresponde a un archivo de proyecto descargado.",
-          "instructions": "Comprueba el estado después de editar. Si el guardado automático está desactivado, guarda manualmente y espera la confirmación.\nUn estado sin conexión, fallido o en conflicto no confirma que el trabajo actual esté guardado en el servidor. Consérvalo con la copia local ofrecida antes de cerrar.\nUn conflicto HTTP 409 indica un borrador de servidor más reciente. Recargarlo sustituye el trabajo local: haz primero una copia o usa Guardar como nuevo.\nEl guardado automático no publica deliberadamente el documento. Guarda un proyecto PVADP si lo necesitas; exportar PDF y hacer una copia local son acciones separadas."
+          "instructions": "Comprueba el estado después de editar. Si el guardado automático está desactivado, guarda manualmente y espera la confirmación.\nUn estado sin conexión, fallido o en conflicto no confirma que el trabajo actual esté guardado en el servidor. Consérvalo con la copia local ofrecida antes de cerrar.\nUn conflicto HTTP 409 indica un borrador de servidor más reciente. Recargarlo sustituye el trabajo local: haz primero una copia o usa Guardar como nuevo.\nEl guardado automático no publica deliberadamente el documento. Guarda un proyecto PVADP si lo necesitas; exportar PDF y hacer una copia local son acciones separadas.\nSi sale de un documento con cambios sin guardar (volver a la galería, un enlace de la aplicación, el botón Atrás del navegador, cerrar sesión o cambiar de organización), elija Guardar y salir, Descartar cambios o Quedarse. Con el guardado automático, los cambios pendientes se guardan primero; si falla, el diálogo conserva el editor y sus cambios."
         },
         {
           "title": "Crear versiones y publicar",

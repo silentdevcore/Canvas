@@ -135,7 +135,17 @@ public sealed class AdminMigrationApprovalsController(
             ActionUrl = "/migrations",
             CreatedAt = now,
         });
-        await dbContext.SaveChangesAsync(cancellationToken);
+        // Status is a concurrency token: if the request was decided or withdrawn meanwhile, nothing of this decision
+        // (status, entitlement, audit, notification) is stored and the caller gets a conflict.
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Problem(statusCode: 409, title: "Request already decided",
+                detail: "The request was decided or withdrawn at the same time. Reload the list.");
+        }
 
         var organizationName = await dbContext.Organizations.AsNoTracking()
             .Where(value => value.Id == approval.OrganizationId).Select(value => value.Name)

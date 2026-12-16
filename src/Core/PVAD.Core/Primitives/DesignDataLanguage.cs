@@ -42,7 +42,7 @@ public static class DesignDataLanguage
     public static DesignExportDto ForLanguage(DesignExportDto design, string? language)
     {
         ArgumentNullException.ThrowIfNull(design);
-        var hasOverrides = design.Pages.SelectMany(page => page.Elements ?? []).Concat(design.SharedElements ?? [])
+        var hasOverrides = (design.Pages ?? []).SelectMany(page => page.Elements ?? []).Concat(design.SharedElements ?? [])
             .Any(element => element.DataOverrides is { Count: > 0 });
         var target = string.IsNullOrWhiteSpace(language) ? design.PageSettings?.TargetLanguage : language;
         var languageChanges = !string.IsNullOrWhiteSpace(target) && !string.Equals(target, design.PageSettings?.TargetLanguage, StringComparison.OrdinalIgnoreCase);
@@ -57,7 +57,7 @@ public static class DesignDataLanguage
             copy.PageSettings.TargetLanguage = target;
         }
         var effective = target ?? copy.PageSettings?.SystemLanguage;
-        foreach (var page in copy.Pages)
+        foreach (var page in copy.Pages ?? [])
             page.Elements = (page.Elements ?? []).Select(element => ApplyOverride(element, effective)).ToList();
         copy.SharedElements = (copy.SharedElements ?? []).Select(element => ApplyOverride(element, effective)).ToList();
         return copy;

@@ -1,0 +1,36 @@
+{
+  "title": "Quarterly sales report",
+  "subtitle": "Sample file – fictitious data generated for the PVADE demo",
+  "columns": [
+    "Order",
+    "Date",
+    "Region",
+    "Product",
+    "Qty",
+    "Revenue (EUR)"
+  ],
+  "regions": [
+    "North",
+    "South",
+    "East",
+    "West"
+  ],
+  "products": [
+    "Paper A4",
+    "Toner black",
+    "Desk organiser",
+    "Stapler",
+    "Notebook A5",
+    "Ballpoint pens"
+  ],
+  "seed": 2026,
+  "datasets": {
+    "orders": "All orders",
+    "grouped": "Grouped by region",
+    "chart": "Chart and summary"
+  },
+  "scopes": {
+    "short": 40,
+    "long": 400
+  }
+}

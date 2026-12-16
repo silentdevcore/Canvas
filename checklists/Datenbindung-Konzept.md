@@ -25,9 +25,16 @@ Stand: 2026-11-30 · Entwürfe im Design-Artifact: „Datenbindung: heute“, �
 
 - [ ] Übersetzbare Felder im Schema (`text@lang`); Werte je Sprache, Rückfall Zielsprache → Standardsprache
       (wie `LocalizedPropertyResolver`).
-- [ ] Bindung je Sprache als Abweichung (`dataOverrides.<sprache>`), Anzeige auch in der Leiste „Sprachen“.
-- [ ] Format folgt der Zielsprache (Datum, Zahl, Währung, Ziffern, Richtung); festes Format je Sprache als Abweichung.
-- [ ] Vorschau-Sprache schaltet Texte und Datenwerte; Prüfung je Sprache („AR: Übersetzung fehlt“).
+      Stand 2026-12-15: Werte je Sprache und Rückfall sind umgesetzt (`DesignDataLanguage.Localize`, Test
+      `TranslatedValues_FollowTheTargetLanguageAndFallBackToTheStandardLanguage`); das Schema kennt dafür `translatable`
+      statt der Schreibweise `text@lang`. Ob `text@lang` noch gebraucht wird, ist eine offene Produktentscheidung.
+- [x] Bindung je Sprache als Abweichung (`dataOverrides.<sprache>`), Anzeige auch in der Leiste „Sprachen“.
+      Nachweis 2026-12-15: `DesignDataLanguage.ApplyOverride`, Test `PerLanguageDataOverridesReplaceTheBindingForThatLanguageOnly`.
+- [x] Format folgt der Zielsprache (Datum, Zahl, Währung, Ziffern, Richtung); festes Format je Sprache als Abweichung.
+      Nachweis 2026-12-15: Test `PlaceholderFormats_UseTheCultureOfTheTargetLanguage`; Kalenderdaten zeitzonenfest (R4).
+- [x] Vorschau-Sprache schaltet Texte und Datenwerte; Prüfung je Sprache („AR: Übersetzung fehlt“).
+      Nachweis 2026-12-15: `DesignLayoutPlanner.ValidateData` (`untranslated`), Test
+      `ValidateData_ReportsMissingUntranslatedWrongTypeAndNonListSourcesForTheTargetLanguage`.
 - [ ] API: `languages` und übersetzte Werte in **einem** Payload (entschieden; kein `payloadByLanguage`).
 - [x] Entschieden: Bindung je Sprache wird jetzt mit umgesetzt (Phase 1).
 - [x] Entschieden: fehlende Übersetzung → Wert der Standardsprache, mit Warnung/Diagnose.
@@ -60,10 +67,15 @@ Stand: 2026-11-30 · Entwürfe im Design-Artifact: „Datenbindung: heute“, �
 - [x] Leiste „Sprachen“ zeigt eigene Datenbindungen je Sprache mit Zurücksetzen; Klick auf ein Element lässt „Daten“/„Sprachen“ offen.
 - [x] Texte in sechs Sprachen; Tests `dataBinding.test.ts` (7), Browserfall „Data binding: …“. Typecheck, Jest 1218/1218,
       Browserfälle bestanden.
-- [ ] Offen in Phase 1: Feld-Umbenennung/-Typ ändern in der Leiste; Import eines JSON Schema.
+- [x] Offen in Phase 1: Feld-Umbenennung/-Typ ändern in der Leiste; Import eines JSON Schema.
+      Abgleich 2026-12-15: in Phase 4 umgesetzt (siehe unten; `DataSourcePanel.tsx` `importSchema`/`onRename`/Typauswahl,
+      `renameDataField` mit Undo in `SimplePvadSurface.tsx`, `fieldsFromJsonSchema` in `utils/dataBinding.ts`).
+      Nachweis: Jest `dataBindingSchema.test.ts` 6/6 in beiden Worktrees.
 - [x] Word-, HTML- und weitere Exporter nutzen den Planer und erhalten damit Sprach-Bindung, übersetzte Werte, Formate und
       `doc.`-Dokument-Eigenschaften.
-- [ ] Offen: übersetzte Eigenschaften (`{{doc.KEY}}` aus den lokalisierten Eigenschaften) ersetzt bisher nur der PDF-Mapper.
+- [x] Übersetzte Eigenschaften (`{{doc.KEY}}` aus den lokalisierten Eigenschaften) gelten für alle Exporter.
+      Nachweis 2026-12-15: Test `TranslatedDocumentPropertiesResolveUnderDocForEveryExporter`. Gemeinsame Elemente
+      (Kopf/Fuß) durchlaufen seit R3 dieselbe Datenverarbeitung (`SharedElementsFollowTheSameDataRulesAsPageElementsOnEveryPage`).
 
 ## Phase 2 – Vorschau mit Daten (umgesetzt 2026-11-30)
 

@@ -1,0 +1,51 @@
+{
+  "source": "booking-summary.jrxml",
+  "pages": 1,
+  "elements": 5,
+  "placeholders": [
+    "{{item}}",
+    "{{amount}}"
+  ],
+  "diagnostics": [
+    {
+      "id": "CANMIGJRXML001",
+      "severity": "Info",
+      "message": "JasperReports report 'BookingSummary' detected — 3 band(s), 5 element(s) mapped."
+    },
+    {
+      "id": "CANMIGJRXML002",
+      "severity": "Info",
+      "message": "'staticText0' (staticText) → PVAD text."
+    },
+    {
+      "id": "CANMIGJRXML002",
+      "severity": "Info",
+      "message": "'staticText1' (staticText) → PVAD text."
+    },
+    {
+      "id": "CANMIGJRXML002",
+      "severity": "Info",
+      "message": "'staticText2' (staticText) → PVAD text."
+    },
+    {
+      "id": "CANMIGJRXML002",
+      "severity": "Info",
+      "message": "'textField3' (textField) → PVAD text."
+    },
+    {
+      "id": "CANMIGJRXML010",
+      "severity": "Info",
+      "message": "'textField3' bound to $F{item} → PVAD binding 'item'."
+    },
+    {
+      "id": "CANMIGJRXML002",
+      "severity": "Info",
+      "message": "'textField4' (textField) → PVAD text."
+    },
+    {
+      "id": "CANMIGJRXML010",
+      "severity": "Info",
+      "message": "'textField4' bound to $F{amount} → PVAD binding 'amount'."
+    }
+  ]
+}

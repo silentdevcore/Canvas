@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/es/docs.json",
     "pointer": "/articles/editor-overview",
-    "sha256": "c14bc50e6812caf1d98c72046ce196d399064fb11ac089f5b7464b5bb06ae0f9"
+    "sha256": "7b8aae2203ec60bcef23b2d03b0f0de6146acb2087a6e8433b3d124b4b487233"
   },
   "handbook": {
     "summary": "El espacio de trabajo reúne páginas, elementos, capas y propiedades. Muestra los paneles que necesitas.",
@@ -14,7 +14,7 @@
       {
         "title": "Seleccionar y ordenar capas",
         "body": "Abre Capas junto a la página. El árbol muestra el documento, los elementos compartidos, las páginas y sus elementos o grupos. Vista permite mostrar paneles ocultos o restaurar la disposición predeterminada.",
-        "instructions": "Expande la página o el grupo que necesitas. Busca por nombre para mostrar las ramas coincidentes.\nSelecciona un elemento en el árbol o en la página. La selección en la página revela sus antecesores en el árbol.\nAñade elementos a la selección con Mayús, Ctrl o Cmd en el árbol. Agrupar requiere al menos dos elementos con el mismo padre y ámbito.\nUsa Adelantar o Retrasar para cambiar la superposición. Revisa qué contenidos cubren a otros.\nArrastra una entrada del árbol a un grupo o usa Mover a y Reasignar. El movimiento permanece en la misma página o entre elementos compartidos; un grupo no puede contenerse a sí mismo.\nSoltar sobre un elemento cambia el orden en su rama padre, sin convertirlo en contenedor padre. Superponer Area, Circle, Rectangle, Image o Textbox en la página no crea relaciones de hijos."
+        "instructions": "Expande la página o el grupo que necesitas. Busca por nombre para mostrar las ramas coincidentes.\nSelecciona un elemento en el árbol o en la página. La selección en la página revela sus antecesores en el árbol.\nAñade elementos a la selección con Mayús, Ctrl o Cmd en el árbol. Agrupar requiere al menos dos elementos con el mismo padre y ámbito.\nUsa Adelantar o Retrasar para cambiar la superposición. Revisa qué contenidos cubren a otros.\nArrastra una entrada del árbol a un grupo o usa Mover a y Reasignar. El movimiento permanece en la misma página o entre elementos compartidos; un grupo no puede contenerse a sí mismo.\nSoltar sobre un elemento cambia el orden en su rama padre, sin convertirlo en contenedor padre. Superponer Area, Circle, Rectangle, Image o Textbox en la página no crea relaciones de hijos.\nEn Capas, abre las acciones de un elemento o grupo con el botón derecho o Mayús+F10. Los grupos superiores bloqueados protegen a sus hijos; duplicar sigue disponible. Escape cierra el menú y devuelve el foco al árbol."
       },
       {
         "title": "Grupos, visibilidad y bloqueo",

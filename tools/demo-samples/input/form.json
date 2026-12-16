@@ -1,0 +1,14 @@
+{
+  "title": "Equipment request",
+  "subtitle": "Sample file – fill in the fields in the viewer; nothing is sent anywhere.",
+  "textFields": [
+    { "name": "requester", "label": "Your name", "value": "" },
+    { "name": "department", "label": "Department", "value": "Finance" },
+    { "name": "item", "label": "Requested item", "value": "Ergonomic keyboard" },
+    { "name": "reason", "label": "Reason", "value": "" }
+  ],
+  "checkBoxes": [
+    { "name": "urgent", "label": "Urgent (needed within 5 working days)", "checked": false },
+    { "name": "approved", "label": "Budget approved by team lead", "checked": true }
+  ]
+}

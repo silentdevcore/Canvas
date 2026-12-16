@@ -1,0 +1,62 @@
+{
+  "source": "order-confirmation.itext7.cs",
+  "provider": "iText 7",
+  "target": "PVADE PDF",
+  "diagnostics": [
+    {
+      "id": "CANMIGITEXT005",
+      "severity": "Warning",
+      "message": "iText7 Table usage requires manual PVAD table migration."
+    },
+    {
+      "id": "CANMIGITEXT001",
+      "severity": "Info",
+      "message": "iText7 PdfWriter construction was folded into PVAD document.Save(...)."
+    },
+    {
+      "id": "CANMIGITEXT002",
+      "severity": "Info",
+      "message": "iText7 kernel PdfDocument construction was folded into PVAD PdfDocument."
+    },
+    {
+      "id": "CANMIGITEXT004",
+      "severity": "Info",
+      "message": "iText7 layout Document construction was migrated to PVAD PdfDocument."
+    },
+    {
+      "id": "CANMIGITEXT018",
+      "severity": "Info",
+      "message": "Paragraph.SetFontSize(N) mapped to DrawTextFromTop fontSize argument."
+    },
+    {
+      "id": "CANMIGITEXT003",
+      "severity": "Info",
+      "message": "Simple iText7 Paragraph addition was migrated to PVAD DrawTextFromTop."
+    },
+    {
+      "id": "CANMIGITEXT019",
+      "severity": "Info",
+      "message": "Consecutive iText7 paragraphs are placed one below the other with an estimated line height; check spacing, margins and page breaks."
+    },
+    {
+      "id": "CANMIGITEXT003",
+      "severity": "Info",
+      "message": "Simple iText7 Paragraph addition was migrated to PVAD DrawTextFromTop."
+    },
+    {
+      "id": "CANMIGITEXT003",
+      "severity": "Info",
+      "message": "Simple iText7 Paragraph addition was migrated to PVAD DrawTextFromTop."
+    },
+    {
+      "id": "CANMIGITEXT007",
+      "severity": "Info",
+      "message": "iText7 PdfWriter target was migrated to PVAD document.Save(...)."
+    },
+    {
+      "id": "CANMIGITEXT021",
+      "severity": "Info",
+      "message": "iText7 using declaration: document.Save(...) was placed in a finally block, like the dispose, so every exit of the block saves, also an exception."
+    }
+  ]
+}

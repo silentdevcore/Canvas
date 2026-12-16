@@ -1,0 +1,9 @@
+{
+  "id": "demo-samples-uncommitted-provenance",
+  "impact": "none",
+  "components": ["demo"],
+  "category": "improved",
+  "summary": "Demo sample manifests now state whether they were generated from uncommitted sources, so their recorded commit is not mistaken for full provenance.",
+  "breaking": false,
+  "reason": "Internal sample-generation tooling only; the published examples were regenerated with the current engine and no shipped product behavior changes."
+}

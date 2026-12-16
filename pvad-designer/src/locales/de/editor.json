@@ -991,7 +991,9 @@
       "certificateRecipientDescription": "Name des Empfängers und Auszeichnungstext.", "signatureRowDescription": "Zwei Bereiche für bestätigende Unterschriften.", "certificatePageDescription": "Eine vollständige Seite für ein Kurszertifikat.",
       "titleSlideDescription": "Seite für Präsentationstitel und Untertitel.", "contentSlideBlockDescription": "Folientitel und zentrale Punkte.", "chartSlideBlockDescription": "Folientitel und bearbeitbares Diagramm.", "slideDeckDescription": "Ein wiederverwendbarer Präsentationssatz.",
       "reportHeaderDescription": "Berichtstitel und Berichtszeitraum.", "kpiSectionDescription": "Drei gebundene Leistungskennzahlen.", "reportChartDescription": "Bearbeitbares Trenddiagramm für Berichte.", "reportPageDescription": "Eine vollständige Dashboard-Berichtsseite.", "reportKitDescription": "Seiten für KPI-, Finanz- und Projektberichte."
-    }
+    },
+    "pageInsertion": "Seitenvorlage einfügen",
+    "insertAtPage": "An Position {{number}} einfügen"
   },
   "statusBar": {
     "pageOfTotal": "Seite {{current}} von {{total}}",
@@ -2002,5 +2004,14 @@
     "enter": "Fokusmodus",
     "exit": "Fokus beenden",
     "shortcut": "Fokusmodus: Strg/Cmd + Umschalt + F. Escape beendet ihn außerhalb von Textfeldern und Menüs."
+  },
+  "leave": {
+    "title": "Ohne Speichern verlassen?",
+    "body": "Dieses Dokument hat Änderungen, die noch nicht gespeichert sind.",
+    "save": "Speichern und verlassen",
+    "saving": "Wird gespeichert …",
+    "discard": "Änderungen verwerfen",
+    "cancel": "Bleiben",
+    "notSaved": "Die Änderungen konnten nicht gespeichert werden. Sie sind weiterhin im Editor."
   }
 }

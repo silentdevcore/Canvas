@@ -21,6 +21,8 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Migrations/PDF/PVAD.Migration.Pdf.Code.IText7/PVAD.Migration.Pdf.Code.IText7.csproj" />
     <ProjectReference Include="../../src/Migrations/Common/PVAD.Migration.Abstractions/PVAD.Migration.Abstractions.csproj" />
+    <!-- Runs migrated code against the real PDF library (IText7MigrationRuntimeTests). -->
+    <ProjectReference Include="../../src/Generation/PVAD.Pdf/PVAD.Pdf.csproj" />
   </ItemGroup>
 
 </Project>

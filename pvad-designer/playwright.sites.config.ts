@@ -9,7 +9,7 @@ const env = {
   VITE_PVAD_DOCUMENTATION_URL: 'http://127.0.0.1:5296/',
 };
 export default defineConfig({
-  testDir: './e2e', testMatch: ['demo-redesign.spec.ts', 'docs-redesign.spec.ts'],
+  testDir: './e2e', testMatch: ['demo-redesign.spec.ts', 'docs-redesign.spec.ts', 'try-invoice.spec.ts', 'try-report-viewer.spec.ts', 'try-pdf-tasks.spec.ts', 'try-wave3.spec.ts'],
   timeout: 30_000, expect: { timeout: 10_000 }, workers: 1, retries: 0,
   outputDir: '../artifacts/docs-demo-redesign/browser-results',
   reporter: [['list'], ['json', { outputFile: '../artifacts/docs-demo-redesign/browser-results.json' }]],

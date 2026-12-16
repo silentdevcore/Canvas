@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/de/docs.json",
     "pointer": "/articles/document-ops",
-    "sha256": "1fe7f763e10a6564c171cf0dc0bf569ade4a0279af16b579c39129a1da0ead8d"
+    "sha256": "662ae95330ed30f0f70a40f50535fd0eb01b2f68c632ad5f42fc6cda1e39b71d"
   },
   "handbook": {
     "summary": "Bearbeite Inhalte oder wende eine Dokumentoperation an. Wähle den Vorgang passend zum Dokumentformat und deinen Rechten.",
@@ -14,7 +14,7 @@
       {
         "title": "Entwurf speichern und Konflikte lösen",
         "body": "Autosave speichert den visuellen Entwurf bei aktivierter Automatik nach etwa zwei Sekunden Bearbeitungspause im Konto. Der Speicherstatus gilt nicht für eine heruntergeladene Projektdatei.",
-        "instructions": "Prüfe den Speicherstatus nach Änderungen. Bei ausgeschalteter Automatik verwende die manuelle Speicheraktion; warte auf die bestätigte Speicherung.\nBei Offline-, Fehler- oder Konfliktstatus ist der aktuelle Stand nicht zuverlässig auf dem Server gespeichert. Bewahre ihn vor dem Schließen über die angebotene lokale Sicherung auf.\nEin Konflikt (HTTP 409) bedeutet, dass ein neuerer Serverstand existiert. Serverstand neu laden ersetzt deinen lokalen Entwurf; sichere ihn vorher oder verwende Als neu speichern für ein getrenntes Dokument.\nAutosave erstellt keine bewusste Veröffentlichung. Speichere bei Bedarf zusätzlich ein natives PVADP-Projekt; PDF-Export und lokale Sicherung sind getrennte Aktionen."
+        "instructions": "Prüfe den Speicherstatus nach Änderungen. Bei ausgeschalteter Automatik verwende die manuelle Speicheraktion; warte auf die bestätigte Speicherung.\nBei Offline-, Fehler- oder Konfliktstatus ist der aktuelle Stand nicht zuverlässig auf dem Server gespeichert. Bewahre ihn vor dem Schließen über die angebotene lokale Sicherung auf.\nEin Konflikt (HTTP 409) bedeutet, dass ein neuerer Serverstand existiert. Serverstand neu laden ersetzt deinen lokalen Entwurf; sichere ihn vorher oder verwende Als neu speichern für ein getrenntes Dokument.\nAutosave erstellt keine bewusste Veröffentlichung. Speichere bei Bedarf zusätzlich ein natives PVADP-Projekt; PDF-Export und lokale Sicherung sind getrennte Aktionen.\nVerlassen Sie ein Dokument mit ungespeicherten Änderungen (zurück zur Galerie, ein Link in der App, die Zurück-Taste des Browsers, Abmelden oder Wechsel der Organisation), wählen Sie Speichern und verlassen, Änderungen verwerfen oder Bleiben. Bei automatischem Speichern werden offene Änderungen zuerst gespeichert; schlägt das fehl, bleiben Editor und Änderungen im Dialog erhalten."
       },
       {
         "title": "Version erstellen und veröffentlichen",

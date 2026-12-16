@@ -98,3 +98,44 @@ it('keeps closed pages out of the DOM and searches all 6000 leaves in a large do
   expect(screen.getByRole('treeitem',{name:'P149-E39'})).toBeVisible();
   expect(screen.getAllByRole('treeitem')).toHaveLength(3);
 });
+
+it('opens the target leaf menu and routes an action to its own page, not the active page', () => {
+  const callbacks = props(); const onAction = jest.fn();
+  render(<LayerTreePanel {...callbacks} onAction={onAction} />);
+  fireEvent.click(screen.getByRole('treeitem', { name: 'Page 2' }));
+  fireEvent.contextMenu(screen.getByRole('treeitem', { name: 'Second' }), { clientX: 30, clientY: 50 });
+  expect(screen.getByRole('menu', { name: 'Second' })).toBeVisible();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'layers.duplicate' }));
+  expect(onAction).toHaveBeenCalledWith(1, { type: 'duplicate', id: 'Second' });
+  expect(screen.queryByRole('menu')).toBeNull();
+});
+
+it('supports the keyboard menu, arrows and Escape with focus returned to the row', () => {
+  render(<LayerTreePanel {...props()} onAction={jest.fn()} />);
+  const row = screen.getByRole('treeitem', { name: 'Title' });
+  act(() => row.focus()); fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
+  const rename = screen.getByRole('menuitem', { name: 'layerTree.rename' });
+  expect(rename).toHaveFocus();
+  fireEvent.keyDown(rename, { key: 'ArrowDown' });
+  expect(screen.getByRole('menuitem', { name: 'layers.duplicate' })).toHaveFocus();
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+  expect(screen.queryByRole('menu')).toBeNull(); expect(row).toHaveFocus();
+});
+
+it('disables inherited locked mutations and preserves duplication', () => {
+  render(<LayerTreePanel {...props()} pages={[{ ...pages[0], layerTree: [{ ...pages[0].layerTree![0], locked: true } as any] }]} onAction={jest.fn()} />);
+  fireEvent.contextMenu(screen.getByRole('treeitem', { name: 'Amount' }));
+  expect(screen.getByRole('menuitem', { name: 'contextMenu.delete' })).toBeDisabled();
+  expect(screen.getByRole('menuitem', { name: 'layers.lock' })).toBeDisabled();
+  expect(screen.getByRole('menuitem', { name: 'layers.duplicate' })).toBeEnabled();
+});
+
+it('keeps multi-selection when right-clicking a selected peer and groups the same scope', () => {
+  const callbacks = props(); const onAction = jest.fn();
+  render(<LayerTreePanel {...callbacks} pages={[{ id: 'one', elements: [element('a'), element('b')] }]}
+    primary="a" selected={new Set(['a', 'b'])} onAction={onAction} />);
+  fireEvent.contextMenu(screen.getByRole('treeitem', { name: 'b' }));
+  expect(callbacks.onSelect).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'layerGroups.group' }));
+  expect(onAction).toHaveBeenCalledWith(0, { type: 'group', ids: expect.arrayContaining(['a', 'b']), name: 'layerGroups.defaultName' });
+});

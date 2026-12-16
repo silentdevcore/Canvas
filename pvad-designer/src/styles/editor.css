@@ -5114,3 +5114,24 @@ input.editor-inspector-identity-name::placeholder { color: #1c1917; opacity: 1; 
 .editor-preview-server-pdf { display: block; width: 100%; height: calc(100% - 8px); min-height: 480px; border: 0; background: #fff; }
 .editor-preview-data-note { margin: 0 auto 12px; max-width: 640px; padding: 6px 10px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-size: 12px; text-align: center; }
 .editor-preview-data-note.is-failed { background: #fef3c7; color: #92400e; }
+
+/* Remaining Create PDF workspace controls. */
+.editor-layer-menu-backdrop { position: fixed; inset: 0; z-index: 10000; }
+.editor-layer-context-menu { position: fixed; display: flex; flex-direction: column; min-width: 170px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; padding: 4px; border: 1px solid #d6d3d1; border-radius: 8px; background: #fff; color: #292524; box-shadow: 0 8px 24px #0003; }
+.editor-layer-context-menu button { text-align: start; border: 0; background: transparent; color: inherit; padding: 7px 12px; border-radius: 4px; cursor: pointer; font: inherit; font-size: 12px; }
+.editor-layer-context-menu button:hover, .editor-layer-context-menu button:focus-visible { background: #fff7ed; outline: 2px solid #d97706; outline-offset: -2px; }
+.editor-layer-context-menu button:disabled { opacity: .4; cursor: default; }
+.editor-layer-context-menu button.is-danger { color: #b91c1c; }
+.editor-page-template-targets { position: sticky; top: 0; z-index: 5; flex-shrink: 0; max-height: 45vh; overflow: auto; padding: 8px; margin-bottom: 8px; border: 1px solid #d97706; border-radius: 8px; background: #fffbeb; color: #292524; font-size: 12px; }
+.editor-page-template-targets > strong { display: block; margin-bottom: 6px; }
+.editor-page-insertion-slot { min-height: 32px; display: flex; align-items: center; justify-content: center; border: 1px dashed #a8a29e; border-radius: 4px; padding: 4px; }
+.editor-page-insertion-slot.is-over { border: 2px solid #c2410c; background: #ffedd5; }
+.editor-page-insertion-page { display: block; padding: 3px 8px; color: #57534e; }
+.editor-form-stack.editor-table-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.editor-table-settings > label { min-width: 0; }
+.editor-table-settings > div { grid-column: 1 / -1; min-width: 0; }
+.editor-table-columns { display: flex; flex-direction: column; gap: 6px; }
+.editor-table-column-row { display: grid; grid-template-columns: minmax(0, 1fr) 62px auto; gap: 5px; align-items: center; }
+.editor-table-column-row > span { min-width: 0; overflow-wrap: anywhere; font-size: 11px; }
+.editor-table-column-row > input { width: 100%; min-width: 0; }
+.editor-table-column-row .editor-toggle-btn { padding: 5px; }

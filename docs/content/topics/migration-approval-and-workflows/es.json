@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/es/docs.json",
     "pointer": "/articles/migrations",
-    "sha256": "c14bc50e6812caf1d98c72046ce196d399064fb11ac089f5b7464b5bb06ae0f9"
+    "sha256": "7b8aae2203ec60bcef23b2d03b0f0de6146acb2087a6e8433b3d124b4b487233"
   },
   "handbook": {
     "summary": "Incorpora código o informes con un proveedor adecuado y revisa los resultados.",

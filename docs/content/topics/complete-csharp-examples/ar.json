@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/ar/docs.json",
     "pointer": "/articles/csharp-examples",
-    "sha256": "02d4f309f73b1a69bf92b5763153f14f0ea12f5a18485355abc122ce02c2fb44"
+    "sha256": "7c33ccd0ac7427a9bb71738e00641b3210c80751316079f38909bd509e8611e8"
   },
   "handbook": {
     "summary": "توضح الأمثلة إنشاء التصاميم وقراءتها وعرضها باستخدام C#.",

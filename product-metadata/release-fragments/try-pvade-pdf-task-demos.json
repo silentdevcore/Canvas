@@ -1,0 +1,11 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "try-pvade-pdf-task-demos",
+  "impact": "minor",
+  "components": ["demo"],
+  "category": "added",
+  "summary": "Try PVADE adds PDF task examples for e-invoices, redaction, signing, PDF/A and converting Markdown, Word and image files, each with its PVADE check report and stated limits.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

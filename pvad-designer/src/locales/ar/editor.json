@@ -959,7 +959,9 @@
       "certificateRecipientDescription": "اسم المستلم ونص التكريم.", "signatureRowDescription": "منطقتان لتوقيعات الاعتماد.", "certificatePageDescription": "صفحة كاملة لشهادة دورة.",
       "titleSlideDescription": "صفحة عنوان العرض وعنوانه الفرعي.", "contentSlideBlockDescription": "عنوان الشريحة والنقاط الرئيسية.", "chartSlideBlockDescription": "عنوان ومخطط قابل للتحرير.", "slideDeckDescription": "حزمة عرض تقديمي قابلة لإعادة الاستخدام.",
       "reportHeaderDescription": "عنوان التقرير وفترته.", "kpiSectionDescription": "ثلاثة مؤشرات أداء مرتبطة.", "reportChartDescription": "مخطط اتجاه قابل للتحرير للتقارير.", "reportPageDescription": "صفحة تقرير لوحة معلومات كاملة.", "reportKitDescription": "صفحات لتقارير الأداء والمالية والمشاريع."
-    }
+    },
+    "pageInsertion": "إدراج قالب صفحة",
+    "insertAtPage": "إدراج في الموضع {{number}}"
   },
   "statusBar": {
     "pageOfTotal": "الصفحة {{current}} من {{total}}",
@@ -1970,5 +1972,14 @@
     "enter": "وضع التركيز",
     "exit": "إنهاء التركيز",
     "shortcut": "وضع التركيز: Ctrl/Cmd + Shift + F. ينهي Escape الوضع خارج حقول النص والقوائم."
+  },
+  "leave": {
+    "title": "المغادرة دون حفظ؟",
+    "body": "يحتوي هذا المستند على تغييرات لم تُحفظ بعد.",
+    "save": "حفظ ومغادرة",
+    "saving": "جارٍ الحفظ …",
+    "discard": "تجاهل التغييرات",
+    "cancel": "البقاء",
+    "notSaved": "تعذّر حفظ التغييرات. لا تزال في المحرر."
   }
 }

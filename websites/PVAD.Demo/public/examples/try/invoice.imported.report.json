@@ -1,0 +1,390 @@
+{
+  "source": "invoice.en.pdf",
+  "pages": 1,
+  "pageWidth": 595,
+  "pageHeight": 842,
+  "elementTypes": {
+    "rect": 4,
+    "shape": 1,
+    "text": 42
+  },
+  "boxes": [
+    {
+      "type": "rect",
+      "x": 50,
+      "y": 302,
+      "width": 495,
+      "height": 24,
+      "text": null
+    },
+    {
+      "type": "rect",
+      "x": 50,
+      "y": 355,
+      "width": 495,
+      "height": 1,
+      "text": null
+    },
+    {
+      "type": "rect",
+      "x": 50,
+      "y": 380,
+      "width": 495,
+      "height": 1,
+      "text": null
+    },
+    {
+      "type": "rect",
+      "x": 50,
+      "y": 405,
+      "width": 495,
+      "height": 1,
+      "text": null
+    },
+    {
+      "type": "shape",
+      "x": 335,
+      "y": 465,
+      "width": 210,
+      "height": 26,
+      "text": null
+    },
+    {
+      "type": "text",
+      "x": 48.2,
+      "y": 46.9,
+      "width": 94.6,
+      "height": 30.7,
+      "text": "Invoice"
+    },
+    {
+      "type": "text",
+      "x": 348.9,
+      "y": 61.1,
+      "width": 57.2,
+      "height": 11.8,
+      "text": "Invoice no."
+    },
+    {
+      "type": "text",
+      "x": 478.2,
+      "y": 61.1,
+      "width": 62.4,
+      "height": 11.8,
+      "text": "BR-2026-0713"
+    },
+    {
+      "type": "text",
+      "x": 348.8,
+      "y": 77.1,
+      "width": 62.4,
+      "height": 11.8,
+      "text": "Invoice date"
+    },
+    {
+      "type": "text",
+      "x": 494,
+      "y": 77.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "13/07/2026"
+    },
+    {
+      "type": "text",
+      "x": 47.4,
+      "y": 90.2,
+      "width": 137.3,
+      "height": 13,
+      "text": "Example Event Venue Ltd."
+    },
+    {
+      "type": "text",
+      "x": 349,
+      "y": 93.1,
+      "width": 42,
+      "height": 11.8,
+      "text": "Due date"
+    },
+    {
+      "type": "text",
+      "x": 494,
+      "y": 93.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "12/08/2026"
+    },
+    {
+      "type": "text",
+      "x": 48.5,
+      "y": 107.1,
+      "width": 78,
+      "height": 11.8,
+      "text": "1 Sample Street"
+    },
+    {
+      "type": "text",
+      "x": 48.8,
+      "y": 121.1,
+      "width": 62.4,
+      "height": 11.8,
+      "text": "10115 Berlin"
+    },
+    {
+      "type": "text",
+      "x": 49,
+      "y": 135.1,
+      "width": 37,
+      "height": 11.8,
+      "text": "Germany"
+    },
+    {
+      "type": "text",
+      "x": 49,
+      "y": 182,
+      "width": 33.5,
+      "height": 10.6,
+      "text": "Bill to"
+    },
+    {
+      "type": "text",
+      "x": 47.7,
+      "y": 196.2,
+      "width": 120.1,
+      "height": 13,
+      "text": "Northwind Travel Desk"
+    },
+    {
+      "type": "text",
+      "x": 47.8,
+      "y": 213.1,
+      "width": 114.4,
+      "height": 11.8,
+      "text": "Attn. Accounts Payable"
+    },
+    {
+      "type": "text",
+      "x": 48.1,
+      "y": 227.1,
+      "width": 98.8,
+      "height": 11.8,
+      "text": "22 Placeholder Road"
+    },
+    {
+      "type": "text",
+      "x": 48.7,
+      "y": 241.1,
+      "width": 67.6,
+      "height": 11.8,
+      "text": "20095 Hamburg"
+    },
+    {
+      "type": "text",
+      "x": 49,
+      "y": 255.1,
+      "width": 37,
+      "height": 11.8,
+      "text": "Germany"
+    },
+    {
+      "type": "text",
+      "x": 57,
+      "y": 310,
+      "width": 51.5,
+      "height": 10.6,
+      "text": "Description"
+    },
+    {
+      "type": "text",
+      "x": 354,
+      "y": 310,
+      "width": 15.5,
+      "height": 10.6,
+      "text": "Qty"
+    },
+    {
+      "type": "text",
+      "x": 427.5,
+      "y": 310,
+      "width": 47,
+      "height": 10.6,
+      "text": "Unit price"
+    },
+    {
+      "type": "text",
+      "x": 502,
+      "y": 310,
+      "width": 29,
+      "height": 10.6,
+      "text": "Amount"
+    },
+    {
+      "type": "text",
+      "x": 55.7,
+      "y": 335.1,
+      "width": 119.6,
+      "height": 11.8,
+      "text": "Conference room booking"
+    },
+    {
+      "type": "text",
+      "x": 363.4,
+      "y": 335.1,
+      "width": 7,
+      "height": 11.8,
+      "text": "1"
+    },
+    {
+      "type": "text",
+      "x": 414.5,
+      "y": 335.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "840.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 481.5,
+      "y": 335.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "840.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 56.4,
+      "y": 360.1,
+      "width": 83.2,
+      "height": 11.8,
+      "text": "Catering package"
+    },
+    {
+      "type": "text",
+      "x": 357.9,
+      "y": 360.1,
+      "width": 12,
+      "height": 11.8,
+      "text": "24"
+    },
+    {
+      "type": "text",
+      "x": 420.1,
+      "y": 360.1,
+      "width": 47,
+      "height": 11.8,
+      "text": "19.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 481.5,
+      "y": 360.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "456.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 56.3,
+      "y": 385.1,
+      "width": 88.4,
+      "height": 11.8,
+      "text": "Service and setup"
+    },
+    {
+      "type": "text",
+      "x": 363.4,
+      "y": 385.1,
+      "width": 7,
+      "height": 11.8,
+      "text": "1"
+    },
+    {
+      "type": "text",
+      "x": 414.5,
+      "y": 385.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "180.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 481.5,
+      "y": 385.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "180.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 342,
+      "y": 426.1,
+      "width": 42,
+      "height": 11.8,
+      "text": "Subtotal"
+    },
+    {
+      "type": "text",
+      "x": 473,
+      "y": 426.1,
+      "width": 62.4,
+      "height": 11.8,
+      "text": "1,476.00 EUR"
+    },
+    {
+      "type": "text",
+      "x": 342,
+      "y": 446.1,
+      "width": 42,
+      "height": 11.8,
+      "text": "VAT 19 %"
+    },
+    {
+      "type": "text",
+      "x": 481.5,
+      "y": 446.1,
+      "width": 52,
+      "height": 11.8,
+      "text": "280.44 EUR"
+    },
+    {
+      "type": "text",
+      "x": 342,
+      "y": 471.2,
+      "width": 51.5,
+      "height": 13,
+      "text": "Total due"
+    },
+    {
+      "type": "text",
+      "x": 466.6,
+      "y": 471.2,
+      "width": 68.6,
+      "height": 13,
+      "text": "1,756.44 EUR"
+    },
+    {
+      "type": "text",
+      "x": 42.3,
+      "y": 522.1,
+      "width": 400.4,
+      "height": 11.8,
+      "text": "Please transfer the total amount by the due date, quoting the invoice number."
+    },
+    {
+      "type": "text",
+      "x": 46.1,
+      "y": 792.9,
+      "width": 203.8,
+      "height": 9.4,
+      "text": "Sample file – fictitious data, not a real invoice"
+    },
+    {
+      "type": "text",
+      "x": 503.1,
+      "y": 792.9,
+      "width": 46,
+      "height": 9.4,
+      "text": "Page 1 of 1"
+    }
+  ],
+  "diagnostics": []
+}

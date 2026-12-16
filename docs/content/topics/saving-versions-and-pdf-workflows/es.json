@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/es/docs.json",
     "pointer": "/articles/document-ops",
-    "sha256": "c14bc50e6812caf1d98c72046ce196d399064fb11ac089f5b7464b5bb06ae0f9"
+    "sha256": "7b8aae2203ec60bcef23b2d03b0f0de6146acb2087a6e8433b3d124b4b487233"
   },
   "handbook": {
     "summary": "Edita contenido o aplica una operación adecuada al formato y a tus permisos.",
@@ -14,7 +14,7 @@
       {
         "title": "Guardar borradores y resolver conflictos",
         "body": "Con el guardado automático activado, el borrador visual se guarda en tu cuenta tras unos dos segundos sin cambios. Ese estado no corresponde a un archivo de proyecto descargado.",
-        "instructions": "Comprueba el estado después de editar. Si el guardado automático está desactivado, guarda manualmente y espera la confirmación.\nUn estado sin conexión, fallido o en conflicto no confirma que el trabajo actual esté guardado en el servidor. Consérvalo con la copia local ofrecida antes de cerrar.\nUn conflicto HTTP 409 indica un borrador de servidor más reciente. Recargarlo sustituye el trabajo local: haz primero una copia o usa Guardar como nuevo.\nEl guardado automático no publica deliberadamente el documento. Guarda un proyecto PVADP si lo necesitas; exportar PDF y hacer una copia local son acciones separadas."
+        "instructions": "Comprueba el estado después de editar. Si el guardado automático está desactivado, guarda manualmente y espera la confirmación.\nUn estado sin conexión, fallido o en conflicto no confirma que el trabajo actual esté guardado en el servidor. Consérvalo con la copia local ofrecida antes de cerrar.\nUn conflicto HTTP 409 indica un borrador de servidor más reciente. Recargarlo sustituye el trabajo local: haz primero una copia o usa Guardar como nuevo.\nEl guardado automático no publica deliberadamente el documento. Guarda un proyecto PVADP si lo necesitas; exportar PDF y hacer una copia local son acciones separadas.\nSi sale de un documento con cambios sin guardar (volver a la galería, un enlace de la aplicación, el botón Atrás del navegador, cerrar sesión o cambiar de organización), elija Guardar y salir, Descartar cambios o Quedarse. Con el guardado automático, los cambios pendientes se guardan primero; si falla, el diálogo conserva el editor y sus cambios."
       },
       {
         "title": "Crear versiones y publicar",

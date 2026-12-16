@@ -115,3 +115,89 @@ Offen zur Abstimmung:
 3. Oberfläche Deutsch und Englisch, mit gemeinsamer Beispieldatenbasis und lokalisierten Anleitungen?
 
 Vor einem konkreten Implementierungsplan Machbarkeit, Demo-Zugang und Hostingvertrag klären. Keine Produktions-Cloudentscheidung ist für das Konzept oder den lokalen Entwurf erforderlich.
+
+## 10. Review und Ergänzungen — 2026-12-09
+
+Prüfung des Konzepts gegen den aktuellen Code. Die Abschnitte 1–9 bleiben unverändert; dieser Abschnitt ergänzt sie.
+Weiterhin keine Implementierungsfreigabe.
+
+### 10.1 Korrekturen zum Stand
+
+- **Produktname:** „PVAD ausprobieren“ / „Try PVAD“ – die übrigen Seiten (Company, Account, Admin) verwenden „PVADE“.
+  Einheitlich festlegen.
+- **Abschnitt 1 ist teilweise überholt:** Der Reiter „Code“ heißt seit U-01 (`Websites-Review-AI-Handoff.md`,
+  Abschnitt 8) „Data“ und kennzeichnet den Inhalt als illustrativen Deskriptor.
+- **Beispielbestand:** `websites/PVAD.Demo/public/examples` enthält acht Ordner, öffentlich sind sechs Beispiele.
+  Festlegen, was mit den übrigen geschieht.
+
+### 10.2 Vorhandene Technik, die in Schritt 1 ausdrücklich geprüft werden sollte
+
+- PDF-Viewer des Designers: `pvad-designer/src/features/pdf-viewer/PdfViewer.tsx` (pdf.js-Worker).
+- API-Wege: `/api/pvad/v1/pdf`, `/api/pvad/v1/pdf/compliance/validate`, `/api/pvad/v1/pdf/e-invoices`.
+- Designer-Übergabe aus dem Account: `auth/designer-handoff` (`websites/PVAD.Account/src/api.ts`).
+- Vorhandene Beispielpakete mit `input.json`, `output.json`, `source.js` (z. B. `booking-receipt`).
+
+Ob und unter welchen Rechten diese Wege für eine öffentliche Demo nutzbar sind, ist offen und Teil der
+Machbarkeitsmatrix.
+
+### 10.3 Zwischenstufe ohne neue Hostingregeln
+
+Echte PDF-Ergebnisse beim Bauen der Demo-Seite mit der echten PVAD-Engine erzeugen und statisch ausliefern. Das ist
+echt, versionsgleich und vereinbar mit `SECURITY_AND_HOSTING.md` (keine Live-PDF-Erzeugung im MVP). Es genügt für
+„Ergebnis ansehen“, Beispielpaket und Vorschaubilder. Erst „eigene Daten ändern und neu erzeugen“ braucht eine
+Demo-Laufzeit. Vorschlag: als eigene Stufe zwischen Schritt 2 und 3 aufnehmen.
+
+### 10.4 Fehlende Festlegungen
+
+| # | Thema | Offene Frage |
+| --- | --- | --- |
+| 1 | Erfolgsmessung | Die Company-Seite sagt zu, keine optionale Analyse zu laden. Wie wird Erfolg ohne Tracking erkannt (z. B. serverseitige Download-Zähler ohne Personenbezug, freiwilliges „War das hilfreich?“)? |
+| 2 | Datenschutz der Eingaben | Besucher können echte Namen eingeben. Bei serverseitiger Erzeugung: keine Speicherung, kein Logging von Inhalten, Aufbewahrung des Ergebnisses. |
+| 3 | Missbrauchsschutz | Rate-Limits, Größen- und Parallelitätsgrenzen, Bot-Schutz für öffentliche Ausführung ohne Anmeldung. |
+| 4 | Kennzeichnung | Erhalten öffentlich erzeugte PDFs ein Wasserzeichen „Demo“? Produkt- und Lizenzentscheidung. |
+| 5 | Übergang | Was folgt nach der Demo: Trial starten, Account, „Im Designer weiterarbeiten“? Anschluss an den vorhandenen Trial-Hinweis. |
+| 6 | Ausfallverhalten | Ist die Laufzeit nicht erreichbar: klar gekennzeichnete Musterdatei statt Fehlerseite. |
+| 7 | Pflege | Zuständigkeit bei neuen Releases; Anbindung an `product-metadata/documentation-maintenance.json` (Änderungen an `demoData.js` machen heute 28 Doku-Aufgaben ungültig). |
+| 8 | Ergebnisprüfung | Erzeugte PDFs automatisch gegen Referenzergebnisse prüfen, damit Code, Vorschau und Download nicht auseinanderlaufen. |
+| 9 | Ladezeit | pdf.js erst laden, wenn eine Demo es braucht; Budget für die Startseite festlegen. |
+| 10 | Barrierefreie Ergebnisse | Nicht nur die Seite, auch die erzeugten PDFs prüfen (Tags, Lesereihenfolge) – oder ausdrücklich als Grenze nennen. |
+
+### 10.5 Zusätzliche Ideen
+
+Vorhandene Stärken zeigen:
+
+- **Sprachumschalter in der Rechnung:** dieselbe Rechnung auf Arabisch/Hebräisch (rechts nach links) oder mit
+  chinesischen Zeichen erzeugen. Die mehrsprachige PDF-Unterstützung mit eingebetteten Schriften ist bereits vorhanden.
+- **Belastungsproben als Schalter:** „sehr langer Text“, „150 Positionen“, „leere Felder“ – zeigt Seitenumbrüche,
+  wiederholte Tabellenköpfe und Summen unter realen Bedingungen.
+- **„Als E-Rechnung“ / „PDF/A prüfen“** über die vorhandenen Prüfwege, mit dem echten Prüfbericht als Ergebnis
+  (erfüllt die Forderung aus Abschnitt 5 nach echten Validierungsnachweisen).
+
+Verständnis:
+
+- **Datenbindung sichtbar:** Ein Feld im Ergebnis markiert das zugehörige Datenfeld in der Eingabe und umgekehrt.
+- **Vorher/Nachher bei Migration:** Quelle und PVADE-Ergebnis nebeneinander, Diagnosen an der betroffenen Stelle.
+
+Entwickler:
+
+- **Dieselbe Demo als C#-, JavaScript- und curl-Beispiel**, gefüllt mit den aktuellen Eingaben, mit „Kopieren“.
+- **Beispielpaket als ZIP** mit README, fester SDK-Version und Startbefehl; im Build automatisch ausgeführt.
+
+Teilen und Weiterarbeiten:
+
+- **Teilbarer Link:** Eingabezustand im Link, keine Speicherung auf dem Server.
+- **„Im Designer öffnen“** mit vorgeladener Vorlage über die vorhandene Designer-Übergabe; Anmeldung und
+  Rechteprüfung bleiben.
+
+Kleinigkeiten:
+
+- Galerie-Vorschaubilder aus den echten Ergebnissen statt Icons.
+- Jede Demo zeigt deutlich „Live erzeugt“ oder „Musterdatei“.
+
+### 10.6 Empfehlung
+
+- Schritt 1 (Machbarkeitsmatrix) um 10.2, die Zwischenstufe 10.3 und die Festlegungen 10.4 (Nr. 1–4) erweitern.
+- Aus 10.5 zuerst: Sprachumschalter, Belastungsproben und teilbarer Link – wenig Aufwand, zeigen echte Stärken.
+- Zu den offenen Fragen in Abschnitt 9: (1) Rechnung, Bericht, Viewer – ja. (2) Öffentlich ohne Anmeldung – als
+  Ziel ja, zunächst mit beim Bauen erzeugten echten Ergebnissen. (3) Sprache – mit Englisch beginnen (die Demo ist
+  heute englisch), Texte so anlegen, dass Deutsch ohne Umbau folgt.

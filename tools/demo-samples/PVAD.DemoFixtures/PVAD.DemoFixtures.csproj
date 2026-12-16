@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build-only helper for the Try PVADE site; not part of any code package. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NoWarn>$(NoWarn);PVAD0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Importing/PVAD.Importer/PVAD.Importer.csproj" />
+    <ProjectReference Include="../../../src/Importing/PVAD.FileImporter/PVAD.FileImporter.csproj" />
+    <ProjectReference Include="../../../PVAD.WebApi/PVAD.WebApi.csproj" />
+    <Content Include="../../../assets/fonts/liberation/*.ttf" Link="fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

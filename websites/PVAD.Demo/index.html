@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="PVADE Demo showcases generator, viewer, migration, spreadsheet, and import/export examples for PVADE."
+      content="Try PVADE: pick an example, change the data and check the result. Interactive invoice, report and PDF viewer examples with real sample PDFs and code."
     >
-    <title>PVADE Demo | PVADE</title>
+    <title>PVADE | Try PVADE</title>
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" href="/brand/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png">
@@ -15,6 +15,18 @@
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <main style="max-width: 640px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.5; color: #0f172a">
+        <h1>Try PVADE</h1>
+        <p>The interactive examples need JavaScript. The sample files made with PVADE work without it:</p>
+        <ul>
+          <li><a href="/examples/try/invoice.en.pdf">Sample invoice (PDF)</a></li>
+          <li><a href="/examples/try/report.grouped.long.pdf">Sample multi-page report (PDF)</a></li>
+          <li><a href="/examples/try/form.pdf">Sample form with fields (PDF)</a></li>
+          <li><a href="/examples/try/pvade-demo-samples-code.zip">Code package (ZIP)</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

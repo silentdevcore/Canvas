@@ -26,7 +26,9 @@ public sealed class ExcelWorkbookExporter
         using var wb = BuildAdmitted(workbook);
         if (recalculate) TryRecalculate(wb);
         using var ms = new MemoryStream();
-        wb.SaveAs(ms);
+        // ClosedXML writes the calculated values into the file only when asked to; without them, readers that do
+        // not recalculate (anything but a spreadsheet application) see empty formula cells.
+        wb.SaveAs(ms, new SaveOptions { EvaluateFormulasBeforeSaving = recalculate });
         return ms.ToArray();
     }
 

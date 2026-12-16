@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/it/docs.json",
     "pointer": "/articles/json-to-csharp",
-    "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
+    "sha256": "f18842a62f372d21f2b1b8b264738f98d26ca646e82115358449213e398dc20d"
   },
   "handbook": {
     "summary": "La vista codice del Designer visivo è di sola lettura. Usa l’azione esplicita di modifica per aprire lo spazio Code di un documento salvato nell’account.",

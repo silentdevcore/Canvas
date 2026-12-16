@@ -1,0 +1,14 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "image-ocr-missing-native-libraries",
+  "impact": "patch",
+  "components": [
+    "api",
+    "importer"
+  ],
+  "category": "fixed",
+  "summary": "Converting an image to PDF on a server without the OCR native libraries now explains that the libraries are missing instead of reporting an unspecific error.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

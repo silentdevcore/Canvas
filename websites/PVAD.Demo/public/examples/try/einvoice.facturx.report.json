@@ -1,0 +1,26 @@
+{
+  "standard": "Factur-X",
+  "version": "1.09.2",
+  "profile": "EN 16931",
+  "generationDiagnostics": [],
+  "isStructurallyValid": true,
+  "isConformanceValidated": false,
+  "conformanceStatus": "notEvaluated",
+  "syntax": "CII",
+  "guidelineIdentifier": "urn:factur-x.eu:1p0:en16931",
+  "validationDiagnostics": [
+    {
+      "code": "PVADEINV000",
+      "severity": "information",
+      "message": "The XML passed secure structural recognition. XSD and Schematron conformance have not been evaluated."
+    }
+  ],
+  "pdfA": {
+    "standard": "PDF/A",
+    "profile": "PDF/A-3b",
+    "isClaimed": true,
+    "status": "Valid",
+    "evidence": "XMP identification, catalog OutputIntent, ICC header, encryption, font embedding, actions, annotations, and profile-specific embedded-file rules",
+    "validator": "PVAD PDF/A-2b/3b structural validator 1.3"
+  }
+}

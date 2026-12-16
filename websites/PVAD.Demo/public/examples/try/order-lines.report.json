@@ -1,0 +1,1397 @@
+{
+  "name": "Order lines",
+  "sheet": "Lines",
+  "rows": 122,
+  "columns": 4,
+  "pages": 4,
+  "formulas": 121,
+  "grid": [
+    [
+      {
+        "text": "Item",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Qty",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Unit price",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Amount",
+        "formula": null,
+        "format": null,
+        "number": false
+      }
+    ],
+    [
+      {
+        "text": "A-001",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "6.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "13.50",
+        "formula": "=B2*C2",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-002",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "3",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "9.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "27.00",
+        "formula": "=B3*C3",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-003",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "4",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "11.25",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "45.00",
+        "formula": "=B4*C4",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-004",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "5",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "13.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "67.50",
+        "formula": "=B5*C5",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-005",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "6",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "15.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "94.50",
+        "formula": "=B6*C6",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-006",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "7",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "18.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "126.00",
+        "formula": "=B7*C7",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-007",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "20.25",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "20.25",
+        "formula": "=B8*C8",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-008",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "22.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "45.00",
+        "formula": "=B9*C9",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-009",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "3",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "4.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "13.50",
+        "formula": "=B10*C10",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-010",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "4",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "6.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "27.00",
+        "formula": "=B11*C11",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-011",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "5",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "9.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "45.00",
+        "formula": "=B12*C12",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-012",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "6",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "11.25",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "67.50",
+        "formula": "=B13*C13",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-013",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "7",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "13.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "94.50",
+        "formula": "=B14*C14",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-014",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "15.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "15.75",
+        "formula": "=B15*C15",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-015",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "18.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "36.00",
+        "formula": "=B16*C16",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-016",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "3",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "20.25",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "60.75",
+        "formula": "=B17*C17",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-017",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "4",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "22.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "90.00",
+        "formula": "=B18*C18",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-018",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "5",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "4.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "22.50",
+        "formula": "=B19*C19",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-019",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "6",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "6.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "40.50",
+        "formula": "=B20*C20",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-020",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "7",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "9.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "63.00",
+        "formula": "=B21*C21",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-021",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "11.25",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "11.25",
+        "formula": "=B22*C22",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-022",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "13.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "27.00",
+        "formula": "=B23*C23",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-023",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "3",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "15.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "47.25",
+        "formula": "=B24*C24",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-024",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "4",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "18.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "72.00",
+        "formula": "=B25*C25",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-025",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "5",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "20.25",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "101.25",
+        "formula": "=B26*C26",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-026",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "6",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "22.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "135.00",
+        "formula": "=B27*C27",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-027",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "7",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "4.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "31.50",
+        "formula": "=B28*C28",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-028",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "6.75",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "6.75",
+        "formula": "=B29*C29",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "A-029",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "9.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "18.00",
+        "formula": "=B30*C30",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ]
+  ],
+  "totals": [
+    {
+      "cell": "D2",
+      "formula": "=B2*C2",
+      "value": "13.50"
+    },
+    {
+      "cell": "D3",
+      "formula": "=B3*C3",
+      "value": "27.00"
+    },
+    {
+      "cell": "D4",
+      "formula": "=B4*C4",
+      "value": "45.00"
+    },
+    {
+      "cell": "D5",
+      "formula": "=B5*C5",
+      "value": "67.50"
+    },
+    {
+      "cell": "D6",
+      "formula": "=B6*C6",
+      "value": "94.50"
+    },
+    {
+      "cell": "D7",
+      "formula": "=B7*C7",
+      "value": "126.00"
+    },
+    {
+      "cell": "D8",
+      "formula": "=B8*C8",
+      "value": "20.25"
+    },
+    {
+      "cell": "D9",
+      "formula": "=B9*C9",
+      "value": "45.00"
+    },
+    {
+      "cell": "D10",
+      "formula": "=B10*C10",
+      "value": "13.50"
+    },
+    {
+      "cell": "D11",
+      "formula": "=B11*C11",
+      "value": "27.00"
+    },
+    {
+      "cell": "D12",
+      "formula": "=B12*C12",
+      "value": "45.00"
+    },
+    {
+      "cell": "D13",
+      "formula": "=B13*C13",
+      "value": "67.50"
+    },
+    {
+      "cell": "D14",
+      "formula": "=B14*C14",
+      "value": "94.50"
+    },
+    {
+      "cell": "D15",
+      "formula": "=B15*C15",
+      "value": "15.75"
+    },
+    {
+      "cell": "D16",
+      "formula": "=B16*C16",
+      "value": "36.00"
+    },
+    {
+      "cell": "D17",
+      "formula": "=B17*C17",
+      "value": "60.75"
+    },
+    {
+      "cell": "D18",
+      "formula": "=B18*C18",
+      "value": "90.00"
+    },
+    {
+      "cell": "D19",
+      "formula": "=B19*C19",
+      "value": "22.50"
+    },
+    {
+      "cell": "D20",
+      "formula": "=B20*C20",
+      "value": "40.50"
+    },
+    {
+      "cell": "D21",
+      "formula": "=B21*C21",
+      "value": "63.00"
+    },
+    {
+      "cell": "D22",
+      "formula": "=B22*C22",
+      "value": "11.25"
+    },
+    {
+      "cell": "D23",
+      "formula": "=B23*C23",
+      "value": "27.00"
+    },
+    {
+      "cell": "D24",
+      "formula": "=B24*C24",
+      "value": "47.25"
+    },
+    {
+      "cell": "D25",
+      "formula": "=B25*C25",
+      "value": "72.00"
+    },
+    {
+      "cell": "D26",
+      "formula": "=B26*C26",
+      "value": "101.25"
+    },
+    {
+      "cell": "D27",
+      "formula": "=B27*C27",
+      "value": "135.00"
+    },
+    {
+      "cell": "D28",
+      "formula": "=B28*C28",
+      "value": "31.50"
+    },
+    {
+      "cell": "D29",
+      "formula": "=B29*C29",
+      "value": "6.75"
+    },
+    {
+      "cell": "D30",
+      "formula": "=B30*C30",
+      "value": "18.00"
+    },
+    {
+      "cell": "D31",
+      "formula": "=B31*C31",
+      "value": "33.75"
+    },
+    {
+      "cell": "D32",
+      "formula": "=B32*C32",
+      "value": "54.00"
+    },
+    {
+      "cell": "D33",
+      "formula": "=B33*C33",
+      "value": "78.75"
+    },
+    {
+      "cell": "D34",
+      "formula": "=B34*C34",
+      "value": "108.00"
+    },
+    {
+      "cell": "D35",
+      "formula": "=B35*C35",
+      "value": "141.75"
+    },
+    {
+      "cell": "D36",
+      "formula": "=B36*C36",
+      "value": "22.50"
+    },
+    {
+      "cell": "D37",
+      "formula": "=B37*C37",
+      "value": "9.00"
+    },
+    {
+      "cell": "D38",
+      "formula": "=B38*C38",
+      "value": "20.25"
+    },
+    {
+      "cell": "D39",
+      "formula": "=B39*C39",
+      "value": "36.00"
+    },
+    {
+      "cell": "D40",
+      "formula": "=B40*C40",
+      "value": "56.25"
+    },
+    {
+      "cell": "D41",
+      "formula": "=B41*C41",
+      "value": "81.00"
+    },
+    {
+      "cell": "D42",
+      "formula": "=B42*C42",
+      "value": "110.25"
+    },
+    {
+      "cell": "D43",
+      "formula": "=B43*C43",
+      "value": "18.00"
+    },
+    {
+      "cell": "D44",
+      "formula": "=B44*C44",
+      "value": "40.50"
+    },
+    {
+      "cell": "D45",
+      "formula": "=B45*C45",
+      "value": "67.50"
+    },
+    {
+      "cell": "D46",
+      "formula": "=B46*C46",
+      "value": "18.00"
+    },
+    {
+      "cell": "D47",
+      "formula": "=B47*C47",
+      "value": "33.75"
+    },
+    {
+      "cell": "D48",
+      "formula": "=B48*C48",
+      "value": "54.00"
+    },
+    {
+      "cell": "D49",
+      "formula": "=B49*C49",
+      "value": "78.75"
+    },
+    {
+      "cell": "D50",
+      "formula": "=B50*C50",
+      "value": "13.50"
+    },
+    {
+      "cell": "D51",
+      "formula": "=B51*C51",
+      "value": "31.50"
+    },
+    {
+      "cell": "D52",
+      "formula": "=B52*C52",
+      "value": "54.00"
+    },
+    {
+      "cell": "D53",
+      "formula": "=B53*C53",
+      "value": "81.00"
+    },
+    {
+      "cell": "D54",
+      "formula": "=B54*C54",
+      "value": "112.50"
+    },
+    {
+      "cell": "D55",
+      "formula": "=B55*C55",
+      "value": "27.00"
+    },
+    {
+      "cell": "D56",
+      "formula": "=B56*C56",
+      "value": "47.25"
+    },
+    {
+      "cell": "D57",
+      "formula": "=B57*C57",
+      "value": "9.00"
+    },
+    {
+      "cell": "D58",
+      "formula": "=B58*C58",
+      "value": "22.50"
+    },
+    {
+      "cell": "D59",
+      "formula": "=B59*C59",
+      "value": "40.50"
+    },
+    {
+      "cell": "D60",
+      "formula": "=B60*C60",
+      "value": "63.00"
+    },
+    {
+      "cell": "D61",
+      "formula": "=B61*C61",
+      "value": "90.00"
+    },
+    {
+      "cell": "D62",
+      "formula": "=B62*C62",
+      "value": "121.50"
+    },
+    {
+      "cell": "D63",
+      "formula": "=B63*C63",
+      "value": "157.50"
+    },
+    {
+      "cell": "D64",
+      "formula": "=B64*C64",
+      "value": "4.50"
+    },
+    {
+      "cell": "D65",
+      "formula": "=B65*C65",
+      "value": "13.50"
+    },
+    {
+      "cell": "D66",
+      "formula": "=B66*C66",
+      "value": "27.00"
+    },
+    {
+      "cell": "D67",
+      "formula": "=B67*C67",
+      "value": "45.00"
+    },
+    {
+      "cell": "D68",
+      "formula": "=B68*C68",
+      "value": "67.50"
+    },
+    {
+      "cell": "D69",
+      "formula": "=B69*C69",
+      "value": "94.50"
+    },
+    {
+      "cell": "D70",
+      "formula": "=B70*C70",
+      "value": "126.00"
+    },
+    {
+      "cell": "D71",
+      "formula": "=B71*C71",
+      "value": "20.25"
+    },
+    {
+      "cell": "D72",
+      "formula": "=B72*C72",
+      "value": "45.00"
+    },
+    {
+      "cell": "D73",
+      "formula": "=B73*C73",
+      "value": "13.50"
+    },
+    {
+      "cell": "D74",
+      "formula": "=B74*C74",
+      "value": "27.00"
+    },
+    {
+      "cell": "D75",
+      "formula": "=B75*C75",
+      "value": "45.00"
+    },
+    {
+      "cell": "D76",
+      "formula": "=B76*C76",
+      "value": "67.50"
+    },
+    {
+      "cell": "D77",
+      "formula": "=B77*C77",
+      "value": "94.50"
+    },
+    {
+      "cell": "D78",
+      "formula": "=B78*C78",
+      "value": "15.75"
+    },
+    {
+      "cell": "D79",
+      "formula": "=B79*C79",
+      "value": "36.00"
+    },
+    {
+      "cell": "D80",
+      "formula": "=B80*C80",
+      "value": "60.75"
+    },
+    {
+      "cell": "D81",
+      "formula": "=B81*C81",
+      "value": "90.00"
+    },
+    {
+      "cell": "D82",
+      "formula": "=B82*C82",
+      "value": "22.50"
+    },
+    {
+      "cell": "D83",
+      "formula": "=B83*C83",
+      "value": "40.50"
+    },
+    {
+      "cell": "D84",
+      "formula": "=B84*C84",
+      "value": "63.00"
+    },
+    {
+      "cell": "D85",
+      "formula": "=B85*C85",
+      "value": "11.25"
+    },
+    {
+      "cell": "D86",
+      "formula": "=B86*C86",
+      "value": "27.00"
+    },
+    {
+      "cell": "D87",
+      "formula": "=B87*C87",
+      "value": "47.25"
+    },
+    {
+      "cell": "D88",
+      "formula": "=B88*C88",
+      "value": "72.00"
+    },
+    {
+      "cell": "D89",
+      "formula": "=B89*C89",
+      "value": "101.25"
+    },
+    {
+      "cell": "D90",
+      "formula": "=B90*C90",
+      "value": "135.00"
+    },
+    {
+      "cell": "D91",
+      "formula": "=B91*C91",
+      "value": "31.50"
+    },
+    {
+      "cell": "D92",
+      "formula": "=B92*C92",
+      "value": "6.75"
+    },
+    {
+      "cell": "D93",
+      "formula": "=B93*C93",
+      "value": "18.00"
+    },
+    {
+      "cell": "D94",
+      "formula": "=B94*C94",
+      "value": "33.75"
+    },
+    {
+      "cell": "D95",
+      "formula": "=B95*C95",
+      "value": "54.00"
+    },
+    {
+      "cell": "D96",
+      "formula": "=B96*C96",
+      "value": "78.75"
+    },
+    {
+      "cell": "D97",
+      "formula": "=B97*C97",
+      "value": "108.00"
+    },
+    {
+      "cell": "D98",
+      "formula": "=B98*C98",
+      "value": "141.75"
+    },
+    {
+      "cell": "D99",
+      "formula": "=B99*C99",
+      "value": "22.50"
+    },
+    {
+      "cell": "D100",
+      "formula": "=B100*C100",
+      "value": "9.00"
+    },
+    {
+      "cell": "D101",
+      "formula": "=B101*C101",
+      "value": "20.25"
+    },
+    {
+      "cell": "D102",
+      "formula": "=B102*C102",
+      "value": "36.00"
+    },
+    {
+      "cell": "D103",
+      "formula": "=B103*C103",
+      "value": "56.25"
+    },
+    {
+      "cell": "D104",
+      "formula": "=B104*C104",
+      "value": "81.00"
+    },
+    {
+      "cell": "D105",
+      "formula": "=B105*C105",
+      "value": "110.25"
+    },
+    {
+      "cell": "D106",
+      "formula": "=B106*C106",
+      "value": "18.00"
+    },
+    {
+      "cell": "D107",
+      "formula": "=B107*C107",
+      "value": "40.50"
+    },
+    {
+      "cell": "D108",
+      "formula": "=B108*C108",
+      "value": "67.50"
+    },
+    {
+      "cell": "D109",
+      "formula": "=B109*C109",
+      "value": "18.00"
+    },
+    {
+      "cell": "D110",
+      "formula": "=B110*C110",
+      "value": "33.75"
+    },
+    {
+      "cell": "D111",
+      "formula": "=B111*C111",
+      "value": "54.00"
+    },
+    {
+      "cell": "D112",
+      "formula": "=B112*C112",
+      "value": "78.75"
+    },
+    {
+      "cell": "D113",
+      "formula": "=B113*C113",
+      "value": "13.50"
+    },
+    {
+      "cell": "D114",
+      "formula": "=B114*C114",
+      "value": "31.50"
+    },
+    {
+      "cell": "D115",
+      "formula": "=B115*C115",
+      "value": "54.00"
+    },
+    {
+      "cell": "D116",
+      "formula": "=B116*C116",
+      "value": "81.00"
+    },
+    {
+      "cell": "D117",
+      "formula": "=B117*C117",
+      "value": "112.50"
+    },
+    {
+      "cell": "D118",
+      "formula": "=B118*C118",
+      "value": "27.00"
+    },
+    {
+      "cell": "D119",
+      "formula": "=B119*C119",
+      "value": "47.25"
+    },
+    {
+      "cell": "D120",
+      "formula": "=B120*C120",
+      "value": "9.00"
+    },
+    {
+      "cell": "D121",
+      "formula": "=B121*C121",
+      "value": "22.50"
+    },
+    {
+      "cell": "D122",
+      "formula": "=SUM(D2:D121)",
+      "value": "6,327.00"
+    }
+  ]
+}

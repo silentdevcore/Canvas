@@ -45,6 +45,9 @@ import {
 } from '@/services/codeWorkspaceApi';
 import { notify } from '@/notifications/toast';
 import { leftCodeDraftKey, leftCodeDrafts } from './leftCodeDrafts';
+import { createPortal } from 'react-dom';
+import { LeaveDialog } from '@/components/Editor/LeaveGuard';
+import { isSessionLeaving, registerSessionLeaveGuard } from '@/components/Editor/sessionLeave';
 import '../../styles/code-workspace.css';
 
 const LEGACY_STORAGE_KEY = 'pvad-code-editor-draft-v2';
@@ -693,10 +696,44 @@ export default function LiveCodeEditor({
   const unsavedRef = useRef(unsavedSources);
   unsavedRef.current = unsavedSources;
 
+  /**
+   * Signing out and switching the organization end this session and reload the page, so the code is asked about
+   * before anything on the server changes, also while the workspace is hidden behind the Design view. Save stores
+   * every source (keystrokes still waiting in the editor included) and goes on only when the server confirmed it;
+   * Discard goes on without storing, but nothing is thrown away unless the session really changes.
+   */
+  const [sessionLeave, setSessionLeave] = useState<{ resolve: (outcome: 'saved' | 'discarded' | null) => void } | null>(null);
+  const [sessionLeaveBusy, setSessionLeaveBusy] = useState(false);
+  const [sessionLeaveError, setSessionLeaveError] = useState('');
+  useEffect(() => registerSessionLeaveGuard(async () => {
+    if (unsavedRef.current().length === 0) return 'clean';
+    setSessionLeaveError('');
+    return new Promise<'saved' | 'discarded' | null>(resolve => setSessionLeave({ resolve }));
+  }), []);
+  const finishSessionLeave = (outcome: 'saved' | 'discarded' | null) => {
+    sessionLeave?.resolve(outcome);
+    setSessionLeave(null);
+    setSessionLeaveError('');
+  };
+  const saveForSessionLeave = async () => {
+    setSessionLeaveBusy(true);
+    setSessionLeaveError('');
+    try {
+      await flushDrafts();
+      finishSessionLeave('saved');
+    } catch (cause) {
+      // 409, offline, no template yet: the person stays with the code, and the session stays as it is.
+      setSessionLeaveError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setSessionLeaveBusy(false);
+    }
+  };
+
   // Closing or reloading the tab cannot wait for a save: the browser asks first while code is unsaved.
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
-      if (unsavedRef.current().length === 0) return;
+      // Sign-out or organization switch already asked about this code before the session changed.
+      if (isSessionLeaving() || unsavedRef.current().length === 0) return;
       event.preventDefault();
       event.returnValue = '';
     };
@@ -906,6 +943,10 @@ export default function LiveCodeEditor({
 
   return <div className={`live-code-editor lce${readOnlyViewport ? ' is-read-only' : ''}`}
     onKeyDown={event => { if (event.key === 'F8') { event.preventDefault(); nextProblem(); } }}>
+    {/* In a portal: the workspace may be hidden behind the Design view while the question is asked. */}
+    {sessionLeave && createPortal(<LeaveDialog busy={sessionLeaveBusy} error={sessionLeaveError} body={t('sessionLeave.codeBody')}
+      onSave={() => void saveForSessionLeave()} onDiscard={() => finishSessionLeave('discarded')}
+      onCancel={() => finishSessionLeave(null)} />, document.body)}
     {/* Back to the design and the document name on the left, the one action on the right. No view switch:
         the preview sits beside the code. */}
     <header className="lce-top">

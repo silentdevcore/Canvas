@@ -463,6 +463,9 @@ public sealed class PdfPadesSigningService : IPdfPadesSigningService
             new PdfNumber(appearance.Y + appearance.Height)
         ]);
 
+    // The background is filled first, so the text needs its own dark fill colour.
+    private const string AppearanceTextColor = "0.07 0.09 0.15 rg";
+
     private static PdfStreamObject CreateAppearance(
         X509Certificate2 certificate,
         PdfSigningOptions options,
@@ -496,6 +499,7 @@ public sealed class PdfPadesSigningService : IPdfPadesSigningService
             .AppendLine("0.8 w")
             .AppendFormat(CultureInfo.InvariantCulture, "0.4 0.4 {0:0.###} {1:0.###} re S\n", appearance.Width - 0.8, appearance.Height - 0.8)
             .AppendLine("BT")
+            .AppendLine(AppearanceTextColor)
             .AppendFormat(CultureInfo.InvariantCulture, "/F1 {0:0.###} Tf\n", fontSize)
             .AppendFormat(CultureInfo.InvariantCulture, "7 {0:0.###} Td\n", appearance.Height - fontSize - 6);
         for (var index = 0; index < lines.Count; index++)

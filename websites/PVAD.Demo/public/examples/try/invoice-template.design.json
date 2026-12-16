@@ -1,0 +1,758 @@
+{
+  "Id": "pvade-demo-invoice-template",
+  "Name": "Invoice template",
+  "Category": "Invoices",
+  "Description": "Invoice template from the Try PVADE invoice example. Synthetic data.",
+  "Pages": [
+    {
+      "Id": "page-1",
+      "Elements": [
+        {
+          "Id": "text-1",
+          "Type": "text",
+          "X": 50,
+          "Y": 46.1,
+          "Width": 200,
+          "Height": 33.8,
+          "Content": "Invoice",
+          "Style": {
+            "fontSize": 26,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#062D55",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-2",
+          "Type": "text",
+          "X": 50,
+          "Y": 89.9,
+          "Width": 240,
+          "Height": 14.3,
+          "Content": "Example Event Venue Ltd.",
+          "Style": {
+            "fontSize": 11,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-3",
+          "Type": "text",
+          "X": 50,
+          "Y": 106.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "1 Sample Street",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-4",
+          "Type": "text",
+          "X": 50,
+          "Y": 120.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "10115 Berlin",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-5",
+          "Type": "text",
+          "X": 50,
+          "Y": 134.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "Germany",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-6",
+          "Type": "text",
+          "X": 350,
+          "Y": 60.8,
+          "Width": 90,
+          "Height": 13.0,
+          "Content": "Invoice no.",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-7",
+          "Type": "text",
+          "X": 440,
+          "Y": 60.8,
+          "Width": 105,
+          "Height": 13.0,
+          "Content": "BR-2026-0713",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-8",
+          "Type": "text",
+          "X": 350,
+          "Y": 76.8,
+          "Width": 90,
+          "Height": 13.0,
+          "Content": "Invoice date",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-9",
+          "Type": "text",
+          "X": 440,
+          "Y": 76.8,
+          "Width": 105,
+          "Height": 13.0,
+          "Content": "13/07/2026",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-10",
+          "Type": "text",
+          "X": 350,
+          "Y": 92.8,
+          "Width": 90,
+          "Height": 13.0,
+          "Content": "Due date",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-11",
+          "Type": "text",
+          "X": 440,
+          "Y": 92.8,
+          "Width": 105,
+          "Height": 13.0,
+          "Content": "12/08/2026",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-12",
+          "Type": "text",
+          "X": 50,
+          "Y": 181.7,
+          "Width": 120,
+          "Height": 11.7,
+          "Content": "Bill to",
+          "Style": {
+            "fontSize": 9,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-13",
+          "Type": "text",
+          "X": 50,
+          "Y": 195.9,
+          "Width": 240,
+          "Height": 14.3,
+          "Content": "Northwind Travel Desk",
+          "Style": {
+            "fontSize": 11,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-14",
+          "Type": "text",
+          "X": 50,
+          "Y": 212.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "Attn. Accounts Payable",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-15",
+          "Type": "text",
+          "X": 50,
+          "Y": 226.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "22 Placeholder Road",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-16",
+          "Type": "text",
+          "X": 50,
+          "Y": 240.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "20095 Hamburg",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-17",
+          "Type": "text",
+          "X": 50,
+          "Y": 254.8,
+          "Width": 240,
+          "Height": 13.0,
+          "Content": "Germany",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "rect-18",
+          "Type": "rect",
+          "X": 50,
+          "Y": 294,
+          "Width": 495,
+          "Height": 24,
+          "Style": {
+            "backgroundColor": "#F1F4F9",
+            "borderWidth": 0
+          }
+        },
+        {
+          "Id": "text-19",
+          "Type": "text",
+          "X": 58,
+          "Y": 301.7,
+          "Width": 200,
+          "Height": 11.7,
+          "Content": "Description",
+          "Style": {
+            "fontSize": 9,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-20",
+          "Type": "text",
+          "X": 330,
+          "Y": 301.7,
+          "Width": 50,
+          "Height": 11.7,
+          "Content": "Qty",
+          "Style": {
+            "fontSize": 9,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-21",
+          "Type": "text",
+          "X": 395,
+          "Y": 301.7,
+          "Width": 75,
+          "Height": 11.7,
+          "Content": "Unit price",
+          "Style": {
+            "fontSize": 9,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-22",
+          "Type": "text",
+          "X": 457,
+          "Y": 301.7,
+          "Width": 80,
+          "Height": 11.7,
+          "Content": "Amount",
+          "Style": {
+            "fontSize": 9,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-23",
+          "Type": "text",
+          "X": 58,
+          "Y": 326.8,
+          "Width": 260,
+          "Height": 13.0,
+          "Content": "Conference room booking",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-24",
+          "Type": "text",
+          "X": 330,
+          "Y": 326.8,
+          "Width": 50,
+          "Height": 13.0,
+          "Content": "1",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-25",
+          "Type": "text",
+          "X": 385,
+          "Y": 326.8,
+          "Width": 85,
+          "Height": 13.0,
+          "Content": "840.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-26",
+          "Type": "text",
+          "X": 447,
+          "Y": 326.8,
+          "Width": 90,
+          "Height": 13.0,
+          "Content": "840.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "rect-27",
+          "Type": "rect",
+          "X": 50,
+          "Y": 347,
+          "Width": 495,
+          "Height": 0.6,
+          "Style": {
+            "backgroundColor": "#D6DBE4",
+            "borderWidth": 0
+          }
+        },
+        {
+          "Id": "text-28",
+          "Type": "text",
+          "X": 58,
+          "Y": 351.8,
+          "Width": 260,
+          "Height": 13.0,
+          "Content": "Catering package",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-29",
+          "Type": "text",
+          "X": 330,
+          "Y": 351.8,
+          "Width": 50,
+          "Height": 13.0,
+          "Content": "24",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-30",
+          "Type": "text",
+          "X": 385,
+          "Y": 351.8,
+          "Width": 85,
+          "Height": 13.0,
+          "Content": "19.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-31",
+          "Type": "text",
+          "X": 447,
+          "Y": 351.8,
+          "Width": 90,
+          "Height": 13.0,
+          "Content": "456.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "rect-32",
+          "Type": "rect",
+          "X": 50,
+          "Y": 372,
+          "Width": 495,
+          "Height": 0.6,
+          "Style": {
+            "backgroundColor": "#D6DBE4",
+            "borderWidth": 0
+          }
+        },
+        {
+          "Id": "text-33",
+          "Type": "text",
+          "X": 58,
+          "Y": 376.8,
+          "Width": 260,
+          "Height": 13.0,
+          "Content": "Service and setup",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-34",
+          "Type": "text",
+          "X": 330,
+          "Y": 376.8,
+          "Width": 50,
+          "Height": 13.0,
+          "Content": "1",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-35",
+          "Type": "text",
+          "X": 385,
+          "Y": 376.8,
+          "Width": 85,
+          "Height": 13.0,
+          "Content": "180.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-36",
+          "Type": "text",
+          "X": 447,
+          "Y": 376.8,
+          "Width": 90,
+          "Height": 13.0,
+          "Content": "180.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "rect-37",
+          "Type": "rect",
+          "X": 50,
+          "Y": 397,
+          "Width": 495,
+          "Height": 0.6,
+          "Style": {
+            "backgroundColor": "#D6DBE4",
+            "borderWidth": 0
+          }
+        },
+        {
+          "Id": "text-38",
+          "Type": "text",
+          "X": 343,
+          "Y": 417.8,
+          "Width": 100,
+          "Height": 13.0,
+          "Content": "Subtotal",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-39",
+          "Type": "text",
+          "X": 437,
+          "Y": 417.8,
+          "Width": 100,
+          "Height": 13.0,
+          "Content": "1,476.00 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-40",
+          "Type": "text",
+          "X": 343,
+          "Y": 437.8,
+          "Width": 100,
+          "Height": 13.0,
+          "Content": "VAT 19 %",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-41",
+          "Type": "text",
+          "X": 437,
+          "Y": 437.8,
+          "Width": 100,
+          "Height": 13.0,
+          "Content": "280.44 EUR",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "rect-42",
+          "Type": "rect",
+          "X": 335,
+          "Y": 457,
+          "Width": 210,
+          "Height": 26,
+          "Style": {
+            "backgroundColor": "#F1F4F9",
+            "borderWidth": 0
+          }
+        },
+        {
+          "Id": "text-43",
+          "Type": "text",
+          "X": 343,
+          "Y": 462.9,
+          "Width": 100,
+          "Height": 14.3,
+          "Content": "Total due",
+          "Style": {
+            "fontSize": 11,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-44",
+          "Type": "text",
+          "X": 437,
+          "Y": 462.9,
+          "Width": 100,
+          "Height": 14.3,
+          "Content": "1,756.44 EUR",
+          "Style": {
+            "fontSize": 11,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "bold",
+            "color": "#111827",
+            "textAlign": "right"
+          }
+        },
+        {
+          "Id": "text-45",
+          "Type": "text",
+          "X": 50,
+          "Y": 513.8,
+          "Width": 495,
+          "Height": 13.0,
+          "Content": "Please transfer the total amount by the due date, quoting the invoice number.",
+          "Style": {
+            "fontSize": 10,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#111827",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-46",
+          "Type": "text",
+          "X": 50,
+          "Y": 792.6,
+          "Width": 300,
+          "Height": 10.4,
+          "Content": "Sample file – fictitious data, not a real invoice",
+          "Style": {
+            "fontSize": 8,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "left"
+          }
+        },
+        {
+          "Id": "text-47",
+          "Type": "text",
+          "X": 445,
+          "Y": 792.6,
+          "Width": 100,
+          "Height": 10.4,
+          "Content": "Page 1 of 1",
+          "Style": {
+            "fontSize": 8,
+            "fontFamily": "LiberationSans",
+            "fontWeight": "normal",
+            "color": "#5A6373",
+            "textAlign": "right"
+          }
+        }
+      ]
+    }
+  ],
+  "SharedElements": [],
+  "PageSettings": {
+    "Width": 595,
+    "Height": 842,
+    "Orientation": "portrait",
+    "Unit": "pt",
+    "Margins": {
+      "Top": 0,
+      "Right": 0,
+      "Bottom": 0,
+      "Left": 0
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "regions": [
+    {
+      "page": 1,
+      "x": 413,
+      "y": 494,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 413,
+      "y": 469,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 413,
+      "y": 444,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 480,
+      "y": 494,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 480,
+      "y": 469,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 480,
+      "y": 444,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 472,
+      "y": 403,
+      "width": 67,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 480,
+      "y": 383,
+      "width": 59,
+      "height": 13
+    },
+    {
+      "page": 1,
+      "x": 333,
+      "y": 348,
+      "width": 214,
+      "height": 33
+    }
+  ],
+  "removedElements": 11,
+  "passed": true,
+  "residualCoveredElementCount": 0,
+  "residualExtractableMatches": 0,
+  "findings": []
+}

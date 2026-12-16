@@ -1,4 +1,5 @@
 import type { CodeLanguage } from '@/services/codeWorkspaceApi';
+import { isSessionLeaving } from '@/components/Editor/sessionLeave';
 
 /**
  * Code that was still unsaved when its workspace was left inside the app (sidebar, browser Back, links).
@@ -30,7 +31,8 @@ let session = 0;
 
 const unsaved = () => [...drafts.values()].some(entry => entry.saving || Object.keys(entry.texts).length > 0);
 const warn = (event: BeforeUnloadEvent) => {
-  if (!unsaved()) return;
+  // Sign-out or organization switch already asked about this code before the session changed.
+  if (isSessionLeaving() || !unsaved()) return;
   event.preventDefault();
   event.returnValue = '';
 };
@@ -68,8 +70,15 @@ export const leftCodeDrafts = {
     if (drafts.get(key) === entry) drafts.delete(key);
     guard();
   },
-  /** Something kept here is not stored yet (used by the tab-close warning and tests). */
+  /** Something kept here is not stored yet (used by the tab-close warning, the session guard and tests). */
   hasUnsaved: unsaved,
+  /** Resolves when every background save running now has finished, successfully or not. */
+  async settle() {
+    for (let running = [...drafts.values()].filter(entry => entry.saving); running.length > 0;
+      running = [...drafts.values()].filter(entry => entry.saving)) {
+      await Promise.all(running.map(entry => entry.settled));
+    }
+  },
   /** Only after the session has really ended (confirmed sign-out). */
   endSession() {
     drafts.clear();

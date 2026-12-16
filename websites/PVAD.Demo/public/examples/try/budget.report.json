@@ -1,0 +1,242 @@
+{
+  "name": "Quarterly budget",
+  "sheet": "Budget",
+  "rows": 5,
+  "columns": 6,
+  "pages": 1,
+  "formulas": 8,
+  "grid": [
+    [
+      {
+        "text": "Item",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Q1",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Q2",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Q3",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Q4",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Total",
+        "formula": null,
+        "format": null,
+        "number": false
+      }
+    ],
+    [
+      {
+        "text": "Venue",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1,200",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "900",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "1,500",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "800",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "4,400",
+        "formula": "=SUM(B2:E2)",
+        "format": "#,##0",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Catering",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "640",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "720",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "580",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "910",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "2,850",
+        "formula": "=SUM(B3:E3)",
+        "format": "#,##0",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Travel",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "300",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "450",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "380",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "520",
+        "formula": null,
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "1,650",
+        "formula": "=SUM(B4:E4)",
+        "format": "#,##0",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Total",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2,140",
+        "formula": "=SUM(B2:B4)",
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "2,070",
+        "formula": "=SUM(C2:C4)",
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "2,460",
+        "formula": "=SUM(D2:D4)",
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "2,230",
+        "formula": "=SUM(E2:E4)",
+        "format": "#,##0",
+        "number": true
+      },
+      {
+        "text": "8,900",
+        "formula": "=SUM(F2:F4)",
+        "format": "#,##0",
+        "number": true
+      }
+    ]
+  ],
+  "totals": [
+    {
+      "cell": "F2",
+      "formula": "=SUM(B2:E2)",
+      "value": "4,400"
+    },
+    {
+      "cell": "F3",
+      "formula": "=SUM(B3:E3)",
+      "value": "2,850"
+    },
+    {
+      "cell": "F4",
+      "formula": "=SUM(B4:E4)",
+      "value": "1,650"
+    },
+    {
+      "cell": "B5",
+      "formula": "=SUM(B2:B4)",
+      "value": "2,140"
+    },
+    {
+      "cell": "C5",
+      "formula": "=SUM(C2:C4)",
+      "value": "2,070"
+    },
+    {
+      "cell": "D5",
+      "formula": "=SUM(D2:D4)",
+      "value": "2,460"
+    },
+    {
+      "cell": "E5",
+      "formula": "=SUM(E2:E4)",
+      "value": "2,230"
+    },
+    {
+      "cell": "F5",
+      "formula": "=SUM(F2:F4)",
+      "value": "8,900"
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/demo-samples/generate.mjs",
+  "engine": {
+    "version": "2.0.0",
+    "commit": "48ebc5113d9f32ed8a36859cbf03a3cc8a0089fb",
+    "uncommittedChanges": true
+  },
+  "license": "Synthetic test session; used only to render these samples.",
+  "inputs": {
+    "form.json": "44e809a2056bab80ef67714a726abce645a2c6be813670a10c23e7f2a60c5223",
+    "invoice.ar.json": "822f0b5ec51748392fd3cb3f4071902e5a85bc4dc5f153c334e073c5c076832a",
+    "invoice.de.json": "7269930b87c1acbe1ca7d92bf0d51ab0b1aa95d55105ee2f38bc1f3556f77564",
+    "invoice.en.json": "0ed4ecb94d53d28a36856cbe58da8550b7d8acf3942b9ddaf6b153fad9f6d639",
+    "report.json": "b7779860286e487d1c04642a12c12363955a95ea40fb3b5a506cbeac215b8ba9"
+  },
+  "program": "fbf1a84c91dd4a9b085ac9dc34f62f7fe678d238f2b12832bde4fc6c97a53e0a",
+  "excerpts": {
+    "report": "public static PdfDocument Report(ReportInput data, string dataset, int rowCount, string fonts)\n{\n    var document = NewDocument(fonts, $\"{data.Title} – {data.Datasets[dataset]}\");\n    var text = (double size, bool bold) => new PdfDrawTextOptions { FontSize = size, Bold = bold, Language = \"en\" };\n    var money = (decimal value) => value.ToString(\"N2\", CultureInfo.InvariantCulture);\n\n    // Deterministic pseudo-random orders: the same seed always yields the same report.\n    var random = new Random(data.Seed);\n    var start = new DateOnly(2026, 10, 1);\n    var orders = Enumerable.Range(0, rowCount).Select(index =>\n    {\n        var region = data.Regions[random.Next(data.Regions.Count)];\n        var product = data.Products[random.Next(data.Products.Count)];\n        var quantity = random.Next(1, 40);\n        var revenue = quantity * (decimal)Math.Round(5 + random.NextDouble() * 60, 2);\n        return (Id: $\"SO-{10001 + index}\", Date: start.AddDays(index * 91 / rowCount), Region: region,\n            Product: product, Quantity: quantity, Revenue: revenue);\n    }).ToList();\n    var totals = data.Regions.ToDictionary(region => region, region => orders.Where(order => order.Region == region).Sum(order => order.Revenue));\n\n    PdfTableOptions Table(bool withRegion) => new()\n    {\n        HasHeaderRow = true, ShowContinuationMarkers = true, HeaderFillColor = Band,\n        AlternateRowFillColor = PdfColor.FromRgb(250, 251, 253), BorderColor = Rule, FontSize = 9, RowHeight = 20,\n        DrawInnerVerticalBorders = false,\n        ColumnWidths = withRegion ? [70, 72, 60, 120, 50, 143] : [80, 80, 150, 60, 145],\n        ColumnAlignments = withRegion\n            ? [PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Right, PdfTextAlignment.Right]\n            : [PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Left, PdfTextAlignment.Right, PdfTextAlignment.Right],\n    };\n    IReadOnlyList<string> Row((string Id, DateOnly Date, string Region, string Product, int Quantity, decimal Revenue) order, bool withRegion) =>\n        withRegion\n            ? [order.Id, order.Date.ToString(\"yyyy-MM-dd\", CultureInfo.InvariantCulture), order.Region, order.Product, $\"{order.Quantity}\", money(order.Revenue)]\n            : [order.Id, order.Date.ToString(\"yyyy-MM-dd\", CultureInfo.InvariantCulture), order.Product, $\"{order.Quantity}\", money(order.Revenue)];\n\n    if (dataset == \"chart\")\n    {\n        // Bar chart drawn with page drawing calls (rectangles and text); PVAD.Pdf has no chart element.\n        var page = document.AddPage();\n        var writer = new InvoiceWriter(page, rtl: false);\n        writer.Text(data.Title, 40, 70, 22, bold: true, color: Accent);\n        writer.Text(data.Subtitle, 40, 92, 10, color: Muted);\n        writer.Text(\"Revenue by region (EUR)\", 40, 140, 14, bold: true);\n        var maximum = Math.Max(1m, totals.Values.Max());\n        var top = 170.0;\n        foreach (var region in data.Regions)\n        {\n            var length = (double)(totals[region] / maximum) * 330;\n            writer.Text(region, 40, top + 14, 10);\n            page.DrawRectangle(110, page.Height - top - 20, Math.Max(1, length), 20, 0.1, fill: true, strokeColor: Accent, fillColor: Accent);\n            writer.Text(money(totals[region]), 118 + length, top + 14, 10);\n            top += 34;\n        }\n        writer.Rule(40, top + 6, 515);\n        writer.Text($\"Total: {money(totals.Values.Sum())} EUR from {orders.Count} orders\", 40, top + 28, 11, bold: true);\n        writer.Text(\"The order list starts on the next page.\", 40, top + 48, 10, color: Muted);\n    }\n\n    var flow = document.CreateFlow(new PdfFlowOptions { MarginTop = 56, MarginBottom = 56, KeepHeadingsWithNextBlock = true });\n    if (dataset != \"chart\")\n    {\n        flow.AddBookmark(data.Title);\n        flow.AddTextLine(data.Title, new PdfDrawTextOptions { FontSize = 22, Bold = true, FillColor = Accent, Language = \"en\" });\n        flow.AddParagraph(data.Subtitle, new PdfParagraphOptions { FontSize = 10, FillColor = Muted, Language = \"en\" });\n    }\n\n    if (dataset == \"grouped\")\n    {\n        // Master-detail: one table per region, each with its own repeated header and a subtotal.\n        foreach (var region in data.Regions)\n        {\n            var group = orders.Where(order => order.Region == region).ToList();\n            flow.AddBookmark(region);\n            flow.AddTextLine($\"{region} – {group.Count} orders\", text(14, true));\n            var rows = new List<IReadOnlyList<string>> { data.Columns.Where(column => column != \"Region\").ToList() };\n            rows.AddRange(group.Select(order => Row(order, withRegion: false)));\n            flow.AddSimpleTable(rows, Table(withRegion: false));\n            flow.AddParagraph($\"Subtotal {region}: {money(totals[region])} EUR\",\n                new PdfParagraphOptions { FontSize = 10, Bold = true, Alignment = PdfTextAlignment.Right, Language = \"en\" });\n        }\n        flow.AddParagraph($\"Total: {money(totals.Values.Sum())} EUR\", new PdfParagraphOptions { FontSize = 12, Bold = true, Alignment = PdfTextAlignment.Right, Language = \"en\" });\n    }\n    else\n    {\n        flow.AddBookmark(\"Order details\");\n        flow.AddTextLine(\"Order details\", text(14, true));\n        var rows = new List<IReadOnlyList<string>> { data.Columns };\n        rows.AddRange(orders.Select(order => Row(order, withRegion: true)));\n        flow.AddSimpleTable(rows, Table(withRegion: true));\n    }\n\n    document.AddPageNumbers(new PdfPageNumberOptions { FontSize = 8, FillColor = Muted, Y = 28 });\n    return document;\n}",
+    "form": "public static PdfDocument Form(FormInput data, string fonts)\n{\n    var document = NewDocument(fonts, data.Title);\n    var page = document.AddPage();\n    var writer = new InvoiceWriter(page, rtl: false);\n    writer.Text(data.Title, 50, 70, 22, bold: true, color: Accent);\n    writer.Text(data.Subtitle, 50, 92, 10, color: Muted);\n    var top = 140.0;\n    foreach (var field in data.TextFields)\n    {\n        writer.Text(field.Label, 50, top, 10, bold: true);\n        // The visible label becomes the field's accessible name (/TU), read by screen readers and viewers.\n        using (page.BeginAccessibilityElement(new PdfAccessibilityProperties { Role = PdfStructureRole.Form, AlternateText = field.Label }))\n            page.AddTextField(field.Name, 50, page.Height - top - 34, 495, 24, field.Value, 11);\n        top += 62;\n    }\n    foreach (var box in data.CheckBoxes)\n    {\n        using (page.BeginAccessibilityElement(new PdfAccessibilityProperties { Role = PdfStructureRole.Form, AlternateText = box.Label }))\n            page.AddCheckBox(box.Name, 50, page.Height - top - 2, 12, box.Checked);\n        writer.Text(box.Label, 70, top - 1, 10);\n        top += 28;\n    }\n    return document;\n}"
+  },
+  "samples": [
+    {
+      "id": "invoice-en",
+      "file": "invoice.en.pdf",
+      "input": "invoice.en.json",
+      "kind": "invoice",
+      "language": "en",
+      "sha256": "062ed848d0a6c6f59b8aea2efb41c3c141bdc4291e28168608c9a7aedf9af837",
+      "bytes": 183038,
+      "pages": 1,
+      "thumbnail": "invoice.en.png",
+      "thumbnailSha256": "4a5dd9efd28e14f35f705d8a57b22feaa2f0b4b76a60b9c9b0b4af64c76e8dcb"
+    },
+    {
+      "id": "invoice-de",
+      "file": "invoice.de.pdf",
+      "input": "invoice.de.json",
+      "kind": "invoice",
+      "language": "de",
+      "sha256": "e79852d0646979e9bfed5a09db1a64e18c8d3f555adbab02ccb2ace1f5626b2a",
+      "bytes": 183182,
+      "pages": 1,
+      "thumbnail": "invoice.de.png",
+      "thumbnailSha256": "8e35b734c3368d76cfba53b61d672bbc757093585de8bedae859be2910f782a9"
+    },
+    {
+      "id": "invoice-ar",
+      "file": "invoice.ar.pdf",
+      "input": "invoice.ar.json",
+      "kind": "invoice",
+      "language": "ar",
+      "sha256": "fc168aa81596f552442951fb8c5df7e77e143443d0ea6f48ccff5197feb963ca",
+      "bytes": 294767,
+      "pages": 1,
+      "thumbnail": "invoice.ar.png",
+      "thumbnailSha256": "2ae7fe1bb292ed4e95baf4c542a20e1eec74a6a35b8cce01f74444830cc485a9"
+    },
+    {
+      "id": "report-orders-short",
+      "file": "report.orders.short.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "orders",
+      "scope": "short",
+      "sha256": "c55360f4d7a3a493132979e7264140d7b792ce91b24437107aed602d4a8c3dcb",
+      "bytes": 185791,
+      "pages": 2,
+      "thumbnail": "report.orders.short.png",
+      "thumbnailSha256": "c1fd4f87da738ba512760be71e336a393fb127c549cc9e10a42ad81d3125c59a"
+    },
+    {
+      "id": "report-orders-long",
+      "file": "report.orders.long.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "orders",
+      "scope": "long",
+      "sha256": "e4e3e134f00ae49a565c698c79abbdd30d7894b3b6bf432faee0bbcc07eb65bc",
+      "bytes": 215421,
+      "pages": 13,
+      "thumbnail": "report.orders.long.png",
+      "thumbnailSha256": "e333377d9b8a93420e234927fbbca3454c886709bc44d991f769c5d9d410ebcd"
+    },
+    {
+      "id": "report-grouped-short",
+      "file": "report.grouped.short.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "grouped",
+      "scope": "short",
+      "sha256": "10dbf4d6005c27ec779ccbac8c7717535848c87fc4bd2ab2d8d1f65fa4bfc9de",
+      "bytes": 186625,
+      "pages": 2,
+      "thumbnail": "report.grouped.short.png",
+      "thumbnailSha256": "037d27381a06a7d71749c00354c6ec667312d75aa23e2abcf1c2fd1f7b0d671c"
+    },
+    {
+      "id": "report-grouped-long",
+      "file": "report.grouped.long.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "grouped",
+      "scope": "long",
+      "sha256": "d58885f5e19b5f29295e7ecd093107e24b037d6664acb91038cfcfcafe9ae3b9",
+      "bytes": 214126,
+      "pages": 13,
+      "thumbnail": "report.grouped.long.png",
+      "thumbnailSha256": "4ac53bf32d3386ba626b14b377f5719aed2f7340f3521a8084abfffa52457c09"
+    },
+    {
+      "id": "report-chart-short",
+      "file": "report.chart.short.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "chart",
+      "scope": "short",
+      "sha256": "c2358ec0828ded09aa03150256e6914680a34c4be7a7ad570f8d3bd1e4effd24",
+      "bytes": 186651,
+      "pages": 3,
+      "thumbnail": "report.chart.short.png",
+      "thumbnailSha256": "a587232f650b6505d0c5819afc84a332efbaf97c47b0470bed5d86379d7012c1"
+    },
+    {
+      "id": "report-chart-long",
+      "file": "report.chart.long.pdf",
+      "input": "report.json",
+      "kind": "report",
+      "language": "en",
+      "dataset": "chart",
+      "scope": "long",
+      "sha256": "2b560378e10a74f047660085479911ad64ce5e88518c955430735163375ea328",
+      "bytes": 216331,
+      "pages": 14,
+      "thumbnail": "report.chart.long.png",
+      "thumbnailSha256": "8cc5d7d243a885795de429756761cc8015f4b720e507147f47f75e4d95ea7c9f"
+    },
+    {
+      "id": "form",
+      "file": "form.pdf",
+      "input": "form.json",
+      "kind": "form",
+      "language": "en",
+      "sha256": "27c6404c28fb75a7dd18d9b5bed71cba36749c87f725f68ee159adbd2751893e",
+      "bytes": 184711,
+      "pages": 1,
+      "thumbnail": "form.png",
+      "thumbnailSha256": "65f41f0013244c0108690a4618257f9153f33224b823c06720a0fb3f59cbf0ed"
+    }
+  ],
+  "codePackage": {
+    "file": "pvade-demo-samples-code.zip",
+    "sha256": "2aaa1ce33c63344d2a9296d8cd346f1e9eb79173fab043518ab32e11a032291b"
+  },
+  "tasks": {
+    "inputs": {
+      "project-brief.docx": "18ee3af2f3611377f8710ec0c2ff81b23adb07334f11bc41b85f5b72d157e662",
+      "quarterly-chart.png": "1488a60708f341204ed2f9562f4f926401a34b667e5718928d683c2219084f49",
+      "release-checklist.md": "914d4b8661591913c3975226c82464976a8d815e19b44d304242ecddf9862cf2"
+    },
+    "program": "7dc94d5e46eb37bfcbc3479afcc9706af0b70137b7921913b51ecf2f6054aece",
+    "fixtures": "6286f9945b765e685206cbac31303b43910101cc36f53d7e18fd0708439d55af",
+    "excerpts": {
+      "einvoice": "public static PvadEInvoicePdfGenerationResult CreateEInvoice(InvoiceInput data, PdfFontLoader fonts)\n{\n    var invoice = new PvadEInvoiceDocument\n    {\n        InvoiceNumber = data.Number,\n        IssueDate = DateOnly.Parse(data.Date, CultureInfo.InvariantCulture),\n        DueDate = DateOnly.Parse(data.Due, CultureInfo.InvariantCulture),\n        Currency = data.Currency,\n        Seller = new(data.Seller.Name, TaxIdentifier: \"DE000000000\",\n            Address: new(\"1 Sample Street\", \"Berlin\", \"10115\", \"DE\")),\n        Buyer = new(data.Buyer.Name, Address: new(\"22 Placeholder Road\", \"Hamburg\", \"20095\", \"DE\")),\n        Lines = data.Items.Select((item, index) => new PvadEInvoiceDocumentLine(\n            (index + 1).ToString(CultureInfo.InvariantCulture), item.Description, item.Quantity, \"C62\",\n            item.UnitPrice, data.TaxRate * 100)).ToList(),\n        PaymentReference = data.Number,\n    };\n    var options = new PvadEInvoiceOptions\n    {\n        Standard = PvadEInvoiceStandard.FacturX,\n        Version = EInvoice.CurrentFacturXVersion,\n        Profile = \"EN 16931\",\n    };\n    var result = EInvoice.CreatePdf(invoice, options, fonts);\n    if (!result.IsGenerated)\n    {\n        throw new InvalidOperationException(string.Join(\"; \", result.Diagnostics.Select(d => d.Message)));\n    }\n    return result;\n}",
+      "redact": "public static async Task<PdfRedactionApplyResult> Redact(byte[] pdf, IReadOnlyList<PdfRedactionRegion> regions)\n{\n    var applier = new PdfRedactionApplier(new PdfRedactionPreflight());\n    await using var source = new MemoryStream(pdf, writable: false);\n    try\n    {\n        // Removes text, images and shapes inside the regions. A preflight runs first: content that only\n        // partly lies inside a region blocks the redaction instead of being left half-removed.\n        var result = await applier.ApplyAsync(source, regions);\n        // The applier checks its own result: nothing readable may remain inside the regions,\n        // and the text outside them must be unchanged.\n        return result.Verification.Passed\n            ? result\n            : throw new InvalidOperationException(string.Join(\"; \", result.Verification.Findings.Select(f => f.Message)));\n    }\n    catch (PdfRedactionBlockedException blocked)\n    {\n        var partly = blocked.Preflight.Regions.SelectMany(region => region.Covered\n            .Where(content => content.Capability != PdfRedactionCapability.Removable)\n            .Select(content => $\"region {region.RegionIndex}: {content.Kind}\"));\n        throw new InvalidOperationException($\"{blocked.Message} Partly covered: {string.Join(\", \", partly)}\", blocked);\n    }\n}",
+      "sign": "public static byte[] Sign(byte[] pdf)\n{\n    using var key = new PdfPkcs12SigningKey(DemoCertificate(), \"demo\");\n    var signed = new PdfPadesSigningService().Sign(pdf, key, new PdfSigningOptions\n    {\n        FieldName = \"DemoSignature\",\n        // A fixed time keeps the sample reproducible; leave it out to use the current time.\n        SigningTime = new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero),\n        Appearance = new PdfSignatureAppearanceOptions\n        {\n            PageNumber = 1, X = 297, Y = 220, Width = 250, Height = 60, Title = \"Demo signature\",\n        },\n    });\n    return signed.Bytes.ToArray();\n}\n\n// A self-issued certificate with a new key on every run, kept only in memory. Not trusted by anyone.\nstatic byte[] DemoCertificate()\n{\n    using var rsa = RSA.Create(2048);\n    var request = new CertificateRequest(\n        \"CN=Try PVADE demo certificate - not trusted, O=Synthetic demo data\", rsa,\n        HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);\n    request.CertificateExtensions.Add(new X509KeyUsageExtension(\n        X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.NonRepudiation, critical: true));\n    using var certificate = request.CreateSelfSigned(\n        new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2036, 12, 31, 0, 0, 0, TimeSpan.Zero));\n    return certificate.Export(X509ContentType.Pkcs12, \"demo\");\n}\n\npublic static async Task<PdfTrustReport> Inspect(byte[] pdf)\n{\n    await using var stream = new MemoryStream(pdf, writable: false);\n    return await new PdfTrustInspector().InspectAsync(stream);\n}",
+      "pdfa": "public static async Task<PdfA2bConversionResult> ConvertToPdfA(byte[] pdf)\n{\n    var converter = new PdfA2bConverter(new PdfTrustInspector());\n    await using var source = new MemoryStream(pdf, writable: false);\n    return await converter.ConvertAsync(source, new PdfA2bConversionOptions { Profile = PdfArchiveProfile.PdfA3b });\n}"
+    },
+    "samples": [
+      {
+        "id": "einvoice",
+        "file": "einvoice.facturx.pdf",
+        "report": "einvoice.facturx.report.json",
+        "demo": "einvoice",
+        "attachment": "einvoice.facturx.xml",
+        "sha256": "1949a46d731d4e36cf66820510172e0dfe3ec14ae66a4b22b4b4679f85126e02",
+        "bytes": 195178,
+        "pages": 1,
+        "reportSha256": "928d9128112fde364773a8ae78c524f0ed773c7ad53f6cc65ad858f796816bf8",
+        "thumbnail": "einvoice.facturx.png",
+        "attachmentSha256": "73c428d38a433da45e7680a394106f30eedbf6c436116442db05f1fb74f88e7c"
+      },
+      {
+        "id": "redacted-names",
+        "file": "invoice.redacted.names.pdf",
+        "report": "invoice.redacted.names.report.json",
+        "demo": "redact",
+        "variant": "names",
+        "sha256": "288935109a0f01c6adc2c4c41a609e792358451baf0d86497f4d7f11a1c0853f",
+        "bytes": 187195,
+        "pages": 1,
+        "reportSha256": "4a66c33a98e553ab14a3f77cb996b321e093ecbd27851fe6ae6ff7803e6cfb95",
+        "thumbnail": "invoice.redacted.names.png"
+      },
+      {
+        "id": "redacted-amounts",
+        "file": "invoice.redacted.amounts.pdf",
+        "report": "invoice.redacted.amounts.report.json",
+        "demo": "redact",
+        "variant": "amounts",
+        "sha256": "949e3e2367ee56a8291c40b3e202e0d99116878812c95a13fd8ffbd900e5a428",
+        "bytes": 186604,
+        "pages": 1,
+        "reportSha256": "e080618366a3e6f81b82d2ef94798cf609c72e9e1d93706cd6cb63bda66a1085",
+        "thumbnail": "invoice.redacted.amounts.png"
+      },
+      {
+        "id": "redacted-names-amounts",
+        "file": "invoice.redacted.names-amounts.pdf",
+        "report": "invoice.redacted.names-amounts.report.json",
+        "demo": "redact",
+        "variant": "names-amounts",
+        "sha256": "b133aa12ccbb19c9b9d74bc2b8a64d021268a0ef5c6474f6c25938803761b033",
+        "bytes": 185901,
+        "pages": 1,
+        "reportSha256": "299777342d5937464a74d34eadf05c7cc75862a13369a1686cb5cd1393afa135",
+        "thumbnail": "invoice.redacted.names-amounts.png"
+      },
+      {
+        "id": "signed",
+        "file": "invoice.signed.pdf",
+        "report": "invoice.signed.report.json",
+        "demo": "sign",
+        "variant": "signed",
+        "freshKey": true,
+        "sha256": "9edb9a6c49cb1f7a3aa17f9ea3d565afb2ead8ab803cebb76ec0cf58339f1d9b",
+        "bytes": 249998,
+        "pages": 1,
+        "reportSha256": "a3c529a548b2212e0041f9e10467d99b34ed017fd2ec5dca83983ff9078e1472",
+        "thumbnail": "invoice.signed.png"
+      },
+      {
+        "id": "signed-changed",
+        "file": "invoice.signed.changed.pdf",
+        "report": "invoice.signed.changed.report.json",
+        "demo": "sign",
+        "variant": "changed",
+        "fixture": true,
+        "freshKey": true,
+        "sha256": "91c7a31ea3761595e1f5eaec48a10a718fae8589ad5606c22b352be3fa19ccff",
+        "bytes": 249998,
+        "pages": 1,
+        "reportSha256": "c5decf097c1a00114e92028126284ade1876b4de7ee7eb280c11a26a7aeb21ae",
+        "thumbnail": "invoice.signed.changed.png"
+      },
+      {
+        "id": "pdfa",
+        "file": "invoice.pdfa-3b.pdf",
+        "report": "invoice.pdfa-3b.report.json",
+        "demo": "pdfa",
+        "variant": "valid",
+        "sha256": "b038f9de5c56ab3fd4e0b34e3f6fd5e88510e0f2030657a01951029a5904bb69",
+        "bytes": 186513,
+        "pages": 1,
+        "reportSha256": "5993abe794559b7fa61e2a0ff0ac686884197b658fbb53f7ee12f659f8c9f4a6",
+        "thumbnail": "invoice.pdfa-3b.png"
+      },
+      {
+        "id": "pdfa-plain",
+        "file": "invoice.en.pdf",
+        "report": "invoice.en.pdfa-report.json",
+        "demo": "pdfa",
+        "variant": "plain",
+        "existing": true,
+        "sha256": "062ed848d0a6c6f59b8aea2efb41c3c141bdc4291e28168608c9a7aedf9af837",
+        "bytes": 183038,
+        "pages": 1,
+        "reportSha256": "7919e454efd8556c2d0b5d450aff2c53fc9840abb25fb6f08ecd7ce5954dfac9",
+        "thumbnail": "invoice.en.png"
+      },
+      {
+        "id": "pdfa-broken",
+        "file": "invoice.broken-pdfa.pdf",
+        "report": "invoice.broken-pdfa.report.json",
+        "demo": "pdfa",
+        "variant": "broken",
+        "fixture": true,
+        "sha256": "4d2d0c0253d15fc1fe44647e5a406b911620570f113a3e4505b5735ec8faa2eb",
+        "bytes": 186767,
+        "pages": 1,
+        "reportSha256": "037f5c27a41aeb684417ca707cdf36588c694545f4bd59021d9f35f6ea8bd123",
+        "thumbnail": "invoice.broken-pdfa.png"
+      },
+      {
+        "id": "convert-markdown",
+        "file": "release-checklist.pdf",
+        "report": "release-checklist.report.json",
+        "demo": "convert",
+        "source": "release-checklist.md",
+        "fixture": true,
+        "sha256": "767acad98583f795f95e57c8eca6e62efdcb4b3b735448714ee2ca40743c7157",
+        "bytes": 182201,
+        "pages": 1,
+        "reportSha256": "c342bdcb9cc56b1910b0e802affade7470e29527ad90a206b7b8280e4b922323",
+        "thumbnail": "release-checklist.png",
+        "sourceSha256": "914d4b8661591913c3975226c82464976a8d815e19b44d304242ecddf9862cf2"
+      },
+      {
+        "id": "convert-docx",
+        "file": "project-brief.pdf",
+        "report": "project-brief.report.json",
+        "demo": "convert",
+        "source": "project-brief.docx",
+        "fixture": true,
+        "sha256": "3aaf23306867f625cbdd9084f1ea2de06de04f41ed5c41dbcd77ae7d014a48fa",
+        "bytes": 181900,
+        "pages": 1,
+        "reportSha256": "c5b0e34057b1898d4a4220502a64d75c621e44df232b518071e5c99b723c9453",
+        "thumbnail": "project-brief.png",
+        "sourceSha256": "18ee3af2f3611377f8710ec0c2ff81b23adb07334f11bc41b85f5b72d157e662"
+      },
+      {
+        "id": "convert-image",
+        "file": "quarterly-chart.on-page.pdf",
+        "report": "quarterly-chart.on-page.report.json",
+        "demo": "convert",
+        "source": "quarterly-chart.png",
+        "fixture": true,
+        "sha256": "05d21a77d408837d79e82e2cf155e6470a61420475b2d9e6da47e33aa90dabc8",
+        "bytes": 5778,
+        "pages": 1,
+        "reportSha256": "038d3fc588a560a65270c872e040c68098a665134a3b751af2a9b10df3a960f4",
+        "thumbnail": "quarterly-chart.on-page.png",
+        "sourceSha256": "1488a60708f341204ed2f9562f4f926401a34b667e5718928d683c2219084f49"
+      }
+    ],
+    "codePackage": {
+      "file": "pvade-demo-pdf-tasks-code.zip",
+      "sha256": "5c87ef512c750cfc17f3adb1a94f3d0e10bc893530811244c6c55f16aad2707f"
+    }
+  },
+  "wave3": {
+    "inputs": {
+      "booking-summary.jrxml": "8d6c71e699fdec9619aa5b06f3c75c48002fe7bfdc4ef42aa11afe1ef07cf5b7",
+      "budget.aspose-cells.cs": "78e09604fa61e2d96c439836db21ab4f89f00a05425711e17aaac767c46230aa",
+      "invoice-template.design.json": "7b365b6e42d17e18bd690b7221f51a24d7ca6359b43f79b823889cb2fe02da61",
+      "order-confirmation.itext7.cs": "9d9536d55dd8eaf59cbb78d3df3b91cd002d7d925ce4e9dd4cd3e7f91076b4a2"
+    },
+    "program": "cad072c1534f5ae78e4667d4717f35cb2613c6cdf65c1f3953c68319c318bafd",
+    "excerpts": {
+      "budget": "public static PvadWorkbook Budget()\n{\n    var workbook = new PvadWorkbook(\"Quarterly budget\");\n    var sheet = workbook.AddSheet(\"Budget\");\n    sheet.Column(0).Width(12);\n    Header(sheet, \"Item\", \"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Total\");\n    const string amount = \"#,##0\";\n    (string Item, int[] Amounts)[] rows = [(\"Venue\", [1200, 900, 1500, 800]), (\"Catering\", [640, 720, 580, 910]), (\"Travel\", [300, 450, 380, 520])];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        for (var col = 0; col < 4; col++) sheet.Cell(row + 1, col + 1).Value(rows[row].Amounts[col]).NumberFormat(amount);\n        sheet.Cell(row + 1, 5).Formula($\"=SUM(B{row + 2}:E{row + 2})\").NumberFormat(amount);\n    }\n    sheet.Cell(4, 0).Value(\"Total\").Style(style => style.Bold());\n    for (var col = 1; col <= 5; col++)\n        sheet.Cell(4, col).Formula($\"=SUM({Column(col)}2:{Column(col)}4)\").NumberFormat(amount).Style(style => style.Bold());\n    return workbook;\n}",
+      "pricelist": "public static PvadWorkbook PriceList()\n{\n    var workbook = new PvadWorkbook(\"Price list with VAT\");\n    var sheet = workbook.AddSheet(\"Prices\");\n    sheet.Column(0).Width(20);\n    sheet.Column(1).Width(6);\n    for (var col = 2; col <= 5; col++) sheet.Column(col).Width(10);\n    Header(sheet, \"Item\", \"Qty\", \"Unit price\", \"Net\", \"VAT 19 %\", \"Gross\");\n    (string Item, int Quantity, double Price)[] rows = [(\"Conference room\", 1, 840), (\"Catering package\", 24, 19), (\"Service and setup\", 1, 180),\n        (\"Projector\", 2, 65), (\"Name badges\", 40, 1.5), (\"Parking\", 6, 12)];\n    for (var row = 0; row < rows.Length; row++)\n    {\n        var at = row + 2;\n        sheet.Cell(row + 1, 0).Value(rows[row].Item);\n        sheet.Cell(row + 1, 1).Value(rows[row].Quantity);\n        sheet.Cell(row + 1, 2).Value(rows[row].Price).NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 3).Formula($\"=B{at}*C{at}\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 4).Formula($\"=ROUND(D{at}*0.19,2)\").NumberFormat(\"#,##0.00\");\n        sheet.Cell(row + 1, 5).Formula($\"=D{at}+E{at}\").NumberFormat(\"#,##0.00\");\n    }\n    var total = rows.Length + 1;\n    sheet.Cell(total, 0).Value(\"Total\").Style(style => style.Bold());\n    foreach (var col in new[] { 3, 4, 5 })\n        sheet.Cell(total, col).Formula($\"=SUM({Column(col)}2:{Column(col)}{total})\").NumberFormat(\"#,##0.00\").Style(style => style.Bold());\n    return workbook;\n}",
+      "orderlines": "public static PvadWorkbook OrderLines()\n{\n    var workbook = new PvadWorkbook(\"Order lines\");\n    var sheet = workbook.AddSheet(\"Lines\");\n    sheet.Column(0).Width(10);\n    sheet.Column(1).Width(8);\n    sheet.Column(2).Width(10);\n    sheet.Column(3).Width(12);\n    Header(sheet, \"Item\", \"Qty\", \"Unit price\", \"Amount\");\n    const int lines = 120;\n    for (var line = 1; line <= lines; line++)\n    {\n        var at = line + 1;\n        sheet.Cell(line, 0).Value($\"A-{line:000}\");\n        sheet.Cell(line, 1).Value(line % 7 + 1);\n        sheet.Cell(line, 2).Value(4.5 + line % 9 * 2.25).NumberFormat(\"#,##0.00\");\n        sheet.Cell(line, 3).Formula($\"=B{at}*C{at}\").NumberFormat(\"#,##0.00\");\n    }\n    sheet.Cell(lines + 1, 0).Value(\"Total\").Style(style => style.Bold());\n    sheet.Cell(lines + 1, 3).Formula($\"=SUM(D2:D{lines + 1})\").NumberFormat(\"#,##0.00\").Style(style => style.Bold());\n    return workbook;\n}"
+    },
+    "samples": [
+      {
+        "id": "spreadsheet-budget",
+        "demo": "spreadsheet",
+        "variant": "budget",
+        "file": "budget.pdf",
+        "report": "budget.report.json",
+        "files": [
+          "budget.xlsx",
+          "budget.image.png",
+          "budget.workbook.json"
+        ],
+        "sha256": "a30d965b05108bfb2238fc354ea1ec2dc70a495c696e93dba98bce448d541f03",
+        "bytes": 181633,
+        "pages": 1,
+        "thumbnail": "budget.png",
+        "reportSha256": "ce443078733e4c8ed80ac07e2d5d1f755aa1ef7ab7539a1546fa47fb051358bd",
+        "fileDigests": {
+          "budget.xlsx": "946ae6c9db43c5197a9d8732a0136c827b3568591789ac4fad2d951ff4dbd2c4",
+          "budget.image.png": "c722245c92245cab62099dbb692bfa751354a64358a40cd3cfaf8ccd7c548c81",
+          "budget.workbook.json": "039dc33d77c41d7dac10d8fd43bbe7a38d79e005972220acce6f9c3a33ba4d3d"
+        }
+      },
+      {
+        "id": "spreadsheet-price-list",
+        "demo": "spreadsheet",
+        "variant": "price-list",
+        "file": "price-list.pdf",
+        "report": "price-list.report.json",
+        "files": [
+          "price-list.xlsx",
+          "price-list.image.png",
+          "price-list.workbook.json"
+        ],
+        "sha256": "62688bae3c63360326ad74ae1b7ad98f7dc2d842f2576dc7a99e4a3c031da586",
+        "bytes": 182652,
+        "pages": 1,
+        "thumbnail": "price-list.png",
+        "reportSha256": "31696e7141da3445f53e55817bdb9433cc0125902fc175b8ee04a4446f8e6146",
+        "fileDigests": {
+          "price-list.xlsx": "28c888b6fa9195f7bcfeddec01ec33f95fcdb004ba7734c95e4c89da0f2fb5c7",
+          "price-list.image.png": "c5408fc6ab604678569c91d5e463503ea6a16fbf9b64cf41dd24fdc696cf7102",
+          "price-list.workbook.json": "9cf363f8529936835fb06c65948a2b4c8d8ff497e06e04f4bf5923359363cd2e"
+        }
+      },
+      {
+        "id": "spreadsheet-order-lines",
+        "demo": "spreadsheet",
+        "variant": "order-lines",
+        "file": "order-lines.pdf",
+        "report": "order-lines.report.json",
+        "files": [
+          "order-lines.xlsx",
+          "order-lines.image.png",
+          "order-lines.workbook.json"
+        ],
+        "sha256": "300c8951d1553628e7df56ebebef73fa070190f345959b84262894212001870e",
+        "bytes": 191379,
+        "pages": 4,
+        "thumbnail": "order-lines.png",
+        "reportSha256": "01fdf154c14808fc5c278840816d7632acdb96b2c8f0bcc2553c022ec69f3b88",
+        "fileDigests": {
+          "order-lines.xlsx": "020a5a167529ddf03678c9e8ca15265393469c103178e6cc56ac8eabff1fc25c",
+          "order-lines.image.png": "a350fabf0fa5c6e2fd2d69283c6ca38730128eb16558169002e94c6cf7c8d259",
+          "order-lines.workbook.json": "47116ca24bf94ea6f63c02e8096da6ae334c389ac42556dc74f9d9ed28821d41"
+        }
+      },
+      {
+        "id": "migrate-itext7",
+        "demo": "migrate-code",
+        "variant": "itext7",
+        "file": "itext7.after.cs",
+        "report": "itext7.migration.json",
+        "files": [
+          "itext7.before.cs"
+        ],
+        "sha256": "ea0854a634d407bf6f98da564d524ac8722cc11f5edd89f863d98d98a5d69fa9",
+        "bytes": 749,
+        "reportSha256": "2949a475e54f167d53eea7b33bf272ef4ce6600c89feaa6841a7c92843d6f602",
+        "fileDigests": {
+          "itext7.before.cs": "9d9536d55dd8eaf59cbb78d3df3b91cd002d7d925ce4e9dd4cd3e7f91076b4a2"
+        }
+      },
+      {
+        "id": "migrate-aspose-cells",
+        "demo": "migrate-code",
+        "variant": "aspose-cells",
+        "file": "aspose-cells.after.cs",
+        "report": "aspose-cells.migration.json",
+        "files": [
+          "aspose-cells.before.cs"
+        ],
+        "sha256": "e9695bad0c90536280d94c72bac046e8922e01b6e08c0d35487e7caaf4513f21",
+        "bytes": 608,
+        "reportSha256": "dd801cb001cb2a236a4b7333fad9df425a0e00e327829a754ef1e4a2a27e1f68",
+        "fileDigests": {
+          "aspose-cells.before.cs": "78e09604fa61e2d96c439836db21ab4f89f00a05425711e17aaac767c46230aa"
+        }
+      },
+      {
+        "id": "migrate-report",
+        "demo": "migrate-report",
+        "variant": "jasperreports",
+        "file": "booking-summary.pdf",
+        "report": "booking-summary.report.json",
+        "files": [
+          "booking-summary.design.json"
+        ],
+        "source": "booking-summary.jrxml",
+        "sha256": "c2cad3a21ad778d11c956c37654ecefeedf5282732a91a69d42198f6fd4ce02c",
+        "bytes": 180573,
+        "pages": 1,
+        "thumbnail": "booking-summary.png",
+        "reportSha256": "75e03ac40ecc21be4451e7ed1c5f6df581038b2db756f0fa3af73567755e2e59",
+        "fileDigests": {
+          "booking-summary.design.json": "92f0184258804de5c0447dab8bec936d94f05b5bfce8af183bd50f694be71149"
+        },
+        "sourceSha256": "8d6c71e699fdec9619aa5b06f3c75c48002fe7bfdc4ef42aa11afe1ef07cf5b7"
+      },
+      {
+        "id": "import-pdf",
+        "demo": "import",
+        "variant": "invoice",
+        "file": "invoice.imported.pdf",
+        "report": "invoice.imported.report.json",
+        "files": [
+          "invoice.imported.design.json"
+        ],
+        "sha256": "e17857b711b6d6ff43299398b0c8abe9d72502e0cc8fbf5296fee907af925894",
+        "bytes": 183124,
+        "pages": 1,
+        "thumbnail": "invoice.imported.png",
+        "reportSha256": "3f474109f7d864a97612c1a831c7b40c8306f2097ed2a1596c1faed0f3e84544",
+        "fileDigests": {
+          "invoice.imported.design.json": "73e1c1cd61b70066f74a3191198f001af6be70b3fcf6eefe9687598400da7725"
+        }
+      },
+      {
+        "id": "designer-template",
+        "demo": "designer",
+        "variant": "invoice",
+        "file": "invoice-template.pdf",
+        "report": "invoice-template.report.json",
+        "files": [
+          "invoice-template.pvadp"
+        ],
+        "source": "invoice-template.design.json",
+        "sha256": "f970eccad51d7168fc558e805029a2d1813cde82c995b49f195b83658cc90e1f",
+        "bytes": 183071,
+        "pages": 1,
+        "thumbnail": "invoice-template.png",
+        "reportSha256": "5add098d63181ec364e03e9fc843f95176b93d3a1862472d5c3762299ac494aa",
+        "fileDigests": {
+          "invoice-template.pvadp": "0768b595cf53c33f002b9537a93a7f99cb7851f8e79c35faf8237b6d5c4066bc"
+        },
+        "sourceSha256": "7b365b6e42d17e18bd690b7221f51a24d7ca6359b43f79b823889cb2fe02da61"
+      }
+    ],
+    "mailMerge": {
+      "input": "c9de45924a0a7c875cc265aa47c80849d10319de9624610a2c3f7acf295480a7",
+      "program": "ae5aa5413050733515c53436c2afae89e9f8233a34f4dfc46b6005ad63ace644",
+      "letters": 10,
+      "excerpt": "var rows = Letters.Read(args[0]).ToList();\nforeach (var row in rows)\n{\n    var file = $\"letter-{row.Number:00}.pdf\";\n    Letters.Render(row, rows.Count, fonts).Save(Path.Combine(output, file), Letters.SaveOptions);\n    Console.WriteLine(file);\n}",
+      "sample": "letter-01.pdf",
+      "sampleSha256": "177162d70c38c6c8d53a5e066fbe10d636359ada9f516f6b1203259d2d7d43bd",
+      "thumbnail": "letter-01.png",
+      "codePackage": {
+        "file": "pvade-demo-mail-merge.zip",
+        "sha256": "ee98d5f8a887992a9d56d062d3276fb12c08df9dd4c85ca412c4bcb9c864c764"
+      }
+    }
+  }
+}

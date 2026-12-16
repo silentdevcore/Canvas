@@ -6,6 +6,7 @@ import { initializeBrowserTelemetry } from '../../shared/browserTelemetry.js';
 import { bindSiteHeader, icon, renderSiteFooter, renderSiteHeader, syncOnWideScreens } from '../../shared/siteChrome.js';
 import { companyPage, siteLinks } from '../../shared/siteLinks.js';
 import { pvadVersion } from '../../shared/buildInfo.js';
+import { demoRoute } from '../../shared/demoRoutes.js';
 import pvadReleaseManifest from '../../../product-metadata/pvad-releases.json';
 import designerFeatureManifest from '../../../product-metadata/designer-features.json';
 import { initializeStorageNotice } from '../../shared/storageNotice.js';
@@ -111,7 +112,8 @@ const editorDocs = [
     related: [
       { label: 'Live designer', href: siteLinks.designer },
       { label: 'Designer product page', href: companyPage('products/designer') },
-      { label: 'Master-detail demo', href: `${siteLinks.demo}#demo/master-detail-report` },
+      { label: 'Master-detail demo', href: `${siteLinks.demo}#try/report?d=grouped&s=short` },
+      { label: 'Designer template demo', href: `${siteLinks.demo}#try/designer` },
     ],
   },
   {
@@ -167,6 +169,7 @@ const editorDocs = [
       { label: 'PDF Trust roadmap', href: '#pdf-trust-details' },
       { label: 'Download external PDF/A evidence', href: '/downloads/pdf-trust/external/' },
       { label: 'PDF encryption documentation', href: '#pdf-trust-details' },
+      { label: 'PDF/A demo', href: `${siteLinks.demo}#try/pdfa` },
     ],
     examples: [
       {
@@ -228,7 +231,7 @@ const editorDocs = [
     tasks: ['Define page size and margins', 'Add shared header or footer content', 'Bind fields to data', 'Validate required template structure'],
     related: [
       { label: 'Generator product page', href: companyPage('products/generator') },
-      { label: 'Booking receipt demo', href: `${siteLinks.demo}#demo/booking-receipt` },
+      { label: 'Invoice demo', href: `${siteLinks.demo}#try/invoice` },
       { label: 'Open designer', href: siteLinks.designer },
     ],
   },
@@ -310,7 +313,7 @@ const editorDocs = [
       { label: 'Element Reference', href: '#element-reference' },
       { label: 'Text element', href: '#text-block-element' },
       { label: 'Canvas and Live Preview guide', href: '../../docs/guides/PVAD.Designer-Preview.md' },
-      { label: 'Chart report demo', href: `${siteLinks.demo}#demo/chart-report` },
+      { label: 'Chart report demo', href: `${siteLinks.demo}#try/report?d=chart&s=short` },
       { label: 'Designer product page', href: companyPage('products/designer') },
       { label: 'Report migration guide', href: '#report-designer-migration' },
     ],
@@ -455,7 +458,7 @@ const editorDocs = [
     tasks: ['Open a generated PDF preview', 'Inspect form fields', 'Generate and validate PDF/A-2b', 'Create or validate long-term signatures', 'Add an independent document timestamp', 'Interpret trust and revocation separately', 'Review annotation workflows', 'Track viewer feature gaps'],
     related: [
       { label: 'PDF Viewer product page', href: companyPage('products/pdf-viewer') },
-      { label: 'Viewer demo', href: `${siteLinks.demo}#demo/pdf-viewer-annotations-forms` },
+      { label: 'Viewer demo', href: `${siteLinks.demo}#try/viewer` },
       { label: 'Viewer guide', href: '#pdf-viewer-details' },
       { label: 'PDF Trust roadmap', href: '#pdf-trust-details' },
       { label: 'Download synthetic PDF Trust corpus', href: '/downloads/pdf-trust/' },
@@ -621,6 +624,8 @@ POST /api/pvad/v1/jobs/{jobId}/cancel`,
       { label: 'Migration examples', href: '../../docs/guides/PVAD.Pdf-Trust-Migration-Examples.md' },
       { label: 'Existing PDF boundaries', href: '../../docs/architecture/existing-pdf-boundaries.md' },
       { label: 'Download synthetic evidence', href: '/downloads/pdf-trust/' },
+      { label: 'Redaction demo', href: `${siteLinks.demo}#try/redact` },
+      { label: 'Signature demo', href: `${siteLinks.demo}#try/sign` },
     ],
     images: [
       {
@@ -722,6 +727,7 @@ notApplicable  The property does not apply to this document.`,
       { label: 'PDF Trust workflow', href: '#pdf-trust-details' },
       { label: 'PDF/A compliance', href: '#pdf-a-compliance-details' },
       { label: 'Provider coverage', href: '../../docs/guides/PVAD.Unified-Migration-Provider-Coverage.md' },
+      { label: 'E-invoice demo', href: `${siteLinks.demo}#try/einvoice` },
     ],
     examples: [
       {
@@ -820,7 +826,7 @@ notEvaluated consistency is not agreement.
     tasks: ['Import workbook data', 'Inspect mapped sheets', 'Plan formula handling', 'Connect workbook data to document output'],
     related: [
       { label: 'Spreadsheet product page', href: companyPage('products/spreadsheet') },
-      { label: 'Spreadsheet demo', href: `${siteLinks.demo}#demo/spreadsheet-import-export` },
+      { label: 'Spreadsheet demo', href: `${siteLinks.demo}#try/spreadsheet` },
       { label: 'Migration guide', href: '#spreadsheet-code-migration' },
     ],
   },
@@ -838,8 +844,9 @@ notEvaluated consistency is not agreement.
     tasks: ['Choose an input format', 'Select off, safe, or review for PDF chart recognition', 'Normalize the file', 'Review chart confidence and diagnostics', 'Compare or restore the original visual when available', 'Send imported content to Designer or Migration'],
     related: [
       { label: 'Importer product page', href: companyPage('products/importer') },
-      { label: 'Importer demo', href: `${siteLinks.demo}#demo/file-importer-flow` },
       { label: 'PVAD.Importer', href: '#api-reference' },
+      { label: 'Convert to PDF demo', href: `${siteLinks.demo}#try/convert` },
+      { label: 'PDF import demo', href: `${siteLinks.demo}#try/import` },
     ],
     examples: [
       {
@@ -3405,7 +3412,7 @@ const cookbook = [
     status: 'Ready',
     text: 'Create business documents from structured data and reusable layout primitives.',
     tasks: ['Choose a template or code model', 'Bind data', 'Render or export output'],
-    href: `${siteLinks.demo}#demo/booking-receipt`,
+    href: `${siteLinks.demo}#try/invoice`,
   },
   {
     title: 'Edit PDF',
@@ -3419,28 +3426,28 @@ const cookbook = [
     status: 'Preview',
     text: 'Plan form review and field workflows through the PDF Viewer and generated outputs.',
     tasks: ['Open viewer workflow', 'Inspect form fields', 'Connect to review scenarios'],
-    href: `${siteLinks.demo}#demo/pdf-viewer-annotations-forms`,
+    href: `${siteLinks.demo}#try/viewer`,
   },
   {
     title: 'Annotations',
     status: 'Preview',
     text: 'Review annotation workflows and viewer feature gaps before implementation.',
     tasks: ['Open viewer demo', 'Review planned tools', 'Track parity gaps'],
-    href: `${siteLinks.demo}#demo/pdf-viewer-annotations-forms`,
+    href: `${siteLinks.demo}#try/viewer`,
   },
   {
     title: 'Reports',
     status: 'Ready',
     text: 'Work with migrated report layouts, report sections, grouped data, charts, and designer handoff.',
     tasks: ['Choose report provider', 'Run designer migration', 'Open output in PVADE Designer'],
-    href: `${siteLinks.demo}#demo/master-detail-report`,
+    href: `${siteLinks.demo}#try/report?d=grouped&s=short`,
   },
   {
     title: 'Import/export',
     status: 'Preview',
     text: 'Normalize incoming files and export generated JSON, PDF, and demo artifacts.',
     tasks: ['Choose input format', 'Normalize or migrate', 'Download output artifacts'],
-    href: `${siteLinks.demo}#demo/file-importer-flow`,
+    href: companyPage('products/importer'),
   },
 ];
 
@@ -3451,7 +3458,7 @@ const trackGuides = {
     related: [
       { label: 'Open live designer', href: siteLinks.designer },
       { label: 'Designer product page', href: companyPage('products/designer') },
-      { label: 'Master-detail demo', href: `${siteLinks.demo}#demo/master-detail-report` },
+      { label: 'Master-detail demo', href: `${siteLinks.demo}#try/report?d=grouped&s=short` },
     ],
   },
   code: {
@@ -3460,7 +3467,7 @@ const trackGuides = {
     related: [
       { label: 'Native library activation guide', href: '../../docs/guides/PVAD.Native-Library-Activation.md' },
       { label: 'Generator product page', href: companyPage('products/generator') },
-      { label: 'Booking receipt demo', href: `${siteLinks.demo}#demo/booking-receipt` },
+      { label: 'Invoice demo', href: `${siteLinks.demo}#try/invoice` },
       { label: 'OpenAPI schema', href: '../../docs/schema/openapi.json' },
     ],
   },
@@ -3469,7 +3476,8 @@ const trackGuides = {
     tasks: ['Choose code or designer migration', 'Review converted output and diagnostics', 'Open report output in PVADE Designer when available'],
     related: [
       { label: 'Migration product page', href: companyPage('products/migration') },
-      { label: 'Provider migration demo', href: `${siteLinks.demo}#demo/provider-migration-examples` },
+      { label: 'Code migration demo', href: `${siteLinks.demo}#try/migrate-code` },
+      { label: 'Report migration demo', href: `${siteLinks.demo}#try/migrate-report` },
       { label: 'Report Designer migration', href: `${siteLinks.designer}pdf/migrations/designer` },
     ],
   },
@@ -3986,7 +3994,7 @@ function renderDemoExamples(items) {
           <h3>${item.title}</h3>
           <p>JavaScript data-mapping sample with an illustrative browser preview. It does not execute PDF generation, file conversion or a migration engine.</p>
           <div class="pvad-doc-demo-links">
-            <a href="${siteLinks.demo}#demo/${item.route}">Open demo</a>
+            <a href="${siteLinks.demo}${demoRoute(item.route)}">Open demo</a>
             <a href="${siteLinks.demo}${item.input.slice(1)}">Input</a>
             <a href="${siteLinks.demo}${item.output.slice(1)}">Illustrative output (JSON)</a>
             <a href="${siteLinks.demo}examples/${item.route}/source-result.json">Executed source result (JSON)</a>

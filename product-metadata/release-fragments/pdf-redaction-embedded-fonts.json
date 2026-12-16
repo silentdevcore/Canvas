@@ -1,0 +1,14 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "pdf-redaction-embedded-fonts",
+  "impact": "patch",
+  "components": [
+    "importer",
+    "api"
+  ],
+  "category": "fixed",
+  "summary": "Redaction now keeps the remaining text of a page intact in documents with embedded fonts, and its verification reports a failure when text outside the redacted areas has changed.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

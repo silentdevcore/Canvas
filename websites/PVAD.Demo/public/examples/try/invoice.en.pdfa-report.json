@@ -1,0 +1,11 @@
+{
+  "pdfA": {
+    "standard": "PDF/A",
+    "profile": null,
+    "isClaimed": false,
+    "status": "NotApplicable",
+    "evidence": "No PDF/A identification metadata was found.",
+    "validator": null
+  },
+  "diagnostics": []
+}

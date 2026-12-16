@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/it/docs.json",
     "pointer": "/articles/editor-overview",
-    "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
+    "sha256": "f18842a62f372d21f2b1b8b264738f98d26ca646e82115358449213e398dc20d"
   },
   "handbook": {
     "summary": "L’area di lavoro riunisce pagine, elementi, livelli e proprietà. Mostra i pannelli utili.",
@@ -14,7 +14,7 @@
       {
         "title": "Selezionare e ordinare i livelli",
         "body": "Apri Livelli accanto alla pagina. L’albero mostra il documento, gli elementi condivisi, le pagine e i relativi elementi o gruppi. Vista permette di mostrare i pannelli nascosti o ripristinare la disposizione predefinita.",
-        "instructions": "Espandi la pagina o il gruppo desiderato. Cerca per nome per mostrare i rami corrispondenti.\nSeleziona un elemento nell’albero o sulla pagina. La selezione sulla pagina rivela i suoi antenati nell’albero.\nAggiungi elementi alla selezione con Maiusc, Ctrl o Cmd nell’albero. Il raggruppamento richiede almeno due elementi con lo stesso genitore e ambito.\nUsa Porta avanti o Porta indietro per cambiare la sovrapposizione. Controlla quali contenuti ne coprono altri.\nTrascina una voce dell’albero su un gruppo oppure usa Sposta in e Riassegna. Lo spostamento rimane nella stessa pagina o tra gli elementi condivisi; un gruppo non può contenere sé stesso.\nIl rilascio su un elemento cambia l’ordine nel ramo genitore, senza renderlo un contenitore genitore. Sovrapporre Area, Circle, Rectangle, Image o Textbox sulla pagina non crea relazioni figlio."
+        "instructions": "Espandi la pagina o il gruppo desiderato. Cerca per nome per mostrare i rami corrispondenti.\nSeleziona un elemento nell’albero o sulla pagina. La selezione sulla pagina rivela i suoi antenati nell’albero.\nAggiungi elementi alla selezione con Maiusc, Ctrl o Cmd nell’albero. Il raggruppamento richiede almeno due elementi con lo stesso genitore e ambito.\nUsa Porta avanti o Porta indietro per cambiare la sovrapposizione. Controlla quali contenuti ne coprono altri.\nTrascina una voce dell’albero su un gruppo oppure usa Sposta in e Riassegna. Lo spostamento rimane nella stessa pagina o tra gli elementi condivisi; un gruppo non può contenere sé stesso.\nIl rilascio su un elemento cambia l’ordine nel ramo genitore, senza renderlo un contenitore genitore. Sovrapporre Area, Circle, Rectangle, Image o Textbox sulla pagina non crea relazioni figlio.\nIn Livelli, apri le azioni di un elemento o gruppo con il clic destro o Maiusc+F10. I gruppi superiori bloccati proteggono i figli; la duplicazione resta disponibile. Esc chiude il menu e riporta il focus nell’albero."
       },
       {
         "title": "Gruppi, visibilità e blocco",

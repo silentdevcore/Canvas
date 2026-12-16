@@ -109,8 +109,8 @@ internal static class PdfPageContentRenderer
             sb.Append($"/{opacityName} gs\n");
         var shaped = useEmbedded && element.EmbeddedFont!.IsRtlCapable
             ? element.EmbeddedFont.Shape(element.Text) : null;
-        if (shaped is not null)
-            sb.Append($"/Span << /ActualText <FEFF{Convert.ToHexString(Encoding.BigEndianUnicode.GetBytes(element.Text))}> >> BDC\n");
+        // No /ActualText around shaped text: Poppler spreads it left to right and then reverses right-to-left lines,
+        // so copied Arabic came out backwards. The per-glyph ToUnicode entries (PdfEmbeddedFont.GlyphTexts) carry the text.
         sb.Append("BT\n");
         sb.AppendFormat(CultureInfo.InvariantCulture, "/{0} {1} Tf\n", fontResourceName, FormatNumber(element.FontSize));
         sb.Append((element.FillColor ?? PdfColor.Black).ToFillColorOperator());
@@ -203,7 +203,6 @@ internal static class PdfPageContentRenderer
         }
 
         sb.Append("ET\n");
-        if (shaped is not null) sb.Append("EMC\n");
     }
 
     private static string EncodeAsHexGlyphIds(string text, PdfEmbeddedFont font)

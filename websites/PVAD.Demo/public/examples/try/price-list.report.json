@@ -1,0 +1,421 @@
+{
+  "name": "Price list with VAT",
+  "sheet": "Prices",
+  "rows": 8,
+  "columns": 6,
+  "pages": 1,
+  "formulas": 21,
+  "grid": [
+    [
+      {
+        "text": "Item",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Qty",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Unit price",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Net",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "VAT 19 %",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "Gross",
+        "formula": null,
+        "format": null,
+        "number": false
+      }
+    ],
+    [
+      {
+        "text": "Conference room",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "840.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "840.00",
+        "formula": "=B2*C2",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "159.60",
+        "formula": "=ROUND(D2*0.19,2)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "999.60",
+        "formula": "=D2+E2",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Catering package",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "24",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "19.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "456.00",
+        "formula": "=B3*C3",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "86.64",
+        "formula": "=ROUND(D3*0.19,2)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "542.64",
+        "formula": "=D3+E3",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Service and setup",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "180.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "180.00",
+        "formula": "=B4*C4",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "34.20",
+        "formula": "=ROUND(D4*0.19,2)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "214.20",
+        "formula": "=D4+E4",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Projector",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "2",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "65.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "130.00",
+        "formula": "=B5*C5",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "24.70",
+        "formula": "=ROUND(D5*0.19,2)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "154.70",
+        "formula": "=D5+E5",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Name badges",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "40",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "1.50",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "60.00",
+        "formula": "=B6*C6",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "11.40",
+        "formula": "=ROUND(D6*0.19,2)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "71.40",
+        "formula": "=D6+E6",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Parking",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "6",
+        "formula": null,
+        "format": null,
+        "number": true
+      },
+      {
+        "text": "12.00",
+        "formula": null,
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "72.00",
+        "formula": "=B7*C7",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "13.68",
+        "formula": "=ROUND(D7*0.19,2)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "85.68",
+        "formula": "=D7+E7",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ],
+    [
+      {
+        "text": "Total",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "",
+        "formula": null,
+        "format": null,
+        "number": false
+      },
+      {
+        "text": "1,738.00",
+        "formula": "=SUM(D2:D7)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "330.22",
+        "formula": "=SUM(E2:E7)",
+        "format": "#,##0.00",
+        "number": true
+      },
+      {
+        "text": "2,068.22",
+        "formula": "=SUM(F2:F7)",
+        "format": "#,##0.00",
+        "number": true
+      }
+    ]
+  ],
+  "totals": [
+    {
+      "cell": "D2",
+      "formula": "=B2*C2",
+      "value": "840.00"
+    },
+    {
+      "cell": "E2",
+      "formula": "=ROUND(D2*0.19,2)",
+      "value": "159.60"
+    },
+    {
+      "cell": "F2",
+      "formula": "=D2+E2",
+      "value": "999.60"
+    },
+    {
+      "cell": "D3",
+      "formula": "=B3*C3",
+      "value": "456.00"
+    },
+    {
+      "cell": "E3",
+      "formula": "=ROUND(D3*0.19,2)",
+      "value": "86.64"
+    },
+    {
+      "cell": "F3",
+      "formula": "=D3+E3",
+      "value": "542.64"
+    },
+    {
+      "cell": "D4",
+      "formula": "=B4*C4",
+      "value": "180.00"
+    },
+    {
+      "cell": "E4",
+      "formula": "=ROUND(D4*0.19,2)",
+      "value": "34.20"
+    },
+    {
+      "cell": "F4",
+      "formula": "=D4+E4",
+      "value": "214.20"
+    },
+    {
+      "cell": "D5",
+      "formula": "=B5*C5",
+      "value": "130.00"
+    },
+    {
+      "cell": "E5",
+      "formula": "=ROUND(D5*0.19,2)",
+      "value": "24.70"
+    },
+    {
+      "cell": "F5",
+      "formula": "=D5+E5",
+      "value": "154.70"
+    },
+    {
+      "cell": "D6",
+      "formula": "=B6*C6",
+      "value": "60.00"
+    },
+    {
+      "cell": "E6",
+      "formula": "=ROUND(D6*0.19,2)",
+      "value": "11.40"
+    },
+    {
+      "cell": "F6",
+      "formula": "=D6+E6",
+      "value": "71.40"
+    },
+    {
+      "cell": "D7",
+      "formula": "=B7*C7",
+      "value": "72.00"
+    },
+    {
+      "cell": "E7",
+      "formula": "=ROUND(D7*0.19,2)",
+      "value": "13.68"
+    },
+    {
+      "cell": "F7",
+      "formula": "=D7+E7",
+      "value": "85.68"
+    },
+    {
+      "cell": "D8",
+      "formula": "=SUM(D2:D7)",
+      "value": "1,738.00"
+    },
+    {
+      "cell": "E8",
+      "formula": "=SUM(E2:E7)",
+      "value": "330.22"
+    },
+    {
+      "cell": "F8",
+      "formula": "=SUM(F2:F7)",
+      "value": "2,068.22"
+    }
+  ]
+}

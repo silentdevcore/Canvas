@@ -1,0 +1,36 @@
+{
+  "status": "Indeterminate",
+  "revisionCount": 2,
+  "signatures": [
+    {
+      "status": "Indeterminate",
+      "integrityStatus": "Valid",
+      "coverageStatus": "Valid",
+      "certificateStatus": "Indeterminate",
+      "coversWholeDocument": true,
+      "padesProfile": "B-B",
+      "digestAlgorithm": "SHA-256",
+      "signerSubject": "CN=Try PVADE demo certificate - not trusted, O=Synthetic demo data",
+      "signingTime": "2026-12-01T12:00:00+00:00",
+      "timestampStatus": "NotApplicable",
+      "fieldName": "DemoSignature"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "PVADPDFTRUST110",
+      "severity": "Info",
+      "message": "The detached CMS signature and signed byte ranges are cryptographically valid."
+    },
+    {
+      "code": "PVADPDFTRUST112",
+      "severity": "Warning",
+      "message": "The signer certificate is cryptographically bound, but its chain is not trusted by the current host trust store."
+    },
+    {
+      "code": "PVADPDFTRUST010",
+      "severity": "Info",
+      "message": "Signature integrity, revision coverage, certificate trust, timestamps, and configured revocation policy are evaluated separately. PDF/A uses the PVAD structural validator; independent release validation and dedicated PDF/UA validation remain separate."
+    }
+  ]
+}

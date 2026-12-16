@@ -2362,7 +2362,7 @@ internal sealed class PdfWriter
         var mappings = codePoints
             .Select(codePoint => (Unicode: char.ConvertFromUtf32(codePoint), GlyphId: font.GetGlyphId(codePoint)))
             .Concat(shapedGlyphs.Select(glyph => (glyph.Unicode, GlyphId: glyph.Id)))
-            .Where(static mapping => mapping.GlyphId != 0)
+            .Where(static mapping => mapping.GlyphId != 0 && mapping.Unicode.Length > 0)
             .GroupBy(static mapping => mapping.GlyphId)
             .Select(static group => group.First())
             .OrderBy(static mapping => mapping.GlyphId)

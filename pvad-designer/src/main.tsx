@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App'
 import { installDesignerApiFetch } from './auth/designerAuth'
 import { initializeBrowserTelemetry } from '../../websites/shared/browserTelemetry.js'
@@ -14,10 +14,12 @@ if (import.meta.env.PROD && window.isSecureContext && 'serviceWorker' in navigat
 }
 initializeBrowserTelemetry({ application: 'designer' })
 
+// A data router, so open documents can hold navigation while they have unsaved changes (useBlocker).
+// App keeps its own <Routes>; this single route only hands every address to it.
+const router = createBrowserRouter([{ path: '*', element: <App /> }])
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </React.StrictMode>,
 )

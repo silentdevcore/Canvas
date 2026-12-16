@@ -85,7 +85,11 @@ public sealed class VisualRenderingRegressionTests
             new PdfParagraphOptions { Language = "ar", TextDirection = "rtl", FontSize = 16 });
         var pdf = Encoding.Latin1.GetString(document.ToBytes());
         Assert.Contains("NotoSansArabic", pdf);
-        Assert.Contains($"/ActualText <FEFF{Convert.ToHexString(Encoding.BigEndianUnicode.GetBytes(text))}>", pdf);
+        // The text comes back from the per-glyph ToUnicode map, not from /ActualText (Poppler reversed that).
+        Assert.DoesNotContain("/ActualText", pdf);
+        Assert.Contains("<FEFB>", pdf);
+        var mappings = System.Text.RegularExpressions.Regex.Matches(pdf, @"<[0-9A-F]{4}> <([0-9A-F]+)>").Select(match => match.Groups[1].Value);
+        Assert.All(mappings, unicode => Assert.Equal(4, unicode.Length));
         Assert.DoesNotContain("<0000> Tj", pdf);
     }
 

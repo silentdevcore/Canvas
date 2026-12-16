@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/en/docs.json",
     "pointer": "/articles/editor-overview",
-    "sha256": "7a4efd1b8e6535329b3277939930dd491fc32b6a7c062499cbfbac4e0d7715d1"
+    "sha256": "1f41f5bf63f8b6ab37e0b5043fa282c50083489ad1eb4c9b4bd4d830335bc833"
   },
   "handbook": {
     "summary": "The workspace combines pages, elements, layers and properties. Choose the panels that suit your task.",
@@ -14,7 +14,7 @@
       {
         "title": "Select and order layers",
         "body": "Open Layers beside the page. The tree shows the document, shared elements, pages and their elements or groups. Use View to show hidden panels or restore the default workspace.",
-        "instructions": "Expand the required page or group. Search by name to show matching branches.\nSelect an element in the tree or on the page. Canvas selection reveals its ancestors in the tree.\nAdd elements to the selection with Shift, Ctrl or Cmd in the tree. Grouping requires at least two elements with the same parent and scope.\nUse Bring forward or Send backward to change overlap. Review which content covers other content.\nDrag a tree entry onto a group, or use Move to and Reparent. This stays within the same page or shared-element scope; a group cannot contain itself.\nDropping on an element reorders within its parent branch rather than making it a parent container. Overlapping Area, Circle, Rectangle, Image or Textbox on the canvas does not create child relationships."
+        "instructions": "Expand the required page or group. Search by name to show matching branches.\nSelect an element in the tree or on the page. Canvas selection reveals its ancestors in the tree.\nAdd elements to the selection with Shift, Ctrl or Cmd in the tree. Grouping requires at least two elements with the same parent and scope.\nUse Bring forward or Send backward to change overlap. Review which content covers other content.\nDrag a tree entry onto a group, or use Move to and Reparent. This stays within the same page or shared-element scope; a group cannot contain itself.\nDropping on an element reorders within its parent branch rather than making it a parent container. Overlapping Area, Circle, Rectangle, Image or Textbox on the canvas does not create child relationships.\nRight-click an element or group in Layers, or press Shift+F10, to open its actions. Locked ancestors protect their children; duplicate remains available. Escape closes the menu and returns focus to the tree."
       },
       {
         "title": "Groups, visibility and locking",

@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/it/docs.json",
     "pointer": "/articles/document-ops",
-    "sha256": "efb8dcbb6e229d9f9cb149fa658d7c7d6aeccfd3cacdbed2fe229c1c19d8cbb3"
+    "sha256": "f18842a62f372d21f2b1b8b264738f98d26ca646e82115358449213e398dc20d"
   },
   "handbook": {
     "summary": "Modifica i contenuti o applica un’operazione adatta al formato e ai tuoi permessi.",
@@ -14,7 +14,7 @@
       {
         "title": "Salvare bozze e risolvere conflitti",
         "body": "Se attivo, il salvataggio automatico visivo memorizza la bozza nell’account dopo circa due secondi senza modifiche. Lo stato non riguarda un file di progetto scaricato.",
-        "instructions": "Controlla lo stato dopo le modifiche. Se l’automatismo è disattivato, salva manualmente e attendi la conferma.\nUno stato offline, fallito o in conflitto non conferma il salvataggio del lavoro corrente sul server. Conservane una copia locale con l’azione proposta prima di chiudere.\nUn conflitto HTTP 409 indica una bozza server più recente. Ricaricarla sostituisce il lavoro locale: salvalo prima oppure usa Salva come nuovo.\nIl salvataggio automatico non pubblica deliberatamente il documento. Salva un progetto PVADP se necessario; esportazione PDF e copia locale sono azioni distinte."
+        "instructions": "Controlla lo stato dopo le modifiche. Se l’automatismo è disattivato, salva manualmente e attendi la conferma.\nUno stato offline, fallito o in conflitto non conferma il salvataggio del lavoro corrente sul server. Conservane una copia locale con l’azione proposta prima di chiudere.\nUn conflitto HTTP 409 indica una bozza server più recente. Ricaricarla sostituisce il lavoro locale: salvalo prima oppure usa Salva come nuovo.\nIl salvataggio automatico non pubblica deliberatamente il documento. Salva un progetto PVADP se necessario; esportazione PDF e copia locale sono azioni distinte.\nSe lasci un documento con modifiche non salvate (ritorno alla galleria, un link nell’app, il pulsante Indietro del browser, la disconnessione o il cambio di organizzazione), scegli Salva ed esci, Scarta le modifiche o Resta. Con il salvataggio automatico le modifiche in sospeso vengono salvate prima; se non riesce, la finestra mantiene aperti l’editor e le modifiche."
       },
       {
         "title": "Creare versioni e pubblicare",

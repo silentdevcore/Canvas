@@ -131,14 +131,14 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       await page.getByRole('button', { name: 'Edit in “PDF with Code”', exact: true }).click();
       await expect(page.getByRole('tab', { name: /JSON/ })).toBeVisible();
       await expect(page.locator('.monaco-editor').first()).toBeVisible();
-      await page.getByLabel('Conversion target').selectOption('csharpPdf');
-      await page.getByRole('button', { name: 'Convert', exact: true }).click();
-      const conversionReview = page.getByRole('dialog', { name: 'Conversion review' });
+      await page.getByRole('button', { name: 'Convert to …', exact: true }).click();
+      await page.getByRole('menuitem', { name: 'C# PDF program', exact: true }).click();
+      const conversionReview = page.getByRole('dialog', { name: 'Convert', exact: true });
       await expect(conversionReview).toBeVisible();
-      await conversionReview.getByRole('button', { name: 'Apply generated draft' }).click();
-      await expect(page.getByRole('tab', { name: /^C# PDF/ })).toHaveAttribute('aria-selected', 'true');
+      await conversionReview.getByRole('button', { name: 'Use generated code' }).click();
+      await expect(page.getByRole('tab', { name: /^C# PDF program/ })).toHaveAttribute('aria-selected', 'true');
       await expect(page.locator('.monaco-editor').first()).toContainText('PvadPdfCodeBuilder');
-      await expect(page.getByRole('tab', { name: /C# PDF Saved/ })).toBeVisible();
+      await expect(page.getByRole('tab', { name: /C# PDF program Up to date/ })).toBeVisible();
       // Use the rendered editor rather than a version-specific input element.
       await page.locator('.monaco-editor').first().click({ position: { x: 150, y: 30 } });
       const endOfFile = await page.evaluate(() => /Mac/.test(navigator.platform) ? 'Meta+ArrowDown' : 'Control+End');
@@ -152,7 +152,7 @@ export async function exerciseConnectedAccounts({ browser, urls, control, work, 
       }, { timeout: 20_000 }).toBe(true);
       mark('visible-code-edit-persisted');
       const execution = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/code-workspace/execute'));
-      await page.locator('.live-code-topbar-right').getByRole('button', { name: 'Run', exact: true }).click();
+      await page.locator('.lce-bar').getByRole('button', { name: /^Run/ }).click();
       const executionResponse = await execution; assert.equal(executionResponse.status(), 200);
       const executed = await executionResponse.json();
       assert.equal(executed.success, true, 'Real CodeWorker execution: ' + JSON.stringify(executed.diagnostics));

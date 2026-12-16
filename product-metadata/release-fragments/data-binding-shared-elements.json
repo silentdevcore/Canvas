@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "data-binding-shared-elements",
+  "impact": "patch",
+  "components": [
+    "generator"
+  ],
+  "category": "fixed",
+  "summary": "Headers, footers and other elements shared by all pages now fill in data placeholders, translated values, formats, fallback texts and repeated table rows like page elements do, in PDF and in the other export formats.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

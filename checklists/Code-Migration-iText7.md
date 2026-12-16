@@ -88,6 +88,11 @@ do not claim that the checks were newly executed; original commands are in Git.
 - [x] `Paragraph.SetFontSize(N)` font size extraction → `CANMIGITEXT018` diagnostic
 - [x] Paragraph fluent chain unwrapping (`.SetBold()`, `.SetFont()`, etc. ignored, text and size extracted)
 - [x] `ShowTextAligned` with `SetFontSize` chaining
+- [x] 2026-12-13 (W15, checklists/Try-PVADE-Alle-Produktbereiche.md): consecutive paragraphs flow one below the other
+  (estimated line height `ceil(fontSize * 1.2 + 8)`, first at 40) instead of all at 40/40 → `CANMIGITEXT019`
+- [x] 2026-12-13 (W15): documents declared inside a method or other block get `AddPage()` after the declaration and
+  `Save(...)` at the end of that block (before a final `return`); previously the page was missing and `Save` was emitted
+  after the class. Test `Migrate_ShouldKeepPageAndSaveInsideTheDeclaringMethod`
 - [x] Recorded result: `20/20` passed Current rerun reference: `dotnet test tests/PVAD.Migration.Pdf.Code.IText7.Tests`.
 - [x] Recorded result: `22/22` passed Current rerun reference: `dotnet test tests/PVAD.Api.Tests`.
 - [ ] Replace syntax-only matching with semantic matching before broad rollout
@@ -138,6 +143,7 @@ do not claim that the checks were newly executed; original commands are in Git.
 | `CANMIGITEXT016` | Info | `document.Close()` removed — PVAD.Pdf does not require explicit closing | Yes |
 | `CANMIGITEXT017` | Info | `document.SetMargins(...)` removed — configure margins via PVAD.Pdf page options | Yes |
 | `CANMIGITEXT018` | Info | `Paragraph.SetFontSize(N)` mapped to `fontSize` argument in draw call | Yes |
+| `CANMIGITEXT019` | Info | Consecutive paragraphs placed one below the other with an estimated line height; check spacing, margins and page breaks | Yes |
 
 ## Unsupported / Manual Follow-Up
 

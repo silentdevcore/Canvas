@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/en/docs.json",
     "pointer": "/articles/ai-codegen",
-    "sha256": "7a4efd1b8e6535329b3277939930dd491fc32b6a7c062499cbfbac4e0d7715d1"
+    "sha256": "1f41f5bf63f8b6ab37e0b5043fa282c50083489ad1eb4c9b4bd4d830335bc833"
   },
   "handbook": {
     "summary": "AI can help draft JSON or C#. Review the result like any other document design.",

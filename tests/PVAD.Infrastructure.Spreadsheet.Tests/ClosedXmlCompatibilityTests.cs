@@ -11,6 +11,39 @@ namespace PVAD.Infrastructure.Spreadsheet.Tests;
 public sealed class ClosedXmlCompatibilityTests
 {
     [Theory]
+    [InlineData(true, "5")]
+    [InlineData(false, null)]
+    public void Recalculated_export_stores_formula_results_in_the_file(bool recalculate, string? expected)
+    {
+        var workbook = new SpreadsheetDto
+        {
+            Name = "Cached values",
+            Sheets =
+            [
+                new SheetDto
+                {
+                    Name = "Sheet1",
+                    Cells =
+                    [
+                        new CellDto { Row = 0, Col = 0, Type = "number", Value = 2d },
+                        new CellDto { Row = 1, Col = 0, Type = "number", Value = 3d },
+                        new CellDto { Row = 2, Col = 0, Type = "formula", Formula = "=SUM(A1:A2)" },
+                    ],
+                },
+            ],
+        };
+
+        var bytes = new ExcelWorkbookExporter().Export(workbook, recalculate);
+
+        using var stream = new MemoryStream(bytes);
+        using var document = SpreadsheetDocument.Open(stream, false);
+        var cell = document.WorkbookPart!.WorksheetParts.Single().Worksheet
+            .Descendants<DocumentFormat.OpenXml.Spreadsheet.Cell>().Single(item => item.CellReference?.Value == "A3");
+        Assert.Equal("SUM(A1:A2)", cell.CellFormula?.Text);
+        Assert.Equal(expected, cell.CellValue?.Text);
+    }
+
+    [Theory]
     [InlineData("en-US")]
     [InlineData("de-CH")]
     [InlineData("ar-SA")]

@@ -959,7 +959,9 @@
       "certificateRecipientDescription": "Nom du destinataire et texte de distinction.", "signatureRowDescription": "Deux zones de signature d'approbation.", "certificatePageDescription": "Une page complète de certificat de formation.",
       "titleSlideDescription": "Page de titre et sous-titre de présentation.", "contentSlideBlockDescription": "Titre et points clés de la diapositive.", "chartSlideBlockDescription": "Titre et graphique modifiable.", "slideDeckDescription": "Un kit de présentation réutilisable.",
       "reportHeaderDescription": "Titre et période du rapport.", "kpiSectionDescription": "Trois indicateurs de performance liés.", "reportChartDescription": "Graphique de tendance modifiable pour les rapports.", "reportPageDescription": "Une page complète de rapport de tableau de bord.", "reportKitDescription": "Pages de rapports KPI, financiers et de projet."
-    }
+    },
+    "pageInsertion": "Insérer un modèle de page",
+    "insertAtPage": "Insérer à la position {{number}}"
   },
   "statusBar": {
     "pageOfTotal": "Page {{current}} sur {{total}}",
@@ -1970,5 +1972,14 @@
     "enter": "Mode concentration",
     "exit": "Quitter la concentration",
     "shortcut": "Mode concentration : Ctrl/Cmd + Maj + F. Échap quitte hors des champs de texte et menus."
+  },
+  "leave": {
+    "title": "Quitter sans enregistrer ?",
+    "body": "Ce document contient des modifications qui ne sont pas encore enregistrées.",
+    "save": "Enregistrer et quitter",
+    "saving": "Enregistrement …",
+    "discard": "Abandonner les modifications",
+    "cancel": "Rester",
+    "notSaved": "Les modifications n’ont pas pu être enregistrées. Elles sont toujours dans l’éditeur."
   }
 }

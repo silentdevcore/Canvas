@@ -116,7 +116,7 @@
         {
           "title": "Selezionare e ordinare i livelli",
           "body": "Apri Livelli accanto alla pagina. L’albero mostra il documento, gli elementi condivisi, le pagine e i relativi elementi o gruppi. Vista permette di mostrare i pannelli nascosti o ripristinare la disposizione predefinita.",
-          "instructions": "Espandi la pagina o il gruppo desiderato. Cerca per nome per mostrare i rami corrispondenti.\nSeleziona un elemento nell’albero o sulla pagina. La selezione sulla pagina rivela i suoi antenati nell’albero.\nAggiungi elementi alla selezione con Maiusc, Ctrl o Cmd nell’albero. Il raggruppamento richiede almeno due elementi con lo stesso genitore e ambito.\nUsa Porta avanti o Porta indietro per cambiare la sovrapposizione. Controlla quali contenuti ne coprono altri.\nTrascina una voce dell’albero su un gruppo oppure usa Sposta in e Riassegna. Lo spostamento rimane nella stessa pagina o tra gli elementi condivisi; un gruppo non può contenere sé stesso.\nIl rilascio su un elemento cambia l’ordine nel ramo genitore, senza renderlo un contenitore genitore. Sovrapporre Area, Circle, Rectangle, Image o Textbox sulla pagina non crea relazioni figlio."
+          "instructions": "Espandi la pagina o il gruppo desiderato. Cerca per nome per mostrare i rami corrispondenti.\nSeleziona un elemento nell’albero o sulla pagina. La selezione sulla pagina rivela i suoi antenati nell’albero.\nAggiungi elementi alla selezione con Maiusc, Ctrl o Cmd nell’albero. Il raggruppamento richiede almeno due elementi con lo stesso genitore e ambito.\nUsa Porta avanti o Porta indietro per cambiare la sovrapposizione. Controlla quali contenuti ne coprono altri.\nTrascina una voce dell’albero su un gruppo oppure usa Sposta in e Riassegna. Lo spostamento rimane nella stessa pagina o tra gli elementi condivisi; un gruppo non può contenere sé stesso.\nIl rilascio su un elemento cambia l’ordine nel ramo genitore, senza renderlo un contenitore genitore. Sovrapporre Area, Circle, Rectangle, Image o Textbox sulla pagina non crea relazioni figlio.\nIn Livelli, apri le azioni di un elemento o gruppo con il clic destro o Maiusc+F10. I gruppi superiori bloccati proteggono i figli; la duplicazione resta disponibile. Esc chiude il menu e riporta il focus nell’albero."
         },
         {
           "title": "Gruppi, visibilità e blocco",
@@ -139,7 +139,7 @@
         },
         {
           "title": "Modificare le proprietà",
-          "body": "Posizione e dimensioni regolano la collocazione. Contenuto, stile e collegamenti dati completano l’elemento. I nomi tecnici type, style e binding restano invariati."
+          "body": "Posizione e dimensioni regolano la collocazione. Contenuto, stile e collegamenti dati completano l’elemento. I nomi tecnici type, style e binding restano invariati.\nPer una tabella, imposta larghezza e allineamento di ogni colonna sulla stessa riga; una larghezza vuota usa il dimensionamento automatico. Trascina un modello di pagina da Contenuti a una posizione di inserimento nella barra laterale per aggiungere le sue pagine prima, tra o dopo quelle esistenti. Annulla rimuove l’intero inserimento."
         },
         {
           "title": "Verificare l’output",
@@ -189,7 +189,7 @@
         {
           "title": "Salvare bozze e risolvere conflitti",
           "body": "Se attivo, il salvataggio automatico visivo memorizza la bozza nell’account dopo circa due secondi senza modifiche. Lo stato non riguarda un file di progetto scaricato.",
-          "instructions": "Controlla lo stato dopo le modifiche. Se l’automatismo è disattivato, salva manualmente e attendi la conferma.\nUno stato offline, fallito o in conflitto non conferma il salvataggio del lavoro corrente sul server. Conservane una copia locale con l’azione proposta prima di chiudere.\nUn conflitto HTTP 409 indica una bozza server più recente. Ricaricarla sostituisce il lavoro locale: salvalo prima oppure usa Salva come nuovo.\nIl salvataggio automatico non pubblica deliberatamente il documento. Salva un progetto PVADP se necessario; esportazione PDF e copia locale sono azioni distinte."
+          "instructions": "Controlla lo stato dopo le modifiche. Se l’automatismo è disattivato, salva manualmente e attendi la conferma.\nUno stato offline, fallito o in conflitto non conferma il salvataggio del lavoro corrente sul server. Conservane una copia locale con l’azione proposta prima di chiudere.\nUn conflitto HTTP 409 indica una bozza server più recente. Ricaricarla sostituisce il lavoro locale: salvalo prima oppure usa Salva come nuovo.\nIl salvataggio automatico non pubblica deliberatamente il documento. Salva un progetto PVADP se necessario; esportazione PDF e copia locale sono azioni distinte.\nSe lasci un documento con modifiche non salvate (ritorno alla galleria, un link nell’app, il pulsante Indietro del browser, la disconnessione o il cambio di organizzazione), scegli Salva ed esci, Scarta le modifiche o Resta. Con il salvataggio automatico le modifiche in sospeso vengono salvate prima; se non riesce, la finestra mantiene aperti l’editor e le modifiche."
         },
         {
           "title": "Creare versioni e pubblicare",

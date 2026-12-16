@@ -1020,7 +1020,9 @@
       "reportChart": { "title": "Report chart" }, "reportChartDescription": "Editable trend chart for reports.",
       "reportPage": { "title": "Complete KPI report" }, "reportPageDescription": "A complete dashboard report page.",
       "reportKit": { "title": "Multi-page report" }, "reportKitDescription": "KPI, financial, and project report pages."
-    }
+    },
+    "pageInsertion": "Insert page template",
+    "insertAtPage": "Insert at page {{number}}"
   },
   "statusBar": {
     "pageOfTotal": "Page {{current}} of {{total}}",
@@ -2031,5 +2033,14 @@
     "enter": "Focus mode",
     "exit": "Exit focus",
     "shortcut": "Focus mode: Ctrl/Cmd + Shift + F. Escape exits outside text fields and menus."
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "body": "This document has changes that are not saved yet.",
+    "save": "Save and leave",
+    "saving": "Saving …",
+    "discard": "Discard changes",
+    "cancel": "Stay",
+    "notSaved": "The changes could not be saved. They are still in the editor."
   }
 }

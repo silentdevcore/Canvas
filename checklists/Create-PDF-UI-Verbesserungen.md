@@ -76,7 +76,7 @@ Regeln für alle Schritte:
 - [x] Gruppenaktionen als Symbolleiste (Gruppieren, Aufheben, Vor, Zurück, Duplizieren, Ein-/Ausblenden, Sperren, Löschen);
       Namensfeld nur beim Gruppieren/Umbenennen; „Verschieben nach“, Bewegen und Transformieren kompakt.
       Alle Zugänglichkeitsnamen unverändert („Group“, „Move into“, „Apply transform“ …).
-- [ ] Kontextmenü (Rechtsklick) im Baum – noch offen.
+- [x] Kontextmenü (Rechtsklick/Umschalt+F10) im Baum – umgesetzt 2026-12-16; Nachweise in `Create-PDF-UI-Abnahme.md`.
 - [x] Elemente-Palette als Kacheln (3 pro Reihe, Silbentrennung, Kurzbeschreibung bleibt im Tooltip und Zugänglichkeitsnamen);
       Favoritenstern in der Kachelecke. Kategorien waren bereits einklappbar.
 - [x] Test „Compact PDF elements …“ erwartet jetzt kompakte Kacheln (≤ 80 px hoch, ≤ 90 px breit) statt Zeilen < 55 px.
@@ -263,7 +263,7 @@ Mini-Vorschau schematisch; „Auswahl als eigenen Inhalt speichern“ später.
 - [x] Tests: `contentInsertion.test.ts` (Platzierung, Toleranz, Skalierung), `contentMeta.test.ts` (Zahlen = Entwurf:
       17 Blöcke, 10 vollständig in Word, 6 mit Datenfeldern, 4 mit Formularfeldern), Browserfall „Content panel …“.
       Typecheck, Jest 1204/1204 (117 Suites), Browserfälle 58 bestanden / 34 übersprungen.
-- [ ] Offen: Einfügestelle in der Seitenleiste beim Ziehen von Seitenvorlagen (heute: Ablegen auf der Seite).
+- [x] Einfügestellen in der Seitenleiste beim Ziehen von Seitenvorlagen – umgesetzt 2026-12-16, vor/zwischen/nach vorhandenen Seiten; ein Undo-Schritt.
 - [ ] Später: „Auswahl als eigenen Inhalt speichern“ (braucht Speicherung im Backend).
 
 ## Zusatz – Inspektor für Element und Seite (Gestalten / Daten / Sprachen)
@@ -292,7 +292,7 @@ Tab Gestalten der Seite (kein vierter Tab); Löschen und Zurücksetzen ins ⋯-M
 - [x] Seite: Format-Kacheln A4/A5/Letter/16:9 (Liste bleibt für weitere Formate), Hoch/Quer als Segmente.
 - [x] Texte in sechs Sprachen; Tests `documentData.test.ts` und Browserfall „Inspector has one head …“; der bestehende
       Inspektor-Fall folgt der umbenannten Gruppe. Typecheck, Jest, Browserfälle 61 bestanden / 37 übersprungen.
-- [ ] Offen: Tabellen-Einstellungen zweispaltig ordnen und Spaltenbreite/-ausrichtung je Spalte in einer Zeile (heute: eine Spalte).
+- [x] Tabellen-Einstellungen zweispaltig und Spaltenbreite/-ausrichtung je Spalte in einer Zeile – umgesetzt 2026-12-16; DE/EN/AR im Browser geprüft.
 - [ ] Später: Beispieldaten für die Vorschau.
 
 ### Nachtrag – Sprachen als eigener Eintrag in der rechten Leiste (2026-11-30)

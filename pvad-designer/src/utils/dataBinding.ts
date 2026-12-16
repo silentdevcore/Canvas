@@ -66,6 +66,24 @@ function formatDatePattern(date: Date, pattern: string): string {
   })[token] ?? token);
 }
 
+const CALENDAR_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * A date value as the server reads it. A plain calendar date (YYYY-MM-DD) is that day in every time zone; a value with
+ * a time keeps the browser's reading (local wall time, or converted to local time when it carries an offset).
+ */
+export function parseDateValue(value: unknown): Date {
+  if (value instanceof Date) return value;
+  const text = String(value ?? '').trim();
+  const calendar = CALENDAR_DATE.exec(text);
+  if (calendar) {
+    const [year, month, day] = calendar.slice(1).map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : new Date(Number.NaN);
+  }
+  return new Date(text);
+}
+
 /** Same formats as the server: date[:pattern], number[:decimals], currency:CODE, upper, lower. */
 export function formatValue(value: unknown, format: string | undefined, argument: string | undefined, language?: string): string {
   const text = value == null ? '' : String(value);
@@ -77,7 +95,7 @@ export function formatValue(value: unknown, format: string | undefined, argument
       case 'upper': return text.toLocaleUpperCase(locale);
       case 'lower': return text.toLocaleLowerCase(locale);
       case 'date': {
-        const date = value instanceof Date ? value : new Date(text);
+        const date = parseDateValue(value);
         if (Number.isNaN(date.getTime())) return text;
         return argument?.trim() ? formatDatePattern(date, argument.trim())
           : new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', numberingSystem: 'latn' }).format(date);
@@ -121,7 +139,7 @@ export function substitute(text: string | undefined, root: unknown, language?: s
     if (value == null || (typeof value === 'object' && !(value instanceof Date))) { missing.push(path); return token; }
     const kind = format?.toLowerCase();
     if ((kind === 'number' || kind === 'currency') && !Number.isFinite(Number(value))) wrongType.push(path);
-    if (kind === 'date' && Number.isNaN(new Date(String(value)).getTime())) wrongType.push(path);
+    if (kind === 'date' && Number.isNaN(parseDateValue(value).getTime())) wrongType.push(path);
     return formatValue(value, format, argument, language);
   });
   return { text: result, missing, untranslated, wrongType };
@@ -169,7 +187,7 @@ export function fitsType(value: unknown, type: DataFieldType | undefined): boole
   const text = String(value);
   switch (type ?? 'text') {
     case 'number': return typeof value !== 'boolean' && text.trim() !== '' && Number.isFinite(Number(text));
-    case 'date': return typeof value === 'string' && !Number.isNaN(new Date(text).getTime());
+    case 'date': return typeof value === 'string' && !Number.isNaN(parseDateValue(text).getTime());
     case 'boolean': return typeof value === 'boolean' || /^(true|false)$/i.test(text);
     case 'list': return Array.isArray(value);
     case 'object': return typeof value === 'object' && !Array.isArray(value);
@@ -509,7 +527,8 @@ export function fieldsFromJsonSchema(schema: unknown): DataField[] {
 /** A sample that fits the fields: example values where the schema gives them, otherwise a value of the field type. */
 export function sampleFromFields(fields: DataField[], languages: string[], examples?: unknown): Record<string, unknown> {
   const root: Record<string, unknown> = {};
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const place = (target: Record<string, unknown>, parts: string[], field: DataField, example: unknown) => {
     const [head, ...rest] = parts;
     const name = head.replace(/\[\]$/, '');

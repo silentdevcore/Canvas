@@ -6,7 +6,7 @@
   "source": {
     "path": "pvad-designer/src/locales/en/docs.json",
     "pointer": "/articles/elements",
-    "sha256": "7a4efd1b8e6535329b3277939930dd491fc32b6a7c062499cbfbac4e0d7715d1"
+    "sha256": "1f41f5bf63f8b6ab37e0b5043fa282c50083489ad1eb4c9b4bd4d830335bc833"
   },
   "handbook": {
     "summary": "Choose elements by purpose and check their supported properties and output formats.",
@@ -17,7 +17,7 @@
       },
       {
         "title": "Edit properties",
-        "body": "Position and size control placement. Content, style and data bindings complete the element. Technical names such as type, style and binding stay the same in every language."
+        "body": "Position and size control placement. Content, style and data bindings complete the element. Technical names such as type, style and binding stay the same in every language.\nFor a table, edit each column’s width and alignment in the same row; an empty width uses automatic sizing. When dragging a page template from Content, drop it on an insertion position in the sidebar to place its pages before, between or after existing pages. Undo removes the whole insertion."
       },
       {
         "title": "Check output",

@@ -13,6 +13,7 @@ import {
 } from '@/services/designerTemplateApi';
 import { useDesignerTemplateAutosave } from '@/hooks/useDesignerTemplateAutosave';
 import { useAutosavePreference } from '@/hooks/useAutosavePreference';
+import { useLeaveGuard } from '@/components/Editor/LeaveGuard';
 import { useProjectImportFlow } from '@/hooks/useProjectImportFlow';
 import ProjectImportNotice from '@/components/Project/ProjectImportNotice';
 import type { Template } from '@/store';
@@ -123,6 +124,17 @@ const CreatePage: React.FC = () => {
   } = useEditorStore();
   const [autosaveAutomatic, setAutosaveAutomatic] = useAutosavePreference(user?.id, user?.activeOrganizationId);
   const autosave = useDesignerTemplateAutosave(!loadingPersistedTemplate && !loadError, autosaveAutomatic);
+  const saveProblem = autosave.state === 'conflict' || autosave.state === 'failed' || autosave.state === 'offline';
+  // Leaving the document (gallery, links, browser Back) or replacing it never drops unsaved changes silently.
+  const leaveGuard = useLeaveGuard({
+    hasUnsavedChanges: autosave.hasUnsavedChanges,
+    saveBeforeLeaving: autosave.saveBeforeLeaving,
+    saveSilently: autosaveAutomatic && !saveProblem,
+    problem: saveProblem ? autosave.message : undefined,
+    leavesDocument: (current, next) => current.pathname !== next.pathname
+      || new URLSearchParams(current.search).get('templateId') !== new URLSearchParams(next.search).get('templateId'),
+    onDiscard: () => setCurrentTemplate(null),
+  });
 
   useEffect(() => {
     if (!persistedTemplateId) {
@@ -230,7 +242,9 @@ const CreatePage: React.FC = () => {
   const elements = pages[currentPageIndex]?.elements ?? [];
   const sharedElements = currentTemplate.sharedElements ?? [];
 
-  const handleBack = () => {
+  const handleBack = async () => {
+    if (!await leaveGuard.confirmLeave()) return;
+    leaveGuard.allowNextNavigation();
     setCurrentTemplate(null);
     navigate('/template');
   };
@@ -271,6 +285,7 @@ const CreatePage: React.FC = () => {
     const persistence = requirePersistence();
     const result = await archiveDesignerTemplate(persistence.id, persistence.revision);
     applyPersistence(result.revision, result.status);
+    leaveGuard.allowNextNavigation();
     setCurrentTemplate(null);
     navigate('/pdf/template');
     return 'Template archived';
@@ -315,6 +330,8 @@ const CreatePage: React.FC = () => {
 
   const handleOpenProjectFile = async (file: File, preservePersistence = true) => {
     if (!file || projectActionPending) return;
+    // Opening a project replaces the document in the editor.
+    if (!await leaveGuard.confirmLeave()) return;
     setProjectActionPending(true);
     let preparedAssets: PreparedProjectAssets<PdfProjectDocument> | undefined;
     try {
@@ -487,7 +504,7 @@ const CreatePage: React.FC = () => {
   // The preview shares the design view's toolbar so switching views keeps the same frame.
   const previewToolbar = currentTemplate ? {
     toolbarStart: <>
-      <button className="editor-icon-button" onClick={handleBack} aria-label={t('topbar.backToGallery')} title={t('topbar.backToGallery')}><FiArrowLeft /></button>
+      <button className="editor-icon-button" onClick={() => void handleBack()} aria-label={t('topbar.backToGallery')} title={t('topbar.backToGallery')}><FiArrowLeft /></button>
       <div>
         <EditableDocumentTitle name={currentTemplate.name} inputLabel={t('topbar.renameLabel')}
           actionLabel={t('topbar.renameAction', { name: currentTemplate.name })} hint={t('topbar.renameHint')}
@@ -515,7 +532,7 @@ const CreatePage: React.FC = () => {
     leavingCode.current = true; setLeavingCodeState(true);
     try {
       await codeFlush.current?.();
-      handleBack();
+      await handleBack();
     } catch (error) {
       notify.error(error instanceof Error ? error.message : t('topbar.viewChangeFailed'));
     } finally {
@@ -537,6 +554,7 @@ const CreatePage: React.FC = () => {
 
   return (
     <>
+    {leaveGuard.dialog}
     <NativeProjectConsumer kind="pdf" onFile={file => handleOpenProjectFile(file, false)} />
     {moreFormatsOpen && currentTemplate && <ExportModal template={currentTemplate} pages={pages} sharedElements={sharedElements}
       pageSettings={pageSettings} onClose={() => setMoreFormatsOpen(false)} />}
@@ -579,7 +597,7 @@ const CreatePage: React.FC = () => {
             onElementDelete={deleteElement}
             onElementReorder={reorderElement}
             onPreview={() => setSubView('preview')}
-            onBack={handleBack}
+            onBack={() => void handleBack()}
             onPageAdd={addPage}
             onPageDelete={deletePage}
             onPageDuplicate={duplicatePage}

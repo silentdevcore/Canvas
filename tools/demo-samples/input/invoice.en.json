@@ -1,0 +1,62 @@
+{
+  "language": "en",
+  "culture": "en-GB",
+  "direction": "ltr",
+  "currency": "EUR",
+  "accent": "#062D55",
+  "sampleNotice": "Sample file – fictitious data, not a real invoice",
+  "labels": {
+    "title": "Invoice",
+    "number": "Invoice no.",
+    "date": "Invoice date",
+    "due": "Due date",
+    "billTo": "Bill to",
+    "description": "Description",
+    "quantity": "Qty",
+    "unitPrice": "Unit price",
+    "amount": "Amount",
+    "subtotal": "Subtotal",
+    "tax": "VAT 19 %",
+    "total": "Total due",
+    "pageCounter": "Page {page} of {total}"
+  },
+  "seller": {
+    "name": "Example Event Venue Ltd.",
+    "lines": [
+      "1 Sample Street",
+      "10115 Berlin",
+      "Germany"
+    ]
+  },
+  "buyer": {
+    "name": "Northwind Travel Desk",
+    "lines": [
+      "Attn. Accounts Payable",
+      "22 Placeholder Road",
+      "20095 Hamburg",
+      "Germany"
+    ]
+  },
+  "number": "BR-2026-0713",
+  "date": "2026-07-13",
+  "due": "2026-08-12",
+  "taxRate": 0.19,
+  "items": [
+    {
+      "description": "Conference room booking",
+      "quantity": 1,
+      "unitPrice": 840.00
+    },
+    {
+      "description": "Catering package",
+      "quantity": 24,
+      "unitPrice": 19.00
+    },
+    {
+      "description": "Service and setup",
+      "quantity": 1,
+      "unitPrice": 180.00
+    }
+  ],
+  "note": "Please transfer the total amount by the due date, quoting the invoice number."
+}

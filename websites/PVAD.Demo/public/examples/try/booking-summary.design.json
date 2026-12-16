@@ -1,0 +1,96 @@
+{
+  "id": "booking-summary",
+  "name": "BookingSummary",
+  "category": "imported",
+  "description": "Imported from a JasperReports report (.jrxml).",
+  "pages": [
+    {
+      "id": "page-1",
+      "elements": [
+        {
+          "id": "jrxml-staticText0",
+          "type": "text",
+          "name": "staticText0",
+          "x": 40,
+          "y": 40,
+          "width": 515,
+          "height": 30,
+          "content": "Booking summary",
+          "style": {
+            "color": "#000000",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "textAlign": "left"
+          }
+        },
+        {
+          "id": "jrxml-staticText1",
+          "type": "text",
+          "name": "staticText1",
+          "x": 40,
+          "y": 90,
+          "width": 300,
+          "height": 20,
+          "content": "Item",
+          "style": {
+            "color": "#000000",
+            "textAlign": "left"
+          }
+        },
+        {
+          "id": "jrxml-staticText2",
+          "type": "text",
+          "name": "staticText2",
+          "x": 340,
+          "y": 90,
+          "width": 215,
+          "height": 20,
+          "content": "Amount",
+          "style": {
+            "color": "#000000",
+            "textAlign": "right"
+          }
+        },
+        {
+          "id": "jrxml-textField3",
+          "type": "text",
+          "name": "textField3",
+          "x": 40,
+          "y": 110,
+          "width": 300,
+          "height": 20,
+          "content": "{{item}}",
+          "style": {
+            "color": "#000000",
+            "textAlign": "left"
+          },
+          "binding": "item"
+        },
+        {
+          "id": "jrxml-textField4",
+          "type": "text",
+          "name": "textField4",
+          "x": 340,
+          "y": 110,
+          "width": 215,
+          "height": 20,
+          "content": "{{amount}}",
+          "style": {
+            "color": "#000000",
+            "textAlign": "right"
+          },
+          "binding": "amount"
+        }
+      ]
+    }
+  ],
+  "sharedElements": [],
+  "pageSettings": {
+    "width": 595,
+    "height": 842,
+    "orientation": "portrait",
+    "unit": "pt",
+    "bleedSize": 0,
+    "trackChanges": false
+  }
+}

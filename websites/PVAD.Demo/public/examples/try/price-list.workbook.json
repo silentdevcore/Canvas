@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "1.0",
+  "id": "price-list",
+  "name": "Price list with VAT",
+  "sheets": [
+    {
+      "id": "price-list-sheet-1",
+      "name": "Prices",
+      "rowCount": 100,
+      "colCount": 26,
+      "columns": [
+        {
+          "index": 0,
+          "width": 20,
+          "hidden": false,
+          "outlineLevel": 0
+        },
+        {
+          "index": 1,
+          "width": 6,
+          "hidden": false,
+          "outlineLevel": 0
+        },
+        {
+          "index": 2,
+          "width": 10,
+          "hidden": false,
+          "outlineLevel": 0
+        },
+        {
+          "index": 3,
+          "width": 10,
+          "hidden": false,
+          "outlineLevel": 0
+        },
+        {
+          "index": 4,
+          "width": 10,
+          "hidden": false,
+          "outlineLevel": 0
+        },
+        {
+          "index": 5,
+          "width": 10,
+          "hidden": false,
+          "outlineLevel": 0
+        }
+      ],
+      "rows": [],
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "text",
+          "value": "Item",
+          "style": {
+            "row": 0,
+            "col": 0,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "text",
+          "value": "Qty",
+          "style": {
+            "row": 0,
+            "col": 1,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "type": "text",
+          "value": "Unit price",
+          "style": {
+            "row": 0,
+            "col": 2,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "type": "text",
+          "value": "Net",
+          "style": {
+            "row": 0,
+            "col": 3,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "type": "text",
+          "value": "VAT 19 %",
+          "style": {
+            "row": 0,
+            "col": 4,
+            "bold": true
+          }
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "type": "text",
+          "value": "Gross",
+          "style": {
+            "row": 0,
+            "col": 5,
+            "bold": true
+          }
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "type": "text",
+          "value": "Conference room"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "type": "number",
+          "value": 1
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "type": "number",
+          "value": 840,
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "type": "formula",
+          "value": 840,
+          "formula": "=B2*C2",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "type": "formula",
+          "value": 159.6,
+          "formula": "=ROUND(D2*0.19,2)",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "type": "formula",
+          "value": 999.6,
+          "formula": "=D2+E2",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "type": "text",
+          "value": "Catering package"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "type": "number",
+          "value": 24
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "type": "number",
+          "value": 19,
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "type": "formula",
+          "value": 456,
+          "formula": "=B3*C3",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "type": "formula",
+          "value": 86.64,
+          "formula": "=ROUND(D3*0.19,2)",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "type": "formula",
+          "value": 542.64,
+          "formula": "=D3+E3",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "type": "text",
+          "value": "Service and setup"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "type": "number",
+          "value": 1
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "type": "number",
+          "value": 180,
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "type": "formula",
+          "value": 180,
+          "formula": "=B4*C4",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "type": "formula",
+          "value": 34.2,
+          "formula": "=ROUND(D4*0.19,2)",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "type": "formula",
+          "value": 214.2,
+          "formula": "=D4+E4",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "type": "text",
+          "value": "Projector"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "type": "number",
+          "value": 2
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "type": "number",
+          "value": 65,
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "type": "formula",
+          "value": 130,
+          "formula": "=B5*C5",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "type": "formula",
+          "value": 24.7,
+          "formula": "=ROUND(D5*0.19,2)",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "type": "formula",
+          "value": 154.7,
+          "formula": "=D5+E5",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "type": "text",
+          "value": "Name badges"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "type": "number",
+          "value": 40
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "type": "number",
+          "value": 1.5,
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "type": "formula",
+          "value": 60,
+          "formula": "=B6*C6",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "type": "formula",
+          "value": 11.4,
+          "formula": "=ROUND(D6*0.19,2)",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 5,
+          "col": 5,
+          "type": "formula",
+          "value": 71.4,
+          "formula": "=D6+E6",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "type": "text",
+          "value": "Parking"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "type": "number",
+          "value": 6
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "type": "number",
+          "value": 12,
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "type": "formula",
+          "value": 72,
+          "formula": "=B7*C7",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "type": "formula",
+          "value": 13.68,
+          "formula": "=ROUND(D7*0.19,2)",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 6,
+          "col": 5,
+          "type": "formula",
+          "value": 85.68,
+          "formula": "=D7+E7",
+          "numberFormat": "#,##0.00"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "type": "text",
+          "value": "Total",
+          "style": {
+            "row": 7,
+            "col": 0,
+            "bold": true
+          }
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "type": "formula",
+          "value": 1738,
+          "formula": "=SUM(D2:D7)",
+          "numberFormat": "#,##0.00",
+          "style": {
+            "row": 7,
+            "col": 3,
+            "bold": true
+          }
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "type": "formula",
+          "value": 330.21999999999997,
+          "formula": "=SUM(E2:E7)",
+          "numberFormat": "#,##0.00",
+          "style": {
+            "row": 7,
+            "col": 4,
+            "bold": true
+          }
+        },
+        {
+          "row": 7,
+          "col": 5,
+          "type": "formula",
+          "value": 2068.2200000000003,
+          "formula": "=SUM(F2:F7)",
+          "numberFormat": "#,##0.00",
+          "style": {
+            "row": 7,
+            "col": 5,
+            "bold": true
+          }
+        }
+      ],
+      "merges": [],
+      "frozenRows": 0,
+      "frozenCols": 0,
+      "conditionalFormats": [],
+      "dataValidations": [],
+      "images": []
+    }
+  ],
+  "definedNames": []
+}
