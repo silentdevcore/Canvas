@@ -102,3 +102,14 @@ keinen selbstreferenziellen Commit-Hash erfinden.
   validate-change gegen origin/develop erfolgreich (27 Release-Fragmente).
 - Sicherungen einschließlich Commit-Tips stehen privat unter dem oben angegebenen
   Archivpfad. Keine uncommitteten Änderungen verworfen.
+
+
+## Nachtrag: temporäre Vergleichsseite entfernt
+
+Auf Nutzerwunsch wurde die nur zum Testen angelegte Seite „Welcher Bildimport
+passt besser?“ anschließend wieder entfernt: Development-HTML-Einstieg,
+Vergleichskomponenten, Styles, README und zugehöriger Browser-Test. Der reguläre
+Bildimport und die produktive Bildkonvertierung bleiben bestehen. Die obigen
+Merge- und Prüfangaben dokumentieren den damaligen Stand; Git-Historie und private
+Prüfarchive bleiben erhalten. Das interne Release-Fragment beschreibt nun die
+Entfernung des Experiments (Impact none).
