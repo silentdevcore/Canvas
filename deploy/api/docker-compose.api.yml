@@ -19,10 +19,40 @@ services:
     networks:
       default: {}
     restart: unless-stopped
+  # One-time step before the API: applies the idempotent EF Core migrations of the same source revision.
+  # It exits after the database schema is current; a failure keeps the API from starting.
+  pvad-database-migrations:
+    build:
+      context: ../..
+      dockerfile: PVAD.WebApi/Dockerfile
+      target: migrations
+      args:
+        PVAD_VERSION: '${PVAD_VERSION:-2.0.0}'
+        PVAD_COMMIT: '${PVAD_COMMIT:-unknown}'
+    environment:
+      # Same environment as pvad-webapi: Production without retention approval stops before any schema change.
+      ASPNETCORE_ENVIRONMENT: '${PVAD_API_ENVIRONMENT:-Production}'
+      PGHOST: pvad-database
+      PGPORT: '5432'
+      PGDATABASE: ${PVAD_DATABASE_NAME:-pvad}
+      PGUSER: ${PVAD_DATABASE_USER:-pvad}
+      PGPASSWORD: ${PVAD_DATABASE_PASSWORD:-pvad-local}
+    depends_on:
+      pvad-database:
+        condition: service_healthy
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - 'no-new-privileges:true'
+    networks:
+      default: {}
+    restart: 'no'
   pvad-webapi:
     build:
       context: ../..
       dockerfile: PVAD.WebApi/Dockerfile
+      target: final
       args:
         PVAD_VERSION: '${PVAD_VERSION:-2.0.0}'
         PVAD_COMMIT: '${PVAD_COMMIT:-unknown}'
@@ -71,6 +101,8 @@ services:
     depends_on:
       pvad-database:
         condition: service_healthy
+      pvad-database-migrations:
+        condition: service_completed_successfully
     networks:
       default: {}
       pvad-api-host: {}

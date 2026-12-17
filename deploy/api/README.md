@@ -55,7 +55,27 @@ unprovisioned native secret. An absent native configuration leaves PDF work
 unlicensed; an explicitly invalid file fails startup. The code worker receives
 only this file path and verifies the license itself. Existing server-license
 keys and issuer mode do not grant native SDK rights. See the
-[native activation guide](../../docs/native-library-licensing.md#api-and-worker-activation).
+[native activation guide](../../docs/guides/PVAD.Native-Library-Activation.md#api-worker-and-rest-sdk-boundary).
+
+## Database Schema
+
+The one-time service `pvad-database-migrations` runs before the API on every
+`up`. It is built from the same source revision as the API (Dockerfile target
+`migrations`, an idempotent `dotnet ef migrations script`) and applies the script
+with `psql -v ON_ERROR_STOP=1`, then exits. A fresh database gets the full
+schema; a current database is left unchanged; a failure keeps `pvad-webapi`
+from starting. In Production the step first checks the retention approval built
+into the same image: without it, it exits `78` with `PVADSTART001` before
+connecting, so that refusal leaves the schema unchanged. The upgrade procedure
+below covers backup and recovery. Run the migration step alone with:
+
+```bash
+node tools/configuration/pvad-compose.mjs -f deploy/api/docker-compose.api.yml run --rm pvad-database-migrations
+```
+
+The API keeps its own startup check: Production requires the approved retention
+policies built into the image; otherwise it exits `78` with `PVADSTART001`
+(see `operator-docs/PVAD.Admin-Operations.md`).
 
 Use the launcher below for legacy PVAD environment aliases and conflict validation.
 For an env file outside the current directory, pass an explicit `--env-file`.
@@ -68,15 +88,58 @@ Start the MCP profile from the repository root:
 node tools/configuration/pvad-compose.mjs -f deploy/api/docker-compose.api.yml --profile mcp up --build
 ```
 
-Fresh installations use PVAD names for services, volumes, networks and secret
-mounts, with database/user `pvad`. Existing PVAD data requires the explicit
-`deploy/rename/docker-compose.api-legacy.yml` overlay and verified external volume
-and network bindings. Old DNS aliases exist only in that compatibility overlay.
-Do not start the fresh defaults as an upgrade or run two writers on one volume.
-Keep the installed Compose project name, stop old writers first, and preserve
-existing key files. The secret mount paths now use `pvad_license_*`; key bytes
-are not rotated. See the [binding template and review commands](../../docs/pvad-infrastructure-mapping.md).
-Configuration checks do not establish runtime data continuity; no stack was started.
+Installations use PVAD names for services, volumes, networks and secret mounts,
+with database/user `pvad`.
+
+### Upgrading An Existing Installation
+
+Upgrade in place with the installed Compose project name, so Compose reuses its
+volumes `<project>_pvad-database-data` and `<project>_pvad-api-data`:
+
+Keep the previous deployment revision, its image or build reference, and its
+configuration available for rollback. Pause writes while taking a consistent
+backup of the database and the API data volume.
+
+From the previous revision, stop the stack with the installed project name and
+env file. Replace the example project and path with those of the installation.
+Omit `-v` to preserve the volumes.
+
+```bash
+node tools/configuration/pvad-compose.mjs --env-file /absolute/path/to/api.env \
+  -p pvad-installation -f deploy/api/docker-compose.api.yml down
+```
+
+From the new revision, use the same env file, project name and key files:
+
+```bash
+node tools/configuration/pvad-compose.mjs --env-file /absolute/path/to/api.env \
+  -p pvad-installation -f deploy/api/docker-compose.api.yml up --build -d
+```
+
+The migration job brings the schema forward before the API starts. Check that
+the job exits successfully and that the API returns HTTP 200 from
+`/health/ready` before resuming traffic.
+
+If the upgrade fails, check the migration logs and the database's EF migration
+history against the pre-upgrade state. A `PVADSTART001` refusal from the migration
+job occurs before it connects to the database. Other failures can occur after
+part of the migration has run, or after it has completed successfully.
+
+To roll back, stop the new stack before restoring data or restarting the old
+API. If the migration changed the schema, restore the pre-upgrade database
+backup before starting the previous revision, including when the migration
+succeeded but the new API failed its startup or readiness checks. Restore the
+matching API data volume backup if the new revision wrote to that volume.
+When neither store changed, restart the previous revision with the retained
+volumes and the same project configuration. Confirm readiness before resuming
+traffic.
+
+Installations that still use former-name services, volumes or secrets are not
+supported by current builds. The `deploy/rename/` compatibility overlays were
+removed with the hard cut (see the
+[legacy name retirement](../../checklists/PVAD.Legacy-Name-Retirement.md) checklist);
+move such data to an installation with PVAD names first. Secret mount paths use
+`pvad_license_*`; key bytes are not rotated.
 
 The gateway listens on `127.0.0.1:8080` by default and exposes `/mcp`, OAuth protected-resource
 metadata, and the WebApi routes. Production deployments must terminate TLS before the gateway and

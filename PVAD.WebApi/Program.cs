@@ -48,6 +48,15 @@ if (args is ["--health-check"])
     return;
 }
 
+// Used at image build time: the one-time migration step reads the same retention approval
+// as the startup gate, so a refused Production start never changes the database schema.
+if (args is ["--retention-approval-status"])
+{
+    Console.WriteLine(new PVAD.WebApi.Application.Retention.PvadRetentionPolicyCatalog().IsProductionReady
+        ? "approved" : "pending");
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 _ = PVAD.Infrastructure.Persistence.Configuration.PvadEnvironment.Read("PVAD_BUILD_COMMIT");
 _ = PVAD.Infrastructure.Persistence.Configuration.PvadEnvironment.Read("PVAD_BUILD_TIME");

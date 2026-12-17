@@ -154,3 +154,32 @@ test('local WebApi publish excludes runtime data independently of the Docker con
   assert.match(project, /AdminDocumentation/);
   assert.match(project, /assets\/fonts\/liberation/);
 });
+
+test('a one-time migration step from the same source revision runs before the API', async () => {
+  const { load } = require('js-yaml');
+  const compose = load(await readFile(resolve(root, 'deploy/api/docker-compose.api.yml'), 'utf8'));
+  const migrations = compose.services['pvad-database-migrations'];
+  const api = compose.services['pvad-webapi'];
+  assert.equal(migrations.build.dockerfile, api.build.dockerfile);
+  assert.equal(migrations.build.context, api.build.context);
+  assert.equal(migrations.build.target, 'migrations');
+  assert.equal(api.build.target, 'final');
+  assert.equal(migrations.restart, 'no');
+  assert.equal(migrations.depends_on['pvad-database'].condition, 'service_healthy');
+  assert.equal(api.depends_on['pvad-database-migrations'].condition, 'service_completed_successfully');
+  assert.equal(migrations.environment.PGHOST, 'pvad-database');
+  assert.equal(migrations.ports, undefined);
+  // The step uses the API's environment and the approval state of the same build (PVADSTART001 before any schema change).
+  assert.equal(migrations.environment.ASPNETCORE_ENVIRONMENT, api.environment.ASPNETCORE_ENVIRONMENT);
+  const dockerfile = await readFile(resolve(root, 'PVAD.WebApi/Dockerfile'), 'utf8');
+  assert.match(dockerfile, /FROM build AS migrations-script\n[\s\S]*dotnet ef migrations script --idempotent/);
+  assert.match(dockerfile, /FROM postgres:17-alpine AS migrations\n/);
+  assert.match(dockerfile, /dotnet \/app\/publish\/PVAD\.WebApi\.dll --retention-approval-status > \/app\/migrations\/retention-approval/);
+  assert.match(await readFile(resolve(root, 'PVAD.WebApi/Program.cs'), 'utf8'),
+    /args is \["--retention-approval-status"\][\s\S]{0,200}PvadRetentionPolicyCatalog\(\)\.IsProductionReady/);
+  // A plain image build still produces the API: the API stage stays last.
+  assert.match(dockerfile, /FROM mcr\.microsoft\.com\/dotnet\/aspnet:[^\n]+ AS final\n(?![\s\S]*\nFROM )/);
+  const script = await readFile(resolve(root, 'deploy/api/apply-database-migrations.sh'), 'utf8');
+  assert.match(script, /ON_ERROR_STOP=1/);
+  assert.doesNotMatch(script, /PGPASSWORD/);
+});

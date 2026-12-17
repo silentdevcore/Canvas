@@ -24,6 +24,29 @@ RUN dotnet publish src/Execution/PVAD.CodeWorker/PVAD.CodeWorker.csproj \
     /p:PvadBuildMetadata=$PVAD_COMMIT \
     /p:UseAppHost=false
 
+# One-time database step (Compose service pvad-database-migrations): the idempotent EF Core script
+# comes from the same source revision as the API and runs before the API starts.
+FROM build AS migrations-script
+RUN dotnet tool restore \
+    && dotnet ef migrations script --idempotent \
+        --configuration Release \
+        --project src/Infrastructure/PVAD.Infrastructure.Persistence/PVAD.Infrastructure.Persistence.csproj \
+        --output /app/migrations/pvad-schema.sql \
+    && dotnet /app/publish/PVAD.WebApi.dll --retention-approval-status > /app/migrations/retention-approval \
+    && grep -Eqx 'approved|pending' /app/migrations/retention-approval
+
+FROM postgres:17-alpine AS migrations
+ARG PVAD_VERSION=2.0.0
+ARG PVAD_COMMIT=unknown
+LABEL org.opencontainers.image.title="PVAD database migrations" \
+      org.opencontainers.image.version="$PVAD_VERSION" \
+      org.opencontainers.image.revision="$PVAD_COMMIT"
+COPY --from=migrations-script /app/migrations/pvad-schema.sql /app/migrations/retention-approval /pvad/
+COPY --chmod=0555 deploy/api/apply-database-migrations.sh /pvad/apply-database-migrations.sh
+USER postgres
+ENTRYPOINT ["/pvad/apply-database-migrations.sh"]
+
+# The API image stays the last stage, so a plain build still produces it.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS final
 ARG PVAD_VERSION=2.0.0
 ARG PVAD_COMMIT=unknown

@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "api-docker-database-migrations",
+  "impact": "patch",
+  "components": [
+    "api"
+  ],
+  "category": "fixed",
+  "summary": "The Docker Compose setup now updates the database schema in a one-time step before the API starts, built from the same source as the API. A refused Production start (PVADSTART001) stops before any schema change; a failed migration keeps the API from starting.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}
