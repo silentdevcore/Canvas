@@ -81,5 +81,13 @@ Design proposal: https://claude.ai/artifact/CPywzhhKg574Sq9qzPTehE
 
 ## Branch verification (2026-12-17)
 
-- [x] The migration service and the Production check before schema changes are committed separately in `cf0beb97`. The [upgrade guide](../deploy/api/README.md#upgrading-an-existing-installation) now includes the explicit env file for stop and start, plus recovery when the new API fails after a successful migration. The explicit env-file configuration was checked with Compose. An upgrade from an older installed release followed by a rollback remains untested.
+- [x] The migration service and the Production check before schema changes are committed separately in `cf0beb97`. The [upgrade guide](../deploy/api/README.md#upgrading-an-existing-installation) now includes the explicit env file for stop and start, plus recovery when the new API fails after a successful migration. The explicit env-file configuration was checked with Compose. The version upgrade and rollback are recorded below.
 - [x] On the combined Docker, Designer and Documentation worktree, `pvad-docs.mjs check` passed 194 tests, the Documentation production build passed and `pvad-version validate-change --base-ref develop` passed.
+
+## Staging upgrade and rollback rehearsal (2026-12-17)
+
+- [x] Built the previous API at `48ebc511` and the new API and migration images at `4d9a5b46` from separate Git snapshots. Confirmed the revision labels before testing. The previous schema used the first 40 EF migrations, whose source files matched between revisions.
+- [x] Started the previous API with its historical Compose file in the dedicated project `pvad-rollback-m7l7n5` on loopback port 5099. `/health/ready` returned HTTP 200 `Healthy`. Seeded one synthetic database record and one synthetic file in the API data volume. Stopped the API, captured a PostgreSQL custom-format dump and a data-volume tar archive, then used `down` without `-v`. Both volumes were preserved.
+- [x] Started the new API and migration job with the same project and env file. The job exited 0, the history went from 40 to 41 migrations and the new API reported `Healthy`. Both synthetic records were preserved.
+- [x] Changed both synthetic records to simulate writes after the upgrade, stopped the new stack, and restored the pre-upgrade database and volume archives. The previous API reported `Healthy` again. The history went back to 40 migrations, the last migration added by the upgrade was absent, and both restored records matched their pre-upgrade values.
+- [x] Removed the rehearsal containers, volumes and temporary backups. The 12 running Compose containers in `canvas` had the same IDs before and after. This rehearsal used `Staging`; Production readiness, authenticated PDF export and the Viewer check remain open.
