@@ -1,1 +1,14 @@
-{}
+{
+  "template": {
+    "report-pdf-a-archive": {
+      "name": "Rapporto di archivio",
+      "description": "Rapporto di una pagina che si apre con il profilo di archiviazione PDF/A-2b. Modificalo, esporta il PDF e verificalo.",
+      "keywords": "PDF Trust archiviazione archivio lungo termine"
+    },
+    "report-pdf-ua-accessible": {
+      "name": "Rapporto breve accessibile",
+      "description": "Rapporto breve con titoli, ordine di lettura e un’immagine con testo alternativo. Si apre con il profilo PDF/UA-1.",
+      "keywords": "PDF Trust accessibilità accessibile taggato screen reader"
+    }
+  }
+}

@@ -46,7 +46,10 @@
     "openWithCount": "عوامل التصفية ({{count}})",
     "apply_one": "عرض قالب واحد ({{count}})",
     "apply_other": "عرض {{count}} قالبًا",
-    "close": "إغلاق عوامل التصفية"
+    "close": "إغلاق عوامل التصفية",
+    "profile": "ملف التصدير",
+    "profileHint": "قوالب تُفتح مع ضبط ملف التصدير هذا مسبقًا.",
+    "testFiles": "ملفات PDF اختبارية جاهزة: PDF Trust files"
   },
   "formats": {
     "portrait": "عمودي",
@@ -81,7 +84,8 @@
     "pages_other": "{{count}} صفحات",
     "fields_one": "حقل واحد ({{count}})",
     "fields_other": "{{count}} حقول",
-    "rtl": "RTL"
+    "rtl": "RTL",
+    "profilePreset": "{{profile}} مضبوط مسبقًا"
   },
   "detail": {
     "close": "إغلاق",
@@ -113,7 +117,25 @@
     "favorite": "مفضلة",
     "favorited": "في المفضلة",
     "openCode": "فتح كرمز",
-    "similar": "قوالب مشابهة"
+    "similar": "قوالب مشابهة",
+    "preset": {
+      "title": "ملف مضبوط مسبقًا: {{profiles}}",
+      "body": "يُفتح القالب مع ضبط ملف التصدير هذا وعنوان المستند ولغته. تجدها في الصفحة › المستند والتصدير ويمكنك تغييرها هناك.",
+      "stepsLabel": "طريقة العمل",
+      "steps": {
+        "open": "افتح القالب",
+        "edit": "حرّر",
+        "export": "صدّر PDF",
+        "check": "افحص PDF"
+      },
+      "saveTerm": "احفظ المشروع",
+      "saveText": "ملف ‎.pvadp لمتابعة التحرير لاحقًا، مع الملف.",
+      "exportTerm": "صدّر PDF",
+      "exportText": "ملف PDF النهائي الذي تشاركه وتفحصه في عارض PDF.",
+      "caveat": "قد تؤثر تغييراتك في نتيجة الفحص.",
+      "testFiles": "ملفات PDF اختبارية جاهزة",
+      "signing": "وقّع بعد التصدير في عارض PDF"
+    }
   },
   "favorites": {
     "emptyTitle": "لا توجد مفضلة بعد",

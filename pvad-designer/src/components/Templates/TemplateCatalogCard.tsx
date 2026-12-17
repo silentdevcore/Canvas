@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiDatabase, FiEye, FiGlobe, FiStar } from 'react-icons/fi';
 import TemplateMiniPreview from '@/components/Gallery/TemplateMiniPreview';
-import { templateFacts, type CatalogEntry } from '@/features/templates/catalog';
+import { EXPORT_PROFILE_LABELS, exportProfilesOf, templateFacts, type CatalogEntry } from '@/features/templates/catalog';
 import { useFormatLabel } from './templateLabels';
 
 interface Props {
@@ -57,6 +57,11 @@ const TemplateCatalogCard: React.FC<Props> = ({ entry, favorite, previewWidth = 
           {facts.direction === 'rtl' && (
             <span className="tv-badge tv-badge--rtl"><FiGlobe aria-hidden="true" />{t('card.rtl')}</span>
           )}
+          {exportProfilesOf(entry.template).map(profile => (
+            <span key={profile} className="tv-badge tv-badge--profile">
+              {t('card.profilePreset', { profile: EXPORT_PROFILE_LABELS[profile] })}
+            </span>
+          ))}
         </div>
       </div>
     </article>

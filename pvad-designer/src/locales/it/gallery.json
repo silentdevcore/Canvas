@@ -46,7 +46,10 @@
     "openWithCount": "Filtri ({{count}})",
     "apply_one": "Mostra {{count}} modello",
     "apply_other": "Mostra {{count}} modelli",
-    "close": "Chiudi filtri"
+    "close": "Chiudi filtri",
+    "profile": "Profilo di esportazione",
+    "profileHint": "Modelli che si aprono con questo profilo di esportazione già impostato.",
+    "testFiles": "PDF di prova pronti: PDF Trust files"
   },
   "formats": {
     "portrait": "Verticale",
@@ -81,7 +84,8 @@
     "pages_other": "{{count}} pagine",
     "fields_one": "{{count}} campo",
     "fields_other": "{{count}} campi",
-    "rtl": "RTL"
+    "rtl": "RTL",
+    "profilePreset": "{{profile}} preimpostato"
   },
   "detail": {
     "close": "Chiudi",
@@ -113,7 +117,25 @@
     "favorite": "Preferito",
     "favorited": "Nei preferiti",
     "openCode": "Apri come codice",
-    "similar": "Modelli simili"
+    "similar": "Modelli simili",
+    "preset": {
+      "title": "Profilo preimpostato: {{profiles}}",
+      "body": "Il modello si apre con questo profilo di esportazione, il titolo e la lingua del documento. Li trovi in Pagina › Documento ed esportazione e puoi modificarli lì.",
+      "stepsLabel": "Come funziona",
+      "steps": {
+        "open": "Apri modello",
+        "edit": "Modifica",
+        "export": "Esporta PDF",
+        "check": "Verifica PDF"
+      },
+      "saveTerm": "Salva progetto",
+      "saveText": "Un file .pvadp da modificare in seguito, profilo incluso.",
+      "exportTerm": "Esporta PDF",
+      "exportText": "Il PDF finale che condividi e verifichi nel visualizzatore PDF.",
+      "caveat": "Le tue modifiche possono cambiare il risultato della verifica.",
+      "testFiles": "PDF di prova pronti",
+      "signing": "Firma dopo l’esportazione nel visualizzatore PDF"
+    }
   },
   "favorites": {
     "emptyTitle": "Ancora nessun preferito",

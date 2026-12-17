@@ -46,7 +46,10 @@
     "openWithCount": "Filter ({{count}})",
     "apply_one": "{{count}} Vorlage anzeigen",
     "apply_other": "{{count}} Vorlagen anzeigen",
-    "close": "Filter schließen"
+    "close": "Filter schließen",
+    "profile": "Exportprofil",
+    "profileHint": "Vorlagen, die mit diesem Exportprofil öffnen.",
+    "testFiles": "Fertige Prüf-PDFs: PDF Trust files"
   },
   "formats": {
     "portrait": "Hochformat",
@@ -81,7 +84,8 @@
     "pages_other": "{{count}} Seiten",
     "fields_one": "{{count}} Feld",
     "fields_other": "{{count}} Felder",
-    "rtl": "RTL"
+    "rtl": "RTL",
+    "profilePreset": "{{profile}} voreingestellt"
   },
   "detail": {
     "close": "Schließen",
@@ -113,7 +117,25 @@
     "favorite": "Favorit",
     "favorited": "In Favoriten",
     "openCode": "Als Code öffnen",
-    "similar": "Ähnliche Vorlagen"
+    "similar": "Ähnliche Vorlagen",
+    "preset": {
+      "title": "Profil voreingestellt: {{profiles}}",
+      "body": "Die Vorlage öffnet mit diesem Exportprofil, Dokumenttitel und Dokumentsprache. Sie finden alles unter Seite › Dokument und Export und können es dort ändern.",
+      "stepsLabel": "So geht es",
+      "steps": {
+        "open": "Vorlage öffnen",
+        "edit": "Bearbeiten",
+        "export": "PDF exportieren",
+        "check": "PDF prüfen"
+      },
+      "saveTerm": "Projekt speichern",
+      "saveText": "Eine .pvadp-Datei zum späteren Weiterbearbeiten, mit Profil.",
+      "exportTerm": "PDF exportieren",
+      "exportText": "Das fertige PDF, das Sie weitergeben und im PDF Viewer prüfen.",
+      "caveat": "Ihre Änderungen können das Prüfergebnis beeinflussen.",
+      "testFiles": "Fertige Prüf-PDFs",
+      "signing": "Nach dem Export im PDF Viewer signieren"
+    }
   },
   "favorites": {
     "emptyTitle": "Noch keine Favoriten",

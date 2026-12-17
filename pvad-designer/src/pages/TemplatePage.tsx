@@ -7,6 +7,7 @@ import { useTemplateLoader } from '@/hooks/useTemplateLoader';
 import {
   activeFilterCount,
   EMPTY_FILTER,
+  parseProfiles,
   filterCatalog,
   groupOf,
   sortCatalog,
@@ -14,6 +15,7 @@ import {
   templateFacts,
   type CatalogEntry,
   type CatalogFilter,
+  type TemplateExportProfile,
   type TemplateFormat,
   type TemplateGroupId,
   type TemplateSort,
@@ -78,8 +80,12 @@ const TemplatePage: React.FC = () => {
     ? groupParam as TemplateGroupId
     : (groupParam ? groupOf(groupParam) : null) ?? 'all';
 
-  // ?q= comes from the start page search.
-  const [filter, setFilter] = useState<CatalogFilter>({ ...EMPTY_FILTER, group: initialGroup, query: searchParams.get('q') ?? '' });
+  // ?q= comes from the start page search; ?profile=PdfA2B,PdfUa1 from the documentation.
+  // Only known profiles count; the URL follows the filter (see setParams).
+  const initialProfiles = parseProfiles(searchParams.get('profile'));
+  const [filter, setFilter] = useState<CatalogFilter>({
+    ...EMPTY_FILTER, group: initialGroup, profiles: initialProfiles, query: searchParams.get('q') ?? '',
+  });
   const [sort, setSort] = useState<TemplateSort>('popular');
   const [selected, setSelected] = useState<CatalogEntry | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -94,6 +100,7 @@ const TemplatePage: React.FC = () => {
     template,
     name: t(`template.${template.id}.name`, { ns: 'templates', defaultValue: template.name }),
     description: t(`template.${template.id}.description`, { ns: 'templates', defaultValue: template.description }),
+    keywords: t(`template.${template.id}.keywords`, { ns: 'templates', defaultValue: '' }),
     group: groupOf(template.category),
   })), [t]);
 
@@ -139,8 +146,11 @@ const TemplatePage: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  const setParams = useCallback((next: { view?: View; group?: TemplateGroupId | 'all' }) => {
+  const setParams = useCallback((next: { view?: View; group?: TemplateGroupId | 'all'; profiles?: TemplateExportProfile[] }) => {
     const params = new URLSearchParams(searchParams);
+    if (next.profiles !== undefined) {
+      if (next.profiles.length === 0) params.delete('profile'); else params.set('profile', next.profiles.join(','));
+    }
     if (next.view !== undefined) {
       if (next.view === 'overview') params.delete('view'); else params.set('view', next.view);
     }
@@ -150,17 +160,27 @@ const TemplatePage: React.FC = () => {
     setSearchParams(params, { replace: true });
   }, [searchParams, setSearchParams]);
 
+  // A link with unknown or repeated profile values is rewritten to what the filter shows.
+  useEffect(() => {
+    const raw = searchParams.get('profile');
+    if (raw !== null && raw !== initialProfiles.join(',')) setParams({ profiles: initialProfiles });
+    // Only once for the link the page was opened with.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const changeFilter = (next: Partial<CatalogFilter>) => {
     setFilter(current => ({ ...current, ...next }));
-    if (next.group !== undefined) setParams({ group: next.group });
+    if (next.group !== undefined || next.profiles !== undefined) {
+      setParams({ group: next.group, profiles: next.profiles && parseProfiles(next.profiles.join(',')) });
+    }
   };
   const resetFilter = () => {
     setFilter(current => ({ ...EMPTY_FILTER, query: current.query }));
-    setParams({ group: 'all' });
+    setParams({ group: 'all', profiles: [] });
   };
   const resetAll = () => {
     setFilter(EMPTY_FILTER);
-    setParams({ group: 'all' });
+    setParams({ group: 'all', profiles: [] });
   };
 
   const openTemplate = (template: TemplateDefinition, mode: 'editor' | 'code' = 'editor') => loadTemplate(template, mode);

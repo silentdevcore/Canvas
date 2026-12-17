@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-export-document-language",
+  "impact": "patch",
+  "components": [
+    "designer"
+  ],
+  "category": "fixed",
+  "summary": "Exports of a single-language document now use the document's own language, also for the PDF language entry, instead of the browser language. In multilingual documents the selected language tab or a chosen export language still decides.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

@@ -46,7 +46,10 @@
     "openWithCount": "Filters ({{count}})",
     "apply_one": "Show {{count}} template",
     "apply_other": "Show {{count}} templates",
-    "close": "Close filters"
+    "close": "Close filters",
+    "profile": "Export profile",
+    "profileHint": "Templates that open with this export profile already set.",
+    "testFiles": "Finished test PDFs: PDF Trust files"
   },
   "formats": {
     "portrait": "Portrait",
@@ -81,7 +84,8 @@
     "pages_other": "{{count}} pages",
     "fields_one": "{{count}} field",
     "fields_other": "{{count}} fields",
-    "rtl": "RTL"
+    "rtl": "RTL",
+    "profilePreset": "{{profile}} preset"
   },
   "detail": {
     "close": "Close",
@@ -113,7 +117,25 @@
     "favorite": "Favorite",
     "favorited": "In favorites",
     "openCode": "Open as code",
-    "similar": "Similar templates"
+    "similar": "Similar templates",
+    "preset": {
+      "title": "Profile preset: {{profiles}}",
+      "body": "The template opens with this export profile, document title and document language set. You find them under Page › Document and export and can change them there.",
+      "stepsLabel": "How it works",
+      "steps": {
+        "open": "Open template",
+        "edit": "Edit",
+        "export": "Export PDF",
+        "check": "Check PDF"
+      },
+      "saveTerm": "Save project",
+      "saveText": "A .pvadp file to keep editing later, profile included.",
+      "exportTerm": "Export PDF",
+      "exportText": "The finished PDF you share and check in the PDF Viewer.",
+      "caveat": "Your changes can affect the check result.",
+      "testFiles": "Finished test PDFs",
+      "signing": "Sign after export in the PDF Viewer"
+    }
   },
   "favorites": {
     "emptyTitle": "No favorites yet",

@@ -10,6 +10,8 @@ import type { Template, Page, SimpleElement, PageSettings } from '@/types';
 import SignDocxModal from './SignDocxModal';
 import { validateDesignerAccessibility } from '@/accessibility/designerAccessibility';
 import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
+import { useEditorStore } from '@/store';
+import { documentOutputLanguage } from '@/utils/documentLanguage';
 import { formatCapability, hasAccountCapability } from '@/auth/designerPermissions';
 
 interface Props {
@@ -86,6 +88,11 @@ const ExportModal: React.FC<Props> = ({ template, pages, sharedElements, pageSet
     return () => { active = false; };
   }, [auth?.user.activeOrganizationId, auth?.user.accountCapabilities]);
 
+  // Single-format exports use the same language as the main export button and the preview.
+  const currentPreviewLanguage = useEditorStore(state => state.currentPreviewLanguage);
+  const outputSettings = React.useMemo(() => pageSettings
+    ? { ...pageSettings, targetLanguage: documentOutputLanguage(pageSettings, currentPreviewLanguage) }
+    : pageSettings, [pageSettings, currentPreviewLanguage]);
   const activeLangs = pageSettings?.activeLanguages ?? [];
   const hasMultiLang = activeLangs.length > 1;
   const [multiLangState, setMultiLangState] = useState<ExportState>('idle');
@@ -106,11 +113,11 @@ const ExportModal: React.FC<Props> = ({ template, pages, sharedElements, pageSet
       if (card.format === 'json') {
         ExportService.exportToJSON(template, pages, sharedElements, pageSettings);
       } else if (card.format === 'pdf') {
-        await ExportService.exportToPDF(template, pages, sharedElements, pageSettings,
+        await ExportService.exportToPDF(template, pages, sharedElements, outputSettings,
           msg => setProgress(p => ({ ...p, pdf: msg })));
       } else {
         await ExportService.exportViaBackend(
-          card.format, template, pages, sharedElements, pageSettings,
+          card.format, template, pages, sharedElements, outputSettings,
           msg => setProgress(p => ({ ...p, [card.format]: msg })));
       }
       setStates(s => ({ ...s, [card.format]: 'done' }));
@@ -124,7 +131,7 @@ const ExportModal: React.FC<Props> = ({ template, pages, sharedElements, pageSet
     } finally {
       runningFormats.current.delete(card.format);
     }
-  }, [template, pages, sharedElements, pageSettings, supportedFormats, t, auth?.user]);
+  }, [template, pages, sharedElements, pageSettings, outputSettings, supportedFormats, t, auth?.user]);
 
   const handleExportAllLanguages = useCallback(async () => {
     if (accessibilityBlocked) {

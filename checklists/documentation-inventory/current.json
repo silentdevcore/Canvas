@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "97ea124444d68cee586e372b71d88a798028f6109c281ccd5f290d6ceeacbaf2",
+  "sourceDigest": "1e68ada481c2c85c5c2c14b4f4151309c794c852ae7eebe077f8ea746f541247",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -1074,7 +1074,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "f8e8b9c6a2bb58c3dda417beb699ec173ea5027498a06c563b98ca22c42f2ea7"
+      "sha256": "c10c7bc529a7bd0a85e2d367fc68a14164b2d4c0a5a1736a3eaafa0aee672982"
     },
     {
       "path": "websites/shared/demoRoutes.js",
@@ -12433,7 +12433,7 @@
       },
       {
         "id": "get-started-docker",
-        "title": "Run the API and check that it is ready",
+        "title": "Docker requirements",
         "kind": "section",
         "proposedDisposition": "keep-public-handbook-content"
       },
@@ -13350,6 +13350,12 @@
         "proposedDisposition": "keep-public-handbook-content"
       },
       {
+        "id": "test-files-templates",
+        "title": "Want to make your own?",
+        "kind": "div",
+        "proposedDisposition": "keep-public-handbook-content"
+      },
+      {
         "id": "test-files-synthetic",
         "title": "Synthetic corpus 7",
         "kind": "section",
@@ -13839,15 +13845,11 @@
       },
       {
         "target": "get-started-docker",
-        "label": "Run the API"
+        "label": "See Docker requirements"
       },
       {
         "target": "get-started-cloud",
         "label": "What is planned"
-      },
-      {
-        "target": "api-reference",
-        "label": "API reference"
       },
       {
         "target": "editor-path",
@@ -15010,7 +15012,7 @@
         "check": "local-anchor-inventory"
       },
       {
-        "label": "Run the API",
+        "label": "See Docker requirements",
         "target": "#get-started-docker",
         "configuredSite": null,
         "check": "local-anchor-inventory"
@@ -15034,10 +15036,10 @@
         "check": "link-recorded-no-network-check"
       },
       {
-        "label": "API reference",
-        "target": "#api-reference",
+        "label": "native license activation guide",
+        "target": "docs/guides/PVAD.Native-Library-Activation.md",
         "configuredSite": null,
-        "check": "local-anchor-inventory"
+        "check": "link-recorded-no-network-check"
       },
       {
         "label": "Editor path\n          Use the Editor\n          Design templates, inspect elements, preview output, and move between visual workflows and generated JSON.",
@@ -16039,6 +16041,12 @@
         "label": "Source",
         "target": "${siteLinks.demo}examples/provider-migration-examples/source.js",
         "configuredSite": "demo",
+        "check": "link-recorded-no-network-check"
+      },
+      {
+        "label": "Open editable templates",
+        "target": "${siteLinks.designer}pdf/template?view=catalog&profile=PdfA2B,PdfUa1",
+        "configuredSite": "designer",
         "check": "link-recorded-no-network-check"
       },
       {

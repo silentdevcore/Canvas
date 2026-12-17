@@ -1,0 +1,16 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-pdf-trust-templates",
+  "impact": "minor",
+  "components": [
+    "designer",
+    "documentation"
+  ],
+  "category": "added",
+  "summary": "Two editable templates open with an export profile set: an archive report for PDF/A-2b and an accessible short report for PDF/UA, in all six languages. An Export profile filter and the PDF Trust files chapter lead to them; your edits can change the check result.",
+  "featureIds": [],
+  "documentation": [
+    "/#test-files"
+  ],
+  "breaking": false
+}

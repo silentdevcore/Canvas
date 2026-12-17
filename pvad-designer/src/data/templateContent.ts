@@ -1,4 +1,5 @@
 import type { SimpleElement, Page } from '@/types';
+import { pdfTrustTemplateElements } from './pdfTrustTemplates';
 
 // Returns multiple pages for templates that span more than one page.
 // Returns null for single-page templates (handled by getTemplateElements instead).
@@ -76,6 +77,8 @@ export function getTemplateElements(templateId: string): SimpleElement[] {
     case 'report-incident':       return buildIncidentReport(id);
     case 'report-sustainability': return buildSustainabilityReport(id);
     case 'report-summary':        return buildExecutiveSummary(id);
+    case 'report-pdf-a-archive':
+    case 'report-pdf-ua-accessible': return pdfTrustTemplateElements(templateId, 'en');
     case 'report-board':          return buildAnnualBoardReport(id);
     case 'report-arabic':         return buildReportArabic(id);
     // ── Labels ─────────────────────────────────────────────────

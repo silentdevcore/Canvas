@@ -19,6 +19,7 @@ import {
   FiBookOpen,
   FiGlobe,
 } from 'react-icons/fi';
+import type { PageSettings } from '@/types';
 
 export interface TemplateDefinition {
   id: string;
@@ -31,6 +32,13 @@ export interface TemplateDefinition {
   pageHeight?: number;
   /** Writing direction of the template content; left-to-right when omitted. */
   direction?: 'ltr' | 'rtl';
+  /** Export profile the template opens with. Document title and language follow the opened content. */
+  pageSettings?: TemplatePageSettings;
+}
+
+export interface TemplatePageSettings {
+  complianceProfile?: Exclude<PageSettings['complianceProfile'], 'None' | undefined>;
+  accessibilityProfile?: Exclude<PageSettings['accessibilityProfile'], 'None' | undefined>;
 }
 
 export interface CategoryConfig {
@@ -267,6 +275,14 @@ export const TEMPLATES: TemplateDefinition[] = [
   { id: 'report-summary',       name: 'Executive Summary (1-Pager)',     category: 'report',
     description: 'Single page: situation, findings, recommendation, next steps',
     tags: ['executive', 'summary', 'one-pager'] },
+  { id: 'report-pdf-a-archive', name: 'Archive report',                 category: 'report',
+    description: 'One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.',
+    tags: ['pdf trust', 'pdf/a', 'pdf/a-2b', 'archive', 'archiving', 'long-term', 'records'],
+    pageSettings: { complianceProfile: 'PdfA2B' } },
+  { id: 'report-pdf-ua-accessible', name: 'Accessible short report',  category: 'report',
+    description: 'Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.',
+    tags: ['pdf trust', 'pdf/ua', 'pdf/ua-1', 'accessible', 'accessibility', 'tagged', 'screen reader'],
+    pageSettings: { accessibilityProfile: 'PdfUa1' } },
   { id: 'report-arabic',        name: 'Arabic Report',                   category: 'report', direction: 'rtl',
     description: 'Fully right-to-left KPI dashboard report with Arabic metrics and a mirrored layout',
     tags: ['arabic', 'rtl', 'kpi', 'dashboard'] },

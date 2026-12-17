@@ -1,0 +1,13 @@
+{
+  "$schema": "../release-fragment.schema.json",
+  "id": "designer-template-page-settings-reset",
+  "impact": "patch",
+  "components": [
+    "designer"
+  ],
+  "category": "fixed",
+  "summary": "Opening another template or document no longer keeps the previous document's export profile, password protection or document metadata. Each opened document starts from the default page settings plus its own.",
+  "featureIds": [],
+  "documentation": [],
+  "breaking": false
+}

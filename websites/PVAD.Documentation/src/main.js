@@ -4637,14 +4637,28 @@ function slug(value) {
 
 // Get started (decisions G1–G5, checklists/Get-Started-Page.md). Every command and fact is taken from
 // docs/examples/first-pdf, deploy/api/README.md and deploy/api/docker-compose.api.yml; PVADE Cloud is planned.
+// Fresh-checkout Docker readiness is tracked in checklists/Get-Started-Page.md.
 const getStartedCommands = {
   sdk: 'dotnet run --project docs/examples/first-pdf/FirstPdf.csproj -- native-license.json offer.pdf',
-  docker: 'node tools/configuration/pvad-compose.mjs -f deploy/api/docker-compose.api.yml up --build',
-  health: 'curl http://127.0.0.1:5087/health/ready',
+  publicKey: 'export PVAD_LICENSE_PUBLIC_KEY_FILE=/absolute/path/to/license-public.pem',
 };
+// A second Compose file mounts the native license read-only and points NativeLicensing__LicensePath at its path in the container.
+const getStartedNativeLicenseCompose = `services:
+  pvad-webapi:
+    environment:
+      NativeLicensing__LicensePath: /run/secrets/pvad_native_license
+    secrets:
+      - pvad_native_license
+secrets:
+  pvad_native_license:
+    file: /absolute/path/to/native-license.json`;
 
 function renderCommand(command) {
   return `<div class="gs-command"><code>${escapeHtml(command)}</code><button type="button" class="dd-copy gs-command__copy" data-copy-text="${escapeHtml(command)}">${icon('copy', 14)} <span>Copy</span></button></div>`;
+}
+
+function renderCopyBlock(label, text) {
+  return `<div class="gs-copy-block"><pre class="gs-code" tabindex="0" aria-label="${escapeHtml(label)}"><code>${escapeHtml(text)}</code></pre><button type="button" class="dd-copy gs-command__copy" data-copy-text="${escapeHtml(text)}">${icon('copy', 14)} <span>Copy</span></button></div>`;
 }
 
 function renderGetStartedFlow(kind) {
@@ -4655,8 +4669,8 @@ function renderGetStartedFlow(kind) {
       steps: '<div class="gs-flow__frame"><span>Your .NET app · one process</span><b class="gs-flow__system">PVADE SDK</b></div><span class="gs-flow__arrow">↓</span><b class="gs-flow__file">offer.pdf</b>',
     },
     docker: {
-      caption: 'Your app calls the API over HTTP. The API and its database run on your servers.',
-      steps: '<b class="gs-flow__box">Your app</b><span class="gs-flow__arrow">↓</span><div class="gs-flow__frame"><span>Your infrastructure</span><b class="gs-flow__system">PVADE Web API</b><small>↕ PostgreSQL</small></div><span class="gs-flow__arrow">↓</span><b class="gs-flow__file">offer.pdf</b>',
+      caption: 'In a self-hosted setup, your app calls the API over HTTP. The API and PostgreSQL run on your servers.',
+      steps: '<b class="gs-flow__box">Your app</b><span class="gs-flow__arrow">↓ HTTP</span><div class="gs-flow__frame"><span>Your infrastructure</span><b class="gs-flow__system">PVADE Web API</b><small>↕ PostgreSQL</small></div>',
     },
     cloud: {
       caption: 'Planned: PVADE runs the API for you. Not available yet.',
@@ -4673,8 +4687,8 @@ function renderGetStarted() {
           <section class="pvad-doc-section gs" id="get-started" data-chapter="start" aria-labelledby="get-started-title">
             <p class="pvad-kicker">Get started</p>
             <h2 class="pvad-heading" id="get-started-title">Get started with PVADE</h2>
-            <p class="gs__lead">Building a .NET application? Use the SDK. Calling PVADE from any language on your own servers? Run the API with Docker. Both create the same synthetic offer PDF.</p>
-            <div class="gs-license" role="note">${icon('lock', 20)}<p><strong>Both working paths need a native license with the PDF product.</strong> Without it the SDK and the API create no PDF. Licenses are managed in your PVADE account.</p></div>
+            <p class="gs__lead">Use the .NET SDK to create a synthetic offer PDF, or review the requirements for running the API on your own servers with Docker.</p>
+            <div class="gs-license" role="note">${icon('lock', 20)}<p><strong>Both the SDK and the API need a native license with the PDF product to create PDFs.</strong> Licenses are managed in your PVADE account. The API also needs the public key that verifies server licenses.</p></div>
             <div class="gs-paths">
               <article class="gs-path">
                 <h3><span class="gs-path__icon" aria-hidden="true">.NET</span>.NET SDK</h3>
@@ -4693,10 +4707,10 @@ function renderGetStarted() {
                 <dl>
                   <dt>For</dt><dd>Any language, your own operations team</dd>
                   <dt>Runs</dt><dd>In Docker on your servers</dd>
-                  <dt>Result</dt><dd>PDF over REST</dd>
+                  <dt>Fresh checkout</dt><dd><span class="gs-badge gs-badge--open">Startup not yet verified</span></dd>
                   <dt>Image</dt><dd>Built locally from the repository</dd>
                 </dl>
-                <a class="pvad-button pvad-button--secondary" href="#get-started-docker">Run the API</a>
+                <a class="pvad-button pvad-button--secondary" href="#get-started-docker">See Docker requirements</a>
               </article>
               <article class="gs-path gs-path--planned">
                 <h3><span class="gs-path__icon" aria-hidden="true">${icon('cloud', 20)}</span>PVADE Cloud <span class="gs-badge gs-badge--planned">Planned</span></h3>
@@ -4711,12 +4725,13 @@ function renderGetStarted() {
             </div>
             <div class="gs-compare" tabindex="0" role="region" aria-label="Comparison of the three paths">
               <table>
-                <caption>SDK or API: the same offer PDF, three ways</caption>
+                <caption>Three ways to run PVADE</caption>
                 <thead><tr><td></td><th scope="col">.NET SDK</th><th scope="col">Docker API</th><th scope="col">PVADE Cloud · planned</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Who runs it</th><td>Your application</td><td>Your operations team</td><td>PVADE</td></tr>
                   <tr><th scope="row">Where data is processed</th><td>In your process</td><td>On your servers</td><td>Region not chosen yet</td></tr>
-                  <tr><th scope="row">You need</th><td>.NET 10 SDK, native license</td><td>Docker, PostgreSQL volume, native license</td><td>Nothing yet</td></tr>
+                  <tr><th scope="row">You need</th><td>.NET 10 SDK, native license</td><td>Docker, PostgreSQL volume, license public key, native license</td><td>Nothing yet</td></tr>
+                  <tr><th scope="row">This guide covers</th><td>Creating offer.pdf</td><td>License and deployment requirements</td><td>Planned hosting model</td></tr>
                 </tbody>
               </table>
             </div>
@@ -4743,13 +4758,14 @@ var bytes = document.ToBytes();</code></pre>`)}
 
             <section class="gs-detail" id="get-started-docker" aria-labelledby="get-started-docker-title">
               <p class="pvad-kicker">Path 2 · Docker on your servers</p>
-              <h3 id="get-started-docker-title">Run the API and check that it is ready</h3>
+              <h3 id="get-started-docker-title">Docker requirements</h3>
+              <div class="gs-operate" role="note"><strong>Docker startup from a fresh checkout is not yet verified.</strong> With the default Compose configuration and an empty database, the API does not reach <code>/health/ready</code>. The requirements below describe the current configuration.</div>
+              <p>The image is built locally from the repository; there is no public registry image. You need Docker with Compose, Node.js, a repository checkout and two license files.</p>
               <ol class="gs-steps">
-                ${step(1, 'Prepare', '<p>Docker with Compose, Node.js, a repository checkout, the license public key and your native license. The image is built locally; there is no public registry image.</p>')}
-                ${step(2, 'Build and start', `<p>Starts PostgreSQL and the Web API. Data is kept in the volume <code>pvad-api-data</code>.</p>${renderCommand(getStartedCommands.docker)}`)}
-                ${step(3, 'First call', `${renderCommand(getStartedCommands.health)}<p>Then create the offer PDF over REST: see the <a href="#api-reference">API reference</a>.</p>`)}
+                ${step(1, 'Set the license public key', `<p>The API verifies server licenses with a public key file (PEM). Compose reads its path from <code>PVAD_LICENSE_PUBLIC_KEY_FILE</code> and stops with <samp>required variable PVAD_LICENSE_PUBLIC_KEY_FILE is missing a value</samp> if it is not set. Replace the placeholder with the path of your file.</p>${renderCommand(getStartedCommands.publicKey)}<p>Only the public key is mounted, read-only. No private key belongs on this server.</p>`)}
+                ${step(2, 'Configure the native license', `<p>PDF work needs your signed native license with the <code>pdf</code> product. Use a second Compose file, here <code>native-license.compose.yml</code>, to mount the license read-only and set <code>NativeLicensing__LicensePath</code> to the license's path <strong>inside the container</strong>.</p>${renderCopyBlock('native-license.compose.yml', getStartedNativeLicenseCompose)}<p>Use the license issued for your organization. The image verifies it against its embedded manufacturer keys. An invalid configured license blocks startup. See the <a href="docs/guides/PVAD.Native-Library-Activation.md">native license activation guide</a>.</p>`)}
               </ol>
-              <div class="gs-operate"><strong>You operate it.</strong> Put HTTPS in front of port 5087, install updates, back up the database and the data volume, and keep license files read-only. Licenses, the MCP profile and upgrades are described in <code>deploy/api/README.md</code> in the repository.</div>
+              <div class="gs-operate"><strong>You operate it.</strong> Put HTTPS in front of port 5087, install updates, back up the database and the data volume, and keep license files read-only. Renewing the native license requires a restart. The MCP profile and upgrades of existing installations are described in <code>deploy/api/README.md</code> in the repository.</div>
             </section>
 
             <section class="gs-detail" id="get-started-cloud" aria-labelledby="get-started-cloud-title">
@@ -4814,6 +4830,11 @@ function renderTestFilesChapter() {
                   <div><dt>Indeterminate</dt><dd>Not enough evidence for a final answer, for example without a trusted certificate.</dd></div>
                   <div><dt>Passed</dt><dd>The independent validator accepted the file.</dd></div>
                 </dl>
+              </div>
+              <div class="pvad-card" id="test-files-templates">
+                <h3>Want to make your own?</h3>
+                <p>These files are finished. To create a PDF/A-2b or PDF/UA-1 document yourself, start from an editable template in the Designer. It opens with the export profile set; check the exported PDF in the PDF Viewer.</p>
+                <a class="dd-files__more" href="${siteLinks.designer}pdf/template?view=catalog&amp;profile=PdfA2B,PdfUa1">Open editable templates</a>
               </div>
             </div>
             ${pdfTrustCatalog.map((set) => `

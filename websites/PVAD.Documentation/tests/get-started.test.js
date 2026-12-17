@@ -37,3 +37,40 @@ test('no unpublished package, registry or cloud endpoint is promised', () => {
   assert.match(start, /need a native license with the PDF product/);
   assert.doesNotMatch(start, /SLA|price|GDPR-compliant|available now/i);
 });
+
+test('the Docker path documents both license files and marks fresh-checkout startup as unverified', async () => {
+  const docker = start.slice(start.indexOf('id="get-started-docker"'), start.indexOf('id="get-started-cloud"'));
+  const compose = read('deploy/api/docker-compose.api.yml');
+  const readme = read('deploy/api/README.md');
+  // Server-license public key: required by Compose, set by the reader.
+  assert.match(compose, /\$\{PVAD_LICENSE_PUBLIC_KEY_FILE:\?Set PVAD_LICENSE_PUBLIC_KEY_FILE\}/);
+  assert.match(main, /publicKey: 'export PVAD_LICENSE_PUBLIC_KEY_FILE=\/absolute\/path\/to\/license-public\.pem'/);
+  assert.ok(docker.includes('renderCommand(getStartedCommands.publicKey)'));
+  assert.ok(docker.includes('required variable PVAD_LICENSE_PUBLIC_KEY_FILE is missing a value'));
+  // Native license: separate, read-only, path inside the container.
+  assert.ok(readme.includes('NativeLicensing__LicensePath'));
+  assert.match(main, /NativeLicensing__LicensePath: \/run\/secrets\/pvad_native_license/);
+  assert.match(main, /file: \/absolute\/path\/to\/native-license\.json`/);
+  assert.ok(docker.includes("renderCopyBlock('native-license.compose.yml', getStartedNativeLicenseCompose)"));
+  assert.match(docker, /<strong>inside the container<\/strong>/);
+  // The help link is published with the website build.
+  const { publicGuidePaths } = await import('../publicGuides.js');
+  assert.ok(docker.includes('<a href="docs/guides/PVAD.Native-Library-Activation.md">'));
+  assert.ok(publicGuidePaths.includes('docs/guides/PVAD.Native-Library-Activation.md'));
+  const guide = read('docs/guides/PVAD.Native-Library-Activation.md');
+  assert.match(guide, /Operator configures `NativeLicensing__LicensePath`/);
+  assert.match(guide, /^## API, Worker And REST SDK Boundary$/m);
+  assert.ok(readme.includes('(../../docs/guides/PVAD.Native-Library-Activation.md#api-worker-and-rest-sdk-boundary)'));
+  assert.match(start, /Startup not yet verified/);
+  assert.match(docker, /Docker startup from a fresh checkout is not yet verified/);
+  assert.match(docker, /the API does not reach <code>\/health\/ready<\/code>/);
+  assert.doesNotMatch(start, /Build and start|Expected answer: <samp>Healthy|A running API that reports it is ready/);
+  assert.doesNotMatch(main, /getStartedCommands\.(docker|health)|curl http:\/\/127\.0\.0\.1:5087\/health\/ready/);
+  const flows = main.slice(main.indexOf('function renderGetStartedFlow'), main.indexOf('function renderGetStarted()'));
+  const flow = flows.slice(flows.indexOf('docker: {'), flows.indexOf('cloud: {'));
+  assert.match(flow, /PostgreSQL/);
+  assert.doesNotMatch(flow, /\/health\/ready/);
+  assert.doesNotMatch(flow, /offer\.pdf/);
+  assert.doesNotMatch(start, /Both create the same synthetic offer PDF|the same offer PDF, three ways/);
+  assert.doesNotMatch(start, /PDF over REST/);
+});

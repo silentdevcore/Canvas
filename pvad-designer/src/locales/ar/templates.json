@@ -1,1 +1,14 @@
-{}
+{
+  "template": {
+    "report-pdf-a-archive": {
+      "name": "تقرير الأرشفة",
+      "description": "تقرير من صفحة واحدة يُفتح مع ملف الأرشفة PDF/A-2b. حرّره وصدّر ملف PDF وافحصه.",
+      "keywords": "PDF Trust أرشفة أرشيف طويل الأمد"
+    },
+    "report-pdf-ua-accessible": {
+      "name": "تقرير موجز سهل الوصول",
+      "description": "تقرير موجز بعناوين وترتيب قراءة وصورة مع نص بديل. يُفتح مع ملف PDF/UA-1.",
+      "keywords": "PDF Trust إمكانية الوصول سهل الوصول قارئ الشاشة"
+    }
+  }
+}

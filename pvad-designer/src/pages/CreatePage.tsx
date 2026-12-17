@@ -35,6 +35,7 @@ import { useTranslation } from 'react-i18next';
 import { consumeDocumentHandoff, documentHandoffKeys, readDocumentHandoff } from '@/auth/documentHandoff';
 import type { PageSettings } from '@/types';
 import { migrateDataBinding } from '@/utils/dataBinding';
+import { documentOutputLanguage } from '@/utils/documentLanguage';
 import NativeProjectConsumer from '@/native/NativeProjectConsumer';
 
 type SubView = 'editor' | 'preview' | 'code';
@@ -454,7 +455,7 @@ const CreatePage: React.FC = () => {
     setExportingPdf(true);
     try {
       const settings = normalizePageSettings(active.pageSettings);
-      const targetLanguage = settings.targetLanguage || active.currentPreviewLanguage || settings.systemLanguage || navigator.language;
+      const targetLanguage = documentOutputLanguage(settings, active.currentPreviewLanguage);
       await ExportService.exportToPDF(active.currentTemplate, active.currentTemplate.pages,
         active.currentTemplate.sharedElements ?? [], { ...settings, targetLanguage });
       // Do not acknowledge edits made while this export was being generated.
@@ -478,7 +479,7 @@ const CreatePage: React.FC = () => {
     setExportingPdf(true);
     try {
       const settings = normalizePageSettings(active.pageSettings);
-      const targetLanguage = settings.targetLanguage || active.currentPreviewLanguage || settings.systemLanguage || navigator.language;
+      const targetLanguage = documentOutputLanguage(settings, active.currentPreviewLanguage);
       await ExportService.exportViaBackend('word', active.currentTemplate, active.currentTemplate.pages,
         active.currentTemplate.sharedElements ?? [], { ...settings, targetLanguage });
       markExported();

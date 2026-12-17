@@ -1,1 +1,14 @@
-{}
+{
+  "template": {
+    "report-pdf-a-archive": {
+      "name": "Informe de archivo",
+      "description": "Informe de una página que se abre con el perfil de archivo PDF/A-2b. Edítalo, exporta el PDF y compruébalo.",
+      "keywords": "PDF Trust archivado archivo largo plazo"
+    },
+    "report-pdf-ua-accessible": {
+      "name": "Informe breve accesible",
+      "description": "Informe breve con encabezados, orden de lectura y una imagen con texto alternativo. Se abre con el perfil PDF/UA-1.",
+      "keywords": "PDF Trust accesibilidad accesible etiquetado lector de pantalla"
+    }
+  }
+}

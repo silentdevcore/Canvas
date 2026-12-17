@@ -23,6 +23,25 @@ export const TEMPLATE_GROUPS = [
 export type TemplateGroupId = typeof TEMPLATE_GROUPS[number]['id'];
 export type TemplateFormat = 'portrait' | 'landscape' | 'square' | 'widescreen';
 export type TemplateSort = 'popular' | 'alpha' | 'group';
+/** Export profiles a template can open with. */
+export type TemplateExportProfile = 'PdfA2B' | 'PdfUa1';
+export const EXPORT_PROFILE_LABELS: Record<TemplateExportProfile, string> = { PdfA2B: 'PDF/A-2b', PdfUa1: 'PDF/UA-1' };
+
+/** Known export profiles from a ?profile= value, in catalog order, without repeats. */
+export function parseProfiles(value: string | null): TemplateExportProfile[] {
+  const requested = new Set((value ?? '').split(',').map(part => part.trim()));
+  return (Object.keys(EXPORT_PROFILE_LABELS) as TemplateExportProfile[]).filter(profile => requested.has(profile));
+}
+
+
+/** Export profiles preset by the template, in a stable order. */
+export function exportProfilesOf(template: TemplateDefinition): TemplateExportProfile[] {
+  const preset = template.pageSettings;
+  const profiles: TemplateExportProfile[] = [];
+  if (preset?.complianceProfile === 'PdfA2B') profiles.push('PdfA2B');
+  if (preset?.accessibilityProfile === 'PdfUa1') profiles.push('PdfUa1');
+  return profiles;
+}
 
 const A4 = { width: 595, height: 842 };
 
@@ -123,6 +142,8 @@ export interface CatalogFilter {
   query: string;
   group: TemplateGroupId | 'all';
   formats: TemplateFormat[];
+  /** Show only templates that preset one of these export profiles. */
+  profiles: TemplateExportProfile[];
   withFormFields: boolean;
   rightToLeft: boolean;
   multiPage: boolean;
@@ -133,6 +154,7 @@ export const EMPTY_FILTER: CatalogFilter = {
   query: '',
   group: 'all',
   formats: [],
+  profiles: [],
   withFormFields: false,
   rightToLeft: false,
   multiPage: false,
@@ -141,7 +163,7 @@ export const EMPTY_FILTER: CatalogFilter = {
 
 /** Number of filters besides query and group, for the mobile "Filter" button. */
 export function activeFilterCount(filter: CatalogFilter): number {
-  return filter.formats.length + Number(filter.withFormFields) + Number(filter.rightToLeft) + Number(filter.multiPage);
+  return filter.formats.length + filter.profiles.length + Number(filter.withFormFields) + Number(filter.rightToLeft) + Number(filter.multiPage);
 }
 
 export interface CatalogEntry {
@@ -149,6 +171,8 @@ export interface CatalogEntry {
   /** Translated name and description, used for search and display. */
   name: string;
   description: string;
+  /** Translated search words that appear neither in the name nor in the description. */
+  keywords?: string;
   group: TemplateGroupId | null;
 }
 
@@ -160,7 +184,7 @@ function matchesQuery(entry: CatalogEntry, query: string, facts: TemplateFacts):
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
   const haystack = normalize([
-    entry.name, entry.description, entry.template.name, entry.template.description,
+    entry.name, entry.description, entry.keywords ?? '', entry.template.name, entry.template.description,
     ...entry.template.tags, entry.template.category,
     ...facts.formFields.map(field => `${field.name} ${field.label}`),
   ].join(' '));
@@ -178,6 +202,7 @@ export function filterCatalog(
     const facts = templateFacts(entry.template);
     if (ignore !== 'group' && filter.group !== 'all' && entry.group !== filter.group) return false;
     if (filter.formats.length > 0 && !filter.formats.includes(facts.format)) return false;
+    if (filter.profiles.length > 0 && !exportProfilesOf(entry.template).some(profile => filter.profiles.includes(profile))) return false;
     if (filter.withFormFields && facts.formFields.length === 0) return false;
     if (filter.rightToLeft && facts.direction !== 'rtl') return false;
     if (filter.multiPage && facts.pages < 2) return false;

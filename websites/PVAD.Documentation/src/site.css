@@ -1437,6 +1437,8 @@
 .dd-files__guide dl { display: grid; gap: 8px; margin: 0; }
 .dd-files__guide dt { font-weight: 700; }
 .dd-files__guide dd { margin: 0; color: var(--co-muted); font-size: 14px; }
+.dd-files__guide p { margin: 0 0 12px; color: var(--co-muted); font-size: 14px; line-height: 1.55; }
+.dd-files__more { color: var(--co-navy); font-weight: 700; text-decoration: underline; }
 .dd-files__set { margin-top: 40px; scroll-margin-top: 140px; }
 .dd-files__set > h3 { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; color: var(--co-navy); font-size: 22px; }
 .dd-files__set > p { margin: 0 0 14px; color: var(--co-muted); }
@@ -1534,6 +1536,9 @@
 .gs-command { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
 .gs-command code { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
 .gs-command__copy { min-height: 44px; border-color: #475569; color: #e2e8f0; background: transparent; }
+.gs-copy-block { position: relative; }
+.gs-copy-block .gs-code { padding-right: 104px; overflow-x: auto; }
+.gs-copy-block .gs-command__copy { position: absolute; top: 8px; right: 8px; }
 .gs-result { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 14px; border: 1px solid #e2e8f0; border-radius: 12px; }
 .gs-result__page { display: flex; flex: none; flex-direction: column; gap: 4px; width: 84px; height: 118px; box-sizing: border-box; padding: 10px 8px; border: 1px solid #cbd5e1; background: #fff; box-shadow: 0 2px 6px rgb(15 23 42 / .08); font-size: 7px; line-height: 1.3; }
 .gs-result__page strong { font-size: 8px; }

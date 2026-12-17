@@ -1,1 +1,14 @@
-{}
+{
+  "template": {
+    "report-pdf-a-archive": {
+      "name": "Archivbericht",
+      "description": "Einseitiger Bericht, der mit dem Archivprofil PDF/A-2b öffnet. Bearbeiten, PDF exportieren und prüfen.",
+      "keywords": "PDF Trust Archivierung Langzeitarchivierung Archiv"
+    },
+    "report-pdf-ua-accessible": {
+      "name": "Barrierefreier Kurzbericht",
+      "description": "Kurzbericht mit Überschriften, Lesereihenfolge und einem Bild mit Alternativtext. Öffnet mit dem Profil PDF/UA-1.",
+      "keywords": "PDF Trust Barrierefreiheit barrierefrei Screenreader getaggt"
+    }
+  }
+}

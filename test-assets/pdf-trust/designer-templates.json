@@ -1,0 +1,2879 @@
+{
+  "generatedBy": "pvad-designer/src/__tests__/pdfTrustTemplateExportFixture.test.ts",
+  "cases": [
+    {
+      "templateId": "report-pdf-a-archive",
+      "locale": "en",
+      "design": {
+        "id": "report-pdf-a-archive",
+        "name": "Archive report",
+        "category": "report",
+        "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1e3a8a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 30,
+                "headingLevel": 1,
+                "content": "Annual archive report",
+                "style": {
+                  "fontSize": 22,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "subtitle-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 84,
+                "width": 483,
+                "height": 16,
+                "content": "Synthetic Company · Records year 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "date-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 102,
+                "width": 483,
+                "height": 16,
+                "content": "16 December 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 130,
+                "width": 483,
+                "height": 2,
+                "style": {
+                  "backgroundColor": "#0f172a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "summary-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 152,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "1  Summary",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "summary-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 178,
+                "width": 483,
+                "height": 84,
+                "content": "This report records the decisions of the records year 2026. It is kept unchanged for ten years.\n\nAll names and figures in this sample are invented.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 280,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "2  What is kept",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 306,
+                "width": 483,
+                "height": 60,
+                "content": "Signed contracts, approved budgets and the minutes of the four board meetings.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 384,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "3  Retention",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 410,
+                "width": 483,
+                "height": 60,
+                "content": "Review date: 31 December 2036. After the review the records are deleted or kept for a further period.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 790,
+                "width": 483,
+                "height": 1,
+                "style": {
+                  "backgroundColor": "#cbd5e1",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "content": "Synthetic sample  ·  Archive report  ·  Not a real record",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Archive report",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "PdfA2B",
+          "accessibilityProfile": "None",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "en",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "en"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-a-archive",
+      "locale": "de",
+      "design": {
+        "id": "report-pdf-a-archive",
+        "name": "Archive report",
+        "category": "report",
+        "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1e3a8a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 30,
+                "headingLevel": 1,
+                "content": "Jährlicher Archivbericht",
+                "style": {
+                  "fontSize": 22,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "subtitle-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 84,
+                "width": 483,
+                "height": 16,
+                "content": "Beispiel GmbH · Aktenjahr 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "date-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 102,
+                "width": 483,
+                "height": 16,
+                "content": "16. Dezember 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 130,
+                "width": 483,
+                "height": 2,
+                "style": {
+                  "backgroundColor": "#0f172a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "summary-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 152,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "1  Zusammenfassung",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "summary-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 178,
+                "width": 483,
+                "height": 84,
+                "content": "Dieser Bericht hält die Entscheidungen des Aktenjahrs 2026 fest. Er wird zehn Jahre lang unverändert aufbewahrt.\n\nAlle Namen und Zahlen in diesem Beispiel sind erfunden.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 280,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "2  Was aufbewahrt wird",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 306,
+                "width": 483,
+                "height": 60,
+                "content": "Unterschriebene Verträge, genehmigte Budgets und die Protokolle der vier Vorstandssitzungen.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 384,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "3  Aufbewahrung",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 410,
+                "width": 483,
+                "height": 60,
+                "content": "Prüftermin: 31. Dezember 2036. Danach werden die Unterlagen gelöscht oder für einen weiteren Zeitraum aufbewahrt.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 790,
+                "width": 483,
+                "height": 1,
+                "style": {
+                  "backgroundColor": "#cbd5e1",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "content": "Synthetisches Beispiel  ·  Archivbericht  ·  Keine echten Unterlagen",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Archivbericht",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "PdfA2B",
+          "accessibilityProfile": "None",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "de",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "de"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-a-archive",
+      "locale": "fr",
+      "design": {
+        "id": "report-pdf-a-archive",
+        "name": "Archive report",
+        "category": "report",
+        "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1e3a8a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 30,
+                "headingLevel": 1,
+                "content": "Rapport d’archivage annuel",
+                "style": {
+                  "fontSize": 22,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "subtitle-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 84,
+                "width": 483,
+                "height": 16,
+                "content": "Société Exemple · Exercice 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "date-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 102,
+                "width": 483,
+                "height": 16,
+                "content": "16 décembre 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 130,
+                "width": 483,
+                "height": 2,
+                "style": {
+                  "backgroundColor": "#0f172a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "summary-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 152,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "1  Résumé",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "summary-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 178,
+                "width": 483,
+                "height": 84,
+                "content": "Ce rapport consigne les décisions de l’exercice 2026. Il est conservé sans modification pendant dix ans.\n\nTous les noms et chiffres de cet exemple sont fictifs.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 280,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "2  Documents conservés",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 306,
+                "width": 483,
+                "height": 60,
+                "content": "Contrats signés, budgets approuvés et procès-verbaux des quatre réunions du conseil.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 384,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "3  Conservation",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 410,
+                "width": 483,
+                "height": 60,
+                "content": "Date de revue : 31 décembre 2036. Après la revue, les documents sont supprimés ou conservés pour une nouvelle période.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 790,
+                "width": 483,
+                "height": 1,
+                "style": {
+                  "backgroundColor": "#cbd5e1",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "content": "Exemple synthétique  ·  Rapport d’archivage  ·  Aucun document réel",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Rapport d’archivage",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "PdfA2B",
+          "accessibilityProfile": "None",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "fr",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "fr"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-a-archive",
+      "locale": "es",
+      "design": {
+        "id": "report-pdf-a-archive",
+        "name": "Archive report",
+        "category": "report",
+        "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1e3a8a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 30,
+                "headingLevel": 1,
+                "content": "Informe anual de archivo",
+                "style": {
+                  "fontSize": 22,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "subtitle-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 84,
+                "width": 483,
+                "height": 16,
+                "content": "Empresa Ejemplo · Año de registros 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "date-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 102,
+                "width": 483,
+                "height": 16,
+                "content": "16 de diciembre de 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 130,
+                "width": 483,
+                "height": 2,
+                "style": {
+                  "backgroundColor": "#0f172a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "summary-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 152,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "1  Resumen",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "summary-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 178,
+                "width": 483,
+                "height": 84,
+                "content": "Este informe recoge las decisiones del año de registros 2026. Se conserva sin cambios durante diez años.\n\nTodos los nombres y cifras de este ejemplo son inventados.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 280,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "2  Qué se conserva",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 306,
+                "width": 483,
+                "height": 60,
+                "content": "Contratos firmados, presupuestos aprobados y las actas de las cuatro reuniones del consejo.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 384,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "3  Conservación",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 410,
+                "width": 483,
+                "height": 60,
+                "content": "Fecha de revisión: 31 de diciembre de 2036. Tras la revisión, los documentos se eliminan o se conservan durante otro periodo.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 790,
+                "width": 483,
+                "height": 1,
+                "style": {
+                  "backgroundColor": "#cbd5e1",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "content": "Ejemplo sintético  ·  Informe de archivo  ·  Sin documentos reales",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Informe de archivo",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "PdfA2B",
+          "accessibilityProfile": "None",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "es",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "es"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-a-archive",
+      "locale": "it",
+      "design": {
+        "id": "report-pdf-a-archive",
+        "name": "Archive report",
+        "category": "report",
+        "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1e3a8a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 30,
+                "headingLevel": 1,
+                "content": "Rapporto annuale di archivio",
+                "style": {
+                  "fontSize": 22,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "subtitle-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 84,
+                "width": 483,
+                "height": 16,
+                "content": "Azienda Esempio · Anno di registrazione 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "date-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 102,
+                "width": 483,
+                "height": 16,
+                "content": "16 dicembre 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 130,
+                "width": 483,
+                "height": 2,
+                "style": {
+                  "backgroundColor": "#0f172a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "summary-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 152,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "1  Sintesi",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "summary-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 178,
+                "width": 483,
+                "height": 84,
+                "content": "Questo rapporto registra le decisioni dell’anno 2026. Viene conservato senza modifiche per dieci anni.\n\nTutti i nomi e i numeri di questo esempio sono inventati.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 280,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "2  Cosa si conserva",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "kept-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 306,
+                "width": 483,
+                "height": 60,
+                "content": "Contratti firmati, budget approvati e i verbali delle quattro riunioni del consiglio.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 384,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "content": "3  Conservazione",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "retention-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 410,
+                "width": 483,
+                "height": 60,
+                "content": "Data di revisione: 31 dicembre 2036. Dopo la revisione i documenti vengono eliminati o conservati per un ulteriore periodo.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 790,
+                "width": 483,
+                "height": 1,
+                "style": {
+                  "backgroundColor": "#cbd5e1",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "content": "Esempio sintetico  ·  Rapporto di archivio  ·  Nessun documento reale",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Rapporto di archivio",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "PdfA2B",
+          "accessibilityProfile": "None",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "it",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "it"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-a-archive",
+      "locale": "ar",
+      "design": {
+        "id": "report-pdf-a-archive",
+        "name": "Archive report",
+        "category": "report",
+        "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1e3a8a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 30,
+                "headingLevel": 1,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "تقرير الأرشفة السنوي",
+                "style": {
+                  "fontSize": 22,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "subtitle-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 84,
+                "width": 483,
+                "height": 16,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "شركة نموذجية، سنة السجلات 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "date-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 102,
+                "width": 483,
+                "height": 16,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "16 ديسمبر 2026",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#475569",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 130,
+                "width": 483,
+                "height": 2,
+                "style": {
+                  "backgroundColor": "#0f172a",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "summary-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 152,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "1  الملخص",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "summary-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 178,
+                "width": 483,
+                "height": 84,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "يوثق هذا التقرير قرارات سنة السجلات 2026. ويُحفظ دون تغيير لمدة عشر سنوات.\n\nجميع الأسماء والأرقام في هذا المثال مختلقة.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "kept-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 280,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "2  ما يتم حفظه",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "kept-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 306,
+                "width": 483,
+                "height": 60,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "العقود الموقعة والميزانيات المعتمدة ومحاضر اجتماعات المجلس الأربعة.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "retention-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 384,
+                "width": 483,
+                "height": 20,
+                "headingLevel": 2,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "3  مدة الحفظ",
+                "style": {
+                  "fontSize": 13,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "retention-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 410,
+                "width": 483,
+                "height": 60,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "تاريخ المراجعة: 31 ديسمبر 2036. بعد المراجعة تُحذف السجلات أو تُحفظ لفترة إضافية.",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#1f2937",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "footer-rule-1797465600000",
+                "type": "rect",
+                "x": 56,
+                "y": 790,
+                "width": 483,
+                "height": 1,
+                "style": {
+                  "backgroundColor": "#cbd5e1",
+                  "borderWidth": 0
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "language": "ar",
+                "textDirection": "rtl",
+                "content": "مثال اصطناعي ،  تقرير الأرشفة ،  ليست سجلات حقيقية",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "تقرير الأرشفة",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "PdfA2B",
+          "accessibilityProfile": "None",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "ar",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "ar"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-ua-accessible",
+      "locale": "en",
+      "design": {
+        "id": "report-pdf-ua-accessible",
+        "name": "Accessible short report",
+        "category": "report",
+        "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1d4ed8",
+                  "borderWidth": 0
+                },
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 32,
+                "headingLevel": 1,
+                "accessibility": {
+                  "role": "H1",
+                  "readingOrder": 0
+                },
+                "content": "Accessible short report",
+                "style": {
+                  "fontSize": 24,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "meta-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 86,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 1
+                },
+                "content": "Synthetic Company · Customer service · December 2026",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 126,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 2
+                },
+                "content": "What changed",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 154,
+                "width": 483,
+                "height": 78,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 3
+                },
+                "content": "Support requests fell in every quarter of 2026. Most questions are now answered in the new help centre.\n\nAll names and figures in this sample are invented.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "chart-1797465600000",
+                "type": "image",
+                "x": 56,
+                "y": 244,
+                "width": 480,
+                "height": 220,
+                "fitMode": "contain",
+                "accessibility": {
+                  "role": "Figure",
+                  "readingOrder": 4,
+                  "alternateText": "Bar chart of support requests per quarter in 2026: Q1 120, Q2 105, Q3 90, Q4 70."
+                },
+                "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADcCAIAAAAneeWgAAAFaElEQVR42u3Ysa0CMRBF0W2GyqAEuqBLR5ZIHCJEACExsndnhiOdCt73XFZ/ezxfAAS0mQBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgd3e53j78AQAEGkCgBRpAoAEEWqABBBoAgQYQaIEGEGgAgRZoAIEGEGiBBhBogQYQaACBFmgAgQYQaIEGEGgABBpAoAUaQKABBFqgAQT6F6fzPR0PERBogQYEWqAFGhBogQYEen6gWx/TZQz0ih2ACHxB+4IGfEELtEADAi3QgEALtEADAi3QAg0ItEADAi3QAg0ItEADAi3QAg0ItEALNCDQAg0ItEALNCDQAg0ItEBXDLStQKAFWqAFGgRadGwFAi3QAi3QINCiI9ACjUALtEDbCgRaoAVaoEGgRcdWINACLdACDQItOrYCgRZogbYVCLToCLRAg0CLjq1AoAVaoAUaBFp0bAUCLdACLdAg0KIj0AKNQAu0QNsKBFqgBdpWfswQaIdkK1sh0AItOrayFQLtkGxlK4EWaIEWHVvZCoF2SKJjK4FGoB2SrWyFQAu06NhKoMkc6NbHdBkPacUOtrLVUVvxzRe0Lx1b2coXtC9ogRYdW9kKgXZIomMrgRZogRYdW9kKgRZo0bGVQCPQDslWthI4gRZo0bGVrRBoh2QrWwm0QAu06NjKVgi0QxIdWwk0Au2QbGUrBFqgRcdWAo1AOyRb2UqgBVqgRcdWtkKgHZLo2EqgEWjRsZWtbBX3x0ygHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuBFmiHZCtbCbRAexy2spWtBFqgHZKtbGUrgfY4bGUrWwm0QDskW9nKVgLtcTgkW9lKoAXa47CVrWwl0ALtkGxlK1sJtMdhK1vZSqAF2iHZyla2EmiPwyHZylYCLdAOyVa2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVray1X8GuvUxXcbHsWIHW9nKVhG28gXt19tWtrKVL2iBdki2spWtBNrjcEi2spVAC7RDspWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sJdAeh0Oyla0EWqA9DlvZylYCLdAOyVa2spVAexy2spWtBFqgHZKtbGUrgfY4HJKtbCXQAu2QbGUrWwm0QDskW9nKVgLtcdjKVrYSaIF2SLayla0E2uNwSLaylUALtEOyla1sJdAC7ZBsZSuBFmiPw1a2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0Oh2QrWwm0QHsctrKVrQRaoB2SrWxlK4H2OGxlK1sJtEA7JFvZylYC7XE4JFvZSqAF2iHZyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DIdnKVgIdK9Ctj+kyPo4VO9jKVraKsJUvaL/etrKVrXxBC7RDspWtbCXQHodDspWtBFqgHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuB9jgckq1sJdAC7XHYyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x+GQbGUrgRZoh2QrW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sVTfQALUJNIBAA1D+XxwACDSAQAMg0AACDYBAAyDQAAINgEADCDQAAg0g0AAINAACDSDQAAg0gEADINAACDSAQAMg0AAVvQHl2ZudctgIngAAAABJRU5ErkJggg=="
+              },
+              {
+                "id": "chart-caption-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 470,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 5
+                },
+                "content": "Support requests per quarter: Q1 120 · Q2 105 · Q3 90 · Q4 70",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 506,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 6
+                },
+                "content": "Next steps",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 534,
+                "width": 483,
+                "height": 70,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 7
+                },
+                "content": "1. Translate the help centre into two more languages.\n2. Ask ten customers for feedback in January.\n3. Report the results in the next short report.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                },
+                "content": "Synthetic sample  ·  Accessible short report",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Accessible short report",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "None",
+          "accessibilityProfile": "PdfUa1",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "en",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "en"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-ua-accessible",
+      "locale": "de",
+      "design": {
+        "id": "report-pdf-ua-accessible",
+        "name": "Accessible short report",
+        "category": "report",
+        "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1d4ed8",
+                  "borderWidth": 0
+                },
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 32,
+                "headingLevel": 1,
+                "accessibility": {
+                  "role": "H1",
+                  "readingOrder": 0
+                },
+                "content": "Barrierefreier Kurzbericht",
+                "style": {
+                  "fontSize": 24,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "meta-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 86,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 1
+                },
+                "content": "Beispiel GmbH · Kundenservice · Dezember 2026",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 126,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 2
+                },
+                "content": "Was sich geändert hat",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 154,
+                "width": 483,
+                "height": 78,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 3
+                },
+                "content": "Die Supportanfragen sind 2026 in jedem Quartal gesunken. Die meisten Fragen beantwortet jetzt das neue Hilfecenter.\n\nAlle Namen und Zahlen in diesem Beispiel sind erfunden.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "chart-1797465600000",
+                "type": "image",
+                "x": 56,
+                "y": 244,
+                "width": 480,
+                "height": 220,
+                "fitMode": "contain",
+                "accessibility": {
+                  "role": "Figure",
+                  "readingOrder": 4,
+                  "alternateText": "Balkendiagramm der Supportanfragen pro Quartal 2026: Q1 120, Q2 105, Q3 90, Q4 70."
+                },
+                "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADcCAIAAAAneeWgAAAFaElEQVR42u3Ysa0CMRBF0W2GyqAEuqBLR5ZIHCJEACExsndnhiOdCt73XFZ/ezxfAAS0mQBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgd3e53j78AQAEGkCgBRpAoAEEWqABBBoAgQYQaIEGEGgAgRZoAIEGEGiBBhBogQYQaACBFmgAgQYQaIEGEGgABBpAoAUaQKABBFqgAQT6F6fzPR0PERBogQYEWqAFGhBogQYEen6gWx/TZQz0ih2ACHxB+4IGfEELtEADAi3QgEALtEADAi3QAg0ItEADAi3QAg0ItEADAi3QAg0ItEALNCDQAg0ItEALNCDQAg0ItEBXDLStQKAFWqAFGgRadGwFAi3QAi3QINCiI9ACjUALtEDbCgRaoAVaoEGgRcdWINACLdACDQItOrYCgRZogbYVCLToCLRAg0CLjq1AoAVaoAUaBFp0bAUCLdACLdAg0KIj0AKNQAu0QNsKBFqgBdpWfswQaIdkK1sh0AItOrayFQLtkGxlK4EWaIEWHVvZCoF2SKJjK4FGoB2SrWyFQAu06NhKoMkc6NbHdBkPacUOtrLVUVvxzRe0Lx1b2coXtC9ogRYdW9kKgXZIomMrgRZogRYdW9kKgRZo0bGVQCPQDslWthI4gRZo0bGVrRBoh2QrWwm0QAu06NjKVgi0QxIdWwk0Au2QbGUrBFqgRcdWAo1AOyRb2UqgBVqgRcdWtkKgHZLo2EqgEWjRsZWtbBX3x0ygHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuBFmiHZCtbCbRAexy2spWtBFqgHZKtbGUrgfY4bGUrWwm0QDskW9nKVgLtcTgkW9lKoAXa47CVrWwl0ALtkGxlK1sJtMdhK1vZSqAF2iHZyla2EmiPwyHZylYCLdAOyVa2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVray1X8GuvUxXcbHsWIHW9nKVhG28gXt19tWtrKVL2iBdki2spWtBNrjcEi2spVAC7RDspWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sJdAeh0Oyla0EWqA9DlvZylYCLdAOyVa2spVAexy2spWtBFqgHZKtbGUrgfY4HJKtbCXQAu2QbGUrWwm0QDskW9nKVgLtcdjKVrYSaIF2SLayla0E2uNwSLaylUALtEOyla1sJdAC7ZBsZSuBFmiPw1a2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0Oh2QrWwm0QHsctrKVrQRaoB2SrWxlK4H2OGxlK1sJtEA7JFvZylYC7XE4JFvZSqAF2iHZyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DIdnKVgIdK9Ctj+kyPo4VO9jKVraKsJUvaL/etrKVrXxBC7RDspWtbCXQHodDspWtBFqgHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuB9jgckq1sJdAC7XHYyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x+GQbGUrgRZoh2QrW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sVTfQALUJNIBAA1D+XxwACDSAQAMg0AACDYBAAyDQAAINgEADCDQAAg0g0AAINAACDSDQAAg0gEADINAACDSAQAMg0AAVvQHl2ZudctgIngAAAABJRU5ErkJggg=="
+              },
+              {
+                "id": "chart-caption-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 470,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 5
+                },
+                "content": "Supportanfragen pro Quartal: Q1 120 · Q2 105 · Q3 90 · Q4 70",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 506,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 6
+                },
+                "content": "Nächste Schritte",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 534,
+                "width": 483,
+                "height": 70,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 7
+                },
+                "content": "1. Das Hilfecenter in zwei weitere Sprachen übersetzen.\n2. Im Januar zehn Kundinnen und Kunden um Rückmeldung bitten.\n3. Die Ergebnisse im nächsten Kurzbericht festhalten.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                },
+                "content": "Synthetisches Beispiel  ·  Barrierefreier Kurzbericht",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Barrierefreier Kurzbericht",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "None",
+          "accessibilityProfile": "PdfUa1",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "de",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "de"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-ua-accessible",
+      "locale": "fr",
+      "design": {
+        "id": "report-pdf-ua-accessible",
+        "name": "Accessible short report",
+        "category": "report",
+        "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1d4ed8",
+                  "borderWidth": 0
+                },
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 32,
+                "headingLevel": 1,
+                "accessibility": {
+                  "role": "H1",
+                  "readingOrder": 0
+                },
+                "content": "Rapport court accessible",
+                "style": {
+                  "fontSize": 24,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "meta-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 86,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 1
+                },
+                "content": "Société Exemple · Service client · Décembre 2026",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 126,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 2
+                },
+                "content": "Ce qui a changé",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 154,
+                "width": 483,
+                "height": 78,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 3
+                },
+                "content": "Les demandes d’assistance ont baissé à chaque trimestre de 2026. La plupart des questions trouvent désormais réponse dans le nouveau centre d’aide.\n\nTous les noms et chiffres de cet exemple sont fictifs.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "chart-1797465600000",
+                "type": "image",
+                "x": 56,
+                "y": 244,
+                "width": 480,
+                "height": 220,
+                "fitMode": "contain",
+                "accessibility": {
+                  "role": "Figure",
+                  "readingOrder": 4,
+                  "alternateText": "Diagramme en barres des demandes d’assistance par trimestre en 2026 : T1 120, T2 105, T3 90, T4 70."
+                },
+                "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADcCAIAAAAneeWgAAAFaElEQVR42u3Ysa0CMRBF0W2GyqAEuqBLR5ZIHCJEACExsndnhiOdCt73XFZ/ezxfAAS0mQBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgd3e53j78AQAEGkCgBRpAoAEEWqABBBoAgQYQaIEGEGgAgRZoAIEGEGiBBhBogQYQaACBFmgAgQYQaIEGEGgABBpAoAUaQKABBFqgAQT6F6fzPR0PERBogQYEWqAFGhBogQYEen6gWx/TZQz0ih2ACHxB+4IGfEELtEADAi3QgEALtEADAi3QAg0ItEADAi3QAg0ItEADAi3QAg0ItEALNCDQAg0ItEALNCDQAg0ItEBXDLStQKAFWqAFGgRadGwFAi3QAi3QINCiI9ACjUALtEDbCgRaoAVaoEGgRcdWINACLdACDQItOrYCgRZogbYVCLToCLRAg0CLjq1AoAVaoAUaBFp0bAUCLdACLdAg0KIj0AKNQAu0QNsKBFqgBdpWfswQaIdkK1sh0AItOrayFQLtkGxlK4EWaIEWHVvZCoF2SKJjK4FGoB2SrWyFQAu06NhKoMkc6NbHdBkPacUOtrLVUVvxzRe0Lx1b2coXtC9ogRYdW9kKgXZIomMrgRZogRYdW9kKgRZo0bGVQCPQDslWthI4gRZo0bGVrRBoh2QrWwm0QAu06NjKVgi0QxIdWwk0Au2QbGUrBFqgRcdWAo1AOyRb2UqgBVqgRcdWtkKgHZLo2EqgEWjRsZWtbBX3x0ygHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuBFmiHZCtbCbRAexy2spWtBFqgHZKtbGUrgfY4bGUrWwm0QDskW9nKVgLtcTgkW9lKoAXa47CVrWwl0ALtkGxlK1sJtMdhK1vZSqAF2iHZyla2EmiPwyHZylYCLdAOyVa2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVray1X8GuvUxXcbHsWIHW9nKVhG28gXt19tWtrKVL2iBdki2spWtBNrjcEi2spVAC7RDspWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sJdAeh0Oyla0EWqA9DlvZylYCLdAOyVa2spVAexy2spWtBFqgHZKtbGUrgfY4HJKtbCXQAu2QbGUrWwm0QDskW9nKVgLtcdjKVrYSaIF2SLayla0E2uNwSLaylUALtEOyla1sJdAC7ZBsZSuBFmiPw1a2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0Oh2QrWwm0QHsctrKVrQRaoB2SrWxlK4H2OGxlK1sJtEA7JFvZylYC7XE4JFvZSqAF2iHZyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DIdnKVgIdK9Ctj+kyPo4VO9jKVraKsJUvaL/etrKVrXxBC7RDspWtbCXQHodDspWtBFqgHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuB9jgckq1sJdAC7XHYyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x+GQbGUrgRZoh2QrW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sVTfQALUJNIBAA1D+XxwACDSAQAMg0AACDYBAAyDQAAINgEADCDQAAg0g0AAINAACDSDQAAg0gEADINAACDSAQAMg0AAVvQHl2ZudctgIngAAAABJRU5ErkJggg=="
+              },
+              {
+                "id": "chart-caption-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 470,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 5
+                },
+                "content": "Demandes d’assistance par trimestre : T1 120 · T2 105 · T3 90 · T4 70",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 506,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 6
+                },
+                "content": "Prochaines étapes",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 534,
+                "width": 483,
+                "height": 70,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 7
+                },
+                "content": "1. Traduire le centre d’aide dans deux autres langues.\n2. Demander l’avis de dix clients en janvier.\n3. Présenter les résultats dans le prochain rapport court.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                },
+                "content": "Exemple synthétique  ·  Rapport court accessible",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Rapport court accessible",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "None",
+          "accessibilityProfile": "PdfUa1",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "fr",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "fr"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-ua-accessible",
+      "locale": "es",
+      "design": {
+        "id": "report-pdf-ua-accessible",
+        "name": "Accessible short report",
+        "category": "report",
+        "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1d4ed8",
+                  "borderWidth": 0
+                },
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 32,
+                "headingLevel": 1,
+                "accessibility": {
+                  "role": "H1",
+                  "readingOrder": 0
+                },
+                "content": "Informe breve accesible",
+                "style": {
+                  "fontSize": 24,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "meta-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 86,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 1
+                },
+                "content": "Empresa Ejemplo · Atención al cliente · Diciembre de 2026",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 126,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 2
+                },
+                "content": "Qué ha cambiado",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 154,
+                "width": 483,
+                "height": 78,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 3
+                },
+                "content": "Las solicitudes de soporte bajaron en cada trimestre de 2026. La mayoría de las preguntas se responden ahora en el nuevo centro de ayuda.\n\nTodos los nombres y cifras de este ejemplo son inventados.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "chart-1797465600000",
+                "type": "image",
+                "x": 56,
+                "y": 244,
+                "width": 480,
+                "height": 220,
+                "fitMode": "contain",
+                "accessibility": {
+                  "role": "Figure",
+                  "readingOrder": 4,
+                  "alternateText": "Gráfico de barras de solicitudes de soporte por trimestre en 2026: T1 120, T2 105, T3 90, T4 70."
+                },
+                "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADcCAIAAAAneeWgAAAFaElEQVR42u3Ysa0CMRBF0W2GyqAEuqBLR5ZIHCJEACExsndnhiOdCt73XFZ/ezxfAAS0mQBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgd3e53j78AQAEGkCgBRpAoAEEWqABBBoAgQYQaIEGEGgAgRZoAIEGEGiBBhBogQYQaACBFmgAgQYQaIEGEGgABBpAoAUaQKABBFqgAQT6F6fzPR0PERBogQYEWqAFGhBogQYEen6gWx/TZQz0ih2ACHxB+4IGfEELtEADAi3QgEALtEADAi3QAg0ItEADAi3QAg0ItEADAi3QAg0ItEALNCDQAg0ItEALNCDQAg0ItEBXDLStQKAFWqAFGgRadGwFAi3QAi3QINCiI9ACjUALtEDbCgRaoAVaoEGgRcdWINACLdACDQItOrYCgRZogbYVCLToCLRAg0CLjq1AoAVaoAUaBFp0bAUCLdACLdAg0KIj0AKNQAu0QNsKBFqgBdpWfswQaIdkK1sh0AItOrayFQLtkGxlK4EWaIEWHVvZCoF2SKJjK4FGoB2SrWyFQAu06NhKoMkc6NbHdBkPacUOtrLVUVvxzRe0Lx1b2coXtC9ogRYdW9kKgXZIomMrgRZogRYdW9kKgRZo0bGVQCPQDslWthI4gRZo0bGVrRBoh2QrWwm0QAu06NjKVgi0QxIdWwk0Au2QbGUrBFqgRcdWAo1AOyRb2UqgBVqgRcdWtkKgHZLo2EqgEWjRsZWtbBX3x0ygHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuBFmiHZCtbCbRAexy2spWtBFqgHZKtbGUrgfY4bGUrWwm0QDskW9nKVgLtcTgkW9lKoAXa47CVrWwl0ALtkGxlK1sJtMdhK1vZSqAF2iHZyla2EmiPwyHZylYCLdAOyVa2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVray1X8GuvUxXcbHsWIHW9nKVhG28gXt19tWtrKVL2iBdki2spWtBNrjcEi2spVAC7RDspWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sJdAeh0Oyla0EWqA9DlvZylYCLdAOyVa2spVAexy2spWtBFqgHZKtbGUrgfY4HJKtbCXQAu2QbGUrWwm0QDskW9nKVgLtcdjKVrYSaIF2SLayla0E2uNwSLaylUALtEOyla1sJdAC7ZBsZSuBFmiPw1a2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0Oh2QrWwm0QHsctrKVrQRaoB2SrWxlK4H2OGxlK1sJtEA7JFvZylYC7XE4JFvZSqAF2iHZyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DIdnKVgIdK9Ctj+kyPo4VO9jKVraKsJUvaL/etrKVrXxBC7RDspWtbCXQHodDspWtBFqgHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuB9jgckq1sJdAC7XHYyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x+GQbGUrgRZoh2QrW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sVTfQALUJNIBAA1D+XxwACDSAQAMg0AACDYBAAyDQAAINgEADCDQAAg0g0AAINAACDSDQAAg0gEADINAACDSAQAMg0AAVvQHl2ZudctgIngAAAABJRU5ErkJggg=="
+              },
+              {
+                "id": "chart-caption-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 470,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 5
+                },
+                "content": "Solicitudes de soporte por trimestre: T1 120 · T2 105 · T3 90 · T4 70",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 506,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 6
+                },
+                "content": "Próximos pasos",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 534,
+                "width": 483,
+                "height": 70,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 7
+                },
+                "content": "1. Traducir el centro de ayuda a dos idiomas más.\n2. Pedir opinión a diez clientes en enero.\n3. Presentar los resultados en el próximo informe breve.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                },
+                "content": "Ejemplo sintético  ·  Informe breve accesible",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Informe breve accesible",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "None",
+          "accessibilityProfile": "PdfUa1",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "es",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "es"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-ua-accessible",
+      "locale": "it",
+      "design": {
+        "id": "report-pdf-ua-accessible",
+        "name": "Accessible short report",
+        "category": "report",
+        "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1d4ed8",
+                  "borderWidth": 0
+                },
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 32,
+                "headingLevel": 1,
+                "accessibility": {
+                  "role": "H1",
+                  "readingOrder": 0
+                },
+                "content": "Rapporto breve accessibile",
+                "style": {
+                  "fontSize": 24,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "meta-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 86,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 1
+                },
+                "content": "Azienda Esempio · Assistenza clienti · Dicembre 2026",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 126,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 2
+                },
+                "content": "Cosa è cambiato",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "changed-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 154,
+                "width": 483,
+                "height": 78,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 3
+                },
+                "content": "Le richieste di assistenza sono diminuite in ogni trimestre del 2026. La maggior parte delle domande trova ora risposta nel nuovo centro assistenza.\n\nTutti i nomi e i numeri di questo esempio sono inventati.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "chart-1797465600000",
+                "type": "image",
+                "x": 56,
+                "y": 244,
+                "width": 480,
+                "height": 220,
+                "fitMode": "contain",
+                "accessibility": {
+                  "role": "Figure",
+                  "readingOrder": 4,
+                  "alternateText": "Grafico a barre delle richieste di assistenza per trimestre nel 2026: T1 120, T2 105, T3 90, T4 70."
+                },
+                "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADcCAIAAAAneeWgAAAFaElEQVR42u3Ysa0CMRBF0W2GyqAEuqBLR5ZIHCJEACExsndnhiOdCt73XFZ/ezxfAAS0mQBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgd3e53j78AQAEGkCgBRpAoAEEWqABBBoAgQYQaIEGEGgAgRZoAIEGEGiBBhBogQYQaACBFmgAgQYQaIEGEGgABBpAoAUaQKABBFqgAQT6F6fzPR0PERBogQYEWqAFGhBogQYEen6gWx/TZQz0ih2ACHxB+4IGfEELtEADAi3QgEALtEADAi3QAg0ItEADAi3QAg0ItEADAi3QAg0ItEALNCDQAg0ItEALNCDQAg0ItEBXDLStQKAFWqAFGgRadGwFAi3QAi3QINCiI9ACjUALtEDbCgRaoAVaoEGgRcdWINACLdACDQItOrYCgRZogbYVCLToCLRAg0CLjq1AoAVaoAUaBFp0bAUCLdACLdAg0KIj0AKNQAu0QNsKBFqgBdpWfswQaIdkK1sh0AItOrayFQLtkGxlK4EWaIEWHVvZCoF2SKJjK4FGoB2SrWyFQAu06NhKoMkc6NbHdBkPacUOtrLVUVvxzRe0Lx1b2coXtC9ogRYdW9kKgXZIomMrgRZogRYdW9kKgRZo0bGVQCPQDslWthI4gRZo0bGVrRBoh2QrWwm0QAu06NjKVgi0QxIdWwk0Au2QbGUrBFqgRcdWAo1AOyRb2UqgBVqgRcdWtkKgHZLo2EqgEWjRsZWtbBX3x0ygHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuBFmiHZCtbCbRAexy2spWtBFqgHZKtbGUrgfY4bGUrWwm0QDskW9nKVgLtcTgkW9lKoAXa47CVrWwl0ALtkGxlK1sJtMdhK1vZSqAF2iHZyla2EmiPwyHZylYCLdAOyVa2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVray1X8GuvUxXcbHsWIHW9nKVhG28gXt19tWtrKVL2iBdki2spWtBNrjcEi2spVAC7RDspWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sJdAeh0Oyla0EWqA9DlvZylYCLdAOyVa2spVAexy2spWtBFqgHZKtbGUrgfY4HJKtbCXQAu2QbGUrWwm0QDskW9nKVgLtcdjKVrYSaIF2SLayla0E2uNwSLaylUALtEOyla1sJdAC7ZBsZSuBFmiPw1a2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0Oh2QrWwm0QHsctrKVrQRaoB2SrWxlK4H2OGxlK1sJtEA7JFvZylYC7XE4JFvZSqAF2iHZyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DIdnKVgIdK9Ctj+kyPo4VO9jKVraKsJUvaL/etrKVrXxBC7RDspWtbCXQHodDspWtBFqgHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuB9jgckq1sJdAC7XHYyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x+GQbGUrgRZoh2QrW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sVTfQALUJNIBAA1D+XxwACDSAQAMg0AACDYBAAyDQAAINgEADCDQAAg0g0AAINAACDSDQAAg0gEADINAACDSAQAMg0AAVvQHl2ZudctgIngAAAABJRU5ErkJggg=="
+              },
+              {
+                "id": "chart-caption-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 470,
+                "width": 483,
+                "height": 16,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 5
+                },
+                "content": "Richieste di assistenza per trimestre: T1 120 · T2 105 · T3 90 · T4 70",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#334155",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 506,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 6
+                },
+                "content": "Prossimi passi",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "next-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 534,
+                "width": 483,
+                "height": 70,
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 7
+                },
+                "content": "1. Tradurre il centro assistenza in altre due lingue.\n2. Chiedere un parere a dieci clienti a gennaio.\n3. Riportare i risultati nel prossimo rapporto breve.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "left"
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                },
+                "content": "Esempio sintetico  ·  Rapporto breve accessibile",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "Rapporto breve accessibile",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "None",
+          "accessibilityProfile": "PdfUa1",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "it",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "it"
+        }
+      }
+    },
+    {
+      "templateId": "report-pdf-ua-accessible",
+      "locale": "ar",
+      "design": {
+        "id": "report-pdf-ua-accessible",
+        "name": "Accessible short report",
+        "category": "report",
+        "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+        "pages": [
+          {
+            "id": "page-1",
+            "elements": [
+              {
+                "id": "band-1797465600000",
+                "type": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 595,
+                "height": 8,
+                "style": {
+                  "backgroundColor": "#1d4ed8",
+                  "borderWidth": 0
+                },
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                }
+              },
+              {
+                "id": "title-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 48,
+                "width": 483,
+                "height": 32,
+                "headingLevel": 1,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "H1",
+                  "readingOrder": 0
+                },
+                "content": "تقرير موجز سهل الوصول",
+                "style": {
+                  "fontSize": 24,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "meta-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 86,
+                "width": 483,
+                "height": 16,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 1
+                },
+                "content": "شركة نموذجية، خدمة العملاء، ديسمبر 2026",
+                "style": {
+                  "fontSize": 10.5,
+                  "color": "#334155",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "changed-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 126,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 2
+                },
+                "content": "ما الذي تغيّر",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "changed-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 154,
+                "width": 483,
+                "height": 78,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 3
+                },
+                "content": "انخفضت طلبات الدعم في كل ربع من عام 2026. ويُجاب الآن عن معظم الأسئلة في مركز المساعدة الجديد.\n\nجميع الأسماء والأرقام في هذا المثال مختلقة.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "chart-1797465600000",
+                "type": "image",
+                "x": 56,
+                "y": 244,
+                "width": 480,
+                "height": 220,
+                "fitMode": "contain",
+                "accessibility": {
+                  "role": "Figure",
+                  "readingOrder": 4,
+                  "alternateText": "مخطط أعمدة لطلبات الدعم في كل ربع من عام 2026: الربع الأول 120، الثاني 105، الثالث 90، الرابع 70."
+                },
+                "content": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADcCAIAAAAneeWgAAAFaElEQVR42u3Ysa0CMRBF0W2GyqAEuqBLR5ZIHCJEACExsndnhiOdCt73XFZ/ezxfAAS0mQBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgd3e53j78AQAEGkCgBRpAoAEEWqABBBoAgQYQaIEGEGgAgRZoAIEGEGiBBhBogQYQaACBFmgAgQYQaIEGEGgABBpAoAUaQKABBFqgAQT6F6fzPR0PERBogQYEWqAFGhBogQYEen6gWx/TZQz0ih2ACHxB+4IGfEELtEADAi3QgEALtEADAi3QAg0ItEADAi3QAg0ItEADAi3QAg0ItEALNCDQAg0ItEALNCDQAg0ItEBXDLStQKAFWqAFGgRadGwFAi3QAi3QINCiI9ACjUALtEDbCgRaoAVaoEGgRcdWINACLdACDQItOrYCgRZogbYVCLToCLRAg0CLjq1AoAVaoAUaBFp0bAUCLdACLdAg0KIj0AKNQAu0QNsKBFqgBdpWfswQaIdkK1sh0AItOrayFQLtkGxlK4EWaIEWHVvZCoF2SKJjK4FGoB2SrWyFQAu06NhKoMkc6NbHdBkPacUOtrLVUVvxzRe0Lx1b2coXtC9ogRYdW9kKgXZIomMrgRZogRYdW9kKgRZo0bGVQCPQDslWthI4gRZo0bGVrRBoh2QrWwm0QAu06NjKVgi0QxIdWwk0Au2QbGUrBFqgRcdWAo1AOyRb2UqgBVqgRcdWtkKgHZLo2EqgEWjRsZWtbBX3x0ygHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuBFmiHZCtbCbRAexy2spWtBFqgHZKtbGUrgfY4bGUrWwm0QDskW9nKVgLtcTgkW9lKoAXa47CVrWwl0ALtkGxlK1sJtMdhK1vZSqAF2iHZyla2EmiPwyHZylYCLdAOyVa2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVray1X8GuvUxXcbHsWIHW9nKVhG28gXt19tWtrKVL2iBdki2spWtBNrjcEi2spVAC7RDspWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sJdAeh0Oyla0EWqA9DlvZylYCLdAOyVa2spVAexy2spWtBFqgHZKtbGUrgfY4HJKtbCXQAu2QbGUrWwm0QDskW9nKVgLtcdjKVrYSaIF2SLayla0E2uNwSLaylUALtEOyla1sJdAC7ZBsZSuBFmiPw1a2spVAC7RDspWtbCXQHoetbGUrgRZoh2QrW9lKoD0Oh2QrWwm0QHsctrKVrQRaoB2SrWxlK4H2OGxlK1sJtEA7JFvZylYC7XE4JFvZSqAF2iHZyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x2ErW9lKoAXaIdnKVrYSaI/DIdnKVgIdK9Ctj+kyPo4VO9jKVraKsJUvaL/etrKVrXxBC7RDspWtbCXQHodDspWtBFqgHZKtbGUrgRZoh2QrW9lKoD0OW9nKVgIt0A7JVraylUB7HLayla0EWqAdkq1sZSuB9jgckq1sJdAC7XHYyla2EmiBdki2spWtBNrjsJWtbCXQAu2QbGUrWwm0x+GQbGUrgRZoh2QrW9lKoAXaIdnKVrYSaI/DVraylUALtEOyla1sVTfQALUJNIBAA1D+XxwACDSAQAMg0AACDYBAAyDQAAINgEADCDQAAg0g0AAINAACDSDQAAg0gEADINAACDSAQAMg0AAVvQHl2ZudctgIngAAAABJRU5ErkJggg=="
+              },
+              {
+                "id": "chart-caption-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 470,
+                "width": 483,
+                "height": 16,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 5
+                },
+                "content": "طلبات الدعم في كل ربع: الأول 120، الثاني 105، الثالث 90، الرابع 70",
+                "style": {
+                  "fontSize": 10,
+                  "color": "#334155",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "next-heading-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 506,
+                "width": 483,
+                "height": 22,
+                "headingLevel": 2,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "H2",
+                  "readingOrder": 6
+                },
+                "content": "الخطوات التالية",
+                "style": {
+                  "fontSize": 15,
+                  "color": "#0f172a",
+                  "fontWeight": "bold",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "next-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 534,
+                "width": 483,
+                "height": 70,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "P",
+                  "readingOrder": 7
+                },
+                "content": "1. ترجمة مركز المساعدة إلى لغتين إضافيتين.\n2. طلب آراء عشرة عملاء في يناير.\n3. عرض النتائج في التقرير الموجز التالي.",
+                "style": {
+                  "fontSize": 11,
+                  "color": "#1f2937",
+                  "textAlign": "right"
+                }
+              },
+              {
+                "id": "footer-1797465600000",
+                "type": "text",
+                "x": 56,
+                "y": 798,
+                "width": 483,
+                "height": 14,
+                "language": "ar",
+                "textDirection": "rtl",
+                "accessibility": {
+                  "role": "Span",
+                  "isArtifact": true
+                },
+                "content": "مثال اصطناعي، تقرير موجز سهل الوصول",
+                "style": {
+                  "fontSize": 8,
+                  "color": "#64748b",
+                  "textAlign": "center"
+                }
+              }
+            ],
+            "layout": null
+          }
+        ],
+        "sharedElements": [],
+        "pageSettings": {
+          "width": 595,
+          "height": 842,
+          "orientation": "portrait",
+          "unit": "px",
+          "backgroundColor": "#ffffff",
+          "backgroundImage": null,
+          "backgroundImageFit": "cover",
+          "margins": {
+            "top": 48,
+            "right": 48,
+            "bottom": 48,
+            "left": 48
+          },
+          "bleedSize": 0,
+          "pageNumbering": null,
+          "globalWatermark": null,
+          "metadata": {
+            "title": "تقرير موجز سهل الوصول",
+            "author": "",
+            "subject": "",
+            "keywords": ""
+          },
+          "namedStyles": [],
+          "protection": null,
+          "encryption": null,
+          "complianceProfile": "None",
+          "accessibilityProfile": "PdfUa1",
+          "customProperties": [],
+          "trackChanges": false,
+          "systemLanguage": "ar",
+          "activeLanguages": [],
+          "localizedProperties": [],
+          "targetLanguage": "ar"
+        }
+      }
+    }
+  ]
+}

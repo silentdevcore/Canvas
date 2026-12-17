@@ -131,7 +131,11 @@ interface EditorState {
   undo: () => void;
   redo: () => void;
   addTemplate: (template: Template) => void;
-  setCurrentTemplate: (template: Template | null) => void;
+  /**
+   * Opens another document. Page settings start from the defaults (plus the given values) so profiles,
+   * protection and metadata of the previous document never carry over.
+   */
+  setCurrentTemplate: (template: Template | null, pageSettings?: Partial<PageSettings>) => void;
   openProject: (template: Template, pageSettings: PageSettings) => void;
   addElement: (element: SimpleElement) => void;
   insertElements: (elements: SimpleElement[]) => void;
@@ -320,7 +324,13 @@ export const useEditorStore = create<EditorState>()(
       redo: () => get().goToHistory(get().undoStack.length + 1),
 
       addTemplate: (template) => set((state) => ({ templates: [...state.templates, template] })),
-      setCurrentTemplate: (template) => set({ currentTemplate: template, currentPageIndex: 0, undoStack: [], redoStack: [] }),
+      setCurrentTemplate: (template, pageSettings) => set({
+        currentTemplate: template,
+        currentPageIndex: 0,
+        pageSettings: normalizePageSettings(pageSettings),
+        undoStack: [],
+        redoStack: [],
+      }),
       openProject: (template, pageSettings) => set((state) => ({
         currentTemplate: template,
         currentPageIndex: 0,

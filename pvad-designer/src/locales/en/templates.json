@@ -1,1 +1,14 @@
-{}
+{
+  "template": {
+    "report-pdf-a-archive": {
+      "name": "Archive report",
+      "description": "One-page report that opens with the PDF/A-2b archive profile set. Edit it, export the PDF and check it.",
+      "keywords": "PDF Trust archiving long-term archive"
+    },
+    "report-pdf-ua-accessible": {
+      "name": "Accessible short report",
+      "description": "Short report with headings, reading order and an image with alternative text. Opens with the PDF/UA-1 profile set.",
+      "keywords": "PDF Trust accessibility accessible tagged screen reader"
+    }
+  }
+}

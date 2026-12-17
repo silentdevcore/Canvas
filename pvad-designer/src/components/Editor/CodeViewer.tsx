@@ -1,4 +1,5 @@
 import { displayDiagnosticCode, displaySystemMessage } from '@/utils/presentation';
+import { documentOutputLanguage } from '@/utils/documentLanguage';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FiCheck, FiCode, FiCopy, FiDownload, FiX } from 'react-icons/fi';
 import type { Page, PageSettings, SimpleElement } from '@/types';
@@ -42,8 +43,7 @@ const CodeViewer: React.FC<Props> = ({
   const [csharpLoading, setCsharpLoading] = useState(false);
   const [csharpError, setCsharpError] = useState<string | null>(null);
 
-  const sysLang = navigator.language.split('-')[0];
-  const targetLang = currentPreviewLanguage || sysLang;
+  const targetLang = documentOutputLanguage(pageSettings, currentPreviewLanguage, navigator.language.split('-')[0]);
 
   const jsonCode = useMemo(
     () => generateJSONExport(template, pages, sharedElements, pageSettings, targetLang),

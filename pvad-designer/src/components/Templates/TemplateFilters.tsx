@@ -1,8 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { designerDocumentationUrl } from '@/product/productMetadata';
 import {
+  EXPORT_PROFILE_LABELS,
   TEMPLATE_GROUPS,
   type CatalogFilter,
+  type TemplateExportProfile,
   type TemplateFormat,
   type TemplateGroupId,
 } from '@/features/templates/catalog';
@@ -29,6 +32,9 @@ const TemplateFilters: React.FC<Props> = ({ filter, groupCounts, formats, onChan
   const groups: Array<TemplateGroupId | 'all'> = ['all', ...TEMPLATE_GROUPS.map(group => group.id)];
   const toggleFormat = (format: TemplateFormat) => onChange({
     formats: filter.formats.includes(format) ? filter.formats.filter(value => value !== format) : [...filter.formats, format],
+  });
+  const toggleProfile = (profile: TemplateExportProfile) => onChange({
+    profiles: filter.profiles.includes(profile) ? filter.profiles.filter(value => value !== profile) : [...filter.profiles, profile],
   });
   const properties: Array<{ key: 'withFormFields' | 'rightToLeft' | 'multiPage'; label: string }> = [
     { key: 'withFormFields', label: t('filters.withFormFields') },
@@ -77,6 +83,25 @@ const TemplateFilters: React.FC<Props> = ({ filter, groupCounts, formats, onChan
           </div>
         </fieldset>
       )}
+
+      <fieldset className="tv-filter-block">
+        <legend>{t('filters.profile')}</legend>
+        <div className="tv-profiles">
+          {(Object.keys(EXPORT_PROFILE_LABELS) as TemplateExportProfile[]).map(profile => (
+            <button
+              key={profile}
+              type="button"
+              className={`tv-profile${filter.profiles.includes(profile) ? ' is-active' : ''}`}
+              aria-pressed={filter.profiles.includes(profile)}
+              onClick={() => toggleProfile(profile)}
+            >
+              {EXPORT_PROFILE_LABELS[profile]}
+            </button>
+          ))}
+        </div>
+        <p className="tv-filter-hint">{t('filters.profileHint')}</p>
+        <a className="tv-filter-hint tv-filter-link" href={`${designerDocumentationUrl}/#test-files`}>{t('filters.testFiles')}</a>
+      </fieldset>
 
       <fieldset className="tv-filter-block">
         <legend>{t('filters.properties')}</legend>

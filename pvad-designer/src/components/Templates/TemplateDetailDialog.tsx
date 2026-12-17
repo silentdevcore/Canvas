@@ -1,10 +1,12 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiCode, FiDatabase, FiStar, FiX } from 'react-icons/fi';
 import { PageMiniature } from '@/components/Gallery/TemplateMiniPreview';
 import TemplateMiniPreview from '@/components/Gallery/TemplateMiniPreview';
 import { resolveTemplatePages } from '@/hooks/useTemplateLoader';
-import { similarTemplates, templateFacts, type CatalogEntry } from '@/features/templates/catalog';
+import { EXPORT_PROFILE_LABELS, exportProfilesOf, similarTemplates, templateFacts, type CatalogEntry } from '@/features/templates/catalog';
+import { designerDocumentationUrl } from '@/product/productMetadata';
 import { useFormatLabel, useLanguageNames } from './templateLabels';
 import { useDialogFocus } from './useDialogFocus';
 
@@ -51,6 +53,8 @@ const TemplateDetailDialog: React.FC<Props> = ({ entry, entries, favorite, onClo
   const fitHeight = available && available.height > 200 ? available.height * facts.width / facts.height : Infinity;
   const stageWidth = available ? Math.max(160, Math.min(preferred, available.width, fitHeight)) : preferred;
   const page = pages[Math.min(pageIndex, pages.length - 1)];
+  const profiles = exportProfilesOf(template).map(profile => EXPORT_PROFILE_LABELS[profile]).join(', ');
+  const presetId = `${titleId}-preset`;
 
   return (
     <div className="tv-dialog-root">
@@ -117,6 +121,29 @@ const TemplateDetailDialog: React.FC<Props> = ({ entry, entries, favorite, onClo
             <div><dt>{t('detail.facts.languages')}</dt><dd>{languageNames(facts.languages)}</dd></div>
             <div><dt>{t('detail.facts.elements')}</dt><dd>{facts.elements}</dd></div>
           </dl>
+
+          {profiles && (
+            <section className="tv-preset" aria-labelledby={presetId}>
+              <h3 id={presetId}>{t('detail.preset.title', { profiles })}</h3>
+              <p>{t('detail.preset.body')}</p>
+              <ol aria-label={t('detail.preset.stepsLabel')}>
+                <li>{t('detail.preset.steps.open')}</li>
+                <li>{t('detail.preset.steps.edit')}</li>
+                <li>{t('detail.preset.steps.export')}</li>
+                <li>{t('detail.preset.steps.check')}</li>
+              </ol>
+              <dl>
+                <dt>{t('detail.preset.saveTerm')}</dt><dd>{t('detail.preset.saveText')}</dd>
+                <dt>{t('detail.preset.exportTerm')}</dt><dd>{t('detail.preset.exportText')}</dd>
+              </dl>
+              <p>{t('detail.preset.caveat')}</p>
+              <p>
+                <a href={`${designerDocumentationUrl}/#test-files`}>{t('detail.preset.testFiles')}</a>
+                {' · '}
+                <Link to="/pdf/viewer">{t('detail.preset.signing')}</Link>
+              </p>
+            </section>
+          )}
 
           <section className="tv-fields" aria-label={t('detail.formFields', { count: facts.formFields.length })}>
             <h3><FiDatabase aria-hidden="true" />{facts.formFields.length > 0 ? t('detail.formFields', { count: facts.formFields.length }) : t('detail.noFormFields')}</h3>

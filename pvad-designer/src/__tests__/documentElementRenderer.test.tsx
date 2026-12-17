@@ -246,8 +246,9 @@ test('real Live Preview resolves localized content and layout while excluding ot
 });
 
 test('preview exports carry the displayed language without changing persisted page settings', () => {
+  // A multilingual document shown in French; a single-language document always exports in its own language.
   useEditorStore.setState({ currentPreviewLanguage: 'fr' });
-  const settings = { ...DEFAULT_PAGE_SETTINGS, systemLanguage: 'en', targetLanguage: undefined };
+  const settings = { ...DEFAULT_PAGE_SETTINGS, systemLanguage: 'en', activeLanguages: ['en', 'fr'], targetLanguage: undefined };
   const { getByRole } = render(<MemoryRouter><LivePreview
     template={{ id: 'template', name: 'Test', category: 'test', description: '' }}
     pages={[{ id: 'page', elements: [element()] }]} pageSettings={settings}

@@ -46,7 +46,10 @@
     "openWithCount": "Filtres ({{count}})",
     "apply_one": "Afficher {{count}} modèle",
     "apply_other": "Afficher {{count}} modèles",
-    "close": "Fermer les filtres"
+    "close": "Fermer les filtres",
+    "profile": "Profil d’export",
+    "profileHint": "Modèles qui s’ouvrent avec ce profil d’export déjà défini.",
+    "testFiles": "PDF de test prêts : PDF Trust files"
   },
   "formats": {
     "portrait": "Portrait",
@@ -81,7 +84,8 @@
     "pages_other": "{{count}} pages",
     "fields_one": "{{count}} champ",
     "fields_other": "{{count}} champs",
-    "rtl": "RTL"
+    "rtl": "RTL",
+    "profilePreset": "{{profile}} prédéfini"
   },
   "detail": {
     "close": "Fermer",
@@ -113,7 +117,25 @@
     "favorite": "Favori",
     "favorited": "Dans les favoris",
     "openCode": "Ouvrir en code",
-    "similar": "Modèles similaires"
+    "similar": "Modèles similaires",
+    "preset": {
+      "title": "Profil prédéfini : {{profiles}}",
+      "body": "Le modèle s’ouvre avec ce profil d’export, le titre et la langue du document. Vous les trouvez sous Page › Document et export et pouvez les modifier.",
+      "stepsLabel": "Fonctionnement",
+      "steps": {
+        "open": "Ouvrir le modèle",
+        "edit": "Modifier",
+        "export": "Exporter le PDF",
+        "check": "Vérifier le PDF"
+      },
+      "saveTerm": "Enregistrer le projet",
+      "saveText": "Un fichier .pvadp à modifier plus tard, profil inclus.",
+      "exportTerm": "Exporter le PDF",
+      "exportText": "Le PDF final que vous partagez et vérifiez dans le lecteur PDF.",
+      "caveat": "Vos modifications peuvent changer le résultat de la vérification.",
+      "testFiles": "PDF de test prêts",
+      "signing": "Signer après l’export dans le lecteur PDF"
+    }
   },
   "favorites": {
     "emptyTitle": "Pas encore de favoris",

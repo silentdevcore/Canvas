@@ -5,6 +5,7 @@ import { foldRegions, regionAt, type FoldRegion } from '@/utils/codeFolding';
 import type { Page, PageSettings, SimpleElement } from '@/types';
 import type { Template } from '@/store';
 import { useEditorStore } from '@/store';
+import { documentOutputLanguage } from '@/utils/documentLanguage';
 import { generateJSONExport } from '@/services/CodeGenerator';
 import { convertCodeDraft, type CodeLanguage, type SourceMapEntry } from '@/services/codeWorkspaceApi';
 import { useDesignerAuth } from '@/auth/DesignerAuthGate';
@@ -104,7 +105,7 @@ export function CodeView({ template, pages, sharedElements, pageSettings, worksp
   const setZoom: React.Dispatch<React.SetStateAction<number>> = value =>
     update({ zoom: clampZoom(typeof value === 'function' ? value(zoom) : value) });
 
-  const targetLanguage = currentPreviewLanguage || pageSettings.systemLanguage || navigator.language.split('-')[0];
+  const targetLanguage = documentOutputLanguage(pageSettings, currentPreviewLanguage, navigator.language.split('-')[0]);
   const json = useMemo(() => generateJSONExport(template, pages, sharedElements, pageSettings, targetLanguage),
     [template, pages, sharedElements, pageSettings, targetLanguage]);
   const templateId = template.persistence?.id;

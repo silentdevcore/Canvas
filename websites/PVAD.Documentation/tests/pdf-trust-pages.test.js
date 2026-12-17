@@ -78,3 +78,10 @@ test('the Documentation shows the files as its own "PDF Trust files" chapter', (
   assert.match(source, /chapter: 'test-files'/);
   assert.doesNotMatch(source, /href: '\/downloads\/pdf-trust\/(pades\/|external\/|pades\/negative\/)?'/);
 });
+
+test('the chapter leads to the editable Designer templates with both export profiles preset', () => {
+  const source = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  const chapter = source.slice(source.indexOf('function renderTestFilesChapter()'));
+  assert.match(chapter, /id="test-files-templates"/);
+  assert.match(chapter, /href="\$\{siteLinks\.designer\}pdf\/template\?view=catalog&amp;profile=PdfA2B,PdfUa1"/);
+});

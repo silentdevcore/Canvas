@@ -6,7 +6,7 @@
     "documentation"
   ],
   "category": "added",
-  "summary": "The Documentation starts with Get started: three paths (.NET SDK, Docker on your own servers, PVADE Cloud as planned) with a flow of where processing runs, the same synthetic offer example and copyable commands. It states that a native PDF license is needed and that the NuGet package is not published yet.",
+  "summary": "Get started includes a repository SDK example that creates a synthetic offer PDF, self-hosted Docker requirements with fresh-checkout startup marked as unverified, and an overview of planned PVADE Cloud. The NuGet package is not published yet.",
   "featureIds": [],
   "documentation": [
     "/#get-started"

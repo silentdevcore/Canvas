@@ -14,6 +14,7 @@ import { normalizePageSettings, useEditorStore } from '@/store';
 import { blobToDataUrl, writePdfViewerHandoff } from '@/features/pdf-viewer/handoff';
 import { installImportedFontFaces } from '@/utils/importedFonts';
 import { effectivePageSettings } from '@/utils/pageLayout';
+import { documentOutputLanguage } from '@/utils/documentLanguage';
 import { DocumentElementRenderer } from '@/components/Rendering/DocumentElementRenderer';
 import { createDocumentContentResolver, effectiveDocumentElement, elementMatchesDocumentLanguage } from '@/components/Rendering/documentContent';
 import { dataPreviewContext, previewWithData } from '@/utils/dataPreview';
@@ -57,7 +58,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ template, pages, sharedElemen
   const documentPageSettings = React.useMemo(() => normalizePageSettings(pageSettings), [pageSettings]);
   const currentPreviewLanguage = useEditorStore(state => state.currentPreviewLanguage);
   const documentMode = useEditorStore(state => state.documentMode);
-  const previewLanguage = documentPageSettings.targetLanguage || currentPreviewLanguage || documentPageSettings.systemLanguage || navigator.language;
+  const previewLanguage = documentOutputLanguage(documentPageSettings, currentPreviewLanguage);
   const resolveContent = React.useMemo(() => createDocumentContentResolver(
     documentPageSettings.localizedProperties ?? [], previewLanguage,
     documentPageSettings.systemLanguage || navigator.language, documentPageSettings.customProperties),

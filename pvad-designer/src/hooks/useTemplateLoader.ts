@@ -2,8 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useEditorStore } from '@/store';
 import { getTemplateElementsLocalized, getTemplatePagesLocalized } from '@/data/templateContent.i18n';
+import { OVERRIDES_BY_LOCALE } from '@/data/templateOverrides';
 import type { TemplateDefinition } from '@/data/templates';
-import type { Page, SimpleElement } from '@/types';
+import type { Page, PageSettings, SimpleElement } from '@/types';
 import ExportService from '@/services/ExportService';
 import { useOptionalDesignerAuth } from '@/auth/DesignerAuthGate';
 import { formatCapability, hasAccountCapability } from '@/auth/designerPermissions';
@@ -92,6 +93,39 @@ export function resolveTemplatePages(def: TemplateDefinition, locale: string): P
   return [{ id: 'page-1', elements }];
 }
 
+/** Language of the content a template opens with: the interface language when translated, else English. */
+export function templateContentLanguage(def: TemplateDefinition, locale: string): string {
+  if (def.direction === 'rtl') return 'ar';
+  const language = locale.split('-')[0];
+  const overrides = OVERRIDES_BY_LOCALE[language];
+  return overrides?.elements?.[def.id] || overrides?.pages?.[def.id] ? language : 'en';
+}
+
+/**
+ * Page settings a catalog template opens with, starting from the defaults. A preset export profile
+ * also sets the document title and language that PDF/UA-1 needs; both stay editable.
+ */
+export function templatePageSettings(def: TemplateDefinition, locale: string, title: string): Partial<PageSettings> {
+  const settings: Partial<PageSettings> = {};
+  if (def.format === 'widescreen' && def.pageWidth && def.pageHeight) {
+    // Presentation/widescreen templates use pixel units and hide margin guides.
+    Object.assign(settings, { width: def.pageWidth, height: def.pageHeight, orientation: 'landscape', unit: 'px', showMarginGuide: false });
+  } else if (def.pageWidth && def.pageHeight) {
+    Object.assign(settings, { width: def.pageWidth, height: def.pageHeight });
+  }
+  const preset = def.pageSettings;
+  if (preset?.complianceProfile || preset?.accessibilityProfile) {
+    if (preset.complianceProfile) settings.complianceProfile = preset.complianceProfile;
+    if (preset.accessibilityProfile) settings.accessibilityProfile = preset.accessibilityProfile;
+    settings.systemLanguage = templateContentLanguage(def, locale);
+    settings.metadata = { title, author: '', subject: '', keywords: '' };
+    if (preset.accessibilityProfile === 'PdfUa1') {
+      settings.exportDefaults = { quality: 'printer', embedFonts: true, compressImages: true, accessibilityTagged: true };
+    }
+  }
+  return settings;
+}
+
 export function useTemplateLoader() {
   const auth = useOptionalDesignerAuth();
   const { setCurrentTemplate, updatePageSettings } = useEditorStore();
@@ -100,24 +134,16 @@ export function useTemplateLoader() {
 
   const loadTemplate = (def: TemplateDefinition, mode: 'editor' | 'code' = 'editor') => {
     const pages = resolveTemplatePages(def, i18n.language);
+    const language = templateContentLanguage(def, i18n.language);
+    const title = i18n.t(`template.${def.id}.name`, { ns: 'templates', lng: language, defaultValue: def.name });
+    // The preset is applied as page settings below; it is not part of the document itself.
+    const { pageSettings: _preset, ...definition } = def;
     setCurrentTemplate({
-      ...def,
+      ...definition,
       pages,
       sharedElements: [],
       data: {}
-    });
-    // For presentation/widescreen templates, apply pixel units and hide margin guides
-    if (def.format === 'widescreen' && def.pageWidth && def.pageHeight) {
-      updatePageSettings({
-        width: def.pageWidth,
-        height: def.pageHeight,
-        orientation: 'landscape',
-        unit: 'px',
-        showMarginGuide: false,
-      });
-    } else if (def.pageWidth && def.pageHeight) {
-      updatePageSettings({ width: def.pageWidth, height: def.pageHeight });
-    }
+    }, templatePageSettings(def, i18n.language, title));
     navigate(mode === 'code' ? '/pdf/create?mode=code' : '/pdf/create');
   };
 

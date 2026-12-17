@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "97ea124444d68cee586e372b71d88a798028f6109c281ccd5f290d6ceeacbaf2",
+  "inventorySourceDigest": "1e68ada481c2c85c5c2c14b4f4151309c794c852ae7eebe077f8ea746f541247",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -17358,6 +17358,10 @@
     },
     {
       "id": "test-files",
+      "action": "retain-existing-public-id-and-container"
+    },
+    {
+      "id": "test-files-templates",
       "action": "retain-existing-public-id-and-container"
     },
     {

@@ -46,7 +46,10 @@
     "openWithCount": "Filtros ({{count}})",
     "apply_one": "Mostrar {{count}} plantilla",
     "apply_other": "Mostrar {{count}} plantillas",
-    "close": "Cerrar filtros"
+    "close": "Cerrar filtros",
+    "profile": "Perfil de exportación",
+    "profileHint": "Plantillas que se abren con este perfil de exportación ya definido.",
+    "testFiles": "PDF de prueba listos: PDF Trust files"
   },
   "formats": {
     "portrait": "Vertical",
@@ -81,7 +84,8 @@
     "pages_other": "{{count}} páginas",
     "fields_one": "{{count}} campo",
     "fields_other": "{{count}} campos",
-    "rtl": "RTL"
+    "rtl": "RTL",
+    "profilePreset": "{{profile}} predefinido"
   },
   "detail": {
     "close": "Cerrar",
@@ -113,7 +117,25 @@
     "favorite": "Favorito",
     "favorited": "En favoritos",
     "openCode": "Abrir como código",
-    "similar": "Plantillas similares"
+    "similar": "Plantillas similares",
+    "preset": {
+      "title": "Perfil predefinido: {{profiles}}",
+      "body": "La plantilla se abre con este perfil de exportación, el título y el idioma del documento. Los encontrarás en Página › Documento y exportación y puedes cambiarlos allí.",
+      "stepsLabel": "Cómo funciona",
+      "steps": {
+        "open": "Abrir plantilla",
+        "edit": "Editar",
+        "export": "Exportar PDF",
+        "check": "Comprobar PDF"
+      },
+      "saveTerm": "Guardar proyecto",
+      "saveText": "Un archivo .pvadp para seguir editando más tarde, con el perfil.",
+      "exportTerm": "Exportar PDF",
+      "exportText": "El PDF final que compartes y compruebas en el visor de PDF.",
+      "caveat": "Tus cambios pueden afectar al resultado de la comprobación.",
+      "testFiles": "PDF de prueba listos",
+      "signing": "Firmar después de exportar en el visor de PDF"
+    }
   },
   "favorites": {
     "emptyTitle": "Aún no hay favoritos",

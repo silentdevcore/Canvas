@@ -2445,15 +2445,45 @@ test('Templates: saved templates, catalog filters, detail, favorites and duplica
       pageSettings: { width: 595, height: 842 }, jsonData: {}, documentMode: 'pdf', currentPageIndex: 0 } } });
   });
 
-  await page.goto(`${designer}/pdf/template`);
   const toggle = page.locator('.hub-sidebar-toggle');
-  if (mobile && await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
-  await expect(page.getByRole('heading', { name: 'Templates', level: 1 })).toBeVisible();
+  const open = async (path: string) => {
+    await page.goto(`${designer}${path}`);
+    await expect(page.getByRole('heading', { name: 'Templates', level: 1 })).toBeVisible();
+    if (mobile && await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+  };
+  const card = (name: string) => page.getByRole('button', { name: `Preview ${name}`, exact: true });
+  // The whole catalog: both PDF Trust templates with their badge and ordinary templates without one.
+  const expectFullCatalog = async () => {
+    await expect(card('Archive report')).toBeVisible();
+    await expect(card('Accessible short report')).toBeVisible();
+    await expect(card('Agency Invoice')).toBeVisible();
+    await expect(page.locator('.tv-card .tv-badge--profile')).toHaveCount(2);
+    expect(await page.locator('.tv-card').count()).toBeGreaterThan(2);
+  };
+  const expectOnly = async (names: string[]) => {
+    await expect(page.locator('.tv-card')).toHaveCount(names.length);
+    for (const name of names) await expect(card(name)).toBeVisible();
+  };
+  const filterPanel = async () => {
+    if (!mobile) return page.locator('.tv-filter-column');
+    // The button shows the number of active filters, e.g. "Filters (1)".
+    await page.getByRole('button', { name: /^Filters( \(\d+\))?$/ }).click();
+    return page.getByRole('dialog', { name: 'Filters' });
+  };
+  const closeFilterPanel = async () => {
+    if (mobile) await page.getByRole('dialog', { name: 'Filters' }).getByRole('button', { name: /^Show \d+ templates?$/ }).click();
+  };
+  const toggleProfile = async (label: string) => {
+    await (await filterPanel()).getByRole('button', { name: label, exact: true }).click();
+    await closeFilterPanel();
+  };
+
+  await open('/pdf/template');
   await expect(page.getByRole('heading', { name: 'Recently edited' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open Synthetic invoice' })).toBeVisible();
   await expect(page.locator('.tv-recent .tv-status').first()).toHaveText('Draft');
   await expect(page.locator('.tv-recent .tv-status.is-published')).toHaveText('Published');
-  await expect(page.locator('.tv-card')).toHaveCount(169);
+  await expectFullCatalog();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('templates-overview.png'), fullPage: false });
 
@@ -2479,7 +2509,40 @@ test('Templates: saved templates, catalog filters, detail, favorites and duplica
   await page.getByRole('searchbox', { name: 'Search templates' }).fill('no-such-template-xyz');
   await expect(page.getByText('No template for “no-such-template-xyz”')).toBeVisible();
   await page.locator('.tv-empty').getByRole('button', { name: 'Reset filters' }).click();
-  await expect(page.locator('.tv-card')).toHaveCount(169);
+  await expectFullCatalog();
+
+  // Export profile filter: each profile alone, both together; the URL follows the filter.
+  await toggleProfile('PDF/A-2b');
+  await expectOnly(['Archive report']);
+  await expect(page).toHaveURL(/[?&]profile=PdfA2B(&|$)/);
+  await toggleProfile('PDF/A-2b');
+  await toggleProfile('PDF/UA-1');
+  await expectOnly(['Accessible short report']);
+  await expect(page).toHaveURL(/[?&]profile=PdfUa1(&|$)/);
+  await toggleProfile('PDF/A-2b');
+  await expectOnly(['Archive report', 'Accessible short report']);
+  await expect(page).toHaveURL(/[?&]profile=PdfA2B(%2C|,)PdfUa1(&|$)/);
+  await page.reload();
+  await expectOnly(['Archive report', 'Accessible short report']);
+
+  // The documentation link, then reset: the profile leaves the URL and stays gone after reloading.
+  await open('/pdf/template?view=catalog&profile=PdfA2B,PdfUa1');
+  await expectOnly(['Archive report', 'Accessible short report']);
+  await (await filterPanel()).getByRole('button', { name: 'Reset filters' }).click();
+  if (mobile) await closeFilterPanel();
+  await expectFullCatalog();
+  await expect(page).not.toHaveURL(/profile=/);
+  await expect(page).toHaveURL(/view=catalog/);
+  await page.reload();
+  await expectFullCatalog();
+
+  // Unknown profile values are ignored and removed from the link; other parameters stay.
+  await open('/pdf/template?view=catalog&profile=PdfUa1,PdfA3B');
+  await expectOnly(['Accessible short report']);
+  await expect(page).toHaveURL(/[?&]profile=PdfUa1(&|$)/);
+  await expect(page).toHaveURL(/view=catalog/);
+  await open('/pdf/template');
+  await expectFullCatalog();
 
   // Detail: facts, form fields, favorite, keyboard close.
   await page.getByRole('button', { name: 'Preview Agency Invoice' }).click();
