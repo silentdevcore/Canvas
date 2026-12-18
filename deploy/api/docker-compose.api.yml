@@ -67,7 +67,7 @@ services:
       DataProtection__KeysDirectory: /app/data/data-protection-keys
       Storage__RootPath: /app/data/objects
       PdfViewer__AnnotationStoragePath: /app/data/pdf-viewer
-      Pdf__FontsDirectory: /app/fonts
+      Pdf__FontsDirectory: /app/custom-fonts
       PdfTrust__RevocationEvidence__CacheDirectory: /app/data/pdf-trust/revocation-cache
       Ocr__UseIsolatedWorker: 'true'
       Ocr__WorkerPath: /app/ocr-worker/PVAD.FileImporter.ImageOcr.Worker.dll
@@ -95,7 +95,7 @@ services:
       - 'no-new-privileges:true'
     volumes:
       - 'pvad-api-data:/app/data'
-      - '${PVAD_API_FONTS_PATH:-./fonts}:/app/fonts:ro'
+      - '${PVAD_API_FONTS_PATH:-./fonts}:/app/custom-fonts:ro'
     secrets:
       - pvad_license_public_key
     depends_on:

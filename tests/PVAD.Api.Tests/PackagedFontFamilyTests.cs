@@ -9,6 +9,18 @@ namespace PVAD.Api.Tests;
 
 public sealed class PackagedFontFamilyTests
 {
+    [Fact]
+    public void EmptyOverrideDirectoryRetainsBundledArabicAndLatinFonts()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        var bundled = Path.Combine(AppContext.BaseDirectory, "fonts");
+        var loader = new PdfFontLoader(directory, bundled);
+        Assert.True(loader.TryLoad("ar", out var arabic));
+        Assert.True(loader.TryLoad("en", out var latin));
+        Assert.Equal("NotoSansArabicRegular", arabic!.BaseFontName);
+        Assert.NotNull(latin);
+    }
+
     [Theory]
     [InlineData(PdfFontFamily.Times, false, false, "Regular", "LiberationSerif")]
     [InlineData(PdfFontFamily.Times, true, false, "Bold", "LiberationSerifBold")]

@@ -30,12 +30,18 @@ public sealed class PdfFontLoader
     private const string LegacyFallbackFontFile = "NotoSans-Regular.ttf";
 
     private readonly string _fontsDirectory;
+    private readonly string? _bundledFontsDirectory;
     private readonly Dictionary<string, PdfEmbeddedFont?> _cache = new(StringComparer.Ordinal);
     private readonly Lock _lock = new();
 
-    public PdfFontLoader(string fontsDirectory)
+    public PdfFontLoader(string fontsDirectory) : this(fontsDirectory, null)
+    {
+    }
+
+    public PdfFontLoader(string fontsDirectory, string? bundledFontsDirectory)
     {
         _fontsDirectory = fontsDirectory;
+        _bundledFontsDirectory = bundledFontsDirectory;
     }
 
     /// <summary>
@@ -67,8 +73,12 @@ public sealed class PdfFontLoader
                 }
             }
 
-            var filePath = Path.Combine(_fontsDirectory, fileName);
-            var loaded = PdfEmbeddedFont.TryLoad(filePath, IsRtl(language), out font);
+            var rtl = IsRtl(language);
+            var loaded = PdfEmbeddedFont.TryLoad(Path.Combine(_fontsDirectory, fileName), rtl, out font);
+            if (!loaded && _bundledFontsDirectory is not null && _bundledFontsDirectory != _fontsDirectory)
+                loaded = PdfEmbeddedFont.TryLoad(Path.Combine(_bundledFontsDirectory, fileName), rtl, out font);
+            if (loaded && rtl && TryLoad("en", out var fallback))
+                font!.FallbackFont = fallback;
 
             lock (_lock)
             {

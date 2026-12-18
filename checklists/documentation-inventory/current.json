@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "1e68ada481c2c85c5c2c14b4f4151309c794c852ae7eebe077f8ea746f541247",
+  "sourceDigest": "05924e2604466b858a610bcc4afdca27c1f56a2a99eb62492ed261ad4c94c97b",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -394,7 +394,7 @@
     },
     {
       "path": "docs/guides/PVAD.Designer-Preview.md",
-      "sha256": "2b00d0d9d8ca9158e835ac477c3774a00b447801d8c194e928be217f25d5de0f"
+      "sha256": "3c2bf9f2a7ffe95f99b60c7fc84bb5c1d56328b2a71ab360cd3748901386736c"
     },
     {
       "path": "docs/guides/PVAD.EInvoicing.md",

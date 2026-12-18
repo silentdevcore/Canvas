@@ -77,6 +77,14 @@ The API keeps its own startup check: Production requires the approved retention
 policies built into the image; otherwise it exits `78` with `PVADSTART001`
 (see `operator-docs/PVAD.Admin-Operations.md`).
 
+### PDF Fonts
+
+The API image includes Liberation and Noto Sans Arabic in `/app/fonts`.
+Compose mounts the optional host directory selected by `PVAD_API_FONTS_PATH`
+at `/app/custom-fonts`. A matching custom font takes precedence; missing
+files fall back to the fonts packaged with the API. The default empty host
+directory therefore works with the bundled fonts.
+
 Use the launcher below for legacy PVAD environment aliases and conflict validation.
 For an env file outside the current directory, pass an explicit `--env-file`.
 The launcher supports literal dotenv values; resolve `${...}` interpolation before

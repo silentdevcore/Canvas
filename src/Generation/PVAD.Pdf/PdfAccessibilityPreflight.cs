@@ -48,6 +48,9 @@ public static class PdfAccessibilityPreflight
                 Add("PVADPDFUA006", "Choice-control appearance fonts must be embedded. Configure PdfFontLoader with a packaged Latin font.", pageIndex + 1);
             foreach (var element in page.Elements)
             {
+                if (element is TextElement renderedText && renderedText.HasMissingGlyphs())
+                    Add("PVADPDFUA006", "Text contains a character missing from the embedded fonts.", pageIndex + 1,
+                        element.Accessibility?.ElementId);
                 if (element.IsArtifact)
                     continue;
                 var semantic = element.Accessibility;

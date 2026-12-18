@@ -91,3 +91,15 @@ Design proposal: https://claude.ai/artifact/CPywzhhKg574Sq9qzPTehE
 - [x] Started the new API and migration job with the same project and env file. The job exited 0, the history went from 40 to 41 migrations and the new API reported `Healthy`. Both synthetic records were preserved.
 - [x] Changed both synthetic records to simulate writes after the upgrade, stopped the new stack, and restored the pre-upgrade database and volume archives. The previous API reported `Healthy` again. The history went back to 40 migrations, the last migration added by the upgrade was absent, and both restored records matched their pre-upgrade values.
 - [x] Removed the rehearsal containers, volumes and temporary backups. The 12 running Compose containers in `canvas` had the same IDs before and after. This rehearsal used `Staging`; Production readiness, authenticated PDF export and the Viewer check remain open.
+
+## Docker font directory follow-up (2026-12-17)
+
+- [ ] The [PDF Trust template HTTP acceptance](PDF-Trust-Designer-Templates.md#isolated-http-acceptance-2026-12-17) passed with the API's complete bundled font directory. Docker image `4d9a5b46` contains `/app/fonts/NotoSansArabic-Regular.ttf`. A disposable container with the base Compose mount `deploy/api/fonts:/app/fonts:ro` reproduced that the default host folder hides this file. Keep the bundled fonts available with the default setup and check the Arabic export in Docker before restoring the public start steps.
+- [ ] Authenticated HTTP export of the two Trust templates was checked locally in Development with temporary native trust. The shipped Docker build, `DEMO-001` and Production readiness remain separate checks.
+
+## Font configuration correction (2026-12-18)
+
+- [x] Compose now mounts the optional host font directory at `/app/custom-fonts`. The API loader checks the configured directory first and falls back to the bundled fonts next to the API assembly. The original public one-argument font loader constructor retains its behavior.
+- [x] Verified 18 Compose and container contract tests. A disposable container using the corrected mount layout and the previously built API image retained both Arabic and Latin packaged font files. The corrected API code was also exercised over real HTTP with an empty custom font directory, two synthetic test accounts and a temporary native license.
+- [x] Built fresh API and migration images from `be6a5b19` plus the font correction. In isolated Compose project `pvad-font-accept-vksi9x` (Staging, port 5098, empty custom font directory), a fresh database reached all 41 migrations and `/health/ready` returned `Healthy` before and after the API restart. All 13 packaged TrueType fonts remained accessible, and anonymous PDF export returned HTTP 401. Removed the test containers and volumes and confirmed that the existing `canvas` containers retained their IDs. Logs are in `artifacts/pdf-trust-http/2026-12-18-docker-font-fallback`.
+- [ ] A packaged-image run with production-compatible native licensing and the `DEMO-001` export remain open, alongside Production retention approval.

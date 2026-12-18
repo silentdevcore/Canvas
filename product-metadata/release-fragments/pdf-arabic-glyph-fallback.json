@@ -1,0 +1,8 @@
+{
+  "id": "pdf-arabic-glyph-fallback",
+  "impact": "patch",
+  "components": ["generator", "api"],
+  "category": "fixed",
+  "summary": "Mixed Arabic text can use bundled Latin glyphs for missing characters such as parentheses. PDF/A and PDF/UA exports report missing glyphs when the available fonts cannot represent the text.",
+  "breaking": false
+}

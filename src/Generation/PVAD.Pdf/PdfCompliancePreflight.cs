@@ -74,6 +74,9 @@ public static class PdfCompliancePreflight
                     "Every font used by visible text must be embedded. Configure PdfFontLoader and specify a language for text drawing.",
                     pageIndex + 1));
             }
+            if (page.Elements.OfType<TextElement>().Any(static text => text.HasMissingGlyphs()))
+                diagnostics.Add(new PdfComplianceDiagnostic("PVADPDFA003", PdfComplianceDiagnosticSeverity.Error,
+                    "Text contains a character missing from the embedded fonts.", pageIndex + 1));
 
             if (page.ComboBoxAnnotations.Count > 0
                 || page.MultilineTextFields.Count > 0

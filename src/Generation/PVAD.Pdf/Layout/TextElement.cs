@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace PVAD.Pdf.Layout;
 
 internal sealed record TextElement(
@@ -16,4 +18,20 @@ internal sealed record TextElement(
     bool Strikethrough = false,
     double CharacterSpacing = 0,
     double HorizontalScalingPercent = 100,
-    double Opacity = 1) : PdfPageElement;
+    double Opacity = 1) : PdfPageElement
+{
+    internal IEnumerable<PdfEmbeddedFont> UsedEmbeddedFonts()
+    {
+        if (EmbeddedFont is not { } font)
+            yield break;
+        yield return font;
+        if (font.FallbackFont is { } fallback && font.IsRtlCapable
+            && font.Shape(Text).Any(glyph => ReferenceEquals(glyph.Font, fallback)))
+            yield return fallback;
+    }
+
+    internal bool HasMissingGlyphs() => EmbeddedFont is { } font &&
+        (font.IsRtlCapable
+            ? font.Shape(Text).Any(glyph => glyph.Id == 0)
+            : Text.EnumerateRunes().Any(rune => font.GetGlyphId(rune.Value) == 0));
+}

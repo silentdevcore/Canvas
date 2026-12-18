@@ -1,0 +1,8 @@
+{
+  "id": "api-docker-bundled-fonts",
+  "impact": "patch",
+  "components": ["api"],
+  "category": "fixed",
+  "summary": "The Docker API keeps its bundled fonts available when the optional custom font directory is empty or lacks a requested face.",
+  "breaking": false
+}

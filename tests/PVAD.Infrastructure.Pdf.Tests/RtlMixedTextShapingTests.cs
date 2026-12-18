@@ -38,6 +38,22 @@ public sealed class RtlMixedTextShapingTests
     }
 
     [Fact]
+    public void ArabicWithLatinParenthesesUsesFallbackGlyphsAndConsistentWidths()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "PVAD.sln"))) root = root.Parent;
+        Assert.NotNull(root);
+        var assets = Path.Combine(root.FullName, "assets", "fonts");
+        var loader = new PdfFontLoader(Path.Combine(assets, "noto-arabic"), Path.Combine(assets, "liberation"));
+        Assert.True(loader.TryLoad("ar", out var font));
+        const string text = "تقرير (2027)";
+        var glyphs = font!.Shape(text);
+        Assert.All(glyphs, glyph => Assert.NotEqual(0, glyph.Id));
+        Assert.Equal(2, glyphs.Count(glyph => glyph.Font is not null));
+        Assert.Equal(glyphs.Sum(glyph => glyph.Advance) / font.UnitsPerEm * 12, font.MeasureWidth(text, 12), 6);
+    }
+
+    [Fact]
     public void ShapingBlobRetainsExactFontBytesAcrossCompactingCollections()
     {
         var font = Font();

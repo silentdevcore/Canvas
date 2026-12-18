@@ -183,3 +183,14 @@ test('a one-time migration step from the same source revision runs before the AP
   assert.match(script, /ON_ERROR_STOP=1/);
   assert.doesNotMatch(script, /PGPASSWORD/);
 });
+
+test('customer font overrides do not mask the bundled API fonts', async () => {
+  const { load } = require('js-yaml');
+  const compose = load(await readFile(resolve(root, 'deploy/api/docker-compose.api.yml'), 'utf8'));
+  const api = compose.services['pvad-webapi'];
+  assert.equal(api.environment.Pdf__FontsDirectory, '/app/custom-fonts');
+  assert.ok(api.volumes.some(volume => volume.endsWith(':/app/custom-fonts:ro')));
+  assert.ok(api.volumes.every(volume => !volume.includes(':/app/fonts:')));
+  const program = await readFile(resolve(root, 'PVAD.WebApi/Program.cs'), 'utf8');
+  assert.match(program, /new PdfFontLoader\(fontsDir, bundledFonts\)/);
+});

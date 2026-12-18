@@ -88,6 +88,19 @@ public sealed class PdfTrustDesignerTemplateExportTests
     }
 
     [Theory]
+    [InlineData("report-pdf-a-archive", "PVADPDFA003")]
+    [InlineData("report-pdf-ua-accessible", "PVADPDFUA006")]
+    public void TrustTemplate_RejectsCharactersMissingFromAllPackagedFonts(string templateId, string code)
+    {
+        var design = LoadCases().Single(item => item.TemplateId == templateId && item.Locale == "ar").Design;
+        design.Pages[0].Elements.Single(element => element.Id.StartsWith("title-", StringComparison.Ordinal))
+            .Content += " 😀";
+
+        var error = Assert.ThrowsAny<ArgumentException>(() => Render(design));
+        Assert.Contains(code, error.Message);
+    }
+
+    [Theory]
     [InlineData("report-pdf-a-archive", "de")]
     [InlineData("report-pdf-ua-accessible", "ar")]
     public void Template_SavedAsPvadpProject_ReopensWithProfileLanguageAndSemantics(string templateId, string locale)
@@ -106,7 +119,22 @@ public sealed class PdfTrustDesignerTemplateExportTests
         var before = design.Pages[0].Elements.Select(element => (element.Id, element.Accessibility?.Role, element.Accessibility?.ReadingOrder, element.Accessibility?.AlternateText));
         var after = reopened.Pages[0].Elements.Select(element => (element.Id, element.Accessibility?.Role, element.Accessibility?.ReadingOrder, element.Accessibility?.AlternateText));
         Assert.Equal(before, after);
-        Assert.StartsWith("%PDF-", Encoding.Latin1.GetString(Render(reopened)));
+        var bytes = Render(reopened);
+        var pdf = Encoding.Latin1.GetString(bytes);
+        Assert.StartsWith("%PDF-", pdf);
+        if (locale == "ar")
+        {
+            Assert.Contains("/BaseFont /NotoSansArabicRegular", pdf);
+            Assert.Contains("/BaseFont /LiberationSans", pdf);
+            Assert.Contains("<0028>", pdf);
+            Assert.Contains("<0029>", pdf);
+        }
+        var output = Environment.GetEnvironmentVariable("PVAD_PDF_TRUST_TEMPLATE_OUTPUT");
+        if (!string.IsNullOrWhiteSpace(output))
+        {
+            Directory.CreateDirectory(output);
+            File.WriteAllBytes(Path.Combine(output, $"{templateId}.{locale}.edited.pdf"), bytes);
+        }
     }
 
     private static byte[] Render(DesignExportDto design)

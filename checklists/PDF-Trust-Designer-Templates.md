@@ -34,8 +34,7 @@ Design proposal: https://claude.ai/artifact/R6rUhbFa2eGEPbeGXzDCeX
 - One full Jest run showed a single failure in `leaveGuard.test.tsx`; it passed alone three times and in the next two full runs.
 
 ## Not done / later
-- Export through the running API with a signed-in account and the Viewer's check step: no test account; not created. The server exporter evidence above uses the same code without HTTP and authentication.
-- Check with an account that lacks export/check rights: not run (needs accounts).
+- See the isolated HTTP acceptance below for authenticated export and Viewer inspection. The test checked export denial for the account without export rights.
 - PDF/A-3b template and a PAdES example after export.
 - Editor hint "Set by the template" in Page › Document and export (shown on the design board) was not built; the profile is visible in the existing fields.
 
@@ -47,10 +46,26 @@ Design proposal: https://claude.ai/artifact/R6rUhbFa2eGEPbeGXzDCeX
 - [x] Profile filter and URL: `parseProfiles` (known values, catalog order) in `features/templates/catalog.ts`; filter changes, reset and "reset all" write/remove `profile`; an opened link with unknown values is rewritten once; other parameters kept.
 - [x] Full Jest 146 suites / 1626 tests, `tsc`, Designer build, `pvad-version validate-change --base-ref develop` and `check` green; release fragment `designer-export-document-language` (patch).
 - [x] Docs audit against develop: 30 unmapped sources, assessed – status pages (StatusPage.tsx, 6× status.json): UI of the status pages, no documentation claim; template content (templateContent.ts, 5 overrides, pdfTrustTemplates.ts, 6× templates.json): covered by the card `#test-files-templates`, no further claim; i18n index/languages.ts: refactor only (same six languages); native project launch (NativeProjectLaunchPage.tsx, nativeProjectLaunch.ts, 6× nativeProject.json): launch page wording and "Choose another project", consistent with the 25 MiB limit in native-designer-project-formats.md. No documentation change needed.
-- [ ] Real HTTP export with an authorized account, download and Viewer check; account without export right: not run (no test account; none created). Evidence so far: mocks (Jest, Playwright), exporter (xUnit), veraPDF; the local API rejects an unauthenticated render with 401.
+- The 401 response to an unauthenticated render was verified separately. The signed-in negative case is covered below.
 
 ## Branch verification (2026-12-17)
 
 - [x] After the separate Docker commit `cf0beb97`, the combined worktree passed all 1,626 Designer Jest tests, TypeScript, the Designer production build and both catalog Playwright tests (desktop and mobile).
 - [x] All 16 licensed .NET export tests passed on the combined worktree (`artifacts/native-engine-tests/1797537131525-56c17d60`).
 - The desktop catalog run logged a duplicate `ship-l` element key in an existing template. The duplicate IDs are also present in the review base `5a335ab3`; both catalog tests passed.
+
+## Isolated HTTP acceptance (2026-12-17)
+
+- [x] Created two temporary accounts in a disposable PostgreSQL database, one Editor with PDF export permission and one organization role without PDF export permission. Both signed in through the real Account endpoints and exchanged a Designer handoff code. The API ran over loopback in Development with temporary synthetic native trust and a matching test license.
+- [x] Edited the heading in the German archival template and Arabic accessible template payloads. Saved and downloaded both through the `.pvadp` HTTP endpoint, reopened them through the project endpoint and verified the edit, document language, profile, reading order and alternative text. Both reopened documents exported as PDFs with HTTP 200. The other signed-in account received HTTP 403 for both export attempts.
+- [x] Loaded both downloaded PDFs in the real Designer PDF Viewer and ran its background PDF Trust inspection. In both cases the Viewer reported the same SHA-256 as the downloaded file. The project edits and archive round trips were exercised through HTTP; the visual Editor controls were outside this run.
+- The direct validator accepted the German PDF/A file and rejected the edited Arabic PDF/UA file with three glyph-related violations. The Arabic font lacks U+0028 and U+0029 (parentheses); the edit appended " (2027)". This result is retained in `artifacts/pdf-trust-http/2026-12-17-be6a5b19`.
+- The base Compose bind mount hid the packaged fonts when the default host folder was empty. An isolated test with only Liberation fonts returned HTTP 500 for the Arabic PDF/UA case. The complete bundled font directory gave HTTP 200. See [Get started](Get-Started-Page.md#docker-font-directory-follow-up-2026-12-17).
+
+## Font and PDF Trust follow-up (2026-12-18)
+
+- [x] The renderer now substitutes missing shaped Arabic clusters from the existing bundled Latin font. Font resources, positioning, metrics and Unicode mappings include the actual fallback glyphs. The existing font files are unchanged. Unsupported glyphs in embedded text now cause PDF/A and PDF/UA preflight errors.
+- [x] Final regression run: 30 licensed API PDF Trust and packaged-font tests passed, including the amended Arabic title and two unsupported-glyph rejection cases. All 18 RTL shaping tests passed. veraPDF 1.31.166 accepted all seven PDF/A-2b and all seven PDF/UA-1 outputs (six locales and one edited project per profile). Poppler extracted the edited title with the literal sequence `(2027)` in the raw glyph order.
+- [x] Existing compliance regressions passed: eight API PDF compliance tests and 27 PDF/UA generation and PDF/A conversion tests. The 194 combined documentation tests also passed.
+- [x] Repeated both real HTTP project round trips, PDF exports, signed-in permission denials and Viewer inspections with the corrected build, an empty custom font directory, two temporary PostgreSQL test accounts and a matching ephemeral native license. Both downloaded files passed veraPDF, with report hashes matching the downloaded data. The Arabic title retained the parentheses in text extraction. Evidence is in `artifacts/pdf-trust-http/2026-12-18-font-fallback`. The test accounts and synthetic trust artifacts were removed. This is local Development acceptance; Production and real manufacturer-key acceptance remain open.
+- [x] Repeated the 30 PDF Trust and packaged font regression tests in an isolated Linux .NET 10.0.405 SDK container with an ephemeral native test trust register and isolated compilation output: 30 passed, zero skipped. Fresh normal Docker API and migration images also passed the Staging startup, bundled font and anonymous export checks in [Get started](Get-Started-Page.md#font-configuration-correction-2026-12-18). The authenticated HTTP exports were previously verified in local Development; the normal Docker image still requires a matching manufacturer-issued native license for authenticated PDF exports. Linux test evidence is in `artifacts/pdf-trust-http/2026-12-18-docker-font-fallback`.

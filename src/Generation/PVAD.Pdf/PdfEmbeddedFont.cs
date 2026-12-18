@@ -19,6 +19,7 @@ public sealed class PdfEmbeddedFont
     public bool IsRtlCapable { get; }
     public ReadOnlyMemory<byte> FontBytes { get; }
     internal int UnitsPerEm => _unitsPerEm;
+    internal PdfEmbeddedFont? FallbackFont { get; set; }
 
     private PdfEmbeddedFont(
         string baseFontName,
@@ -98,25 +99,64 @@ public sealed class PdfEmbeddedFont
             foreach (var run in runs)
             {
                 var runText = text[run.Start..run.End];
-                using var buffer = new HarfBuzzSharp.Buffer();
-                buffer.AddUtf16(runText);
-                buffer.GuessSegmentProperties();
-                buffer.Direction = levels[run.Start].IsRtl() ? HarfBuzzSharp.Direction.RightToLeft : HarfBuzzSharp.Direction.LeftToRight;
-                font.Shape(buffer);
-                var infos = buffer.GlyphInfos;
-                var positions = buffer.GlyphPositions;
-                var boundaries = infos.Select(info => (int)info.Cluster).Append(runText.Length).Distinct().Order().ToArray();
-                var clusterEnds = boundaries.Zip(boundaries.Skip(1)).ToDictionary(pair => pair.First, pair => pair.Second);
-                var texts = GlyphTexts(infos, positions, runText, clusterEnds, levels[run.Start].IsRtl());
-                result.AddRange(infos.Select((info, index) =>
+                var rtl = levels[run.Start].IsRtl();
+                foreach (var glyph in ShapeRun(font, runText, rtl))
                 {
-                    var position = positions[index];
-                    return new ShapedGlyph((ushort)info.Codepoint, position.XAdvance, position.XOffset,
-                        position.YOffset, texts[index]);
-                }));
+                    // Preserve the primary shaping and visual order. Substitute missing clusters
+                    // using the same run direction so mirrored punctuation remains correct.
+                    if (glyph.Id != 0 || FallbackFont is not { } fallback || string.IsNullOrEmpty(glyph.Unicode))
+                    {
+                        result.Add(glyph);
+                        continue;
+                    }
+                    var replacement = fallback.ShapeFallbackCluster(glyph.Unicode, rtl);
+                    if (replacement.Count == 0 || replacement.Any(item => item.Id == 0))
+                    {
+                        result.Add(glyph);
+                        continue;
+                    }
+                    var scale = (double)_unitsPerEm / fallback._unitsPerEm;
+                    result.AddRange(replacement.Select(item => item with
+                    {
+                        Advance = item.Advance * scale,
+                        OffsetX = item.OffsetX * scale,
+                        OffsetY = item.OffsetY * scale,
+                        Font = fallback
+                    }));
+                }
             }
         }
         return result;
+    }
+
+    private IReadOnlyList<ShapedGlyph> ShapeFallbackCluster(string text, bool rtl)
+    {
+        using var blob = CreateShapingBlob();
+        using var face = new HarfBuzzSharp.Face(blob, 0);
+        using var font = new HarfBuzzSharp.Font(face);
+        font.SetFunctionsOpenType();
+        font.SetScale(_unitsPerEm, _unitsPerEm);
+        return ShapeRun(font, text, rtl);
+    }
+
+    private IReadOnlyList<ShapedGlyph> ShapeRun(HarfBuzzSharp.Font font, string text, bool rtl)
+    {
+        using var buffer = new HarfBuzzSharp.Buffer();
+        buffer.AddUtf16(text);
+        buffer.GuessSegmentProperties();
+        buffer.Direction = rtl ? HarfBuzzSharp.Direction.RightToLeft : HarfBuzzSharp.Direction.LeftToRight;
+        font.Shape(buffer);
+        var infos = buffer.GlyphInfos;
+        var positions = buffer.GlyphPositions;
+        var boundaries = infos.Select(info => (int)info.Cluster).Append(text.Length).Distinct().Order().ToArray();
+        var clusterEnds = boundaries.Zip(boundaries.Skip(1)).ToDictionary(pair => pair.First, pair => pair.Second);
+        var texts = GlyphTexts(infos, positions, text, clusterEnds, rtl);
+        return infos.Select((info, index) =>
+        {
+            var position = positions[index];
+            return new ShapedGlyph((ushort)info.Codepoint, position.XAdvance, position.XOffset,
+                position.YOffset, texts[index]);
+        }).ToArray();
     }
 
     /// <summary>
@@ -213,7 +253,8 @@ public sealed class PdfEmbeddedFont
         }
     }
 
-    internal sealed record ShapedGlyph(ushort Id, double Advance, double OffsetX, double OffsetY, string Unicode);
+    internal sealed record ShapedGlyph(ushort Id, double Advance, double OffsetX, double OffsetY, string Unicode,
+        PdfEmbeddedFont? Font = null);
 
     // ── Factory ──────────────────────────────────────────────────────────────
 

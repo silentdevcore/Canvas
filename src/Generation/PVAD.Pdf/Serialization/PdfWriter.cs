@@ -114,8 +114,7 @@ internal sealed class PdfWriter
         var usedEmbeddedFonts = document.Pages
             .SelectMany(static page => page.Elements)
             .OfType<TextElement>()
-            .Where(static el => el.EmbeddedFont is not null)
-            .Select(static el => el.EmbeddedFont!)
+            .SelectMany(static el => el.UsedEmbeddedFonts())
             .Distinct(ReferenceEqualityComparer.Instance)
             .Cast<PdfEmbeddedFont>()
             .ToList();
@@ -229,8 +228,20 @@ internal sealed class PdfWriter
                 $"/CapHeight 700 /StemV 80 /FontFile2 {ids.FontStreamId} 0 R >>\n"));
 
             // 3. ToUnicode CMap stream (maps TrueType glyph-ID CIDs back to Unicode for text extraction)
-            var shapedGlyphs = ef.IsRtlCapable
-                ? fontElements.SelectMany(element => ef.Shape(element.Text)).ToArray() : [];
+            var shapedGlyphs = document.Pages.SelectMany(page => page.Elements)
+                .OfType<TextElement>()
+                .Where(element => element.EmbeddedFont is { IsRtlCapable: true } primary
+                    && (ReferenceEquals(primary, ef) || ReferenceEquals(primary.FallbackFont, ef)))
+                .SelectMany(element => element.EmbeddedFont!.Shape(element.Text)
+                    .Where(glyph => ReferenceEquals(glyph.Font ?? element.EmbeddedFont, ef)))
+                .ToArray();
+            // Use the fallback face's nominal Unicode mappings first, as for regular
+            // glyphs. In a right-to-left run HarfBuzz can mirror punctuation; readers
+            // then apply their own bidi text ordering.
+            usedCodePoints = usedCodePoints.Concat(shapedGlyphs
+                .Where(glyph => glyph.Font is not null)
+                .SelectMany(glyph => glyph.Unicode.EnumerateRunes().Select(rune => rune.Value)))
+                .Distinct().Order().ToList();
             var cMapBytes = Encoding.ASCII.GetBytes(BuildToUnicodeCMap(ef, usedCodePoints, shapedGlyphs));
             objects.Add(new PdfIndirectObject(ids.ToUnicodeId, BuildContentStreamObject(cMapBytes, compressed: false)));
 
@@ -497,8 +508,7 @@ internal sealed class PdfWriter
 
             var pageEmbeddedFonts = page.Elements
                 .OfType<TextElement>()
-                .Where(static el => el.EmbeddedFont is not null)
-                .Select(static el => el.EmbeddedFont!)
+                .SelectMany(static el => el.UsedEmbeddedFonts())
                 .Distinct(ReferenceEqualityComparer.Instance)
                 .Cast<PdfEmbeddedFont>()
                 .ToList();
@@ -2403,8 +2413,6 @@ internal sealed class PdfWriter
     private static string BuildCidFontWidthsArray(PdfEmbeddedFont font, IReadOnlyList<int> codePoints,
         IReadOnlyList<PdfEmbeddedFont.ShapedGlyph> shapedGlyphs)
     {
-        if (codePoints.Count == 0) return "[]";
-
         var sb = new StringBuilder("[");
         foreach (var glyphId in codePoints.Select(font.GetGlyphId).Concat(shapedGlyphs.Select(glyph => glyph.Id))
             .Where(static glyphId => glyphId != 0).Distinct().Order())

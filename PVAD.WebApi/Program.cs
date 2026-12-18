@@ -624,9 +624,9 @@ builder.Services.AddScoped<PVAD.Domain.Repositories.ITemplateRepository, Postgre
 // Register font loader for multi-language PDF support (optional: gracefully absent if fonts dir missing)
 builder.Services.AddSingleton<PdfFontLoader>(sp =>
 {
-    var fontsDir = builder.Configuration["Pdf:FontsDirectory"]
-        ?? Path.Combine(AppContext.BaseDirectory, "fonts");
-    return new PdfFontLoader(fontsDir);
+    var bundledFonts = Path.Combine(AppContext.BaseDirectory, "fonts");
+    var fontsDir = builder.Configuration["Pdf:FontsDirectory"] ?? bundledFonts;
+    return new PdfFontLoader(fontsDir, bundledFonts);
 });
 
 // Register export format exporters

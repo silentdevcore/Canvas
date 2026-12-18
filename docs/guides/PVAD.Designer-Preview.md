@@ -113,7 +113,10 @@ their existing PDF appearance contract rather than arbitrary text-family styling
 Arabic PDF text uses the packaged Noto Sans Arabic font. Mixed-direction
 shaping preserves the order of embedded numbers and Latin runs, including
 dates and currency amounts. The same font data is used by normal backend
-export and generated C# PDF output.
+export and generated C# PDF output. When the Arabic face lacks a character,
+the font loader can embed the corresponding glyph from the packaged Latin
+face, for example for parentheses. PDF/A and PDF/UA generation reports an
+error if a text character remains unsupported by the available embedded fonts.
 
 Native text shaping owns its font bytes independently of the managed heap.
 Garbage collection and concurrent document generation must not change glyph

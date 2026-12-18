@@ -147,8 +147,16 @@ internal static class PdfPageContentRenderer
             var cos = Math.Cos(radians);
             var sin = Math.Sin(radians);
             var advance = 0d;
+            var currentFont = element.EmbeddedFont;
             foreach (var glyph in shaped)
             {
+                var glyphFont = glyph.Font ?? element.EmbeddedFont!;
+                if (!ReferenceEquals(currentFont, glyphFont))
+                {
+                    sb.AppendFormat(CultureInfo.InvariantCulture, "/{0} {1} Tf\n",
+                        embeddedFontResourceNames![glyphFont], FormatNumber(element.FontSize));
+                    currentFont = glyphFont;
+                }
                 var dx = (advance + glyph.OffsetX) * scale * horizontalScale;
                 var dy = glyph.OffsetY * scale;
                 sb.AppendFormat(CultureInfo.InvariantCulture, "{0} {1} {2} {3} {4} {5} Tm\n<{6:X4}> Tj\n",
