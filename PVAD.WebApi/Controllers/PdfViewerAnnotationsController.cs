@@ -3,6 +3,8 @@ using PVAD.Importer.Redaction;
 using PVAD.Importer.Signing;
 using PVAD.WebApi.Services;
 using PVAD.WebApi.Services.Pdf;
+using PVAD.WebApi.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PVAD.WebApi.Controllers;
@@ -20,6 +22,7 @@ public sealed class PdfViewerAnnotationsController : ControllerBase
     private readonly PdfViewerRedactionRegionMapper _redactionRegions;
     private readonly IPvadRedactionAuditKeyProvider _auditKeyProvider;
     private readonly IPvadPdfTimestampAuthorityFactory _timestampAuthorityFactory;
+    private readonly IPvadTenantContext _tenantContext;
 
     public PdfViewerAnnotationsController(
         PdfViewerAnnotationStore store,
@@ -29,7 +32,8 @@ public sealed class PdfViewerAnnotationsController : ControllerBase
         IPdfRedactionApplier redactionApplier,
         PdfViewerRedactionRegionMapper redactionRegions,
         IPvadRedactionAuditKeyProvider auditKeyProvider,
-        IPvadPdfTimestampAuthorityFactory timestampAuthorityFactory)
+        IPvadPdfTimestampAuthorityFactory timestampAuthorityFactory,
+        IPvadTenantContext tenantContext)
     {
         _store = store;
         _flatteningService = flatteningService;
@@ -39,13 +43,17 @@ public sealed class PdfViewerAnnotationsController : ControllerBase
         _redactionRegions = redactionRegions;
         _auditKeyProvider = auditKeyProvider;
         _timestampAuthorityFactory = timestampAuthorityFactory;
+        _tenantContext = tenantContext;
     }
 
     [HttpPost]
+    [Authorize]
     [ProducesResponseType(typeof(PdfViewerAnnotationsResponse), 200)]
     [ProducesResponseType(400)]
     public IActionResult Save([FromBody] SavePdfViewerAnnotationsRequest? request)
     {
+        if (_tenantContext.OrganizationId is not { } organizationId || organizationId == Guid.Empty)
+            return Forbid();
         if (request is null)
             return BadRequest(new { error = "Request body is required." });
         if (string.IsNullOrWhiteSpace(request.DocumentId))
@@ -57,6 +65,7 @@ public sealed class PdfViewerAnnotationsController : ControllerBase
 
         var exportedAt = request.ExportedAt ?? DateTimeOffset.UtcNow;
         var stored = _store.Save(
+            organizationId,
             request.DocumentId.Trim(),
             request.Version,
             request.SourceName,
@@ -67,21 +76,27 @@ public sealed class PdfViewerAnnotationsController : ControllerBase
     }
 
     [HttpGet("{documentId}")]
+    [Authorize]
     [ProducesResponseType(typeof(PdfViewerAnnotationsResponse), 200)]
     [ProducesResponseType(404)]
     public IActionResult Get(string documentId)
     {
-        if (!_store.TryGet(documentId, out var stored))
+        if (_tenantContext.OrganizationId is not { } organizationId || organizationId == Guid.Empty)
+            return Forbid();
+        if (!_store.TryGet(organizationId, documentId, out var stored))
             return NotFound(new { error = $"No annotations found for document '{documentId}'." });
 
         return Ok(ToResponse(stored));
     }
 
     [HttpDelete("{documentId}")]
+    [Authorize]
     [ProducesResponseType(204)]
     public IActionResult Delete(string documentId)
     {
-        _store.Delete(documentId);
+        if (_tenantContext.OrganizationId is not { } organizationId || organizationId == Guid.Empty)
+            return Forbid();
+        _store.Delete(organizationId, documentId);
         return NoContent();
     }
 

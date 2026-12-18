@@ -17,6 +17,7 @@ public sealed class AdminRetentionController(
     PvadDbContext dbContext,
     PvadRetentionPolicyCatalog catalog,
     PvadRetentionGovernanceService governance,
+    PvadErasurePreparationService erasurePreparation,
     IPvadTenantContext tenantContext) : ControllerBase
 {
     [HttpGet]
@@ -30,6 +31,27 @@ public sealed class AdminRetentionController(
     public async Task<ActionResult<PvadRetentionDryRunResponse>> DryRun(
         CancellationToken cancellationToken) =>
         Ok(await governance.DryRunAsync(cancellationToken));
+
+    [HttpGet("closures")]
+    public async Task<ActionResult<IReadOnlyList<PvadClosureReviewItem>>> GetDueClosures(
+        CancellationToken cancellationToken,
+        [FromQuery, Range(0, int.MaxValue)] int skip = 0,
+        [FromQuery, Range(1, 200)] int limit = 50) =>
+        Ok(await erasurePreparation.GetDueClosuresAsync(skip, limit, cancellationToken));
+
+    [HttpGet("closures/{requestId:guid}/plan")]
+    public async Task<ActionResult<PvadClosureErasurePlan>> PrepareClosure(Guid requestId, CancellationToken cancellationToken)
+    {
+        var plan = await erasurePreparation.PrepareClosureAsync(requestId, cancellationToken);
+        return plan is null ? NotFound() : Ok(plan);
+    }
+
+    [HttpGet("documents/{documentId:guid}/plan")]
+    public async Task<ActionResult<PvadDocumentErasurePlan>> PrepareDocument(Guid documentId, CancellationToken cancellationToken)
+    {
+        var plan = await erasurePreparation.PrepareDocumentAsync(documentId, cancellationToken);
+        return plan is null ? NotFound() : Ok(plan);
+    }
 
     [HttpGet("legal-holds")]
     public async Task<ActionResult<IReadOnlyList<RetentionLegalHoldResponse>>> GetLegalHolds(

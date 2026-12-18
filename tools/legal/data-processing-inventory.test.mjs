@@ -19,6 +19,11 @@ test('every persisted entity, provider, region, transfer, and retention rule is 
   const validator = fileURLToPath(new URL('./validate-data-processing-inventory.mjs', import.meta.url));
   const output = execFileSync(process.execPath, [validator], { encoding: 'utf8' });
   assert.match(output, /Validated \d+ processing activities, \d+ persisted entities, and \d+ providers/);
+  assert.match(output, /11 additional Identity\/OAuth tables covered/);
+  const tables = inventory.activities.flatMap(activity => activity.frameworkTables ?? []);
+  assert.equal(new Set(tables).size, 11);
+  assert.ok(tables.includes('identity.oauth_tokens'));
+  assert.ok(tables.includes('identity.user_claims'));
 });
 
 test('native license issuance records are inventoried without approving their retention', () => {

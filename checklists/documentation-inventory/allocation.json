@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "05924e2604466b858a610bcc4afdca27c1f56a2a99eb62492ed261ad4c94c97b",
+  "inventorySourceDigest": "f96303a35a3e7961e28bf973cf9dae26cb6876bb2d103a0e045b636964f02c91",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,

@@ -1,0 +1,8 @@
+{
+  "id": "einvoice-retention-legal-holds",
+  "impact": "patch",
+  "components": ["api", "admin", "documentation"],
+  "category": "fixed",
+  "summary": "E-invoice evidence cleanup honors Legal Holds and skips referenced records before selecting a batch. Admin retention previews include expired job metadata and eligible evidence.",
+  "breaking": false
+}

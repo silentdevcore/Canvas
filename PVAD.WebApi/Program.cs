@@ -525,6 +525,7 @@ builder.Services.AddScoped<PvadPaidCheckoutReadinessGate>();
 builder.Services.AddSingleton<PVAD.WebApi.Application.Retention.PvadRetentionPolicyCatalog>();
 builder.Services.AddScoped<PVAD.WebApi.Application.Retention.PvadRetentionLegalHoldService>();
 builder.Services.AddScoped<PVAD.WebApi.Application.Retention.PvadRetentionGovernanceService>();
+builder.Services.AddScoped<PVAD.WebApi.Application.Retention.PvadErasurePreparationService>();
 builder.Services.AddSingleton<PVAD.WebApi.Application.Retention.PvadRetentionStartupGate>();
 builder.Services.AddHostedService(services =>
     services.GetRequiredService<PVAD.WebApi.Application.Retention.PvadRetentionStartupGate>());

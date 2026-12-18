@@ -448,7 +448,7 @@ const editorDocs = [
     title: 'PDF Viewer',
     status: 'Preview',
     purpose:
-      'The PDF Viewer supports browser-side review workflows for generated or imported PDFs, including forms, annotations, signature validation, timestamps, certificate trust, and explicit revocation results.',
+      'The PDF Viewer supports browser-side review workflows for generated or imported PDFs, including forms, annotations, signature validation, timestamps, certificate trust, and explicit revocation results. Server-saved annotations belong to the signed-in organization. When upgrading older installations, export existing annotation sidecars whose ownership is verified, then open the PDF, import the sidecar JSON and save it in the correct organization. Unassigned legacy server files require operator-assisted recovery.',
     whenToUse: [
       'You need to review generated PDF output before release.',
       'You want to inspect forms and annotations in a browser workflow.',
@@ -799,7 +799,7 @@ isEditable             false for preserved unknown XML`,
 GET  /api/pvad/v1/pdf/e-invoices/validations/{id}
 GET  /api/pvad/v1/pdf/e-invoices/validations/export
 POST /api/pvad/v1/pdf/e-invoices/validations/{id}/revalidate`,
-        note: 'Each record is append-only and carries the tenant, actor, document checksum, container checksum, standard, version, profile, the three states, the validator artifact-set identifier and hash, the diagnostics as reported, and both timestamps. The database rejects an UPDATE outright and permits a DELETE only through the bounded retention path. Revalidation runs the currently configured artifact set over the same document bytes, proven identical by checksum, and stores the new verdict beside the old one so both remain provable.',
+        note: 'Each record is append-only and carries the tenant, actor, document checksum, container checksum, standard, version, profile, the three states, the validator artifact-set identifier and hash, the diagnostics as reported, and both timestamps. The database rejects an UPDATE outright and permits a DELETE only through the bounded retention path. Revalidation runs the currently configured artifact set over the same document bytes, proven identical by checksum, and stores the new verdict beside the old one so both remain provable. The evidence retention period has a separate configurable 3650-day default; active Legal Holds and later revalidation references preserve records from expiration cleanup. Production retention periods require approval.',
       },
       {
         title: 'Known limits',

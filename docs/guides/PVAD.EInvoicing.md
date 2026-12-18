@@ -250,6 +250,13 @@ path. `revalidate` runs the currently configured artifact set over the same docu
 identical by checksum — and stores the new verdict **beside** the old one, so both remain provable.
 `export` returns the retained evidence as one machine-readable JSON document.
 
+The configured evidence retention period is separate from temporary document-job
+content retention. Its current default is 3650 days. The bounded cleanup preserves
+records referenced by later revalidations and records covered by an active global or
+organization-specific Legal Hold for background document jobs. A hold preserves the
+record; ordinary history still returns records within their configured retention window.
+Production retention periods require explicit approval.
+
 ### What each validation layer proves
 
 Five different things are called "validation" around an invoice, and they are not interchangeable.

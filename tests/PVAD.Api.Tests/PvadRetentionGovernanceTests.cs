@@ -8,6 +8,8 @@ using PVAD.Infrastructure.Persistence;
 using PVAD.WebApi.Application.Retention;
 using PVAD.WebApi.Services.Jobs;
 using PVAD.WebApi.Services.Mail;
+using PVAD.WebApi.Services.Pdf;
+using PVAD.Domain.Entities;
 
 namespace PVAD.Api.Tests;
 
@@ -42,7 +44,46 @@ public sealed class PvadRetentionGovernanceTests
 
     private static PvadRetentionGovernanceService CreateService(PvadDbContext db, IConfiguration configuration) =>
         new(db, new PvadRetentionPolicyCatalog(), new PvadRetentionLegalHoldService(db),
-            Options.Create(new PvadJobOptions()), Options.Create(new PvadMailOptions()), configuration);
+            Options.Create(new PvadJobOptions()), Options.Create(new PvadMailOptions()), configuration,
+            Options.Create(new PvadEInvoiceEvidenceOptions()));
+
+    [Fact]
+    public async Task Dry_run_counts_job_content_metadata_and_uncited_invoice_evidence_without_deleting()
+    {
+        using var db = CreateDatabase();
+        var now = DateTimeOffset.UtcNow;
+        var heldOrganization = Guid.NewGuid();
+        var freeOrganization = Guid.NewGuid();
+        db.BackgroundJobs.AddRange(
+            new PvadBackgroundJob { OrganizationId = heldOrganization, Type = "test", PayloadJson = "{}", Status = PvadBackgroundJobStatus.Completed, ExpiresAt = now.AddDays(-1) },
+            new PvadBackgroundJob { OrganizationId = freeOrganization, Type = "test", PayloadJson = "{}", Status = PvadBackgroundJobStatus.Expired, ContentPurgedAt = now.AddDays(-2), MetadataExpiresAt = now.AddDays(-1) });
+        var cited = Evidence(freeOrganization);
+        var later = Evidence(freeOrganization);
+        later.RevalidatesRecordId = cited.Id;
+        later.RetainUntil = now.AddDays(1);
+        db.EInvoiceValidationRecords.AddRange(Evidence(heldOrganization), Evidence(freeOrganization), cited, later);
+        db.RetentionLegalHolds.Add(new RetentionLegalHold { Category = "background-document-jobs", OrganizationId = heldOrganization, Reason = "Synthetic hold." });
+        db.AccountClosureRequests.Add(new AccountClosureRequest { TargetId = Guid.NewGuid(), RequestedByUserId = Guid.NewGuid(), ScheduledPurgeAt = now.AddDays(-1) });
+        await db.SaveChangesAsync();
+
+        var service = CreateService(db, new ConfigurationBuilder().Build());
+        var response = await service.DryRunAsync(CancellationToken.None);
+        var jobs = Assert.Single(response.Decisions, value => value.Category == "background-document-jobs");
+        Assert.Equal(4L, jobs.CandidateCount);
+        Assert.Equal(2L, jobs.HeldCount);
+        Assert.Equal(2L, jobs.ActionableCount);
+        Assert.Equal(0L, Assert.Single(response.Decisions, value => value.Category == "account-closure").ActionableCount);
+        Assert.False(response.Executed);
+        Assert.Equal(4, await db.EInvoiceValidationRecords.CountAsync());
+        Assert.Equal(2, await db.BackgroundJobs.CountAsync());
+
+        EInvoiceValidationRecord Evidence(Guid organizationId) => new()
+        {
+            OrganizationId = organizationId, Operation = "validate", DocumentSha256 = new string('a', 64),
+            Standard = "FacturX", StandardVersion = "1", Profile = "BASIC", ConformanceStatus = "notEvaluated",
+            DiagnosticsJson = "[]", RetainUntil = now.AddDays(-1)
+        };
+    }
 
     [Fact]
     public async Task Current_catalog_blocks_production_but_remains_testable_outside_production()

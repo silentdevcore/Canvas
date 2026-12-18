@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "05924e2604466b858a610bcc4afdca27c1f56a2a99eb62492ed261ad4c94c97b",
+  "sourceDigest": "f96303a35a3e7961e28bf973cf9dae26cb6876bb2d103a0e045b636964f02c91",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -398,7 +398,7 @@
     },
     {
       "path": "docs/guides/PVAD.EInvoicing.md",
-      "sha256": "746abf2c8056288e238637b532632558c0c20154362d907a4fdf1d2cd2d3e0cc"
+      "sha256": "ebfe738198ca59b75171b4a8b2636c39f8838acdd969ab77405a982b6cb981e4"
     },
     {
       "path": "docs/guides/PVAD.Native-Library-Activation.md",
@@ -1074,7 +1074,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "c10c7bc529a7bd0a85e2d367fc68a14164b2d4c0a5a1736a3eaafa0aee672982"
+      "sha256": "b298fdd27c9b1274d9b2d00ca747bc7057be7c9443c2eb22651b685907cccf2c"
     },
     {
       "path": "websites/shared/demoRoutes.js",

@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -14,7 +13,6 @@ public sealed class PdfViewerAnnotationStore
         WriteIndented = true,
     };
 
-    private readonly ConcurrentDictionary<string, StoredPdfViewerAnnotations> _items = new(StringComparer.OrdinalIgnoreCase);
     private readonly string _storageRoot;
 
     public PdfViewerAnnotationStore(IConfiguration configuration, IWebHostEnvironment environment)
@@ -29,6 +27,7 @@ public sealed class PdfViewerAnnotationStore
     }
 
     public StoredPdfViewerAnnotations Save(
+        Guid organizationId,
         string documentId,
         int version,
         string? sourceName,
@@ -36,7 +35,8 @@ public sealed class PdfViewerAnnotationStore
         JsonElement annotations)
     {
         var stored = new StoredPdfViewerAnnotations(
-            documentId,
+            organizationId,
+            documentId.Trim(),
             version,
             sourceName,
             exportedAt,
@@ -44,27 +44,24 @@ public sealed class PdfViewerAnnotationStore
             annotations.Clone());
 
         WriteToDisk(stored);
-        _items[documentId] = stored;
         return stored;
     }
 
-    public bool TryGet(string documentId, out StoredPdfViewerAnnotations annotations)
+    public bool TryGet(Guid organizationId, string documentId, out StoredPdfViewerAnnotations annotations)
     {
-        if (_items.TryGetValue(documentId, out annotations!))
-            return true;
-
-        var path = GetPath(documentId);
+        annotations = null!;
+        var path = GetPath(organizationId, documentId);
         if (!File.Exists(path))
             return false;
 
         try
         {
             var stored = JsonSerializer.Deserialize<StoredPdfViewerAnnotations>(File.ReadAllText(path), JsonOptions);
-            if (stored is null)
+            if (stored is null || stored.OrganizationId != organizationId ||
+                !string.Equals(stored.DocumentId, documentId.Trim(), StringComparison.Ordinal))
                 return false;
 
             annotations = stored;
-            _items[stored.DocumentId] = stored;
             return true;
         }
         catch (JsonException)
@@ -77,12 +74,11 @@ public sealed class PdfViewerAnnotationStore
         }
     }
 
-    public bool Delete(string documentId)
+    public bool Delete(Guid organizationId, string documentId)
     {
-        var removed = _items.TryRemove(documentId, out _);
-        var path = GetPath(documentId);
+        var path = GetPath(organizationId, documentId);
         if (!File.Exists(path))
-            return removed;
+            return false;
 
         File.Delete(path);
         return true;
@@ -90,13 +86,28 @@ public sealed class PdfViewerAnnotationStore
 
     private void WriteToDisk(StoredPdfViewerAnnotations stored)
     {
-        var path = GetPath(stored.DocumentId);
-        var tempPath = Path.Combine(_storageRoot, $"{Path.GetFileNameWithoutExtension(path)}.{Guid.NewGuid():N}.tmp");
-        File.WriteAllText(tempPath, JsonSerializer.Serialize(stored, JsonOptions));
-        File.Move(tempPath, path, overwrite: true);
+        var path = GetPath(stored.OrganizationId, stored.DocumentId);
+        var directory = Path.GetDirectoryName(path)!;
+        Directory.CreateDirectory(directory);
+        var tempPath = Path.Combine(directory, $"{Path.GetFileNameWithoutExtension(path)}.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            File.WriteAllText(tempPath, JsonSerializer.Serialize(stored, JsonOptions));
+            File.Move(tempPath, path, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(tempPath);
+        }
     }
 
-    private string GetPath(string documentId) => Path.Combine(_storageRoot, $"{HashDocumentId(documentId)}.json");
+    private string GetPath(Guid organizationId, string documentId)
+    {
+        if (organizationId == Guid.Empty)
+            throw new ArgumentException("An organization is required.", nameof(organizationId));
+
+        return Path.Combine(_storageRoot, organizationId.ToString("N"), $"{HashDocumentId(documentId)}.json");
+    }
 
     private static string ResolveStorageRoot(IConfiguration configuration, IWebHostEnvironment environment)
     {
@@ -117,6 +128,7 @@ public sealed class PdfViewerAnnotationStore
 }
 
 public sealed record StoredPdfViewerAnnotations(
+    Guid OrganizationId,
     string DocumentId,
     int Version,
     string? SourceName,

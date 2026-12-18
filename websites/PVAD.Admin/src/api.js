@@ -91,6 +91,18 @@ export async function runAdminRetentionDryRun() {
   return adminMutation(`${adminRetentionBase}/dry-run`, 'POST');
 }
 
+export async function getAdminDueClosures(skip = 0, limit = 50) {
+  return request(`${adminRetentionBase}/closures?${new URLSearchParams({ skip: String(skip), limit: String(limit) })}`);
+}
+
+export async function getAdminClosureErasurePlan(requestId) {
+  return request(`${adminRetentionBase}/closures/${encodeURIComponent(requestId)}/plan`);
+}
+
+export async function getAdminDocumentErasurePlan(documentId) {
+  return request(`${adminRetentionBase}/documents/${encodeURIComponent(documentId)}/plan`);
+}
+
 export async function getAdminRetentionLegalHolds(includeReleased = false) {
   return request(`${adminRetentionBase}/legal-holds?includeReleased=${includeReleased}`);
 }

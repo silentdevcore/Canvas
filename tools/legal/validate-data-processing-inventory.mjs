@@ -23,6 +23,7 @@ for (const provider of inventory.providers ?? []) {
 
 const activityIds = new Set();
 const inventoriedEntities = new Set();
+const inventoriedFrameworkTables = new Set();
 for (const activity of inventory.activities ?? []) {
   if (activityIds.has(activity.id)) errors.push(`Duplicate activity id: ${activity.id}`);
   activityIds.add(activity.id);
@@ -36,6 +37,10 @@ for (const activity of inventory.activities ?? []) {
     if (inventoriedEntities.has(entity)) errors.push(`Persistence entity is assigned more than once: ${entity}`);
     inventoriedEntities.add(entity);
   }
+  for (const table of activity.frameworkTables ?? []) {
+    if (inventoriedFrameworkTables.has(table)) errors.push(`Framework table is assigned more than once: ${table}`);
+    inventoriedFrameworkTables.add(table);
+  }
   if (!activity.retention?.rule || typeof activity.retention.legalApprovalRequired !== 'boolean' ||
       !['approved', 'pending-legal'].includes(activity.retention.approvalStatus))
     errors.push(`Activity ${activity.id} lacks a retention decision.`);
@@ -46,6 +51,14 @@ for (const activity of inventory.activities ?? []) {
 }
 
 const dbContext = readFileSync(join(root, 'src/Infrastructure/PVAD.Infrastructure.Persistence/PvadDbContext.cs'), 'utf8');
+const frameworkTables = new Set([...dbContext.matchAll(/\.ToTable\("([a-z_]+)",\s*DatabaseSchemas\.Identity\)/g)]
+  .map(match => `identity.${match[1]}`));
+for (const table of frameworkTables) {
+  if (!inventoriedFrameworkTables.has(table)) errors.push(`Identity or OAuth framework table is missing from the processing inventory: ${table}`);
+}
+for (const table of inventoriedFrameworkTables) {
+  if (!frameworkTables.has(table)) errors.push(`Inventoried framework table is not configured by PvadDbContext: ${table}`);
+}
 const persistedEntities = [...dbContext.matchAll(/DbSet<([A-Za-z0-9_]+)>/g)].map(match => match[1]);
 for (const entity of persistedEntities) {
   if (!inventoriedEntities.has(entity)) errors.push(`Persisted entity is missing from the processing inventory: ${entity}`);
@@ -66,4 +79,4 @@ if (errors.length) {
 }
 
 const unresolved = inventory.activities.filter(activity => activity.retention.approvalStatus !== 'approved').length;
-console.log(`Validated ${inventory.activities.length} processing activities, ${persistedEntities.length} persisted entities, and ${inventory.providers.length} providers; ${unresolved} retention decisions require legal approval.`);
+console.log(`Validated ${inventory.activities.length} processing activities, ${persistedEntities.length} persisted entities, and ${inventory.providers.length} providers; ${frameworkTables.size} additional Identity/OAuth tables covered; ${unresolved} retention decisions require legal approval.`);

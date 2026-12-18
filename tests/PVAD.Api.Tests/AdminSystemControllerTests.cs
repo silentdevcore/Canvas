@@ -45,6 +45,8 @@ public sealed class AdminSystemControllerTests
         Assert.Equal(
             HttpStatusCode.Unauthorized,
             (await client.GetAsync("/api/pvad/v1/admin/system/retention")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized,
+            (await client.GetAsync("/api/pvad/v1/admin/system/retention/closures")).StatusCode);
         Assert.Equal(
             HttpStatusCode.Unauthorized,
             (await client.GetAsync("/api/pvad/v1/admin/system/dependency-compliance")).StatusCode);
@@ -97,6 +99,10 @@ public sealed class AdminSystemControllerTests
         Assert.Equal(
             HttpStatusCode.Forbidden,
             (await organizationClient.GetAsync("/api/pvad/v1/admin/system/retention")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden,
+            (await organizationClient.GetAsync("/api/pvad/v1/admin/system/retention/closures")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden,
+            (await organizationClient.GetAsync($"/api/pvad/v1/admin/system/retention/documents/{Guid.NewGuid()}/plan")).StatusCode);
         Assert.Equal(
             HttpStatusCode.Forbidden,
             (await organizationClient.GetAsync(
@@ -160,6 +166,13 @@ public sealed class AdminSystemControllerTests
         Assert.False(retention.GetProperty("productionReady").GetBoolean());
         Assert.Equal(12, retention.GetProperty("pendingApprovalCount").GetInt32());
         Assert.Equal(13, retention.GetProperty("policies").GetArrayLength());
+        using var closures = await systemClient.GetAsync("/api/pvad/v1/admin/system/retention/closures");
+        Assert.Equal(HttpStatusCode.OK, closures.StatusCode);
+        Assert.Contains("no-store", closures.Headers.CacheControl?.ToString());
+        Assert.Equal(HttpStatusCode.NotFound,
+            (await systemClient.GetAsync($"/api/pvad/v1/admin/system/retention/closures/{Guid.NewGuid()}/plan")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest,
+            (await systemClient.GetAsync("/api/pvad/v1/admin/system/retention/closures?limit=201")).StatusCode);
 
         using var dryRunResponse = await SendMutationAsync(
             systemClient,

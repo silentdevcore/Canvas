@@ -38,6 +38,9 @@ import {
   getAdminDependencyCompliance,
   getAdminRetentionStatus,
   runAdminRetentionDryRun,
+  getAdminDueClosures,
+  getAdminClosureErasurePlan,
+  getAdminDocumentErasurePlan,
   getAdminRetentionLegalHolds,
   createAdminRetentionLegalHold,
   releaseAdminRetentionLegalHold,
@@ -210,7 +213,7 @@ const state = {
   },
   retention: {
     data: null, dryRun: null, holds: [], loading: false, loaded: false,
-    running: false, saving: false, error: null, notice: null,
+    running: false, saving: false, error: null, notice: null, preparation: null,
   },
   legal: {
     documents: [],
@@ -779,6 +782,7 @@ function retentionGovernanceSection() {
       <div class="admin-form-actions"><button class="pvad-button pvad-button--primary" id="retention-dry-run" type="button" ${retention.running ? 'disabled' : ''}>${retention.running ? 'Evaluating...' : 'Run safe dry run'}</button></div>
     </section>
     ${retention.dryRun ? `<section class="admin-section"><div class="admin-section-heading"><h2>Dry-run decisions</h2><p>Evaluated ${escapeHtml(new Date(retention.dryRun.evaluatedAt).toLocaleString())}. No records were changed.</p></div><div class="admin-status-list">${decisions}</div></section>` : ''}
+    ${erasurePreparationSection()}
     <section class="admin-detail-grid">
       <article class="admin-section">
         <div class="admin-section-heading"><h2>Active legal holds</h2><p>Holds override cleanup for a complete category or one organization.</p></div>
@@ -795,6 +799,42 @@ function retentionGovernanceSection() {
       </article>
     </section>
   `;
+}
+
+function erasurePreparationSection() {
+  if (!state.retention.preparation || state.retention.preparation.owner !== state.user?.id) {
+    state.retention.preparation = { owner: state.user?.id, closures: null, skip: 0, plan: null, loading: false, error: null };
+  }
+  const preparation = state.retention.preparation;
+  const plan = preparation.plan;
+  const disabled = preparation.loading ? 'disabled' : '';
+  const closures = preparation.closures;
+  return `<section class="admin-section">
+    <div class="admin-section-heading"><h2>Erasure preparation</h2><p>Inspect due closures and document dependencies. Plans are read-only and require separate approval and execution.</p></div>
+    ${preparation.error ? `<p role="alert">${escapeHtml(displaySystemMessage(preparation.error))}</p>` : ''}
+    <div class="admin-form-actions">
+      <button class="pvad-button pvad-button--secondary" id="erasure-load-closures" type="button" ${disabled}>${preparation.loading ? 'Loading...' : 'Review due closures'}</button>
+      ${closures !== null && preparation.skip > 0 ? `<button class="pvad-button pvad-button--secondary" id="erasure-previous" type="button" ${disabled}>Previous</button>` : ''}
+      ${closures?.length === 50 ? `<button class="pvad-button pvad-button--secondary" id="erasure-next" type="button" ${disabled}>Next</button>` : ''}
+    </div>
+    ${closures !== null ? `<div class="admin-status-list">${closures.map(item => `<div><strong>${escapeHtml(String(item.targetType === 0 ? 'Account' : item.targetType === 1 ? 'Organization' : item.targetType))}</strong><p>${escapeHtml(item.requestId)} · ${escapeHtml(new Date(item.scheduledPurgeAt).toLocaleString())}</p><button class="pvad-button pvad-button--secondary erasure-closure-plan" data-request-id="${escapeHtml(item.requestId)}" type="button" ${disabled}>Inspect plan</button></div>`).join('') || '<p>No due closures on this page.</p>'}</div>` : ''}
+    <form class="admin-inline-form" id="erasure-document-form">
+      <label class="admin-field">Designer document ID<input name="documentId" required pattern="[0-9a-fA-F\\-]{36}" placeholder="Document UUID" ${disabled}></label>
+      <button class="pvad-button pvad-button--secondary" type="submit" ${disabled}>Inspect document</button>
+    </form>
+    ${plan ? `<div class="admin-status-list"><div>
+      <strong>${escapeHtml(plan.requestId ? 'Closure plan' : 'Document plan')}</strong>
+      <span class="admin-status admin-status--planned">Review only</span>
+      <p>${escapeHtml(plan.requestId || plan.documentId)}</p>
+      <p>${plan.requestId ? (plan.due ? 'Closure is due.' : 'Closure is not due.') : `${plan.archived ? 'Archived' : 'Active'} document · ${plan.hasPublishedVersion ? 'Published version linked' : 'No published version'}`}</p>
+      ${plan.requestId ? `<p>${escapeHtml(String(plan.relatedOrganizationCount))} related organizations · ${escapeHtml(String(plan.inspectedReferenceCount))} foreign-key relationships checked</p>` : `<p>${escapeHtml(String(plan.templateVersionCount))} template versions · ${escapeHtml(String(plan.codeWorkspaceCount))} code workspaces · ${escapeHtml(String(plan.codeWorkspaceVersionCount))} code versions</p>`}
+      <p><strong>Blockers</strong> ${escapeHtml(plan.blockers.map(value => value.replaceAll('-', ' ')).join(', '))}</p>
+      <p><strong>Active hold categories</strong> ${escapeHtml(plan.holdCategories.join(', ') || 'None identified')}</p>
+      <p><strong>Pending policy approvals</strong> ${escapeHtml(String(plan.pendingPolicies.length))}</p>
+      <div class="admin-table-scroll"><table class="admin-table"><thead><tr><th>Related table</th><th>Field</th><th>Delete behavior</th><th>References</th></tr></thead><tbody>${plan.references.map(value => `<tr><td>${escapeHtml(value.table)}</td><td>${escapeHtml(value.property)}</td><td>${escapeHtml(value.deleteBehavior)}</td><td>${escapeHtml(String(value.count))}</td></tr>`).join('') || '<tr><td colspan="4">No direct references found</td></tr>'}</tbody></table></div>
+      ${plan.logicalReferences?.length ? `<p><strong>Logical references</strong> ${escapeHtml(plan.logicalReferences.map(value => `${value.kind}: ${value.count}`).join(', '))}</p>` : ''}
+    </div></div>` : ''}
+  </section>`;
 }
 
 function systemStatusPage() {
@@ -906,6 +946,16 @@ function bindSystemStatusEvents() {
   document.querySelector('#system-health-retry')?.addEventListener('click', () => loadSystemHealth());
   document.querySelector('#retention-retry')?.addEventListener('click', () => loadRetentionGovernance());
   document.querySelector('#retention-dry-run')?.addEventListener('click', () => runRetentionDryRun());
+  document.querySelector('#erasure-load-closures')?.addEventListener('click', () => loadErasureClosures(0));
+  document.querySelector('#erasure-previous')?.addEventListener('click', () => loadErasureClosures(Math.max(0, state.retention.preparation.skip - 50)));
+  document.querySelector('#erasure-next')?.addEventListener('click', () => loadErasureClosures(state.retention.preparation.skip + 50));
+  document.querySelectorAll('.erasure-closure-plan').forEach(button => button.addEventListener('click',
+    () => loadErasurePlan(() => getAdminClosureErasurePlan(button.dataset.requestId))));
+  document.querySelector('#erasure-document-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const id = String(new FormData(event.currentTarget).get('documentId') || '').trim();
+    loadErasurePlan(() => getAdminDocumentErasurePlan(id));
+  });
   document.querySelector('#retention-hold-form')?.addEventListener('submit', createRetentionHold);
   document.querySelectorAll('.retention-release-form').forEach((form) =>
     form.addEventListener('submit', releaseRetentionHold));
@@ -980,6 +1030,41 @@ async function runRetentionDryRun() {
     state.retention.error = error.message;
   } finally {
     state.retention.running = false;
+    render();
+  }
+}
+
+async function loadErasureClosures(skip) {
+  const preparation = state.retention.preparation;
+  if (preparation.loading) return;
+  preparation.loading = true;
+  preparation.error = null;
+  preparation.plan = null;
+  render();
+  try {
+    preparation.closures = await getAdminDueClosures(skip);
+    preparation.skip = skip;
+  } catch (error) {
+    preparation.error = error.message;
+  } finally {
+    preparation.loading = false;
+    render();
+  }
+}
+
+async function loadErasurePlan(getPlan) {
+  const preparation = state.retention.preparation;
+  if (preparation.loading) return;
+  preparation.loading = true;
+  preparation.plan = null;
+  preparation.error = null;
+  render();
+  try {
+    preparation.plan = await getPlan();
+  } catch (error) {
+    preparation.error = error.message;
+  } finally {
+    preparation.loading = false;
     render();
   }
 }
@@ -3253,6 +3338,7 @@ async function handleLogout(event) {
     migrationApprovals.clear();
     resetOverview();
     closeAdminSidebar();
+    state.retention.preparation = null;
     state.user = null;
     navigate('/login', true);
   }
@@ -3515,6 +3601,7 @@ window.addEventListener('pvad:session-expired', () => {
   migrationApprovals.clear();
   resetOverview();
   closeAdminSidebar();
+  state.retention.preparation = null;
   state.user = null;
   state.notice = 'Your secure session expired or was revoked. Sign in again.';
   navigate('/login', true);

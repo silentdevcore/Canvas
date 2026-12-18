@@ -1,0 +1,8 @@
+{
+  "id": "retention-erasure-preparation",
+  "impact": "minor",
+  "components": ["admin", "api", "account"],
+  "category": "added",
+  "summary": "System administrators can review due closures, document dependencies and Legal Holds before erasure. Personal closure requests remain accessible after switching organizations.",
+  "breaking": false
+}

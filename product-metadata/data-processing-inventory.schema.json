@@ -29,6 +29,7 @@
           "dataCategories": { "$ref": "#/$defs/stringList" },
           "systems": { "$ref": "#/$defs/stringList" },
           "entities": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+          "frameworkTables": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$" } },
           "providerIds": { "$ref": "#/$defs/stringList" },
           "region": { "type": "string", "minLength": 3 },
           "transfer": { "type": "string", "minLength": 3 },

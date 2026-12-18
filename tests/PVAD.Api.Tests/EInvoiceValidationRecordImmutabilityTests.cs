@@ -4,6 +4,9 @@ using Npgsql;
 using PVAD.Domain.Entities;
 using PVAD.Infrastructure.Persistence;
 using Testcontainers.PostgreSql;
+using Microsoft.Extensions.Options;
+using PVAD.WebApi.Security;
+using PVAD.WebApi.Services.Pdf;
 
 namespace PVAD.Api.Tests;
 
@@ -13,6 +16,41 @@ namespace PVAD.Api.Tests;
 /// </summary>
 public sealed class EInvoiceValidationRecordImmutabilityTests
 {
+    [PostgreSqlFact]
+    public async Task Retention_worker_skips_held_tenants_before_batch_limit_and_resumes_after_release()
+    {
+        await using var postgres = new PostgreSqlBuilder("postgres:17-alpine").Build();
+        await postgres.StartAsync();
+        var options = new DbContextOptionsBuilder<PvadDbContext>().UseNpgsql(postgres.GetConnectionString()).Options;
+        await using var context = new PvadDbContext(options);
+        await context.Database.MigrateAsync();
+        var first = await SeedTenantAsync(context, "first");
+        var second = await SeedTenantAsync(context, "second");
+        var heldId = await SeedRecordAsync(context, first);
+        var freeId = await SeedRecordAsync(context, second);
+        var hold = new RetentionLegalHold
+        {
+            Category = "background-document-jobs", OrganizationId = first.OrganizationId,
+            CreatedByUserId = first.ActorUserId, Reason = "Synthetic evidence preservation."
+        };
+        context.RetentionLegalHolds.Add(hold);
+        await context.SaveChangesAsync();
+        var service = new PvadEInvoiceValidationEvidenceService(context,
+            new MaintenanceTenantContext(), Options.Create(new PvadEInvoiceEvidenceOptions { CleanupBatchSize = 1 }));
+
+        Assert.Equal(1, await service.PurgeExpiredAsync());
+        Assert.Equal(heldId, (await context.EInvoiceValidationRecords.AsNoTracking().SingleAsync()).Id);
+        Assert.False(await context.EInvoiceValidationRecords.AsNoTracking().AnyAsync(value => value.Id == freeId));
+        Assert.Equal(0, await service.PurgeExpiredAsync());
+
+        hold.ReleasedAt = DateTimeOffset.UtcNow;
+        hold.ReleasedByUserId = first.ActorUserId;
+        hold.ReleaseReason = "Synthetic hold released.";
+        await context.SaveChangesAsync();
+        Assert.Equal(1, await service.PurgeExpiredAsync());
+        Assert.Empty(await context.EInvoiceValidationRecords.AsNoTracking().ToArrayAsync());
+    }
+
     [PostgreSqlFact]
     public async Task PostgreSql_rejects_updates_and_unguarded_deletes_but_allows_retention_purge()
     {
@@ -177,22 +215,29 @@ public sealed class EInvoiceValidationRecordImmutabilityTests
         return record.Id;
     }
 
-    private static async Task<(Guid OrganizationId, Guid ActorUserId)> SeedTenantAsync(PvadDbContext dbContext)
+    private static async Task<(Guid OrganizationId, Guid ActorUserId)> SeedTenantAsync(PvadDbContext dbContext, string suffix = "default")
     {
-        var organization = new Organization { Name = "Evidence Tenant", Slug = "evidence-tenant" };
+        var organization = new Organization { Name = "Evidence Tenant", Slug = "evidence-tenant-" + suffix };
+        var email = $"evidence-{suffix}@example.test";
         var user = new PVAD.Infrastructure.Persistence.Identity.PvadIdentityUser
         {
             Id = Guid.NewGuid(),
             DisplayName = "Evidence Actor",
-            UserName = "evidence@example.test",
-            NormalizedUserName = "EVIDENCE@EXAMPLE.TEST",
-            Email = "evidence@example.test",
-            NormalizedEmail = "EVIDENCE@EXAMPLE.TEST",
+            UserName = email,
+            NormalizedUserName = email.ToUpperInvariant(),
+            Email = email,
+            NormalizedEmail = email.ToUpperInvariant(),
             SecurityStamp = Guid.NewGuid().ToString("N"),
         };
         dbContext.Organizations.Add(organization);
         dbContext.Users.Add(user);
         await dbContext.SaveChangesAsync();
         return (organization.Id, user.Id);
+    }
+
+    private sealed class MaintenanceTenantContext : IPvadTenantContext
+    {
+        public Guid? UserId => null;
+        public Guid? OrganizationId => null;
     }
 }

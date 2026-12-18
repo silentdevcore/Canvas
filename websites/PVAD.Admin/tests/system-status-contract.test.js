@@ -38,6 +38,18 @@ test('System status includes explicit loading, failure, stale, and refresh state
   assert.match(source, /id="retention-retry"/);
 });
 
+test('Erasure preparation exposes read-only closure and document plans with explicit blockers', () => {
+  assert.match(apiSource, /adminRetentionBase}\/closures\?/);
+  assert.match(apiSource, /adminRetentionBase}\/closures\/\$\{encodeURIComponent\(requestId\)\}\/plan/);
+  assert.match(apiSource, /adminRetentionBase}\/documents\/\$\{encodeURIComponent\(documentId\)\}\/plan/);
+  assert.match(source, /Erasure preparation/);
+  assert.match(source, /Review due closures/);
+  assert.match(source, /Inspect document/);
+  assert.match(source, /plan\.blockers/);
+  assert.match(source, /plan\.holdCategories/);
+  assert.doesNotMatch(apiSource, /adminMutation\(.*(?:closures|documents).*\/plan/);
+});
+
 test('Dependency compliance has a separate protected Governance workspace', () => {
   assert.match(source, /path: '\/dependency-compliance'.*group: 'Governance'.*systemOnly: true/);
   assert.match(source, /if \(location\.pathname === '\/dependency-compliance'\)/);

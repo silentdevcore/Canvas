@@ -52,13 +52,8 @@ public sealed class PvadJobRetentionService(
             return 0;
         }
         var heldOrganizationIds = holdScope.OrganizationIds.ToArray();
-        var jobs = await dbContext.BackgroundJobs
-            .Where(value =>
-                value.ExpiresAt <= now &&
-                !heldOrganizationIds.Contains(value.OrganizationId) &&
-                (value.Status == PvadBackgroundJobStatus.Completed ||
-                 value.Status == PvadBackgroundJobStatus.Cancelled ||
-                 value.Status == PvadBackgroundJobStatus.DeadLetter))
+        var jobs = await ExpiredContent(dbContext, now)
+            .Where(value => !heldOrganizationIds.Contains(value.OrganizationId))
             .OrderBy(value => value.ExpiresAt)
             .Take(settings.CleanupBatchSize)
             .ToArrayAsync(cancellationToken);
@@ -66,11 +61,8 @@ public sealed class PvadJobRetentionService(
         foreach (var job in jobs)
             await PurgeContentAsync(job, now, downloaded: false, cancellationToken);
 
-        var expiredMetadata = await dbContext.BackgroundJobs
-            .Where(value =>
-                value.MetadataExpiresAt <= now &&
-                value.ContentPurgedAt != null &&
-                !heldOrganizationIds.Contains(value.OrganizationId))
+        var expiredMetadata = await ExpiredMetadata(dbContext, now)
+            .Where(value => !heldOrganizationIds.Contains(value.OrganizationId))
             .OrderBy(value => value.MetadataExpiresAt)
             .Take(settings.CleanupBatchSize)
             .ToArrayAsync(cancellationToken);
@@ -84,6 +76,15 @@ public sealed class PvadJobRetentionService(
         PvadTelemetry.RecordJobRetention("storage_missing", missing);
         return jobs.Length;
     }
+
+    internal static IQueryable<PvadBackgroundJob> ExpiredContent(PvadDbContext database, DateTimeOffset now) =>
+        database.BackgroundJobs.Where(value => value.ExpiresAt <= now &&
+            (value.Status == PvadBackgroundJobStatus.Completed ||
+             value.Status == PvadBackgroundJobStatus.Cancelled ||
+             value.Status == PvadBackgroundJobStatus.DeadLetter));
+
+    internal static IQueryable<PvadBackgroundJob> ExpiredMetadata(PvadDbContext database, DateTimeOffset now) =>
+        database.BackgroundJobs.Where(value => value.MetadataExpiresAt <= now && value.ContentPurgedAt != null);
 
     private async Task PurgeContentAsync(
         PvadBackgroundJob job,

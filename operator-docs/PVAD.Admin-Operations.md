@@ -106,9 +106,21 @@ This guide prepares a separately protected operator documentation deployment. It
   separate from normal server startup and does not start a listener.
 - Use `POST /api/pvad/v1/admin/system/retention/dry-run` to inspect candidates and Legal Hold
   effects. A dry run never changes records and Admin intentionally exposes no cleanup execution endpoint.
+  The background-document category counts currently eligible job content, terminal metadata and
+  uncited e-invoice evidence cleanup phases, including held candidates. A job can count in more
+  than one phase. Pending account closures remain non-actionable until final erasure is implemented.
+- In System status, the Erasure preparation section lists due closures and inspects a closure or
+  a Designer document by ID. The corresponding protected GET routes are
+  `/api/pvad/v1/admin/system/retention/closures?skip=0&limit=50`,
+  `/api/pvad/v1/admin/system/retention/closures/{requestId}/plan` and
+  `/api/pvad/v1/admin/system/retention/documents/{documentId}/plan`.
+  The plans show current direct foreign-key references, relevant hold categories, unresolved approval
+  decisions and document graph dependencies. Counts describe references and may overlap by row.
+  Logical and external-storage references still require separate verification. Plans are read-only,
+  non-executable observations; do not use them as authorization for destructive SQL or file removal.
 - Create a global or organization-scoped Legal Hold only for an authorized preservation requirement.
   Record the authority in the reason, verify the audit event, and require a separate documented reason
-  before release. Active holds override background-job and transactional-mail cleanup.
+  before release. Active holds override background-job, e-invoice evidence and transactional-mail cleanup.
 - Use deployment-owned values based on `deploy/observability/onprem.env.example`; size resource
   limits and storage from measured load.
 - Keep Prometheus, Alertmanager, Loki, Tempo, and Grafana data on durable named volumes or explicit

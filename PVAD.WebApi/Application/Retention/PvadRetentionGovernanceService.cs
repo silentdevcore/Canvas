@@ -5,6 +5,7 @@ using PVAD.Infrastructure.Persistence;
 using PVAD.Infrastructure.Persistence.Configuration;
 using PVAD.WebApi.Services.Jobs;
 using PVAD.WebApi.Services.Mail;
+using PVAD.WebApi.Services.Pdf;
 
 namespace PVAD.WebApi.Application.Retention;
 
@@ -14,7 +15,8 @@ public sealed class PvadRetentionGovernanceService(
     PvadRetentionLegalHoldService legalHolds,
     IOptions<PvadJobOptions> jobOptions,
     IOptions<PvadMailOptions> mailOptions,
-    IConfiguration configuration)
+    IConfiguration configuration,
+    IOptions<PvadEInvoiceEvidenceOptions> invoiceOptions)
 {
     public async Task<PvadRetentionStatusResponse> GetStatusAsync(CancellationToken cancellationToken)
     {
@@ -40,16 +42,19 @@ public sealed class PvadRetentionGovernanceService(
     {
         var now = DateTimeOffset.UtcNow;
         var jobScope = await legalHolds.GetActiveScopeAsync("background-document-jobs", cancellationToken);
-        var jobs = await dbContext.BackgroundJobs.AsNoTracking()
-            .Where(value => value.ExpiresAt <= now &&
-                            (value.Status == PvadBackgroundJobStatus.Completed ||
-                             value.Status == PvadBackgroundJobStatus.Cancelled ||
-                             value.Status == PvadBackgroundJobStatus.DeadLetter))
+        var jobs = await PvadJobRetentionService.ExpiredContent(dbContext, now).AsNoTracking()
             .Select(value => value.OrganizationId)
             .ToArrayAsync(cancellationToken);
+        var metadata = await PvadJobRetentionService.ExpiredMetadata(dbContext, now).AsNoTracking()
+            .Select(value => value.OrganizationId)
+            .ToArrayAsync(cancellationToken);
+        var invoiceCandidates = PvadEInvoiceValidationEvidenceService.ExpiredUncitedEvidence(dbContext, now);
+        var invoiceCount = await invoiceCandidates.LongCountAsync(cancellationToken);
+        var invoiceActionable = await PvadEInvoiceValidationEvidenceService.ExcludeHeldEvidence(dbContext, invoiceCandidates)
+            .LongCountAsync(cancellationToken);
 
         var mailScope = await legalHolds.GetActiveScopeAsync("transactional-mail", cancellationToken);
-        var mail = await EligibleMail(now)
+        var mail = await PvadMailRetentionService.ExpiredMail(dbContext, mailOptions.Value, now).AsNoTracking()
             .Select(value => value.OrganizationId)
             .ToArrayAsync(cancellationToken);
 
@@ -62,9 +67,11 @@ public sealed class PvadRetentionGovernanceService(
         var decisions = catalog.Policies.Select(policy => policy.Id switch
         {
             "background-document-jobs" => Decision(
-                policy, "delete-content", jobs.LongLength,
-                jobs.LongCount(value => jobScope.Holds(value)),
-                "Expired input and result objects; job metadata remains retained."),
+                policy, "delete-expired-content-and-evidence", jobs.LongLength + metadata.LongLength + invoiceCount,
+                jobs.LongCount(value => jobScope.Holds(value)) + metadata.LongCount(value => jobScope.Holds(value)) +
+                Math.Max(0, invoiceCount - invoiceActionable),
+                $"Currently eligible cleanup phases: {jobs.LongLength} job content, {metadata.LongLength} terminal metadata, " +
+                $"{invoiceCount} uncited e-invoice validation records. Counts include held candidates and may overlap by job."),
             "transactional-mail" => Decision(
                 policy, "delete", mail.LongLength,
                 mail.LongCount(value => mailScope.Holds(value)),
@@ -86,19 +93,6 @@ public sealed class PvadRetentionGovernanceService(
         return new PvadRetentionDryRunResponse(now, false, decisions);
     }
 
-    private IQueryable<MailOutboxMessage> EligibleMail(DateTimeOffset now)
-    {
-        var settings = mailOptions.Value;
-        var deliveredCutoff = now.AddDays(-settings.DeliveredRetentionDays);
-        var cancelledCutoff = now.AddDays(-settings.CancelledRetentionDays);
-        var deadLetterCutoff = now.AddDays(-settings.DeadLetterRetentionDays);
-        return dbContext.MailOutboxMessages.AsNoTracking().Where(message =>
-            ((message.Status == MailDeliveryStatus.Delivered ||
-              message.Status == MailDeliveryStatus.Suppressed) && message.UpdatedAt < deliveredCutoff) ||
-            (message.Status == MailDeliveryStatus.Cancelled && message.UpdatedAt < cancelledCutoff) ||
-            (message.Status == MailDeliveryStatus.DeadLetter && message.UpdatedAt < deadLetterCutoff));
-    }
-
     private IReadOnlyList<PvadRetentionConfigurationValue> EffectiveConfiguration(
         string policyId,
         IReadOnlyList<string> keys) => keys.Select(key => new PvadRetentionConfigurationValue(
@@ -106,7 +100,11 @@ public sealed class PvadRetentionGovernanceService(
             policyId switch
             {
                 "background-document-jobs" when key == "Jobs:ResultRetentionDays" => $"{jobOptions.Value.ResultRetentionDays} days",
+                "background-document-jobs" when key == "Jobs:TransientRetentionHours" => $"{jobOptions.Value.TransientRetentionHours} hours",
+                "background-document-jobs" when key == "Jobs:TerminalMetadataRetentionDays" => $"{jobOptions.Value.TerminalMetadataRetentionDays} days",
+                "background-document-jobs" when key == "Jobs:PdfTrustInspectionRetentionHours" => $"{jobOptions.Value.PdfTrustInspectionRetentionHours} hours",
                 "background-document-jobs" when key == "Jobs:CleanupIntervalMinutes" => $"{jobOptions.Value.CleanupIntervalMinutes} minutes",
+                "background-document-jobs" when key == "Pvad:EInvoices:Evidence:RetentionDays" => $"{invoiceOptions.Value.RetentionDays} days",
                 "transactional-mail" when key == "Mail:DeliveredRetentionDays" => $"{mailOptions.Value.DeliveredRetentionDays} days",
                 "transactional-mail" when key == "Mail:CancelledRetentionDays" => $"{mailOptions.Value.CancelledRetentionDays} days",
                 "transactional-mail" when key == "Mail:DeadLetterRetentionDays" => $"{mailOptions.Value.DeadLetterRetentionDays} days",
@@ -131,7 +129,7 @@ public sealed class PvadRetentionGovernanceService(
             action,
             candidates,
             held,
-            candidates is null ? null : Math.Max(0, candidates.Value - held),
+            candidates is null ? null : action == "retain" ? 0 : Math.Max(0, candidates.Value - held),
             policy.ApprovalStatus,
             explanation);
 }

@@ -29,6 +29,7 @@
       "dataCategories": ["name", "email", "locale and country", "password hash", "security state", "session metadata", "hashed action tokens", "API-key metadata"],
       "systems": ["PostgreSQL", "ASP.NET Core Identity", "host-only security cookies"],
       "entities": ["IdentityActionToken", "UserSession", "DesignerAuthorizationCode", "ServiceAccount", "ApiKey", "UserConsentEvent"],
+      "frameworkTables": ["identity.users", "identity.user_claims", "identity.user_logins", "identity.user_tokens", "identity.oauth_applications", "identity.oauth_authorizations", "identity.oauth_scopes", "identity.oauth_tokens"],
       "providerIds": ["postgresql"],
       "region": "PVAD Server deployment region",
       "transfer": "none-by-default",
@@ -49,6 +50,7 @@
       "dataCategories": ["organization identity", "membership status", "role and permission assignments", "administrative timestamps"],
       "systems": ["PostgreSQL", "PVAD Account", "PVAD Admin"],
       "entities": ["Organization", "OrganizationMembership", "OrganizationMembershipRole"],
+      "frameworkTables": ["identity.roles", "identity.role_claims", "identity.user_roles"],
       "providerIds": ["postgresql"],
       "region": "PVAD Server deployment region",
       "transfer": "none-by-default",
@@ -86,19 +88,19 @@
       "role": "processor-for-customer-content",
       "purposes": ["Create and save document templates", "Publish immutable template versions", "Apply feature preferences", "Deliver product notifications"],
       "dataSubjects": ["template authors", "document subjects whose data users place in templates"],
-      "dataCategories": ["template metadata", "design JSON", "customer-entered document content", "feature preferences", "release read state", "notification state"],
-      "systems": ["PostgreSQL", "PVAD Designer"],
+      "dataCategories": ["template metadata", "design JSON", "customer-entered document content", "organization-scoped PDF Viewer annotation content and source names", "feature preferences", "release read state", "notification state"],
+      "systems": ["PostgreSQL", "PVAD Designer", "PVAD PDF Viewer annotation sidecar storage"],
       "entities": ["DesignerTemplate", "DesignerTemplateVersion", "DesignerCodeWorkspace", "DesignerCodeWorkspaceVersion", "DesignerElementFavorite", "DesignerFeaturePreference", "DesignerFeaturePolicy", "DesignerReleaseRead", "DesignerNotification", "DesignerNotificationState"],
-      "providerIds": ["postgresql", "browser-storage"],
+      "providerIds": ["postgresql", "browser-storage", "filesystem-object-storage"],
       "region": "PVAD Server deployment region and the user's browser for disclosed local working state",
       "transfer": "none-by-default",
       "retention": {
         "status": "legal-review-required",
         "approvalStatus": "pending-legal",
-        "rule": "Templates support soft deletion and tenant-state clearing, but archive, purge, and account-closure periods require approval.",
+        "rule": "Templates support soft deletion and tenant-state clearing. PDF Viewer annotation sidecars are scoped to the authenticated organization and support explicit deletion; legacy unassigned sidecars require verified ownership before recovery. Archive, purge, annotation, and account-closure periods require approval.",
         "legalApprovalRequired": true
       },
-      "sources": ["PVAD.WebApi/Controllers/DesignerTemplatesController.cs", "src/Infrastructure/PVAD.Infrastructure.Persistence/PvadDbContext.cs", "product-metadata/browser-storage.json"]
+      "sources": ["PVAD.WebApi/Controllers/DesignerTemplatesController.cs", "PVAD.WebApi/Controllers/PdfViewerAnnotationsController.cs", "PVAD.WebApi/Services/PdfViewerAnnotationStore.cs", "src/Infrastructure/PVAD.Infrastructure.Persistence/PvadDbContext.cs", "product-metadata/browser-storage.json"]
     },
     {
       "id": "synchronous-document-processing",
@@ -135,11 +137,11 @@
       "retention": {
         "status": "enforced",
         "approvalStatus": "pending-legal",
-        "rule": "Transient jobs are the default: input and result content is purged after successful result download or no later than 24 hours after terminal completion. Explicit Retained jobs keep content for seven days. Payloads and diagnostics are scrubbed with content, and minimized terminal job metadata expires after 30 days. Active Legal Holds suspend both cleanup stages.",
-        "configuration": ["Jobs:TransientRetentionHours", "Jobs:ResultRetentionDays", "Jobs:TerminalMetadataRetentionDays", "Jobs:CleanupIntervalMinutes"],
+        "rule": "Transient jobs are the default: input and result content is purged after successful result download or no later than 24 hours after terminal completion. Explicit Retained jobs keep content for seven days. Payloads and diagnostics are scrubbed with content, and minimized terminal job metadata expires after 30 days. PDF Trust inspection has a separate one-hour default. E-invoice validation evidence has a separate configurable 3650-day default; cited records remain protected for revalidation chains. Active Legal Holds suspend job cleanup and e-invoice evidence deletion. Evidence retention periods require approval.",
+        "configuration": ["Jobs:TransientRetentionHours", "Jobs:ResultRetentionDays", "Jobs:TerminalMetadataRetentionDays", "Jobs:PdfTrustInspectionRetentionHours", "Jobs:CleanupIntervalMinutes", "Pvad:EInvoices:Evidence:RetentionDays"],
         "legalApprovalRequired": true
       },
-      "sources": ["PVAD.WebApi/Controllers/DocumentJobsController.cs", "PVAD.WebApi/Controllers/JobsController.cs", "PVAD.WebApi/Services/Jobs/PvadJobOptions.cs", "PVAD.WebApi/Services/Jobs/PvadJobRetentionService.cs", "PVAD.WebApi/Services/Storage/PvadStoredObjectService.cs"]
+      "sources": ["PVAD.WebApi/Controllers/DocumentJobsController.cs", "PVAD.WebApi/Controllers/JobsController.cs", "PVAD.WebApi/Services/Jobs/PvadJobOptions.cs", "PVAD.WebApi/Services/Jobs/PvadJobRetentionService.cs", "PVAD.WebApi/Services/Pdf/PvadEInvoiceValidationEvidenceService.cs", "PVAD.WebApi/Services/Storage/PvadStoredObjectService.cs"]
     },
     {
       "id": "transactional-mail",

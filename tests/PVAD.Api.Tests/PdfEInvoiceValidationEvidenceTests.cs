@@ -186,6 +186,21 @@ public sealed class PdfEInvoiceValidationEvidenceTests
     }
 
     [Fact]
+    public async Task PurgeExpiredAsync_GlobalHoldPreservesExpiredEvidence()
+    {
+        await using var dbContext = CreateContext();
+        var start = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        await CreateService(dbContext, TenantA, ActorA, new FixedClock(start), retentionDays: 30).RecordAsync(Entry());
+        dbContext.RetentionLegalHolds.Add(new PVAD.Domain.Entities.RetentionLegalHold
+        {
+            Category = "background-document-jobs", CreatedByUserId = ActorA, Reason = "Synthetic global hold."
+        });
+        await dbContext.SaveChangesAsync();
+        Assert.Equal(0, await CreateService(dbContext, TenantA, ActorA, new FixedClock(start.AddDays(31))).PurgeExpiredAsync());
+        Assert.Single(await dbContext.EInvoiceValidationRecords.ToArrayAsync());
+    }
+
+    [Fact]
     public async Task PurgeExpiredAsync_KeepsARecordThatALaterRevalidationStillCites()
     {
         await using var dbContext = CreateContext();

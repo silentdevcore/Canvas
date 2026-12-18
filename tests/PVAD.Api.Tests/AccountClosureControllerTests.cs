@@ -150,6 +150,29 @@ public sealed class AccountClosureControllerTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await secondaryClient.GetAsync("/api/pvad/v1/auth/me")).StatusCode);
+
+        var closureId = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
+        var secondOrganization = new Organization { Name = "Second closure organization", Slug = "second-closure-co" };
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<PvadDbContext>();
+            var owner = await db.Users.SingleAsync(value => value.Email == "owner@selfclosure.test");
+            db.Organizations.Add(secondOrganization);
+            db.OrganizationMemberships.Add(new OrganizationMembership
+            {
+                OrganizationId = secondOrganization.Id, UserId = owner.Id, Status = OrganizationMembershipStatus.Active
+            });
+            await db.SaveChangesAsync();
+        }
+        await LoginAsync(primaryClient, "owner@selfclosure.test", "Pvad-Customer-Password-42!", HttpStatusCode.OK);
+        using var switchRequest = CreateCsrfRequest(HttpMethod.Post, "/api/pvad/v1/auth/switch-organization",
+            await GetCsrfAsync(primaryClient), new { organizationId = secondOrganization.Id });
+        Assert.Equal(HttpStatusCode.OK, (await primaryClient.SendAsync(switchRequest)).StatusCode);
+        var requests = await primaryClient.GetFromJsonAsync<JsonElement>("/api/pvad/v1/account/closure");
+        Assert.Contains(requests.EnumerateArray(), value => value.GetProperty("id").GetGuid() == closureId);
+        using var cancel = CreateCsrfRequest(HttpMethod.Post, $"/api/pvad/v1/account/closure/{closureId}/cancel",
+            await GetCsrfAsync(primaryClient), new { });
+        Assert.Equal(HttpStatusCode.OK, (await primaryClient.SendAsync(cancel)).StatusCode);
     }
 
     [PostgreSqlFact]

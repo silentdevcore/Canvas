@@ -85,6 +85,19 @@ at `/app/custom-fonts`. A matching custom font takes precedence; missing
 files fall back to the fonts packaged with the API. The default empty host
 directory therefore works with the bundled fonts.
 
+### PDF Viewer annotation storage upgrade
+
+Saving, loading and deleting stored annotation sidecars require an authenticated
+organization. New sidecars are written into organization-specific directories
+under `PdfViewer__AnnotationStoragePath`. Older files at the root of that
+directory lack verified ownership. The new API preserves them on disk and does
+not serve or automatically assign them. Before upgrading, export annotation
+sidecars from the old deployment where ownership has been verified and preserve
+the protected backup. After upgrading, sign into the correct organization,
+open the corresponding PDF, import the verified sidecar JSON and save it again.
+Operators must verify ownership before handing over any old sidecar. Apply the
+approved retention process to remaining unassigned files.
+
 Use the launcher below for legacy PVAD environment aliases and conflict validation.
 For an env file outside the current directory, pass an explicit `--env-file`.
 The launcher supports literal dotenv values; resolve `${...}` interpolation before

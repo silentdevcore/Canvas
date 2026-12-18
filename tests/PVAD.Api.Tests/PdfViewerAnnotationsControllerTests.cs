@@ -6,6 +6,12 @@ using PVAD.WebApi.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
+using PVAD.Infrastructure.Persistence;
 using PVAD.Importer;
 
 namespace PVAD.Api.Tests;
@@ -13,12 +19,13 @@ namespace PVAD.Api.Tests;
 public sealed class PdfViewerAnnotationsControllerTests : IClassFixture<PvadApiTestFactory>, IDisposable
 {
     private readonly HttpClient _client;
+    private readonly WebApplicationFactory<Program> _factory;
     private readonly string _storageRoot;
 
     public PdfViewerAnnotationsControllerTests(PvadApiTestFactory factory)
     {
         _storageRoot = Path.Combine(Path.GetTempPath(), "pvad-pdf-viewer-api-tests", Guid.NewGuid().ToString("N"));
-        _client = factory
+        _factory = factory
             .WithWebHostBuilder(builder =>
             {
                 builder.ConfigureAppConfiguration((_, config) =>
@@ -28,8 +35,8 @@ public sealed class PdfViewerAnnotationsControllerTests : IClassFixture<PvadApiT
                         ["PdfViewer:AnnotationStoragePath"] = _storageRoot,
                     });
                 });
-            })
-            .CreateCompanyProductClient();
+            });
+        _client = _factory.CreateCompanyProductClient();
     }
 
     [Fact]
@@ -181,16 +188,63 @@ public sealed class PdfViewerAnnotationsControllerTests : IClassFixture<PvadApiT
     }
 
     [Fact]
+    public async Task StoredAnnotations_RequireAuthenticationEvenWhenProductAccessIsDisabled()
+    {
+        using var anonymousFactory = _factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(
+                new Dictionary<string, string?> { ["ProductAccess:Enabled"] = "false" }));
+            builder.ConfigureServices(services =>
+            {
+                services.RemoveAll<IHostedService>();
+                services.RemoveAll<DbContextOptions<PvadDbContext>>();
+                services.RemoveAll<IDbContextOptionsConfiguration<PvadDbContext>>();
+                services.AddDbContext<PvadDbContext>(options => options.UseInMemoryDatabase(Guid.NewGuid().ToString()));
+            });
+        });
+        using var anonymous = anonymousFactory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        const string documentId = "anonymous-sidecar";
+        var request = new { documentId, version = 1, annotations = Array.Empty<object>() };
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await anonymous.PostAsJsonAsync("/api/pdf-viewer/annotations", request)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await anonymous.GetAsync($"/api/pvad/pdf-viewer/annotations/{documentId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await anonymous.DeleteAsync($"/api/pdf-viewer/annotations/{documentId}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task StoredAnnotations_AreIsolatedByOrganizationAcrossRoutes()
+    {
+        using var other = _factory.CreateCompanyProductClient();
+        const string documentId = "shared-document";
+        var original = new { documentId, version = 1, sourceName = "first.pdf", annotations = Array.Empty<object>() };
+        var replacement = new { documentId, version = 1, sourceName = "second.pdf", annotations = Array.Empty<object>() };
+
+        Assert.Equal(HttpStatusCode.OK, (await _client.PostAsJsonAsync("/api/pdf-viewer/annotations", original)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/pvad/pdf-viewer/annotations/{documentId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await other.DeleteAsync($"/api/pvad/pdf-viewer/annotations/{documentId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await other.PostAsJsonAsync("/api/pvad/pdf-viewer/annotations", replacement)).StatusCode);
+
+        var first = await _client.GetFromJsonAsync<JsonElement>($"/api/pvad/pdf-viewer/annotations/{documentId}");
+        var second = await other.GetFromJsonAsync<JsonElement>($"/api/pdf-viewer/annotations/{documentId}");
+        Assert.Equal("first.pdf", first.GetProperty("sourceName").GetString());
+        Assert.Equal("second.pdf", second.GetProperty("sourceName").GetString());
+        Assert.Equal(HttpStatusCode.NoContent, (await other.DeleteAsync($"/api/pdf-viewer/annotations/{documentId}")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync($"/api/pdf-viewer/annotations/{documentId}")).StatusCode);
+    }
+
+    [Fact]
     public void AnnotationStore_ReloadsSavedSidecarFromDisk()
     {
         var storageRoot = Path.Combine(Path.GetTempPath(), "pvad-pdf-viewer-tests", Guid.NewGuid().ToString("N"));
         var documentId = $"doc/{Guid.NewGuid():N}";
+        var organizationId = Guid.NewGuid();
 
         try
         {
             using var annotations = JsonDocument.Parse("""[{ "id": "note1", "type": "note", "pageNumber": 1 }]""");
             var firstStore = new PdfViewerAnnotationStore(storageRoot);
             firstStore.Save(
+                organizationId,
                 documentId,
                 version: 1,
                 sourceName: "review.pdf",
@@ -198,12 +252,14 @@ public sealed class PdfViewerAnnotationsControllerTests : IClassFixture<PvadApiT
                 annotations: annotations.RootElement);
 
             var secondStore = new PdfViewerAnnotationStore(storageRoot);
-            var found = secondStore.TryGet(documentId, out var stored);
+            var found = secondStore.TryGet(organizationId, documentId, out var stored);
 
             Assert.True(found);
             Assert.Equal(documentId, stored.DocumentId);
             Assert.Equal("review.pdf", stored.SourceName);
             Assert.Equal("note", stored.Annotations[0].GetProperty("type").GetString());
+            Assert.True(secondStore.Delete(organizationId, documentId));
+            Assert.False(firstStore.TryGet(organizationId, documentId, out _));
         }
         finally
         {
@@ -453,6 +509,7 @@ public sealed class PdfViewerAnnotationsControllerTests : IClassFixture<PvadApiT
     public void Dispose()
     {
         _client.Dispose();
+        _factory.Dispose();
 
         if (Directory.Exists(_storageRoot))
             Directory.Delete(_storageRoot, recursive: true);

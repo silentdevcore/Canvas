@@ -1,0 +1,9 @@
+{
+  "id": "pdf-viewer-annotation-organization-scope",
+  "impact": "major",
+  "components": ["api", "designer", "documentation"],
+  "category": "breaking",
+  "summary": "Server-saved PDF Viewer annotations now belong to an authenticated organization. Existing unassigned sidecars require verified ownership and reimport.",
+  "documentation": ["/#pdf-viewer-details"],
+  "breaking": true
+}

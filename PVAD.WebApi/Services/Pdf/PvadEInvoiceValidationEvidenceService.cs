@@ -227,27 +227,10 @@ public sealed class PvadEInvoiceValidationEvidenceService(
     public async Task<int> PurgeExpiredAsync(CancellationToken cancellationToken = default)
     {
         var now = clock.GetUtcNow();
-        var expired = await dbContext.EInvoiceValidationRecords
-            .Where(value => value.RetainUntil <= now)
+        var removable = ExcludeHeldEvidence(dbContext, ExpiredUncitedEvidence(dbContext, now))
             .OrderBy(value => value.RetainUntil)
-            .Take(Math.Clamp(settings.CleanupBatchSize, 1, 10_000))
-            .ToArrayAsync(cancellationToken);
-        if (expired.Length == 0)
-        {
-            return 0;
-        }
-
-        // A record a later revalidation still cites is kept, so the chain stays provable.
-        var citedIds = await dbContext.EInvoiceValidationRecords
-            .Where(value => value.RevalidatesRecordId != null)
-            .Select(value => value.RevalidatesRecordId!.Value)
-            .Distinct()
-            .ToArrayAsync(cancellationToken);
-        var removable = expired.Where(value => !citedIds.Contains(value.Id)).ToArray();
-        if (removable.Length == 0)
-        {
-            return 0;
-        }
+            .ThenBy(value => value.Id)
+            .Take(Math.Clamp(settings.CleanupBatchSize, 1, 10_000));
 
         if (dbContext.Database.IsRelational())
         {
@@ -255,16 +238,27 @@ public sealed class PvadEInvoiceValidationEvidenceService(
             await dbContext.Database.ExecuteSqlRawAsync(
                 "SET LOCAL pvad.e_invoice_retention_purge = 'on'",
                 cancellationToken);
-            dbContext.EInvoiceValidationRecords.RemoveRange(removable);
-            await dbContext.SaveChangesAsync(cancellationToken);
+            // Check holds and chain references in the actual DELETE statement, before limiting the batch.
+            var deleted = await removable.ExecuteDeleteAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
-            return removable.Length;
+            return deleted;
         }
 
-        dbContext.EInvoiceValidationRecords.RemoveRange(removable);
+        var records = await removable.ToArrayAsync(cancellationToken);
+        dbContext.EInvoiceValidationRecords.RemoveRange(records);
         await dbContext.SaveChangesAsync(cancellationToken);
-        return removable.Length;
+        return records.Length;
     }
+
+    // A record cited by a later revalidation is kept so the chain stays provable.
+    internal static IQueryable<EInvoiceValidationRecord> ExpiredUncitedEvidence(PvadDbContext database, DateTimeOffset now) =>
+        database.EInvoiceValidationRecords.Where(value => value.RetainUntil <= now &&
+            !database.EInvoiceValidationRecords.Any(later => later.RevalidatesRecordId == value.Id));
+
+    internal static IQueryable<EInvoiceValidationRecord> ExcludeHeldEvidence(PvadDbContext database,
+        IQueryable<EInvoiceValidationRecord> candidates) => candidates.Where(value =>
+            !database.RetentionLegalHolds.Any(hold => hold.Category == "background-document-jobs" &&
+                hold.ReleasedAt == null && (hold.OrganizationId == null || hold.OrganizationId == value.OrganizationId)));
 
     private (Guid OrganizationId, Guid ActorUserId) RequireTenant() =>
         tenantContext.OrganizationId is { } organizationId && tenantContext.UserId is { } actorUserId

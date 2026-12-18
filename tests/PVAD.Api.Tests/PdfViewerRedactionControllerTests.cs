@@ -153,7 +153,8 @@ public sealed class PdfViewerRedactionControllerTests : IDisposable
             applier ?? new PdfRedactionApplier(preflight),
             new PdfViewerRedactionRegionMapper(),
             new TestAuditKeyProvider(),
-            new EmptyTimestampAuthorityFactory())
+            new EmptyTimestampAuthorityFactory(),
+            new PVAD.WebApi.Security.PvadTenantContext(new HttpContextAccessor()))
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
         };

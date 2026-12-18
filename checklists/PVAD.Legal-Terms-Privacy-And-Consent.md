@@ -18,6 +18,9 @@ Worldwide sales, regional checkout gates, tax ownership, currencies, and the
 researched pricing proposal are tracked in `PVAD.Global-Commerce-And-Pricing.md`.
 The six launch decisions, recommended defaults, accountable owners, and open
 approval fields are consolidated in `PVAD.Commercial-Launch-Decision-Packet.md`.
+The [Production retention readiness concept](PVAD.Production-Retention-Readiness.md)
+maps all 13 processing categories to proposed periods, technical gaps, tests,
+and pending approval decisions.
 
 ## Scope Boundary And Related Compliance
 
