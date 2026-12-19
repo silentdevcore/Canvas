@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "binding-editorial-allocation-for-step-2-not-runtime-schema-or-published-content",
-  "inventorySourceDigest": "f96303a35a3e7961e28bf973cf9dae26cb6876bb2d103a0e045b636964f02c91",
+  "inventorySourceDigest": "e44d377d4abb4cbafd2c53eba65cfb6cd9f85efc7dee358471448561d8215a4b",
   "constraints": {
     "designChanges": false,
     "companyPageChanges": false,
@@ -18219,6 +18219,10 @@
       "action": "preserve-existing-public-allowlist-review-content-before-extension"
     },
     {
+      "path": "docs/examples/creation-sdk/README.md",
+      "action": "preserve-existing-public-allowlist-review-content-before-extension"
+    },
+    {
       "path": "docs/csharp-cookbook.md",
       "action": "preserve-existing-public-allowlist-review-content-before-extension"
     },
@@ -18272,6 +18276,22 @@
     },
     {
       "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+      "action": "preserve-existing-public-allowlist-review-content-before-extension"
+    },
+    {
+      "path": "docs/examples/creation-sdk/PdfExample.cs",
+      "action": "preserve-existing-public-allowlist-review-content-before-extension"
+    },
+    {
+      "path": "docs/examples/creation-sdk/WordExample.cs",
+      "action": "preserve-existing-public-allowlist-review-content-before-extension"
+    },
+    {
+      "path": "docs/examples/creation-sdk/SpreadsheetExample.cs",
+      "action": "preserve-existing-public-allowlist-review-content-before-extension"
+    },
+    {
+      "path": "docs/examples/creation-sdk/BundleExample.cs",
       "action": "preserve-existing-public-allowlist-review-content-before-extension"
     },
     {

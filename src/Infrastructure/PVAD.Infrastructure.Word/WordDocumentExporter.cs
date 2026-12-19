@@ -64,11 +64,12 @@ public sealed class WordDocumentExporter : IDocumentExporter
     public byte[] Export(DesignExportDto design, ExportOptions? options)
     {
         PvadLicense.RequireCapability(PvadLicenseProducts.Word, "export.docx");
+        ArgumentNullException.ThrowIfNull(design);
         var cancellationToken = options?.CancellationToken ?? CancellationToken.None;
         var fidelityV2 = options?.WordFidelityV2 ?? true;
         cancellationToken.ThrowIfCancellationRequested();
 
-        var ms = new MemoryStream();
+        using var ms = new MemoryStream();
         using (var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
         {
             var mainPart = doc.AddMainDocumentPart();
@@ -962,8 +963,7 @@ public sealed class WordDocumentExporter : IDocumentExporter
     private static RunProperties? BuildCellRunProps(CellStyleDto? cs, bool isHdr)
     {
         var bold = isHdr || cs?.Bold == true;
-        if (!bold && cs is null) return null;
-        if (!bold && cs.Italic != true && cs.Color is null && cs.FontFamily is null && cs.FontSize is null)
+        if (!bold && (cs is null || cs.Italic != true && cs.Color is null && cs.FontFamily is null && cs.FontSize is null))
             return null;
 
         var rpr = new RunProperties();

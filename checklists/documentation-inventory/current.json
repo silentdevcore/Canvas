@@ -10,7 +10,7 @@
     "Proposed destinations are topic names, not deployed public URLs.",
     "Generated component/tab IDs are not compatibility targets."
   ],
-  "sourceDigest": "f96303a35a3e7961e28bf973cf9dae26cb6876bb2d103a0e045b636964f02c91",
+  "sourceDigest": "e44d377d4abb4cbafd2c53eba65cfb6cd9f85efc7dee358471448561d8215a4b",
   "sourceFiles": [
     {
       "path": "docs/architecture/designer-assets.md",
@@ -351,6 +351,26 @@
     {
       "path": "docs/csharp-cookbook.md",
       "sha256": "db23858c6e175a5395fdda7534f8fe1c68bb5e54843e3205b72e8f50b79b93b1"
+    },
+    {
+      "path": "docs/examples/creation-sdk/BundleExample.cs",
+      "sha256": "2501ff33d1b0ab42a8a46b93a9347194f3854cfc68a6fcfc97845a01be03fabd"
+    },
+    {
+      "path": "docs/examples/creation-sdk/PdfExample.cs",
+      "sha256": "63914a7a292a2f6a7d57b70babaf407a8f8006011bac95d52e3207d1ea31fd43"
+    },
+    {
+      "path": "docs/examples/creation-sdk/README.md",
+      "sha256": "1e2d727bd1175a55ba88cf76a9426eb76496caecda4e809bcf17512cb224816f"
+    },
+    {
+      "path": "docs/examples/creation-sdk/SpreadsheetExample.cs",
+      "sha256": "93be458404b50ce7ec5aec94943ea24864f3726034013273e004d4d9cab26bc5"
+    },
+    {
+      "path": "docs/examples/creation-sdk/WordExample.cs",
+      "sha256": "a0e725e9ef4a8d1405a7e63eafcc715830f8a9ca32b4e79788e28469f2cbe117"
     },
     {
       "path": "docs/examples/first-pdf/FirstPdf.csproj",
@@ -1062,7 +1082,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/publicGuides.js",
-      "sha256": "dc6c4a5b87ac316f00df61b04d1ab016a19ba43cc86356770e060596de20671b"
+      "sha256": "004ac37d1065e739e5a60a8d35ff29c510902d9aebc591498eca4a883e2d2906"
     },
     {
       "path": "websites/PVAD.Documentation/src/handbook-content.js",
@@ -1074,7 +1094,7 @@
     },
     {
       "path": "websites/PVAD.Documentation/src/main.js",
-      "sha256": "b298fdd27c9b1274d9b2d00ca747bc7057be7c9443c2eb22651b685907cccf2c"
+      "sha256": "228daf83a109952b1221df250196eeb11da6387579682e1bd4a747e094199a94"
     },
     {
       "path": "websites/shared/demoRoutes.js",
@@ -15024,6 +15044,12 @@
         "check": "local-anchor-inventory"
       },
       {
+        "label": "creation SDK package guide and four C# examples",
+        "target": "docs/examples/creation-sdk/README.md",
+        "configuredSite": null,
+        "check": "link-recorded-no-network-check"
+      },
+      {
         "label": "Project files",
         "target": "docs/native-designer-project-formats.md",
         "configuredSite": null,
@@ -17670,6 +17696,10 @@
         "exists": true
       },
       {
+        "path": "docs/examples/creation-sdk/README.md",
+        "exists": true
+      },
+      {
         "path": "docs/csharp-cookbook.md",
         "exists": true
       },
@@ -17723,6 +17753,22 @@
       },
       {
         "path": "docs/examples/first-pdf/FirstPdfExample.cs",
+        "exists": true
+      },
+      {
+        "path": "docs/examples/creation-sdk/PdfExample.cs",
+        "exists": true
+      },
+      {
+        "path": "docs/examples/creation-sdk/WordExample.cs",
+        "exists": true
+      },
+      {
+        "path": "docs/examples/creation-sdk/SpreadsheetExample.cs",
+        "exists": true
+      },
+      {
+        "path": "docs/examples/creation-sdk/BundleExample.cs",
         "exists": true
       },
       {
@@ -17782,6 +17828,7 @@
       "docs/architecture/designer-assets.md",
       "docs/architecture/existing-pdf-boundaries.md",
       "docs/examples/first-pdf/README.md",
+      "docs/examples/creation-sdk/README.md",
       "docs/csharp-cookbook.md",
       "docs/native-designer-project-formats.md",
       "docs/charts.md",

@@ -5,6 +5,12 @@ using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
+if (args.Length == 2 && args[0] == "--sdk-package")
+{
+    Console.WriteLine(JsonSerializer.Serialize(SdkPackageInspection.Inspect(args[1])));
+    return;
+}
+
 if (args.Length == 1 && args[0] == "--native-package-self-test")
 {
     Console.WriteLine(JsonSerializer.Serialize(NativePackageInspectionTests.Run()));

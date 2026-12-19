@@ -7,7 +7,7 @@
     <EnableSourceLink>false</EnableSourceLink>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>
-  <ItemGroup Condition="'$(PvadProtectedPackageDirectory)' != '' And '$(MSBuildProjectName)' == 'PVAD.Infrastructure.Spreadsheet'">
+  <ItemGroup Condition="'$(PvadProtectedPackageDirectory)' != '' And '$(MSBuildProjectName)' == 'PVAD.Infrastructure.Spreadsheet' And '$(PvadSdkDistribution)' != 'true'">
     <!-- The NPOI dependency graph reaches this task in external consumers too. -->
     <PackageReference Update="Microsoft.Build.Tasks.Git" PrivateAssets="contentfiles;analyzers;build;buildMultitargeting;buildTransitive" />
   </ItemGroup>
@@ -21,6 +21,30 @@
           Exclude="$(PvadPackageDocumentationRoot)/$(MSBuildProjectName).xml"
           Pack="true" PackagePath="docs/" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(PvadSdkPackageRehearsal)' == 'true'">
+    <Description>PVADE SDK local synthetic-trust rehearsal package. Not for publication or customer distribution.</Description>
+    <PackageTags>pvad-sdk-rehearsal</PackageTags>
+    <Authors>PVADE</Authors>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PvadSdkPackageRehearsal)' == 'true'">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>PVAD.SdkPackageCandidate</_Parameter1>
+      <_Parameter2>not-for-publication</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <Target Name="PvadValidateSdkRehearsal" BeforeTargets="PrepareForBuild;GenerateNuspec"
+          Condition="'$(PvadSdkPackageRehearsal)' == 'true'">
+    <Error Condition="'$(PvadSdkDistribution)' != 'true' Or !$([System.String]::Copy('$(PackageVersion)').Contains('-sdk-rehearsal.')) Or '$(PvadLicenseTrustStorePath)' == '' Or '$(ArtifactsPath)' == ''"
+           Text="Synthetic SDK packages require an isolated SDK prerelease build and explicit synthetic trust." />
+  </Target>
+  <Target Name="PvadPinSdkProjectVersions" AfterTargets="_GetProjectReferenceVersions"
+          Condition="'$(PvadSdkDistribution)' == 'true'">
+    <ItemGroup>
+      <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)">
+        <ProjectVersion>[%(_ProjectReferencesWithVersions.ProjectVersion)]</ProjectVersion>
+      </_ProjectReferencesWithVersions>
+    </ItemGroup>
+  </Target>
   <Target Name="PvadRequirePackageDocumentation" BeforeTargets="GenerateNuspec"
           Condition="'$(PvadPackageDocumentationDirectory)' != ''">
     <Error Condition="!Exists('$(PvadPackageDocumentationRoot)/documentation-manifest.json') Or !Exists('$(DocumentationFile)')"

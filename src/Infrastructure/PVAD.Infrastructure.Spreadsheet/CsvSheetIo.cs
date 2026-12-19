@@ -7,19 +7,26 @@ using PVAD.Licensing;
 namespace PVAD.Infrastructure.Spreadsheet;
 
 /// <summary>Server-side delimited text (RFC 4180 CSV, or TSV with a tab delimiter) for the spreadsheet
-/// model. Exports a sheet's values (formula cells use their cached value); imports into a single sheet with
-/// number/text detection.</summary>
+/// model. Exports a sheet's values (formula cells use their cached value).</summary>
 public static class CsvSheetIo
 {
     public static string ToCsv(SheetDto sheet, char delimiter = ',')
     {
+#if PVAD_SDK_CREATE_ONLY
+        using var operation = SpreadsheetCreationAdmission.Begin(delimiter == '\t' ? "export.tsv" : "export.csv");
+#else
         using var operation = PvadLicense.BeginCapability(PvadNativeOperation.SpreadsheetProcessing, delimiter == '\t' ? "export.tsv" : "export.csv");
+#endif
         return ToCsvAdmitted(sheet, delimiter);
     }
 
     internal static string ToCsvAdmitted(SheetDto sheet, char delimiter = ',')
     {
+#if PVAD_SDK_CREATE_ONLY
+        SpreadsheetCreationAdmission.Demand(delimiter == '\t' ? "export.tsv" : "export.csv");
+#else
         PvadLicense.DemandContinuation(PvadLicenseProducts.Spreadsheet);
+#endif
         int maxRow = -1, maxCol = -1;
         foreach (var c in sheet.Cells) { if (c.Row > maxRow) maxRow = c.Row; if (c.Col > maxCol) maxCol = c.Col; }
         if (maxRow < 0) return "";
@@ -38,6 +45,7 @@ public static class CsvSheetIo
         return sb.ToString();
     }
 
+#if !PVAD_SDK_CREATE_ONLY
     public static SheetDto FromCsv(string text, string name = "Sheet1", char delimiter = ',')
     {
         PvadLicense.RequireCapability(PvadLicenseProducts.Spreadsheet, delimiter == '\t' ? "import.tsv" : "import.csv");
@@ -56,9 +64,12 @@ public static class CsvSheetIo
         return sheet;
     }
 
+#endif
+
     private static string Field(string v, char delimiter) =>
         v.IndexOfAny([delimiter, '"', '\n', '\r']) >= 0 ? $"\"{v.Replace("\"", "\"\"")}\"" : v;
 
+#if !PVAD_SDK_CREATE_ONLY
     private static List<List<string>> Parse(string text, char delimiter)
     {
         var rows = new List<List<string>>();
@@ -84,6 +95,8 @@ public static class CsvSheetIo
         if (any && (field.Length > 0 || row.Count > 0)) { row.Add(field.ToString()); rows.Add(row); }
         return rows;
     }
+
+#endif
 
     private static string ValueToString(object? value) => value switch
     {

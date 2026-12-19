@@ -1,10 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="../../Infrastructure/PVAD.Infrastructure.Pdf/PVAD.Infrastructure.Pdf.csproj" />
-    <ProjectReference Include="../../Infrastructure/PVAD.Infrastructure.Spreadsheet/PVAD.Infrastructure.Spreadsheet.csproj" />
-    <ProjectReference Include="../../Infrastructure/PVAD.Infrastructure.Word/PVAD.Infrastructure.Word.csproj" />
-    <ProjectReference Include="../../Core/PVAD.Core/PVAD.Core.csproj" />
+    <ProjectReference Include="../PVAD.Generator.Pdf/PVAD.Generator.Pdf.csproj" />
+    <ProjectReference Include="../PVAD.Generator.Word/PVAD.Generator.Word.csproj" />
+    <ProjectReference Include="../PVAD.Generator.Spreadsheet/PVAD.Generator.Spreadsheet.csproj" />
+    <Compile Remove="Pdf.cs;EInvoice.cs;EInvoiceGeneration.cs;EInvoicePageLayout.cs;EInvoiceValidationArtifacts.cs;PvadPdfCodeBuilder.cs;Word.cs;Spreadsheet.cs" />
   </ItemGroup>
 
   <PropertyGroup>

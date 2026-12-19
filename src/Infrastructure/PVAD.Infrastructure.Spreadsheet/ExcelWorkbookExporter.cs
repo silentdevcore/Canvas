@@ -8,7 +8,7 @@ namespace PVAD.Infrastructure.Spreadsheet;
 /// <summary>
 /// Exports a <see cref="SpreadsheetDto"/> workbook to <c>.xlsx</c> via ClosedXML — typed cell values,
 /// real A1 formulas (<see cref="IXLCell.FormulaA1"/>), number formats, styles, merges, column/row sizing,
-/// frozen panes, and defined names. The reverse of <see cref="ExcelWorkbookImporter"/>.
+/// frozen panes, and defined names.
 /// </summary>
 public sealed class ExcelWorkbookExporter
 {
@@ -16,13 +16,21 @@ public sealed class ExcelWorkbookExporter
     /// are evaluated server-side (ClosedXML) so the file carries fresh cached values.</summary>
     public byte[] Export(SpreadsheetDto workbook, bool recalculate = false)
     {
+#if PVAD_SDK_CREATE_ONLY
+        using var operation = SpreadsheetCreationAdmission.Begin("export.xlsx");
+#else
         using var operation = PvadLicense.BeginCapability(PvadNativeOperation.SpreadsheetProcessing, "export.xlsx");
+#endif
         return ExportAdmitted(workbook, recalculate);
     }
 
     internal byte[] ExportAdmitted(SpreadsheetDto workbook, bool recalculate = false)
     {
+#if PVAD_SDK_CREATE_ONLY
+        SpreadsheetCreationAdmission.Demand("export.xlsx");
+#else
         PvadLicense.DemandContinuation(PvadLicenseProducts.Spreadsheet);
+#endif
         using var wb = BuildAdmitted(workbook);
         if (recalculate) TryRecalculate(wb);
         using var ms = new MemoryStream();
@@ -35,24 +43,41 @@ public sealed class ExcelWorkbookExporter
     /// <summary>Builds the ClosedXML workbook from the model (without saving). Shared with the calculator.</summary>
     internal static XLWorkbook Build(SpreadsheetDto workbook)
     {
+#if PVAD_SDK_CREATE_ONLY
+        using var operation = SpreadsheetCreationAdmission.Begin("document.edit");
+#else
         using var operation = PvadLicense.BeginOperation(PvadNativeOperation.SpreadsheetProcessing);
+#endif
         return BuildAdmitted(workbook);
     }
 
     internal static XLWorkbook BuildAdmitted(SpreadsheetDto workbook)
     {
+#if PVAD_SDK_CREATE_ONLY
+        SpreadsheetCreationAdmission.Demand("export.xlsx", "document.edit");
+#else
         PvadLicense.DemandContinuation(PvadLicenseProducts.Spreadsheet);
+#endif
+        ArgumentNullException.ThrowIfNull(workbook);
         var wb = new XLWorkbook();
-        foreach (var sheet in workbook.Sheets)
-            RenderSheet(wb, sheet);
-        if (!wb.Worksheets.Any())
-            wb.Worksheets.Add("Sheet1");
+        try
+        {
+            foreach (var sheet in workbook.Sheets)
+                RenderSheet(wb, sheet);
+            if (!wb.Worksheets.Any())
+                wb.Worksheets.Add("Sheet1");
 
-        foreach (var dn in workbook.DefinedNames)
-            if (!string.IsNullOrWhiteSpace(dn.Name) && !string.IsNullOrWhiteSpace(dn.RefersTo))
-                try { wb.NamedRanges.Add(dn.Name, dn.RefersTo); } catch { /* skip invalid name */ }
+            foreach (var dn in workbook.DefinedNames)
+                if (!string.IsNullOrWhiteSpace(dn.Name) && !string.IsNullOrWhiteSpace(dn.RefersTo))
+                    try { wb.DefinedNames.Add(dn.Name, dn.RefersTo); } catch { /* skip invalid name */ }
 
-        return wb;
+            return wb;
+        }
+        catch
+        {
+            wb.Dispose();
+            throw;
+        }
     }
 
     internal static void TryRecalculate(XLWorkbook wb)

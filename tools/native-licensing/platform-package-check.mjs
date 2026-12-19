@@ -31,13 +31,13 @@ export function runtimeLibraries(platform, architecture, brewPrefix, macosPrefix
 export function validatePlatformResult(report, platform) {
   assert.equal(report.schemaVersion, 1);
   assert.equal(report.platform, platform);
-  assert.equal(report.scope, 'native-products-and-migrations-fifty-three-assembly-graph');
-  assert.equal(report.modules.length, 53);
+  assert.equal(report.scope, 'native-products-and-migrations-fifty-six-assembly-graph');
+  assert.equal(report.modules.length, 56);
   assert.deepEqual([...report.modules].sort(), Object.keys(migrationProjects).map(name => name + '.dll').sort());
-  assert.equal(report.independentPackageReferences, 51);
+  assert.equal(report.independentPackageReferences, 54);
   assert.deepEqual(report.singleProductProducts, ['converter', 'importer', 'pdf', 'spreadsheet', 'word']);
   assert.equal(report.singleProductChecks, 67);
-  assert.equal(report.unlicensedMetadataAssemblies, 53);
+  assert.equal(report.unlicensedMetadataAssemblies, 56);
   assert.ok(Array.isArray(report.unlicensedCoreDtoTypes) && report.unlicensedCoreDtoTypes.length > 0);
   assert.equal(new Set(report.unlicensedCoreDtoTypes).size, report.unlicensedCoreDtoTypes.length);
   assert.ok(report.unlicensedCoreDtoTypes.every(type => type.startsWith('PVAD.Core.Contracts.')));

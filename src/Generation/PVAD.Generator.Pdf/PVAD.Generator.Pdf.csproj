@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId Condition="'$(PvadSdkDistribution)' == 'true'">PVAD.Pdf</PackageId>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PvadSdkDistribution)' == 'true'">
+    <DefineConstants>$(DefineConstants);PVAD_SDK_CREATE_ONLY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Infrastructure/PVAD.Infrastructure.Pdf/PVAD.Infrastructure.Pdf.csproj" />
+    <Compile Include="../PVAD.Generator/Pdf.cs" Link="Pdf.cs" />
+    <Compile Include="../PVAD.Generator/EInvoice.cs" Link="EInvoice.cs" />
+    <Compile Include="../PVAD.Generator/EInvoiceGeneration.cs" Link="EInvoiceGeneration.cs" />
+    <Compile Include="../PVAD.Generator/EInvoicePageLayout.cs" Link="EInvoicePageLayout.cs" />
+    <Compile Include="../PVAD.Generator/EInvoiceValidationArtifacts.cs" Link="EInvoiceValidationArtifacts.cs" />
+    <Compile Include="../PVAD.Generator/PvadPdfCodeBuilder.cs" Link="PvadPdfCodeBuilder.cs" />
+  </ItemGroup>
+</Project>

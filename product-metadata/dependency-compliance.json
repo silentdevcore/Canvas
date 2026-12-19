@@ -14,7 +14,10 @@
     },
     "npmDevelopment": {
       "scope": "production-and-development",
-      "workspaces": ["pvad-designer", "websites/PVAD.Admin"],
+      "workspaces": [
+        "pvad-designer",
+        "websites/PVAD.Admin"
+      ],
       "maximumAllowedSeverity": "moderate",
       "ciGate": true
     }
@@ -27,6 +30,12 @@
       "webapi",
       "designer",
       "webapi-container"
+    ],
+    "sdkCandidateArtifacts": [
+      "PVAD.Pdf",
+      "PVAD.Word",
+      "PVAD.Spreadsheet",
+      "PVAD.Generator"
     ]
   },
   "licenseDecisions": [

@@ -8,7 +8,8 @@ namespace PVAD.Generator;
 public static class Spreadsheet
 {
     /// <summary>
-    /// Creates a workbook using the current PVAD spreadsheet implementation.
+    /// Creates a licensed workbook for authoring worksheets and cells.
+/// Use <see cref="PvadWorkbook.ToXlsx"/> or save to a supported file extension.
     /// </summary>
     public static PvadWorkbook CreateWorkbook(string name = "Workbook") =>
         new(name);

@@ -74,3 +74,19 @@ test('the Docker path documents both license files and marks fresh-checkout star
   assert.doesNotMatch(start, /Both create the same synthetic offer PDF|the same offer PDF, three ways/);
   assert.doesNotMatch(start, /PDF over REST/);
 });
+
+test('creation SDK guide links all four unpublished package examples', async () => {
+  const { publicGuidePaths, publicExamplePaths } = await import('../publicGuides.js');
+  const guidePath = 'docs/examples/creation-sdk/README.md';
+  assert.ok(start.includes(`href="${guidePath}"`));
+  assert.ok(publicGuidePaths.includes(guidePath));
+  const guide = read(guidePath);
+  for (const [packageName, file] of [['PVAD.Pdf', 'PdfExample.cs'], ['PVAD.Word', 'WordExample.cs'],
+    ['PVAD.Spreadsheet', 'SpreadsheetExample.cs'], ['PVAD.Generator', 'BundleExample.cs']]) {
+    assert.ok(guide.includes(packageName) && guide.includes(file));
+    const path = 'docs/examples/creation-sdk/' + file;
+    assert.ok(publicExamplePaths.includes(path));
+    assert.ok(read(path).includes('PvadLicense.LoadFromFile'));
+  }
+  assert.match(guide, /Public NuGet\s+installation and customer distribution are pending/);
+});

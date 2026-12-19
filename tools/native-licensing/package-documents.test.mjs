@@ -155,10 +155,16 @@ test('supplementary Unicode license notices are retained without claiming the ma
 test('all acquired originals are hash-pinned, with release-tag limitations explicit', () => {
   assert.match(readFileSync(new URL('../../.gitattributes', import.meta.url), 'utf8'), /^assets\/licenses\/native-packages\/\*\* -text$/m);
   const registry = loadNoticeSources();
-  assert.equal(registry.packages.length, 30);
-  assert.equal(registry.packages.flatMap(p => p.files).length, 42);
+  assert.equal(registry.packages.length, 32);
+  assert.equal(registry.packages.flatMap(p => p.files).length, 46);
   assert.deepEqual(registry.packages.filter(p => p.sourceBinding !== 'nuspec-repository-commit').map(p => p.id).sort(),
     ['ExcelNumberFormat', 'MathNet.Numerics.Signed', 'Tesseract', 'ZXing.Net']);
+  for (const id of ['System.Security.Cryptography.Pkcs', 'System.Security.Cryptography.Xml']) {
+    const source = registry.packages.find(p => p.id === id && p.version === '10.0.16');
+    assert.equal(source.sourceCommit, '70751fcf866e05a69b085a8d9e233b5da81aef80');
+    assert.deepEqual(source.files.map(file => file.role), ['license', 'notice']);
+    assert.equal(source.legalApproval, 'not-granted');
+  }
   const nodaTime = registry.packages.find(p => p.id === 'NodaTime');
   const provenance = JSON.parse(readFileSync(new URL('../../assets/licenses/nodatime-provenance.json', import.meta.url)));
   assert.equal(nodaTime.sourceCommit, provenance.sourceCommit);

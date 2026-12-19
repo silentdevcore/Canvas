@@ -615,6 +615,34 @@
       "legalApproval": "not-granted"
     },
     {
+      "id": "System.Security.Cryptography.Pkcs",
+      "version": "10.0.16",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "sourceCommit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+      "sourceBinding": "nuspec-repository-commit",
+      "nuspecSha256": "70d144b771652ee46d668c2cfa7c86e9f9b5496968b176d08d88d52680e8d80f",
+      "packageSha256": "15845e58c1766648db963dd130b023026887e5baa214bc7bdf51d28e32f39305",
+      "declaredLicense": {
+        "type": "expression",
+        "value": "MIT"
+      },
+      "files": [
+        {
+          "file": "System.Security.Cryptography.Pkcs/10.0.16/LICENSE.TXT",
+          "sourceUrl": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT",
+          "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+          "role": "license"
+        },
+        {
+          "file": "System.Security.Cryptography.Pkcs/10.0.16/THIRD-PARTY-NOTICES.txt",
+          "sourceUrl": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/THIRD-PARTY-NOTICES.txt",
+          "sha256": "aa50d5f812efc707aacf96f001e7d1daff85abf9e01608fd3eabb052e04eee2f",
+          "role": "notice"
+        }
+      ],
+      "legalApproval": "not-granted"
+    },
+    {
       "id": "System.Security.Cryptography.Xml",
       "version": "10.0.14",
       "repositoryUrl": "https://github.com/dotnet/dotnet",
@@ -637,6 +665,34 @@
           "file": "System.Security.Cryptography.Xml/10.0.14/THIRD-PARTY-NOTICES.txt",
           "sourceUrl": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/THIRD-PARTY-NOTICES.txt",
           "sha256": "5a90be9000b5c2f928dead74be4e86952420d1160fa38f6f2d34526eeee49ff6",
+          "role": "notice"
+        }
+      ],
+      "legalApproval": "not-granted"
+    },
+    {
+      "id": "System.Security.Cryptography.Xml",
+      "version": "10.0.16",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "sourceCommit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+      "sourceBinding": "nuspec-repository-commit",
+      "nuspecSha256": "d8551aef2d0e3b9e793ba1bcf1d5b6e99e7b9635fb32ff02e5089a9b81ed7749",
+      "packageSha256": "23a8d057efaa81452b2364aa209d7207c73f3686e403d7358f1f094d1ed1df79",
+      "declaredLicense": {
+        "type": "expression",
+        "value": "MIT"
+      },
+      "files": [
+        {
+          "file": "System.Security.Cryptography.Xml/10.0.16/LICENSE.TXT",
+          "sourceUrl": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT",
+          "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+          "role": "license"
+        },
+        {
+          "file": "System.Security.Cryptography.Xml/10.0.16/THIRD-PARTY-NOTICES.txt",
+          "sourceUrl": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/THIRD-PARTY-NOTICES.txt",
+          "sha256": "aa50d5f812efc707aacf96f001e7d1daff85abf9e01608fd3eabb052e04eee2f",
           "role": "notice"
         }
       ],

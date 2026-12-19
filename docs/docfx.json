@@ -6,7 +6,9 @@
           "files": [
             "src/Core/PVAD.Core/PVAD.Core.csproj",
             "src/Generation/PVAD.Pdf/PVAD.Pdf.csproj",
-            "src/Generation/PVAD.Generator/PVAD.Generator.csproj",
+            "src/Generation/PVAD.Generator.Pdf/PVAD.Generator.Pdf.csproj",
+            "src/Generation/PVAD.Generator.Word/PVAD.Generator.Word.csproj",
+            "src/Generation/PVAD.Generator.Spreadsheet/PVAD.Generator.Spreadsheet.csproj",
             "src/Importing/PVAD.Importer/PVAD.Importer.csproj"
           ],
           "src": ".."

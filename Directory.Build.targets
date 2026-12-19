@@ -37,4 +37,16 @@
   <Target Name="PvadRejectNativeTestPublication" BeforeTargets="Pack;Publish;GenerateNuspec;ComputeFilesToPublish" Condition="'$(PvadNativeLicenseTestBootstrap)' == 'true' Or '$(PVAD_NATIVE_TEST_SESSION)' != ''">
     <Error Text="Synthetic native-license test builds must not be packaged or published. Use a clean manufacturer-provisioned release build." />
   </Target>
+  <Target Name="PvadRequireIsolatedSdkBuild" BeforeTargets="PrepareForBuild"
+          Condition="'$(PvadSdkDistribution)' == 'true'">
+    <Error Condition="'$(ArtifactsPath)' == '' Or '$(UseArtifactsOutput)' != 'true'"
+           Text="SDK profile builds require a separate --artifacts-path." />
+  </Target>
+  <Target Name="PvadRequireProtectedSdkPackage" BeforeTargets="GenerateNuspec"
+          Condition="'$(PvadSdkDistribution)' == 'true'">
+    <Error Condition="'$(PvadSdkPackageRehearsal)' != 'true'"
+           Text="SDK distribution currently permits only synthetic package rehearsals. Regular release packaging requires the manufacturer-provisioned release workflow." />
+    <Error Condition="'$(PvadProtectedPackageDirectory)' == '' Or !Exists('$(PvadProtectedPackageDirectory)/$(TargetFileName)') Or '$(CustomAfterMicrosoftCommonTargets)' == ''"
+           Text="SDK packages require the joint protected-package workflow." />
+  </Target>
 </Project>

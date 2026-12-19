@@ -74,8 +74,28 @@ public static class PvadLicense
     internal static PvadLicenseExecution BeginCapability(PvadNativeOperation operation, string capability, string? additionalCapability) =>
         Authority.Value.Begin(operation, capability: capability, additionalCapability: additionalCapability);
 
+#if PVAD_SDK_CREATE_ONLY
+    /// <summary>Checks a signed product grant and the requested authoring capabilities atomically.</summary>
+    public static PvadLicenseOperation RequireCapability(string product, string capability, string? additionalCapability = null)
+    {
+        var supported = product switch
+        {
+            PvadLicenseProducts.Pdf => capability is "document.create" or "export.pdf" or "pdf.compliance.convert"
+                or "pdf.e-invoice.create" or "pdf.e-invoice.validate" or "pdf.e-invoice.attach",
+            PvadLicenseProducts.Word => capability == "export.docx",
+            PvadLicenseProducts.Spreadsheet => capability is "document.create" or "document.edit"
+                or "export.xlsx" or "export.csv" or "export.tsv",
+            _ => false,
+        };
+        if (!supported || additionalCapability is not null &&
+            (product != PvadLicenseProducts.Pdf || capability != "export.pdf" || additionalCapability != "pdf.compliance.convert"))
+            throw new ArgumentException("The capability does not belong to the requested SDK creation product.", nameof(capability));
+        return Authority.Value.RequireCapability(product, capability, additionalCapability);
+    }
+#else
     internal static PvadLicenseOperation RequireCapability(string product, string capability) =>
         Authority.Value.RequireCapability(product, capability);
+#endif
 
     internal static void RequireAccountCapability(string capability) => Authority.Value.RequireAccountCapability(capability);
 

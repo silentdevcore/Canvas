@@ -10,6 +10,9 @@
     <Project Path="src/Execution/PVAD.CodeWorker/PVAD.CodeWorker.csproj" />
   </Folder>
   <Folder Name="/src/Generation/">
+    <Project Path="src/Generation/PVAD.Generator.Pdf/PVAD.Generator.Pdf.csproj" />
+    <Project Path="src/Generation/PVAD.Generator.Spreadsheet/PVAD.Generator.Spreadsheet.csproj" />
+    <Project Path="src/Generation/PVAD.Generator.Word/PVAD.Generator.Word.csproj" />
     <Project Path="src/Generation/PVAD.Pdf/PVAD.Pdf.csproj" />
   </Folder>
   <Folder Name="/src/Licensing/">

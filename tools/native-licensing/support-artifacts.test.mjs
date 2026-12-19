@@ -153,6 +153,15 @@ test('CI never uploads support data or recipient keys and isolates fixed synthet
   const paths = uploads.flatMap(step => step.with.path.trim().split('\n').map(value => value.trim()));
   assert.ok(paths.includes('artifacts/native-support-retention/*/report.json'));
   assert.ok(paths.includes('artifacts/native-support-retention/*/cleanup.json'));
+  const sdkEvidencePaths = new Set([
+    'artifacts/sdk-packages/*/sbom/PVAD.Pdf.spdx.json',
+    'artifacts/sdk-packages/*/sbom/PVAD.Word.spdx.json',
+    'artifacts/sdk-packages/*/sbom/PVAD.Spreadsheet.spdx.json',
+    'artifacts/sdk-packages/*/sbom/PVAD.Generator.spdx.json',
+    'artifacts/sdk-packages/*/sbom/sdk-license-evidence.json',
+    'artifacts/sdk-packages/*/sbom/sdk-runtime-evidence.json',
+  ]);
+  for (const path of sdkEvidencePaths) assert.ok(paths.includes(path));
   let syntheticReviews = 0;
   for (const upload of uploads) {
     const entries = upload.with.path.trim().split('\n').map(value => value.trim());
@@ -166,7 +175,7 @@ test('CI never uploads support data or recipient keys and isolates fixed synthet
       assert.equal(upload.with['if-no-files-found'], 'ignore');
       continue;
     }
-    for (const path of entries) assert.match(path, /\/(?:[^/]+\.trx|report[^/]*\.json|cleanup\.json|run\.json|[^/]+-admission\.json|surface-validation\.json)$/);
+    for (const path of entries) if (!sdkEvidencePaths.has(path)) assert.match(path, /\/(?:[^/]+\.trx|report[^/]*\.json|cleanup\.json|run\.json|[^/]+-admission\.json|surface-validation\.json)$/);
   }
   assert.equal(syntheticReviews, 1);
   const runner = readFileSync(new URL('./joint-package-rehearsal.mjs', import.meta.url), 'utf8');

@@ -13,7 +13,7 @@ Whitespace-style exceptions apply only to the versioned vendor-file folders;
 their hashes, not reformatting, enforce integrity. Application code, this guide
 and the manifest retain normal whitespace checks.
 
-Twenty-six package versions expose their source commit in their NuGet
+Twenty-eight package versions expose their source commit in their NuGet
 metadata. Four use a version-matched upstream release tag because no embedded
 commit is available:
 

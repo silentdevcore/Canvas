@@ -576,7 +576,7 @@ test('Spreadsheet continuations stay product-bound and preserve fresh authoring 
       SpreadsheetCalculator: 'BeginOperation(PvadNativeOperation.SpreadsheetProcessing)',
       CsvSheetIo: 'BeginCapability(PvadNativeOperation.SpreadsheetProcessing, delimiter == \'\\t\' ? "export.tsv" : "export.csv")',
       XlsWorkbookIo: 'BeginCapability(PvadNativeOperation.SpreadsheetProcessing, "export.xls")',
-      PvadWorkbookBuilder: 'BeginCapability(PvadNativeOperation.SpreadsheetProcessing, Path.GetExtension(path).ToLowerInvariant() switch',
+      PvadWorkbookBuilder: 'BeginCapability(PvadNativeOperation.SpreadsheetProcessing, capability)',
     }[file];
     assert.ok(source.includes(admission), `${file} must admit its exact output capability`);
     assert.ok(source.includes('DemandContinuation(PvadLicenseProducts.Spreadsheet)'));
@@ -586,7 +586,13 @@ test('Spreadsheet continuations stay product-bound and preserve fresh authoring 
   assert.ok(authoring.includes('new XlsWorkbookIo().ExportAdmitted(_wb)'));
   assert.ok(authoring.includes('new ExcelWorkbookExporter().ExportAdmitted(_wb)'));
   assert.ok(authoring.includes('build(new PvadCellStyle(_dto.Style))'));
-  assert.ok(authoring.includes('Bold(bool on = true) { PvadLicense.Require(PvadLicenseProducts.Spreadsheet)'));
+  assert.ok(authoring.includes('var capability = Path.GetExtension(path).ToLowerInvariant() switch'));
+  for (const format of ['xlsx', 'xls', 'csv', 'tsv']) assert.ok(authoring.includes('"export.' + format + '"'));
+  assert.ok(authoring.includes('Bold(bool on = true) { PvadLicense.RequireCapability(PvadLicenseProducts.Spreadsheet, "document.edit")'));
+  const sdkAdmission = read('src/Infrastructure/PVAD.Infrastructure.Spreadsheet/SpreadsheetCreationAdmission.cs');
+  assert.ok(sdkAdmission.includes('PvadLicense.RequireCapability(PvadLicenseProducts.Spreadsheet, capability)'));
+  assert.ok(sdkAdmission.includes('Volatile.Read(ref current.closed)'));
+  assert.ok(authoring.includes('SpreadsheetCreationAdmission.Begin(capability)'));
   const matrix = JSON.parse(read('product-metadata/native-library-products.v1.json'));
   assert.equal(matrix.products.find(p => p.id === 'converter').enforced, true);
   assert.ok(matrix.continuationCoverage.covered.includes('spreadsheet-built-in-export-calculation-and-file-save'));

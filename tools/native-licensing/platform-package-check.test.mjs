@@ -8,10 +8,10 @@ import { migrationProjects } from './joint-package-rehearsal.mjs';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 function sample() {
   return { schemaVersion: 1, platform: 'linux', architecture: 'Arm64',
-    scope: 'native-products-and-migrations-fifty-three-assembly-graph',
-    modules: Object.keys(migrationProjects).map(name => name + '.dll'), independentPackageReferences: 51,
+    scope: 'native-products-and-migrations-fifty-six-assembly-graph',
+    modules: Object.keys(migrationProjects).map(name => name + '.dll'), independentPackageReferences: 54,
     singleProductProducts: ['converter', 'importer', 'pdf', 'spreadsheet', 'word'], singleProductChecks: 67,
-    unlicensedMetadataAssemblies: 53, unlicensedCoreDtoTypes: ['PVAD.Core.Contracts.DesignExportDto'], unlicensedContractChecks: 2,
+    unlicensedMetadataAssemblies: 56, unlicensedCoreDtoTypes: ['PVAD.Core.Contracts.DesignExportDto'], unlicensedContractChecks: 2,
     syntheticOnly: true, pdfPixelsEqual: true, jsonWordSpreadsheetEqual: true, nativeOcrExecuted: true,
     unprotectedRepeatVerified: true, testJitPolicy: 'inherited-runtime-settings',
     codeWorkerExecuted: true, codeWorkerPdfPixelsEqual: true, migrationProviderComparisonPassed: true,
@@ -145,4 +145,25 @@ test('each reviewed OS keeps package candidates, keys and maps out of report and
     'artifacts/native-joint-packages/*/raster-review/*.png']);
   assert.ok(job.steps.some(step => step.if === "runner.os == 'Windows'" && step.run?.includes('magick -version')));
   assert.ok(!JSON.stringify(job).includes('nuget push'));
+});
+
+test('SDK creation packages have independent native platform rehearsals', () => {
+  const require = createRequire(new URL('../../pvad-designer/package.json', import.meta.url));
+  const workflow = require('js-yaml').load(read('../../.github/workflows/native-library-licensing.yml'));
+  const job = workflow.jobs['sdk-package-protection'];
+  assert.equal(job['runs-on'], '${{ matrix.os }}');
+  assert.equal(job.strategy['fail-fast'], false);
+  assert.deepEqual(job.strategy.matrix.include, [
+    { os: 'ubuntu-24.04', platform: 'linux', architecture: 'x64' },
+    { os: 'windows-2025', platform: 'win32', architecture: 'x64' },
+    { os: 'macos-15', platform: 'darwin', architecture: 'arm64' },
+    { os: 'macos-15-intel', platform: 'darwin', architecture: 'x64' },
+  ]);
+  const guard = job.steps.findIndex(step => step.run?.includes('process.env.SDK_EXPECTED_ARCH'));
+  const rehearsal = job.steps.findIndex(step => step.run === 'node tools/native-licensing/sdk-security-rehearsal.mjs --packages');
+  assert.ok(guard >= 0 && rehearsal > guard);
+  assert.ok(job.steps.some(step => step.run?.startsWith('npm ci --prefix pvad-designer')));
+  assert.ok(job.steps.some(step => step.run?.includes('PVAD.SdkCreation.Tests.csproj')));
+  for (const path of ['docs/examples/creation-sdk/**', 'src/Core/PVAD.Core/**', 'assets/licenses/**',
+    'product-metadata/sdk-native-source-evidence.v1.json']) assert.ok(workflow.on.pull_request.paths.includes(path));
 });

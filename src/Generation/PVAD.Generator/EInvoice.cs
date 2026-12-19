@@ -118,7 +118,7 @@ public static partial class EInvoice
         ReadOnlyMemory<byte> xml,
         PvadEInvoiceOptions options)
     {
-        PvadLicense.RequireAccountCapability("pdf.e-invoice.validate");
+        PvadLicense.RequireCapability(PvadLicenseProducts.Pdf, "pdf.e-invoice.validate");
         return ValidateCore(xml, options);
     }
 
@@ -161,11 +161,14 @@ public static partial class EInvoice
             diagnostics);
     }
 
+#if !PVAD_SDK_CREATE_ONLY
     public static PvadEInvoiceRecognitionReport Recognize(ReadOnlyMemory<byte> xml)
     {
-        PvadLicense.RequireAccountCapability("pdf.e-invoice.read");
+        PvadLicense.RequireCapability(PvadLicenseProducts.Pdf, "pdf.e-invoice.read");
         return RecognizeCore(xml);
     }
+
+#endif
 
     private static PvadEInvoiceRecognitionReport RecognizeCore(ReadOnlyMemory<byte> xml)
     {
@@ -389,7 +392,7 @@ public static partial class EInvoice
         ReadOnlyMemory<byte> xml,
         PvadEInvoiceOptions options)
     {
-        PvadLicense.RequireAccountCapability("pdf.e-invoice.attach");
+        PvadLicense.RequireCapability(PvadLicenseProducts.Pdf, "pdf.e-invoice.attach");
         ArgumentNullException.ThrowIfNull(document);
         var validation = ValidateCore(xml, options);
         if (!validation.IsStructurallyValid)

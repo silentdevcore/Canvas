@@ -75,7 +75,7 @@ public static partial class EInvoice
         PvadEInvoiceDocument invoice,
         PvadEInvoiceOptions options)
     {
-        PvadLicense.RequireAccountCapability("pdf.e-invoice.create");
+        PvadLicense.RequireCapability(PvadLicenseProducts.Pdf, "pdf.e-invoice.create");
         ArgumentNullException.ThrowIfNull(invoice);
         ArgumentNullException.ThrowIfNull(options);
         var diagnostics = new List<PvadEInvoiceDiagnostic>();

@@ -183,7 +183,7 @@ export function collectNugetNotices(assets, destination, registryDirectory = not
   return records;
 }
 
-export function preparePackageDocuments({ name, version, assets, destination, documentation, nativeAssetInspector }) {
+export function preparePackageDocuments({ name, version, assets, destination, documentation, nativeAssetInspector, sdkCandidate }) {
   assert.match(name, /^PVAD\.[A-Za-z0-9.]+$/);
   assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.ok(!existsSync(destination), 'Never replace an existing documentation bundle.');
@@ -200,7 +200,57 @@ export function preparePackageDocuments({ name, version, assets, destination, do
   copyFileSync(compatibility, join(destination, 'reference/compatibility-identifiers.v1.json'));
   copyFileSync(join(root, 'docs/guides/PVAD.Native-Library-Activation.md'), join(destination, 'ACTIVATION.md'));
   copyFileSync(join(root, 'tools/native-licensing/package-assets/LICENSE-REFERENCE.md'), join(destination, 'LICENSE-REFERENCE.md'));
-  copyFileSync(join(root, 'tools/native-licensing/package-assets/README.md'), join(destination, 'README.md'));
+  if (sdkCandidate) {
+    assert.match(sdkCandidate.id, /^PVAD\.[A-Za-z0-9.]+$/);
+    assert.ok(sdkCandidate.version.startsWith(version + '-sdk-rehearsal.'));
+    const exampleName = { 'PVAD.Pdf': 'Pdf', 'PVAD.Word': 'Word',
+      'PVAD.Spreadsheet': 'Spreadsheet', 'PVAD.Generator': 'Bundle' }[sdkCandidate.id];
+    const example = exampleName
+      ? readFileSync(join(root, 'docs/examples/creation-sdk', exampleName + 'Example.cs'), 'utf8') : null;
+    const entryInstructions = example ? `
+## Local candidate example
+
+In a net10.0 console project configured with the isolated SDK and dependency
+feeds, reference this exact candidate version:
+
+\`\`\`xml
+<PackageReference Include="${sdkCandidate.id}" Version="[${sdkCandidate.version}]" />
+\`\`\`
+
+Replace Program.cs with the following source. The first argument is the
+synthetic license file; the second is a new output path (directory for the bundle).
+Scoped licenses must authorize the products and capabilities exercised by the code.
+
+\`\`\`csharp
+${example.trimEnd()}
+\`\`\`
+` : '\nThis dependency package is installed transitively by the creation entry packages.\n';
+    writeFileSync(join(destination, 'README.md'), `# ${sdkCandidate.id}
+
+PVADE .NET 10 creation SDK, local synthetic-trust rehearsal version
+${sdkCandidate.version}. This package is a technical test candidate for an
+isolated local feed. Publication and customer distribution require separate
+approval and a manufacturer-provisioned build.
+
+The four creation entry packages are PVAD.Pdf, PVAD.Word, PVAD.Spreadsheet and
+PVAD.Generator (all three). Spreadsheet output supports XLSX, CSV and TSV.
+General file import, migration and OCR are Designer/server functions. Technical
+dependency assemblies are installed transitively using matching package versions.
+PDF/A, PDF/UA and non-Latin text require suitable caller-supplied fonts through
+PdfFontLoader. Font binaries are excluded from this candidate.
+
+Load the appropriate signed native product license using
+\`PvadLicense.LoadFromFile\` before generating output. Installation does not
+grant processing rights. The activation reference describes the shared license
+contract and uses a PDF example for the PDF and bundle packages.
+${entryInstructions}
+See documentation-manifest.json for the actual package and assembly identities,
+API XML and third-party dependency evidence. Legal, runtime and publisher
+approvals remain pending. Do not distribute or publish this rehearsal candidate.
+`);
+  } else {
+    copyFileSync(join(root, 'tools/native-licensing/package-assets/README.md'), join(destination, 'README.md'));
+  }
   copyFileSync(documentation.file, join(destination, name + '.xml'));
   assert.equal(hash(readFileSync(documentation.file)), documentation.xmlSha256);
   const notices = collectNugetNotices(assets, join(destination, 'third-party'), noticeRegistryDirectory, nativeAssetInspector);
@@ -228,7 +278,8 @@ export function preparePackageDocuments({ name, version, assets, destination, do
     }
   }
   visit(destination);
-  const result = { schemaVersion: 1, package: name, version, publicationReady: false,
+  const result = { schemaVersion: 1, package: sdkCandidate?.id ?? name, version: sdkCandidate?.version ?? version,
+    ...(sdkCandidate ? { productVersion: version, syntheticOnly: true } : {}), publicationReady: false,
     legal: { status: 'unapproved-candidate-not-contractual-acceptance', version: license.version,
       authoritativeLocale: legal.authoritativeLocale, governingLaw: legal.governingLaw,
       sourceSha256: hash(legalBytes), sourceManifestSha256: hash(readFileSync(manifestPath)),

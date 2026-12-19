@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "scope": "upstream-source-tree-candidates-not-proof-of-rid-binary-linkage",
+  "legalApprovalGranted": false,
+  "families": [
+    {
+      "packageFamily": "SkiaSharp",
+      "version": "3.119.2",
+      "declaredRepositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://github.com/mono/SkiaSharp",
+      "sourceCommit": "2888c737ad016d584c74525e2d35db5097ea8576",
+      "externalsTree": "9ee142f2dfd86d237bda2223ab8b738e2a8abf35",
+      "skiaSourceCommit": "927041a58f130e0dd0562ba86cb4170989ad39e9",
+      "gitmodulesUrl": "https://raw.githubusercontent.com/mono/SkiaSharp/2888c737ad016d584c74525e2d35db5097ea8576/.gitmodules",
+      "gitmodulesSha256": "bf22cc02b77906ab208afe759eb356ba1e2ebb1be9961aa9ea40c2792b9e7b4d",
+      "externalsTreeUrl": "https://api.github.com/repos/mono/SkiaSharp/git/trees/9ee142f2dfd86d237bda2223ab8b738e2a8abf35",
+      "externalsTreeSha256": "fccf8260a8aaac4870d5ed475d5c7d0bcbfe2115c8e0e52f161aa1daaf251525",
+      "dependencyManifestUrl": "https://raw.githubusercontent.com/mono/skia/927041a58f130e0dd0562ba86cb4170989ad39e9/DEPS",
+      "dependencyManifestSha256": "022000bf923415adf0c483cc437927d4c6d73682b353227ece27481bc0e028c7",
+      "sourceDependencyCandidates": [
+        {
+          "path": "third_party/externals/brotli",
+          "repository": "https://skia.googlesource.com/external/github.com/google/brotli.git",
+          "commit": "6d03dfbedda1615c4cba1211f8d81735575209c8"
+        },
+        {
+          "path": "third_party/externals/d3d12allocator",
+          "repository": "https://skia.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator.git",
+          "commit": "169895d529dfce00390a20e69c2f516066fe7a3b"
+        },
+        {
+          "path": "third_party/externals/abseil-cpp",
+          "repository": "https://skia.googlesource.com/external/github.com/abseil/abseil-cpp.git",
+          "commit": "cb436cf0142b4cbe47aae94223443df7f82e2920"
+        },
+        {
+          "path": "third_party/externals/dng_sdk",
+          "repository": "https://android.googlesource.com/platform/external/dng_sdk.git",
+          "commit": "c8d0c9b1d16bfda56f15165d39e0ffa360a11123"
+        },
+        {
+          "path": "third_party/externals/egl-registry",
+          "repository": "https://skia.googlesource.com/external/github.com/KhronosGroup/EGL-Registry",
+          "commit": "b055c9b483e70ecd57b3cf7204db21f5a06f9ffe"
+        },
+        {
+          "path": "third_party/externals/expat",
+          "repository": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git",
+          "commit": "2691aff4304a6d7e053199c205620136481b9dd1"
+        },
+        {
+          "path": "third_party/externals/freetype",
+          "repository": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
+          "commit": "83af801b552111e37d9466a887e1783a0fb5f196"
+        },
+        {
+          "path": "third_party/externals/harfbuzz",
+          "repository": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git",
+          "commit": "2b3631a866b3077d9d675caa4ec9010b342b5a7c"
+        },
+        {
+          "path": "third_party/externals/highway",
+          "repository": "https://chromium.googlesource.com/external/github.com/google/highway.git",
+          "commit": "424360251cdcfc314cfc528f53c872ecd63af0f0"
+        },
+        {
+          "path": "third_party/externals/imgui",
+          "repository": "https://skia.googlesource.com/external/github.com/ocornut/imgui.git",
+          "commit": "55d35d8387c15bf0cfd71861df67af8cfbda7456"
+        },
+        {
+          "path": "third_party/externals/libavif",
+          "repository": "https://skia.googlesource.com/external/github.com/AOMediaCodec/libavif.git",
+          "commit": "f49462dc93784bf34148715eee36ab6697ca0b35"
+        },
+        {
+          "path": "third_party/externals/libgav1",
+          "repository": "https://chromium.googlesource.com/codecs/libgav1.git",
+          "commit": "0fb779c1e169fe6c229cd1fa9cc6ea6feeb441da"
+        },
+        {
+          "path": "third_party/externals/libgrapheme",
+          "repository": "https://skia.googlesource.com/external/github.com/FRIGN/libgrapheme/",
+          "commit": "c0cab63c5300fa12284194fbef57aa2ed62a94c0"
+        },
+        {
+          "path": "third_party/externals/libjpeg-turbo",
+          "repository": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git",
+          "commit": "927aabfcd26897abb9776ecf2a6c38ea5bb52ab6"
+        },
+        {
+          "path": "third_party/externals/libjxl",
+          "repository": "https://chromium.googlesource.com/external/gitlab.com/wg1/jpeg-xl.git",
+          "commit": "a205468bc5d3a353fb15dae2398a101dff52f2d3"
+        },
+        {
+          "path": "third_party/externals/libpng",
+          "repository": "https://skia.googlesource.com/third_party/libpng.git",
+          "commit": "f5e92d76973a7a53f517579bc95d61483bf108c0"
+        },
+        {
+          "path": "third_party/externals/libwebp",
+          "repository": "https://chromium.googlesource.com/webm/libwebp.git",
+          "commit": "ca332209cb5567c9b249c86788cb2dbf8847e760"
+        },
+        {
+          "path": "third_party/externals/libyuv",
+          "repository": "https://chromium.googlesource.com/libyuv/libyuv.git",
+          "commit": "d248929c059ff7629a85333699717d7a677d8d96"
+        },
+        {
+          "path": "third_party/externals/microhttpd",
+          "repository": "https://android.googlesource.com/platform/external/libmicrohttpd",
+          "commit": "748945ec6f1c67b7efc934ab0808e1d32f2fb98d"
+        },
+        {
+          "path": "third_party/externals/oboe",
+          "repository": "https://chromium.googlesource.com/external/github.com/google/oboe.git",
+          "commit": "b02a12d1dd821118763debec6b83d00a8a0ee419"
+        },
+        {
+          "path": "third_party/externals/opengl-registry",
+          "repository": "https://skia.googlesource.com/external/github.com/KhronosGroup/OpenGL-Registry",
+          "commit": "14b80ebeab022b2c78f84a573f01028c96075553"
+        },
+        {
+          "path": "third_party/externals/piex",
+          "repository": "https://android.googlesource.com/platform/external/piex.git",
+          "commit": "bb217acdca1cc0c16b704669dd6f91a1b509c406"
+        },
+        {
+          "path": "third_party/externals/vulkanmemoryallocator",
+          "repository": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator",
+          "commit": "c788c52156f3ef7bc7ab769cb03c110a53ac8fcb"
+        },
+        {
+          "path": "third_party/externals/vulkan-deps",
+          "repository": "https://chromium.googlesource.com/vulkan-deps",
+          "commit": "1e40b8e966f5dbac2e886e5ba1eb30f660cd5cf9"
+        },
+        {
+          "path": "third_party/externals/spirv-cross",
+          "repository": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross",
+          "commit": "6e1fb9b09efadee38748e0fd0e6210d329087e89"
+        },
+        {
+          "path": "third_party/externals/spirv-headers",
+          "repository": "https://skia.googlesource.com/external/github.com/KhronosGroup/SPIRV-Headers.git",
+          "commit": "79743b899fde5c954897b2694291002626358fac"
+        },
+        {
+          "path": "third_party/externals/spirv-tools",
+          "repository": "https://skia.googlesource.com/external/github.com/KhronosGroup/SPIRV-Tools.git",
+          "commit": "1bc0e6f59abc3c9cd75f93baef47e9612a448045"
+        },
+        {
+          "path": "third_party/externals/vello",
+          "repository": "https://skia.googlesource.com/external/github.com/linebender/vello.git",
+          "commit": "ee3a076b291d206c361431cc841407adf265c692"
+        },
+        {
+          "path": "third_party/externals/vulkan-headers",
+          "repository": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Headers",
+          "commit": "7e691380166fb1cd9b193ac9db896bc23a4ea9ad"
+        },
+        {
+          "path": "third_party/externals/vulkan-tools",
+          "repository": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools",
+          "commit": "3a19c1973f0e4732b8f3746593aee2ac425ecb78"
+        },
+        {
+          "path": "third_party/externals/vulkan-utility-libraries",
+          "repository": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Utility-Libraries",
+          "commit": "2169a0849e3df4e2133b728dec67d3b16bd30263"
+        },
+        {
+          "path": "third_party/externals/wuffs",
+          "repository": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
+          "commit": "e3f919ccfe3ef542cfc983a82146070258fb57f8"
+        },
+        {
+          "path": "third_party/externals/zlib",
+          "repository": "https://chromium.googlesource.com/chromium/src/third_party/zlib",
+          "commit": "e432200a7931de1b0b1b50201aac8a46d9380cb2"
+        }
+      ],
+      "binaryComponentAttribution": "review-required",
+      "legalApprovalGranted": false
+    },
+    {
+      "packageFamily": "HarfBuzzSharp",
+      "version": "14.4.0.100",
+      "declaredRepositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://github.com/mono/SkiaSharp",
+      "sourceCommit": "c4ef20229bd56e41731aa94eebe8b082b8ef886c",
+      "externalsTree": "3183b276b588d4e01cfaf4211515f690897b0238",
+      "skiaSourceCommit": "d1717dc22ef2203b7fc9bf0e01078b37b1a4af6b",
+      "gitmodulesUrl": "https://raw.githubusercontent.com/mono/SkiaSharp/c4ef20229bd56e41731aa94eebe8b082b8ef886c/.gitmodules",
+      "gitmodulesSha256": "9d5275fdc462257c08a8194e560cebe5a3cc42c6ac893ceda2b13c13033536ec",
+      "externalsTreeUrl": "https://api.github.com/repos/mono/SkiaSharp/git/trees/3183b276b588d4e01cfaf4211515f690897b0238",
+      "externalsTreeSha256": "984d139e1bb3d1f0458c2875385fbd8ad6b2ab073235e1aaf287ca34e361eb57",
+      "dependencyManifestUrl": "https://raw.githubusercontent.com/mono/skia/d1717dc22ef2203b7fc9bf0e01078b37b1a4af6b/DEPS",
+      "dependencyManifestSha256": "aa1cf6fa9415b5d9b8efaddcd32fd90fd7220a97c9cd94438c03b9cfb21e7afb",
+      "sourceDependencyCandidates": [
+        {
+          "path": "third_party/externals/brotli",
+          "repository": "https://skia.googlesource.com/external/github.com/google/brotli.git",
+          "commit": "028fb5a23661f123017c060daa546b55cf4bde29"
+        },
+        {
+          "path": "third_party/externals/d3d12allocator",
+          "repository": "https://skia.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator.git",
+          "commit": "169895d529dfce00390a20e69c2f516066fe7a3b"
+        },
+        {
+          "path": "third_party/externals/expat",
+          "repository": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git",
+          "commit": "c7ffbf3879f6aef7a7b020ef84ddb4ee00222b19"
+        },
+        {
+          "path": "third_party/externals/freetype",
+          "repository": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
+          "commit": "0a0221a1347e2f1e07c395263540026e9a0aa7c7"
+        },
+        {
+          "path": "third_party/externals/harfbuzz",
+          "repository": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git",
+          "commit": "36cb489cb02ce4b92099669ba9f9bea348eff93f"
+        },
+        {
+          "path": "third_party/externals/libjpeg-turbo",
+          "repository": "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
+          "commit": "9217719d3a58633923b096af4c1d50d304768a64"
+        },
+        {
+          "path": "third_party/externals/libpng",
+          "repository": "https://skia.googlesource.com/third_party/libpng.git",
+          "commit": "3061454d980de7d53608f594194cfac722721d2a"
+        },
+        {
+          "path": "third_party/externals/libwebp",
+          "repository": "https://chromium.googlesource.com/webm/libwebp.git",
+          "commit": "4fa21912338357f89e4fd51cf2368325b59e9bd9"
+        },
+        {
+          "path": "third_party/externals/vulkanmemoryallocator",
+          "repository": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator",
+          "commit": "eb744ea7a2b17040121b4bbb4d6f9e8a77e3cae7"
+        },
+        {
+          "path": "third_party/externals/spirv-cross",
+          "repository": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross",
+          "commit": "b8fcf307f1f347089e3c46eb4451d27f32ebc8d3"
+        },
+        {
+          "path": "third_party/externals/vulkan-headers",
+          "repository": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Headers",
+          "commit": "74d8a6cb930c68ef617b202c3ff3c59d919e086b"
+        },
+        {
+          "path": "third_party/externals/wuffs",
+          "repository": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
+          "commit": "e3f919ccfe3ef542cfc983a82146070258fb57f8"
+        },
+        {
+          "path": "third_party/externals/zlib",
+          "repository": "https://chromium.googlesource.com/chromium/src/third_party/zlib",
+          "commit": "89921383f1f51331f48a2dc843403779770ea3a9"
+        }
+      ],
+      "binaryComponentAttribution": "review-required",
+      "legalApprovalGranted": false
+    }
+  ]
+}

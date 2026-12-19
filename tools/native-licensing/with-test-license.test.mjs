@@ -115,3 +115,26 @@ test('revocation fixtures are domain-separated signed cumulative metadata and ne
     assert.throws(() => main(['revocation', '--foreign-build']));
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
+
+test('SDK security fixtures carry explicit signed creation scopes and no production keys', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'pvad-sdk-license-contract-'));
+  try {
+    const now = Date.now();
+    const paths = createTestLicenses(directory, now, false, false, false, true, false, true);
+    const trust = JSON.parse(readFileSync(paths.trustPath));
+    const payloads = Object.fromEntries(['sdk-scoped', 'sdk-create-edit', 'sdk-export-only', 'sdk-future'].map(name => {
+      const envelope = JSON.parse(readFileSync(paths[name]));
+      const bytes = Buffer.from(envelope.payload, 'base64');
+      assert.ok(verify('sha256', bytes, { key: trust.keys[0].publicKeyPem, dsaEncoding: 'ieee-p1363' }, Buffer.from(envelope.signature, 'base64')));
+      const payload = JSON.parse(bytes);
+      assert.equal(envelope.schemaVersion, payload.schemaVersion);
+      return [name, payload];
+    }));
+    assert.equal(payloads['sdk-scoped'].schemaVersion, 2);
+    assert.deepEqual(payloads['sdk-scoped'].accountScope.capabilities, ['document.create', 'export.pdf', 'export.docx', 'export.xlsx']);
+    assert.deepEqual(payloads['sdk-create-edit'].accountScope.capabilities, ['document.create', 'document.edit', 'export.pdf', 'export.docx', 'export.xlsx']);
+    assert.deepEqual(payloads['sdk-export-only'].accountScope.capabilities, ['export.pdf', 'export.docx', 'export.xlsx']);
+    assert.ok(Date.parse(payloads['sdk-future'].validFrom) > now);
+    assert.ok(!readdirSync(directory).some(name => name.endsWith('.pem')));
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});

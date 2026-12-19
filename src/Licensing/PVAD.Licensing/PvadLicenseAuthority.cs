@@ -82,12 +82,13 @@ internal sealed class PvadLicenseAuthority(
         }
     }
 
-    internal PvadLicenseOperation RequireCapability(string product, string capability)
+    internal PvadLicenseOperation RequireCapability(string product, string capability, string? additionalCapability = null)
     {
         lock (gate)
         {
             var admitted = Require(current?.Payload, product, null);
             CheckCapability(current!.Payload, capability);
+            if (additionalCapability is not null) CheckCapability(current.Payload, additionalCapability);
             return admitted;
         }
     }

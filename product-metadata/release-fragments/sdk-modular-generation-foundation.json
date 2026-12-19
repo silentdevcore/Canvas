@@ -1,0 +1,15 @@
+{
+  "id": "sdk-modular-generation-foundation",
+  "impact": "patch",
+  "components": [
+    "sdk",
+    "generator",
+    "documentation"
+  ],
+  "category": "fixed",
+  "summary": "Enforce product and capability grants for electronic invoice and spreadsheet authoring, including workbook and sheet renaming. Improve export input handling and document planned SDK packages.",
+  "breaking": false,
+  "documentation": [
+    "/docs/examples/creation-sdk/README.md"
+  ]
+}

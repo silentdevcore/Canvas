@@ -37,6 +37,17 @@ for (const artifact of ['webapi', 'designer', 'webapi-container']) {
   if (!artifacts.has(artifact)) fail(`missing SBOM artifact ${artifact}`);
 }
 
+if (JSON.stringify(catalog.sbom.sdkCandidateArtifacts) !== JSON.stringify(['PVAD.Pdf', 'PVAD.Word', 'PVAD.Spreadsheet', 'PVAD.Generator'])) {
+  fail('SDK candidate SBOM coverage must include all four customer packages');
+}
+const nativeLicensingWorkflow = await read('.github/workflows/native-library-licensing.yml');
+if (!nativeLicensingWorkflow.includes('sdk-security-rehearsal.mjs --packages') ||
+    !['PVAD.Pdf.spdx.json', 'PVAD.Word.spdx.json', 'PVAD.Spreadsheet.spdx.json',
+      'PVAD.Generator.spdx.json', 'sdk-license-evidence.json', 'sdk-runtime-evidence.json']
+      .every(file => nativeLicensingWorkflow.includes('artifacts/sdk-packages/*/sbom/' + file))) {
+  fail('SDK package CI must generate and retain candidate SBOM evidence');
+}
+
 const decisions = catalog.licenseDecisions ?? [];
 const pending = decisions.filter((decision) => !decision.productionApproved);
 if (catalog.productionReady === (pending.length > 0)) {

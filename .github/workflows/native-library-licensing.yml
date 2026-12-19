@@ -7,9 +7,10 @@ on:
     paths:
       - 'src/Licensing/**'
       - 'src/Core/PVAD.Domain/**'
+      - 'src/Core/PVAD.Core/**'
       - 'src/Infrastructure/PVAD.Infrastructure.Persistence/**'
       - 'src/Generation/PVAD.Pdf/**'
-      - 'src/Generation/PVAD.Generator/**'
+      - 'src/Generation/PVAD.Generator*/**'
       - 'src/Infrastructure/PVAD.Infrastructure.Word/**'
       - 'src/Infrastructure/PVAD.Infrastructure.Spreadsheet/**'
       - 'src/Infrastructure/PVAD.Infrastructure.Converters/**'
@@ -22,6 +23,10 @@ on:
       - 'tools/native-licensing/**'
       - 'operator-docs/PVAD.Native-Library-License-Issuance.md'
       - 'docs/guides/PVAD.Native-Library-Activation.md'
+      - 'docs/examples/creation-sdk/**'
+      - 'assets/licenses/**'
+      - 'assets/fonts/**'
+      - 'product-metadata/sdk-native-source-evidence.v1.json'
       - 'tests/PVAD.Licensing.Tests/**'
       - 'tests/Directory.Build.props'
       - 'tests/Shared/PvadNativeLicenseBootstrap.cs'
@@ -31,6 +36,7 @@ on:
       - 'tests/PVAD.Infrastructure.Converters.Tests/**'
       - 'tests/PVAD.Infrastructure.Pdf.Tests/**'
       - 'tests/PVAD.Generator.Tests/**'
+      - 'tests/PVAD.SdkCreation.Tests/**'
       - 'tests/PVAD.Importer.Tests/**'
       - 'tests/PVAD.FileImporter.Tests/**'
       - 'tests/PVAD.FileImporter.ImageOcr.Tests/**'
@@ -518,3 +524,68 @@ jobs:
             artifacts/native-engine-tests/*/run.json
           if-no-files-found: warn
           retention-days: 14
+
+
+  sdk-package-protection:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+            architecture: x64
+          - os: windows-2025
+            platform: win32
+            architecture: x64
+          - os: macos-15
+            platform: darwin
+            architecture: arm64
+          - os: macos-15-intel
+            platform: darwin
+            architecture: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      MSBUILDNOINPROCNODE: '1'
+      DOTNET_CLI_USE_MSBUILD_SERVER: '0'
+      MSBUILDDISABLENODEREUSE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+    steps:
+      - name: Preserve source bytes on Windows
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Install pinned contract parser dependencies
+        run: npm ci --prefix pvad-designer --ignore-scripts --no-audit --no-fund
+      - name: Verify SDK runner architecture
+        env:
+          SDK_EXPECTED_PLATFORM: ${{ matrix.platform }}
+          SDK_EXPECTED_ARCH: ${{ matrix.architecture }}
+        run: node -e "if(process.platform !== process.env.SDK_EXPECTED_PLATFORM || process.arch !== process.env.SDK_EXPECTED_ARCH) process.exit(1)"
+      - name: Creation-only SDK API contract
+        run: node tools/native-licensing/with-test-license.mjs test tests/PVAD.SdkCreation.Tests/PVAD.SdkCreation.Tests.csproj --verbosity minimal
+      - name: SDK license, protected packages and offline consumption
+        run: node tools/native-licensing/sdk-security-rehearsal.mjs --packages
+      - name: Upload content-free SDK evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-sdk-evidence-${{ matrix.os }}
+          path: |
+            artifacts/sdk-packages/*/report.json
+            artifacts/sdk-packages/*/cleanup.json
+            artifacts/sdk-packages/*/sbom/PVAD.Pdf.spdx.json
+            artifacts/sdk-packages/*/sbom/PVAD.Word.spdx.json
+            artifacts/sdk-packages/*/sbom/PVAD.Spreadsheet.spdx.json
+            artifacts/sdk-packages/*/sbom/PVAD.Generator.spdx.json
+            artifacts/sdk-packages/*/sbom/sdk-license-evidence.json
+            artifacts/sdk-packages/*/sbom/sdk-runtime-evidence.json
+          if-no-files-found: ignore

@@ -22,6 +22,7 @@ test('SBOM coverage includes every shipped execution surface', async () => {
   );
   assert.equal(catalog.sbom.format, 'SPDX-JSON');
   assert.equal(catalog.sbom.version, '2.2-or-later');
+  assert.deepEqual(catalog.sbom.sdkCandidateArtifacts, ['PVAD.Pdf', 'PVAD.Word', 'PVAD.Spreadsheet', 'PVAD.Generator']);
 });
 
 test('cryptographic dependencies retain the reviewed security patches', async () => {

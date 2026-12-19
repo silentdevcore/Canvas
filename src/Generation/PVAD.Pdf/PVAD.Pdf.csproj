@@ -1,7 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <PackageId Condition="'$(PvadSdkDistribution)' == 'true'">PVAD.Pdf.Engine</PackageId>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <!-- Emit the XML doc file for the PVAD.Generator.Pdf engine API for DocFX/IntelliSense.
@@ -10,12 +11,15 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(PvadSdkDistribution)' == 'true'">
+    <DefineConstants>$(DefineConstants);PVAD_SDK_CREATE_ONLY</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../Licensing/PVAD.Licensing/PVAD.Licensing.csproj" />
-    <InternalsVisibleTo Include="PVAD.Infrastructure.Pdf" />
-    <InternalsVisibleTo Include="PVAD.Infrastructure.Pdf.Tests" />
-    <InternalsVisibleTo Include="PVAD.Importer" />
-    <InternalsVisibleTo Include="PVAD.WebApi" />
+    <InternalsVisibleTo Include="PVAD.Infrastructure.Pdf" Condition="'$(PvadSdkDistribution)' != 'true'" />
+    <InternalsVisibleTo Include="PVAD.Infrastructure.Pdf.Tests" Condition="'$(PvadSdkDistribution)' != 'true'" />
+    <InternalsVisibleTo Include="PVAD.Importer" Condition="'$(PvadSdkDistribution)' != 'true'" />
+    <InternalsVisibleTo Include="PVAD.WebApi" Condition="'$(PvadSdkDistribution)' != 'true'" />
   </ItemGroup>
 
   <ItemGroup>

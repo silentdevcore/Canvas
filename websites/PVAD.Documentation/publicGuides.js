@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 export const publicGuidePaths = [
   'docs/architecture/designer-assets.md', 'docs/architecture/existing-pdf-boundaries.md',
   'docs/examples/first-pdf/README.md',
+  'docs/examples/creation-sdk/README.md',
   'docs/csharp-cookbook.md', 'docs/native-designer-project-formats.md',
   'docs/charts.md', 'docs/code-designer-workspace.md',
   'docs/guides/PVAD.Styled-Table-Pagination.md',
@@ -16,6 +17,10 @@ export const publicExamplePaths = [
   'docs/examples/first-pdf/FirstPdf.csproj',
   'docs/examples/first-pdf/Program.cs',
   'docs/examples/first-pdf/FirstPdfExample.cs',
+  'docs/examples/creation-sdk/PdfExample.cs',
+  'docs/examples/creation-sdk/WordExample.cs',
+  'docs/examples/creation-sdk/SpreadsheetExample.cs',
+  'docs/examples/creation-sdk/BundleExample.cs',
 ];
 
 export function publicGuidesPlugin() {

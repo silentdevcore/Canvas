@@ -32,7 +32,7 @@ function bytes(directory, path, limit) {
   return readFileSync(current);
 }
 
-export function createNativePackageInspector(inspectArchive) {
+export function createNativePackageInspector(inspectArchive, inspectPayload = null) {
   assert.equal(typeof inspectArchive, 'function');
   const inspected = new Map();
   return ({ packageDirectory, archiveFile, files }) => {
@@ -66,7 +66,7 @@ export function createNativePackageInspector(inspectArchive) {
       const cached = bytes(packageDirectory, candidate.file, 128 * 1024 * 1024);
       assert.equal(cached.length, proof.bytes);
       assert.equal(sha256(cached), proof.sha256, 'Native cache payload changed after inspection.');
-      return { ...candidate, bytes: proof.bytes, sha256: proof.sha256, componentAttribution: 'review-required' };
+      return { ...candidate, ...(inspectPayload ? inspectPayload(candidate, cached) : {}), bytes: proof.bytes, sha256: proof.sha256, componentAttribution: 'review-required' };
     });
     return { status: 'archive-and-cache-verified', archiveSha256, archiveSha512: digest,
       cacheDigestVerified: true, archiveAuthenticity: 'not-verified', nativeComponentsReviewed: false, assets };

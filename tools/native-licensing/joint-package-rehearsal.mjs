@@ -28,6 +28,9 @@ export const projects = Object.freeze({
   'PVAD.Infrastructure.Pdf': 'src/Infrastructure/PVAD.Infrastructure.Pdf/PVAD.Infrastructure.Pdf.csproj',
   'PVAD.Infrastructure.Word': 'src/Infrastructure/PVAD.Infrastructure.Word/PVAD.Infrastructure.Word.csproj',
   'PVAD.Infrastructure.Spreadsheet': 'src/Infrastructure/PVAD.Infrastructure.Spreadsheet/PVAD.Infrastructure.Spreadsheet.csproj',
+  'PVAD.Generator.Pdf': 'src/Generation/PVAD.Generator.Pdf/PVAD.Generator.Pdf.csproj',
+  'PVAD.Generator.Word': 'src/Generation/PVAD.Generator.Word/PVAD.Generator.Word.csproj',
+  'PVAD.Generator.Spreadsheet': 'src/Generation/PVAD.Generator.Spreadsheet/PVAD.Generator.Spreadsheet.csproj',
   'PVAD.Generator': 'src/Generation/PVAD.Generator/PVAD.Generator.csproj',
 });
 export const importerProjects = Object.freeze({
@@ -234,7 +237,7 @@ export function main(args) {
         copyFileSync(join(protectedDirectory, name), join(protectedCodeWorker, name));
         codeWorkerHashes[name] = sha(join(protectedCodeWorker, name));
       }
-      assert.equal(Object.keys(codeWorkerHashes).length, 10, 'The CodeWorker dependency graph changed.');
+      assert.equal(Object.keys(codeWorkerHashes).length, 13, 'The CodeWorker dependency graph changed.');
     }
     // Resolution inputs remain byte-identical and are never supplied as Obfuscar modules.
     const thirdParty = readdirSync(original).filter(name => name.endsWith('.dll') && !name.startsWith('PVAD.') && name !== 'GeneratorPackageProbe.dll');
@@ -411,7 +414,7 @@ export function main(args) {
       pageHashes(join(work, 'original-result'), 'code-worker.pdf', 'code-worker', 2), 'Protected CodeWorker PDF pixels differ.');
     for (const name of thirdParty) assert.equal(sha(join(protectedDirectory, name)), sha(join(original, name)));
     const supportRetention = rehearseSupportRetention({ original, protectedDirectory, modules, work, version });
-    report = { schemaVersion: 1, scope: includeMigrations ? 'native-products-and-migrations-fifty-three-assembly-graph' : includeExecution ? 'generator-importer-converter-workers-fifteen-assembly-graph' : includeImporter ? 'generator-importer-ocr-thirteen-assembly-graph' : 'generator-nine-assembly-graph', version, syntheticOnly: true,
+    report = { schemaVersion: 1, scope: includeMigrations ? 'native-products-and-migrations-fifty-six-assembly-graph' : includeExecution ? 'generator-importer-converter-workers-eighteen-assembly-graph' : includeImporter ? 'generator-importer-ocr-sixteen-assembly-graph' : 'generator-twelve-assembly-graph', version, syntheticOnly: true,
       platform: process.platform, architecture: after.processArchitecture, modules, publicApi: surfaces,
       baselineChecks: before.checks.length, protectedChecks: after.checks.length,
       unprotectedRepeatVerified: true, testJitPolicy: 'inherited-runtime-settings',

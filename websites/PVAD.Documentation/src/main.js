@@ -4740,6 +4740,7 @@ function renderGetStarted() {
               <p class="pvad-kicker">Path 1 · .NET SDK</p>
               <h3 id="get-started-sdk-title">From a checkout to offer.pdf</h3>
               <p>The package is not published on NuGet yet, so this path uses the example in the repository. When a package is released, it replaces the project reference.</p>
+              <p>The planned creation packages are <code>PVAD.Pdf</code>, <code>PVAD.Word</code>, <code>PVAD.Spreadsheet</code> and <code>PVAD.Generator</code> (all three). See the <a href="docs/examples/creation-sdk/README.md">creation SDK package guide and four C# examples</a> for the approved-feed setup, native licensing and runtime requirements.</p>
               <ol class="gs-steps">
                 ${step(1, 'Prepare', '<p>.NET 10 SDK, a repository checkout and your native license file, here <code>native-license.json</code>.</p>')}
                 ${step(2, 'Read the code', `<p><code>docs/examples/first-pdf/FirstPdfExample.cs</code></p><pre class="gs-code" tabindex="0" aria-label="FirstPdfExample.cs"><code>var document = Pdf.CreateDocument();

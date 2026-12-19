@@ -73,7 +73,12 @@
         "docs/schema/design-export.schema.json",
         "docs/native-designer-project-formats.md",
         "src/Core/PVAD.Core/Contracts/DesignExportDto.cs",
-        "pvad-designer/src/features/docs/docs-workspace.css"
+        "pvad-designer/src/features/docs/docs-workspace.css",
+        "docs/examples/creation-sdk/README.md",
+        "docs/examples/creation-sdk/PdfExample.cs",
+        "docs/examples/creation-sdk/WordExample.cs",
+        "docs/examples/creation-sdk/SpreadsheetExample.cs",
+        "docs/examples/creation-sdk/BundleExample.cs"
       ],
       "sectionIds": [
         "quick-start--guide-1",

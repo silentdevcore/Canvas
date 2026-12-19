@@ -21,11 +21,17 @@ internal sealed class PdfWriter
     public PdfWriteResult Write(PdfDocument document, PdfSaveOptions? options = null)
     {
         // Recheck on each export, before mutations or output; an admitted write may finish.
-        using var operation = PvadLicense.BeginCapability(PvadNativeOperation.PdfSerialization, "export.pdf",
-            options?.ComplianceProfile is { } profile && profile != PdfComplianceProfile.None ? "pdf.compliance.convert" : null);
+        var additionalCapability = options?.ComplianceProfile is { } profile && profile != PdfComplianceProfile.None
+            ? "pdf.compliance.convert" : null;
+#if PVAD_SDK_CREATE_ONLY
+        PvadLicense.RequireCapability(PvadLicenseProducts.Pdf, "export.pdf", additionalCapability);
+#else
+        using var operation = PvadLicense.BeginCapability(PvadNativeOperation.PdfSerialization, "export.pdf", additionalCapability);
+#endif
         return WriteCore(document, options);
     }
 
+#if !PVAD_SDK_CREATE_ONLY
     // Only a fresh, empty page can cross this dependency boundary; no caller document escapes.
     internal static byte[] CreateBlankPageForImporter(double width, double height)
     {
@@ -68,6 +74,8 @@ internal sealed class PdfWriter
         PvadLicense.DemandDependency(PvadNativeDependency.OcrResultPdf);
         return new PdfWriter().WriteCore(document, null).Bytes;
     }
+
+#endif
 
     private PdfWriteResult WriteCore(PdfDocument document, PdfSaveOptions? options)
     {

@@ -14,13 +14,21 @@ public sealed class SpreadsheetCalculator
 {
     public SpreadsheetDto Calculate(SpreadsheetDto workbook)
     {
+#if PVAD_SDK_CREATE_ONLY
+        using var operation = SpreadsheetCreationAdmission.Begin("document.edit");
+#else
         using var operation = PvadLicense.BeginOperation(PvadNativeOperation.SpreadsheetProcessing);
+#endif
         return CalculateAdmitted(workbook);
     }
 
     internal SpreadsheetDto CalculateAdmitted(SpreadsheetDto workbook)
     {
+#if PVAD_SDK_CREATE_ONLY
+        SpreadsheetCreationAdmission.Demand("document.edit");
+#else
         PvadLicense.DemandContinuation(PvadLicenseProducts.Spreadsheet);
+#endif
         using var wb = ExcelWorkbookExporter.BuildAdmitted(workbook);
         ExcelWorkbookExporter.TryRecalculate(wb);
 

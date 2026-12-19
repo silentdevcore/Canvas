@@ -65,6 +65,7 @@ public sealed class PdfDocument
         _associatedFilesView = _associatedFiles.AsReadOnly();
     }
 
+#if !PVAD_SDK_CREATE_ONLY
     internal PdfDocument(double width, double height, PvadLicenseOperation importerAdmission)
         : this(importerAdmission)
     {
@@ -77,6 +78,8 @@ public sealed class PdfDocument
         if (importerAdmission.Product != PvadLicenseProducts.Importer)
             throw new ArgumentException("An Importer admission is required.", nameof(importerAdmission));
     }
+
+#endif
 
     /// <summary>The pages of the document, in order. Add pages with <see cref="AddPage(double, double)"/>.</summary>
     public IReadOnlyList<PdfPage> Pages => _pages;

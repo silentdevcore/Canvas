@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId Condition="'$(PvadSdkDistribution)' == 'true'">PVAD.Word</PackageId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Infrastructure/PVAD.Infrastructure.Word/PVAD.Infrastructure.Word.csproj" />
+    <Compile Include="../PVAD.Generator/Word.cs" Link="Word.cs" />
+  </ItemGroup>
+</Project>

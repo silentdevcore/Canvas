@@ -35,7 +35,7 @@ export function migrationReportTestGrant() {
 }
 
 // Synthetic keys never enter the source trust store or regular bin/obj directories.
-export function createTestLicenses(directory, now = Date.now(), includeCodeProviders = false, includeReportProviders = false, includeIssuer = false, includeRevocations = false, includePackageProducts = false) {
+export function createTestLicenses(directory, now = Date.now(), includeCodeProviders = false, includeReportProviders = false, includeIssuer = false, includeRevocations = false, includePackageProducts = false, includeSdkSecurity = false) {
   const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1',
     publicKeyEncoding: { type: 'spki', format: 'pem' } });
   const keyId = 'ephemeral-native-engine-test';
@@ -75,12 +75,25 @@ export function createTestLicenses(directory, now = Date.now(), includeCodeProvi
       for (const provider of providers)
         profiles.push([`${product}-${provider}`, [{ product, providers: [provider] }], now - 60_000]);
   }
-  for (const [name, grants, start] of profiles) {
-    const bytes = Buffer.from(JSON.stringify({ schemaVersion: 1, licenseId: randomUUID(), customerReference: 'synthetic-native-engine-test',
+  if (includeSdkSecurity) {
+    const grants = ['pdf', 'word', 'spreadsheet'].map(product => ({ product, providers: [] }));
+    profiles.push(['sdk-scoped', grants, now - 60_000, {
+      accountType: 'individualDeveloper', capabilities: ['document.create', 'export.pdf', 'export.docx', 'export.xlsx'],
+    }]);
+    profiles.push(['sdk-create-edit', grants, now - 60_000, {
+      accountType: 'individualDeveloper', capabilities: ['document.create', 'document.edit', 'export.pdf', 'export.docx', 'export.xlsx'],
+    }]);
+    profiles.push(['sdk-export-only', grants, now - 60_000, {
+      accountType: 'individualDeveloper', capabilities: ['export.pdf', 'export.docx', 'export.xlsx'],
+    }]);
+    profiles.push(['sdk-future', [{ product: 'pdf', providers: [] }], now + 86400_000]);
+  }
+  for (const [name, grants, start, accountScope] of profiles) {
+    const bytes = Buffer.from(JSON.stringify({ schemaVersion: accountScope ? 2 : 1, licenseId: randomUUID(), customerReference: 'synthetic-native-engine-test',
       model: 'trial', issuedAt: new Date(start).toISOString(), validFrom: new Date(start).toISOString(),
       validUntil: new Date(start + 30 * 86400_000).toISOString(), updatesUntil: null,
-      redistributionAllowed: false, grants }));
-    const envelope = { schemaVersion: 1, keyId, algorithm: 'ECDSA_P256_SHA256_P1363', payload: bytes.toString('base64'),
+      redistributionAllowed: false, grants, ...(accountScope ? { accountScope } : {}) }));
+    const envelope = { schemaVersion: accountScope ? 2 : 1, keyId, algorithm: 'ECDSA_P256_SHA256_P1363', payload: bytes.toString('base64'),
       signature: sign('sha256', bytes, { key: privateKey, dsaEncoding: 'ieee-p1363' }).toString('base64') };
     paths[name] = join(directory, `${name}.json`);
     writeFileSync(paths[name], JSON.stringify(envelope), { mode: 0o600 });
@@ -180,7 +193,9 @@ export function main(args) {
       console.log(`${args[0].toUpperCase()} admission: ${result.checks.length} checks passed.`);
     } else {
       run(['test', args[1], '--artifacts-path', build, '--disable-build-servers', '-m:1', '-nr:false', '-p:UseSharedCompilation=false', '-p:BuildInParallel=false', ...properties,
-        '-p:PvadNativeLicenseTestBootstrap=true', '--results-directory', output,
+        '-p:PvadNativeLicenseTestBootstrap=true',
+        ...(args[1] === 'tests/PVAD.SdkCreation.Tests/PVAD.SdkCreation.Tests.csproj' ? ['-p:PvadSdkDistribution=true'] : []),
+        '--results-directory', output,
         '--logger', 'trx;LogFileName=licensed-tests.trx', ...args.slice(2)], env);
     }
     succeeded = true;
