@@ -723,3 +723,102 @@ Typweiterleitungen, Dokumentations-/SBOM-Integrität und CI-Abnahmewege.
 - Offene Freigaben siehe oben. Phase G bleibt wegen der nativen x64-,
   offiziellen XML-Regel- und manuellen Abnahmen offen. Phase H bleibt
   technisch abgeschlossen. Kein Commit, Push oder Release durchgeführt.
+
+## Phase I/J – technische Signierung und Feed-Vorbereitung (19.12.2026)
+
+- Geprüfter Feature-Commit: `6eeee252e098d6f933c51567ccf5adf16f484fd6`,
+  lokal und auf dem Remote-Featurebranch vorhanden. Release-Fragmentprüfung
+  gegen develop bestanden. Plattform-CI direkt per workflow_dispatch
+  gestartet, [Run 50541354111](https://github.com/silentdevcore/Canvas/actions/runs/50541354111).
+- Native Linux-x64-Abnahme: 355/355 Consumer- und 107/107 Sicherheitsprüfungen
+  bestanden, tatsächlicher Runner linux/x64. macOS ARM64 ebenfalls 355/355
+  und 107/107 erfolgreich. Berichte unter artifacts/sdk-ci/50541354111/
+  ubuntu-24.04 und macos-15. Der frühere Emulationsfehler ist damit
+  für den nativen Linux-x64-SDK-Lauf nicht reproduziert.
+- Hersteller-Preflight im Prepare-Modus erfolgreich, Deployment-Modus
+  erwartungsgemäß blockiert. Produktionsprovider, Key-/Backup-Custody,
+  Secret-Storage, authentische öffentliche Herstellertrust-Einträge und
+  Live-Abnahme bleiben offen. Native Herstellerlizenz und NuGet-
+  Author-Zertifikat verwenden getrennte Schlüssel.
+- Interner [Distributions- und Signierungsleitfaden](../operator-docs/PVAD.Native-Sdk-Distribution.md)
+  beschreibt Freigabe, Trust-Verantwortung, RFC-3161-Zeitstempel,
+  Revocation, unveränderliche Paket-Promotion, Publisher- und private
+  Repository-Voraussetzungen. Die bestehende Owner-Deferral gilt weiter.
+- Technischer Probe-Lauf artifacts/sdk-packages/1797715585387-afa0d008:
+  Alle zehn geschützten SDK-Paketarchive mit kurzlebiger synthetischer
+  Author-Signatur versehen und verifiziert. Unsignierte Ausgangsarchive
+  unverändert, nichtsignaturbezogene ZIP-Einträge identisch. Separater
+  privater lokaler Feed mit `signatureValidationMode=require`, expliziten
+  Author-/Repository-Fingerprints, Source Mapping, frischem Cache und
+  Lockfile-Restore. Alle zehn signierten First-Party-Archive, DLL-Hashes
+  sowie drei Bundle-Ausgaben geprüft. Falscher Signer, manipuliertes
+  Archiv und unsignierter Feed wurden abgelehnt.
+- Die temporäre Test-Root-Vertrauensstellung existiert ausschließlich
+  im kurzlebigen Linux-Container; Host und eingebetteter Herstellertrust
+  bleiben unverändert. Kein Timestamp und keine online CRL-Abfrage;
+  NU3002/NU3018/NU3027 sind dokumentierte Grenzen des isolierten Tests.
+  Keine synthetischen Schlüssel oder Paketbinärdateien dauerhaft behalten.
+- Reale private oder öffentliche Repository-Einrichtung, Publisher-
+  Zertifikatregistrierung, vertrauenswürdiger produktiver Timestamp und
+  vollständige rechtliche/operative Freigabe bleiben offen. Keine
+  öffentliche NuGet-Publikation oder produktive Schlüsselbereitstellung.
+
+### Ergänzte Abnahme der signierten Kandidaten
+
+- Abschlusslauf artifacts/sdk-packages/1797715767362-7faba57d/report.json,
+  cleanup.json und sbom-schema-validation.json: 355/355 SDK- und
+  107/107 Sicherheitsprüfungen. Alle zehn Author-signierten Pakete
+  unverändert außer Signatureintrag, 24 Drittanbieterarchive im strikten
+  Restore hashgenau abgeglichen, Bundle-Consumer erzeugt PDF/DOCX/XLSX.
+  Falscher Signer, manipulierte und unsignierte Pakete abgelehnt.
+  Vier ursprüngliche und vier signierte SPDX-Manifeste validiert;
+  signierte SHA-256-Archivhashes entsprechen den jeweiligen SBOMs.
+  Isolierte Trust- und Paketartefakte vollständig bereinigt.
+- 298/298 Contract-/Versionierungstests und 195/195 Doku-Prüfungen.
+- Windows-x64-SDK-CI bestanden: artifacts/sdk-ci/50541354111/windows-2025/
+  1797715451696-4a17f1ce/report.json, 355/355 Consumer- und 107/107
+  Sicherheitsprüfungen. Alle drei P0-SDK-Runner bestanden auf
+  Commit 6eeee252. Native-Issuer-CI 69/69 Tests bestanden; echte
+  Produktionsherstellung bleibt blockiert. Der umfassendere native
+  Linux-Plattformlauf auf demselben Commit ist ebenfalls grün.
+- Phase I/J lokal technisch vorbereitet. Die neuen optionalen
+  Signatur-/Feed-Rehearsal-Dateien wurden nach dem oben genannten
+  Feature-Commit entwickelt und sind noch nicht committet. Native
+  CI-Nachweise beziehen sich auf den gepushten Commit; die lokale
+  Signaturabnahme auf den anschließenden Arbeitsstand.
+
+## Finales Review vor dem Merge (20.12.2026)
+
+Der vollständige GitHub-Lauf 50541354111 auf 6eeee252 ist beendet:
+13/16 Jobs erfolgreich. Alle vier SDK-Runner einschließlich macOS Intel
+sowie alle geschützten Plattform-Paketläufe und der Hersteller-Issuer
+bestanden. Die drei allgemeinen Licensing-Jobs stoppten am selben
+Importer-Surface-Gate (Schritt 28), somit fehlen deren nachfolgende Tests.
+
+- **P1 CI-Blocker:** PdfTextElement-Fingerprint war bereits auf develop
+  veraltet. Commit 773fc354 ergänzte die drei öffentlichen Modelldaten
+  CharacterSpacing, WordSpacing und HorizontalScaling. Neu kompiliertes
+  Surface-Inventar von 335 Typen verglichen, genau ein Hash abweichend.
+  Nach Entfernung der neun neuen Property-/Accessor-Einträge ergibt sich
+  wieder exakt der alte Hash. Nur der überprüfte neue Hash wurde
+  übernommen; Modellklassifikation und Admission-Coverage unverändert.
+  Lokaler Verify-Lauf artifacts/native-test-sessions/82ed1aaf-19cf-487d-8fc0-80477a7aa6e1/
+  erfasst 4.723 Member, 162 geschützte Member, 3.727 Importer- und 62
+  Image-Prüfungen. Für 161/162 geschützte Member sind alle drei
+  Lizenzphasen nachgewiesen; der reale Embedded-OCR-Positivtest bleibt
+  auf macOS ARM64 offen und benötigt native CI.
+- **P2 Signatur-Rehearsal-Isolation:** Der Consumer-Container erhielt
+  vorher dasselbe Mount wie der Signer und konnte damit das synthetische
+  PFX lesen; außerdem war der signierte Feed beschreibbar. Jetzt liegt
+  das PFX in einem separaten Signer-only-Mount; Consumer prüft die
+  Abwesenheit des PFX und erhält den signierten Feed read-only. Weitere
+  Tests und Freigaben bleiben für die reale Produktion getrennt.
+- 298/298 Contract-/Versionierungstests, 195/195 Doku-Prüfungen,
+  Release-Fragmentprüfung gegen develop bestanden.
+- Kein Merge vor abschließender CI-Korrekturabnahme und Nutzerfreigabe.
+- Wiederholte lokale Signaturabnahme nach Isolation: 355/355 Package-
+  Consumer-Checks, 107/107 Sicherheitschecks, zehn signierte Pakete,
+  24 hashgeprüfte Abhängigkeiten und erfolgreiche strikte Feed-Restores.
+  Alle drei Negativkontrollen bestanden; Consumer hatte keinen PFX-Mount.
+  Nachweis artifacts/sdk-packages/1797749507614-3e161a63/report.json
+  und cleanup.json. Die Produktions-Timestamp-/CRL-Gates bleiben offen.

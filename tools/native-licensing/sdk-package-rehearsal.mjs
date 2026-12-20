@@ -8,6 +8,7 @@ import { preparePackageDocuments, validatePublicDocumentation, safeNoticePath } 
 import { createNativePackageInspector } from './native-package-assets.mjs';
 import { inspectSdkNativeArchitecture } from './sdk-native-architecture.mjs';
 import { createSdkSbom } from './sdk-sbom.mjs';
+import { rehearseSdkSigning } from './sdk-signing-rehearsal.mjs';
 import { loadRuntimeAssets } from './runtime-assets.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -500,7 +501,11 @@ export function rehearseSdkPackages({ sdkProjects, baseVersion, packageVersion, 
       'Generated ICC smoke output is not external PDF/A conformance approval.'] };
   for (const [file, evidence] of [['sdk-license-evidence.json', licenseEvidence], ['sdk-runtime-evidence.json', runtimeEvidence]])
     writeFileSync(join(sbomDirectory, file), JSON.stringify(evidence, null, 2) + '\n');
+  const signingImage = process.env.PVAD_SDK_TEST_SIGNING_IMAGE;
+  const signing = signingImage ? rehearseSdkSigning({ image: signingImage, work, secret, feed, thirdParty,
+    packageVersion, inventory, consumers, root, sboms, sbomDirectory }) : null;
   return { packageVersion, packages: inventory, consumers, thirdPartyFeedHashes, sboms,
+    ...(signing ? { signing } : {}),
     ...(net11Compilation ? { net11Compilation } : {}),
     licenseEvidenceSha256: sha(join(sbomDirectory, 'sdk-license-evidence.json')),
     runtimeEvidenceSha256: sha(join(sbomDirectory, 'sdk-runtime-evidence.json')),

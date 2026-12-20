@@ -1322,7 +1322,7 @@
         {
           "type": "PVAD.Importer.Graphics.PdfTextElement",
           "category": "model",
-          "surfaceHash": "8c769cb3b01a9fdc29f096d4182e92c21fdac568a81b2c134c255283dd921889",
+          "surfaceHash": "60d893f35bcf83c7ba35ef04b3e7a9dbbf1bc5162291061475d46d0796a5cedb",
           "protectedMembers": [],
           "freeMethods": [],
           "reason": "Detached data, configuration, result or enum; construction and generated accessors/value semantics do not execute an import.",
